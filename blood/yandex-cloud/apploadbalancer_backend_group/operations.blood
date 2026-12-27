@@ -38,7 +38,7 @@ pub fn add_backend(req: AddBackendRequest) -> AddBackendResponse
     w.field_opt("http", req.http)
     w.field_opt("grpc", req.grpc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_BACKEND, to, move call, move about)? {
@@ -73,7 +73,7 @@ pub fn create_backend_group(req: CreateBackendGroupRequest) -> CreateBackendGrou
     w.field_opt("http", req.http)
     w.field_opt("grpc", req.grpc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKEND_GROUP, to, move call, move about)? {
@@ -344,7 +344,7 @@ pub fn update_backend(req: UpdateBackendRequest) -> UpdateBackendResponse
     w.field_opt("http", req.http)
     w.field_opt("grpc", req.grpc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BACKEND, to, move call, move about)? {
@@ -384,7 +384,7 @@ pub fn update_backend_group(req: UpdateBackendGroupRequest) -> UpdateBackendGrou
     w.field_opt("http", req.http)
     w.field_opt("grpc", req.grpc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKEND_GROUP, to, move call, move about)? {

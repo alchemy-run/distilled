@@ -52,7 +52,7 @@ pub fn create_networking_v1_ingress_class(req: CreateNetworkingV1IngressClassReq
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORKING_V1_INGRESS_CLASS, to, move call, move about)? {
@@ -107,7 +107,7 @@ pub fn create_networking_v1_ip_address(req: CreateNetworkingV1IPAddressRequest) 
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORKING_V1_IP_ADDRESS, to, move call, move about)? {
@@ -224,7 +224,7 @@ pub fn create_networking_v1_namespaced_network_policy(req: CreateNetworkingV1Nam
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORKING_V1_NAMESPACED_NETWORK_POLICY, to, move call, move about)? {
@@ -280,7 +280,7 @@ pub fn create_networking_v1_service_cidr(req: CreateNetworkingV1ServiceCIDRReque
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORKING_V1_SERVICE_CIDR, to, move call, move about)? {
@@ -1542,7 +1542,7 @@ pub fn patch_networking_v1_ingress_class(req: PatchNetworkingV1IngressClassReque
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1609,7 +1609,7 @@ pub fn patch_networking_v1_ip_address(req: PatchNetworkingV1IPAddressRequest) ->
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1819,7 +1819,7 @@ pub fn patch_networking_v1_namespaced_network_policy(req: PatchNetworkingV1Names
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1887,7 +1887,7 @@ pub fn patch_networking_v1_service_cidr(req: PatchNetworkingV1ServiceCIDRRequest
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1956,7 +1956,7 @@ pub fn patch_networking_v1_service_cidr_status(req: PatchNetworkingV1ServiceCIDR
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2287,7 +2287,7 @@ pub fn replace_networking_v1_ingress_class(req: ReplaceNetworkingV1IngressClassR
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NETWORKING_V1_INGRESS_CLASS, to, move call, move about)? {
@@ -2346,7 +2346,7 @@ pub fn replace_networking_v1_ip_address(req: ReplaceNetworkingV1IPAddressRequest
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NETWORKING_V1_IP_ADDRESS, to, move call, move about)? {
@@ -2532,7 +2532,7 @@ pub fn replace_networking_v1_namespaced_network_policy(req: ReplaceNetworkingV1N
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NETWORKING_V1_NAMESPACED_NETWORK_POLICY, to, move call, move about)? {
@@ -2592,7 +2592,7 @@ pub fn replace_networking_v1_service_cidr(req: ReplaceNetworkingV1ServiceCIDRReq
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NETWORKING_V1_SERVICE_CIDR, to, move call, move about)? {
@@ -2653,7 +2653,7 @@ pub fn replace_networking_v1_service_cidr_status(req: ReplaceNetworkingV1Service
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NETWORKING_V1_SERVICE_CIDR_STATUS, to, move call, move about)? {

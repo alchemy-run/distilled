@@ -78,7 +78,7 @@ pub fn create_scan(req: CreateScanRequest) -> CreateScanResponse
     w.field_str("url", req.url)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCAN, to, move call, move about)? {
@@ -121,7 +121,7 @@ pub fn create_scan_v2(req: CreateScanV2Request) -> Option<str>
     w.field_str("url", req.url)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_SCAN_V2, to, move call, move about)? {

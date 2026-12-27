@@ -322,7 +322,7 @@ pub fn create_experiment(req: CreateExperimentRequest) -> CreateExperimentRespon
     w.field_opt("allocations", req.allocations)
     w.field_opt("levels", req.levels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn create_feature_flag(req: CreateFeatureFlagRequest) -> CreateFeatureFlagRe
     w.field_opt("description", req.description)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEATURE_FLAG, to, move call, move about)? {
@@ -408,7 +408,7 @@ pub fn create_keys_network_acls(req: CreateKeysNetworkAclsRequest) -> CreateKeys
     w.field("alg", req.alg)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KEYS_NETWORK_ACLS, to, move call, move about)? {
@@ -553,7 +553,7 @@ pub fn create_organization_connection(req: CreateOrganizationConnectionRequest) 
     w.field_opt("is_enabled", req.is_enabled)
     w.field_str("connection_id", req.connection_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_CONNECTION, to, move call, move about)? {
@@ -650,7 +650,7 @@ pub fn create_portal(req: CreatePortalRequest) -> Portal
     w.field_opt("pages", req.pages)
     w.field_opt("custom_code", req.custom_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PORTAL, to, move call, move about)? {
@@ -694,7 +694,7 @@ pub fn create_rate_limit_policy(req: CreateRateLimitPolicyRequest) -> CreateRate
     w.field_str("consumer_selector", req.consumer_selector)
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RATE_LIMIT_POLICY, to, move call, move about)? {
@@ -780,7 +780,7 @@ pub fn create_user_attribute_profile(req: CreateUserAttributeProfileRequest) -> 
     w.field_opt("user_id", req.user_id)
     w.field("user_attributes", req.user_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_ATTRIBUTE_PROFILE, to, move call, move about)? {
@@ -4641,7 +4641,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> UpdateExperimentRespon
     w.field_opt("levels", req.levels)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENT, to, move call, move about)? {
@@ -4691,7 +4691,7 @@ pub fn update_feature_flag(req: UpdateFeatureFlagRequest) -> UpdateFeatureFlagRe
     w.field_opt("parameters", req.parameters)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEATURE_FLAG, to, move call, move about)? {
@@ -4741,7 +4741,7 @@ pub fn update_metric_stream(req: UpdateMetricStreamRequest) -> UpdateMetricStrea
     w.field_opt("status", req.status)
     w.field_opt("destination", req.destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_METRIC_STREAM, to, move call, move about)? {
@@ -4844,7 +4844,7 @@ pub fn update_organization_connection(req: UpdateOrganizationConnectionRequest) 
     w.field_patch("organization_member_access_level", req.organization_member_access_level)
     w.field_patch("is_enabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_CONNECTION, to, move call, move about)? {
@@ -4951,7 +4951,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> Portal
     w.field_patch("pages", req.pages)
     w.field_patch("custom_code", req.custom_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PORTAL, to, move call, move about)? {
@@ -4997,7 +4997,7 @@ pub fn update_rate_limit_policy(req: UpdateRateLimitPolicyRequest) -> UpdateRate
     w.begin_object()
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RATE_LIMIT_POLICY, to, move call, move about)? {
@@ -5048,7 +5048,7 @@ pub fn update_segment(req: UpdateSegmentRequest) -> UpdateSegmentResponseContent
     w.field_opt("rules", req.rules)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SEGMENT, to, move call, move about)? {
@@ -5136,7 +5136,7 @@ pub fn update_user_attribute_profile(req: UpdateUserAttributeProfileRequest) -> 
     w.field_patch("user_id", req.user_id)
     w.field_opt("user_attributes", req.user_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_ATTRIBUTE_PROFILE, to, move call, move about)? {

@@ -248,7 +248,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> CampaignSummary
     w.field_patch("contact_link", req.contact_link)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CAMPAIGN, to, move call, move about)? {

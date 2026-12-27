@@ -123,7 +123,7 @@ pub fn set_provider_key(req: SetProviderKeyRequest) -> ()
     w.field("provider", req.provider)
     w.field("apiKey", req.api_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PROVIDER_KEY, to, move call, move about)? {
@@ -190,7 +190,7 @@ pub fn update_mapping_status(req: UpdateMappingStatusRequest) -> ()
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MAPPING_STATUS, to, move call, move about)? {

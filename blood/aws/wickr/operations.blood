@@ -619,7 +619,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     w.field_opt("encryptionKeyArn", req.encryption_key_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_token is .Some(v) {
@@ -3139,7 +3139,7 @@ pub fn update_data_retention(req: UpdateDataRetentionRequest) -> UpdateDataReten
     w.begin_object()
     w.field("actionType", req.action_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_RETENTION, to, move call, move about)? {
@@ -3324,7 +3324,7 @@ pub fn update_network_settings(req: UpdateNetworkSettingsRequest) -> UpdateNetwo
     w.begin_object()
     w.field("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NETWORK_SETTINGS, to, move call, move about)? {

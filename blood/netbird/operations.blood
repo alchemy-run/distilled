@@ -194,7 +194,7 @@ pub fn create_agent_network_budget_rule(req: CreateAgentNetworkBudgetRuleRequest
     w.field_opt("target_users", req.target_users)
     w.field("limits", req.limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_NETWORK_BUDGET_RULE, to, move call, move about)? {
@@ -330,7 +330,7 @@ pub fn create_agent_network_policy(req: CreateAgentNetworkPolicyRequest) -> Agen
     w.field_opt("guardrail_ids", req.guardrail_ids)
     w.field_opt("limits", req.limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_NETWORK_POLICY, to, move call, move about)? {
@@ -391,7 +391,7 @@ pub fn create_agent_network_provider(req: CreateAgentNetworkProviderRequest) -> 
     w.field_opt("skip_tls_verification", req.skip_tls_verification)
     w.field_opt("metadata_disabled", req.metadata_disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_NETWORK_PROVIDER, to, move call, move about)? {
@@ -486,7 +486,7 @@ pub fn create_azure_integration(req: CreateAzureIntegrationRequest) -> CreateAzu
     w.field_opt("sync_interval", req.sync_interval)
     w.field("host", req.host)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AZURE_INTEGRATION, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn create_dns_nameserver(req: CreateDnsNameserverRequest) -> CreateDnsNamese
     w.field("domains", req.domains)
     w.field("search_domains_enabled", req.search_domains_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS_NAMESERVER, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn create_dns_zone_record(req: CreateDnsZoneRecordRequest) -> CreateDnsZoneR
     w.field_str("content", req.content)
     w.field("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS_ZONE_RECORD, to, move call, move about)? {
@@ -821,7 +821,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     w.field_opt("peers", req.peers)
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -903,7 +903,7 @@ pub fn create_identity_provider(req: CreateIdentityProviderRequest) -> IdentityP
     w.field_str("client_id", req.client_id)
     w.field("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IDENTITY_PROVIDER, to, move call, move about)? {
@@ -947,7 +947,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> IntegrationResponse
     w.field("config", req.config)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -1352,7 +1352,7 @@ pub fn create_notification_channel(req: CreateNotificationChannelRequest) -> Not
     w.field("event_types", req.event_types)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_CHANNEL, to, move call, move about)? {
@@ -1475,7 +1475,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.field_opt("source_posture_checks", req.source_posture_checks)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -1506,7 +1506,7 @@ pub fn create_posture_check(req: CreatePostureCheckRequest) -> PostureCheck
     w.field_str("description", req.description)
     w.field_opt("checks", req.checks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTURE_CHECK, to, move call, move about)? {
@@ -1631,7 +1631,7 @@ pub fn create_reverse_proxy_service(req: CreateReverseProxyServiceRequest) -> Se
     w.field_opt("private", req.private)
     w.field_opt("access_groups", req.access_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REVERSE_PROXY_SERVICE, to, move call, move about)? {
@@ -1762,7 +1762,7 @@ pub fn create_sentinel_one_edr_integration(req: CreateSentinelOneEDRIntegrationR
     w.field_opt("enabled", req.enabled)
     w.field("match_attributes", req.match_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SENTINEL_ONE_EDR_INTEGRATION, to, move call, move about)? {
@@ -6864,7 +6864,7 @@ pub fn put_agent_network_budget_rule(req: PutAgentNetworkBudgetRuleRequest) -> A
     w.field_opt("target_users", req.target_users)
     w.field("limits", req.limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_NETWORK_BUDGET_RULE, to, move call, move about)? {
@@ -6963,7 +6963,7 @@ pub fn put_agent_network_policy(req: PutAgentNetworkPolicyRequest) -> AgentNetwo
     w.field_opt("guardrail_ids", req.guardrail_ids)
     w.field_opt("limits", req.limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_NETWORK_POLICY, to, move call, move about)? {
@@ -7027,7 +7027,7 @@ pub fn put_agent_network_provider(req: PutAgentNetworkProviderRequest) -> AgentN
     w.field_opt("skip_tls_verification", req.skip_tls_verification)
     w.field_opt("metadata_disabled", req.metadata_disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_NETWORK_PROVIDER, to, move call, move about)? {
@@ -7129,7 +7129,7 @@ pub fn put_dns_nameserver(req: PutDnsNameserverRequest) -> PutDnsNameserverRespo
     w.field("domains", req.domains)
     w.field("search_domains_enabled", req.search_domains_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DNS_NAMESERVER, to, move call, move about)? {
@@ -7262,7 +7262,7 @@ pub fn put_dns_zone_record(req: PutDnsZoneRecordRequest) -> PutDnsZoneRecordResp
     w.field_str("content", req.content)
     w.field("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DNS_ZONE_RECORD, to, move call, move about)? {
@@ -7307,7 +7307,7 @@ pub fn put_group(req: PutGroupRequest) -> PutGroupResponse
     w.field_opt("peers", req.peers)
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP, to, move call, move about)? {
@@ -7353,7 +7353,7 @@ pub fn put_identity_provider(req: PutIdentityProviderRequest) -> IdentityProvide
     w.field_str("client_id", req.client_id)
     w.field("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IDENTITY_PROVIDER, to, move call, move about)? {
@@ -7710,7 +7710,7 @@ pub fn put_policy(req: PutPolicyRequest) -> PutPolicyResponse
     w.field_opt("source_posture_checks", req.source_posture_checks)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_POLICY, to, move call, move about)? {
@@ -7754,7 +7754,7 @@ pub fn put_posture_check(req: PutPostureCheckRequest) -> PostureCheck
     w.field_str("description", req.description)
     w.field_opt("checks", req.checks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_POSTURE_CHECK, to, move call, move about)? {
@@ -7809,7 +7809,7 @@ pub fn put_reverse_proxy_service(req: PutReverseProxyServiceRequest) -> Service
     w.field_opt("private", req.private)
     w.field_opt("access_groups", req.access_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_REVERSE_PROXY_SERVICE, to, move call, move about)? {
@@ -8592,7 +8592,7 @@ pub fn update_integration(req: UpdateIntegrationRequest) -> IntegrationResponse
     w.field("config", req.config)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INTEGRATION, to, move call, move about)? {
@@ -8638,7 +8638,7 @@ pub fn update_notification_channel(req: UpdateNotificationChannelRequest) -> Not
     w.field("event_types", req.event_types)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_CHANNEL, to, move call, move about)? {
@@ -8773,7 +8773,7 @@ pub fn update_sentinel_one_edr_integration(req: UpdateSentinelOneEDRIntegrationR
     w.field_opt("enabled", req.enabled)
     w.field("match_attributes", req.match_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SENTINEL_ONE_EDR_INTEGRATION, to, move call, move about)? {

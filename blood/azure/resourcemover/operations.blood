@@ -46,7 +46,7 @@ pub fn commit_move_collection(req: CommitMoveCollectionRequest) -> OperationStat
     w.field("moveResources", req.move_resources)
     w.field_opt("moveResourceInputType", req.move_resource_input_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_MOVE_COLLECTION, to, move call, move about)? {
@@ -88,7 +88,7 @@ pub fn create_move_collection(req: CreateMoveCollectionRequest) -> MoveCollectio
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MOVE_COLLECTION, to, move call, move about)? {
@@ -129,7 +129,7 @@ pub fn create_move_resource(req: CreateMoveResourceRequest) -> MoveResource
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MOVE_RESOURCE, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn move_collections_bulk_remove(req: MoveCollectionsBulkRemoveRequest) -> Op
     w.field_opt("moveResources", req.move_resources)
     w.field_opt("moveResourceInputType", req.move_resource_input_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_COLLECTIONS_BULK_REMOVE, to, move call, move about)? {
@@ -562,7 +562,7 @@ pub fn move_collections_discard(req: MoveCollectionsDiscardRequest) -> Operation
     w.field("moveResources", req.move_resources)
     w.field_opt("moveResourceInputType", req.move_resource_input_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_COLLECTIONS_DISCARD, to, move call, move about)? {
@@ -607,7 +607,7 @@ pub fn move_collections_initiate_move(req: MoveCollectionsInitiateMoveRequest) -
     w.field("moveResources", req.move_resources)
     w.field_opt("moveResourceInputType", req.move_resource_input_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_COLLECTIONS_INITIATE_MOVE, to, move call, move about)? {
@@ -785,7 +785,7 @@ pub fn move_collections_prepare(req: MoveCollectionsPrepareRequest) -> Operation
     w.field("moveResources", req.move_resources)
     w.field_opt("moveResourceInputType", req.move_resource_input_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_COLLECTIONS_PREPARE, to, move call, move about)? {
@@ -859,7 +859,7 @@ pub fn update_move_collection(req: UpdateMoveCollectionRequest) -> MoveCollectio
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MOVE_COLLECTION, to, move call, move about)? {

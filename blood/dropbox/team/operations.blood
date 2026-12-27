@@ -169,7 +169,7 @@ pub fn devices_revoke_device_session_batch(req: DevicesRevokeDeviceSessionBatchR
     w.begin_object()
     w.field("revoke_devices", req.revoke_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEVICES_REVOKE_DEVICE_SESSION_BATCH, to, move call, move about)? {
@@ -214,7 +214,7 @@ pub fn features_get_values(req: FeaturesGetValuesRequest) -> TeamFeaturesGetValu
     w.begin_object()
     w.field("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FEATURES_GET_VALUES, to, move call, move about)? {
@@ -297,7 +297,7 @@ pub fn groups_create(req: GroupsCreateRequest) -> GroupsCreateResponse
     w.field_patch("group_management_type", req.group_management_type)
     w.field_str("group_name", req.group_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_CREATE, to, move call, move about)? {
@@ -600,7 +600,7 @@ pub fn groups_members_add(req: GroupsMembersAddRequest) -> TeamApiv2GroupMembers
     w.field("group", req.group)
     w.field("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_MEMBERS_ADD, to, move call, move about)? {
@@ -644,7 +644,7 @@ pub fn groups_members_list(req: GroupsMembersListRequest) -> TeamApiv2GroupsMemb
     w.field("group", req.group)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_MEMBERS_LIST, to, move call, move about)? {
@@ -772,7 +772,7 @@ pub fn groups_members_remove(req: GroupsMembersRemoveRequest) -> TeamApiv2GroupM
     w.field("group", req.group)
     w.field("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_MEMBERS_REMOVE, to, move call, move about)? {
@@ -818,7 +818,7 @@ pub fn groups_members_set_access_type(req: GroupsMembersSetAccessTypeRequest) ->
     w.field("access_type", req.access_type)
     w.field_opt("return_members", req.return_members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_MEMBERS_SET_ACCESS_TYPE, to, move call, move about)? {
@@ -865,7 +865,7 @@ pub fn groups_update(req: GroupsUpdateRequest) -> GroupsUpdateResponse
     w.field_patch("new_group_management_type", req.new_group_management_type)
     w.field_patch("new_group_name", req.new_group_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_UPDATE, to, move call, move about)? {
@@ -1440,7 +1440,7 @@ pub fn members_add(req: MembersAddRequest) -> TeamMembersAddLaunch
     w.field_opt("force_async", req.force_async)
     w.field("new_members", req.new_members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_ADD, to, move call, move about)? {
@@ -1625,7 +1625,7 @@ pub fn members_delete_former_member_files(req: MembersDeleteFormerMemberFilesReq
     w.begin_object()
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_DELETE_FORMER_MEMBER_FILES, to, move call, move about)? {
@@ -1668,7 +1668,7 @@ pub fn members_delete_profile_photo(req: MembersDeleteProfilePhotoRequest) -> Te
     w.begin_object()
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_DELETE_PROFILE_PHOTO, to, move call, move about)? {
@@ -1711,7 +1711,7 @@ pub fn members_delete_profile_photo_v2(req: MembersDeleteProfilePhotoV2Request) 
     w.begin_object()
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_DELETE_PROFILE_PHOTO_V2, to, move call, move about)? {
@@ -1794,7 +1794,7 @@ pub fn members_get_info(req: MembersGetInfoRequest) -> Vec<TeamMembersGetInfoIte
     w.begin_object()
     w.field("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_GET_INFO, to, move call, move about)? {
@@ -1839,7 +1839,7 @@ pub fn members_get_info_v2(req: MembersGetInfoV2Request) -> TeamMembersGetInfoV2
     w.begin_object()
     w.field("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_GET_INFO_V2, to, move call, move about)? {
@@ -2128,7 +2128,7 @@ pub fn members_move_former_member_files(req: MembersMoveFormerMemberFilesRequest
     w.field("transfer_admin_id", req.transfer_admin_id)
     w.field("transfer_dest_id", req.transfer_dest_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_MOVE_FORMER_MEMBER_FILES, to, move call, move about)? {
@@ -2422,7 +2422,7 @@ pub fn member_space_limits_get_custom_quota(req: MemberSpaceLimitsGetCustomQuota
     w.begin_object()
     w.field("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBER_SPACE_LIMITS_GET_CUSTOM_QUOTA, to, move call, move about)? {
@@ -2468,7 +2468,7 @@ pub fn member_space_limits_remove_custom_quota(req: MemberSpaceLimitsRemoveCusto
     w.begin_object()
     w.field("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBER_SPACE_LIMITS_REMOVE_CUSTOM_QUOTA, to, move call, move about)? {
@@ -2514,7 +2514,7 @@ pub fn member_space_limits_set_custom_quota(req: MemberSpaceLimitsSetCustomQuota
     w.begin_object()
     w.field("users_and_quotas", req.users_and_quotas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBER_SPACE_LIMITS_SET_CUSTOM_QUOTA, to, move call, move about)? {
@@ -2558,7 +2558,7 @@ pub fn members_recover(req: MembersRecoverRequest) -> ()
     w.begin_object()
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_RECOVER, to, move call, move about)? {
@@ -2618,7 +2618,7 @@ pub fn members_remove(req: MembersRemoveRequest) -> AsyncCommonLaunchEmptyResult
     w.field_patch("transfer_admin_id", req.transfer_admin_id)
     w.field_patch("transfer_dest_id", req.transfer_dest_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_REMOVE, to, move call, move about)? {
@@ -2708,7 +2708,7 @@ pub fn members_secondary_emails_add(req: MembersSecondaryEmailsAddRequest) -> Te
     w.begin_object()
     w.field("new_secondary_emails", req.new_secondary_emails)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SECONDARY_EMAILS_ADD, to, move call, move about)? {
@@ -2753,7 +2753,7 @@ pub fn members_secondary_emails_delete(req: MembersSecondaryEmailsDeleteRequest)
     w.begin_object()
     w.field("emails_to_delete", req.emails_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SECONDARY_EMAILS_DELETE, to, move call, move about)? {
@@ -2796,7 +2796,7 @@ pub fn members_secondary_emails_resend_verification_emails(req: MembersSecondary
     w.begin_object()
     w.field("emails_to_resend", req.emails_to_resend)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SECONDARY_EMAILS_RESEND_VERIFICATION_EMAILS, to, move call, move about)? {
@@ -2884,7 +2884,7 @@ pub fn members_set_admin_permissions(req: MembersSetAdminPermissionsRequest) -> 
     w.field("new_role", req.new_role)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SET_ADMIN_PERMISSIONS, to, move call, move about)? {
@@ -2928,7 +2928,7 @@ pub fn members_set_admin_permissions_v2(req: MembersSetAdminPermissionsV2Request
     w.field_patch("new_roles", req.new_roles)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SET_ADMIN_PERMISSIONS_V2, to, move call, move about)? {
@@ -2977,7 +2977,7 @@ pub fn members_set_profile(req: MembersSetProfileRequest) -> TeamTeamMemberInfo
     w.field_patch("new_surname", req.new_surname)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SET_PROFILE, to, move call, move about)? {
@@ -3021,7 +3021,7 @@ pub fn members_set_profile_photo(req: MembersSetProfilePhotoRequest) -> TeamTeam
     w.field("photo", req.photo)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SET_PROFILE_PHOTO, to, move call, move about)? {
@@ -3065,7 +3065,7 @@ pub fn members_set_profile_photo_v2(req: MembersSetProfilePhotoV2Request) -> Tea
     w.field("photo", req.photo)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SET_PROFILE_PHOTO_V2, to, move call, move about)? {
@@ -3114,7 +3114,7 @@ pub fn members_set_profile_v2(req: MembersSetProfileV2Request) -> TeamTeamMember
     w.field_patch("new_surname", req.new_surname)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SET_PROFILE_V2, to, move call, move about)? {
@@ -3159,7 +3159,7 @@ pub fn members_suspend(req: MembersSuspendRequest) -> ()
     w.field("user", req.user)
     w.field_opt("wipe_data", req.wipe_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SUSPEND, to, move call, move about)? {
@@ -3202,7 +3202,7 @@ pub fn members_suspend_batch(req: MembersSuspendBatchRequest) -> AsyncCommonLaun
     w.begin_object()
     w.field("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_SUSPEND_BATCH, to, move call, move about)? {
@@ -3289,7 +3289,7 @@ pub fn members_unsuspend(req: MembersUnsuspendRequest) -> ()
     w.begin_object()
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MEMBERS_UNSUSPEND, to, move call, move about)? {
@@ -3774,7 +3774,7 @@ pub fn team_folder_create(req: TeamFolderCreateRequest) -> TeamTeamFolderMetadat
     w.field_str("name", req.name)
     w.field_patch("sync_setting", req.sync_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEAM_FOLDER_CREATE, to, move call, move about)? {
@@ -4160,7 +4160,7 @@ pub fn team_folder_space_limit_set(req: TeamFolderSpaceLimitSetRequest) -> ()
     w.field("notification_target", req.notification_target)
     w.field("space_limit_bytes", req.space_limit_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEAM_FOLDER_SPACE_LIMIT_SET, to, move call, move about)? {
@@ -4206,7 +4206,7 @@ pub fn team_folder_update_sync_settings(req: TeamFolderUpdateSyncSettingsRequest
     w.field_patch("content_sync_settings", req.content_sync_settings)
     w.field_patch("sync_setting", req.sync_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEAM_FOLDER_UPDATE_SYNC_SETTINGS, to, move call, move about)? {

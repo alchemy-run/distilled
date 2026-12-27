@@ -1221,7 +1221,7 @@ pub fn put_over_the_box_auto_mtu(req: PutOverTheBoxAutoMTURequest) -> ()
     w.begin_object()
     w.field("mtuAuto", req.mtu_auto)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_OVER_THE_BOX_AUTO_MTU, to, move call, move about)? {

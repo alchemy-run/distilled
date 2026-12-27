@@ -635,7 +635,7 @@ pub fn update_tags_for_account(req: UpdateTagsForAccountRequest) -> Option<Tagge
     w.field_opt("worker_id", req.worker_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -687,7 +687,7 @@ pub fn update_tags_for_zone(req: UpdateTagsForZoneRequest) -> Option<TaggedResou
     w.field_opt("tags", req.tags)
     w.field_opt("access_application_id", req.access_application_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {

@@ -374,7 +374,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResult
     w.field_opt("Attributes", req.attributes)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_QUEUE, to, move call, move about)? {
@@ -635,7 +635,7 @@ pub fn get_queue_attributes(req: GetQueueAttributesRequest) -> GetQueueAttribute
     w.field_str("QueueUrl", req.queue_url)
     w.field_opt("AttributeNames", req.attribute_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_QUEUE_ATTRIBUTES, to, move call, move about)? {
@@ -1169,7 +1169,7 @@ priv fn receive_message_carrying(req: ReceiveMessageRequest, move about: distill
     w.field_opt("WaitTimeSeconds", req.wait_time_seconds)
     w.field_opt("ReceiveRequestAttemptId", req.receive_request_attempt_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RECEIVE_MESSAGE, to, move call, move about)? {
@@ -1584,7 +1584,7 @@ pub fn set_queue_attributes(req: SetQueueAttributesRequest) -> ()
     w.field_str("QueueUrl", req.queue_url)
     w.field("Attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_QUEUE_ATTRIBUTES, to, move call, move about)? {

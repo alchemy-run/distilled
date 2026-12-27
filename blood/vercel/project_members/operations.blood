@@ -50,7 +50,7 @@ pub fn add_project_member(req: AddProjectMemberRequest) -> AddProjectMemberRespo
     w.field_opt("email", req.email)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PROJECT_MEMBER, to, move call, move about)? {

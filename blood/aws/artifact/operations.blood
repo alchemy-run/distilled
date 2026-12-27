@@ -48,7 +48,7 @@ pub fn create_compliance_inquiry(req: CreateComplianceInquiryRequest) -> CreateC
     w.field_opt("supportMode", req.support_mode)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COMPLIANCE_INQUIRY, to, move call, move about)? {
@@ -883,7 +883,7 @@ pub fn put_account_settings(req: PutAccountSettingsRequest) -> PutAccountSetting
     w.begin_object()
     w.field_opt("notificationSubscriptionStatus", req.notification_subscription_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_SETTINGS, to, move call, move about)? {
@@ -942,7 +942,7 @@ pub fn put_compliance_inquiry_feedback(req: PutComplianceInquiryFeedbackRequest)
     w.field_opt("comment", req.comment)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_COMPLIANCE_INQUIRY_FEEDBACK, to, move call, move about)? {

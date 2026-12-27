@@ -51,7 +51,7 @@ pub fn get_abridged_markets(req: GetAbridgedMarketsRequest) -> Vec<Market>
     w.field_opt("questionIds", req.question_ids)
     w.field_patch("includeTags", req.include_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ABRIDGED_MARKETS, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn get_markets_information(req: GetMarketsInformationRequest) -> Vec<Market>
     w.field_opt("questionIds", req.question_ids)
     w.field_patch("includeTags", req.include_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_MARKETS_INFORMATION, to, move call, move about)? {

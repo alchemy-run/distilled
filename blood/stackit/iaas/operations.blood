@@ -185,7 +185,7 @@ pub fn add_routes_to_routing_table(req: AddRoutesToRoutingTableRequest) -> Route
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ROUTES_TO_ROUTING_TABLE, to, move call, move about)? {
@@ -241,7 +241,7 @@ pub fn add_routing_table_to_area(req: AddRoutingTableToAreaRequest) -> RoutingTa
     w.field_str("name", req.name)
     w.field_opt("systemRoutes", req.system_routes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ROUTING_TABLE_TO_AREA, to, move call, move about)? {
@@ -486,7 +486,7 @@ pub fn create_backup(req: CreateBackupRequest) -> Backup
     w.field_opt("name", req.name)
     w.field("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKUP, to, move call, move about)? {
@@ -541,7 +541,7 @@ pub fn create_image(req: CreateImageRequest) -> ImageCreateResponse
     w.field_str("name", req.name)
     w.field_opt("protected", req.protected)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE, to, move call, move about)? {
@@ -594,7 +594,7 @@ pub fn create_isolated_network(req: CreateIsolatedNetworkRequest) -> Network
     w.field_opt("labels", req.labels)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ISOLATED_NETWORK, to, move call, move about)? {
@@ -641,7 +641,7 @@ pub fn create_key_pair(req: CreateKeyPairRequest) -> Keypair
     w.field_opt("name", req.name)
     w.field_str("publicKey", req.public_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KEY_PAIR, to, move call, move about)? {
@@ -700,7 +700,7 @@ pub fn create_network(req: CreateNetworkRequest) -> Network
     w.field_opt("routingTableId", req.routing_table_id)
     w.field_opt("vpcId", req.vpc_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK, to, move call, move about)? {
@@ -749,7 +749,7 @@ pub fn create_network_area(req: CreateNetworkAreaRequest) -> NetworkArea
     w.field_opt("labels", req.labels)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_AREA, to, move call, move about)? {
@@ -901,7 +901,7 @@ pub fn create_network_area_route(req: CreateNetworkAreaRouteRequest) -> RouteLis
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_AREA_ROUTE, to, move call, move about)? {
@@ -959,7 +959,7 @@ pub fn create_nic(req: CreateNicRequest) -> NIC
     w.field_opt("nicSecurity", req.nic_security)
     w.field_opt("securityGroups", req.security_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NIC, to, move call, move about)? {
@@ -1008,7 +1008,7 @@ pub fn create_public_ip(req: CreatePublicIPRequest) -> PublicIp
     w.field_opt("labels", req.labels)
     w.field_patch("networkInterface", req.network_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PUBLIC_IP, to, move call, move about)? {
@@ -1058,7 +1058,7 @@ pub fn create_security_group(req: CreateSecurityGroupRequest) -> SecurityGroup
     w.field_str("name", req.name)
     w.field_opt("stateful", req.stateful)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_GROUP, to, move call, move about)? {
@@ -1176,7 +1176,7 @@ pub fn create_server(req: CreateServerRequest) -> ServerOutput
     w.field_opt("userData", req.user_data)
     w.field_opt("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -1227,7 +1227,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> Snapshot
     w.field_opt("name", req.name)
     w.field_str("volumeId", req.volume_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNAPSHOT, to, move call, move about)? {
@@ -1286,7 +1286,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     w.field_opt("size", req.size)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -4775,7 +4775,7 @@ pub fn partial_update_network(req: PartialUpdateNetworkRequest) -> ()
     w.field_opt("routed", req.routed)
     w.field_opt("routingTableId", req.routing_table_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_NETWORK, to, move call, move about)? {
@@ -4822,7 +4822,7 @@ pub fn partial_update_network_area(req: PartialUpdateNetworkAreaRequest) -> Netw
     w.field_opt("labels", req.labels)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_NETWORK_AREA, to, move call, move about)? {
@@ -5634,7 +5634,7 @@ pub fn update_backup(req: UpdateBackupRequest) -> Backup
     w.field_opt("labels", req.labels)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKUP, to, move call, move about)? {
@@ -5689,7 +5689,7 @@ pub fn update_image(req: UpdateImageRequest) -> Image
     w.field_opt("name", req.name)
     w.field_opt("protected", req.protected)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IMAGE, to, move call, move about)? {
@@ -5783,7 +5783,7 @@ pub fn update_key_pair(req: UpdateKeyPairRequest) -> Keypair
     w.begin_object()
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KEY_PAIR, to, move call, move about)? {
@@ -5883,7 +5883,7 @@ pub fn update_network_area_route(req: UpdateNetworkAreaRouteRequest) -> Route
     w.begin_object()
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_AREA_ROUTE, to, move call, move about)? {
@@ -5940,7 +5940,7 @@ pub fn update_nic(req: UpdateNicRequest) -> NIC
     w.field_opt("nicSecurity", req.nic_security)
     w.field_opt("securityGroups", req.security_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NIC, to, move call, move about)? {
@@ -5990,7 +5990,7 @@ pub fn update_public_ip(req: UpdatePublicIPRequest) -> PublicIp
     w.field_opt("labels", req.labels)
     w.field_patch("networkInterface", req.network_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PUBLIC_IP, to, move call, move about)? {
@@ -6042,7 +6042,7 @@ pub fn update_route_of_routing_table(req: UpdateRouteOfRoutingTableRequest) -> R
     w.begin_object()
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROUTE_OF_ROUTING_TABLE, to, move call, move about)? {
@@ -6096,7 +6096,7 @@ pub fn update_routing_table_of_area(req: UpdateRoutingTableOfAreaRequest) -> Rou
     w.field_opt("name", req.name)
     w.field_opt("systemRoutes", req.system_routes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROUTING_TABLE_OF_AREA, to, move call, move about)? {
@@ -6146,7 +6146,7 @@ pub fn update_security_group(req: UpdateSecurityGroupRequest) -> SecurityGroup
     w.field_opt("labels", req.labels)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_GROUP, to, move call, move about)? {
@@ -6196,7 +6196,7 @@ pub fn update_server(req: UpdateServerRequest) -> ServerOutput
     w.field_opt("metadata", req.metadata)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER, to, move call, move about)? {
@@ -6246,7 +6246,7 @@ pub fn update_snapshot(req: UpdateSnapshotRequest) -> Snapshot
     w.field_opt("labels", req.labels)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SNAPSHOT, to, move call, move about)? {
@@ -6298,7 +6298,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> Volume
     w.field_opt("labels", req.labels)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VOLUME, to, move call, move about)? {

@@ -40,7 +40,7 @@ pub fn add_users(req: AddUsersRequest) -> AddUsersResponse
     w.begin_object()
     w.field("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_USERS, to, move call, move about)? {
@@ -119,7 +119,7 @@ pub fn create_resource_group(req: CreateResourceGroupRequest) -> CreateResourceG
     w.field_opt("repos", req.repos)
     w.field_opt("autoJoin", req.auto_join)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_GROUP, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn invite_external_user(req: InviteExternalUserRequest) -> InviteExternalUse
     w.field_str("username", req.username)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVITE_EXTERNAL_USER, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn join_configure_auto(req: JoinConfigureAutoRequest) -> JoinConfigureAutoRe
     w.begin_object()
     w.field_opt("autoJoin", req.auto_join)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(JOIN_CONFIGURE_AUTO, to, move call, move about)? {
@@ -362,7 +362,7 @@ pub fn link_scim_group(req: LinkScimGroupRequest) -> Vec<LinkScimGroupResponseBo
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LINK_SCIM_GROUP, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn update_resource_group_settings(req: UpdateResourceGroupSettingsRequest) -
     w.field_opt("minRoleToCreate", req.min_role_to_create)
     w.field_opt("allowExternalInvites", req.allow_external_invites)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RESOURCE_GROUP_SETTINGS, to, move call, move about)? {

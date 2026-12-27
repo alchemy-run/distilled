@@ -404,7 +404,7 @@ pub fn create_notebooks_collab_markdown_save(req: CreateNotebooksCollabMarkdownS
     w.field_opt("title", req.title)
     w.field_opt("cursor", req.cursor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS_COLLAB_MARKDOWN_SAVE, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn create_notebooks_kernel_config(req: CreateNotebooksKernelConfigRequest) -
     w.field_opt("memory_gb", req.memory_gb)
     w.field_opt("idle_timeout_seconds", req.idle_timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS_KERNEL_CONFIG, to, move call, move about)? {
@@ -741,7 +741,7 @@ pub fn create_notebooks_sharing_password(req: CreateNotebooksSharingPasswordRequ
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS_SHARING_PASSWORD, to, move call, move about)? {
@@ -791,7 +791,7 @@ pub fn create_notebooks_sql_v2_run(req: CreateNotebooksSqlV2RunRequest) -> Noteb
     w.field_patch("connection_id", req.connection_id)
     w.field_opt("send_raw_query", req.send_raw_query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS_SQL_V2_RUN, to, move call, move about)? {
@@ -977,7 +977,7 @@ pub fn generate_notebooks_widget(req: GenerateNotebooksWidgetRequest) -> ()
     w.field_opt("generation_operation", req.generation_operation)
     w.field_opt("expected_current_version_id", req.expected_current_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_NOTEBOOKS_WIDGET, to, move call, move about)? {
@@ -1902,7 +1902,7 @@ pub fn notebooks_sharing_refresh_create(req: NotebooksSharingRefreshCreateReques
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTEBOOKS_SHARING_REFRESH_CREATE, to, move call, move about)? {

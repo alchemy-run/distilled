@@ -89,7 +89,7 @@ pub fn associate_third_party_firewall(req: AssociateThirdPartyFirewallRequest) -
     w.begin_object()
     w.field("ThirdPartyFirewall", req.third_party_firewall)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_THIRD_PARTY_FIREWALL, to, move call, move about)? {
@@ -456,7 +456,7 @@ pub fn disassociate_third_party_firewall(req: DisassociateThirdPartyFirewallRequ
     w.begin_object()
     w.field("ThirdPartyFirewall", req.third_party_firewall)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_THIRD_PARTY_FIREWALL, to, move call, move about)? {
@@ -863,7 +863,7 @@ pub fn get_third_party_firewall_association_status(req: GetThirdPartyFirewallAss
     w.begin_object()
     w.field("ThirdPartyFirewall", req.third_party_firewall)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_THIRD_PARTY_FIREWALL_ASSOCIATION_STATUS, to, move call, move about)? {
@@ -1650,7 +1650,7 @@ pub fn list_third_party_firewall_firewall_policies(req: ListThirdPartyFirewallFi
     w.field_opt("NextToken", req.next_token)
     w.field("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_THIRD_PARTY_FIREWALL_FIREWALL_POLICIES, to, move call, move about)? {
@@ -1734,7 +1734,7 @@ pub fn put_admin_account(req: PutAdminAccountRequest) -> ()
     w.field_str("AdminAccount", req.admin_account)
     w.field_opt("AdminScope", req.admin_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ADMIN_ACCOUNT, to, move call, move about)? {
@@ -1897,7 +1897,7 @@ pub fn put_policy(req: PutPolicyRequest) -> PutPolicyResponse
     w.field("Policy", req.policy)
     w.field_opt("TagList", req.tag_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_POLICY, to, move call, move about)? {

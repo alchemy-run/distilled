@@ -287,7 +287,7 @@ pub fn update_financing_application(req: UpdateFinancingApplicationRequest) -> F
     w.begin_object()
     w.field("answers", req.answers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FINANCING_APPLICATION, to, move call, move about)? {

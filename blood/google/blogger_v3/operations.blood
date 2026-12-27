@@ -699,7 +699,7 @@ pub fn insert_pages(req: InsertPagesRequest) -> Page
     w.field_opt("title", req.title)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_PAGES, to, move call, move about)? {
@@ -777,7 +777,7 @@ pub fn insert_posts(req: InsertPostsRequest) -> Post
     w.field_opt("content", req.content)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_POSTS, to, move call, move about)? {
@@ -1434,7 +1434,7 @@ pub fn patch_pages(req: PatchPagesRequest) -> Page
     w.field_opt("title", req.title)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PAGES, to, move call, move about)? {
@@ -1519,7 +1519,7 @@ pub fn patch_posts(req: PatchPostsRequest) -> Post
     w.field_opt("content", req.content)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_POSTS, to, move call, move about)? {
@@ -1870,7 +1870,7 @@ pub fn update_pages(req: UpdatePagesRequest) -> Page
     w.field_opt("title", req.title)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PAGES, to, move call, move about)? {
@@ -1955,7 +1955,7 @@ pub fn update_posts(req: UpdatePostsRequest) -> Post
     w.field_opt("content", req.content)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POSTS, to, move call, move about)? {

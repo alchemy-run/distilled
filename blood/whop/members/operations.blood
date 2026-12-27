@@ -50,7 +50,7 @@ pub fn ban_member(req: BanMemberRequest) -> Member
     w.field_opt("product_id", req.product_id)
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

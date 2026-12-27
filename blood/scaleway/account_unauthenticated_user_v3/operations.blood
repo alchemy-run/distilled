@@ -36,7 +36,7 @@ pub fn create_account(req: CreateAccountRequest) -> Account
     w.field_opt("first_name", req.first_name)
     w.field_opt("last_name", req.last_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT, to, move call, move about)? {
@@ -68,7 +68,7 @@ pub fn create_login_session(req: CreateLoginSessionRequest) -> LoginSession
     w.field_patch("oidc", req.oidc)
     w.field_patch("authentication_code", req.authentication_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGIN_SESSION, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn initiate_oidc_signup(req: InitiateOIDCSignupRequest) -> InitiateOIDCSignu
     w.field_opt("redirect_url", req.redirect_url)
     w.field_opt("account_redirect_uri", req.account_redirect_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INITIATE_OIDC_SIGNUP, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn login_initiate_oidc(req: LoginInitiateOIDCRequest) -> InitiateOIDCLoginRe
     w.field_opt("redirect_url", req.redirect_url)
     w.field_opt("account_redirect_uri", req.account_redirect_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOGIN_INITIATE_OIDC, to, move call, move about)? {
@@ -378,7 +378,7 @@ pub fn resend_authentication_code(req: ResendAuthenticationCodeRequest) -> ()
     w.field_opt("email", req.email)
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESEND_AUTHENTICATION_CODE, to, move call, move about)? {
@@ -503,7 +503,7 @@ pub fn validate_account(req: ValidateAccountRequest) -> ValidateAccountResponse
     w.field_opt("organization_name", req.organization_name)
     w.field_patch("country_code", req.country_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_ACCOUNT, to, move call, move about)? {
@@ -599,7 +599,7 @@ pub fn validate_oidc_signup(req: ValidateOIDCSignupRequest) -> ValidateOIDCSignu
     w.field_opt("code", req.code)
     w.field_opt("account_redirect_uri", req.account_redirect_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_OIDC_SIGNUP, to, move call, move about)? {

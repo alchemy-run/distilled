@@ -120,7 +120,7 @@ pub fn create_exec(req: CreateExecRequest) -> Exec
     w.field_opt("fileFromSecret", req.file_from_secret)
     w.field_opt("timeoutSeconds", req.timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXEC, to, move call, move about)? {

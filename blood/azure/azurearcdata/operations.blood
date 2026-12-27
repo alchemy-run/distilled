@@ -84,7 +84,7 @@ pub fn create_active_directory_connector(req: CreateActiveDirectoryConnectorRequ
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ACTIVE_DIRECTORY_CONNECTOR, to, move call, move about)? {
@@ -125,7 +125,7 @@ pub fn create_failover_group(req: CreateFailoverGroupRequest) -> CreateFailoverG
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FAILOVER_GROUP, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn create_postgres_instance(req: CreatePostgresInstanceRequest) -> CreatePos
     w.field("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_POSTGRES_INSTANCE, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn create_sql_managed_instance(req: CreateSqlManagedInstanceRequest) -> Crea
     w.field_opt("extendedLocation", req.extended_location)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_MANAGED_INSTANCE, to, move call, move about)? {
@@ -254,7 +254,7 @@ pub fn create_sql_server_availability_group(req: CreateSqlServerAvailabilityGrou
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_AVAILABILITY_GROUP, to, move call, move about)? {
@@ -311,7 +311,7 @@ pub fn create_sql_server_availability_group_availability_group(req: CreateSqlSer
     w.field_opt("clusterType", req.cluster_type)
     w.field_opt("listener", req.listener)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_AVAILABILITY_GROUP_AVAILABILITY_GROUP, to, move call, move about)? {
@@ -360,7 +360,7 @@ pub fn create_sql_server_availability_group_distributed_availability_group(req: 
     w.field_opt("primaryAvailabilityGroup", req.primary_availability_group)
     w.field_opt("secondaryAvailabilityGroup", req.secondary_availability_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_AVAILABILITY_GROUP_DISTRIBUTED_AVAILABILITY_GROUP, to, move call, move about)? {
@@ -411,7 +411,7 @@ pub fn create_sql_server_availability_group_managed_instance_link(req: CreateSql
     w.field_opt("distributedAvailabilityGroup", req.distributed_availability_group)
     w.field_opt("miLinkConfiguration", req.mi_link_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_AVAILABILITY_GROUP_MANAGED_INSTANCE_LINK, to, move call, move about)? {
@@ -454,7 +454,7 @@ pub fn create_sql_server_database(req: CreateSqlServerDatabaseRequest) -> Create
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_DATABASE, to, move call, move about)? {
@@ -495,7 +495,7 @@ pub fn create_sql_server_esu_license(req: CreateSqlServerEsuLicenseRequest) -> C
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_ESU_LICENSE, to, move call, move about)? {
@@ -577,7 +577,7 @@ pub fn create_sql_server_license(req: CreateSqlServerLicenseRequest) -> CreateSq
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_LICENSE, to, move call, move about)? {
@@ -1320,7 +1320,7 @@ pub fn get_sql_server_instance_all_availability_groups(req: GetSqlServerInstance
     w.field_opt("availabilityGroupTypeFilter", req.availability_group_type_filter)
     w.field_opt("replicationPartnerTypeFilter", req.replication_partner_type_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
@@ -1405,7 +1405,7 @@ pub fn get_sql_server_instance_best_practices_assessment(req: GetSqlServerInstan
     w.field_opt("reportId", req.report_id)
     w.field_opt("skipToken", req.skip_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_SQL_SERVER_INSTANCE_BEST_PRACTICES_ASSESSMENT, to, move call, move about)? {
@@ -1498,7 +1498,7 @@ pub fn get_sql_server_instance_telemetry(req: GetSqlServerInstanceTelemetryReque
     w.field_opt("aggregationType", req.aggregation_type)
     w.field_opt("databaseNames", req.database_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_SQL_SERVER_INSTANCE_TELEMETRY, to, move call, move about)? {
@@ -2706,7 +2706,7 @@ pub fn patch_data_controller_data_controller(req: PatchDataControllerDataControl
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DATA_CONTROLLER_DATA_CONTROLLER, to, move call, move about)? {
@@ -2782,7 +2782,7 @@ pub fn put_data_controller_data_controller(req: PutDataControllerDataControllerR
     w.field_opt("extendedLocation", req.extended_location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DATA_CONTROLLER_DATA_CONTROLLER, to, move call, move about)? {
@@ -2913,7 +2913,7 @@ pub fn run_sql_server_instance_managed_instance_link_assessment(req: RunSqlServe
     w.field_opt("assessmentCategories", req.assessment_categories)
     w.field_opt("sqlServerIpAddress", req.sql_server_ip_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_SQL_SERVER_INSTANCE_MANAGED_INSTANCE_LINK_ASSESSMENT, to, move call, move about)? {
@@ -3181,7 +3181,7 @@ pub fn update_postgres_instance(req: UpdatePostgresInstanceRequest) -> UpdatePos
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_INSTANCE, to, move call, move about)? {
@@ -3269,7 +3269,7 @@ pub fn update_sql_server_availability_group(req: UpdateSqlServerAvailabilityGrou
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_SERVER_AVAILABILITY_GROUP, to, move call, move about)? {
@@ -3318,7 +3318,7 @@ pub fn update_sql_server_database(req: UpdateSqlServerDatabaseRequest) -> Update
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_SERVER_DATABASE, to, move call, move about)? {
@@ -3358,7 +3358,7 @@ pub fn update_sql_server_esu_license(req: UpdateSqlServerEsuLicenseRequest) -> U
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_SERVER_ESU_LICENSE, to, move call, move about)? {
@@ -3445,7 +3445,7 @@ pub fn update_sql_server_license(req: UpdateSqlServerLicenseRequest) -> UpdateSq
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_SERVER_LICENSE, to, move call, move about)? {

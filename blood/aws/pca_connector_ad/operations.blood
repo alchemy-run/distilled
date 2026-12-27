@@ -53,7 +53,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -228,7 +228,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TEMPLATE, to, move call, move about)? {
@@ -292,7 +292,7 @@ pub fn create_template_group_access_control_entry(req: CreateTemplateGroupAccess
     w.field("AccessRights", req.access_rights)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TEMPLATE_GROUP_ACCESS_CONTROL_ENTRY, to, move call, move about)? {
@@ -1412,7 +1412,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> ()
     w.field_opt("Definition", req.definition)
     w.field_opt("ReenrollAllCertificateHolders", req.reenroll_all_certificate_holders)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TEMPLATE, to, move call, move about)? {
@@ -1472,7 +1472,7 @@ pub fn update_template_group_access_control_entry(req: UpdateTemplateGroupAccess
     w.field_opt("GroupDisplayName", req.group_display_name)
     w.field_opt("AccessRights", req.access_rights)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TEMPLATE_GROUP_ACCESS_CONTROL_ENTRY, to, move call, move about)? {

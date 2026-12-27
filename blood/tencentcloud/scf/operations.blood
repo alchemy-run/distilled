@@ -80,7 +80,7 @@ pub fn create_alias(req: CreateAliasRequest) -> CreateAliasResponse
     w.field_opt("RoutingConfig", req.routing_config)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1639,7 +1639,7 @@ pub fn put_provisioned_concurrency_config(req: PutProvisionedConcurrencyConfigRe
     w.field_opt("MinCapacity", req.min_capacity)
     w.field_opt("MaxCapacity", req.max_capacity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1794,7 +1794,7 @@ pub fn update_alias(req: UpdateAliasRequest) -> UpdateAliasResponse
     w.field_opt("RoutingConfig", req.routing_config)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

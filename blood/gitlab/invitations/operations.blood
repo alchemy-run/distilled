@@ -48,7 +48,7 @@ pub fn create_group_invitation(req: CreateGroupInvitationRequest) -> APIEntities
     w.field_patch("invite_source", req.invite_source)
     w.field_patch("member_role_id", req.member_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_INVITATION, to, move call, move about)? {
@@ -96,7 +96,7 @@ pub fn create_project_invitation(req: CreateProjectInvitationRequest) -> APIEnti
     w.field_patch("invite_source", req.invite_source)
     w.field_patch("member_role_id", req.member_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_INVITATION, to, move call, move about)? {
@@ -364,7 +364,7 @@ pub fn put_group_invitation(req: PutGroupInvitationRequest) -> APIEntitiesInvita
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("member_role_id", req.member_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INVITATION, to, move call, move about)? {
@@ -402,7 +402,7 @@ pub fn put_project_invitation(req: PutProjectInvitationRequest) -> APIEntitiesIn
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("member_role_id", req.member_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INVITATION, to, move call, move about)? {

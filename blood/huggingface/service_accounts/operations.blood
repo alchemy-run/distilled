@@ -83,7 +83,7 @@ pub fn create_service_account_token(req: CreateServiceAccountTokenRequest) -> Cr
     w.field_opt("skipNetworkSecurity", req.skip_network_security)
     w.field_opt("canReadGatedRepos", req.can_read_gated_repos)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_ACCOUNT_TOKEN, to, move call, move about)? {
@@ -393,7 +393,7 @@ pub fn update_service_account_token(req: UpdateServiceAccountTokenRequest) -> Up
     w.field_opt("skipNetworkSecurity", req.skip_network_security)
     w.field_opt("canReadGatedRepos", req.can_read_gated_repos)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_ACCOUNT_TOKEN, to, move call, move about)? {

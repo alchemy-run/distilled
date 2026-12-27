@@ -47,7 +47,7 @@ pub fn big_data_pools_create_or_update(req: BigDataPoolsCreateOrUpdateRequest) -
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BIG_DATA_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn create_integration_runtime(req: CreateIntegrationRuntimeRequest) -> Creat
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_INTEGRATION_RUNTIME, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn create_sql_pool(req: CreateSqlPoolRequest) -> CreateSqlPoolResponse
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_POOL, to, move call, move about)? {
@@ -339,7 +339,7 @@ pub fn data_masking_policies_create_or_update(req: DataMaskingPoliciesCreateOrUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATA_MASKING_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn data_masking_rules_create_or_update(req: DataMaskingRulesCreateOrUpdateRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATA_MASKING_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1289,7 +1289,7 @@ pub fn extended_sql_pool_blob_auditing_policies_create_or_update(req: ExtendedSq
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EXTENDED_SQL_POOL_BLOB_AUDITING_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6587,7 +6587,7 @@ pub fn regenerate_integration_runtime_auth_key(req: RegenerateIntegrationRuntime
     w.begin_object()
     w.field_opt("keyName", req.key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_INTEGRATION_RUNTIME_AUTH_KEY, to, move call, move about)? {
@@ -6708,7 +6708,7 @@ pub fn sql_pool_blob_auditing_policies_create_or_update(req: SqlPoolBlobAuditing
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_BLOB_AUDITING_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6752,7 +6752,7 @@ pub fn sql_pool_geo_backup_policies_create_or_update(req: SqlPoolGeoBackupPolici
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_GEO_BACKUP_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6796,7 +6796,7 @@ pub fn sql_pool_maintenance_windows_create_or_update(req: SqlPoolMaintenanceWind
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_MAINTENANCE_WINDOWS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6841,7 +6841,7 @@ pub fn sql_pool_security_alert_policies_create_or_update(req: SqlPoolSecurityAle
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_SECURITY_ALERT_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6891,7 +6891,7 @@ pub fn sql_pool_sensitivity_labels_create_or_update(req: SqlPoolSensitivityLabel
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_SENSITIVITY_LABELS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6936,7 +6936,7 @@ pub fn sql_pool_transparent_data_encryptions_create_or_update(req: SqlPoolTransp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_TRANSPARENT_DATA_ENCRYPTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7160,7 +7160,7 @@ pub fn sql_pool_workload_group_create_or_update(req: SqlPoolWorkloadGroupCreateO
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_POOL_WORKLOAD_GROUP_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7355,7 +7355,7 @@ pub fn update_integration_runtime(req: UpdateIntegrationRuntimeRequest) -> Updat
     w.field_opt("autoUpdate", req.auto_update)
     w.field_opt("updateDelayOffset", req.update_delay_offset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEGRATION_RUNTIME, to, move call, move about)? {
@@ -7481,7 +7481,7 @@ pub fn update_sql_pool(req: UpdateSqlPoolRequest) -> UpdateSqlPoolResponse
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_POOL, to, move call, move about)? {
@@ -7523,7 +7523,7 @@ pub fn update_sql_pool_recommended_sensitivity_label(req: UpdateSqlPoolRecommend
     w.begin_object()
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_POOL_RECOMMENDED_SENSITIVITY_LABEL, to, move call, move about)? {
@@ -7565,7 +7565,7 @@ pub fn update_sql_pool_sensitivity_label(req: UpdateSqlPoolSensitivityLabelReque
     w.begin_object()
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_POOL_SENSITIVITY_LABEL, to, move call, move about)? {
@@ -7606,7 +7606,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE, to, move call, move about)? {
@@ -7728,7 +7728,7 @@ pub fn workspace_managed_identity_sql_control_settings_create_or_update(req: Wor
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACE_MANAGED_IDENTITY_SQL_CONTROL_SETTINGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7771,7 +7771,7 @@ pub fn workspace_managed_sql_server_blob_auditing_policies_create_or_update(req:
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACE_MANAGED_SQL_SERVER_BLOB_AUDITING_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7814,7 +7814,7 @@ pub fn workspace_managed_sql_server_encryption_protector_create_or_update(req: W
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACE_MANAGED_SQL_SERVER_ENCRYPTION_PROTECTOR_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7895,7 +7895,7 @@ pub fn workspace_managed_sql_server_extended_blob_auditing_policies_create_or_up
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACE_MANAGED_SQL_SERVER_EXTENDED_BLOB_AUDITING_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7938,7 +7938,7 @@ pub fn workspace_managed_sql_server_security_alert_policy_create_or_update(req: 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACE_MANAGED_SQL_SERVER_SECURITY_ALERT_POLICY_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8023,7 +8023,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACES_CREATE_OR_UPDATE, to, move call, move about)? {

@@ -52,7 +52,7 @@ pub fn attach_configuration(req: AttachConfigurationRequest) -> ()
     w.field("scope", req.r#scope)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_CONFIGURATION, to, move call, move about)? {
@@ -96,7 +96,7 @@ pub fn attach_enterprise_configuration(req: AttachEnterpriseConfigurationRequest
     w.begin_object()
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_ENTERPRISE_CONFIGURATION, to, move call, move about)? {
@@ -161,7 +161,7 @@ pub fn create_configuration(req: CreateConfigurationRequest) -> CodeSecurityConf
     w.field_opt("private_vulnerability_reporting", req.private_vulnerability_reporting)
     w.field_opt("enforcement", req.enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIGURATION, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn create_configuration_for_enterprise(req: CreateConfigurationForEnterprise
     w.field_opt("private_vulnerability_reporting", req.private_vulnerability_reporting)
     w.field_opt("enforcement", req.enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIGURATION_FOR_ENTERPRISE, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn set_configuration_as_default(req: SetConfigurationAsDefaultRequest) -> Se
     w.begin_object()
     w.field_opt("default_for_new_repos", req.default_for_new_repos)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_CONFIGURATION_AS_DEFAULT, to, move call, move about)? {
@@ -776,7 +776,7 @@ pub fn set_configuration_as_default_for_enterprise(req: SetConfigurationAsDefaul
     w.begin_object()
     w.field_opt("default_for_new_repos", req.default_for_new_repos)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_CONFIGURATION_AS_DEFAULT_FOR_ENTERPRISE, to, move call, move about)? {
@@ -843,7 +843,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> CodeSecurityConf
     w.field_opt("private_vulnerability_reporting", req.private_vulnerability_reporting)
     w.field_opt("enforcement", req.enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION, to, move call, move about)? {
@@ -907,7 +907,7 @@ pub fn update_enterprise_configuration(req: UpdateEnterpriseConfigurationRequest
     w.field_opt("private_vulnerability_reporting", req.private_vulnerability_reporting)
     w.field_opt("enforcement", req.enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENTERPRISE_CONFIGURATION, to, move call, move about)? {

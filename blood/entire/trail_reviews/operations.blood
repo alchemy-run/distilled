@@ -57,7 +57,7 @@ pub fn create_change_review_comments(req: CreateChangeReviewCommentsRequest) -> 
     w.field_patch("conclusion", req.conclusion)
     w.field_patch("summary", req.summary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -104,7 +104,7 @@ pub fn create_review_comments_by_slug(req: CreateReviewCommentsBySlugRequest) ->
     w.field_patch("conclusion", req.conclusion)
     w.field_patch("summary", req.summary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -987,7 +987,7 @@ pub fn update_change_review_comment(req: UpdateChangeReviewCommentRequest) -> Re
     w.field_opt("status", req.status)
     w.field_patch("status_reason", req.status_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHANGE_REVIEW_COMMENT, to, move call, move about)? {
@@ -1035,7 +1035,7 @@ pub fn update_review_comment_by_slug(req: UpdateReviewCommentBySlugRequest) -> R
     w.field_opt("status", req.status)
     w.field_patch("status_reason", req.status_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REVIEW_COMMENT_BY_SLUG, to, move call, move about)? {

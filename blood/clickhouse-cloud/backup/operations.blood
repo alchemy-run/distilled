@@ -137,7 +137,7 @@ pub fn update_backup_configuration(req: UpdateBackupConfigurationRequest) -> Bac
     w.field_patch("backupRetentionPeriodInHours", req.backup_retention_period_in_hours)
     w.field_patch("backupStartTime", req.backup_start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKUP_CONFIGURATION, to, move call, move about)? {

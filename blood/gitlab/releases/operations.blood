@@ -55,7 +55,7 @@ pub fn create_project_release(req: CreateProjectReleaseRequest) -> APIEntitiesRe
     w.field_patch("released_at", req.released_at)
     w.field_patch("legacy_catalog_publish", req.legacy_catalog_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_RELEASE, to, move call, move about)? {
@@ -96,7 +96,7 @@ pub fn create_project_release_assets_link(req: CreateProjectReleaseAssetsLinkReq
     w.field_patch("filepath", req.filepath)
     w.field_patch("link_type", req.link_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_RELEASE_ASSETS_LINK, to, move call, move about)? {
@@ -710,7 +710,7 @@ pub fn put_project_release_assets_link(req: PutProjectReleaseAssetsLinkRequest) 
     w.field_patch("filepath", req.filepath)
     w.field_patch("link_type", req.link_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_RELEASE_ASSETS_LINK, to, move call, move about)? {

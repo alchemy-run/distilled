@@ -80,7 +80,7 @@ pub fn create_abuse_report(req: CreateAbuseReportRequest) -> Option<str>
     w.field_opt("reg_who_request", req.reg_who_request)
     w.field_opt("ncsei_subject_representation", req.ncsei_subject_representation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_ABUSE_REPORT, to, move call, move about)? {
@@ -535,7 +535,7 @@ pub fn review_mitigation(req: ReviewMitigationRequest) -> Option<Vec<MitigationL
     w.field_opt("explanation", req.explanation)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVIEW_MITIGATION, to, move call, move about)? {

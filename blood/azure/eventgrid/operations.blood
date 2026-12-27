@@ -160,7 +160,7 @@ pub fn channels_create_or_update(req: ChannelsCreateOrUpdateRequest) -> Channels
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CHANNELS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1360,7 +1360,7 @@ pub fn domains_create_or_update(req: DomainsCreateOrUpdateRequest) -> DomainsCre
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DOMAINS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6574,7 +6574,7 @@ pub fn namespace_topics_create_or_update(req: NamespaceTopicsCreateOrUpdateReque
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACE_TOPICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6615,7 +6615,7 @@ pub fn partner_configurations_create_or_update(req: PartnerConfigurationsCreateO
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PARTNER_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6698,7 +6698,7 @@ pub fn partner_namespaces_create_or_update(req: PartnerNamespacesCreateOrUpdateR
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PARTNER_NAMESPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6825,7 +6825,7 @@ pub fn partner_topics_create_or_update(req: PartnerTopicsCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PARTNER_TOPICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6867,7 +6867,7 @@ pub fn permission_bindings_create_or_update(req: PermissionBindingsCreateOrUpdat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PERMISSION_BINDINGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7175,7 +7175,7 @@ pub fn system_topics_create_or_update(req: SystemTopicsCreateOrUpdateRequest) ->
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SYSTEM_TOPICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7259,7 +7259,7 @@ pub fn topics_create_or_update(req: TopicsCreateOrUpdateRequest) -> TopicsCreate
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TOPICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7341,7 +7341,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> ()
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHANNEL, to, move call, move about)? {
@@ -7382,7 +7382,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> ()
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {
@@ -7758,7 +7758,7 @@ pub fn update_partner_namespace(req: UpdatePartnerNamespaceRequest) -> ()
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTNER_NAMESPACE, to, move call, move about)? {
@@ -7837,7 +7837,7 @@ pub fn update_partner_topic(req: UpdatePartnerTopicRequest) -> ()
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTNER_TOPIC, to, move call, move about)? {
@@ -7932,7 +7932,7 @@ pub fn update_private_endpoint_connection(req: UpdatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -7972,7 +7972,7 @@ pub fn update_system_topic(req: UpdateSystemTopicRequest) -> UpdateSystemTopicRe
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SYSTEM_TOPIC, to, move call, move about)? {
@@ -8063,7 +8063,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> ()
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOPIC, to, move call, move about)? {

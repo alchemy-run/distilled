@@ -73,7 +73,7 @@ pub fn list_compatible_images(req: ListCompatibleImagesRequest) -> ListCompatibl
     w.field_opt("pageSize", req.page_size)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_COMPATIBLE_IMAGES, to, move call, move about)? {

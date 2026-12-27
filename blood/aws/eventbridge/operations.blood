@@ -131,7 +131,7 @@ pub fn create_api_destination(req: CreateApiDestinationRequest) -> CreateApiDest
     w.field("HttpMethod", req.http_method)
     w.field_opt("InvocationRateLimitPerSecond", req.invocation_rate_limit_per_second)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_API_DESTINATION, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
     w.field_opt("InvocationConnectivityParameters", req.invocation_connectivity_parameters)
     w.field_opt("KmsKeyIdentifier", req.kms_key_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTION, to, move call, move about)? {
@@ -292,7 +292,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     w.field("EventBuses", req.event_buses)
     w.field_opt("RoleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENDPOINT, to, move call, move about)? {
@@ -344,7 +344,7 @@ pub fn create_event_bus(req: CreateEventBusRequest) -> CreateEventBusResponse
     w.field_opt("LogConfig", req.log_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EVENT_BUS, to, move call, move about)? {
@@ -1329,7 +1329,7 @@ pub fn list_archives(req: ListArchivesRequest) -> ListArchivesResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ARCHIVES, to, move call, move about)? {
@@ -1368,7 +1368,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> ListConnectionsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONNECTIONS, to, move call, move about)? {
@@ -1612,7 +1612,7 @@ pub fn list_replays(req: ListReplaysRequest) -> ListReplaysResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPLAYS, to, move call, move about)? {
@@ -2040,7 +2040,7 @@ pub fn put_rule(req: PutRuleRequest) -> PutRuleResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("EventBusName", req.event_bus_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_RULE, to, move call, move about)? {
@@ -2147,7 +2147,7 @@ pub fn put_targets(req: PutTargetsRequest) -> PutTargetsResponse
     w.field_opt("EventBusName", req.event_bus_name)
     w.field("Targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_TARGETS, to, move call, move about)? {
@@ -2488,7 +2488,7 @@ pub fn update_api_destination(req: UpdateApiDestinationRequest) -> UpdateApiDest
     w.field_opt("HttpMethod", req.http_method)
     w.field_opt("InvocationRateLimitPerSecond", req.invocation_rate_limit_per_second)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_API_DESTINATION, to, move call, move about)? {
@@ -2583,7 +2583,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     w.field_opt("InvocationConnectivityParameters", req.invocation_connectivity_parameters)
     w.field_opt("KmsKeyIdentifier", req.kms_key_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTION, to, move call, move about)? {
@@ -2634,7 +2634,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     w.field_opt("EventBuses", req.event_buses)
     w.field_opt("RoleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENDPOINT, to, move call, move about)? {
@@ -2679,7 +2679,7 @@ pub fn update_event_bus(req: UpdateEventBusRequest) -> UpdateEventBusResponse
     w.field_opt("DeadLetterConfig", req.dead_letter_config)
     w.field_opt("LogConfig", req.log_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_BUS, to, move call, move about)? {

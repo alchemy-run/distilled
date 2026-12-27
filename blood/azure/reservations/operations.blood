@@ -637,7 +637,7 @@ pub fn post_calculate_exchange(req: PostCalculateExchangeRequest) -> CalculateEx
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CALCULATE_EXCHANGE, to, move call, move about)? {
@@ -838,7 +838,7 @@ pub fn reservation_order_calculate(req: ReservationOrderCalculateRequest) -> Cal
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESERVATION_ORDER_CALCULATE, to, move call, move about)? {
@@ -921,7 +921,7 @@ pub fn reservation_order_purchase(req: ReservationOrderPurchaseRequest) -> Reser
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RESERVATION_ORDER_PURCHASE, to, move call, move about)? {
@@ -1036,7 +1036,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> UpdateReservationRes
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESERVATION, to, move call, move about)? {

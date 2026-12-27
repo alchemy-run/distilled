@@ -44,7 +44,7 @@ pub fn create_primary_ip(req: CreatePrimaryIpRequest) -> CreatePrimaryIpResponse
     w.field_patch("assignee_id", req.assignee_id)
     w.field_opt("auto_delete", req.auto_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIMARY_IP, to, move call, move about)? {

@@ -423,7 +423,7 @@ pub fn create_project(req: CreateProjectInput) -> CreateProjectOutput
     w.field_opt("concurrentBuildLimit", req.concurrent_build_limit)
     w.field_opt("autoRetryLimit", req.auto_retry_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -465,7 +465,7 @@ pub fn create_report_group(req: CreateReportGroupInput) -> CreateReportGroupOutp
     w.field("exportConfig", req.export_config)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REPORT_GROUP, to, move call, move about)? {
@@ -520,7 +520,7 @@ pub fn create_webhook(req: CreateWebhookInput) -> CreateWebhookOutput
     w.field_opt("scopeConfiguration", req.scope_configuration)
     w.field_opt("pullRequestBuildPolicy", req.pull_request_build_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -999,7 +999,7 @@ pub fn get_report_group_trend(req: GetReportGroupTrendInput) -> GetReportGroupTr
     w.field_opt("numOfReports", req.num_of_reports)
     w.field("trendField", req.trend_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_REPORT_GROUP_TREND, to, move call, move about)? {
@@ -1080,7 +1080,7 @@ pub fn import_source_credentials(req: ImportSourceCredentialsInput) -> ImportSou
     w.field("authType", req.auth_type)
     w.field_opt("shouldOverwrite", req.should_overwrite)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_SOURCE_CREDENTIALS, to, move call, move about)? {
@@ -1157,7 +1157,7 @@ pub fn list_build_batches(req: ListBuildBatchesInput) -> ListBuildBatchesOutput
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILD_BATCHES, to, move call, move about)? {
@@ -1231,7 +1231,7 @@ pub fn list_build_batches_for_project(req: ListBuildBatchesForProjectInput) -> L
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILD_BATCHES_FOR_PROJECT, to, move call, move about)? {
@@ -1302,7 +1302,7 @@ pub fn list_builds(req: ListBuildsInput) -> ListBuildsOutput
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILDS, to, move call, move about)? {
@@ -1375,7 +1375,7 @@ pub fn list_builds_for_project(req: ListBuildsForProjectInput) -> ListBuildsForP
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILDS_FOR_PROJECT, to, move call, move about)? {
@@ -1449,7 +1449,7 @@ pub fn list_command_executions_for_sandbox(req: ListCommandExecutionsForSandboxI
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMMAND_EXECUTIONS_FOR_SANDBOX, to, move call, move about)? {
@@ -1547,7 +1547,7 @@ pub fn list_fleets(req: ListFleetsInput) -> ListFleetsOutput
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("sortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FLEETS, to, move call, move about)? {
@@ -1601,7 +1601,7 @@ pub fn list_projects(req: ListProjectsInput) -> ListProjectsOutput
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROJECTS, to, move call, move about)? {
@@ -1673,7 +1673,7 @@ pub fn list_report_groups(req: ListReportGroupsInput) -> ListReportGroupsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPORT_GROUPS, to, move call, move about)? {
@@ -1745,7 +1745,7 @@ pub fn list_reports(req: ListReportsInput) -> ListReportsOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPORTS, to, move call, move about)? {
@@ -1819,7 +1819,7 @@ pub fn list_reports_for_report_group(req: ListReportsForReportGroupInput) -> Lis
     w.field_opt("maxResults", req.max_results)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPORTS_FOR_REPORT_GROUP, to, move call, move about)? {
@@ -1891,7 +1891,7 @@ pub fn list_sandboxes(req: ListSandboxesInput) -> ListSandboxesOutput
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SANDBOXES, to, move call, move about)? {
@@ -1964,7 +1964,7 @@ pub fn list_sandboxes_for_project(req: ListSandboxesForProjectInput) -> ListSand
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SANDBOXES_FOR_PROJECT, to, move call, move about)? {
@@ -2038,7 +2038,7 @@ pub fn list_shared_projects(req: ListSharedProjectsInput) -> ListSharedProjectsO
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SHARED_PROJECTS, to, move call, move about)? {
@@ -2111,7 +2111,7 @@ pub fn list_shared_report_groups(req: ListSharedReportGroupsInput) -> ListShared
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SHARED_REPORT_GROUPS, to, move call, move about)? {
@@ -2292,7 +2292,7 @@ pub fn retry_build_batch(req: RetryBuildBatchInput) -> RetryBuildBatchOutput
     w.field_opt("idempotencyToken", req.idempotency_token)
     w.field_opt("retryType", req.retry_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RETRY_BUILD_BATCH, to, move call, move about)? {
@@ -2367,7 +2367,7 @@ pub fn start_build(req: StartBuildInput) -> StartBuildOutput
     w.field_opt("autoRetryLimitOverride", req.auto_retry_limit_override)
     w.field_opt("hostKernelOverride", req.host_kernel_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_BUILD, to, move call, move about)? {
@@ -2435,7 +2435,7 @@ pub fn start_build_batch(req: StartBuildBatchInput) -> StartBuildBatchOutput
     w.field_opt("buildBatchConfigOverride", req.build_batch_config_override)
     w.field_opt("debugSessionEnabled", req.debug_session_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_BUILD_BATCH, to, move call, move about)? {
@@ -2474,7 +2474,7 @@ pub fn start_command_execution(req: StartCommandExecutionInput) -> StartCommandE
     w.field("command", req.command)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_COMMAND_EXECUTION, to, move call, move about)? {
@@ -2770,7 +2770,7 @@ pub fn update_project(req: UpdateProjectInput) -> UpdateProjectOutput
     w.field_opt("concurrentBuildLimit", req.concurrent_build_limit)
     w.field_opt("autoRetryLimit", req.auto_retry_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -2828,7 +2828,7 @@ pub fn update_project_visibility(req: UpdateProjectVisibilityInput) -> UpdatePro
     w.field("projectVisibility", req.project_visibility)
     w.field_opt("resourceAccessRole", req.resource_access_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROJECT_VISIBILITY, to, move call, move about)? {
@@ -2867,7 +2867,7 @@ pub fn update_report_group(req: UpdateReportGroupInput) -> UpdateReportGroupOutp
     w.field_opt("exportConfig", req.export_config)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REPORT_GROUP, to, move call, move about)? {
@@ -2911,7 +2911,7 @@ pub fn update_webhook(req: UpdateWebhookInput) -> UpdateWebhookOutput
     w.field_opt("buildType", req.build_type)
     w.field_opt("pullRequestBuildPolicy", req.pull_request_build_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

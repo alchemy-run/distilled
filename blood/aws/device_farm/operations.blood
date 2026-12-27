@@ -41,7 +41,7 @@ pub fn create_device_pool(req: CreateDevicePoolRequest) -> CreateDevicePoolResul
     w.field("rules", req.rules)
     w.field_opt("maxDevices", req.max_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DEVICE_POOL, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn create_network_profile(req: CreateNetworkProfileRequest) -> CreateNetwork
     w.field_opt("uplinkLossPercent", req.uplink_loss_percent)
     w.field_opt("downlinkLossPercent", req.downlink_loss_percent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NETWORK_PROFILE, to, move call, move about)? {
@@ -233,7 +233,7 @@ pub fn create_remote_access_session(req: CreateRemoteAccessSessionRequest) -> Cr
     w.field_opt("interactionMode", req.interaction_mode)
     w.field_opt("skipAppResign", req.skip_app_resign)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REMOTE_ACCESS_SESSION, to, move call, move about)? {
@@ -360,7 +360,7 @@ pub fn create_upload(req: CreateUploadRequest) -> CreateUploadResult
     w.field("type", req.r#type)
     w.field_opt("contentType", req.content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_UPLOAD, to, move call, move about)? {
@@ -1627,7 +1627,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> ListArtifactsResult
     w.field("type", req.r#type)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ARTIFACTS, to, move call, move about)? {
@@ -1747,7 +1747,7 @@ pub fn list_device_pools(req: ListDevicePoolsRequest) -> ListDevicePoolsResult
     w.field_opt("type", req.r#type)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEVICE_POOLS, to, move call, move about)? {
@@ -1824,7 +1824,7 @@ pub fn list_devices(req: ListDevicesRequest) -> ListDevicesResult
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEVICES, to, move call, move about)? {
@@ -2019,7 +2019,7 @@ pub fn list_network_profiles(req: ListNetworkProfilesRequest) -> ListNetworkProf
     w.field_opt("type", req.r#type)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_NETWORK_PROFILES, to, move call, move about)? {
@@ -2768,7 +2768,7 @@ pub fn list_test_grid_session_artifacts(req: ListTestGridSessionArtifactsRequest
     w.field_opt("maxResult", req.max_result)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TEST_GRID_SESSION_ARTIFACTS, to, move call, move about)? {
@@ -3026,7 +3026,7 @@ pub fn list_uploads(req: ListUploadsRequest) -> ListUploadsResult
     w.field_opt("type", req.r#type)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_UPLOADS, to, move call, move about)? {
@@ -3553,7 +3553,7 @@ pub fn update_device_pool(req: UpdateDevicePoolRequest) -> UpdateDevicePoolResul
     w.field_opt("maxDevices", req.max_devices)
     w.field_opt("clearMaxDevices", req.clear_max_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DEVICE_POOL, to, move call, move about)? {
@@ -3651,7 +3651,7 @@ pub fn update_network_profile(req: UpdateNetworkProfileRequest) -> UpdateNetwork
     w.field_opt("uplinkLossPercent", req.uplink_loss_percent)
     w.field_opt("downlinkLossPercent", req.downlink_loss_percent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NETWORK_PROFILE, to, move call, move about)? {

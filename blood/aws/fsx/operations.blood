@@ -232,7 +232,7 @@ pub fn copy_snapshot_and_update_volume(req: CopySnapshotAndUpdateVolumeRequest) 
     w.field_opt("CopyStrategy", req.copy_strategy)
     w.field_opt("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(COPY_SNAPSHOT_AND_UPDATE_VOLUME, to, move call, move about)? {
@@ -300,7 +300,7 @@ pub fn create_and_attach_s3_access_point(req: CreateAndAttachS3AccessPointReques
     w.field_opt("OntapConfiguration", req.ontap_configuration)
     w.field_opt("S3AccessPoint", req.s3_access_point)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AND_ATTACH_S3_ACCESS_POINT, to, move call, move about)? {
@@ -442,7 +442,7 @@ pub fn create_cluster_peer(req: CreateClusterPeerRequest) -> CreateClusterPeerRe
     w.field_opt("AllowedSvmIds", req.allowed_svm_ids)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER_PEER, to, move call, move about)? {
@@ -506,7 +506,7 @@ pub fn create_data_repository_association(req: CreateDataRepositoryAssociationRe
     w.field_str("ClientRequestToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_REPOSITORY_ASSOCIATION, to, move call, move about)? {
@@ -574,7 +574,7 @@ pub fn create_data_repository_task(req: CreateDataRepositoryTaskRequest) -> Crea
     w.field_opt("CapacityToRelease", req.capacity_to_release)
     w.field_opt("ReleaseConfiguration", req.release_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_REPOSITORY_TASK, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn create_file_cache(req: CreateFileCacheRequest) -> CreateFileCacheResponse
     w.field_opt("LustreConfiguration", req.lustre_configuration)
     w.field_opt("DataRepositoryAssociations", req.data_repository_associations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FILE_CACHE, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn create_file_system(req: CreateFileSystemRequest) -> CreateFileSystemRespo
     w.field_opt("OpenZFSConfiguration", req.open_zfs_configuration)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FILE_SYSTEM, to, move call, move about)? {
@@ -818,7 +818,7 @@ pub fn create_file_system_from_backup(req: CreateFileSystemFromBackupRequest) ->
     w.field_opt("StorageCapacity", req.storage_capacity)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FILE_SYSTEM_FROM_BACKUP, to, move call, move about)? {
@@ -882,7 +882,7 @@ pub fn create_snapmirror_policy(req: CreateSnapmirrorPolicyRequest) -> CreateSna
     w.field_opt("ThrottleInKbps", req.throttle_in_kbps)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SNAPMIRROR_POLICY, to, move call, move about)? {
@@ -1062,7 +1062,7 @@ pub fn create_snapshot_policy(req: CreateSnapshotPolicyRequest) -> CreateSnapsho
     w.field("Schedules", req.schedules)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SNAPSHOT_POLICY, to, move call, move about)? {
@@ -1115,7 +1115,7 @@ pub fn create_storage_virtual_machine(req: CreateStorageVirtualMachineRequest) -
     w.field_opt("Tags", req.tags)
     w.field_opt("RootVolumeSecurityStyle", req.root_volume_security_style)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STORAGE_VIRTUAL_MACHINE, to, move call, move about)? {
@@ -1172,7 +1172,7 @@ pub fn create_storage_virtual_machine_peer(req: CreateStorageVirtualMachinePeerR
     w.field_opt("PeerSvmAlias", req.peer_svm_alias)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STORAGE_VIRTUAL_MACHINE_PEER, to, move call, move about)? {
@@ -1226,7 +1226,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> CreateVolumeResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("OpenZFSConfiguration", req.open_zfs_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -1282,7 +1282,7 @@ pub fn create_volume_from_backup(req: CreateVolumeFromBackupRequest) -> CreateVo
     w.field_opt("OntapConfiguration", req.ontap_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOLUME_FROM_BACKUP, to, move call, move about)? {
@@ -1567,7 +1567,7 @@ pub fn delete_file_system(req: DeleteFileSystemRequest) -> DeleteFileSystemRespo
     w.field_opt("LustreConfiguration", req.lustre_configuration)
     w.field_opt("OpenZFSConfiguration", req.open_zfs_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_FILE_SYSTEM, to, move call, move about)? {
@@ -1877,7 +1877,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> DeleteVolumeResponse
     w.field_opt("OntapConfiguration", req.ontap_configuration)
     w.field_opt("OpenZFSConfiguration", req.open_zfs_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_VOLUME, to, move call, move about)? {
@@ -1939,7 +1939,7 @@ pub fn describe_backups(req: DescribeBackupsRequest) -> DescribeBackupsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BACKUPS, to, move call, move about)? {
@@ -2007,7 +2007,7 @@ pub fn describe_cluster_peers(req: DescribeClusterPeersRequest) -> DescribeClust
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CLUSTER_PEERS, to, move call, move about)? {
@@ -2102,7 +2102,7 @@ pub fn describe_data_repository_associations(req: DescribeDataRepositoryAssociat
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_DATA_REPOSITORY_ASSOCIATIONS, to, move call, move about)? {
@@ -2172,7 +2172,7 @@ pub fn describe_data_repository_tasks(req: DescribeDataRepositoryTasksRequest) -
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_DATA_REPOSITORY_TASKS, to, move call, move about)? {
@@ -2442,7 +2442,7 @@ pub fn describe_s3_access_point_attachments(req: DescribeS3AccessPointAttachment
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_S3_ACCESS_POINT_ATTACHMENTS, to, move call, move about)? {
@@ -2563,7 +2563,7 @@ pub fn describe_snapmirror_policies(req: DescribeSnapmirrorPoliciesRequest) -> D
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SNAPMIRROR_POLICIES, to, move call, move about)? {
@@ -2648,7 +2648,7 @@ pub fn describe_snapmirror_relationships(req: DescribeSnapmirrorRelationshipsReq
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SNAPMIRROR_RELATIONSHIPS, to, move call, move about)? {
@@ -2732,7 +2732,7 @@ pub fn describe_snapshot_policies(req: DescribeSnapshotPoliciesRequest) -> Descr
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SNAPSHOT_POLICIES, to, move call, move about)? {
@@ -2825,7 +2825,7 @@ pub fn describe_snapshots(req: DescribeSnapshotsRequest) -> DescribeSnapshotsRes
     w.field_opt("NextToken", req.next_token)
     w.field_opt("IncludeShared", req.include_shared)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SNAPSHOTS, to, move call, move about)? {
@@ -2910,7 +2910,7 @@ pub fn describe_storage_virtual_machine_peers(req: DescribeStorageVirtualMachine
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_STORAGE_VIRTUAL_MACHINE_PEERS, to, move call, move about)? {
@@ -2988,7 +2988,7 @@ pub fn describe_storage_virtual_machines(req: DescribeStorageVirtualMachinesRequ
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_STORAGE_VIRTUAL_MACHINES, to, move call, move about)? {
@@ -3064,7 +3064,7 @@ pub fn describe_volumes(req: DescribeVolumesRequest) -> DescribeVolumesResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_VOLUMES, to, move call, move about)? {
@@ -3358,7 +3358,7 @@ pub fn restore_volume_from_snapshot(req: RestoreVolumeFromSnapshotRequest) -> Re
     w.field_str("SnapshotId", req.snapshot_id)
     w.field_opt("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESTORE_VOLUME_FROM_SNAPSHOT, to, move call, move about)? {
@@ -3582,7 +3582,7 @@ pub fn update_data_repository_association(req: UpdateDataRepositoryAssociationRe
     w.field_opt("ImportedFileChunkSize", req.imported_file_chunk_size)
     w.field_opt("S3", req.s3)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_REPOSITORY_ASSOCIATION, to, move call, move about)? {
@@ -3726,7 +3726,7 @@ pub fn update_file_system(req: UpdateFileSystemRequest) -> UpdateFileSystemRespo
     w.field_opt("FileSystemTypeVersion", req.file_system_type_version)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FILE_SYSTEM, to, move call, move about)? {
@@ -3874,7 +3874,7 @@ pub fn update_snapmirror_relationship(req: UpdateSnapmirrorRelationshipRequest) 
     w.field_opt("ThrottleInKbps", req.throttle_in_kbps)
     w.field_opt("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SNAPMIRROR_RELATIONSHIP, to, move call, move about)? {
@@ -4061,7 +4061,7 @@ pub fn update_storage_virtual_machine_peer(req: UpdateStorageVirtualMachinePeerR
     w.field_opt("PeerSvmAlias", req.peer_svm_alias)
     w.field_opt("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STORAGE_VIRTUAL_MACHINE_PEER, to, move call, move about)? {
@@ -4109,7 +4109,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> UpdateVolumeResponse
     w.field_opt("Name", req.name)
     w.field_opt("OpenZFSConfiguration", req.open_zfs_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_VOLUME, to, move call, move about)? {

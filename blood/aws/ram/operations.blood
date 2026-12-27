@@ -251,7 +251,7 @@ pub fn create_permission(req: CreatePermissionRequest) -> CreatePermissionRespon
     w.field_opt("clientToken", req.client_token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PERMISSION, to, move call, move about)? {
@@ -319,7 +319,7 @@ pub fn create_permission_version(req: CreatePermissionVersionRequest) -> CreateP
     w.field_opt("permissionTemplateParameters", req.permission_template_parameters)
     w.field_opt("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PERMISSION_VERSION, to, move call, move about)? {
@@ -959,7 +959,7 @@ pub fn get_resource_share_associations(req: GetResourceShareAssociationsRequest)
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_SHARE_ASSOCIATIONS, to, move call, move about)? {
@@ -1119,7 +1119,7 @@ pub fn get_resource_shares(req: GetResourceSharesRequest) -> GetResourceSharesRe
     w.field_opt("permissionArn", req.permission_arn)
     w.field_opt("permissionVersion", req.permission_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_SHARES, to, move call, move about)? {
@@ -1200,7 +1200,7 @@ pub fn list_pending_invitation_resources(req: ListPendingInvitationResourcesRequ
     w.field_opt("maxResults", req.max_results)
     w.field_opt("resourceRegionScope", req.resource_region_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PENDING_INVITATION_RESOURCES, to, move call, move about)? {
@@ -1283,7 +1283,7 @@ pub fn list_permission_associations(req: ListPermissionAssociationsRequest) -> L
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PERMISSION_ASSOCIATIONS, to, move call, move about)? {
@@ -1356,7 +1356,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     w.field_opt("permissionType", req.permission_type)
     w.field_opt("permissionStatus", req.permission_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PERMISSIONS, to, move call, move about)? {
@@ -1508,7 +1508,7 @@ pub fn list_principals(req: ListPrincipalsRequest) -> ListPrincipalsResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PRINCIPALS, to, move call, move about)? {
@@ -1579,7 +1579,7 @@ pub fn list_replace_permission_associations_work(req: ListReplacePermissionAssoc
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPLACE_PERMISSION_ASSOCIATIONS_WORK, to, move call, move about)? {
@@ -1658,7 +1658,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("resourceRegionScope", req.resource_region_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCES, to, move call, move about)? {
@@ -1799,7 +1799,7 @@ pub fn list_resource_types(req: ListResourceTypesRequest) -> ListResourceTypesRe
     w.field_opt("maxResults", req.max_results)
     w.field_opt("resourceRegionScope", req.resource_region_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_TYPES, to, move call, move about)? {
@@ -1873,7 +1873,7 @@ pub fn list_source_associations(req: ListSourceAssociationsRequest) -> ListSourc
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SOURCE_ASSOCIATIONS, to, move call, move about)? {
@@ -2413,7 +2413,7 @@ pub fn update_permission(req: UpdatePermissionRequest) -> UpdatePermissionRespon
     w.field("status", req.status)
     w.field_opt("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PERMISSION, to, move call, move about)? {

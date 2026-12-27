@@ -41,7 +41,7 @@ pub fn cancel_instance_job(req: CancelInstanceJobRequest) -> CancelInstanceJobRe
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CANCEL_INSTANCE_JOB, to, move call, move about)? {
@@ -81,7 +81,7 @@ pub fn cancel_namespace_instance_job(req: CancelNamespaceInstanceJobRequest) -> 
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CANCEL_NAMESPACE_INSTANCE_JOB, to, move call, move about)? {
@@ -200,7 +200,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_opt("token_id", req.token_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -302,7 +302,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     w.field_str("name", req.name)
     w.field_opt("public_endpoint_params", req.public_endpoint_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_namespace_instance(req: CreateNamespaceInstanceRequest) -> CreateN
     w.field_opt("token_id", req.token_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE_INSTANCE, to, move call, move about)? {
@@ -2300,7 +2300,7 @@ pub fn sync_item(req: SyncItemRequest) -> SyncItemResponse
     w.field("next_action", req.next_action)
     w.field_opt("wait_for_completion", req.wait_for_completion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SYNC_ITEM, to, move call, move about)? {
@@ -2378,7 +2378,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     w.field_patch("system_prompt_rewrite_query", req.system_prompt_rewrite_query)
     w.field_opt("token_id", req.token_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {
@@ -2429,7 +2429,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     w.field_patch("description", req.description)
     w.field_patch("public_endpoint_params", req.public_endpoint_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE, to, move call, move about)? {
@@ -2515,7 +2515,7 @@ pub fn update_namespace_instance(req: UpdateNamespaceInstanceRequest) -> UpdateN
     w.field_patch("system_prompt_rewrite_query", req.system_prompt_rewrite_query)
     w.field_opt("token_id", req.token_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE_INSTANCE, to, move call, move about)? {
@@ -2667,7 +2667,7 @@ pub fn upsert_item(req: UpsertItemRequest) -> UpsertItemResponse
     w.field("next_action", req.next_action)
     w.field_opt("wait_for_completion", req.wait_for_completion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_ITEM, to, move call, move about)? {

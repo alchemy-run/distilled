@@ -42,7 +42,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> CreateCertificateRes
     w.field_opt("private_key", req.private_key)
     w.field_opt("domain_names", req.domain_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CERTIFICATE, to, move call, move about)? {

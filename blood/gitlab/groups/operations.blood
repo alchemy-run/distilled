@@ -336,7 +336,7 @@ pub fn create_group_share(req: CreateGroupShareRequest) -> APIEntitiesGroupDetai
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("member_role_id", req.member_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_SHARE, to, move call, move about)? {

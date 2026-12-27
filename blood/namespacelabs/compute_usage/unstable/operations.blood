@@ -43,7 +43,7 @@ pub fn get_artifact_usage(req: GetArtifactUsageRequest) -> GetArtifactUsageRespo
     w.field_opt("periodEnd", req.period_end)
     w.field_opt("products", req.products)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ARTIFACT_USAGE, to, move call, move about)? {
@@ -139,7 +139,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     w.field_opt("matchGithubProfile", req.match_github_profile)
     w.field_opt("matchGithubRepository", req.match_github_repository)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_USAGE, to, move call, move about)? {
@@ -190,7 +190,7 @@ pub fn get_usage_time_series(req: GetUsageTimeSeriesRequest) -> GetUsageTimeSeri
     w.field_opt("filter", req.filter)
     w.field_opt("breakdownBy", req.breakdown_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_USAGE_TIME_SERIES, to, move call, move about)? {

@@ -913,7 +913,7 @@ pub fn put_group_milestone(req: PutGroupMilestoneRequest) -> APIEntitiesMileston
     w.field_patch("due_date", req.due_date)
     w.field_patch("start_date", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_MILESTONE, to, move call, move about)? {
@@ -954,7 +954,7 @@ pub fn put_project_milestone(req: PutProjectMilestoneRequest) -> APIEntitiesMile
     w.field_patch("due_date", req.due_date)
     w.field_patch("start_date", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_MILESTONE, to, move call, move about)? {

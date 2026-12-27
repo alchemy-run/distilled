@@ -138,7 +138,7 @@ pub fn create_wizard_run(req: CreateWizardRunRequest) -> WizardRun
     w.field_opt("idempotency_key", req.idempotency_key)
     w.field_opt("wizard_version", req.wizard_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WIZARD_RUN, to, move call, move about)? {
@@ -797,7 +797,7 @@ pub fn update_wizard_runs_partial(req: UpdateWizardRunsPartialRequest) -> Wizard
     w.field_opt("status", req.status)
     w.field_patch("error_code", req.error_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WIZARD_RUNS_PARTIAL, to, move call, move about)? {
@@ -841,7 +841,7 @@ pub fn update_wizard_runs_task(req: UpdateWizardRunsTaskRequest) -> ()
     w.begin_object()
     w.field("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WIZARD_RUNS_TASK, to, move call, move about)? {

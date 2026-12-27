@@ -40,7 +40,7 @@ pub fn control_kit_recording(req: ControlKitRecordingRequest) -> ControlKitRecor
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTROL_KIT_RECORDING, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn create_kit_meeting(req: CreateKitMeetingRequest) -> CreateKitMeetingRespo
     w.field_patch("title", req.title)
     w.field_opt("transcribe_on_end", req.transcribe_on_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KIT_MEETING, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn create_kit_preset(req: CreateKitPresetRequest) -> CreateKitPresetResponse
     w.field("permissions", req.permissions)
     w.field("ui", req.ui)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KIT_PRESET, to, move call, move about)? {
@@ -310,7 +310,7 @@ pub fn create_kit_webhook(req: CreateKitWebhookRequest) -> CreateKitWebhookRespo
     w.field_str("name", req.name)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KIT_WEBHOOK, to, move call, move about)? {
@@ -394,7 +394,7 @@ pub fn create_moq_relay_token(req: CreateMoqRelayTokenRequest) -> CreateMoqRelay
     w.field_opt("label", req.label)
     w.field("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MOQ_RELAY_TOKEN, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn edit_kit_meeting(req: EditKitMeetingRequest) -> EditKitMeetingResponse
     w.field_opt("title", req.title)
     w.field_opt("transcribe_on_end", req.transcribe_on_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_KIT_MEETING, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn edit_kit_preset(req: EditKitPresetRequest) -> EditKitPresetResponse
     w.field_opt("permissions", req.permissions)
     w.field_opt("ui", req.ui)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_KIT_PRESET, to, move call, move about)? {
@@ -800,7 +800,7 @@ pub fn edit_kit_webhook(req: EditKitWebhookRequest) -> CreateKitWebhookResponse
     w.field_opt("name", req.name)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_KIT_WEBHOOK, to, move call, move about)? {
@@ -2525,7 +2525,7 @@ pub fn replace_kit_meeting(req: ReplaceKitMeetingRequest) -> ReplaceKitMeetingRe
     w.field_patch("title", req.title)
     w.field_opt("transcribe_on_end", req.transcribe_on_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_KIT_MEETING, to, move call, move about)? {
@@ -2655,7 +2655,7 @@ pub fn replace_kit_webhook(req: ReplaceKitWebhookRequest) -> CreateKitWebhookRes
     w.field_str("name", req.name)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_KIT_WEBHOOK, to, move call, move about)? {
@@ -2791,7 +2791,7 @@ pub fn start_kit_recording(req: StartKitRecordingRequest) -> StartKitRecordingRe
     w.field_opt("url", req.url)
     w.field_opt("video_config", req.video_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_KIT_RECORDING, to, move call, move about)? {
@@ -2833,7 +2833,7 @@ pub fn start_kit_recording_track(req: StartKitRecordingTrackRequest) -> StartKit
     w.field_str("meeting_id", req.meeting_id)
     w.field_opt("user_ids", req.user_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_KIT_RECORDING_TRACK, to, move call, move about)? {

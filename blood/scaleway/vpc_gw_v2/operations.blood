@@ -90,7 +90,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> Gateway
     w.field_patch("bastion_port", req.bastion_port)
     w.field_opt("routing_type", req.routing_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn create_pat_rule(req: CreatePatRuleRequest) -> PatRule
     w.field_opt("private_port", req.private_port)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAT_RULE, to, move call, move about)? {
@@ -1063,7 +1063,7 @@ pub fn set_pat_rules(req: SetPatRulesRequest) -> SetPatRulesResponse
     w.field_opt("gateway_id", req.gateway_id)
     w.field("pat_rules", req.pat_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PAT_RULES, to, move call, move about)? {
@@ -1240,7 +1240,7 @@ pub fn update_pat_rule(req: UpdatePatRuleRequest) -> PatRule
     w.field_patch("private_port", req.private_port)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PAT_RULE, to, move call, move about)? {

@@ -47,7 +47,7 @@ pub fn create_accessor(req: CreateAccessorInput) -> CreateAccessorOutput
     w.field_opt("Tags", req.tags)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESSOR, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn create_network(req: CreateNetworkInput) -> CreateNetworkOutput
     w.field("MemberConfiguration", req.member_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NETWORK, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn create_node(req: CreateNodeInput) -> CreateNodeOutput
     w.field("NodeConfiguration", req.node_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NODE, to, move call, move about)? {

@@ -41,7 +41,7 @@ pub fn create_home_region_control(req: CreateHomeRegionControlRequest) -> Create
     w.field("Target", req.target)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_HOME_REGION_CONTROL, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn describe_home_region_controls(req: DescribeHomeRegionControlsRequest) -> 
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_HOME_REGION_CONTROLS, to, move call, move about)? {

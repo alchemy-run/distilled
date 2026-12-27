@@ -76,7 +76,7 @@ pub fn create_management_token(req: CreateManagementTokenRequest) -> Option<str>
     w.begin_object()
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_MANAGEMENT_TOKEN, to, move call, move about)? {
@@ -118,7 +118,7 @@ pub fn create_tunnel(req: CreateTunnelRequest) -> CreateTunnelResponse
     w.field_str("name", req.name)
     w.field_opt("tunnel_secret", req.tunnel_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TUNNEL, to, move call, move about)? {

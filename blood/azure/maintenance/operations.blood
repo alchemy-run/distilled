@@ -127,7 +127,7 @@ pub fn configuration_assignments_create_or_update(req: ConfigurationAssignmentsC
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -177,7 +177,7 @@ pub fn configuration_assignments_create_or_update_parent(req: ConfigurationAssig
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_ASSIGNMENTS_CREATE_OR_UPDATE_PARENT, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn configuration_assignments_for_resource_group_create_or_update(req: Config
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_ASSIGNMENTS_FOR_RESOURCE_GROUP_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -255,7 +255,7 @@ pub fn configuration_assignments_for_subscriptions_create_or_update(req: Configu
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_ASSIGNMENTS_FOR_SUBSCRIPTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1076,7 +1076,7 @@ pub fn maintenance_configurations_create_or_update(req: MaintenanceConfiguration
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MAINTENANCE_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1116,7 +1116,7 @@ pub fn update_configuration_assignments_for_resource_group(req: UpdateConfigurat
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION_ASSIGNMENTS_FOR_RESOURCE_GROUP, to, move call, move about)? {
@@ -1154,7 +1154,7 @@ pub fn update_configuration_assignments_for_subscription(req: UpdateConfiguratio
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION_ASSIGNMENTS_FOR_SUBSCRIPTION, to, move call, move about)? {
@@ -1195,7 +1195,7 @@ pub fn update_maintenance_configuration(req: UpdateMaintenanceConfigurationReque
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAINTENANCE_CONFIGURATION, to, move call, move about)? {

@@ -111,7 +111,7 @@ pub fn create_projects_locations_annotations(req: CreateProjectsLocationsAnnotat
     w.field_opt("createTime", req.create_time)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ANNOTATIONS, to, move call, move about)? {
@@ -185,7 +185,7 @@ pub fn create_projects_locations_collectors(req: CreateProjectsLocationsCollecto
     w.field_opt("updateTime", req.update_time)
     w.field_opt("guestOsScan", req.guest_os_scan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTORS, to, move call, move about)? {
@@ -726,7 +726,7 @@ pub fn patch_projects_locations_collectors(req: PatchProjectsLocationsCollectors
     w.field_opt("updateTime", req.update_time)
     w.field_opt("guestOsScan", req.guest_os_scan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTORS, to, move call, move about)? {

@@ -342,7 +342,7 @@ pub fn patch_user_settings(req: PatchUserSettingsRequest) -> PatchUserSettingsRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USER_SETTINGS, to, move call, move about)? {
@@ -379,7 +379,7 @@ pub fn patch_user_settings_with_location(req: PatchUserSettingsWithLocationReque
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USER_SETTINGS_WITH_LOCATION, to, move call, move about)? {
@@ -414,7 +414,7 @@ pub fn put_console(req: PutConsoleRequest) -> PutConsoleResponse
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CONSOLE, to, move call, move about)? {
@@ -480,7 +480,7 @@ pub fn put_user_settings(req: PutUserSettingsRequest) -> PutUserSettingsResponse
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_USER_SETTINGS, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn put_user_settings_with_location(req: PutUserSettingsWithLocationRequest) 
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_USER_SETTINGS_WITH_LOCATION, to, move call, move about)? {

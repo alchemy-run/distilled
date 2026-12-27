@@ -54,7 +54,7 @@ pub fn create_custom_access_list(req: CreateCustomAccessListRequest) -> CustomAc
     w.field("content", req.content)
     w.field_patch("checksum", req.checksum)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_ACCESS_LIST, to, move call, move about)? {
@@ -105,7 +105,7 @@ pub fn create_custom_waf_rule(req: CreateCustomWAFRuleRequest) -> CustomWafRule
     w.field_patch("ruleDescription", req.rule_description)
     w.field_opt("ruleConfiguration", req.rule_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_WAF_RULE, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn create_rate_limit(req: CreateRateLimitRequest) -> RateLimitRule
     w.field_patch("ruleDescription", req.rule_description)
     w.field_opt("ruleConfiguration", req.rule_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RATE_LIMIT, to, move call, move about)? {
@@ -204,7 +204,7 @@ pub fn create_shield_zone(req: CreateShieldZoneRequest2) -> CreateShieldZoneResp
     w.field_opt("shieldZone", req.shield_zone)
     w.field("pullZoneId", req.pull_zone_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHIELD_ZONE, to, move call, move about)? {
@@ -247,7 +247,7 @@ pub fn create_shield_zone_under_attack(req: CreateShieldZoneUnderAttackRequest) 
     w.field("pullZoneId", req.pull_zone_id)
     w.field("planType", req.plan_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHIELD_ZONE_UNDER_ATTACK, to, move call, move about)? {
@@ -2084,7 +2084,7 @@ pub fn patch_custom_waf_rule(req: PatchCustomWAFRuleRequest) -> CustomWafRule
     w.field_patch("ruleDescription", req.rule_description)
     w.field_opt("ruleConfiguration", req.rule_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOM_WAF_RULE, to, move call, move about)? {
@@ -2203,7 +2203,7 @@ pub fn set_bot_categorization_action(req: SetBotCategorizationActionRequest) -> 
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BOT_CATEGORIZATION_ACTION, to, move call, move about)? {
@@ -2262,7 +2262,7 @@ pub fn set_bot_category_action(req: SetBotCategoryActionRequest) -> UpdateBotCat
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BOT_CATEGORY_ACTION, to, move call, move about)? {
@@ -2311,7 +2311,7 @@ pub fn update_access_list_configuration(req: UpdateAccessListConfigurationReques
     w.field_patch("isEnabled", req.is_enabled)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_LIST_CONFIGURATION, to, move call, move about)? {
@@ -2361,7 +2361,7 @@ pub fn update_api_guardian_configuration(req: UpdateAPIGuardianConfigurationRequ
     w.field_opt("bodyLimitAction", req.body_limit_action)
     w.field_opt("unmatchedPathAction", req.unmatched_path_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_API_GUARDIAN_CONFIGURATION, to, move call, move about)? {
@@ -2420,7 +2420,7 @@ pub fn update_api_guardian_endpoint(req: UpdateAPIGuardianEndpointRequest) -> Up
     w.field_patch("rateLimitingRequestCount", req.rate_limiting_request_count)
     w.field_opt("rateLimitingTimeframe", req.rate_limiting_timeframe)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_API_GUARDIAN_ENDPOINT, to, move call, move about)? {
@@ -2479,7 +2479,7 @@ pub fn update_bot_detection(req: UpdateBotDetectionRequest) -> UpdateBotDetectio
     w.field_opt("ipAddress", req.ip_address)
     w.field_opt("browserFingerprint", req.browser_fingerprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOT_DETECTION, to, move call, move about)? {
@@ -2574,7 +2574,7 @@ pub fn update_custom_waf_rule(req: UpdateCustomWAFRuleRequest) -> CustomWafRule
     w.field_patch("ruleDescription", req.rule_description)
     w.field_opt("ruleConfiguration", req.rule_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_WAF_RULE, to, move call, move about)? {
@@ -2668,7 +2668,7 @@ pub fn update_rate_limit(req: UpdateRateLimitRequest) -> RateLimitRule
     w.field_patch("ruleDescription", req.rule_description)
     w.field("ruleConfiguration", req.rule_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RATE_LIMIT, to, move call, move about)? {
@@ -2714,7 +2714,7 @@ pub fn update_shield_zone(req: UpdateShieldZoneRequest) -> UpdateShieldZoneRespo
     w.field_opt("shieldZone", req.shield_zone)
     w.field("shieldZoneId", req.shield_zone_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHIELD_ZONE, to, move call, move about)? {
@@ -2764,7 +2764,7 @@ pub fn update_triggered_waf_rule(req: UpdateTriggeredWAFRuleRequest) -> UpdateRe
     w.field_patch("ruleId", req.rule_id)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TRIGGERED_WAF_RULE, to, move call, move about)? {
@@ -2818,7 +2818,7 @@ pub fn update_upload_scanning(req: UpdateUploadScanningRequest) -> UpdateUploadS
     w.field_opt("csamScanningMode", req.csam_scanning_mode)
     w.field_opt("antivirusScanningMode", req.antivirus_scanning_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_UPLOAD_SCANNING, to, move call, move about)? {

@@ -43,7 +43,7 @@ pub fn bulk_create_blocklists(req: BulkCreateBlocklistsRequest) -> BulkCreateBlo
     w.field_opt("type", req.r#type)
     w.field_patch("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_CREATE_BLOCKLISTS, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     w.field_opt("event_types", req.event_types)
     w.field_opt("sns_arn", req.sns_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -1348,7 +1348,7 @@ pub fn update_offer_subscription(req: UpdateOfferSubscriptionRequest) -> OfferSu
     w.field_opt("project_id", req.project_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OFFER_SUBSCRIPTION, to, move call, move about)? {
@@ -1389,7 +1389,7 @@ pub fn update_project_settings(req: UpdateProjectSettingsRequest) -> ProjectSett
     w.begin_object()
     w.field_opt("periodic_report", req.periodic_report)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_SETTINGS, to, move call, move about)? {
@@ -1431,7 +1431,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     w.field_opt("event_types", req.event_types)
     w.field_patch("sns_arn", req.sns_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

@@ -33,7 +33,7 @@ pub fn create_allocation_rule(req: CreateAllocationRuleRequest) -> CreateAllocat
     w.field("RuleList", req.rule_list)
     w.field_opt("Month", req.month)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2640,7 +2640,7 @@ pub fn modify_allocation_rule(req: ModifyAllocationRuleRequest) -> ModifyAllocat
     w.field_opt("RatioDetail", req.ratio_detail)
     w.field_opt("Month", req.month)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

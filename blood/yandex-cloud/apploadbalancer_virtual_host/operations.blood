@@ -44,7 +44,7 @@ pub fn create_virtual_host(req: CreateVirtualHostRequest) -> CreateVirtualHostRe
     w.field_opt("labels", req.labels)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VIRTUAL_HOST, to, move call, move about)? {
@@ -254,7 +254,7 @@ pub fn update_route(req: UpdateRouteRequest) -> UpdateRouteResponse
     w.field_opt("disableSecurityProfile", req.disable_security_profile)
     w.field_opt("clientCertificateForward", req.client_certificate_forward)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ROUTE, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn update_virtual_host(req: UpdateVirtualHostRequest) -> UpdateVirtualHostRe
     w.field_opt("labels", req.labels)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_HOST, to, move call, move about)? {

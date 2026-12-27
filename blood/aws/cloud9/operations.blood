@@ -55,7 +55,7 @@ pub fn create_environment_ec2(req: CreateEnvironmentEC2Request) -> CreateEnviron
     w.field_opt("connectionType", req.connection_type)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT_EC2, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_environment_membership(req: CreateEnvironmentMembershipRequest) ->
     w.field_str("userArn", req.user_arn)
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT_MEMBERSHIP, to, move call, move about)? {
@@ -266,7 +266,7 @@ pub fn describe_environment_memberships(req: DescribeEnvironmentMembershipsReque
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ENVIRONMENT_MEMBERSHIPS, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> ()
     w.field_opt("description", req.description)
     w.field_opt("managedCredentialsAction", req.managed_credentials_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -698,7 +698,7 @@ pub fn update_environment_membership(req: UpdateEnvironmentMembershipRequest) ->
     w.field_str("userArn", req.user_arn)
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENVIRONMENT_MEMBERSHIP, to, move call, move about)? {

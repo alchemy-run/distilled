@@ -89,7 +89,7 @@ pub fn create_b2_c_tenant(req: CreateB2CTenantRequest) -> CreateB2CTenantRespons
     w.field("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_B2_C_TENANT, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn update_b2_c_tenant(req: UpdateB2CTenantRequest) -> B2CTenantResource
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_B2_C_TENANT, to, move call, move about)? {

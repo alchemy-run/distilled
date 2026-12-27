@@ -132,7 +132,7 @@ pub fn analyze_documents_submit_job(req: AnalyzeDocumentsSubmitJobRequest) -> An
     w.field("tasks", req.tasks)
     w.field_opt("defaultLanguage", req.default_language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_DOCUMENTS_SUBMIT_JOB, to, move call, move about)? {

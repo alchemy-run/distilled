@@ -82,7 +82,7 @@ pub fn add_organization_member(req: AddOrganizationMemberRequest) -> AddOrganiza
     w.field_opt("username", req.username)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ORGANIZATION_MEMBER, to, move call, move about)? {
@@ -139,7 +139,7 @@ pub fn create_api_token(req: CreateAPITokenRequest) -> CreateAPITokenResponse
     w.field_opt("group", req.group)
     w.field_opt("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_API_TOKEN, to, move call, move about)? {
@@ -187,7 +187,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponse
     w.field_opt("size_limit", req.size_limit)
     w.field_opt("remote_encryption", req.remote_encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     w.field_str("location", req.location)
     w.field_opt("extensions", req.extensions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -985,7 +985,7 @@ pub fn invite_organization_member_v2(req: InviteOrganizationMemberV2Request) -> 
     w.field_opt("username", req.username)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVITE_ORGANIZATION_MEMBER_V2, to, move call, move about)? {
@@ -2009,7 +2009,7 @@ pub fn update_member_role(req: UpdateMemberRoleRequest) -> UpdateMemberRoleRespo
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMBER_ROLE, to, move call, move about)? {

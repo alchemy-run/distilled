@@ -77,7 +77,7 @@ pub fn bulk_dismiss_matches(req: BulkDismissMatchesRequest) -> Option<BulkDismis
     w.field_opt("match_ids", req.match_ids)
     w.field_opt("matches", req.matches)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_DISMISS_MATCHES, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn create_logo_query(req: CreateLogoQueryRequest) -> CreateLogoQueryResponse
     w.field("similarity_threshold", req.similarity_threshold)
     w.field_str("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGO_QUERY, to, move call, move about)? {
@@ -302,7 +302,7 @@ pub fn create_query(req: CreateQueryRequest) -> ()
     w.field_opt("scan", req.body_scan)
     w.field_opt("tag", req.body_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUERY, to, move call, move about)? {
@@ -870,7 +870,7 @@ pub fn edit_query(req: EditQueryRequest) -> ()
     w.field_opt("string_matches", req.string_matches)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_QUERY, to, move call, move about)? {
@@ -1685,7 +1685,7 @@ pub fn submit_brand_protection(req: SubmitBrandProtectionRequest) -> SubmitBrand
     w.field_opt("score_threshold", req.score_threshold)
     w.field_opt("top_k", req.top_k)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_BRAND_PROTECTION, to, move call, move about)? {

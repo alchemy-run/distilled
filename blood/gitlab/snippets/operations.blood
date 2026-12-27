@@ -44,7 +44,7 @@ pub fn create_project_snippet(req: CreateProjectSnippetRequest) -> APIEntitiesPr
     w.field_opt("content", req.content)
     w.field_patch("file_name", req.file_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_SNIPPET, to, move call, move about)? {
@@ -81,7 +81,7 @@ pub fn create_snippet(req: CreateSnippetRequest) -> APIEntitiesPersonalSnippet
     w.field_opt("content", req.content)
     w.field_patch("file_name", req.file_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNIPPET, to, move call, move about)? {
@@ -764,7 +764,7 @@ pub fn put_project_snippet(req: PutProjectSnippetRequest) -> APIEntitiesProjectS
     w.field_patch("visibility", req.visibility)
     w.field_patch("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SNIPPET, to, move call, move about)? {
@@ -803,7 +803,7 @@ pub fn put_snippet(req: PutSnippetRequest) -> APIEntitiesPersonalSnippet
     w.field_patch("visibility", req.visibility)
     w.field_patch("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SNIPPET, to, move call, move about)? {

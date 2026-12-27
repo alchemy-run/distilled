@@ -180,7 +180,7 @@ pub fn create_credentials_group(req: CreateCredentialsGroupRequest) -> CreateCre
     w.field_str("displayName", req.display_name)
     w.field_opt("trustPolicy", req.trust_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CREDENTIALS_GROUP, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn create_trust_policy(req: CreateTrustPolicyRequest) -> TrustPolicyResponse
     w.begin_object()
     w.field("trustPolicy", req.trust_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRUST_POLICY, to, move call, move about)? {
@@ -981,7 +981,7 @@ pub fn set_default_retention(req: SetDefaultRetentionRequest) -> DefaultRetentio
     w.field("days", req.days)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DEFAULT_RETENTION, to, move call, move about)? {
@@ -1076,7 +1076,7 @@ pub fn update_trust_policy(req: UpdateTrustPolicyRequest) -> TrustPolicyResponse
     w.begin_object()
     w.field("trustPolicy", req.trust_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TRUST_POLICY, to, move call, move about)? {

@@ -49,7 +49,7 @@ pub fn create_parallel_data(req: CreateParallelDataRequest) -> CreateParallelDat
     w.field_str("ClientToken", req.client_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PARALLEL_DATA, to, move call, move about)? {
@@ -258,7 +258,7 @@ pub fn get_terminology(req: GetTerminologyRequest) -> GetTerminologyResponse
     w.field_str("Name", req.name)
     w.field_opt("TerminologyDataFormat", req.terminology_data_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_TERMINOLOGY, to, move call, move about)? {
@@ -312,7 +312,7 @@ pub fn import_terminology(req: ImportTerminologyRequest) -> ImportTerminologyRes
     w.field_opt("EncryptionKey", req.encryption_key)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_TERMINOLOGY, to, move call, move about)? {
@@ -357,7 +357,7 @@ pub fn list_languages(req: ListLanguagesRequest) -> ListLanguagesResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LANGUAGES, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn start_text_translation_job(req: StartTextTranslationJobRequest) -> StartT
     w.field_str("ClientToken", req.client_token)
     w.field_opt("Settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TEXT_TRANSLATION_JOB, to, move call, move about)? {
@@ -796,7 +796,7 @@ pub fn translate_document(req: TranslateDocumentRequest) -> TranslateDocumentRes
     w.field_str("TargetLanguageCode", req.target_language_code)
     w.field_opt("Settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TRANSLATE_DOCUMENT, to, move call, move about)? {
@@ -851,7 +851,7 @@ pub fn translate_text(req: TranslateTextRequest) -> TranslateTextResponse
     w.field_str("TargetLanguageCode", req.target_language_code)
     w.field_opt("Settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TRANSLATE_TEXT, to, move call, move about)? {
@@ -948,7 +948,7 @@ pub fn update_parallel_data(req: UpdateParallelDataRequest) -> UpdateParallelDat
     w.field("ParallelDataConfig", req.parallel_data_config)
     w.field_str("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PARALLEL_DATA, to, move call, move about)? {

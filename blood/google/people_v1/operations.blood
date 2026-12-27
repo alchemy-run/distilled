@@ -45,7 +45,7 @@ pub fn batch_create_contacts_people(req: BatchCreateContactsPeopleRequest) -> Ba
     w.field_opt("contacts", req.contacts)
     w.field_opt("readMask", req.read_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_CONTACTS_PEOPLE, to, move call, move about)? {
@@ -192,7 +192,7 @@ pub fn batch_update_contacts_people(req: BatchUpdateContactsPeopleRequest) -> Ba
     w.field_opt("contacts", req.contacts)
     w.field_opt("readMask", req.read_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_CONTACTS_PEOPLE, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn copy_other_contact_to_my_contacts_group_other_contacts(req: CopyOtherCont
     w.field_opt("sources", req.sources)
     w.field_opt("copyMask", req.copy_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_OTHER_CONTACT_TO_MY_CONTACTS_GROUP_OTHER_CONTACTS, to, move call, move about)? {
@@ -296,7 +296,7 @@ pub fn create_contact_groups(req: CreateContactGroupsRequest) -> ContactGroup
     w.field_opt("readGroupFields", req.read_group_fields)
     w.field_opt("contactGroup", req.contact_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTACT_GROUPS, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn create_contact_people(req: CreateContactPeopleRequest) -> Person
     w.field_opt("clientData", req.client_data)
     w.field_opt("calendarUrls", req.calendar_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTACT_PEOPLE, to, move call, move about)? {
@@ -1281,7 +1281,7 @@ pub fn update_contact_groups(req: UpdateContactGroupsRequest) -> ContactGroup
     w.field_opt("readGroupFields", req.read_group_fields)
     w.field_opt("contactGroup", req.contact_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTACT_GROUPS, to, move call, move about)? {
@@ -1388,7 +1388,7 @@ pub fn update_contact_people(req: UpdateContactPeopleRequest) -> Person
     w.field_opt("clientData", req.client_data)
     w.field_opt("calendarUrls", req.calendar_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTACT_PEOPLE, to, move call, move about)? {
@@ -1441,7 +1441,7 @@ pub fn update_contact_photo_people(req: UpdateContactPhotoPeopleRequest) -> Upda
     w.field_opt("sources", req.sources)
     w.field_opt("photoBytes", req.photo_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTACT_PHOTO_PEOPLE, to, move call, move about)? {

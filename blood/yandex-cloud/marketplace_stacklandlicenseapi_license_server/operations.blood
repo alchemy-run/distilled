@@ -60,7 +60,7 @@ pub fn sync_usage(req: SyncUsageRequest) -> SyncUsageResponse
     w.field_opt("licenseServerId", req.license_server_id)
     w.field_opt("usage", req.usage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SYNC_USAGE, to, move call, move about)? {

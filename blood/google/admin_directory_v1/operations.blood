@@ -163,7 +163,7 @@ pub fn batch_change_status_customer_devices_chromeos(req: BatchChangeStatusCusto
     w.field_opt("deprovisionReason", req.deprovision_reason)
     w.field_opt("changeChromeOsDeviceStatusAction", req.change_chrome_os_device_status_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CHANGE_STATUS_CUSTOMER_DEVICES_CHROMEOS, to, move call, move about)? {
@@ -213,7 +213,7 @@ pub fn batch_create_printers_customers_chrome_printers(req: BatchCreatePrintersC
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PRINTERS_CUSTOMERS_CHROME_PRINTERS, to, move call, move about)? {
@@ -471,7 +471,7 @@ pub fn create_customers_chrome_printers(req: CreateCustomersChromePrintersReques
     w.field_opt("orgUnitId", req.org_unit_id)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_CHROME_PRINTERS, to, move call, move about)? {
@@ -2825,7 +2825,7 @@ pub fn insert_resources_buildings(req: InsertResourcesBuildingsRequest) -> Build
     w.field_opt("address", req.address)
     w.field_opt("buildingName", req.building_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_RESOURCES_BUILDINGS, to, move call, move about)? {
@@ -2889,7 +2889,7 @@ pub fn insert_resources_calendars(req: InsertResourcesCalendarsRequest) -> Calen
     w.field_opt("capacity", req.capacity)
     w.field_opt("featureInstances", req.feature_instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_RESOURCES_CALENDARS, to, move call, move about)? {
@@ -3000,7 +3000,7 @@ pub fn insert_role_assignments(req: InsertRoleAssignmentsRequest) -> RoleAssignm
     w.field_opt("etag", req.etag)
     w.field_opt("assignedTo", req.assigned_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ROLE_ASSIGNMENTS, to, move call, move about)? {
@@ -3109,7 +3109,7 @@ pub fn insert_schemas(req: InsertSchemasRequest) -> AdminSchema
     w.field_opt("schemaId", req.schema_id)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SCHEMAS, to, move call, move about)? {
@@ -3373,7 +3373,7 @@ pub fn issue_command_customer_devices_chromeos(req: IssueCommandCustomerDevicesC
     w.field_opt("payload", req.payload)
     w.field_opt("commandType", req.command_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ISSUE_COMMAND_CUSTOMER_DEVICES_CHROMEOS, to, move call, move about)? {
@@ -4977,7 +4977,7 @@ pub fn patch_chromeosdevices(req: PatchChromeosdevicesRequest) -> ChromeOsDevice
     w.field_opt("screenshotFiles", req.screenshot_files)
     w.field_opt("extendedSupportEnabled", req.extended_support_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CHROMEOSDEVICES, to, move call, move about)? {
@@ -5097,7 +5097,7 @@ pub fn patch_customers_chrome_printers(req: PatchCustomersChromePrintersRequest)
     w.field_opt("orgUnitId", req.org_unit_id)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOMERS_CHROME_PRINTERS, to, move call, move about)? {
@@ -5392,7 +5392,7 @@ pub fn patch_resources_buildings(req: PatchResourcesBuildingsRequest) -> Buildin
     w.field_opt("address", req.address)
     w.field_opt("buildingName", req.building_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_RESOURCES_BUILDINGS, to, move call, move about)? {
@@ -5457,7 +5457,7 @@ pub fn patch_resources_calendars(req: PatchResourcesCalendarsRequest) -> Calenda
     w.field_opt("capacity", req.capacity)
     w.field_opt("featureInstances", req.feature_instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_RESOURCES_CALENDARS, to, move call, move about)? {
@@ -5620,7 +5620,7 @@ pub fn patch_schemas(req: PatchSchemasRequest) -> AdminSchema
     w.field_opt("schemaId", req.schema_id)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SCHEMAS, to, move call, move about)? {
@@ -6137,7 +6137,7 @@ pub fn update_chromeosdevices(req: UpdateChromeosdevicesRequest) -> ChromeOsDevi
     w.field_opt("screenshotFiles", req.screenshot_files)
     w.field_opt("extendedSupportEnabled", req.extended_support_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CHROMEOSDEVICES, to, move call, move about)? {
@@ -6429,7 +6429,7 @@ pub fn update_resources_buildings(req: UpdateResourcesBuildingsRequest) -> Build
     w.field_opt("address", req.address)
     w.field_opt("buildingName", req.building_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RESOURCES_BUILDINGS, to, move call, move about)? {
@@ -6496,7 +6496,7 @@ pub fn update_resources_calendars(req: UpdateResourcesCalendarsRequest) -> Calen
     w.field_opt("capacity", req.capacity)
     w.field_opt("featureInstances", req.feature_instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RESOURCES_CALENDARS, to, move call, move about)? {
@@ -6659,7 +6659,7 @@ pub fn update_schemas(req: UpdateSchemasRequest) -> AdminSchema
     w.field_opt("schemaId", req.schema_id)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEMAS, to, move call, move about)? {

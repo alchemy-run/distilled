@@ -43,7 +43,7 @@ pub fn create_for_commit_comment(req: CreateForCommitCommentRequest) -> Reaction
     w.begin_object()
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_COMMIT_COMMENT, to, move call, move about)? {
@@ -85,7 +85,7 @@ pub fn create_for_issue(req: CreateForIssueRequest) -> Reaction
     w.begin_object()
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_ISSUE, to, move call, move about)? {
@@ -127,7 +127,7 @@ pub fn create_for_issue_comment(req: CreateForIssueCommentRequest) -> Reaction
     w.begin_object()
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_ISSUE_COMMENT, to, move call, move about)? {
@@ -170,7 +170,7 @@ pub fn create_for_pull_request_review_comment(req: CreateForPullRequestReviewCom
     w.begin_object()
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_PULL_REQUEST_REVIEW_COMMENT, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn create_for_release(req: CreateForReleaseRequest) -> Reaction
     w.begin_object()
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_RELEASE, to, move call, move about)? {

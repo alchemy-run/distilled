@@ -51,7 +51,7 @@ pub fn associations_interface_create_or_update(req: AssociationsInterfaceCreateO
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ASSOCIATIONS_INTERFACE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn frontends_interface_create_or_update(req: FrontendsInterfaceCreateOrUpdat
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FRONTENDS_INTERFACE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1111,7 +1111,7 @@ pub fn security_policies_interface_create_or_update(req: SecurityPoliciesInterfa
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SECURITY_POLICIES_INTERFACE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1201,7 +1201,7 @@ pub fn update_associations_interface(req: UpdateAssociationsInterfaceRequest) ->
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSOCIATIONS_INTERFACE, to, move call, move about)? {
@@ -1243,7 +1243,7 @@ pub fn update_frontends_interface(req: UpdateFrontendsInterfaceRequest) -> Updat
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FRONTENDS_INTERFACE, to, move call, move about)? {
@@ -1292,7 +1292,7 @@ pub fn update_private_endpoint_connections_interface(req: UpdatePrivateEndpointC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTIONS_INTERFACE, to, move call, move about)? {
@@ -1334,7 +1334,7 @@ pub fn update_security_policies_interface(req: UpdateSecurityPoliciesInterfaceRe
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_POLICIES_INTERFACE, to, move call, move about)? {

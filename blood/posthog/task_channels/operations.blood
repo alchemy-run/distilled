@@ -43,7 +43,7 @@ pub fn create_task_channel(req: CreateTaskChannelRequest) -> ChannelDTO
     w.field_opt("member_ids", req.member_ids)
     w.field_opt("star", req.star)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK_CHANNEL, to, move call, move about)? {
@@ -84,7 +84,7 @@ pub fn create_task_channels_feed(req: CreateTaskChannelsFeedRequest) -> ChannelF
     w.field_opt("payload", req.payload)
     w.field_opt("created_at", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK_CHANNELS_FEED, to, move call, move about)? {
@@ -241,7 +241,7 @@ pub fn create_task_channels_setup(req: CreateTaskChannelsSetupRequest) -> SpaceS
     w.field_opt("feature", req.feature)
     w.field_patch("repository", req.repository)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK_CHANNELS_SETUP, to, move call, move about)? {
@@ -840,7 +840,7 @@ pub fn update_task_channels_partial(req: UpdateTaskChannelsPartialRequest) -> Ch
     w.field_patch("auto_archive_after_days", req.auto_archive_after_days)
     w.field_opt("channel_type", req.channel_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK_CHANNELS_PARTIAL, to, move call, move about)? {

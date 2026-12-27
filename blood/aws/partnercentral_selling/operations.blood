@@ -170,7 +170,7 @@ pub fn associate_opportunity(req: AssociateOpportunityRequest) -> ()
     w.field("RelatedEntityType", req.related_entity_type)
     w.field_str("RelatedEntityIdentifier", req.related_entity_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_OPPORTUNITY, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn create_customer_account(req: CreateCustomerAccountRequest) -> CreateCusto
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOMER_ACCOUNT, to, move call, move about)? {
@@ -279,7 +279,7 @@ pub fn create_engagement(req: CreateEngagementRequest) -> CreateEngagementRespon
     w.field_opt("Description", req.description)
     w.field_opt("Contexts", req.contexts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENGAGEMENT, to, move call, move about)? {
@@ -333,7 +333,7 @@ pub fn create_engagement_context(req: CreateEngagementContextRequest) -> CreateE
     w.field("Type", req.r#type)
     w.field("Payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENGAGEMENT_CONTEXT, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn create_engagement_invitation(req: CreateEngagementInvitationRequest) -> C
     w.field_str("EngagementIdentifier", req.engagement_identifier)
     w.field("Invitation", req.invitation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENGAGEMENT_INVITATION, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn create_resource_snapshot(req: CreateResourceSnapshotRequest) -> CreateRes
     w.field_str("ResourceSnapshotTemplateIdentifier", req.resource_snapshot_template_identifier)
     w.field_str("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE_SNAPSHOT, to, move call, move about)? {
@@ -566,7 +566,7 @@ pub fn create_resource_snapshot_job(req: CreateResourceSnapshotJobRequest) -> Cr
     w.field_str("ResourceSnapshotTemplateIdentifier", req.resource_snapshot_template_identifier)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE_SNAPSHOT_JOB, to, move call, move about)? {
@@ -715,7 +715,7 @@ pub fn disassociate_opportunity(req: DisassociateOpportunityRequest) -> ()
     w.field("RelatedEntityType", req.related_entity_type)
     w.field_str("RelatedEntityIdentifier", req.related_entity_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_OPPORTUNITY, to, move call, move about)? {
@@ -908,7 +908,7 @@ pub fn get_customer_account_bulk_job_report_url(req: GetCustomerAccountBulkJobRe
     w.field_str("Identifier", req.identifier)
     w.field_opt("ReportType", req.report_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CUSTOMER_ACCOUNT_BULK_JOB_REPORT_URL, to, move call, move about)? {
@@ -1148,7 +1148,7 @@ pub fn get_opportunity_bulk_job_report_url(req: GetOpportunityBulkJobReportUrlRe
     w.field("ReportFormat", req.report_format)
     w.field_opt("ReportType", req.report_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_OPPORTUNITY_BULK_JOB_REPORT_URL, to, move call, move about)? {
@@ -1245,7 +1245,7 @@ pub fn get_resource_snapshot(req: GetResourceSnapshotRequest) -> GetResourceSnap
     w.field_str("ResourceSnapshotTemplateIdentifier", req.resource_snapshot_template_identifier)
     w.field_opt("Revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_SNAPSHOT, to, move call, move about)? {
@@ -1386,7 +1386,7 @@ pub fn list_customer_account_bulk_job_results(req: ListCustomerAccountBulkJobRes
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CUSTOMER_ACCOUNT_BULK_JOB_RESULTS, to, move call, move about)? {
@@ -1468,7 +1468,7 @@ pub fn list_customer_account_bulk_jobs(req: ListCustomerAccountBulkJobsRequest) 
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CUSTOMER_ACCOUNT_BULK_JOBS, to, move call, move about)? {
@@ -1553,7 +1553,7 @@ pub fn list_engagement_by_accepting_invitation_tasks(req: ListEngagementByAccept
     w.field_opt("EngagementInvitationIdentifier", req.engagement_invitation_identifier)
     w.field_opt("TaskIdentifier", req.task_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENGAGEMENT_BY_ACCEPTING_INVITATION_TASKS, to, move call, move about)? {
@@ -1639,7 +1639,7 @@ pub fn list_engagement_from_opportunity_tasks(req: ListEngagementFromOpportunity
     w.field_opt("OpportunityIdentifier", req.opportunity_identifier)
     w.field_opt("EngagementIdentifier", req.engagement_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENGAGEMENT_FROM_OPPORTUNITY_TASKS, to, move call, move about)? {
@@ -1725,7 +1725,7 @@ pub fn list_engagement_groups(req: ListEngagementGroupsRequest) -> ListEngagemen
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENGAGEMENT_GROUPS, to, move call, move about)? {
@@ -1811,7 +1811,7 @@ pub fn list_engagement_invitations(req: ListEngagementInvitationsRequest) -> Lis
     w.field_opt("EngagementIdentifier", req.engagement_identifier)
     w.field_opt("SenderAwsAccountId", req.sender_aws_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENGAGEMENT_INVITATIONS, to, move call, move about)? {
@@ -1980,7 +1980,7 @@ pub fn list_engagement_resource_associations(req: ListEngagementResourceAssociat
     w.field_opt("ResourceIdentifier", req.resource_identifier)
     w.field_opt("CreatedBy", req.created_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENGAGEMENT_RESOURCE_ASSOCIATIONS, to, move call, move about)? {
@@ -2068,7 +2068,7 @@ pub fn list_engagements(req: ListEngagementsRequest) -> ListEngagementsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("EngagementIdentifier", req.engagement_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENGAGEMENTS, to, move call, move about)? {
@@ -2169,7 +2169,7 @@ pub fn list_opportunities(req: ListOpportunitiesRequest) -> ListOpportunitiesRes
     w.field_opt("CreatedDate", req.created_date)
     w.field_opt("TargetCloseDate", req.target_close_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPPORTUNITIES, to, move call, move about)? {
@@ -2253,7 +2253,7 @@ pub fn list_opportunity_bulk_job_results(req: ListOpportunityBulkJobResultsReque
     w.field_str("JobId", req.job_id)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPPORTUNITY_BULK_JOB_RESULTS, to, move call, move about)? {
@@ -2337,7 +2337,7 @@ pub fn list_opportunity_bulk_jobs(req: ListOpportunityBulkJobsRequest) -> ListOp
     w.field_opt("JobId", req.job_id)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPPORTUNITY_BULK_JOBS, to, move call, move about)? {
@@ -2424,7 +2424,7 @@ pub fn list_opportunity_from_engagement_tasks(req: ListOpportunityFromEngagement
     w.field_opt("EngagementIdentifier", req.engagement_identifier)
     w.field_opt("ContextIdentifier", req.context_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPPORTUNITY_FROM_ENGAGEMENT_TASKS, to, move call, move about)? {
@@ -2511,7 +2511,7 @@ pub fn list_prospecting_from_engagement_tasks(req: ListProspectingFromEngagement
     w.field_opt("StartBefore", req.start_before)
     w.field_opt("Sort", req.sort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROSPECTING_FROM_ENGAGEMENT_TASKS, to, move call, move about)? {
@@ -2595,7 +2595,7 @@ pub fn list_resource_snapshot_jobs(req: ListResourceSnapshotJobsRequest) -> List
     w.field_opt("Status", req.status)
     w.field_opt("Sort", req.sort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_SNAPSHOT_JOBS, to, move call, move about)? {
@@ -2685,7 +2685,7 @@ pub fn list_resource_snapshots(req: ListResourceSnapshotsRequest) -> ListResourc
     w.field_opt("ResourceSnapshotTemplateIdentifier", req.resource_snapshot_template_identifier)
     w.field_opt("CreatedBy", req.created_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_SNAPSHOTS, to, move call, move about)? {
@@ -2772,7 +2772,7 @@ pub fn list_solutions(req: ListSolutionsRequest) -> ListSolutionsResponse
     w.field_opt("Category", req.category)
     w.field_opt("AwsMarketplaceSolutionArn", req.aws_marketplace_solution_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SOLUTIONS, to, move call, move about)? {
@@ -3368,7 +3368,7 @@ pub fn start_engagement_from_opportunity_task(req: StartEngagementFromOpportunit
     w.field("AwsSubmission", req.aws_submission)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ENGAGEMENT_FROM_OPPORTUNITY_TASK, to, move call, move about)? {
@@ -3423,7 +3423,7 @@ pub fn start_opportunity_bulk_job(req: StartOpportunityBulkJobRequest) -> StartO
     w.field("FileURI", req.file_uri)
     w.field("FileFormat", req.file_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_OPPORTUNITY_BULK_JOB, to, move call, move about)? {
@@ -3669,7 +3669,7 @@ pub fn submit_opportunity(req: SubmitOpportunityRequest) -> ()
     w.field("InvolvementType", req.involvement_type)
     w.field_opt("Visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SUBMIT_OPPORTUNITY, to, move call, move about)? {
@@ -3816,7 +3816,7 @@ pub fn update_customer_account(req: UpdateCustomerAccountRequest) -> UpdateCusto
     w.field_opt("PartnerAccountIdentifier", req.partner_account_identifier)
     w.field_str("LastModifiedDate", req.last_modified_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CUSTOMER_ACCOUNT, to, move call, move about)? {
@@ -3868,7 +3868,7 @@ pub fn update_engagement_context(req: UpdateEngagementContextRequest) -> UpdateE
     w.field("Type", req.r#type)
     w.field("Payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENGAGEMENT_CONTEXT, to, move call, move about)? {

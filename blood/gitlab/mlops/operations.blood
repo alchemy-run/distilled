@@ -934,7 +934,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_log_metric(req: PostA
     w.field("timestamp", req.timestamp)
     w.field_patch("step", req.step)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_API_V4_PROJECTS_ID_ML_MLFLOW_API20_MLFLOW_RUNS_LOG_METRIC, to, move call, move about)? {
@@ -1086,7 +1086,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_update(req: PostApiV4
     w.field_patch("status", req.status)
     w.field_patch("end_time", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_API_V4_PROJECTS_ID_ML_MLFLOW_API20_MLFLOW_RUNS_UPDATE, to, move call, move about)? {

@@ -122,7 +122,7 @@ pub fn create_anomaly_detector(req: CreateAnomalyDetectorRequest) -> CreateAnoma
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ANOMALY_DETECTOR, to, move call, move about)? {
@@ -1960,7 +1960,7 @@ pub fn put_anomaly_detector(req: PutAnomalyDetectorRequest) -> PutAnomalyDetecto
     w.field_opt("labels", req.labels)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ANOMALY_DETECTOR, to, move call, move about)? {

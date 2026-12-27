@@ -306,7 +306,7 @@ pub fn put_deployment_parameter(req: PutDeploymentParameterRequest) -> PutDeploy
     w.field_opt("expirationDate", req.expiration_date)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_DEPLOYMENT_PARAMETER, to, move call, move about)? {

@@ -354,7 +354,7 @@ pub fn update_user_extensions(req: UpdateUserExtensionsRequest) -> UpdateUserExt
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER_EXTENSIONS, to, move call, move about)? {

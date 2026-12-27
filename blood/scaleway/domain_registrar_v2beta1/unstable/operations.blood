@@ -41,7 +41,7 @@ pub fn buy_domains(req: BuyDomainsRequest) -> OrderResponse
     w.field_patch("technical_contact", req.technical_contact)
     w.field_opt("auto_renew", req.auto_renew)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BUY_DOMAINS, to, move call, move about)? {
@@ -79,7 +79,7 @@ pub fn check_contacts_compatibility(req: CheckContactsCompatibilityRequest) -> C
     w.field_patch("technical_contact_id", req.technical_contact_id)
     w.field_patch("technical_contact", req.technical_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_CONTACTS_COMPATIBILITY, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn create_contact(req: CreateContactRequest) -> Contact
     w.field_opt("extension_nl", req.extension_nl)
     w.field_opt("extension_it", req.extension_it)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTACT, to, move call, move about)? {
@@ -350,7 +350,7 @@ pub fn enable_domain_dnssec(req: EnableDomainDNSSECRequest) -> Domain
     w.begin_object()
     w.field_opt("ds_record", req.ds_record)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_DOMAIN_DNSSEC, to, move call, move about)? {
@@ -1196,7 +1196,7 @@ pub fn trade_domain(req: TradeDomainRequest) -> OrderResponse
     w.field_patch("new_owner_contact_id", req.new_owner_contact_id)
     w.field_patch("new_owner_contact", req.new_owner_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRADE_DOMAIN, to, move call, move about)? {
@@ -1233,7 +1233,7 @@ pub fn transfer_in_domain(req: TransferInDomainRequest) -> OrderResponse
     w.field_patch("technical_contact_id", req.technical_contact_id)
     w.field_patch("technical_contact", req.technical_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_IN_DOMAIN, to, move call, move about)? {
@@ -1316,7 +1316,7 @@ pub fn update_contact(req: UpdateContactRequest) -> Contact
     w.field_patch("state", req.state)
     w.field_opt("questions", req.questions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTACT, to, move call, move about)? {
@@ -1357,7 +1357,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> Domain
     w.field_patch("administrative_contact_id", req.administrative_contact_id)
     w.field_patch("administrative_contact", req.administrative_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {

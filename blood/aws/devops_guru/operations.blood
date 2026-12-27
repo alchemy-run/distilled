@@ -58,7 +58,7 @@ pub fn add_notification_channel(req: AddNotificationChannelRequest) -> AddNotifi
     w.begin_object()
     w.field("Config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ADD_NOTIFICATION_CHANNEL, to, move call, move about)? {
@@ -533,7 +533,7 @@ pub fn describe_organization_resource_collection_health(req: DescribeOrganizatio
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ORGANIZATION_RESOURCE_COLLECTION_HEALTH, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn list_monitored_resources(req: ListMonitoredResourcesRequest) -> ListMonit
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MONITORED_RESOURCES, to, move call, move about)? {
@@ -1351,7 +1351,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     w.field_opt("Locale", req.locale)
     w.field_opt("AccountId", req.account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RECOMMENDATIONS, to, move call, move about)? {
@@ -1435,7 +1435,7 @@ pub fn put_feedback(req: PutFeedbackRequest) -> ()
     w.begin_object()
     w.field_opt("InsightFeedback", req.insight_feedback)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_FEEDBACK, to, move call, move about)? {
@@ -1732,7 +1732,7 @@ pub fn update_event_sources_config(req: UpdateEventSourcesConfigRequest) -> ()
     w.begin_object()
     w.field_opt("EventSources", req.event_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_SOURCES_CONFIG, to, move call, move about)? {
@@ -1786,7 +1786,7 @@ pub fn update_resource_collection(req: UpdateResourceCollectionRequest) -> ()
     w.field("Action", req.action)
     w.field("ResourceCollection", req.resource_collection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOURCE_COLLECTION, to, move call, move about)? {
@@ -1836,7 +1836,7 @@ pub fn update_service_integration(req: UpdateServiceIntegrationRequest) -> ()
     w.begin_object()
     w.field("ServiceIntegration", req.service_integration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVICE_INTEGRATION, to, move call, move about)? {

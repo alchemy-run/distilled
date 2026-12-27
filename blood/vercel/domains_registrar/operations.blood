@@ -41,7 +41,7 @@ pub fn buy_domains(req: BuyDomainsRequest) -> BuyDomainsResponse
     w.field("domains", req.domains)
     w.field("contactInformation", req.contact_information)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BUY_DOMAINS, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn buy_single_domain(req: BuySingleDomainRequest) -> BuySingleDomainResponse
     w.field("contactInformation", req.contact_information)
     w.field_opt("languageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BUY_SINGLE_DOMAIN, to, move call, move about)? {
@@ -183,7 +183,7 @@ pub fn get_bulk_price(req: GetBulkPriceRequest) -> GetBulkPriceResponse
     w.field("domains", req.domains)
     w.field_opt("years", req.years)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_BULK_PRICE, to, move call, move about)? {
@@ -659,7 +659,7 @@ pub fn renew_domain(req: RenewDomainRequest) -> RenewDomainResponse
     w.field("expectedPrice", req.expected_price)
     w.field_opt("contactInformation", req.contact_information)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RENEW_DOMAIN, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn transfer_in_domain(req: TransferInDomainRequest) -> TransferInDomainRespo
     w.field("expectedPrice", req.expected_price)
     w.field("contactInformation", req.contact_information)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_IN_DOMAIN, to, move call, move about)? {

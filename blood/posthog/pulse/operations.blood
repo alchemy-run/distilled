@@ -40,7 +40,7 @@ pub fn create_pulse_brief_config(req: CreatePulseBriefConfigRequest) -> BriefCon
     w.field_opt("enabled", req.enabled)
     w.field_opt("deleted", req.deleted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULSE_BRIEF_CONFIG, to, move call, move about)? {
@@ -236,7 +236,7 @@ pub fn pulse_briefs_generate_create(req: PulseBriefsGenerateCreateRequest) -> Pr
     w.field_patch("config_id", req.config_id)
     w.field_opt("period", req.period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PULSE_BRIEFS_GENERATE_CREATE, to, move call, move about)? {
@@ -280,7 +280,7 @@ pub fn update_pulse_brief_config(req: UpdatePulseBriefConfigRequest) -> BriefCon
     w.field_opt("enabled", req.enabled)
     w.field_opt("deleted", req.deleted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PULSE_BRIEF_CONFIG, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn update_pulse_brief_configs_partial(req: UpdatePulseBriefConfigsPartialReq
     w.field_opt("enabled", req.enabled)
     w.field_opt("deleted", req.deleted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PULSE_BRIEF_CONFIGS_PARTIAL, to, move call, move about)? {

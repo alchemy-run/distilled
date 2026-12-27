@@ -806,7 +806,7 @@ pub fn create_activity_subscription(req: CreateActivitySubscriptionRequest) -> C
     w.field_opt("tag", req.tag)
     w.field_opt("webhook_id", req.webhook_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTIVITY_SUBSCRIPTION, to, move call, move about)? {
@@ -928,7 +928,7 @@ pub fn create_call(req: CreateCallRequest) -> CreateCallResponse
     w.field_opt("join_policy", req.join_policy)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CALL, to, move call, move about)? {
@@ -1074,7 +1074,7 @@ pub fn create_community_notes(req: CreateCommunityNotesRequest) -> CreateCommuni
     w.field_str("post_id", req.post_id)
     w.field("test_mode", req.test_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMUNITY_NOTES, to, move call, move about)? {
@@ -1113,7 +1113,7 @@ pub fn create_compliance_jobs(req: CreateComplianceJobsRequest) -> CreateComplia
     w.field_opt("resumable", req.resumable)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPLIANCE_JOBS, to, move call, move about)? {
@@ -1218,7 +1218,7 @@ pub fn create_direct_messages_conversation(req: CreateDirectMessagesConversation
     w.field("message", req.message)
     w.field("participant_ids", req.participant_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DIRECT_MESSAGES_CONVERSATION, to, move call, move about)? {
@@ -1310,7 +1310,7 @@ pub fn create_media_subtitles(req: CreateMediaSubtitlesRequest) -> CreateMediaSu
     w.field("media_category", req.media_category)
     w.field("subtitles", req.subtitles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEDIA_SUBTITLES, to, move call, move about)? {
@@ -1358,7 +1358,7 @@ pub fn create_post_draft(req: CreatePostDraftRequest) -> CreatePostDraftResponse
     w.field_opt("share_with_followers", req.share_with_followers)
     w.field_opt("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POST_DRAFT, to, move call, move about)? {
@@ -1407,7 +1407,7 @@ pub fn create_posts(req: CreatePostsRequest) -> CreatePostsResponse
     w.field_opt("share_with_followers", req.share_with_followers)
     w.field_opt("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTS, to, move call, move about)? {
@@ -1452,7 +1452,7 @@ pub fn create_scheduled_broadcast(req: CreateScheduledBroadcastRequest) -> Creat
     w.field_opt("thumbnail_media_id", req.thumbnail_media_id)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULED_BROADCAST, to, move call, move about)? {
@@ -2096,7 +2096,7 @@ pub fn delete_chat_messages(req: DeleteChatMessagesRequest) -> DeleteChatMessage
     w.field_opt("media_hash_keys", req.media_hash_keys)
     w.field("sequence_ids", req.sequence_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_CHAT_MESSAGES, to, move call, move about)? {
@@ -8890,7 +8890,7 @@ pub fn initialize_media_upload(req: InitializeMediaUploadRequest) -> InitializeM
     w.field_opt("shared", req.shared)
     w.field_opt("total_bytes", req.total_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INITIALIZE_MEDIA_UPLOAD, to, move call, move about)? {
@@ -8969,7 +8969,7 @@ pub fn join_call(req: JoinCallRequest) -> JoinCallResponse
     w.field_opt("guest", req.guest)
     w.field_opt("media", req.media)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(JOIN_CALL, to, move call, move about)? {
@@ -9074,7 +9074,7 @@ pub fn link_call_calendar(req: LinkCallCalendarRequest) -> LinkCallCalendarRespo
     w.begin_object()
     w.field("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_CALL_CALENDAR, to, move call, move about)? {
@@ -10000,7 +10000,7 @@ pub fn respond_to_scheduled_call(req: RespondToScheduledCallRequest) -> RespondT
     w.field("response", req.response)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESPOND_TO_SCHEDULED_CALL, to, move call, move about)? {
@@ -12187,7 +12187,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     w.field_opt("dm_permission", req.dm_permission)
     w.field_opt("handle", req.handle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BOT, to, move call, move about)? {
@@ -12436,7 +12436,7 @@ pub fn update_chat_group(req: UpdateChatGroupRequest) -> UpdateChatGroupResponse
     w.field("modified_fields", req.modified_fields)
     w.field_opt("rotated_pmk_bundle", req.rotated_pmk_bundle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CHAT_GROUP, to, move call, move about)? {
@@ -12520,7 +12520,7 @@ pub fn update_chat_settings(req: UpdateChatSettingsRequest) -> UpdateChatSetting
     w.field_opt("dm_quality_filter", req.dm_quality_filter)
     w.field_opt("dm_receipt_settings", req.dm_receipt_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CHAT_SETTINGS, to, move call, move about)? {
@@ -12734,7 +12734,7 @@ pub fn update_scheduled_call(req: UpdateScheduledCallRequest) -> UpdateScheduled
     w.field_opt("time_zone", req.time_zone)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEDULED_CALL, to, move call, move about)? {
@@ -12925,7 +12925,7 @@ pub fn upload_media(req: UploadMediaRequest) -> MediaUploadResponse
     w.field_str("media", req.media)
     w.field("media_category", req.media_category)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_MEDIA, to, move call, move about)? {

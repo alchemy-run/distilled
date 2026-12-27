@@ -210,7 +210,7 @@ pub fn form_company(req: FormCompanyRequest) -> FormCompanyResponse
     w.field_opt("share_structure", req.share_structure)
     w.field_opt("use_registered_agent", req.use_registered_agent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

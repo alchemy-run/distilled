@@ -64,7 +64,7 @@ pub fn create_container(req: CreateContainerRequest) -> Container
     w.field_patch("enable_private_endpoint", req.enable_private_endpoint)
     w.field_patch("enable_default_public_endpoint", req.enable_default_public_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTAINER, to, move call, move about)? {
@@ -192,7 +192,7 @@ pub fn create_trigger(req: CreateTriggerRequest) -> Trigger
     w.field_patch("sqs_config", req.sqs_config)
     w.field_patch("nats_config", req.nats_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRIGGER, to, move call, move about)? {

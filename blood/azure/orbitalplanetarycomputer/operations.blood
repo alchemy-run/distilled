@@ -51,7 +51,7 @@ pub fn create_geo_catalog(req: CreateGeoCatalogRequest) -> CreateGeoCatalogRespo
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_GEO_CATALOG, to, move call, move about)? {

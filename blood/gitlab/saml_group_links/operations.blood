@@ -39,7 +39,7 @@ pub fn create_group_saml_group_link(req: CreateGroupSamlGroupLinkRequest) -> API
     w.field_patch("member_role_id", req.member_role_id)
     w.field_patch("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_SAML_GROUP_LINK, to, move call, move about)? {

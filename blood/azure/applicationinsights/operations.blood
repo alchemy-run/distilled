@@ -45,7 +45,7 @@ pub fn components_create_or_update(req: ComponentsCreateOrUpdateRequest) -> Comp
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMPONENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -736,7 +736,7 @@ pub fn update_workbook(req: UpdateWorkbookRequest) -> UpdateWorkbookResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKBOOK, to, move call, move about)? {
@@ -783,7 +783,7 @@ pub fn workbooks_create_or_update(req: WorkbooksCreateOrUpdateRequest) -> Workbo
     w.field_opt("kind", req.kind)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKBOOKS_CREATE_OR_UPDATE, to, move call, move about)? {

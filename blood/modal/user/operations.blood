@@ -33,7 +33,7 @@ pub fn set_user_group_environment(req: SetUserGroupEnvironmentRequest) -> ()
     w.field_opt("role", req.role)
     w.field_opt("environmentRoleDefinitionId", req.environment_role_definition_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(SET_USER_GROUP_ENVIRONMENT, to, target, data, 702, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

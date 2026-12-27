@@ -121,7 +121,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     w.field_opt("OutputLockingMode", req.output_locking_mode)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amzn-client-token", distilled.idempotency_key(req.client_token)?))
@@ -255,7 +255,7 @@ pub fn create_harvest_job(req: CreateHarvestJobRequest) -> CreateHarvestJobRespo
     w.field_opt("HarvestJobName", req.harvest_job_name)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amzn-client-token", distilled.idempotency_key(req.client_token)?))
@@ -333,7 +333,7 @@ pub fn create_origin_endpoint(req: CreateOriginEndpointRequest) -> CreateOriginE
     w.field_opt("StreamNameOutputMode", req.stream_name_output_mode)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amzn-client-token", distilled.idempotency_key(req.client_token)?))
@@ -1632,7 +1632,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     w.field_opt("OutputHeaderConfiguration", req.output_header_configuration)
     w.field_opt("MultiviewConfiguration", req.multiview_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.e_tag is .Some(v) {
@@ -1769,7 +1769,7 @@ pub fn update_origin_endpoint(req: UpdateOriginEndpointRequest) -> UpdateOriginE
     w.field_opt("UriSeparator", req.uri_separator)
     w.field_opt("StreamNameOutputMode", req.stream_name_output_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.e_tag is .Some(v) {

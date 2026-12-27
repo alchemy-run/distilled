@@ -119,7 +119,7 @@ pub fn add_secret_owner(req: AddSecretOwnerRequest) -> ()
     w.begin_object()
     w.field_opt("product", req.product)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SECRET_OWNER, to, move call, move about)? {
@@ -165,7 +165,7 @@ pub fn create_secret(req: CreateSecretRequest) -> Secret
     w.field_opt("protected", req.protected)
     w.field_patch("key_id", req.key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECRET, to, move call, move about)? {
@@ -845,7 +845,7 @@ pub fn update_secret_version(req: UpdateSecretVersionRequest) -> SecretVersion
     w.field_patch("description", req.description)
     w.field_opt("ephemeral_properties", req.ephemeral_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECRET_VERSION, to, move call, move about)? {

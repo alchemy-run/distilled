@@ -133,7 +133,7 @@ pub fn create_hog_flows_batch_job(req: CreateHogFlowsBatchJobRequest) -> HogFlow
     w.field_str("hog_flow", req.hog_flow)
     w.field_opt("variables", req.variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOG_FLOWS_BATCH_JOB, to, move call, move about)? {
@@ -346,7 +346,7 @@ pub fn create_hog_flows_rerun(req: CreateHogFlowsRerunRequest) -> HogInvocationR
     w.begin_object()
     w.field("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOG_FLOWS_RERUN, to, move call, move about)? {
@@ -444,7 +444,7 @@ pub fn create_hog_flows_schedule(req: CreateHogFlowsScheduleRequest) -> HogFlowS
     w.field_opt("timezone", req.timezone)
     w.field_opt("variables", req.variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOG_FLOWS_SCHEDULE, to, move call, move about)? {
@@ -1460,7 +1460,7 @@ pub fn hog_flows_bulk_update_tags_create(req: HogFlowsBulkUpdateTagsCreateReques
     w.field("action", req.action)
     w.field("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HOG_FLOWS_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {
@@ -2151,7 +2151,7 @@ pub fn update_hog_flows_actions_email_partial(req: UpdateHogFlowsActionsEmailPar
     w.field_opt("sender", req.sender)
     w.field_opt("drop_own_sender_settings", req.drop_own_sender_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HOG_FLOWS_ACTIONS_EMAIL_PARTIAL, to, move call, move about)? {
@@ -2188,7 +2188,7 @@ pub fn update_hog_flows_graph_partial(req: UpdateHogFlowsGraphPartialRequest) ->
     w.field_opt("base_updated_at", req.base_updated_at)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HOG_FLOWS_GRAPH_PARTIAL, to, move call, move about)? {
@@ -2290,7 +2290,7 @@ pub fn update_hog_flows_schedules_partial(req: UpdateHogFlowsSchedulesPartialReq
     w.field_opt("timezone", req.timezone)
     w.field_opt("variables", req.variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HOG_FLOWS_SCHEDULES_PARTIAL, to, move call, move about)? {

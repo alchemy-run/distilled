@@ -357,7 +357,7 @@ pub fn autoresearch_validate_create(req: AutoresearchValidateCreateRequest) -> V
     w.field_opt("training_population", req.training_population)
     w.field_opt("inference_population", req.inference_population)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AUTORESEARCH_VALIDATE_CREATE, to, move call, move about)? {
@@ -456,7 +456,7 @@ pub fn create_autoresearch(req: CreateAutoresearchRequest) -> AutoresearchPipeli
     w.field_opt("output_person_property", req.output_person_property)
     w.field_opt("write_person_property", req.write_person_property)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTORESEARCH, to, move call, move about)? {
@@ -543,7 +543,7 @@ pub fn create_autoresearch_resolve_template(req: CreateAutoresearchResolveTempla
     w.field_opt("target_event", req.target_event)
     w.field_opt("horizon_days", req.horizon_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTORESEARCH_RESOLVE_TEMPLATE, to, move call, move about)? {
@@ -632,7 +632,7 @@ pub fn create_autoresearch_suggestion(req: CreateAutoresearchSuggestionRequest) 
     w.field_str("prompt", req.prompt)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTORESEARCH_SUGGESTION, to, move call, move about)? {
@@ -682,7 +682,7 @@ pub fn create_autoresearch_suggestions_respond(req: CreateAutoresearchSuggestion
     w.field("status", req.status)
     w.field_opt("agent_response", req.agent_response)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTORESEARCH_SUGGESTIONS_RESPOND, to, move call, move about)? {
@@ -839,7 +839,7 @@ pub fn create_autoresearch_training_runs_complete(req: CreateAutoresearchTrainin
     w.field_patch("verdict_reason", req.verdict_reason)
     w.field_patch("verdict_next_run_in_days", req.verdict_next_run_in_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTORESEARCH_TRAINING_RUNS_COMPLETE, to, move call, move about)? {
@@ -1581,7 +1581,7 @@ pub fn update_autoresearch(req: UpdateAutoresearchRequest) -> AutoresearchPipeli
     w.field_opt("output_person_property", req.output_person_property)
     w.field_opt("write_person_property", req.write_person_property)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AUTORESEARCH, to, move call, move about)? {
@@ -1685,7 +1685,7 @@ pub fn update_autoresearch_partial(req: UpdateAutoresearchPartialRequest) -> Aut
     w.field_opt("output_person_property", req.output_person_property)
     w.field_opt("write_person_property", req.write_person_property)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTORESEARCH_PARTIAL, to, move call, move about)? {

@@ -155,7 +155,7 @@ pub fn batch_get_schema_analysis_rule(req: BatchGetSchemaAnalysisRuleInput) -> B
     w.begin_object()
     w.field("schemaAnalysisRuleRequests", req.schema_analysis_rule_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_SCHEMA_ANALYSIS_RULE, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_collaboration(req: CreateCollaborationInput) -> CreateCollaboratio
     w.field_opt("allowedResultRegions", req.allowed_result_regions)
     w.field_opt("isMetricsEnabled", req.is_metrics_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COLLABORATION, to, move call, move about)? {
@@ -342,7 +342,7 @@ pub fn create_collaboration_change_request(req: CreateCollaborationChangeRequest
     w.begin_object()
     w.field("changes", req.changes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COLLABORATION_CHANGE_REQUEST, to, move call, move about)? {
@@ -465,7 +465,7 @@ pub fn create_configured_table(req: CreateConfiguredTableInput) -> CreateConfigu
     w.field_opt("selectedAnalysisMethods", req.selected_analysis_methods)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURED_TABLE, to, move call, move about)? {
@@ -526,7 +526,7 @@ pub fn create_configured_table_analysis_rule(req: CreateConfiguredTableAnalysisR
     w.field("analysisRuleType", req.analysis_rule_type)
     w.field("analysisRulePolicy", req.analysis_rule_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURED_TABLE_ANALYSIS_RULE, to, move call, move about)? {
@@ -650,7 +650,7 @@ pub fn create_configured_table_association_analysis_rule(req: CreateConfiguredTa
     w.field("analysisRuleType", req.analysis_rule_type)
     w.field("analysisRulePolicy", req.analysis_rule_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURED_TABLE_ASSOCIATION_ANALYSIS_RULE, to, move call, move about)? {
@@ -904,7 +904,7 @@ pub fn create_intermediate_table_analysis_rule(req: CreateIntermediateTableAnaly
     w.field("analysisRuleType", req.analysis_rule_type)
     w.field("analysisRulePolicy", req.analysis_rule_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INTERMEDIATE_TABLE_ANALYSIS_RULE, to, move call, move about)? {
@@ -965,7 +965,7 @@ pub fn create_membership(req: CreateMembershipInput) -> CreateMembershipOutput
     w.field_opt("paymentConfiguration", req.payment_configuration)
     w.field_opt("isMetricsEnabled", req.is_metrics_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEMBERSHIP, to, move call, move about)? {
@@ -1029,7 +1029,7 @@ pub fn create_privacy_budget_template(req: CreatePrivacyBudgetTemplateInput) -> 
     w.field("parameters", req.parameters)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRIVACY_BUDGET_TEMPLATE, to, move call, move about)? {
@@ -5017,7 +5017,7 @@ pub fn populate_id_mapping_table(req: PopulateIdMappingTableInput) -> PopulateId
     w.begin_object()
     w.field_opt("jobType", req.job_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(POPULATE_ID_MAPPING_TABLE, to, move call, move about)? {
@@ -5082,7 +5082,7 @@ pub fn populate_intermediate_table(req: PopulateIntermediateTableInput) -> Popul
     w.field_opt("computeConfiguration", req.compute_configuration)
     w.field_opt("analysisPayerAccountId", req.analysis_payer_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(POPULATE_INTERMEDIATE_TABLE, to, move call, move about)? {
@@ -5212,7 +5212,7 @@ pub fn start_analysis_log_export(req: StartAnalysisLogExportInput) -> StartAnaly
     w.field("analysisType", req.analysis_type)
     w.field("resultConfiguration", req.result_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ANALYSIS_LOG_EXPORT, to, move call, move about)? {
@@ -5272,7 +5272,7 @@ pub fn start_protected_job(req: StartProtectedJobInput) -> StartProtectedJobOutp
     w.field_opt("computeConfiguration", req.compute_configuration)
     w.field_opt("jobComputePayerAccountId", req.job_compute_payer_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PROTECTED_JOB, to, move call, move about)? {
@@ -5332,7 +5332,7 @@ pub fn start_protected_query(req: StartProtectedQueryInput) -> StartProtectedQue
     w.field_opt("computeConfiguration", req.compute_configuration)
     w.field_opt("queryComputePayerAccountId", req.query_compute_payer_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PROTECTED_QUERY, to, move call, move about)? {
@@ -5520,7 +5520,7 @@ pub fn update_collaboration(req: UpdateCollaborationInput) -> UpdateCollaboratio
     w.field_opt("description", req.description)
     w.field_opt("analyticsEngine", req.analytics_engine)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_COLLABORATION, to, move call, move about)? {
@@ -5578,7 +5578,7 @@ pub fn update_collaboration_change_request(req: UpdateCollaborationChangeRequest
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_COLLABORATION_CHANGE_REQUEST, to, move call, move about)? {
@@ -5695,7 +5695,7 @@ pub fn update_configured_table(req: UpdateConfiguredTableInput) -> UpdateConfigu
     w.field_opt("analysisMethod", req.analysis_method)
     w.field_opt("selectedAnalysisMethods", req.selected_analysis_methods)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIGURED_TABLE, to, move call, move about)? {
@@ -5755,7 +5755,7 @@ pub fn update_configured_table_analysis_rule(req: UpdateConfiguredTableAnalysisR
     w.begin_object()
     w.field("analysisRulePolicy", req.analysis_rule_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIGURED_TABLE_ANALYSIS_RULE, to, move call, move about)? {
@@ -6101,7 +6101,7 @@ pub fn update_intermediate_table_analysis_rule(req: UpdateIntermediateTableAnaly
     w.begin_object()
     w.field("analysisRulePolicy", req.analysis_rule_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTERMEDIATE_TABLE_ANALYSIS_RULE, to, move call, move about)? {
@@ -6160,7 +6160,7 @@ pub fn update_membership(req: UpdateMembershipInput) -> UpdateMembershipOutput
     w.field_opt("defaultJobResultConfiguration", req.default_job_result_configuration)
     w.field_opt("membershipPaymentConfiguration", req.membership_payment_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEMBERSHIP, to, move call, move about)? {
@@ -6218,7 +6218,7 @@ pub fn update_privacy_budget_template(req: UpdatePrivacyBudgetTemplateInput) -> 
     w.field("privacyBudgetType", req.privacy_budget_type)
     w.field_opt("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PRIVACY_BUDGET_TEMPLATE, to, move call, move about)? {
@@ -6275,7 +6275,7 @@ pub fn update_protected_job(req: UpdateProtectedJobInput) -> UpdateProtectedJobO
     w.begin_object()
     w.field("targetStatus", req.target_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROTECTED_JOB, to, move call, move about)? {

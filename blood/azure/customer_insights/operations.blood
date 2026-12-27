@@ -42,7 +42,7 @@ pub fn authorization_policies_create_or_update(req: AuthorizationPoliciesCreateO
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTHORIZATION_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -85,7 +85,7 @@ pub fn connector_mappings_create_or_update(req: ConnectorMappingsCreateOrUpdateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTOR_MAPPINGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1365,7 +1365,7 @@ pub fn kpi_create_or_update(req: KpiCreateOrUpdateRequest) -> KpiCreateOrUpdateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(KPI_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1442,7 +1442,7 @@ pub fn links_create_or_update(req: LinksCreateOrUpdateRequest) -> LinksCreateOrU
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LINKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2694,7 +2694,7 @@ pub fn predictions_model_status(req: PredictionsModelStatusRequest) -> ()
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREDICTIONS_MODEL_STATUS, to, move call, move about)? {
@@ -2848,7 +2848,7 @@ pub fn relationship_links_create_or_update(req: RelationshipLinksCreateOrUpdateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RELATIONSHIP_LINKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2930,7 +2930,7 @@ pub fn role_assignments_create_or_update(req: RoleAssignmentsCreateOrUpdateReque
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ROLE_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {

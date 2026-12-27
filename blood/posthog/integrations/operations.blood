@@ -41,7 +41,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> IntegrationConfig
     w.field_opt("kind", req.kind)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -208,7 +208,7 @@ pub fn create_integrations_request_access(req: CreateIntegrationsRequestAccessRe
     w.field("kind", req.kind)
     w.field_str("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTEGRATIONS_REQUEST_ACCESS, to, move call, move about)? {
@@ -1372,7 +1372,7 @@ pub fn integrations_domain_connect_apply_url_create(req: IntegrationsDomainConne
     w.field_patch("redirect_uri", req.redirect_uri)
     w.field_patch("provider_endpoint", req.provider_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTEGRATIONS_DOMAIN_CONNECT_APPLY_URL_CREATE, to, move call, move about)? {
@@ -1498,7 +1498,7 @@ pub fn integrations_github_oauth_authorize_create(req: IntegrationsGithubOauthAu
     w.field_opt("next", req.next)
     w.field_opt("connect_from", req.connect_from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTEGRATIONS_GITHUB_OAUTH_AUTHORIZE_CREATE, to, move call, move about)? {
@@ -1627,7 +1627,7 @@ pub fn update_integrations_email_partial(req: UpdateIntegrationsEmailPartialRequ
     w.begin_object()
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEGRATIONS_EMAIL_PARTIAL, to, move call, move about)? {

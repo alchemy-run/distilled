@@ -264,7 +264,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     w.field_patch("realtime_url", req.realtime_url)
     w.field_patch("image_rendering_mode", req.image_rendering_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION, to, move call, move about)? {

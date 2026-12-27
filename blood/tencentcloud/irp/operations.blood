@@ -156,7 +156,7 @@ pub fn report_feed_item(req: ReportFeedItemRequest) -> ReportFeedItemResponse
     w.field_str("InstanceId", req.instance_id)
     w.field("FeedItemList", req.feed_item_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -230,7 +230,7 @@ pub fn report_goods_behavior(req: ReportGoodsBehaviorRequest) -> ReportGoodsBeha
     w.field_str("InstanceId", req.instance_id)
     w.field("GoodsBehaviorList", req.goods_behavior_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -267,7 +267,7 @@ pub fn report_goods_info(req: ReportGoodsInfoRequest) -> ReportGoodsInfoResponse
     w.field_str("InstanceId", req.instance_id)
     w.field("GoodsList", req.goods_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

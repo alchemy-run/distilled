@@ -249,7 +249,7 @@ pub fn create_openai_chat_completion(req: CreateOpenaiChatCompletionRequest) -> 
     w.field_str("model", req.model)
     w.field_opt("stream", req.stream)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPENAI_CHAT_COMPLETION, to, move call, move about)? {
@@ -737,7 +737,7 @@ pub fn run_ai(req: RunAiRequest) -> Option<std.json.Value>
     w.field_str("model", req.model)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_AI, to, move call, move about)? {

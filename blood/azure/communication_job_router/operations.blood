@@ -1324,7 +1324,7 @@ pub fn upsert_job_router_administration_operation_classification_policy(req: Ups
     w.field_opt("prioritizationRule", req.prioritization_rule)
     w.field_opt("workerSelectorAttachments", req.worker_selector_attachments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -1378,7 +1378,7 @@ pub fn upsert_job_router_administration_operation_distribution_policy(req: Upser
     w.field_opt("offerExpiresAfterSeconds", req.offer_expires_after_seconds)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {

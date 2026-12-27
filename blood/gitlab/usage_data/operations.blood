@@ -136,7 +136,7 @@ pub fn create_usage_data_track_event2(req: CreateUsageDataTrackEventRequest2) ->
     w.field_patch("additional_properties", req.additional_properties)
     w.field_patch("send_to_snowplow", req.send_to_snowplow)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USAGE_DATA_TRACK_EVENT2, to, move call, move about)? {

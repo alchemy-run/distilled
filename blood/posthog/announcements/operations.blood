@@ -37,7 +37,7 @@ pub fn create_announcement(req: CreateAnnouncementRequest) -> AnnouncementOutput
     w.field_opt("send_as", req.send_as)
     w.field("channels", req.channels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANNOUNCEMENT, to, move call, move about)? {

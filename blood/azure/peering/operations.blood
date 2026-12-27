@@ -1876,7 +1876,7 @@ pub fn peer_asns_create_or_update(req: PeerAsnsCreateOrUpdateRequest) -> PeerAsn
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PEER_ASNS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1920,7 +1920,7 @@ pub fn peerings_create_or_update(req: PeeringsCreateOrUpdateRequest) -> Peerings
     w.field("sku", req.sku)
     w.field("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PEERINGS_CREATE_OR_UPDATE, to, move call, move about)? {

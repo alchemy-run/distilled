@@ -47,7 +47,7 @@ pub fn cancel_invoice(req: CancelInvoiceRequest) -> Invoice
     w.begin_object()
     w.field("cancellation_mode", req.cancellation_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -351,7 +351,7 @@ pub fn issue_invoice(req: IssueInvoiceRequest) -> Invoice
     w.field_patch("charge_at", req.charge_at)
     w.field_patch("collection_method", req.collection_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -633,7 +633,7 @@ pub fn send_invoice(req: SendInvoiceRequest) -> Invoice
     w.field_opt("send_as", req.send_as)
     w.field_patch("send_at", req.send_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

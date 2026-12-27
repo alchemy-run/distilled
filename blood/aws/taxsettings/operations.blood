@@ -288,7 +288,7 @@ pub fn batch_put_tax_registration(req: BatchPutTaxRegistrationRequest) -> BatchP
     w.field("accountIds", req.account_ids)
     w.field("taxRegistrationEntry", req.tax_registration_entry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_PUT_TAX_REGISTRATION, to, move call, move about)? {
@@ -792,7 +792,7 @@ pub fn put_supplemental_tax_registration(req: PutSupplementalTaxRegistrationRequ
     w.begin_object()
     w.field("taxRegistrationEntry", req.tax_registration_entry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_SUPPLEMENTAL_TAX_REGISTRATION, to, move call, move about)? {
@@ -889,7 +889,7 @@ pub fn put_tax_inheritance(req: PutTaxInheritanceRequest) -> ()
     w.begin_object()
     w.field_opt("heritageStatus", req.heritage_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_TAX_INHERITANCE, to, move call, move about)? {
@@ -1091,7 +1091,7 @@ pub fn put_tax_registration(req: PutTaxRegistrationRequest) -> PutTaxRegistratio
     w.field_opt("accountId", req.account_id)
     w.field("taxRegistrationEntry", req.tax_registration_entry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_TAX_REGISTRATION, to, move call, move about)? {

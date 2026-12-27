@@ -1606,7 +1606,7 @@ pub fn set_copilot_coding_agent_permissions_organization(req: SetCopilotCodingAg
     w.begin_object()
     w.field("enabled_repositories", req.enabled_repositories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_COPILOT_CODING_AGENT_PERMISSIONS_ORGANIZATION, to, move call, move about)? {
@@ -1781,7 +1781,7 @@ pub fn set_enterprise_code_review_policy(req: SetEnterpriseCodeReviewPolicyReque
     w.begin_object()
     w.field("policy_state", req.policy_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ENTERPRISE_CODE_REVIEW_POLICY, to, move call, move about)? {
@@ -1821,7 +1821,7 @@ pub fn set_enterprise_coding_agent_policy(req: SetEnterpriseCodingAgentPolicyReq
     w.begin_object()
     w.field("policy_state", req.policy_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ENTERPRISE_CODING_AGENT_POLICY, to, move call, move about)? {
@@ -1860,7 +1860,7 @@ pub fn set_enterprise_copilot_in_the_cloud_policy(req: SetEnterpriseCopilotInThe
     w.begin_object()
     w.field("policy_state", req.policy_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ENTERPRISE_COPILOT_IN_THE_CLOUD_POLICY, to, move call, move about)? {
@@ -1902,7 +1902,7 @@ pub fn set_organization_code_review_policy(req: SetOrganizationCodeReviewPolicyR
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ORGANIZATION_CODE_REVIEW_POLICY, to, move call, move about)? {
@@ -1949,7 +1949,7 @@ pub fn set_organization_code_review_runner(req: SetOrganizationCodeReviewRunnerR
     w.field_patch("runner_group_name", req.runner_group_name)
     w.field_opt("allow_repository_customization", req.allow_repository_customization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ORGANIZATION_CODE_REVIEW_RUNNER, to, move call, move about)? {
@@ -2042,7 +2042,7 @@ pub fn update_repository_code_review_settings(req: UpdateRepositoryCodeReviewSet
     w.field_opt("mcp_enabled", req.mcp_enabled)
     w.field_opt("cross_repo_context_enabled", req.cross_repo_context_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_CODE_REVIEW_SETTINGS, to, move call, move about)? {

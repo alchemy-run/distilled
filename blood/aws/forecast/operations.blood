@@ -66,7 +66,7 @@ pub fn create_auto_predictor(req: CreateAutoPredictorRequest) -> CreateAutoPredi
     w.field_opt("MonitorConfig", req.monitor_config)
     w.field_opt("TimeAlignmentBoundary", req.time_alignment_boundary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AUTO_PREDICTOR, to, move call, move about)? {
@@ -132,7 +132,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_opt("EncryptionConfig", req.encryption_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -187,7 +187,7 @@ pub fn create_dataset_group(req: CreateDatasetGroupRequest) -> CreateDatasetGrou
     w.field_opt("DatasetArns", req.dataset_arns)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET_GROUP, to, move call, move about)? {
@@ -256,7 +256,7 @@ pub fn create_dataset_import_job(req: CreateDatasetImportJobRequest) -> CreateDa
     w.field_opt("Format", req.format)
     w.field_opt("ImportMode", req.import_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET_IMPORT_JOB, to, move call, move about)? {
@@ -342,7 +342,7 @@ pub fn create_explainability(req: CreateExplainabilityRequest) -> CreateExplaina
     w.field_opt("EndDateTime", req.end_date_time)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EXPLAINABILITY, to, move call, move about)? {
@@ -458,7 +458,7 @@ pub fn create_forecast(req: CreateForecastRequest) -> CreateForecastResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("TimeSeriesSelector", req.time_series_selector)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FORECAST, to, move call, move about)? {
@@ -767,7 +767,7 @@ pub fn create_what_if_analysis(req: CreateWhatIfAnalysisRequest) -> CreateWhatIf
     w.field_opt("TimeSeriesSelector", req.time_series_selector)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WHAT_IF_ANALYSIS, to, move call, move about)? {
@@ -2230,7 +2230,7 @@ pub fn list_dataset_import_jobs(req: ListDatasetImportJobsRequest) -> ListDatase
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATASET_IMPORT_JOBS, to, move call, move about)? {
@@ -2382,7 +2382,7 @@ pub fn list_explainabilities(req: ListExplainabilitiesRequest) -> ListExplainabi
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EXPLAINABILITIES, to, move call, move about)? {
@@ -2459,7 +2459,7 @@ pub fn list_explainability_exports(req: ListExplainabilityExportsRequest) -> Lis
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EXPLAINABILITY_EXPORTS, to, move call, move about)? {
@@ -2536,7 +2536,7 @@ pub fn list_forecast_export_jobs(req: ListForecastExportJobsRequest) -> ListFore
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FORECAST_EXPORT_JOBS, to, move call, move about)? {
@@ -2613,7 +2613,7 @@ pub fn list_forecasts(req: ListForecastsRequest) -> ListForecastsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FORECASTS, to, move call, move about)? {
@@ -2692,7 +2692,7 @@ pub fn list_monitor_evaluations(req: ListMonitorEvaluationsRequest) -> ListMonit
     w.field_str("MonitorArn", req.monitor_arn)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MONITOR_EVALUATIONS, to, move call, move about)? {
@@ -2770,7 +2770,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> ListMonitorsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MONITORS, to, move call, move about)? {
@@ -2847,7 +2847,7 @@ pub fn list_predictor_backtest_export_jobs(req: ListPredictorBacktestExportJobsR
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PREDICTOR_BACKTEST_EXPORT_JOBS, to, move call, move about)? {
@@ -2925,7 +2925,7 @@ pub fn list_predictors(req: ListPredictorsRequest) -> ListPredictorsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PREDICTORS, to, move call, move about)? {
@@ -3038,7 +3038,7 @@ pub fn list_what_if_analyses(req: ListWhatIfAnalysesRequest) -> ListWhatIfAnalys
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WHAT_IF_ANALYSES, to, move call, move about)? {
@@ -3115,7 +3115,7 @@ pub fn list_what_if_forecast_exports(req: ListWhatIfForecastExportsRequest) -> L
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WHAT_IF_FORECAST_EXPORTS, to, move call, move about)? {
@@ -3191,7 +3191,7 @@ pub fn list_what_if_forecasts(req: ListWhatIfForecastsRequest) -> ListWhatIfFore
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WHAT_IF_FORECASTS, to, move call, move about)? {

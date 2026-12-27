@@ -370,7 +370,7 @@ pub fn test_runs_create_or_update(req: TestRunsCreateOrUpdateRequest) -> TestRun
     w.field_opt("config", req.config)
     w.field_opt("ciConfig", req.ci_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {

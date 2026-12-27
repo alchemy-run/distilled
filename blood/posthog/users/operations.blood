@@ -156,7 +156,7 @@ pub fn create_users_onboarding_skip(req: CreateUsersOnboardingSkipRequest) -> Us
     w.field("reason", req.reason)
     w.field_opt("step_at_skip", req.step_at_skip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_ONBOARDING_SKIP, to, move call, move about)? {
@@ -194,7 +194,7 @@ pub fn create_users_push_token(req: CreateUsersPushTokenRequest) -> UserPushToke
     w.field("token", req.token)
     w.field("platform", req.platform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_PUSH_TOKEN, to, move call, move about)? {
@@ -363,7 +363,7 @@ pub fn create_users_signal_autonomy(req: CreateUsersSignalAutonomyRequest) -> Si
     w.field_opt("github_assign_on_pull_request", req.github_assign_on_pull_request)
     w.field_patch("github_open_pull_request_ready", req.github_open_pull_request_ready)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SIGNAL_AUTONOMY, to, move call, move about)? {

@@ -101,7 +101,7 @@ pub fn create_namespaces_domainmappings(req: CreateNamespacesDomainmappingsReque
     w.field_opt("apiVersion", req.api_version)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACES_DOMAINMAPPINGS, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn create_namespaces_jobs(req: CreateNamespacesJobsRequest) -> Job
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACES_JOBS, to, move call, move about)? {
@@ -388,7 +388,7 @@ pub fn create_projects_locations_domainmappings(req: CreateProjectsLocationsDoma
     w.field_opt("apiVersion", req.api_version)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DOMAINMAPPINGS, to, move call, move about)? {
@@ -3185,7 +3185,7 @@ pub fn replace_job_namespaces_jobs(req: ReplaceJobNamespacesJobsRequest) -> Job
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_JOB_NAMESPACES_JOBS, to, move call, move about)? {
@@ -3461,7 +3461,7 @@ pub fn set_iam_policy_projects_locations_instances(req: SetIamPolicyProjectsLoca
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -3512,7 +3512,7 @@ pub fn set_iam_policy_projects_locations_jobs(req: SetIamPolicyProjectsLocations
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_JOBS, to, move call, move about)? {
@@ -3563,7 +3563,7 @@ pub fn set_iam_policy_projects_locations_services(req: SetIamPolicyProjectsLocat
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_SERVICES, to, move call, move about)? {
@@ -3615,7 +3615,7 @@ pub fn set_iam_policy_projects_locations_workerpools(req: SetIamPolicyProjectsLo
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_WORKERPOOLS, to, move call, move about)? {

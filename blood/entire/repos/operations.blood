@@ -37,7 +37,7 @@ pub fn create_repo_invitation(req: CreateRepoInvitationRequest) -> ResourceInvit
     w.field_str("email", req.email)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPO_INVITATION, to, move call, move about)? {
@@ -313,7 +313,7 @@ pub fn grant_repo_access(req: GrantRepoAccessRequest) -> GrantRepoAccessOutputBo
     w.field("role", req.role)
     w.field_opt("team_id", req.team_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GRANT_REPO_ACCESS, to, move call, move about)? {
@@ -1299,7 +1299,7 @@ pub fn resolve_repos(req: ResolveReposRequest) -> ResolveReposResponse
     w.field_opt("recheckDeniedPermissions", req.recheck_denied_permissions)
     w.field("repositories", req.repositories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESOLVE_REPOS, to, move call, move about)? {
@@ -1498,7 +1498,7 @@ pub fn set_repo_visibility(req: SetRepoVisibilityRequest) -> SetRepoVisibilityOu
     w.begin_object()
     w.field("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_REPO_VISIBILITY, to, move call, move about)? {

@@ -759,7 +759,7 @@ pub fn start_entities_detection_v2_job(req: StartEntitiesDetectionV2JobRequest) 
     w.field_opt("KMSKey", req.kms_key)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ENTITIES_DETECTION_V2_JOB, to, move call, move about)? {
@@ -809,7 +809,7 @@ pub fn start_icd10_cm_inference_job(req: StartICD10CMInferenceJobRequest) -> Sta
     w.field_opt("KMSKey", req.kms_key)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ICD10_CM_INFERENCE_JOB, to, move call, move about)? {
@@ -858,7 +858,7 @@ pub fn start_phi_detection_job(req: StartPHIDetectionJobRequest) -> StartPHIDete
     w.field_opt("KMSKey", req.kms_key)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PHI_DETECTION_JOB, to, move call, move about)? {
@@ -908,7 +908,7 @@ pub fn start_rx_norm_inference_job(req: StartRxNormInferenceJobRequest) -> Start
     w.field_opt("KMSKey", req.kms_key)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_RX_NORM_INFERENCE_JOB, to, move call, move about)? {
@@ -957,7 +957,7 @@ pub fn start_snomedct_inference_job(req: StartSNOMEDCTInferenceJobRequest) -> St
     w.field_opt("KMSKey", req.kms_key)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SNOMEDCT_INFERENCE_JOB, to, move call, move about)? {

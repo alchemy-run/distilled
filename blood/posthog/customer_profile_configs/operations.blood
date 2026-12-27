@@ -37,7 +37,7 @@ pub fn create_customer_profile_config(req: CreateCustomerProfileConfigRequest) -
     w.field_opt("content", req.content)
     w.field_opt("sidebar", req.sidebar)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER_PROFILE_CONFIG, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn update_customer_profile_config(req: UpdateCustomerProfileConfigRequest) -
     w.field_opt("content", req.content)
     w.field_opt("sidebar", req.sidebar)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_PROFILE_CONFIG, to, move call, move about)? {
@@ -207,7 +207,7 @@ pub fn update_customer_profile_configs_partial(req: UpdateCustomerProfileConfigs
     w.field_opt("content", req.content)
     w.field_opt("sidebar", req.sidebar)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_PROFILE_CONFIGS_PARTIAL, to, move call, move about)? {

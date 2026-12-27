@@ -620,7 +620,7 @@ pub fn resolve_session_names(req: ResolveSessionNamesRequest) -> SessionNamesRes
     w.field_patch("include", req.include)
     w.field("sessionIds", req.session_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESOLVE_SESSION_NAMES, to, move call, move about)? {
@@ -664,7 +664,7 @@ pub fn resolve_session_names_batch(req: ResolveSessionNamesBatchRequest) -> Sess
     w.field_patch("include", req.include)
     w.field("repos", req.repos)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESOLVE_SESSION_NAMES_BATCH, to, move call, move about)? {

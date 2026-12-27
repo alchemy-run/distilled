@@ -122,7 +122,7 @@ pub fn create_ask_questions_job(req: CreateAskQuestionsJobRequest) -> ()
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASK_QUESTIONS_JOB, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn create_edit_captions_job(req: CreateEditCaptionsJobRequest) -> ()
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EDIT_CAPTIONS_JOB, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn create_find_best_thumbnails_job(req: CreateFindBestThumbnailsJobRequest) 
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FIND_BEST_THUMBNAILS_JOB, to, move call, move about)? {
@@ -358,7 +358,7 @@ pub fn create_generate_chapters_job(req: CreateGenerateChaptersJobRequest) -> ()
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GENERATE_CHAPTERS_JOB, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn create_generate_contextual_text_job(req: CreateGenerateContextualTextJobR
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GENERATE_CONTEXTUAL_TEXT_JOB, to, move call, move about)? {
@@ -493,7 +493,7 @@ pub fn create_generate_premium_captions_job(req: CreateGeneratePremiumCaptionsJo
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GENERATE_PREMIUM_CAPTIONS_JOB, to, move call, move about)? {
@@ -537,7 +537,7 @@ pub fn create_moderate_job(req: CreateModerateJobRequest) -> ()
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MODERATE_JOB, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn create_translate_audio_job(req: CreateTranslateAudioJobRequest) -> ()
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSLATE_AUDIO_JOB, to, move call, move about)? {
@@ -668,7 +668,7 @@ pub fn create_translate_captions_job(req: CreateTranslateCaptionsJobRequest) -> 
     w.field_opt("passthrough", req.passthrough)
     w.field("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSLATE_CAPTIONS_JOB, to, move call, move about)? {

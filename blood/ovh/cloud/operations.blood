@@ -110,7 +110,7 @@ pub fn add_alerting(req: AddAlertingRequest) -> CloudAlertingAlerting
     w.field_opt("name", req.name)
     w.field_opt("service", req.r#service)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ALERTING, to, move call, move about)? {
@@ -946,7 +946,7 @@ pub fn associate_floating_ip_on_instance_on_region(req: AssociateFloatingIpOnIns
     w.field_patch("gateway", req.gateway)
     w.field_str("ip", req.ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ASSOCIATE_FLOATING_IP_ON_INSTANCE_ON_REGION, to, move call, move about)? {
@@ -1408,7 +1408,7 @@ pub fn confirm_cloud_project_termination(req: ConfirmCloudProjectTerminationRequ
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_CLOUD_PROJECT_TERMINATION, to, move call, move about)? {
@@ -1452,7 +1452,7 @@ pub fn copy_cloud_project_region_storage_object(req: CopyCloudProjectRegionStora
     w.field_opt("targetBucket", req.target_bucket)
     w.field_opt("targetKey", req.target_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_CLOUD_PROJECT_REGION_STORAGE_OBJECT, to, move call, move about)? {
@@ -1499,7 +1499,7 @@ pub fn copy_cloud_project_region_storage_object_version(req: CopyCloudProjectReg
     w.field_opt("targetBucket", req.target_bucket)
     w.field_opt("targetKey", req.target_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_CLOUD_PROJECT_REGION_STORAGE_OBJECT_VERSION, to, move call, move about)? {
@@ -1539,7 +1539,7 @@ pub fn create_application_load_balancer(req: CreateApplicationLoadBalancerReques
     w.field_str("region", req.r#region)
     w.field_patch("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPLICATION_LOAD_BALANCER, to, move call, move about)? {
@@ -1581,7 +1581,7 @@ pub fn create_application_load_balancer_configuration(req: CreateApplicationLoad
     w.field_patch("networking", req.networking)
     w.field_patch("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPLICATION_LOAD_BALANCER_CONFIGURATION, to, move call, move about)? {
@@ -1617,7 +1617,7 @@ pub fn create_cloud_project_acl(req: CreateCloudProjectAclRequest) -> CloudAcl
     w.field_str("accountId", req.account_id)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_ACL, to, move call, move about)? {
@@ -1667,7 +1667,7 @@ pub fn create_cloud_project_ai_app(req: CreateCloudProjectAiAppRequest) -> Cloud
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_APP, to, move call, move about)? {
@@ -1717,7 +1717,7 @@ pub fn create_cloud_project_ai_app_command(req: CreateCloudProjectAiAppCommandRe
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_APP_COMMAND, to, move call, move about)? {
@@ -1755,7 +1755,7 @@ pub fn create_cloud_project_ai_app_datasync(req: CreateCloudProjectAiAppDatasync
     w.field_opt("direction", req.direction)
     w.field_patch("volume", req.volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_APP_DATASYNC, to, move call, move about)? {
@@ -1829,7 +1829,7 @@ pub fn create_cloud_project_ai_data_region_alias(req: CreateCloudProjectAiDataRe
     w.field_patch("prefix", req.prefix)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_DATA_REGION_ALIAS, to, move call, move about)? {
@@ -1879,7 +1879,7 @@ pub fn create_cloud_project_ai_job(req: CreateCloudProjectAiJobRequest) -> Cloud
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_JOB, to, move call, move about)? {
@@ -1929,7 +1929,7 @@ pub fn create_cloud_project_ai_job_command(req: CreateCloudProjectAiJobCommandRe
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_JOB_COMMAND, to, move call, move about)? {
@@ -1967,7 +1967,7 @@ pub fn create_cloud_project_ai_job_datasync(req: CreateCloudProjectAiJobDatasync
     w.field_opt("direction", req.direction)
     w.field_patch("volume", req.volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_JOB_DATASYNC, to, move call, move about)? {
@@ -2012,7 +2012,7 @@ pub fn create_cloud_project_ai_notebook(req: CreateCloudProjectAiNotebookRequest
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_NOTEBOOK, to, move call, move about)? {
@@ -2057,7 +2057,7 @@ pub fn create_cloud_project_ai_notebook_command(req: CreateCloudProjectAiNoteboo
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_NOTEBOOK_COMMAND, to, move call, move about)? {
@@ -2095,7 +2095,7 @@ pub fn create_cloud_project_ai_notebook_datasync(req: CreateCloudProjectAiNotebo
     w.field_opt("direction", req.direction)
     w.field_patch("volume", req.volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_NOTEBOOK_DATASYNC, to, move call, move about)? {
@@ -2171,7 +2171,7 @@ pub fn create_cloud_project_ai_token(req: CreateCloudProjectAiTokenRequest) -> C
     w.field_str("region", req.r#region)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_AI_TOKEN, to, move call, move about)? {
@@ -2446,7 +2446,7 @@ pub fn create_cloud_project_database_cassandra(req: CreateCloudProjectDatabaseCa
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_CASSANDRA, to, move call, move about)? {
@@ -2496,7 +2496,7 @@ pub fn create_cloud_project_database_cassandra_integration(req: CreateCloudProje
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_CASSANDRA_INTEGRATION, to, move call, move about)? {
@@ -2696,7 +2696,7 @@ pub fn create_cloud_project_database_clickhouse(req: CreateCloudProjectDatabaseC
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_CLICKHOUSE, to, move call, move about)? {
@@ -2793,7 +2793,7 @@ pub fn create_cloud_project_database_clickhouse_integration(req: CreateCloudProj
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_CLICKHOUSE_INTEGRATION, to, move call, move about)? {
@@ -2994,7 +2994,7 @@ pub fn create_cloud_project_database_grafana(req: CreateCloudProjectDatabaseGraf
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_GRAFANA, to, move call, move about)? {
@@ -3044,7 +3044,7 @@ pub fn create_cloud_project_database_grafana_integration(req: CreateCloudProject
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_GRAFANA_INTEGRATION, to, move call, move about)? {
@@ -3197,7 +3197,7 @@ pub fn create_cloud_project_database_kafka(req: CreateCloudProjectDatabaseKafkaR
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA, to, move call, move about)? {
@@ -3255,7 +3255,7 @@ pub fn create_cloud_project_database_kafka_connect(req: CreateCloudProjectDataba
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA_CONNECT, to, move call, move about)? {
@@ -3354,7 +3354,7 @@ pub fn create_cloud_project_database_kafka_connect_integration(req: CreateCloudP
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA_CONNECT_INTEGRATION, to, move call, move about)? {
@@ -3546,7 +3546,7 @@ pub fn create_cloud_project_database_kafka_integration(req: CreateCloudProjectDa
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA_INTEGRATION, to, move call, move about)? {
@@ -3699,7 +3699,7 @@ pub fn create_cloud_project_database_kafka_mirror_maker(req: CreateCloudProjectD
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA_MIRROR_MAKER, to, move call, move about)? {
@@ -3749,7 +3749,7 @@ pub fn create_cloud_project_database_kafka_mirror_maker_integration(req: CreateC
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA_MIRROR_MAKER_INTEGRATION, to, move call, move about)? {
@@ -3899,7 +3899,7 @@ pub fn create_cloud_project_database_kafka_mirror_maker_replication(req: CreateC
     w.field_opt("topicExcludeList", req.topic_exclude_list)
     w.field_opt("topics", req.topics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_KAFKA_MIRROR_MAKER_REPLICATION, to, move call, move about)? {
@@ -4154,7 +4154,7 @@ pub fn create_cloud_project_database_m3aggregator(req: CreateCloudProjectDatabas
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_M3AGGREGATOR, to, move call, move about)? {
@@ -4204,7 +4204,7 @@ pub fn create_cloud_project_database_m3aggregator_integration(req: CreateCloudPr
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_M3AGGREGATOR_INTEGRATION, to, move call, move about)? {
@@ -4357,7 +4357,7 @@ pub fn create_cloud_project_database_m3db(req: CreateCloudProjectDatabaseM3dbReq
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_M3DB, to, move call, move about)? {
@@ -4407,7 +4407,7 @@ pub fn create_cloud_project_database_m3db_integration(req: CreateCloudProjectDat
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_M3DB_INTEGRATION, to, move call, move about)? {
@@ -4554,7 +4554,7 @@ pub fn create_cloud_project_database_m3db_namespace(req: CreateCloudProjectDatab
     w.field("type", req.r#type)
     w.field_patch("writesToCommitLogEnabled", req.writes_to_commit_log_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_M3DB_NAMESPACE, to, move call, move about)? {
@@ -4660,7 +4660,7 @@ pub fn create_cloud_project_database_mongodb(req: CreateCloudProjectDatabaseMong
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_MONGODB, to, move call, move about)? {
@@ -4851,7 +4851,7 @@ pub fn create_cloud_project_database_mongodb_node(req: CreateCloudProjectDatabas
     w.field_opt("region", req.r#region)
     w.field_patch("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_MONGODB_NODE, to, move call, move about)? {
@@ -4957,7 +4957,7 @@ pub fn create_cloud_project_database_mysql(req: CreateCloudProjectDatabaseMysqlR
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_MYSQL, to, move call, move about)? {
@@ -5054,7 +5054,7 @@ pub fn create_cloud_project_database_mysql_integration(req: CreateCloudProjectDa
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_MYSQL_INTEGRATION, to, move call, move about)? {
@@ -5305,7 +5305,7 @@ pub fn create_cloud_project_database_opensearch(req: CreateCloudProjectDatabaseO
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_OPENSEARCH, to, move call, move about)? {
@@ -5355,7 +5355,7 @@ pub fn create_cloud_project_database_opensearch_integration(req: CreateCloudProj
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_OPENSEARCH_INTEGRATION, to, move call, move about)? {
@@ -5604,7 +5604,7 @@ pub fn create_cloud_project_database_postgresql(req: CreateCloudProjectDatabaseP
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_POSTGRESQL, to, move call, move about)? {
@@ -5655,7 +5655,7 @@ pub fn create_cloud_project_database_postgresql_connection_pool(req: CreateCloud
     w.field("size", req.size)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_POSTGRESQL_CONNECTION_POOL, to, move call, move about)? {
@@ -5752,7 +5752,7 @@ pub fn create_cloud_project_database_postgresql_integration(req: CreateCloudProj
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_POSTGRESQL_INTEGRATION, to, move call, move about)? {
@@ -5953,7 +5953,7 @@ pub fn create_cloud_project_database_redis(req: CreateCloudProjectDatabaseRedisR
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_REDIS, to, move call, move about)? {
@@ -6003,7 +6003,7 @@ pub fn create_cloud_project_database_redis_integration(req: CreateCloudProjectDa
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_REDIS_INTEGRATION, to, move call, move about)? {
@@ -6207,7 +6207,7 @@ pub fn create_cloud_project_database_valkey(req: CreateCloudProjectDatabaseValke
     w.field_patch("subnetId", req.subnet_id)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_VALKEY, to, move call, move about)? {
@@ -6257,7 +6257,7 @@ pub fn create_cloud_project_database_valkey_integration(req: CreateCloudProjectD
     w.field_str("sourceServiceId", req.source_service_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_DATABASE_VALKEY_INTEGRATION, to, move call, move about)? {
@@ -6553,7 +6553,7 @@ pub fn create_cloud_project_instance_group(req: CreateCloudProjectInstanceGroupR
     w.field_str("region", req.r#region)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_INSTANCE_GROUP, to, move call, move about)? {
@@ -6851,7 +6851,7 @@ pub fn create_cloud_project_kube(req: CreateCloudProjectKubeRequest) -> CloudKub
     w.field_patch("updatePolicy", req.update_policy)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_KUBE, to, move call, move about)? {
@@ -7042,7 +7042,7 @@ pub fn create_cloud_project_kube_nodepool(req: CreateCloudProjectKubeNodepoolReq
     w.field_opt("name", req.name)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_KUBE_NODEPOOL, to, move call, move about)? {
@@ -7087,7 +7087,7 @@ pub fn create_cloud_project_kube_open_id_connect(req: CreateCloudProjectKubeOpen
     w.field_patch("usernameClaim", req.username_claim)
     w.field_patch("usernamePrefix", req.username_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_KUBE_OPEN_ID_CONNECT, to, move call, move about)? {
@@ -7310,7 +7310,7 @@ pub fn create_cloud_project_region_gateway(req: CreateCloudProjectRegionGatewayR
     w.field_str("name", req.name)
     w.field("network", req.network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_GATEWAY, to, move call, move about)? {
@@ -7551,7 +7551,7 @@ pub fn create_cloud_project_region_loadbalancing_health_monitor(req: CreateCloud
     w.field_str("poolId", req.pool_id)
     w.field("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_HEALTH_MONITOR, to, move call, move about)? {
@@ -7595,7 +7595,7 @@ pub fn create_cloud_project_region_loadbalancing_l7_policy(req: CreateCloudProje
     w.field_patch("redirectPrefix", req.redirect_prefix)
     w.field_patch("redirectUrl", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_L7_POLICY, to, move call, move about)? {
@@ -7637,7 +7637,7 @@ pub fn create_cloud_project_region_loadbalancing_l7_policy_l7_rule(req: CreateCl
     w.field("ruleType", req.rule_type)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_L7_POLICY_L7_RULE, to, move call, move about)? {
@@ -7684,7 +7684,7 @@ pub fn create_cloud_project_region_loadbalancing_listener(req: CreateCloudProjec
     w.field_opt("timeoutMemberData", req.timeout_member_data)
     w.field_opt("tlsVersions", req.tls_versions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_LISTENER, to, move call, move about)? {
@@ -7724,7 +7724,7 @@ pub fn create_cloud_project_region_loadbalancing_loadbalancer(req: CreateCloudPr
     w.field_opt("name", req.name)
     w.field("network", req.network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_LOADBALANCER, to, move call, move about)? {
@@ -7765,7 +7765,7 @@ pub fn create_cloud_project_region_loadbalancing_loadbalancer_associate_floating
     w.field_patch("gateway", req.gateway)
     w.field_str("ip", req.ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_LOADBALANCER_ASSOCIATE_FLOATING_IP, to, move call, move about)? {
@@ -7805,7 +7805,7 @@ pub fn create_cloud_project_region_loadbalancing_loadbalancer_floating_ip(req: C
     w.field_patch("gateway", req.gateway)
     w.field_str("ip", req.ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_LOADBALANCER_FLOATING_IP, to, move call, move about)? {
@@ -7926,7 +7926,7 @@ pub fn create_cloud_project_region_loadbalancing_pool(req: CreateCloudProjectReg
     w.field("protocol", req.protocol)
     w.field_patch("sessionPersistence", req.session_persistence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_LOADBALANCING_POOL, to, move call, move about)? {
@@ -8080,7 +8080,7 @@ pub fn create_cloud_project_region_network(req: CreateCloudProjectRegionNetworkR
     w.field_patch("subnet", req.subnet)
     w.field_opt("vlanId", req.vlan_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_NETWORK, to, move call, move about)? {
@@ -8170,7 +8170,7 @@ pub fn create_cloud_project_region_network_subnet_gateway(req: CreateCloudProjec
     w.field("model", req.model)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_NETWORK_SUBNET_GATEWAY, to, move call, move about)? {
@@ -8247,7 +8247,7 @@ pub fn create_cloud_project_region_share_acl(req: CreateCloudProjectRegionShareA
     w.field_opt("accessLevel", req.access_level)
     w.field_opt("accessTo", req.access_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_SHARE_ACL, to, move call, move about)? {
@@ -8332,7 +8332,7 @@ pub fn create_cloud_project_region_volume(req: CreateCloudProjectRegionVolumeReq
     w.field_opt("snapshotId", req.snapshot_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_REGION_VOLUME, to, move call, move about)? {
@@ -8727,7 +8727,7 @@ pub fn create_cloud_project_storage_user(req: CreateCloudProjectStorageUserReque
     w.field_patch("description", req.description)
     w.field("right", req.right)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_STORAGE_USER, to, move call, move about)? {
@@ -8793,7 +8793,7 @@ pub fn create_cloud_project_user(req: CreateCloudProjectUserRequest) -> CloudUse
     w.field_patch("role", req.role)
     w.field_patch("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_USER, to, move call, move about)? {
@@ -9018,7 +9018,7 @@ pub fn create_cloud_project_volume(req: CreateCloudProjectVolumeRequest) -> Clou
     w.field_patch("snapshotId", req.snapshot_id)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_PROJECT_VOLUME, to, move call, move about)? {
@@ -9168,7 +9168,7 @@ pub fn create_cold_archive_container_on_region(req: CreateColdArchiveContainerOn
     w.field_patch("tags", req.tags)
     w.field_patch("versioning", req.versioning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COLD_ARCHIVE_CONTAINER_ON_REGION, to, move call, move about)? {
@@ -9209,7 +9209,7 @@ pub fn create_floating_ip_on_instance_on_region(req: CreateFloatingIpOnInstanceO
     w.field_patch("gateway", req.gateway)
     w.field_str("ip", req.ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLOATING_IP_ON_INSTANCE_ON_REGION, to, move call, move about)? {
@@ -9257,7 +9257,7 @@ pub fn create_instance_on_region(req: CreateInstanceOnRegionRequest) -> CloudOpe
     w.field_patch("sshKeyCreate", req.ssh_key_create)
     w.field_patch("userData", req.user_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE_ON_REGION, to, move call, move about)? {
@@ -9301,7 +9301,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> CloudProjectLoadB
     w.field_str("region", req.r#region)
     w.field_patch("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER, to, move call, move about)? {
@@ -9349,7 +9349,7 @@ pub fn create_load_balancer_configuration(req: CreateLoadBalancerConfigurationRe
     w.field_opt("frontends", req.frontends)
     w.field_patch("networking", req.networking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER_CONFIGURATION, to, move call, move about)? {
@@ -9393,7 +9393,7 @@ pub fn create_network_load_balancer(req: CreateNetworkLoadBalancerRequest) -> Cl
     w.field_str("region", req.r#region)
     w.field_patch("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_LOAD_BALANCER, to, move call, move about)? {
@@ -9434,7 +9434,7 @@ pub fn create_network_load_balancer_configuration(req: CreateNetworkLoadBalancer
     w.field_patch("networking", req.networking)
     w.field_patch("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_LOAD_BALANCER_CONFIGURATION, to, move call, move about)? {
@@ -9479,7 +9479,7 @@ pub fn create_presigned_url_on_region(req: CreatePresignedUrlOnRegionRequest) ->
     w.field_opt("storageClass", req.storage_class)
     w.field_opt("versionId", req.version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRESIGNED_URL_ON_REGION, to, move call, move about)? {
@@ -9560,7 +9560,7 @@ pub fn create_storage_container_on_region(req: CreateStorageContainerOnRegionReq
     w.field_patch("tags", req.tags)
     w.field_patch("versioning", req.versioning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_CONTAINER_ON_REGION, to, move call, move about)? {
@@ -9603,7 +9603,7 @@ pub fn create_storage_container_policy_on_region(req: CreateStorageContainerPoli
     w.field_opt("objectKey", req.object_key)
     w.field("roleName", req.role_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_CONTAINER_POLICY_ON_REGION, to, move call, move about)? {
@@ -37544,7 +37544,7 @@ pub fn presign_cloud_project_region_cold_archive(req: PresignCloudProjectRegionC
     w.field_opt("storageClass", req.storage_class)
     w.field_opt("versionId", req.version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PRESIGN_CLOUD_PROJECT_REGION_COLD_ARCHIVE, to, move call, move about)? {
@@ -37738,7 +37738,7 @@ pub fn put_cloud_project_ai_app_scalingstrategy(req: PutCloudProjectAiAppScaling
     w.field_patch("automatic", req.automatic)
     w.field_patch("fixed", req.fixed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_AI_APP_SCALINGSTRATEGY, to, move call, move about)? {
@@ -37881,7 +37881,7 @@ pub fn put_cloud_project_ai_data_region_alias(req: PutCloudProjectAiDataRegionAl
     w.field_patch("prefix", req.prefix)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_AI_DATA_REGION_ALIAS, to, move call, move about)? {
@@ -37994,7 +37994,7 @@ pub fn put_cloud_project_ai_notebook(req: PutCloudProjectAiNotebookRequest) -> (
     w.field_patch("unsecureHttp", req.unsecure_http)
     w.field_patch("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_AI_NOTEBOOK, to, move call, move about)? {
@@ -39093,7 +39093,7 @@ pub fn put_cloud_project_database_kafka_mirror_maker_replication(req: PutCloudPr
     w.field_opt("topicExcludeList", req.topic_exclude_list)
     w.field_opt("topics", req.topics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_DATABASE_KAFKA_MIRROR_MAKER_REPLICATION, to, move call, move about)? {
@@ -39508,7 +39508,7 @@ pub fn put_cloud_project_database_mongodb_node(req: PutCloudProjectDatabaseMongo
     w.begin_object()
     w.field_patch("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_DATABASE_MONGODB_NODE, to, move call, move about)? {
@@ -39963,7 +39963,7 @@ pub fn put_cloud_project_database_postgresql_connection_pool(req: PutCloudProjec
     w.field_opt("size", req.size)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_DATABASE_POSTGRESQL_CONNECTION_POOL, to, move call, move about)? {
@@ -40395,7 +40395,7 @@ pub fn put_cloud_project_kube(req: PutCloudProjectKubeRequest) -> ()
     w.field_opt("name", req.name)
     w.field_opt("updatePolicy", req.update_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_KUBE, to, move call, move about)? {
@@ -40434,7 +40434,7 @@ pub fn put_cloud_project_kube_customization(req: PutCloudProjectKubeCustomizatio
     w.field_patch("cilium", req.cilium)
     w.field_patch("kubeProxy", req.kube_proxy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_KUBE_CUSTOMIZATION, to, move call, move about)? {
@@ -40516,7 +40516,7 @@ pub fn put_cloud_project_kube_nodepool(req: PutCloudProjectKubeNodepoolRequest) 
     w.field_opt("nodesToRemove", req.nodes_to_remove)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_KUBE_NODEPOOL, to, move call, move about)? {
@@ -40561,7 +40561,7 @@ pub fn put_cloud_project_kube_open_id_connect(req: PutCloudProjectKubeOpenIdConn
     w.field_patch("usernameClaim", req.username_claim)
     w.field_patch("usernamePrefix", req.username_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_KUBE_OPEN_ID_CONNECT, to, move call, move about)? {
@@ -40673,7 +40673,7 @@ pub fn put_cloud_project_kube_update_policy(req: PutCloudProjectKubeUpdatePolicy
     w.begin_object()
     w.field("updatePolicy", req.update_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_KUBE_UPDATE_POLICY, to, move call, move about)? {
@@ -40788,7 +40788,7 @@ pub fn put_cloud_project_region_gateway(req: PutCloudProjectRegionGatewayRequest
     w.field("model", req.model)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_REGION_GATEWAY, to, move call, move about)? {
@@ -40831,7 +40831,7 @@ pub fn put_cloud_project_region_loadbalancing_health_monitor(req: PutCloudProjec
     w.field_opt("name", req.name)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_REGION_LOADBALANCING_HEALTH_MONITOR, to, move call, move about)? {
@@ -40876,7 +40876,7 @@ pub fn put_cloud_project_region_loadbalancing_l7_policy(req: PutCloudProjectRegi
     w.field_patch("redirectPrefix", req.redirect_prefix)
     w.field_patch("redirectUrl", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_REGION_LOADBALANCING_L7_POLICY, to, move call, move about)? {
@@ -40919,7 +40919,7 @@ pub fn put_cloud_project_region_loadbalancing_l7_policy_l7_rule(req: PutCloudPro
     w.field("ruleType", req.rule_type)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_REGION_LOADBALANCING_L7_POLICY_L7_RULE, to, move call, move about)? {
@@ -41041,7 +41041,7 @@ pub fn put_cloud_project_region_loadbalancing_pool(req: PutCloudProjectRegionLoa
     w.field_patch("name", req.name)
     w.field_patch("sessionPersistence", req.session_persistence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_REGION_LOADBALANCING_POOL, to, move call, move about)? {
@@ -41200,7 +41200,7 @@ pub fn put_cloud_project_region_volume(req: PutCloudProjectRegionVolumeRequest) 
     w.field_patch("size", req.size)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_REGION_VOLUME, to, move call, move about)? {
@@ -41271,7 +41271,7 @@ pub fn put_cloud_project_storage(req: PutCloudProjectStorageRequest) -> ()
     w.begin_object()
     w.field_patch("containerType", req.container_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLOUD_PROJECT_STORAGE, to, move call, move about)? {
@@ -41383,7 +41383,7 @@ pub fn reboot_cloud_project_instance(req: RebootCloudProjectInstanceRequest) -> 
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REBOOT_CLOUD_PROJECT_INSTANCE, to, move call, move about)? {
@@ -42563,7 +42563,7 @@ pub fn reset_cloud_project_kube(req: ResetCloudProjectKubeRequest) -> ()
     w.field_opt("version", req.version)
     w.field_opt("workerNodesPolicy", req.worker_nodes_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESET_CLOUD_PROJECT_KUBE, to, move call, move about)? {
@@ -43086,7 +43086,7 @@ pub fn share_cloud_project_region(req: ShareCloudProjectRegionRequest) -> CloudO
     w.field_opt("subnetId", req.subnet_id)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SHARE_CLOUD_PROJECT_REGION, to, move call, move about)? {
@@ -43296,7 +43296,7 @@ pub fn update_alerting(req: UpdateAlertingRequest) -> ()
     w.field_opt("service", req.r#service)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ALERTING, to, move call, move about)? {
@@ -43334,7 +43334,7 @@ pub fn update_application_load_balancer(req: UpdateApplicationLoadBalancerReques
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_LOAD_BALANCER, to, move call, move about)? {
@@ -43372,7 +43372,7 @@ pub fn update_cloud_project_kube(req: UpdateCloudProjectKubeRequest) -> ()
     w.field_patch("force", req.force)
     w.field_opt("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CLOUD_PROJECT_KUBE, to, move call, move about)? {
@@ -43445,7 +43445,7 @@ pub fn update_cloud_project_region_cold_archive_policy(req: UpdateCloudProjectRe
     w.field_opt("objectKey", req.object_key)
     w.field("roleName", req.role_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CLOUD_PROJECT_REGION_COLD_ARCHIVE_POLICY, to, move call, move about)? {
@@ -43486,7 +43486,7 @@ pub fn update_container_lifecycle_configuration(req: UpdateContainerLifecycleCon
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTAINER_LIFECYCLE_CONFIGURATION, to, move call, move about)? {
@@ -43528,7 +43528,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> CloudProjectLoadB
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER, to, move call, move about)? {
@@ -43570,7 +43570,7 @@ pub fn update_network_load_balancer(req: UpdateNetworkLoadBalancerRequest) -> Cl
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NETWORK_LOAD_BALANCER, to, move call, move about)? {
@@ -43613,7 +43613,7 @@ pub fn update_object_on_container_on_region(req: UpdateObjectOnContainerOnRegion
     w.field_patch("legalHold", req.legal_hold)
     w.field_patch("lock", req.lock)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OBJECT_ON_CONTAINER_ON_REGION, to, move call, move about)? {
@@ -43658,7 +43658,7 @@ pub fn update_object_version_on_container_on_region(req: UpdateObjectVersionOnCo
     w.field_patch("legalHold", req.legal_hold)
     w.field_patch("lock", req.lock)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OBJECT_VERSION_ON_CONTAINER_ON_REGION, to, move call, move about)? {
@@ -43703,7 +43703,7 @@ pub fn update_storage_container_on_region(req: UpdateStorageContainerOnRegionReq
     w.field_patch("tags", req.tags)
     w.field_patch("versioning", req.versioning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_STORAGE_CONTAINER_ON_REGION, to, move call, move about)? {

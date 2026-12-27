@@ -211,7 +211,7 @@ pub fn create_access_rule_for_account(req: CreateAccessRuleForAccountRequest) ->
     w.field("mode", req.mode)
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_RULE_FOR_ACCOUNT, to, move call, move about)? {
@@ -259,7 +259,7 @@ pub fn create_access_rule_for_zone(req: CreateAccessRuleForZoneRequest) -> Creat
     w.field("mode", req.mode)
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_RULE_FOR_ZONE, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn create_lockdown(req: CreateLockdownRequest) -> CreateLockdownResponse
     w.field_opt("priority", req.priority)
     w.field("urls", req.urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCKDOWN, to, move call, move about)? {
@@ -380,7 +380,7 @@ pub fn create_rule(req: CreateRuleRequest) -> Option<Vec<FilterRuleResponse>>
     w.field("action", req.action)
     w.field("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -422,7 +422,7 @@ pub fn create_ua_rule(req: CreateUaRuleRequest) -> CreateUaRuleResponse
     w.field("mode", req.mode)
     w.field_opt("paused", req.paused)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_UA_RULE, to, move call, move about)? {
@@ -546,7 +546,7 @@ pub fn delete_access_rule_for_zone(req: DeleteAccessRuleForZoneRequest) -> Delet
     w.begin_object()
     w.field_opt("cascade", req.cascade)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_ACCESS_RULE_FOR_ZONE, to, move call, move about)? {
@@ -772,7 +772,7 @@ pub fn edit_access_rule_for_account(req: EditAccessRuleForAccountRequest) -> Edi
     w.field("mode", req.mode)
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ACCESS_RULE_FOR_ACCOUNT, to, move call, move about)? {
@@ -820,7 +820,7 @@ pub fn edit_access_rule_for_zone(req: EditAccessRuleForZoneRequest) -> EditAcces
     w.field_opt("notes", req.notes)
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ACCESS_RULE_FOR_ZONE, to, move call, move about)? {
@@ -895,7 +895,7 @@ pub fn edit_waf_package(req: EditWafPackageRequest) -> EditWafPackageResponse
     w.field_opt("action_mode", req.action_mode)
     w.field_opt("sensitivity", req.sensitivity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_WAF_PACKAGE, to, move call, move about)? {
@@ -935,7 +935,7 @@ pub fn edit_waf_package_group(req: EditWafPackageGroupRequest) -> Option<std.jso
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_WAF_PACKAGE_GROUP, to, move call, move about)? {
@@ -975,7 +975,7 @@ pub fn edit_waf_package_rule(req: EditWafPackageRuleRequest) -> Option<EditWafPa
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_WAF_PACKAGE_RULE, to, move call, move about)? {
@@ -2325,7 +2325,7 @@ pub fn update_lockdown(req: UpdateLockdownRequest) -> UpdateLockdownResponse
     w.field_opt("paused", req.paused)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOCKDOWN, to, move call, move about)? {
@@ -2369,7 +2369,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.field("action", req.action)
     w.field("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {
@@ -2414,7 +2414,7 @@ pub fn update_ua_rule(req: UpdateUaRuleRequest) -> UpdateUaRuleResponse
     w.field("mode", req.mode)
     w.field_opt("paused", req.paused)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_UA_RULE, to, move call, move about)? {
@@ -2459,7 +2459,7 @@ pub fn update_waf_override(req: UpdateWafOverrideRequest) -> ()
     w.field("rules", req.rules)
     w.field("urls", req.urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WAF_OVERRIDE, to, move call, move about)? {

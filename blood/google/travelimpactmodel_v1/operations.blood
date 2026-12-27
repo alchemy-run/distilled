@@ -186,7 +186,7 @@ pub fn compute_scope3_detailed_flight_emissions_flights(req: ComputeScope3Detail
     w.field_opt("flights", req.flights)
     w.field_opt("modelVersion", req.model_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPUTE_SCOPE3_DETAILED_FLIGHT_EMISSIONS_FLIGHTS, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn compute_scope3_flight_emissions_flights(req: ComputeScope3FlightEmissions
     w.field_opt("modelVersion", req.model_version)
     w.field_opt("flights", req.flights)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPUTE_SCOPE3_FLIGHT_EMISSIONS_FLIGHTS, to, move call, move about)? {

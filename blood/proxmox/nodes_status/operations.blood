@@ -65,7 +65,7 @@ pub fn post_nodes_by_node_status(req: PostNodesByNodeStatusRequest) -> std.json.
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_STATUS, to, move call, move about)? {

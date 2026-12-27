@@ -105,7 +105,7 @@ pub fn create_platform_alerts_destination(req: CreatePlatformAlertsDestinationRe
     w.field_opt("pagerduty_region", req.pagerduty_region)
     w.field_opt("event_kinds", req.event_kinds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLATFORM_ALERTS_DESTINATION, to, move call, move about)? {

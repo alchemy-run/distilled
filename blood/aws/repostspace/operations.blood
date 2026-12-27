@@ -51,7 +51,7 @@ pub fn batch_add_channel_role_to_accessors(req: BatchAddChannelRoleToAccessorsIn
     w.field("accessorIds", req.accessor_ids)
     w.field("channelRole", req.channel_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_ADD_CHANNEL_ROLE_TO_ACCESSORS, to, move call, move about)? {
@@ -105,7 +105,7 @@ pub fn batch_add_role(req: BatchAddRoleInput) -> BatchAddRoleOutput
     w.field("accessorIds", req.accessor_ids)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_ADD_ROLE, to, move call, move about)? {
@@ -161,7 +161,7 @@ pub fn batch_remove_channel_role_from_accessors(req: BatchRemoveChannelRoleFromA
     w.field("accessorIds", req.accessor_ids)
     w.field("channelRole", req.channel_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(BATCH_REMOVE_CHANNEL_ROLE_FROM_ACCESSORS, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn batch_remove_role(req: BatchRemoveRoleInput) -> BatchRemoveRoleOutput
     w.field("accessorIds", req.accessor_ids)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(BATCH_REMOVE_ROLE, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn create_space(req: CreateSpaceInput) -> CreateSpaceOutput
     w.field_opt("roleArn", req.role_arn)
     w.field_opt("supportedEmailDomains", req.supported_email_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SPACE, to, move call, move about)? {
@@ -1063,7 +1063,7 @@ pub fn update_space(req: UpdateSpaceInput) -> ()
     w.field_opt("roleArn", req.role_arn)
     w.field_opt("supportedEmailDomains", req.supported_email_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SPACE, to, move call, move about)? {

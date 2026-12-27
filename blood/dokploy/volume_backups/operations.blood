@@ -51,7 +51,7 @@ pub fn create_volume_backup(req: CreateVolumeBackupRequest) -> std.json.Value
     w.field_opt("createdAt", req.created_at)
     w.field_str("destinationId", req.destination_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VOLUME_BACKUP, to, move call, move about)? {
@@ -251,7 +251,7 @@ pub fn update_volume_backup(req: UpdateVolumeBackupRequest) -> std.json.Value
     w.field_str("destinationId", req.destination_id)
     w.field_str("volumeBackupId", req.volume_backup_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_VOLUME_BACKUP, to, move call, move about)? {

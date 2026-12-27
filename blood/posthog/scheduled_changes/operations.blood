@@ -43,7 +43,7 @@ pub fn create_scheduled_change(req: CreateScheduledChangeRequest) -> ScheduledCh
     w.field_patch("cron_expression", req.cron_expression)
     w.field_patch("end_date", req.end_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULED_CHANGE, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn update_scheduled_change(req: UpdateScheduledChangeRequest) -> ScheduledCh
     w.field_patch("cron_expression", req.cron_expression)
     w.field_patch("end_date", req.end_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEDULED_CHANGE, to, move call, move about)? {
@@ -241,7 +241,7 @@ pub fn update_scheduled_changes_partial(req: UpdateScheduledChangesPartialReques
     w.field_patch("cron_expression", req.cron_expression)
     w.field_patch("end_date", req.end_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULED_CHANGES_PARTIAL, to, move call, move about)? {

@@ -44,7 +44,7 @@ pub fn application_definitions_create_or_update(req: ApplicationDefinitionsCreat
     w.field_opt("sku", req.sku)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATION_DEFINITIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -90,7 +90,7 @@ pub fn applications_create_or_update(req: ApplicationsCreateOrUpdateRequest) -> 
     w.field_str("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -132,7 +132,7 @@ pub fn applications_create_or_update_by_id(req: ApplicationsCreateOrUpdateByIdRe
     w.field_str("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATIONS_CREATE_OR_UPDATE_BY_ID, to, move call, move about)? {
@@ -429,7 +429,7 @@ pub fn jit_requests_create_or_update(req: JitRequestsCreateOrUpdateRequest) -> J
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(JIT_REQUESTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -972,7 +972,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -1015,7 +1015,7 @@ pub fn update_application_access(req: UpdateApplicationAccessRequest) -> ()
     w.field("status", req.status)
     w.field("subStatus", req.sub_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_ACCESS, to, move call, move about)? {
@@ -1057,7 +1057,7 @@ pub fn update_application_by_id(req: UpdateApplicationByIdRequest) -> UpdateAppl
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_BY_ID, to, move call, move about)? {

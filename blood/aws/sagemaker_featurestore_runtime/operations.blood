@@ -42,7 +42,7 @@ pub fn batch_get_record(req: BatchGetRecordRequest) -> BatchGetRecordResponse
     w.field("Identifiers", req.identifiers)
     w.field_opt("ExpirationTimeResponse", req.expiration_time_response)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_RECORD, to, move call, move about)? {

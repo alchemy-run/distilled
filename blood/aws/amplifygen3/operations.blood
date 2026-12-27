@@ -161,7 +161,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     w.field("DefaultEnvironmentsConfiguration", req.default_environments_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     w.field_opt("BranchArn", req.branch_arn)
     w.field_opt("PublishableKeyAction", req.publishable_key_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DEPLOYMENT, to, move call, move about)? {
@@ -287,7 +287,7 @@ pub fn create_domain_association(req: CreateDomainAssociationRequest) -> CreateD
     w.field("DnsManagementType", req.dns_management_type)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DOMAIN_ASSOCIATION, to, move call, move about)? {
@@ -354,7 +354,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     w.field_opt("NetworkConfig", req.network_config)
     w.field_opt("Backend", req.backend)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -412,7 +412,7 @@ pub fn create_integration_configuration(req: CreateIntegrationConfigurationReque
     w.field_opt("Tags", req.tags)
     w.field_opt("EnvironmentVariables", req.environment_variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INTEGRATION_CONFIGURATION, to, move call, move about)? {
@@ -1383,7 +1383,7 @@ pub fn enable_access_control(req: EnableAccessControlRequest) -> EnableAccessCon
     w.field_opt("Rule", req.rule)
     w.field_opt("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_ACCESS_CONTROL, to, move call, move about)? {
@@ -4131,7 +4131,7 @@ pub fn put_environment_variables(req: PutEnvironmentVariablesRequest) -> ()
     w.begin_object()
     w.field("EnvironmentVariables", req.environment_variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ENVIRONMENT_VARIABLES, to, move call, move about)? {
@@ -4189,7 +4189,7 @@ pub fn put_identity_provider_config(req: PutIdentityProviderConfigRequest) -> Pu
     w.field("IdentityProviderConfig", req.identity_provider_config)
     w.field_opt("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_IDENTITY_PROVIDER_CONFIG, to, move call, move about)? {
@@ -4300,7 +4300,7 @@ pub fn restore_branch(req: RestoreBranchRequest) -> RestoreBranchResponse
     w.field_str("BranchArn", req.branch_arn)
     w.field("RestoreToTime", req.restore_to_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESTORE_BRANCH, to, move call, move about)? {
@@ -4522,7 +4522,7 @@ pub fn start_authorization_flow(req: StartAuthorizationFlowRequest) -> StartAuth
     w.field("Provider", req.provider)
     w.field_str("RedirectUrl", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_AUTHORIZATION_FLOW, to, move call, move about)? {
@@ -4731,7 +4731,7 @@ pub fn update_access_control(req: UpdateAccessControlRequest) -> UpdateAccessCon
     w.field_opt("Rule", req.rule)
     w.field_opt("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCESS_CONTROL, to, move call, move about)? {
@@ -4791,7 +4791,7 @@ pub fn update_alias_routing(req: UpdateAliasRoutingRequest) -> UpdateAliasRoutin
     w.field("RoutingConfig", req.routing_config)
     w.field_opt("GradualRolloutConfig", req.gradual_rollout_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ALIAS_ROUTING, to, move call, move about)? {
@@ -4908,7 +4908,7 @@ pub fn update_domain_association(req: UpdateDomainAssociationRequest) -> UpdateD
     w.begin_object()
     w.field_opt("Routing", req.routing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DOMAIN_ASSOCIATION, to, move call, move about)? {
@@ -4974,7 +4974,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> ()
     w.field_opt("Backend", req.backend)
     w.field_opt("NetworkConfig", req.network_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -5031,7 +5031,7 @@ pub fn update_integration_configuration(req: UpdateIntegrationConfigurationReque
     w.field_opt("EnvironmentVariables", req.environment_variables)
     w.field_opt("RemoveEnvironmentVariableKeys", req.remove_environment_variable_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTEGRATION_CONFIGURATION, to, move call, move about)? {

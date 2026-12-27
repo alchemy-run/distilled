@@ -180,7 +180,7 @@ pub fn create_projects_locations_autonomous_databases(req: CreateProjectsLocatio
     w.field_opt("adminPasswordSecretVersion", req.admin_password_secret_version)
     w.field_opt("peerAutonomousDatabases", req.peer_autonomous_databases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_AUTONOMOUS_DATABASES, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn create_projects_locations_cloud_exadata_infrastructures(req: CreateProjec
     w.field_opt("gcpOracleZone", req.gcp_oracle_zone)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLOUD_EXADATA_INFRASTRUCTURES, to, move call, move about)? {
@@ -320,7 +320,7 @@ pub fn create_projects_locations_cloud_vm_clusters(req: CreateProjectsLocationsC
     w.field_opt("network", req.network)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLOUD_VM_CLUSTERS, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn create_projects_locations_database_connections(req: CreateProjectsLocatio
     w.field_opt("createTime", req.create_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATABASE_CONNECTIONS, to, move call, move about)? {
@@ -456,7 +456,7 @@ pub fn create_projects_locations_db_systems(req: CreateProjectsLocationsDbSystem
     w.field_opt("name", req.name)
     w.field_opt("odbSubnet", req.odb_subnet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DB_SYSTEMS, to, move call, move about)? {
@@ -526,7 +526,7 @@ pub fn create_projects_locations_exadb_vm_clusters(req: CreateProjectsLocationsE
     w.field_opt("name", req.name)
     w.field_opt("backupOdbSubnet", req.backup_odb_subnet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_EXADB_VM_CLUSTERS, to, move call, move about)? {
@@ -592,7 +592,7 @@ pub fn create_projects_locations_exascale_db_storage_vaults(req: CreateProjectsL
     w.field_opt("exadataInfrastructure", req.exadata_infrastructure)
     w.field_opt("gcpOracleZone", req.gcp_oracle_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_EXASCALE_DB_STORAGE_VAULTS, to, move call, move about)? {
@@ -656,7 +656,7 @@ pub fn create_projects_locations_goldengate_connection_assignments(req: CreatePr
     w.field_opt("labels", req.labels)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GOLDENGATE_CONNECTION_ASSIGNMENTS, to, move call, move about)? {
@@ -791,7 +791,7 @@ pub fn create_projects_locations_goldengate_deployments(req: CreateProjectsLocat
     w.field_opt("createTime", req.create_time)
     w.field_opt("ociUrl", req.oci_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GOLDENGATE_DEPLOYMENTS, to, move call, move about)? {
@@ -858,7 +858,7 @@ pub fn create_projects_locations_odb_networks(req: CreateProjectsLocationsOdbNet
     w.field_opt("name", req.name)
     w.field_opt("reconciling", req.reconciling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ODB_NETWORKS, to, move call, move about)? {
@@ -920,7 +920,7 @@ pub fn create_projects_locations_odb_networks_odb_dns_zones(req: CreateProjectsL
     w.field_opt("labels", req.labels)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ODB_NETWORKS_ODB_DNS_ZONES, to, move call, move about)? {
@@ -983,7 +983,7 @@ pub fn create_projects_locations_odb_networks_odb_subnets(req: CreateProjectsLoc
     w.field_opt("labels", req.labels)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ODB_NETWORKS_ODB_SUBNETS, to, move call, move about)? {
@@ -2029,7 +2029,7 @@ pub fn generate_wallet_projects_locations_autonomous_databases(req: GenerateWall
     w.field_opt("isRegional", req.is_regional)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_WALLET_PROJECTS_LOCATIONS_AUTONOMOUS_DATABASES, to, move call, move about)? {
@@ -5274,7 +5274,7 @@ pub fn patch_projects_locations_autonomous_databases(req: PatchProjectsLocations
     w.field_opt("adminPasswordSecretVersion", req.admin_password_secret_version)
     w.field_opt("peerAutonomousDatabases", req.peer_autonomous_databases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_AUTONOMOUS_DATABASES, to, move call, move about)? {
@@ -5336,7 +5336,7 @@ pub fn patch_projects_locations_cloud_exadata_infrastructures(req: PatchProjects
     w.field_opt("gcpOracleZone", req.gcp_oracle_zone)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLOUD_EXADATA_INFRASTRUCTURES, to, move call, move about)? {
@@ -5407,7 +5407,7 @@ pub fn patch_projects_locations_cloud_vm_clusters(req: PatchProjectsLocationsClo
     w.field_opt("network", req.network)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLOUD_VM_CLUSTERS, to, move call, move about)? {
@@ -5473,7 +5473,7 @@ pub fn patch_projects_locations_database_connections(req: PatchProjectsLocations
     w.field_opt("createTime", req.create_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATABASE_CONNECTIONS, to, move call, move about)? {
@@ -5537,7 +5537,7 @@ pub fn patch_projects_locations_db_systems(req: PatchProjectsLocationsDbSystemsR
     w.field_opt("odbNetwork", req.odb_network)
     w.field_opt("odbSubnet", req.odb_subnet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DB_SYSTEMS, to, move call, move about)? {
@@ -5605,7 +5605,7 @@ pub fn patch_projects_locations_exadb_vm_clusters(req: PatchProjectsLocationsExa
     w.field_opt("entitlementId", req.entitlement_id)
     w.field_opt("backupOdbSubnet", req.backup_odb_subnet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_EXADB_VM_CLUSTERS, to, move call, move about)? {
@@ -5668,7 +5668,7 @@ pub fn patch_projects_locations_exascale_db_storage_vaults(req: PatchProjectsLoc
     w.field_opt("exadataInfrastructure", req.exadata_infrastructure)
     w.field_opt("gcpOracleZone", req.gcp_oracle_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_EXASCALE_DB_STORAGE_VAULTS, to, move call, move about)? {
@@ -5728,7 +5728,7 @@ pub fn patch_projects_locations_goldengate_connection_assignments(req: PatchProj
     w.field_opt("labels", req.labels)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GOLDENGATE_CONNECTION_ASSIGNMENTS, to, move call, move about)? {
@@ -5855,7 +5855,7 @@ pub fn patch_projects_locations_goldengate_deployments(req: PatchProjectsLocatio
     w.field_opt("createTime", req.create_time)
     w.field_opt("ociUrl", req.oci_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GOLDENGATE_DEPLOYMENTS, to, move call, move about)? {
@@ -5918,7 +5918,7 @@ pub fn patch_projects_locations_odb_networks(req: PatchProjectsLocationsOdbNetwo
     w.field_opt("network", req.network)
     w.field_opt("reconciling", req.reconciling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ODB_NETWORKS, to, move call, move about)? {
@@ -5977,7 +5977,7 @@ pub fn patch_projects_locations_odb_networks_odb_dns_zones(req: PatchProjectsLoc
     w.field_opt("labels", req.labels)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ODB_NETWORKS_ODB_DNS_ZONES, to, move call, move about)? {
@@ -6037,7 +6037,7 @@ pub fn patch_projects_locations_odb_networks_odb_subnets(req: PatchProjectsLocat
     w.field_opt("labels", req.labels)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ODB_NETWORKS_ODB_SUBNETS, to, move call, move about)? {
@@ -6612,7 +6612,7 @@ pub fn test_projects_locations_goldengate_connection_assignments(req: TestProjec
     w.begin_object()
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_PROJECTS_LOCATIONS_GOLDENGATE_CONNECTION_ASSIGNMENTS, to, move call, move about)? {

@@ -564,7 +564,7 @@ pub fn start_for_authenticated_user(req: StartForAuthenticatedUserRequest) -> Mi
     w.field_opt("exclude", req.exclude)
     w.field("repositories", req.repositories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -607,7 +607,7 @@ pub fn start_for_org(req: StartForOrgRequest) -> Migration
     w.field_opt("org_metadata_only", req.org_metadata_only)
     w.field_opt("exclude", req.exclude)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_FOR_ORG, to, move call, move about)? {

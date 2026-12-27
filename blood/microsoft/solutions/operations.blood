@@ -382,7 +382,7 @@ pub fn browse(req: BrowseRequest) -> BrowseResponse
     w.field_patch("orderBy", req.order_by)
     w.field_patch("optimizedBrowse", req.optimized_browse)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -981,7 +981,7 @@ pub fn create_appointments(req: CreateAppointmentsRequest) -> CreateAppointments
     w.field_opt("staffMemberIds", req.staff_member_ids)
     w.field_opt("startDateTime", req.start_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPOINTMENTS, to, move call, move about)? {
@@ -1029,7 +1029,7 @@ pub fn create_attendance_records(req: CreateAttendanceRecordsRequest) -> CreateA
     w.field_patch("role", req.role)
     w.field_patch("totalAttendanceInSeconds", req.total_attendance_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTENDANCE_RECORDS, to, move call, move about)? {
@@ -1071,7 +1071,7 @@ pub fn create_attendance_reports(req: CreateAttendanceReportsRequest) -> CreateA
     w.field_patch("meetingStartDateTime", req.meeting_start_date_time)
     w.field_patch("totalParticipantCount", req.total_participant_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTENDANCE_REPORTS, to, move call, move about)? {
@@ -1119,7 +1119,7 @@ pub fn create_attendance_reports_attendance_records(req: CreateAttendanceReports
     w.field_patch("role", req.role)
     w.field_patch("totalAttendanceInSeconds", req.total_attendance_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTENDANCE_REPORTS_ATTENDANCE_RECORDS, to, move call, move about)? {
@@ -1165,7 +1165,7 @@ pub fn create_booking_businesses(req: CreateBookingBusinessesRequest) -> CreateB
     w.field_patch("schedulingPolicy", req.scheduling_policy)
     w.field_patch("webSiteUrl", req.web_site_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKING_BUSINESSES, to, move call, move about)? {
@@ -1233,7 +1233,7 @@ pub fn create_browse_sessions(req: CreateBrowseSessionsRequest) -> CreateBrowseS
     w.field_patch("restorePointId", req.restore_point_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BROWSE_SESSIONS, to, move call, move about)? {
@@ -1299,7 +1299,7 @@ pub fn create_calendar_view(req: CreateCalendarViewRequest) -> CreateCalendarVie
     w.field_opt("staffMemberIds", req.staff_member_ids)
     w.field_opt("startDateTime", req.start_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CALENDAR_VIEW, to, move call, move about)? {
@@ -1346,7 +1346,7 @@ pub fn create_cross_tenant_migration_jobs(req: CreateCrossTenantMigrationJobsReq
     w.field_opt("targetTenantId", req.target_tenant_id)
     w.field_opt("workloads", req.workloads)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CROSS_TENANT_MIGRATION_JOBS, to, move call, move about)? {
@@ -1423,7 +1423,7 @@ pub fn create_custom_questions(req: CreateCustomQuestionsRequest) -> CreateCusto
     w.field_opt("displayName", req.display_name)
     w.field_patch("lastUpdatedDateTime", req.last_updated_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_QUESTIONS, to, move call, move about)? {
@@ -1461,7 +1461,7 @@ pub fn create_drive_inclusion_rules(req: CreateDriveInclusionRulesRequest) -> Cr
     w.field_patch("status", req.status)
     w.field_patch("driveExpression", req.drive_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DRIVE_INCLUSION_RULES, to, move call, move about)? {
@@ -1502,7 +1502,7 @@ pub fn create_drive_protection_units(req: CreateDriveProtectionUnitsRequest) -> 
     w.field_patch("status", req.status)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DRIVE_PROTECTION_UNITS, to, move call, move about)? {
@@ -1541,7 +1541,7 @@ pub fn create_drive_protection_units_bulk_addition_jobs(req: CreateDriveProtecti
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("drives", req.drives)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DRIVE_PROTECTION_UNITS_BULK_ADDITION_JOBS, to, move call, move about)? {
@@ -1583,7 +1583,7 @@ pub fn create_drive_restore_artifacts(req: CreateDriveRestoreArtifactsRequest) -
     w.field_patch("status", req.status)
     w.field_patch("restoredSiteId", req.restored_site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DRIVE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -1636,7 +1636,7 @@ pub fn create_drive_restore_artifacts_bulk_addition_requests(req: CreateDriveRes
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("drives", req.drives)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DRIVE_RESTORE_ARTIFACTS_BULK_ADDITION_REQUESTS, to, move call, move about)? {
@@ -1675,7 +1675,7 @@ pub fn create_events(req: CreateEventsRequest) -> CreateEventsResponse
     w.field_patch("startDateTime", req.start_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENTS, to, move call, move about)? {
@@ -1716,7 +1716,7 @@ pub fn create_exchange_protection_policies(req: CreateExchangeProtectionPolicies
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXCHANGE_PROTECTION_POLICIES, to, move call, move about)? {
@@ -1756,7 +1756,7 @@ pub fn create_exchange_restore_sessions(req: CreateExchangeRestoreSessionsReques
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXCHANGE_RESTORE_SESSIONS, to, move call, move about)? {
@@ -1804,7 +1804,7 @@ pub fn create_granular_drive_restore_artifacts(req: CreateGranularDriveRestoreAr
     w.field_patch("webUrl", req.web_url)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRANULAR_DRIVE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -1849,7 +1849,7 @@ pub fn create_granular_mailbox_restore_artifacts(req: CreateGranularMailboxResto
     w.field_patch("artifactCount", req.artifact_count)
     w.field_opt("searchResponseId", req.search_response_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRANULAR_MAILBOX_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -1897,7 +1897,7 @@ pub fn create_granular_site_restore_artifacts(req: CreateGranularSiteRestoreArti
     w.field_patch("webUrl", req.web_url)
     w.field_patch("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRANULAR_SITE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -1935,7 +1935,7 @@ pub fn create_mailbox_inclusion_rules(req: CreateMailboxInclusionRulesRequest) -
     w.field_patch("status", req.status)
     w.field_patch("mailboxExpression", req.mailbox_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAILBOX_INCLUSION_RULES, to, move call, move about)? {
@@ -1976,7 +1976,7 @@ pub fn create_mailbox_protection_units(req: CreateMailboxProtectionUnitsRequest)
     w.field_patch("status", req.status)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAILBOX_PROTECTION_UNITS, to, move call, move about)? {
@@ -2015,7 +2015,7 @@ pub fn create_mailbox_protection_units_bulk_addition_jobs(req: CreateMailboxProt
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("mailboxes", req.mailboxes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAILBOX_PROTECTION_UNITS_BULK_ADDITION_JOBS, to, move call, move about)? {
@@ -2058,7 +2058,7 @@ pub fn create_mailbox_restore_artifacts(req: CreateMailboxRestoreArtifactsReques
     w.field_patch("restoredFolderId", req.restored_folder_id)
     w.field_patch("restoredItemCount", req.restored_item_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAILBOX_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -2111,7 +2111,7 @@ pub fn create_mailbox_restore_artifacts_bulk_addition_requests(req: CreateMailbo
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("mailboxes", req.mailboxes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAILBOX_RESTORE_ARTIFACTS_BULK_ADDITION_REQUESTS, to, move call, move about)? {
@@ -2149,7 +2149,7 @@ pub fn create_one_drive_for_business_browse_sessions(req: CreateOneDriveForBusin
     w.field_opt("status", req.status)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONE_DRIVE_FOR_BUSINESS_BROWSE_SESSIONS, to, move call, move about)? {
@@ -2190,7 +2190,7 @@ pub fn create_one_drive_for_business_protection_policies(req: CreateOneDriveForB
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONE_DRIVE_FOR_BUSINESS_PROTECTION_POLICIES, to, move call, move about)? {
@@ -2234,7 +2234,7 @@ pub fn create_one_drive_for_business_restore_sessions(req: CreateOneDriveForBusi
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONE_DRIVE_FOR_BUSINESS_RESTORE_SESSIONS, to, move call, move about)? {
@@ -2273,7 +2273,7 @@ pub fn create_presenters(req: CreatePresentersRequest) -> CreatePresentersRespon
     w.field_patch("identity", req.identity)
     w.field_patch("presenterDetails", req.presenter_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRESENTERS, to, move call, move about)? {
@@ -2312,7 +2312,7 @@ pub fn create_protection_policies(req: CreateProtectionPoliciesRequest) -> Creat
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROTECTION_POLICIES, to, move call, move about)? {
@@ -2438,7 +2438,7 @@ pub fn create_registrations(req: CreateRegistrationsRequest) -> CreateRegistrati
     w.field_patch("status", req.status)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRATIONS, to, move call, move about)? {
@@ -2471,7 +2471,7 @@ pub fn create_restore_points(req: CreateRestorePointsRequest) -> CreateRestorePo
     w.field_patch("protectionDateTime", req.protection_date_time)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESTORE_POINTS, to, move call, move about)? {
@@ -2511,7 +2511,7 @@ pub fn create_restore_sessions(req: CreateRestoreSessionsRequest) -> CreateResto
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESTORE_SESSIONS, to, move call, move about)? {
@@ -2547,7 +2547,7 @@ pub fn create_service_apps(req: CreateServiceAppsRequest) -> CreateServiceAppsRe
     w.field_patch("registrationDateTime", req.registration_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_APPS, to, move call, move about)? {
@@ -2606,7 +2606,7 @@ pub fn create_services(req: CreateServicesRequest) -> CreateServicesResponse
     w.field_opt("smsNotificationsEnabled", req.sms_notifications_enabled)
     w.field_opt("staffMemberIds", req.staff_member_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICES, to, move call, move about)? {
@@ -2722,7 +2722,7 @@ pub fn create_sessions_attendance_reports(req: CreateSessionsAttendanceReportsRe
     w.field_patch("meetingStartDateTime", req.meeting_start_date_time)
     w.field_patch("totalParticipantCount", req.total_participant_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSIONS_ATTENDANCE_REPORTS, to, move call, move about)? {
@@ -2770,7 +2770,7 @@ pub fn create_sessions_attendance_reports_attendance_records(req: CreateSessions
     w.field_patch("role", req.role)
     w.field_patch("totalAttendanceInSeconds", req.total_attendance_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSIONS_ATTENDANCE_REPORTS_ATTENDANCE_RECORDS, to, move call, move about)? {
@@ -2808,7 +2808,7 @@ pub fn create_share_point_browse_sessions(req: CreateSharePointBrowseSessionsReq
     w.field_opt("status", req.status)
     w.field_patch("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHARE_POINT_BROWSE_SESSIONS, to, move call, move about)? {
@@ -2849,7 +2849,7 @@ pub fn create_share_point_protection_policies(req: CreateSharePointProtectionPol
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHARE_POINT_PROTECTION_POLICIES, to, move call, move about)? {
@@ -2893,7 +2893,7 @@ pub fn create_share_point_restore_sessions(req: CreateSharePointRestoreSessionsR
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHARE_POINT_RESTORE_SESSIONS, to, move call, move about)? {
@@ -2931,7 +2931,7 @@ pub fn create_site_inclusion_rules(req: CreateSiteInclusionRulesRequest) -> Crea
     w.field_patch("status", req.status)
     w.field_patch("siteExpression", req.site_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_INCLUSION_RULES, to, move call, move about)? {
@@ -2972,7 +2972,7 @@ pub fn create_site_protection_units(req: CreateSiteProtectionUnitsRequest) -> Cr
     w.field_patch("status", req.status)
     w.field_patch("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_PROTECTION_UNITS, to, move call, move about)? {
@@ -3011,7 +3011,7 @@ pub fn create_site_protection_units_bulk_addition_jobs(req: CreateSiteProtection
     w.field_opt("siteIds", req.site_ids)
     w.field_opt("siteWebUrls", req.site_web_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_PROTECTION_UNITS_BULK_ADDITION_JOBS, to, move call, move about)? {
@@ -3053,7 +3053,7 @@ pub fn create_site_restore_artifacts(req: CreateSiteRestoreArtifactsRequest) -> 
     w.field_patch("status", req.status)
     w.field_patch("restoredSiteId", req.restored_site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -3106,7 +3106,7 @@ pub fn create_site_restore_artifacts_bulk_addition_requests(req: CreateSiteResto
     w.field_opt("siteIds", req.site_ids)
     w.field_opt("siteWebUrls", req.site_web_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_RESTORE_ARTIFACTS_BULK_ADDITION_REQUESTS, to, move call, move about)? {
@@ -3186,7 +3186,7 @@ pub fn create_townhalls(req: CreateTownhallsRequest) -> CreateTownhallsResponse
     w.field_opt("invitedAttendees", req.invited_attendees)
     w.field_patch("isInviteOnly", req.is_invite_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOWNHALLS, to, move call, move about)? {
@@ -3227,7 +3227,7 @@ pub fn create_townhalls_presenters(req: CreateTownhallsPresentersRequest) -> Cre
     w.field_patch("identity", req.identity)
     w.field_patch("presenterDetails", req.presenter_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOWNHALLS_PRESENTERS, to, move call, move about)? {
@@ -3274,7 +3274,7 @@ pub fn create_townhalls_registrations(req: CreateTownhallsRegistrationsRequest) 
     w.field_patch("status", req.status)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOWNHALLS_REGISTRATIONS, to, move call, move about)? {
@@ -3390,7 +3390,7 @@ pub fn create_townhalls_sessions_attendance_reports(req: CreateTownhallsSessions
     w.field_patch("meetingStartDateTime", req.meeting_start_date_time)
     w.field_patch("totalParticipantCount", req.total_participant_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOWNHALLS_SESSIONS_ATTENDANCE_REPORTS, to, move call, move about)? {
@@ -3429,7 +3429,7 @@ pub fn create_users(req: CreateUsersRequest) -> CreateUsersResponse
     w.field_opt("lastUpdatedDateTime", req.last_updated_date_time)
     w.field_opt("taskType", req.task_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS, to, move call, move about)? {
@@ -3470,7 +3470,7 @@ pub fn create_webinars(req: CreateWebinarsRequest) -> CreateWebinarsResponse
     w.field_patch("audience", req.audience)
     w.field_opt("coOrganizers", req.co_organizers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBINARS, to, move call, move about)? {
@@ -3511,7 +3511,7 @@ pub fn create_webinars_presenters(req: CreateWebinarsPresentersRequest) -> Creat
     w.field_patch("identity", req.identity)
     w.field_patch("presenterDetails", req.presenter_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBINARS_PRESENTERS, to, move call, move about)? {
@@ -19862,7 +19862,7 @@ pub fn search(req: SearchRequest) -> Option<RestorePointSearchResponse>
     w.field_patch("artifactQuery", req.artifact_query)
     w.field_patch("policyId", req.policy_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH, to, move call, move about)? {
@@ -19995,7 +19995,7 @@ pub fn update_appointments(req: UpdateAppointmentsRequest) -> UpdateAppointments
     w.field_opt("staffMemberIds", req.staff_member_ids)
     w.field_opt("startDateTime", req.start_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPOINTMENTS, to, move call, move about)? {
@@ -20044,7 +20044,7 @@ pub fn update_attendance_records(req: UpdateAttendanceRecordsRequest) -> UpdateA
     w.field_patch("role", req.role)
     w.field_patch("totalAttendanceInSeconds", req.total_attendance_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ATTENDANCE_RECORDS, to, move call, move about)? {
@@ -20087,7 +20087,7 @@ pub fn update_attendance_reports(req: UpdateAttendanceReportsRequest) -> UpdateA
     w.field_patch("meetingStartDateTime", req.meeting_start_date_time)
     w.field_patch("totalParticipantCount", req.total_participant_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ATTENDANCE_REPORTS, to, move call, move about)? {
@@ -20136,7 +20136,7 @@ pub fn update_attendance_reports_attendance_records(req: UpdateAttendanceReports
     w.field_patch("role", req.role)
     w.field_patch("totalAttendanceInSeconds", req.total_attendance_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ATTENDANCE_REPORTS_ATTENDANCE_RECORDS, to, move call, move about)? {
@@ -20167,7 +20167,7 @@ pub fn update_backup_restore(req: UpdateBackupRestoreRequest) -> UpdateBackupRes
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("serviceStatus", req.service_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKUP_RESTORE, to, move call, move about)? {
@@ -20215,7 +20215,7 @@ pub fn update_booking_businesses(req: UpdateBookingBusinessesRequest) -> UpdateB
     w.field_patch("schedulingPolicy", req.scheduling_policy)
     w.field_patch("webSiteUrl", req.web_site_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOOKING_BUSINESSES, to, move call, move about)? {
@@ -20293,7 +20293,7 @@ pub fn update_browse_sessions(req: UpdateBrowseSessionsRequest) -> UpdateBrowseS
     w.field_patch("restorePointId", req.restore_point_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BROWSE_SESSIONS, to, move call, move about)? {
@@ -20346,7 +20346,7 @@ pub fn update_by_display_name(req: UpdateByDisplayNameRequest) -> UpdateByDispla
     w.field_opt("targetTenantId", req.target_tenant_id)
     w.field_opt("workloads", req.workloads)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BY_DISPLAY_NAME, to, move call, move about)? {
@@ -20394,7 +20394,7 @@ pub fn update_by_email(req: UpdateByEmailRequest) -> UpdateByEmailResponse
     w.field_patch("status", req.status)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BY_EMAIL, to, move call, move about)? {
@@ -20442,7 +20442,7 @@ pub fn update_by_user_id(req: UpdateByUserIdRequest) -> UpdateByUserIdResponse
     w.field_opt("registrationQuestionAnswers", req.registration_question_answers)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BY_USER_ID, to, move call, move about)? {
@@ -20509,7 +20509,7 @@ pub fn update_calendar_view(req: UpdateCalendarViewRequest) -> UpdateCalendarVie
     w.field_opt("staffMemberIds", req.staff_member_ids)
     w.field_opt("startDateTime", req.start_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CALENDAR_VIEW, to, move call, move about)? {
@@ -20562,7 +20562,7 @@ pub fn update_cross_tenant_migration_jobs(req: UpdateCrossTenantMigrationJobsReq
     w.field_opt("targetTenantId", req.target_tenant_id)
     w.field_opt("workloads", req.workloads)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CROSS_TENANT_MIGRATION_JOBS, to, move call, move about)? {
@@ -20641,7 +20641,7 @@ pub fn update_custom_questions(req: UpdateCustomQuestionsRequest) -> UpdateCusto
     w.field_opt("displayName", req.display_name)
     w.field_patch("lastUpdatedDateTime", req.last_updated_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_QUESTIONS, to, move call, move about)? {
@@ -20684,7 +20684,7 @@ pub fn update_drive_inclusion_rules(req: UpdateDriveInclusionRulesRequest) -> Up
     w.field_patch("status", req.status)
     w.field_patch("driveExpression", req.drive_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DRIVE_INCLUSION_RULES, to, move call, move about)? {
@@ -20730,7 +20730,7 @@ pub fn update_drive_protection_units(req: UpdateDriveProtectionUnitsRequest) -> 
     w.field_patch("status", req.status)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DRIVE_PROTECTION_UNITS, to, move call, move about)? {
@@ -20774,7 +20774,7 @@ pub fn update_drive_protection_units_bulk_addition_jobs(req: UpdateDriveProtecti
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("drives", req.drives)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DRIVE_PROTECTION_UNITS_BULK_ADDITION_JOBS, to, move call, move about)? {
@@ -20817,7 +20817,7 @@ pub fn update_drive_restore_artifacts(req: UpdateDriveRestoreArtifactsRequest) -
     w.field_patch("status", req.status)
     w.field_patch("restoredSiteId", req.restored_site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DRIVE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -20868,7 +20868,7 @@ pub fn update_drive_restore_artifacts_bulk_addition_requests(req: UpdateDriveRes
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("drives", req.drives)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DRIVE_RESTORE_ARTIFACTS_BULK_ADDITION_REQUESTS, to, move call, move about)? {
@@ -20901,7 +20901,7 @@ pub fn update_email_notifications_setting(req: UpdateEmailNotificationsSettingRe
     w.field_opt("isEnabled", req.is_enabled)
     w.field_opt("recipients", req.recipients)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EMAIL_NOTIFICATIONS_SETTING, to, move call, move about)? {
@@ -20945,7 +20945,7 @@ pub fn update_events(req: UpdateEventsRequest) -> UpdateEventsResponse
     w.field_patch("startDateTime", req.start_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EVENTS, to, move call, move about)? {
@@ -20990,7 +20990,7 @@ pub fn update_exchange_protection_policies(req: UpdateExchangeProtectionPolicies
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXCHANGE_PROTECTION_POLICIES, to, move call, move about)? {
@@ -21035,7 +21035,7 @@ pub fn update_exchange_restore_sessions(req: UpdateExchangeRestoreSessionsReques
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXCHANGE_RESTORE_SESSIONS, to, move call, move about)? {
@@ -21084,7 +21084,7 @@ pub fn update_granular_drive_restore_artifacts(req: UpdateGranularDriveRestoreAr
     w.field_patch("webUrl", req.web_url)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GRANULAR_DRIVE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -21130,7 +21130,7 @@ pub fn update_granular_mailbox_restore_artifacts(req: UpdateGranularMailboxResto
     w.field_patch("artifactCount", req.artifact_count)
     w.field_opt("searchResponseId", req.search_response_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GRANULAR_MAILBOX_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -21179,7 +21179,7 @@ pub fn update_granular_site_restore_artifacts(req: UpdateGranularSiteRestoreArti
     w.field_patch("webUrl", req.web_url)
     w.field_patch("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GRANULAR_SITE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -21222,7 +21222,7 @@ pub fn update_mailbox_inclusion_rules(req: UpdateMailboxInclusionRulesRequest) -
     w.field_patch("status", req.status)
     w.field_patch("mailboxExpression", req.mailbox_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_INCLUSION_RULES, to, move call, move about)? {
@@ -21268,7 +21268,7 @@ pub fn update_mailbox_protection_units(req: UpdateMailboxProtectionUnitsRequest)
     w.field_patch("status", req.status)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_PROTECTION_UNITS, to, move call, move about)? {
@@ -21312,7 +21312,7 @@ pub fn update_mailbox_protection_units_bulk_addition_jobs(req: UpdateMailboxProt
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("mailboxes", req.mailboxes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_PROTECTION_UNITS_BULK_ADDITION_JOBS, to, move call, move about)? {
@@ -21356,7 +21356,7 @@ pub fn update_mailbox_restore_artifacts(req: UpdateMailboxRestoreArtifactsReques
     w.field_patch("restoredFolderId", req.restored_folder_id)
     w.field_patch("restoredItemCount", req.restored_item_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -21407,7 +21407,7 @@ pub fn update_mailbox_restore_artifacts_bulk_addition_requests(req: UpdateMailbo
     w.field_opt("directoryObjectIds", req.directory_object_ids)
     w.field_opt("mailboxes", req.mailboxes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_RESTORE_ARTIFACTS_BULK_ADDITION_REQUESTS, to, move call, move about)? {
@@ -21480,7 +21480,7 @@ pub fn update_one_drive_for_business_browse_sessions(req: UpdateOneDriveForBusin
     w.field_opt("status", req.status)
     w.field_patch("directoryObjectId", req.directory_object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONE_DRIVE_FOR_BUSINESS_BROWSE_SESSIONS, to, move call, move about)? {
@@ -21526,7 +21526,7 @@ pub fn update_one_drive_for_business_protection_policies(req: UpdateOneDriveForB
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONE_DRIVE_FOR_BUSINESS_PROTECTION_POLICIES, to, move call, move about)? {
@@ -21572,7 +21572,7 @@ pub fn update_one_drive_for_business_restore_sessions(req: UpdateOneDriveForBusi
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONE_DRIVE_FOR_BUSINESS_RESTORE_SESSIONS, to, move call, move about)? {
@@ -21612,7 +21612,7 @@ pub fn update_presenters(req: UpdatePresentersRequest) -> UpdatePresentersRespon
     w.field_patch("identity", req.identity)
     w.field_patch("presenterDetails", req.presenter_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRESENTERS, to, move call, move about)? {
@@ -21656,7 +21656,7 @@ pub fn update_protection_policies(req: UpdateProtectionPoliciesRequest) -> Updat
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROTECTION_POLICIES, to, move call, move about)? {
@@ -21735,7 +21735,7 @@ pub fn update_registration_configuration(req: UpdateRegistrationConfigurationReq
     w.field_patch("isWaitlistEnabled", req.is_waitlist_enabled)
     w.field_patch("registrationWebUrl", req.registration_web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRATION_CONFIGURATION, to, move call, move about)? {
@@ -21822,7 +21822,7 @@ pub fn update_registrations(req: UpdateRegistrationsRequest) -> UpdateRegistrati
     w.field_patch("status", req.status)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRATIONS, to, move call, move about)? {
@@ -21870,7 +21870,7 @@ pub fn update_registrations_by_email(req: UpdateRegistrationsByEmailRequest) -> 
     w.field_patch("status", req.status)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRATIONS_BY_EMAIL, to, move call, move about)? {
@@ -21918,7 +21918,7 @@ pub fn update_registrations_by_user_id(req: UpdateRegistrationsByUserIdRequest) 
     w.field_opt("registrationQuestionAnswers", req.registration_question_answers)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRATIONS_BY_USER_ID, to, move call, move about)? {
@@ -21986,7 +21986,7 @@ pub fn update_restore_points(req: UpdateRestorePointsRequest) -> UpdateRestorePo
     w.field_patch("protectionDateTime", req.protection_date_time)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESTORE_POINTS, to, move call, move about)? {
@@ -22031,7 +22031,7 @@ pub fn update_restore_sessions(req: UpdateRestoreSessionsRequest) -> UpdateResto
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESTORE_SESSIONS, to, move call, move about)? {
@@ -22072,7 +22072,7 @@ pub fn update_service_apps(req: UpdateServiceAppsRequest) -> UpdateServiceAppsRe
     w.field_patch("registrationDateTime", req.registration_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_APPS, to, move call, move about)? {
@@ -22136,7 +22136,7 @@ pub fn update_services(req: UpdateServicesRequest) -> UpdateServicesResponse
     w.field_opt("smsNotificationsEnabled", req.sms_notifications_enabled)
     w.field_opt("staffMemberIds", req.staff_member_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICES, to, move call, move about)? {
@@ -22254,7 +22254,7 @@ pub fn update_sessions_attendance_reports(req: UpdateSessionsAttendanceReportsRe
     w.field_patch("meetingStartDateTime", req.meeting_start_date_time)
     w.field_patch("totalParticipantCount", req.total_participant_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SESSIONS_ATTENDANCE_REPORTS, to, move call, move about)? {
@@ -22303,7 +22303,7 @@ pub fn update_sessions_attendance_reports_attendance_records(req: UpdateSessions
     w.field_patch("role", req.role)
     w.field_patch("totalAttendanceInSeconds", req.total_attendance_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SESSIONS_ATTENDANCE_REPORTS_ATTENDANCE_RECORDS, to, move call, move about)? {
@@ -22346,7 +22346,7 @@ pub fn update_share_point_browse_sessions(req: UpdateSharePointBrowseSessionsReq
     w.field_opt("status", req.status)
     w.field_patch("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHARE_POINT_BROWSE_SESSIONS, to, move call, move about)? {
@@ -22391,7 +22391,7 @@ pub fn update_share_point_protection_policies(req: UpdateSharePointProtectionPol
     w.field_opt("retentionSettings", req.retention_settings)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHARE_POINT_PROTECTION_POLICIES, to, move call, move about)? {
@@ -22436,7 +22436,7 @@ pub fn update_share_point_restore_sessions(req: UpdateSharePointRestoreSessionsR
     w.field_patch("restoreSessionArtifactCount", req.restore_session_artifact_count)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHARE_POINT_RESTORE_SESSIONS, to, move call, move about)? {
@@ -22479,7 +22479,7 @@ pub fn update_site_inclusion_rules(req: UpdateSiteInclusionRulesRequest) -> Upda
     w.field_patch("status", req.status)
     w.field_patch("siteExpression", req.site_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITE_INCLUSION_RULES, to, move call, move about)? {
@@ -22525,7 +22525,7 @@ pub fn update_site_protection_units(req: UpdateSiteProtectionUnitsRequest) -> Up
     w.field_patch("status", req.status)
     w.field_patch("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITE_PROTECTION_UNITS, to, move call, move about)? {
@@ -22569,7 +22569,7 @@ pub fn update_site_protection_units_bulk_addition_jobs(req: UpdateSiteProtection
     w.field_opt("siteIds", req.site_ids)
     w.field_opt("siteWebUrls", req.site_web_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITE_PROTECTION_UNITS_BULK_ADDITION_JOBS, to, move call, move about)? {
@@ -22612,7 +22612,7 @@ pub fn update_site_restore_artifacts(req: UpdateSiteRestoreArtifactsRequest) -> 
     w.field_patch("status", req.status)
     w.field_patch("restoredSiteId", req.restored_site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITE_RESTORE_ARTIFACTS, to, move call, move about)? {
@@ -22663,7 +22663,7 @@ pub fn update_site_restore_artifacts_bulk_addition_requests(req: UpdateSiteResto
     w.field_opt("siteIds", req.site_ids)
     w.field_opt("siteWebUrls", req.site_web_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITE_RESTORE_ARTIFACTS_BULK_ADDITION_REQUESTS, to, move call, move about)? {
@@ -22780,7 +22780,7 @@ pub fn update_townhalls(req: UpdateTownhallsRequest) -> UpdateTownhallsResponse
     w.field_opt("invitedAttendees", req.invited_attendees)
     w.field_patch("isInviteOnly", req.is_invite_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOWNHALLS, to, move call, move about)? {
@@ -22820,7 +22820,7 @@ pub fn update_townhalls_presenters(req: UpdateTownhallsPresentersRequest) -> Upd
     w.field_patch("identity", req.identity)
     w.field_patch("presenterDetails", req.presenter_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOWNHALLS_PRESENTERS, to, move call, move about)? {
@@ -22860,7 +22860,7 @@ pub fn update_townhalls_registration_configuration(req: UpdateTownhallsRegistrat
     w.field_patch("isWaitlistEnabled", req.is_waitlist_enabled)
     w.field_patch("registrationWebUrl", req.registration_web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOWNHALLS_REGISTRATION_CONFIGURATION, to, move call, move about)? {
@@ -22908,7 +22908,7 @@ pub fn update_townhalls_registrations(req: UpdateTownhallsRegistrationsRequest) 
     w.field_patch("status", req.status)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOWNHALLS_REGISTRATIONS, to, move call, move about)? {
@@ -23026,7 +23026,7 @@ pub fn update_townhalls_sessions_attendance_reports(req: UpdateTownhallsSessions
     w.field_patch("meetingStartDateTime", req.meeting_start_date_time)
     w.field_patch("totalParticipantCount", req.total_participant_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOWNHALLS_SESSIONS_ATTENDANCE_REPORTS, to, move call, move about)? {
@@ -23066,7 +23066,7 @@ pub fn update_users(req: UpdateUsersRequest) -> UpdateUsersResponse
     w.field_opt("lastUpdatedDateTime", req.last_updated_date_time)
     w.field_opt("taskType", req.task_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USERS, to, move call, move about)? {
@@ -23143,7 +23143,7 @@ pub fn update_webinars(req: UpdateWebinarsRequest) -> UpdateWebinarsResponse
     w.field_patch("audience", req.audience)
     w.field_opt("coOrganizers", req.co_organizers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBINARS, to, move call, move about)? {
@@ -23184,7 +23184,7 @@ pub fn update_webinars_presenters(req: UpdateWebinarsPresentersRequest) -> Updat
     w.field_patch("identity", req.identity)
     w.field_patch("presenterDetails", req.presenter_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBINARS_PRESENTERS, to, move call, move about)? {

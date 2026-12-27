@@ -213,7 +213,7 @@ pub fn create_projects_locations_queues(req: CreateProjectsLocationsQueuesReques
     w.field_opt("name", req.name)
     w.field_opt("stackdriverLoggingConfig", req.stackdriver_logging_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_QUEUES, to, move call, move about)? {
@@ -889,7 +889,7 @@ pub fn patch_projects_locations_queues(req: PatchProjectsLocationsQueuesRequest)
     w.field_opt("retryConfig", req.retry_config)
     w.field_opt("stackdriverLoggingConfig", req.stackdriver_logging_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_QUEUES, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn run_projects_locations_queues_tasks(req: RunProjectsLocationsQueuesTasksR
     w.begin_object()
     w.field_opt("responseView", req.response_view)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_PROJECTS_LOCATIONS_QUEUES_TASKS, to, move call, move about)? {

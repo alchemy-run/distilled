@@ -131,7 +131,7 @@ pub fn fabric_capacities_create_or_update(req: FabricCapacitiesCreateOrUpdateReq
     w.field("properties", req.properties)
     w.field("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FABRIC_CAPACITIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn update_fabric_capacity(req: UpdateFabricCapacityRequest) -> UpdateFabricC
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FABRIC_CAPACITY, to, move call, move about)? {

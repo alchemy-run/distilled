@@ -387,7 +387,7 @@ pub fn create_acceptance_statuses(req: CreateAcceptanceStatusesRequest) -> Creat
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCEPTANCE_STATUSES, to, move call, move about)? {
@@ -458,7 +458,7 @@ pub fn create_app_log_collection_requests(req: CreateAppLogCollectionRequestsReq
     w.field_patch("errorMessage", req.error_message)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APP_LOG_COLLECTION_REQUESTS, to, move call, move about)? {
@@ -580,7 +580,7 @@ pub fn create_cloud_p_cs(req: CreateCloudPCsRequest) -> CreateCloudPCsResponse
     w.field_patch("servicePlanName", req.service_plan_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_P_CS, to, move call, move about)? {
@@ -619,7 +619,7 @@ pub fn create_compliance_management_partners(req: CreateComplianceManagementPart
     w.field_opt("macOsOnboarded", req.mac_os_onboarded)
     w.field_opt("partnerState", req.partner_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPLIANCE_MANAGEMENT_PARTNERS, to, move call, move about)? {
@@ -655,7 +655,7 @@ pub fn create_detected_apps(req: CreateDetectedAppsRequest) -> CreateDetectedApp
     w.field_opt("sizeInByte", req.size_in_byte)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DETECTED_APPS, to, move call, move about)? {
@@ -701,7 +701,7 @@ pub fn create_detected_malware_state(req: CreateDetectedMalwareStateRequest) -> 
     w.field_patch("state", req.state)
     w.field_patch("threatState", req.threat_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DETECTED_MALWARE_STATE, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn create_device_compliance_policies(req: CreateDeviceCompliancePoliciesRequ
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_POLICIES, to, move call, move about)? {
@@ -850,7 +850,7 @@ pub fn create_device_compliance_policies_device_setting_state_summaries(req: Cre
     w.field_patch("settingName", req.setting_name)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_POLICIES_DEVICE_SETTING_STATE_SUMMARIES, to, move call, move about)? {
@@ -893,7 +893,7 @@ pub fn create_device_compliance_policies_device_statuses(req: CreateDeviceCompli
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_POLICIES_DEVICE_STATUSES, to, move call, move about)? {
@@ -934,7 +934,7 @@ pub fn create_device_compliance_policies_user_statuses(req: CreateDeviceComplian
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_POLICIES_USER_STATUSES, to, move call, move about)? {
@@ -975,7 +975,7 @@ pub fn create_device_compliance_policy_setting_state_summaries(req: CreateDevice
     w.field_patch("settingName", req.setting_name)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_POLICY_SETTING_STATE_SUMMARIES, to, move call, move about)? {
@@ -1017,7 +1017,7 @@ pub fn create_device_compliance_policy_states(req: CreateDeviceCompliancePolicyS
     w.field_opt("state", req.state)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_POLICY_STATES, to, move call, move about)? {
@@ -1064,7 +1064,7 @@ pub fn create_device_compliance_setting_states(req: CreateDeviceComplianceSettin
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_COMPLIANCE_SETTING_STATES, to, move call, move about)? {
@@ -1099,7 +1099,7 @@ pub fn create_device_configurations(req: CreateDeviceConfigurationsRequest) -> C
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_CONFIGURATIONS, to, move call, move about)? {
@@ -1178,7 +1178,7 @@ pub fn create_device_configuration_states(req: CreateDeviceConfigurationStatesRe
     w.field_opt("state", req.state)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_CONFIGURATION_STATES, to, move call, move about)? {
@@ -1214,7 +1214,7 @@ pub fn create_device_enrollment_configurations(req: CreateDeviceEnrollmentConfig
     w.field_opt("priority", req.priority)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_ENROLLMENT_CONFIGURATIONS, to, move call, move about)? {
@@ -1294,7 +1294,7 @@ pub fn create_device_images(req: CreateDeviceImagesRequest) -> CreateDeviceImage
     w.field_patch("status", req.status)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_IMAGES, to, move call, move about)? {
@@ -1336,7 +1336,7 @@ pub fn create_device_malware_states(req: CreateDeviceMalwareStatesRequest) -> Cr
     w.field_patch("lastStateChangeDateTime", req.last_state_change_date_time)
     w.field_patch("threatState", req.threat_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_MALWARE_STATES, to, move call, move about)? {
@@ -1375,7 +1375,7 @@ pub fn create_device_management_partners(req: CreateDeviceManagementPartnersRequ
     w.field_patch("whenPartnerDevicesWillBeMarkedAsNonCompliantDateTime", req.when_partner_devices_will_be_marked_as_non_compliant_date_time)
     w.field_patch("whenPartnerDevicesWillBeRemovedDateTime", req.when_partner_devices_will_be_removed_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_MANAGEMENT_PARTNERS, to, move call, move about)? {
@@ -1420,7 +1420,7 @@ pub fn create_device_setting_state_summaries(req: CreateDeviceSettingStateSummar
     w.field_patch("settingName", req.setting_name)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_SETTING_STATE_SUMMARIES, to, move call, move about)? {
@@ -1463,7 +1463,7 @@ pub fn create_device_statuses(req: CreateDeviceStatusesRequest) -> CreateDeviceS
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_STATUSES, to, move call, move about)? {
@@ -1533,7 +1533,7 @@ pub fn create_exchange_connectors(req: CreateExchangeConnectorsRequest) -> Creat
     w.field_opt("status", req.status)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXCHANGE_CONNECTORS, to, move call, move about)? {
@@ -1573,7 +1573,7 @@ pub fn create_export_jobs(req: CreateExportJobsRequest) -> CreateExportJobsRespo
     w.field_opt("status", req.status)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPORT_JOBS, to, move call, move about)? {
@@ -1613,7 +1613,7 @@ pub fn create_gallery_images(req: CreateGalleryImagesRequest) -> CreateGalleryIm
     w.field_patch("startDate", req.start_date)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GALLERY_IMAGES, to, move call, move about)? {
@@ -1650,7 +1650,7 @@ pub fn create_imported_windows_autopilot_device_identities(req: CreateImportedWi
     w.field_patch("serialNumber", req.serial_number)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMPORTED_WINDOWS_AUTOPILOT_DEVICE_IDENTITIES, to, move call, move about)? {
@@ -1691,7 +1691,7 @@ pub fn create_ios_update_statuses(req: CreateIosUpdateStatusesRequest) -> Create
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IOS_UPDATE_STATUSES, to, move call, move about)? {
@@ -1776,7 +1776,7 @@ pub fn create_log_collection_requests(req: CreateLogCollectionRequestsRequest) -
     w.field_opt("sizeInKB", req.size_in_kb)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOG_COLLECTION_REQUESTS, to, move call, move about)? {
@@ -1817,7 +1817,7 @@ pub fn create_managed_devices(req: CreateManagedDevicesRequest) -> CreateManaged
     w.field_patch("notes", req.notes)
     w.field_opt("partnerReportedThreatState", req.partner_reported_threat_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_DEVICES, to, move call, move about)? {
@@ -1887,7 +1887,7 @@ pub fn create_metric_devices(req: CreateMetricDevicesRequest) -> CreateMetricDev
     w.field_opt("windowsScore", req.windows_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRIC_DEVICES, to, move call, move about)? {
@@ -1994,7 +1994,7 @@ pub fn create_mobile_threat_defense_connectors(req: CreateMobileThreatDefenseCon
     w.field_opt("windowsDeviceBlockedOnMissingPartnerData", req.windows_device_blocked_on_missing_partner_data)
     w.field_opt("windowsEnabled", req.windows_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MOBILE_THREAT_DEFENSE_CONNECTORS, to, move call, move about)? {
@@ -2029,7 +2029,7 @@ pub fn create_notification_message_templates(req: CreateNotificationMessageTempl
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("roleScopeTagIds", req.role_scope_tag_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_MESSAGE_TEMPLATES, to, move call, move about)? {
@@ -2079,7 +2079,7 @@ pub fn create_on_premises_connections(req: CreateOnPremisesConnectionsRequest) -
     w.field_opt("virtualNetworkId", req.virtual_network_id)
     w.field_patch("virtualNetworkLocation", req.virtual_network_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ON_PREMISES_CONNECTIONS, to, move call, move about)? {
@@ -2125,7 +2125,7 @@ pub fn create_provisioning_policies(req: CreateProvisioningPoliciesRequest) -> C
     w.field_patch("provisioningType", req.provisioning_type)
     w.field_patch("windowsSetting", req.windows_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROVISIONING_POLICIES, to, move call, move about)? {
@@ -2196,7 +2196,7 @@ pub fn create_remote_assistance_partners(req: CreateRemoteAssistancePartnersRequ
     w.field_opt("onboardingStatus", req.onboarding_status)
     w.field_patch("onboardingUrl", req.onboarding_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REMOTE_ASSISTANCE_PARTNERS, to, move call, move about)? {
@@ -2378,7 +2378,7 @@ pub fn create_scheduled_action_configurations(req: CreateScheduledActionConfigur
     w.field_opt("notificationMessageCCList", req.notification_message_cc_list)
     w.field_patch("notificationTemplateId", req.notification_template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULED_ACTION_CONFIGURATIONS, to, move call, move about)? {
@@ -2453,7 +2453,7 @@ pub fn create_terms_and_conditions(req: CreateTermsAndConditionsRequest) -> Crea
     w.field_patch("title", req.title)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMS_AND_CONDITIONS, to, move call, move about)? {
@@ -2525,7 +2525,7 @@ pub fn create_user_experience_analytics_app_health_application_performance(req: 
     w.field_opt("appUsageDuration", req.app_usage_duration)
     w.field_opt("meanTimeToFailureInMinutes", req.mean_time_to_failure_in_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE, to, move call, move about)? {
@@ -2564,7 +2564,7 @@ pub fn create_user_experience_analytics_app_health_application_performance_by_ap
     w.field_opt("isLatestUsedVersion", req.is_latest_used_version)
     w.field_opt("isMostUsedVersion", req.is_most_used_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE_BY_APP_VERSION_DETAILS, to, move call, move about)? {
@@ -2603,7 +2603,7 @@ pub fn create_user_experience_analytics_app_health_application_performance_by_ap
     w.field_patch("deviceId", req.device_id)
     w.field_opt("processedDateTime", req.processed_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE_BY_APP_VERSION_DEVICE_ID, to, move call, move about)? {
@@ -2643,7 +2643,7 @@ pub fn create_user_experience_analytics_app_health_application_performance_by_os
     w.field_patch("osBuildNumber", req.os_build_number)
     w.field_patch("osVersion", req.os_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE_BY_OS_VERSION, to, move call, move about)? {
@@ -2680,7 +2680,7 @@ pub fn create_user_experience_analytics_app_health_device_model_performance(req:
     w.field_opt("meanTimeToFailureInMinutes", req.mean_time_to_failure_in_minutes)
     w.field_opt("modelAppHealthScore", req.model_app_health_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_DEVICE_MODEL_PERFORMANCE, to, move call, move about)? {
@@ -2722,7 +2722,7 @@ pub fn create_user_experience_analytics_app_health_device_performance(req: Creat
     w.field_opt("meanTimeToFailureInMinutes", req.mean_time_to_failure_in_minutes)
     w.field_opt("processedDateTime", req.processed_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_DEVICE_PERFORMANCE, to, move call, move about)? {
@@ -2796,7 +2796,7 @@ pub fn create_user_experience_analytics_app_health_os_version_performance(req: C
     w.field_patch("osVersion", req.os_version)
     w.field_opt("osVersionAppHealthScore", req.os_version_app_health_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_OS_VERSION_PERFORMANCE, to, move call, move about)? {
@@ -2948,7 +2948,7 @@ pub fn create_user_experience_analytics_device_performance(req: CreateUserExperi
     w.field_opt("restartCount", req.restart_count)
     w.field_opt("startupPerformanceScore", req.startup_performance_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_DEVICE_PERFORMANCE, to, move call, move about)? {
@@ -2987,7 +2987,7 @@ pub fn create_user_experience_analytics_device_scores(req: CreateUserExperienceA
     w.field_opt("startupPerformanceScore", req.startup_performance_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_DEVICE_SCORES, to, move call, move about)? {
@@ -3034,7 +3034,7 @@ pub fn create_user_experience_analytics_device_startup_history(req: CreateUserEx
     w.field_opt("totalBootTimeInMs", req.total_boot_time_in_ms)
     w.field_opt("totalLoginTimeInMs", req.total_login_time_in_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_DEVICE_STARTUP_HISTORY, to, move call, move about)? {
@@ -3070,7 +3070,7 @@ pub fn create_user_experience_analytics_device_startup_processes(req: CreateUser
     w.field_patch("publisher", req.publisher)
     w.field_opt("startupImpactInMs", req.startup_impact_in_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_DEVICE_STARTUP_PROCESSES, to, move call, move about)? {
@@ -3107,7 +3107,7 @@ pub fn create_user_experience_analytics_device_startup_process_performance(req: 
     w.field_patch("publisher", req.publisher)
     w.field_opt("totalImpactInMs", req.total_impact_in_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_DEVICE_STARTUP_PROCESS_PERFORMANCE, to, move call, move about)? {
@@ -3179,7 +3179,7 @@ pub fn create_user_experience_analytics_model_scores(req: CreateUserExperienceAn
     w.field_opt("startupPerformanceScore", req.startup_performance_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_MODEL_SCORES, to, move call, move about)? {
@@ -3281,7 +3281,7 @@ pub fn create_user_experience_analytics_work_from_anywhere_model_performance(req
     w.field_opt("windowsScore", req.windows_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_EXPERIENCE_ANALYTICS_WORK_FROM_ANYWHERE_MODEL_PERFORMANCE, to, move call, move about)? {
@@ -3317,7 +3317,7 @@ pub fn create_user_settings(req: CreateUserSettingsRequest) -> CreateUserSetting
     w.field_patch("resetEnabled", req.reset_enabled)
     w.field_patch("restorePointSetting", req.restore_point_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_SETTINGS, to, move call, move about)? {
@@ -3396,7 +3396,7 @@ pub fn create_user_statuses(req: CreateUserStatusesRequest) -> CreateUserStatuse
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_STATUSES, to, move call, move about)? {
@@ -3437,7 +3437,7 @@ pub fn create_virtual_endpoint_audit_events(req: CreateVirtualEndpointAuditEvent
     w.field_opt("displayName", req.display_name)
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VIRTUAL_ENDPOINT_AUDIT_EVENTS, to, move call, move about)? {
@@ -3483,7 +3483,7 @@ pub fn create_windows_autopilot_device_identities(req: CreateWindowsAutopilotDev
     w.field_patch("systemFamily", req.system_family)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WINDOWS_AUTOPILOT_DEVICE_IDENTITIES, to, move call, move about)? {
@@ -3517,7 +3517,7 @@ pub fn create_windows_information_protection_app_learning_summaries(req: CreateW
     w.field_opt("applicationType", req.application_type)
     w.field_opt("deviceCount", req.device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WINDOWS_INFORMATION_PROTECTION_APP_LEARNING_SUMMARIES, to, move call, move about)? {
@@ -3550,7 +3550,7 @@ pub fn create_windows_information_protection_network_learning_summaries(req: Cre
     w.field_opt("deviceCount", req.device_count)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WINDOWS_INFORMATION_PROTECTION_NETWORK_LEARNING_SUMMARIES, to, move call, move about)? {
@@ -3585,7 +3585,7 @@ pub fn create_windows_malware_information(req: CreateWindowsMalwareInformationRe
     w.field_patch("lastDetectionDateTime", req.last_detection_date_time)
     w.field_patch("severity", req.severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WINDOWS_MALWARE_INFORMATION, to, move call, move about)? {
@@ -7815,7 +7815,7 @@ pub fn get_cached_report(req: GetCachedReportRequest) -> ()
     w.field_patch("skip", req.skip)
     w.field_patch("top", req.top)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CACHED_REPORT, to, move call, move about)? {
@@ -7884,7 +7884,7 @@ pub fn get_cloud_pc_recommendation_reports(req: GetCloudPcRecommendationReportsR
     w.field_patch("skip", req.skip)
     w.field_patch("top", req.top)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CLOUD_PC_RECOMMENDATION_REPORTS, to, move call, move about)? {
@@ -8062,7 +8062,7 @@ pub fn get_compliance_policy_non_compliance_report(req: GetCompliancePolicyNonCo
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_COMPLIANCE_POLICY_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -8099,7 +8099,7 @@ pub fn get_compliance_policy_non_compliance_summary_report(req: GetCompliancePol
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_COMPLIANCE_POLICY_NON_COMPLIANCE_SUMMARY_REPORT, to, move call, move about)? {
@@ -8136,7 +8136,7 @@ pub fn get_compliance_setting_non_compliance_report(req: GetComplianceSettingNon
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_COMPLIANCE_SETTING_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -8211,7 +8211,7 @@ pub fn get_configuration_policy_non_compliance_report(req: GetConfigurationPolic
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CONFIGURATION_POLICY_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -8248,7 +8248,7 @@ pub fn get_configuration_policy_non_compliance_summary_report(req: GetConfigurat
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CONFIGURATION_POLICY_NON_COMPLIANCE_SUMMARY_REPORT, to, move call, move about)? {
@@ -8285,7 +8285,7 @@ pub fn get_configuration_setting_non_compliance_report(req: GetConfigurationSett
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CONFIGURATION_SETTING_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -8575,7 +8575,7 @@ pub fn get_device_app_installation_status_report(req: GetDeviceAppInstallationSt
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DEVICE_APP_INSTALLATION_STATUS_REPORT, to, move call, move about)? {
@@ -10056,7 +10056,7 @@ pub fn get_device_management_intent_per_setting_contributing_profiles(req: GetDe
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DEVICE_MANAGEMENT_INTENT_PER_SETTING_CONTRIBUTING_PROFILES, to, move call, move about)? {
@@ -10093,7 +10093,7 @@ pub fn get_device_management_intent_settings_report(req: GetDeviceManagementInte
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DEVICE_MANAGEMENT_INTENT_SETTINGS_REPORT, to, move call, move about)? {
@@ -10201,7 +10201,7 @@ pub fn get_device_non_compliance_report(req: GetDeviceNonComplianceReportRequest
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DEVICE_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -10428,7 +10428,7 @@ pub fn get_devices_without_compliance_policy_report(req: GetDevicesWithoutCompli
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DEVICES_WITHOUT_COMPLIANCE_POLICY_REPORT, to, move call, move about)? {
@@ -10756,7 +10756,7 @@ pub fn get_historical_report(req: GetHistoricalReportRequest) -> ()
     w.field_patch("top", req.top)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_HISTORICAL_REPORT, to, move call, move about)? {
@@ -11525,7 +11525,7 @@ pub fn get_noncompliant_devices_and_settings_report(req: GetNoncompliantDevicesA
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_NONCOMPLIANT_DEVICES_AND_SETTINGS_REPORT, to, move call, move about)? {
@@ -11734,7 +11734,7 @@ pub fn get_policy_non_compliance_metadata(req: GetPolicyNonComplianceMetadataReq
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_POLICY_NON_COMPLIANCE_METADATA, to, move call, move about)? {
@@ -11771,7 +11771,7 @@ pub fn get_policy_non_compliance_report(req: GetPolicyNonComplianceReportRequest
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_POLICY_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -11808,7 +11808,7 @@ pub fn get_policy_non_compliance_summary_report(req: GetPolicyNonComplianceSumma
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_POLICY_NON_COMPLIANCE_SUMMARY_REPORT, to, move call, move about)? {
@@ -12170,7 +12170,7 @@ pub fn get_report_filters(req: GetReportFiltersRequest) -> ()
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_REPORT_FILTERS, to, move call, move about)? {
@@ -12915,7 +12915,7 @@ pub fn get_setting_non_compliance_report(req: GetSettingNonComplianceReportReque
     w.field_patch("sessionId", req.session_id)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_SETTING_NON_COMPLIANCE_REPORT, to, move call, move about)? {
@@ -15507,7 +15507,7 @@ pub fn import(req: ImportRequest) -> ImportResponse
     w.begin_object()
     w.field_opt("importedWindowsAutopilotDeviceIdentities", req.imported_windows_autopilot_device_identities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -23805,7 +23805,7 @@ pub fn reprovision(req: ReprovisionRequest) -> ()
     w.field_patch("userAccountType", req.user_account_type)
     w.field_patch("osVersion", req.os_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPROVISION, to, move call, move about)? {
@@ -24096,7 +24096,7 @@ pub fn set_priority(req: SetPriorityRequest) -> ()
     w.begin_object()
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PRIORITY, to, move call, move about)? {
@@ -24254,7 +24254,7 @@ pub fn sync(req: SyncRequest) -> ()
     w.begin_object()
     w.field_opt("syncType", req.sync_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SYNC, to, move call, move about)? {
@@ -24412,7 +24412,7 @@ pub fn update_acceptance_statuses(req: UpdateAcceptanceStatusesRequest) -> Updat
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCEPTANCE_STATUSES, to, move call, move about)? {
@@ -24527,7 +24527,7 @@ pub fn update_app_log_collection_requests(req: UpdateAppLogCollectionRequestsReq
     w.field_patch("errorMessage", req.error_message)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_LOG_COLLECTION_REQUESTS, to, move call, move about)? {
@@ -24660,7 +24660,7 @@ pub fn update_cloud_p_cs(req: UpdateCloudPCsRequest) -> UpdateCloudPCsResponse
     w.field_patch("servicePlanName", req.service_plan_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLOUD_P_CS, to, move call, move about)? {
@@ -24704,7 +24704,7 @@ pub fn update_compliance_management_partners(req: UpdateComplianceManagementPart
     w.field_opt("macOsOnboarded", req.mac_os_onboarded)
     w.field_opt("partnerState", req.partner_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMPLIANCE_MANAGEMENT_PARTNERS, to, move call, move about)? {
@@ -24779,7 +24779,7 @@ pub fn update_detected_apps(req: UpdateDetectedAppsRequest) -> UpdateDetectedApp
     w.field_opt("sizeInByte", req.size_in_byte)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DETECTED_APPS, to, move call, move about)? {
@@ -24826,7 +24826,7 @@ pub fn update_detected_malware_state(req: UpdateDetectedMalwareStateRequest) -> 
     w.field_patch("state", req.state)
     w.field_patch("threatState", req.threat_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DETECTED_MALWARE_STATE, to, move call, move about)? {
@@ -24941,7 +24941,7 @@ pub fn update_device_compliance_policies(req: UpdateDeviceCompliancePoliciesRequ
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICIES, to, move call, move about)? {
@@ -25025,7 +25025,7 @@ pub fn update_device_compliance_policies_device_setting_state_summaries(req: Upd
     w.field_patch("settingName", req.setting_name)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICIES_DEVICE_SETTING_STATE_SUMMARIES, to, move call, move about)? {
@@ -25069,7 +25069,7 @@ pub fn update_device_compliance_policies_device_statuses(req: UpdateDeviceCompli
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICIES_DEVICE_STATUSES, to, move call, move about)? {
@@ -25112,7 +25112,7 @@ pub fn update_device_compliance_policies_device_status_overview(req: UpdateDevic
     w.field_opt("pendingCount", req.pending_count)
     w.field_opt("successCount", req.success_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICIES_DEVICE_STATUS_OVERVIEW, to, move call, move about)? {
@@ -25154,7 +25154,7 @@ pub fn update_device_compliance_policies_user_statuses(req: UpdateDeviceComplian
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICIES_USER_STATUSES, to, move call, move about)? {
@@ -25197,7 +25197,7 @@ pub fn update_device_compliance_policies_user_status_overview(req: UpdateDeviceC
     w.field_opt("pendingCount", req.pending_count)
     w.field_opt("successCount", req.success_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICIES_USER_STATUS_OVERVIEW, to, move call, move about)? {
@@ -25236,7 +25236,7 @@ pub fn update_device_compliance_policy_device_state_summary(req: UpdateDeviceCom
     w.field_opt("remediatedDeviceCount", req.remediated_device_count)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICY_DEVICE_STATE_SUMMARY, to, move call, move about)? {
@@ -25281,7 +25281,7 @@ pub fn update_device_compliance_policy_setting_state_summaries(req: UpdateDevice
     w.field_patch("settingName", req.setting_name)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICY_SETTING_STATE_SUMMARIES, to, move call, move about)? {
@@ -25324,7 +25324,7 @@ pub fn update_device_compliance_policy_states(req: UpdateDeviceCompliancePolicyS
     w.field_opt("state", req.state)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_POLICY_STATES, to, move call, move about)? {
@@ -25372,7 +25372,7 @@ pub fn update_device_compliance_setting_states(req: UpdateDeviceComplianceSettin
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_COMPLIANCE_SETTING_STATES, to, move call, move about)? {
@@ -25409,7 +25409,7 @@ pub fn update_device_configuration_device_state_summaries(req: UpdateDeviceConfi
     w.field_opt("remediatedDeviceCount", req.remediated_device_count)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_CONFIGURATION_DEVICE_STATE_SUMMARIES, to, move call, move about)? {
@@ -25449,7 +25449,7 @@ pub fn update_device_configurations(req: UpdateDeviceConfigurationsRequest) -> U
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_CONFIGURATIONS, to, move call, move about)? {
@@ -25530,7 +25530,7 @@ pub fn update_device_configuration_states(req: UpdateDeviceConfigurationStatesRe
     w.field_opt("state", req.state)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_CONFIGURATION_STATES, to, move call, move about)? {
@@ -25571,7 +25571,7 @@ pub fn update_device_enrollment_configurations(req: UpdateDeviceEnrollmentConfig
     w.field_opt("priority", req.priority)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_ENROLLMENT_CONFIGURATIONS, to, move call, move about)? {
@@ -25656,7 +25656,7 @@ pub fn update_device_images(req: UpdateDeviceImagesRequest) -> UpdateDeviceImage
     w.field_patch("status", req.status)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_IMAGES, to, move call, move about)? {
@@ -25699,7 +25699,7 @@ pub fn update_device_malware_states(req: UpdateDeviceMalwareStatesRequest) -> Up
     w.field_patch("lastStateChangeDateTime", req.last_state_change_date_time)
     w.field_patch("threatState", req.threat_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_MALWARE_STATES, to, move call, move about)? {
@@ -25736,7 +25736,7 @@ pub fn update_device_management(req: UpdateDeviceManagementRequest) -> UpdateDev
     w.field_patch("userExperienceAnalyticsSettings", req.user_experience_analytics_settings)
     w.field_patch("windowsMalwareOverview", req.windows_malware_overview)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_MANAGEMENT, to, move call, move about)? {
@@ -25780,7 +25780,7 @@ pub fn update_device_management_partners(req: UpdateDeviceManagementPartnersRequ
     w.field_patch("whenPartnerDevicesWillBeMarkedAsNonCompliantDateTime", req.when_partner_devices_will_be_marked_as_non_compliant_date_time)
     w.field_patch("whenPartnerDevicesWillBeRemovedDateTime", req.when_partner_devices_will_be_removed_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_MANAGEMENT_PARTNERS, to, move call, move about)? {
@@ -25864,7 +25864,7 @@ pub fn update_device_setting_state_summaries(req: UpdateDeviceSettingStateSummar
     w.field_patch("settingName", req.setting_name)
     w.field_opt("unknownDeviceCount", req.unknown_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_SETTING_STATE_SUMMARIES, to, move call, move about)? {
@@ -25908,7 +25908,7 @@ pub fn update_device_statuses(req: UpdateDeviceStatusesRequest) -> UpdateDeviceS
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_STATUSES, to, move call, move about)? {
@@ -25951,7 +25951,7 @@ pub fn update_device_status_overview(req: UpdateDeviceStatusOverviewRequest) -> 
     w.field_opt("pendingCount", req.pending_count)
     w.field_opt("successCount", req.success_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_STATUS_OVERVIEW, to, move call, move about)? {
@@ -25995,7 +25995,7 @@ pub fn update_exchange_connectors(req: UpdateExchangeConnectorsRequest) -> Updat
     w.field_opt("status", req.status)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXCHANGE_CONNECTORS, to, move call, move about)? {
@@ -26040,7 +26040,7 @@ pub fn update_export_jobs(req: UpdateExportJobsRequest) -> UpdateExportJobsRespo
     w.field_opt("status", req.status)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPORT_JOBS, to, move call, move about)? {
@@ -26085,7 +26085,7 @@ pub fn update_gallery_images(req: UpdateGalleryImagesRequest) -> UpdateGalleryIm
     w.field_patch("startDate", req.start_date)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GALLERY_IMAGES, to, move call, move about)? {
@@ -26127,7 +26127,7 @@ pub fn update_imported_windows_autopilot_device_identities(req: UpdateImportedWi
     w.field_patch("serialNumber", req.serial_number)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IMPORTED_WINDOWS_AUTOPILOT_DEVICE_IDENTITIES, to, move call, move about)? {
@@ -26173,7 +26173,7 @@ pub fn update_ios_update_statuses(req: UpdateIosUpdateStatusesRequest) -> Update
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IOS_UPDATE_STATUSES, to, move call, move about)? {
@@ -26260,7 +26260,7 @@ pub fn update_log_collection_requests(req: UpdateLogCollectionRequestsRequest) -
     w.field_opt("sizeInKB", req.size_in_kb)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOG_COLLECTION_REQUESTS, to, move call, move about)? {
@@ -26308,7 +26308,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -26354,7 +26354,7 @@ pub fn update_managed_devices(req: UpdateManagedDevicesRequest) -> UpdateManaged
     w.field_patch("notes", req.notes)
     w.field_opt("partnerReportedThreatState", req.partner_reported_threat_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_DEVICES, to, move call, move about)? {
@@ -26425,7 +26425,7 @@ pub fn update_metric_devices(req: UpdateMetricDevicesRequest) -> UpdateMetricDev
     w.field_opt("windowsScore", req.windows_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_METRIC_DEVICES, to, move call, move about)? {
@@ -26547,7 +26547,7 @@ pub fn update_mobile_threat_defense_connectors(req: UpdateMobileThreatDefenseCon
     w.field_opt("windowsDeviceBlockedOnMissingPartnerData", req.windows_device_blocked_on_missing_partner_data)
     w.field_opt("windowsEnabled", req.windows_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MOBILE_THREAT_DEFENSE_CONNECTORS, to, move call, move about)? {
@@ -26587,7 +26587,7 @@ pub fn update_notification_message_templates(req: UpdateNotificationMessageTempl
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("roleScopeTagIds", req.role_scope_tag_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_MESSAGE_TEMPLATES, to, move call, move about)? {
@@ -26642,7 +26642,7 @@ pub fn update_on_premises_connections(req: UpdateOnPremisesConnectionsRequest) -
     w.field_opt("virtualNetworkId", req.virtual_network_id)
     w.field_patch("virtualNetworkLocation", req.virtual_network_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ON_PREMISES_CONNECTIONS, to, move call, move about)? {
@@ -26693,7 +26693,7 @@ pub fn update_provisioning_policies(req: UpdateProvisioningPoliciesRequest) -> U
     w.field_patch("provisioningType", req.provisioning_type)
     w.field_patch("windowsSetting", req.windows_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROVISIONING_POLICIES, to, move call, move about)? {
@@ -26806,7 +26806,7 @@ pub fn update_remote_assistance_partners(req: UpdateRemoteAssistancePartnersRequ
     w.field_opt("onboardingStatus", req.onboarding_status)
     w.field_patch("onboardingUrl", req.onboarding_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REMOTE_ASSISTANCE_PARTNERS, to, move call, move about)? {
@@ -27065,7 +27065,7 @@ pub fn update_scheduled_action_configurations(req: UpdateScheduledActionConfigur
     w.field_opt("notificationMessageCCList", req.notification_message_cc_list)
     w.field_patch("notificationTemplateId", req.notification_template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULED_ACTION_CONFIGURATIONS, to, move call, move about)? {
@@ -27146,7 +27146,7 @@ pub fn update_terms_and_conditions(req: UpdateTermsAndConditionsRequest) -> Upda
     w.field_patch("title", req.title)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERMS_AND_CONDITIONS, to, move call, move about)? {
@@ -27228,7 +27228,7 @@ pub fn update_user_experience_analytics_app_health_application_performance(req: 
     w.field_opt("appUsageDuration", req.app_usage_duration)
     w.field_opt("meanTimeToFailureInMinutes", req.mean_time_to_failure_in_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE, to, move call, move about)? {
@@ -27272,7 +27272,7 @@ pub fn update_user_experience_analytics_app_health_application_performance_by_ap
     w.field_opt("isLatestUsedVersion", req.is_latest_used_version)
     w.field_opt("isMostUsedVersion", req.is_most_used_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE_BY_APP_VERSION_DETAILS, to, move call, move about)? {
@@ -27316,7 +27316,7 @@ pub fn update_user_experience_analytics_app_health_application_performance_by_ap
     w.field_patch("deviceId", req.device_id)
     w.field_opt("processedDateTime", req.processed_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE_BY_APP_VERSION_DEVICE_ID, to, move call, move about)? {
@@ -27361,7 +27361,7 @@ pub fn update_user_experience_analytics_app_health_application_performance_by_os
     w.field_patch("osBuildNumber", req.os_build_number)
     w.field_patch("osVersion", req.os_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_APPLICATION_PERFORMANCE_BY_OS_VERSION, to, move call, move about)? {
@@ -27403,7 +27403,7 @@ pub fn update_user_experience_analytics_app_health_device_model_performance(req:
     w.field_opt("meanTimeToFailureInMinutes", req.mean_time_to_failure_in_minutes)
     w.field_opt("modelAppHealthScore", req.model_app_health_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_DEVICE_MODEL_PERFORMANCE, to, move call, move about)? {
@@ -27450,7 +27450,7 @@ pub fn update_user_experience_analytics_app_health_device_performance(req: Updat
     w.field_opt("meanTimeToFailureInMinutes", req.mean_time_to_failure_in_minutes)
     w.field_opt("processedDateTime", req.processed_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_DEVICE_PERFORMANCE, to, move call, move about)? {
@@ -27534,7 +27534,7 @@ pub fn update_user_experience_analytics_app_health_os_version_performance(req: U
     w.field_patch("osVersion", req.os_version)
     w.field_opt("osVersionAppHealthScore", req.os_version_app_health_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_APP_HEALTH_OS_VERSION_PERFORMANCE, to, move call, move about)? {
@@ -27733,7 +27733,7 @@ pub fn update_user_experience_analytics_device_performance(req: UpdateUserExperi
     w.field_opt("restartCount", req.restart_count)
     w.field_opt("startupPerformanceScore", req.startup_performance_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_DEVICE_PERFORMANCE, to, move call, move about)? {
@@ -27777,7 +27777,7 @@ pub fn update_user_experience_analytics_device_scores(req: UpdateUserExperienceA
     w.field_opt("startupPerformanceScore", req.startup_performance_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_DEVICE_SCORES, to, move call, move about)? {
@@ -27828,7 +27828,7 @@ pub fn update_user_experience_analytics_device_startup_history(req: UpdateUserEx
     w.field_opt("totalBootTimeInMs", req.total_boot_time_in_ms)
     w.field_opt("totalLoginTimeInMs", req.total_login_time_in_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_DEVICE_STARTUP_HISTORY, to, move call, move about)? {
@@ -27868,7 +27868,7 @@ pub fn update_user_experience_analytics_device_startup_processes(req: UpdateUser
     w.field_patch("publisher", req.publisher)
     w.field_opt("startupImpactInMs", req.startup_impact_in_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_DEVICE_STARTUP_PROCESSES, to, move call, move about)? {
@@ -27910,7 +27910,7 @@ pub fn update_user_experience_analytics_device_startup_process_performance(req: 
     w.field_patch("publisher", req.publisher)
     w.field_opt("totalImpactInMs", req.total_impact_in_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_DEVICE_STARTUP_PROCESS_PERFORMANCE, to, move call, move about)? {
@@ -27992,7 +27992,7 @@ pub fn update_user_experience_analytics_model_scores(req: UpdateUserExperienceAn
     w.field_opt("startupPerformanceScore", req.startup_performance_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_MODEL_SCORES, to, move call, move about)? {
@@ -28101,7 +28101,7 @@ pub fn update_user_experience_analytics_work_from_anywhere_hardware_readiness_me
     w.field_opt("tpmCheckFailedPercentage", req.tpm_check_failed_percentage)
     w.field_opt("upgradeEligibleDeviceCount", req.upgrade_eligible_device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_WORK_FROM_ANYWHERE_HARDWARE_READINESS_METRIC, to, move call, move about)? {
@@ -28182,7 +28182,7 @@ pub fn update_user_experience_analytics_work_from_anywhere_model_performance(req
     w.field_opt("windowsScore", req.windows_score)
     w.field_opt("workFromAnywhereScore", req.work_from_anywhere_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_EXPERIENCE_ANALYTICS_WORK_FROM_ANYWHERE_MODEL_PERFORMANCE, to, move call, move about)? {
@@ -28223,7 +28223,7 @@ pub fn update_user_settings(req: UpdateUserSettingsRequest) -> UpdateUserSetting
     w.field_patch("resetEnabled", req.reset_enabled)
     w.field_patch("restorePointSetting", req.restore_point_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_SETTINGS, to, move call, move about)? {
@@ -28304,7 +28304,7 @@ pub fn update_user_statuses(req: UpdateUserStatusesRequest) -> UpdateUserStatuse
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATUSES, to, move call, move about)? {
@@ -28347,7 +28347,7 @@ pub fn update_user_status_overview(req: UpdateUserStatusOverviewRequest) -> Upda
     w.field_opt("pendingCount", req.pending_count)
     w.field_opt("successCount", req.success_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATUS_OVERVIEW, to, move call, move about)? {
@@ -28423,7 +28423,7 @@ pub fn update_virtual_endpoint_audit_events(req: UpdateVirtualEndpointAuditEvent
     w.field_opt("displayName", req.display_name)
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_ENDPOINT_AUDIT_EVENTS, to, move call, move about)? {
@@ -28474,7 +28474,7 @@ pub fn update_windows_autopilot_device_identities(req: UpdateWindowsAutopilotDev
     w.field_patch("systemFamily", req.system_family)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WINDOWS_AUTOPILOT_DEVICE_IDENTITIES, to, move call, move about)? {
@@ -28548,7 +28548,7 @@ pub fn update_windows_information_protection_app_learning_summaries(req: UpdateW
     w.field_opt("applicationType", req.application_type)
     w.field_opt("deviceCount", req.device_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WINDOWS_INFORMATION_PROTECTION_APP_LEARNING_SUMMARIES, to, move call, move about)? {
@@ -28586,7 +28586,7 @@ pub fn update_windows_information_protection_network_learning_summaries(req: Upd
     w.field_opt("deviceCount", req.device_count)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WINDOWS_INFORMATION_PROTECTION_NETWORK_LEARNING_SUMMARIES, to, move call, move about)? {
@@ -28626,7 +28626,7 @@ pub fn update_windows_malware_information(req: UpdateWindowsMalwareInformationRe
     w.field_patch("lastDetectionDateTime", req.last_detection_date_time)
     w.field_patch("severity", req.severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WINDOWS_MALWARE_INFORMATION, to, move call, move about)? {
@@ -28683,7 +28683,7 @@ pub fn update_windows_protection_state(req: UpdateWindowsProtectionStateRequest)
     w.field_patch("signatureVersion", req.signature_version)
     w.field_patch("tamperProtectionEnabled", req.tamper_protection_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WINDOWS_PROTECTION_STATE, to, move call, move about)? {

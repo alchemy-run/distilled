@@ -230,7 +230,7 @@ pub fn update_routing_control_state(req: UpdateRoutingControlStateRequest) -> ()
     w.field("RoutingControlState", req.routing_control_state)
     w.field_opt("SafetyRulesToOverride", req.safety_rules_to_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ROUTING_CONTROL_STATE, to, move call, move about)? {
@@ -302,7 +302,7 @@ pub fn update_routing_control_states(req: UpdateRoutingControlStatesRequest) -> 
     w.field("UpdateRoutingControlStateEntries", req.update_routing_control_state_entries)
     w.field_opt("SafetyRulesToOverride", req.safety_rules_to_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ROUTING_CONTROL_STATES, to, move call, move about)? {

@@ -122,7 +122,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     w.field("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ACCOUNT, to, move call, move about)? {
@@ -287,7 +287,7 @@ pub fn create_share(req: CreateShareRequest) -> CreateShareResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SHARE, to, move call, move about)? {
@@ -2663,7 +2663,7 @@ pub fn share_subscriptions_synchronize(req: ShareSubscriptionsSynchronizeRequest
     w.begin_object()
     w.field_opt("synchronizationMode", req.synchronization_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SHARE_SUBSCRIPTIONS_SYNCHRONIZE, to, move call, move about)? {

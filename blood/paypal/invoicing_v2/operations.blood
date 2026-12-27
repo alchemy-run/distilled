@@ -99,7 +99,7 @@ pub fn create_invoice(req: CreateInvoiceRequest) -> Invoice
     w.field_opt("payments", req.payments)
     w.field_opt("refunds", req.refunds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVOICE, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn create_template(req: CreateTemplateRequest) -> Template
     w.field_opt("settings", req.settings)
     w.field_opt("unit_of_measure", req.unit_of_measure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATE, to, move call, move about)? {
@@ -557,7 +557,7 @@ pub fn invoices_payments(req: InvoicesPaymentsRequest) -> PaymentReference
     w.field_opt("amount", req.amount)
     w.field_opt("shipping_info", req.shipping_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOICES_PAYMENTS, to, move call, move about)? {
@@ -607,7 +607,7 @@ pub fn invoices_refunds(req: InvoicesRefundsRequest) -> RefundReference
     w.field_opt("amount", req.amount)
     w.field("method", req.method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOICES_REFUNDS, to, move call, move about)? {
@@ -859,7 +859,7 @@ pub fn search_invoices(req: SearchInvoicesRequest) -> Invoices
     w.field_opt("archived", req.archived)
     w.field_opt("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_INVOICES, to, move call, move about)? {
@@ -982,7 +982,7 @@ pub fn update_invoice(req: UpdateInvoiceRequest) -> Invoice
     w.field_opt("payments", req.payments)
     w.field_opt("refunds", req.refunds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INVOICE, to, move call, move about)? {
@@ -1032,7 +1032,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> Template
     w.field_opt("settings", req.settings)
     w.field_opt("unit_of_measure", req.unit_of_measure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TEMPLATE, to, move call, move about)? {

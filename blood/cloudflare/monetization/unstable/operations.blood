@@ -172,7 +172,7 @@ pub fn edit_rule(req: EditRuleRequest) -> EditRuleResponse
     w.field_opt("price", req.price)
     w.field_opt("scheme", req.scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_RULE, to, move call, move about)? {
@@ -328,7 +328,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {

@@ -41,7 +41,7 @@ pub fn publish_view(req: PublishViewRequest) -> PublishViewResponse
     w.field_opt("hash", req.hash)
     w.field_opt("interactivity_pointer", req.interactivity_pointer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUBLISH_VIEW, to, move call, move about)? {
@@ -78,7 +78,7 @@ pub fn update_view(req: UpdateViewRequest) -> UpdateViewResponse
     w.field("view", req.r#view)
     w.field_opt("hash", req.hash)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_VIEW, to, move call, move about)? {
@@ -154,7 +154,7 @@ pub fn views_push(req: ViewsPushRequest) -> ViewsPushResponse
     w.field_patch("interactivity_pointer", req.interactivity_pointer)
     w.field("view", req.r#view)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIEWS_PUSH, to, move call, move about)? {

@@ -615,7 +615,7 @@ pub fn create_projects_locations_groups(req: CreateProjectsLocationsGroupsReques
     w.field_opt("displayName", req.display_name)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GROUPS, to, move call, move about)? {
@@ -3440,7 +3440,7 @@ pub fn patch_projects_locations_groups(req: PatchProjectsLocationsGroupsRequest)
     w.field_opt("description", req.description)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GROUPS, to, move call, move about)? {

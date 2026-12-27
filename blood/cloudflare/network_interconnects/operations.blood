@@ -83,7 +83,7 @@ pub fn create_interconnect(req: CreateInterconnectRequest) -> Option<NscIntercon
     w.field_opt("bandwidth", req.bandwidth)
     w.field_opt("pairing_key", req.pairing_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTERCONNECT, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn update_cnis(req: UpdateCnisRequest) -> CreateCnisResponse
     w.field("magic", req.magic)
     w.field_str("p2p_ip", req.p2p_ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CNIS, to, move call, move about)? {

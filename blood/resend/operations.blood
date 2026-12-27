@@ -312,7 +312,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> CreateApiKeyResponse
     w.field_opt("permission", req.permission)
     w.field_opt("domain_id", req.domain_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_API_KEY, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     w.field_opt("capabilities", req.capabilities)
     w.field_opt("tracking_subdomain", req.tracking_subdomain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN, to, move call, move about)? {
@@ -619,7 +619,7 @@ pub fn create_domain_claim(req: CreateDomainClaimRequest) -> DomainClaim
     w.field_opt("click_tracking", req.click_tracking)
     w.field_opt("tracking_subdomain", req.tracking_subdomain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN_CLAIM, to, move call, move about)? {
@@ -784,7 +784,7 @@ pub fn create_event(req: CreateEventRequest) -> CreateEventResponse
     w.field_str("name", req.name)
     w.field_patch("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -999,7 +999,7 @@ pub fn create_segment(req: CreateSegmentRequest) -> CreateSegmentResponseSuccess
     w.field_str("name", req.name)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEGMENT, to, move call, move about)? {
@@ -1079,7 +1079,7 @@ pub fn create_topic(req: CreateTopicRequest) -> CreateTopicResponseSuccess
     w.field_opt("description", req.description)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOPIC, to, move call, move about)? {
@@ -6793,7 +6793,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponseSuccess
     w.field_opt("capabilities", req.capabilities)
     w.field_opt("tracking_subdomain", req.tracking_subdomain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {
@@ -6877,7 +6877,7 @@ pub fn update_event(req: UpdateEventRequest) -> UpdateEventResponse
     w.begin_object()
     w.field("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EVENT, to, move call, move about)? {
@@ -6966,7 +6966,7 @@ pub fn update_inbox_agent(req: UpdateInboxAgentRequest) -> UpdateInboxAgentRespo
     w.field_patch("tone", req.tone)
     w.field_opt("actions", req.actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INBOX_AGENT, to, move call, move about)? {
@@ -7125,7 +7125,7 @@ pub fn update_inbox_thread(req: UpdateInboxThreadRequest) -> InboxThreadSummary
     w.field_opt("read", req.read)
     w.field_opt("folder", req.folder)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INBOX_THREAD, to, move call, move about)? {
@@ -7258,7 +7258,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> UpdateTopicResponseSuccess
     w.field_opt("description", req.description)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOPIC, to, move call, move about)? {
@@ -7301,7 +7301,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.field_opt("events", req.events)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -7345,7 +7345,7 @@ pub fn verify_domain(req: VerifyDomainRequest) -> VerifyDomainResponse
     w.begin_object()
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERIFY_DOMAIN, to, move call, move about)? {

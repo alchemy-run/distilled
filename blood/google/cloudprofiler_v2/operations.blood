@@ -56,7 +56,7 @@ pub fn create_offline_projects_profiles(req: CreateOfflineProjectsProfilesReques
     w.field_opt("deployment", req.deployment)
     w.field_opt("startTime", req.start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OFFLINE_PROJECTS_PROFILES, to, move call, move about)? {
@@ -117,7 +117,7 @@ pub fn create_projects_profiles(req: CreateProjectsProfilesRequest) -> Profile
     w.field_opt("deployment", req.deployment)
     w.field_opt("profileType", req.profile_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_PROFILES, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn patch_projects_profiles(req: PatchProjectsProfilesRequest) -> Profile
     w.field_opt("deployment", req.deployment)
     w.field_opt("startTime", req.start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_PROFILES, to, move call, move about)? {

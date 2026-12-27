@@ -203,7 +203,7 @@ pub fn workspace_set_default_environment_settings(req: WorkspaceSetDefaultEnviro
     w.begin_object()
     w.field_opt("blockUnauthenticatedResources", req.block_unauthenticated_resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, WorkspaceSetDefaultEnvironmentSettingsResponse>(WORKSPACE_SET_DEFAULT_ENVIRONMENT_SETTINGS, to, target, data, 763, 764, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

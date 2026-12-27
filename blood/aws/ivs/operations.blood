@@ -31,13 +31,14 @@ priv const BATCH_GET_CHANNEL: Vec<distilled.Spec> = [.{
 
 priv fn batch_get_channel_read(got: distilled.Got) -> BatchGetChannelResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<BatchGetChannelResponse>()?
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -86,13 +87,14 @@ priv const BATCH_GET_STREAM_KEY: Vec<distilled.Spec> = [.{
 
 priv fn batch_get_stream_key_read(got: distilled.Got) -> BatchGetStreamKeyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<BatchGetStreamKeyResponse>()?
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -141,13 +143,14 @@ priv const BATCH_START_VIEWER_SESSION_REVOCATION: Vec<distilled.Spec> = [.{
 
 priv fn batch_start_viewer_session_revocation_read(got: distilled.Got) -> BatchStartViewerSessionRevocationResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<BatchStartViewerSessionRevocationResponse>()?
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -280,7 +283,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     w.field_opt("adConfigurationArn", req.ad_configuration_arn)
     w.field_opt("failoverSlateConfigurationArn", req.failover_slate_configuration_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL, to, move call, move about)? {
@@ -450,7 +453,7 @@ pub fn create_recording_configuration(req: CreateRecordingConfigurationRequest) 
     w.field_opt("recordingReconnectWindowSeconds", req.recording_reconnect_window_seconds)
     w.field_opt("renditionConfiguration", req.rendition_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RECORDING_CONFIGURATION, to, move call, move about)? {
@@ -2415,7 +2418,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     w.field_opt("adConfigurationArn", req.ad_configuration_arn)
     w.field_opt("failoverSlateConfigurationArn", req.failover_slate_configuration_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHANNEL, to, move call, move about)? {

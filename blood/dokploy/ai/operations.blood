@@ -35,7 +35,7 @@ pub fn analyze_ai_logs(req: AnalyzeAiLogsRequest) -> std.json.Value
     w.field_str("logs", req.logs)
     w.field("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_AI_LOGS, to, move call, move about)? {
@@ -155,7 +155,7 @@ pub fn deploy_ai(req: DeployAiRequest) -> std.json.Value
     w.field_opt("domains", req.domains)
     w.field_opt("configFiles", req.config_files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOY_AI, to, move call, move about)? {

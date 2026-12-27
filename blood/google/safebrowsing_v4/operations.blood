@@ -48,7 +48,7 @@ pub fn create_threat_hits(req: CreateThreatHitsRequest) -> ()
     w.field_opt("platformType", req.platform_type)
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_HITS, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn fetch_threat_list_updates(req: FetchThreatListUpdatesRequest) -> GoogleSe
     w.field_opt("listUpdateRequests", req.list_update_requests)
     w.field_opt("client", req.client)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FETCH_THREAT_LIST_UPDATES, to, move call, move about)? {
@@ -147,7 +147,7 @@ pub fn find_full_hashes(req: FindFullHashesRequest) -> GoogleSecuritySafebrowsin
     w.field_opt("apiClient", req.api_client)
     w.field_opt("client", req.client)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FIND_FULL_HASHES, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn find_threat_matches(req: FindThreatMatchesRequest) -> GoogleSecuritySafeb
     w.field_opt("client", req.client)
     w.field_opt("threatInfo", req.threat_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FIND_THREAT_MATCHES, to, move call, move about)? {

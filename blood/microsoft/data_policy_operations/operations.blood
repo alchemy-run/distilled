@@ -37,7 +37,7 @@ pub fn create_data_policy_operation(req: CreateDataPolicyOperationRequest) -> Cr
     w.field_opt("submittedDateTime", req.submitted_date_time)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_POLICY_OPERATION, to, move call, move about)? {
@@ -271,7 +271,7 @@ pub fn update_data_policy_operation(req: UpdateDataPolicyOperationRequest) -> Up
     w.field_opt("submittedDateTime", req.submitted_date_time)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_POLICY_OPERATION, to, move call, move about)? {

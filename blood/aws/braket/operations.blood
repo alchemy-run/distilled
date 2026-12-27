@@ -288,7 +288,7 @@ pub fn create_spending_limit(req: CreateSpendingLimitRequest) -> CreateSpendingL
     w.field_opt("timePeriod", req.time_period)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SPENDING_LIMIT, to, move call, move about)? {
@@ -995,7 +995,7 @@ pub fn update_spending_limit(req: UpdateSpendingLimitRequest) -> ()
     w.field_opt("spendingLimit", req.spending_limit)
     w.field_opt("timePeriod", req.time_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SPENDING_LIMIT, to, move call, move about)? {

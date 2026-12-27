@@ -136,7 +136,7 @@ pub fn agents_create_or_update(req: AgentsCreateOrUpdateRequest) -> AgentsCreate
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AGENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn connected_environments_create_or_update(req: ConnectedEnvironmentsCreateO
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTED_ENVIRONMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -504,7 +504,7 @@ pub fn connected_environments_storages_create_or_update(req: ConnectedEnvironmen
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTED_ENVIRONMENTS_STORAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -554,7 +554,7 @@ pub fn container_app_private_endpoint_connections_create_or_update(req: Containe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_APP_PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -596,7 +596,7 @@ pub fn container_apps_auth_configs_create_or_update(req: ContainerAppsAuthConfig
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_APPS_AUTH_CONFIGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -649,7 +649,7 @@ pub fn container_apps_create_or_update(req: ContainerAppsCreateOrUpdateRequest) 
     w.field_opt("managedBy", req.managed_by)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_APPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -699,7 +699,7 @@ pub fn container_apps_session_pools_create_or_update(req: ContainerAppsSessionPo
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_APPS_SESSION_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -749,7 +749,7 @@ pub fn container_apps_source_controls_create_or_update(req: ContainerAppsSourceC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_APPS_SOURCE_CONTROLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2003,7 +2003,7 @@ pub fn dot_net_components_create_or_update(req: DotNetComponentsCreateOrUpdateRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DOT_NET_COMPONENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3679,7 +3679,7 @@ pub fn http_route_config_create_or_update(req: HttpRouteConfigCreateOrUpdateRequ
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(HTTP_ROUTE_CONFIG_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3768,7 +3768,7 @@ pub fn java_components_create_or_update(req: JavaComponentsCreateOrUpdateRequest
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(JAVA_COMPONENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3853,7 +3853,7 @@ pub fn jobs_create_or_update(req: JobsCreateOrUpdateRequest) -> JobsCreateOrUpda
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(JOBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7551,7 +7551,7 @@ pub fn logic_apps_create_or_update(req: LogicAppsCreateOrUpdateRequest) -> Logic
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOGIC_APPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7592,7 +7592,7 @@ pub fn maintenance_configurations_create_or_update(req: MaintenanceConfiguration
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MAINTENANCE_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7643,7 +7643,7 @@ pub fn managed_certificates_create_or_update(req: ManagedCertificatesCreateOrUpd
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_CERTIFICATES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7693,7 +7693,7 @@ pub fn managed_environment_private_endpoint_connections_create_or_update(req: Ma
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_ENVIRONMENT_PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7745,7 +7745,7 @@ pub fn managed_environments_create_or_update(req: ManagedEnvironmentsCreateOrUpd
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_ENVIRONMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7787,7 +7787,7 @@ pub fn managed_environments_storages_create_or_update(req: ManagedEnvironmentsSt
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_ENVIRONMENTS_STORAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7916,7 +7916,7 @@ pub fn sandbox_groups_create_or_update(req: SandboxGroupsCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SANDBOX_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8049,7 +8049,7 @@ pub fn start_job(req: StartJobRequest) -> JobExecutionBase
     w.field_opt("containers", req.containers)
     w.field_opt("initContainers", req.init_containers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_JOB, to, move call, move about)? {
@@ -8313,7 +8313,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> UpdateAgentResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AGENT, to, move call, move about)? {
@@ -8498,7 +8498,7 @@ pub fn update_container_app(req: UpdateContainerAppRequest) -> UpdateContainerAp
     w.field_opt("managedBy", req.managed_by)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTAINER_APP, to, move call, move about)? {
@@ -8548,7 +8548,7 @@ pub fn update_container_apps_session_pool(req: UpdateContainerAppsSessionPoolReq
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTAINER_APPS_SESSION_POOL, to, move call, move about)? {
@@ -8598,7 +8598,7 @@ pub fn update_dot_net_component(req: UpdateDotNetComponentRequest) -> UpdateDotN
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOT_NET_COMPONENT, to, move call, move about)? {
@@ -8640,7 +8640,7 @@ pub fn update_http_route_config(req: UpdateHttpRouteConfigRequest) -> UpdateHttp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HTTP_ROUTE_CONFIG, to, move call, move about)? {
@@ -8689,7 +8689,7 @@ pub fn update_java_component(req: UpdateJavaComponentRequest) -> UpdateJavaCompo
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JAVA_COMPONENT, to, move call, move about)? {
@@ -8738,7 +8738,7 @@ pub fn update_job(req: UpdateJobRequest) -> UpdateJobResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOB, to, move call, move about)? {
@@ -8831,7 +8831,7 @@ pub fn update_managed_environment(req: UpdateManagedEnvironmentRequest) -> Updat
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_ENVIRONMENT, to, move call, move about)? {
@@ -8922,7 +8922,7 @@ pub fn vnet_connections_create_or_update(req: VnetConnectionsCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field_str("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VNET_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {

@@ -216,7 +216,7 @@ pub fn create_account_assignment(req: CreateAccountAssignmentRequest) -> CreateA
     w.field("PrincipalType", req.principal_type)
     w.field_str("PrincipalId", req.principal_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCOUNT_ASSIGNMENT, to, move call, move about)? {
@@ -279,7 +279,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("Status", req.status)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -328,7 +328,7 @@ pub fn create_application_assignment(req: CreateApplicationAssignmentRequest) ->
     w.field_str("PrincipalId", req.principal_id)
     w.field("PrincipalType", req.principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION_ASSIGNMENT, to, move call, move about)? {
@@ -544,7 +544,7 @@ pub fn create_trusted_token_issuer(req: CreateTrustedTokenIssuerRequest) -> Crea
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRUSTED_TOKEN_ISSUER, to, move call, move about)? {
@@ -597,7 +597,7 @@ pub fn delete_account_assignment(req: DeleteAccountAssignmentRequest) -> DeleteA
     w.field("PrincipalType", req.principal_type)
     w.field_str("PrincipalId", req.principal_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ACCOUNT_ASSIGNMENT, to, move call, move about)? {
@@ -737,7 +737,7 @@ pub fn delete_application_assignment(req: DeleteApplicationAssignmentRequest) ->
     w.field_str("PrincipalId", req.principal_id)
     w.field("PrincipalType", req.principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_APPLICATION_ASSIGNMENT, to, move call, move about)? {
@@ -783,7 +783,7 @@ pub fn delete_application_authentication_method(req: DeleteApplicationAuthentica
     w.field_str("ApplicationArn", req.application_arn)
     w.field("AuthenticationMethodType", req.authentication_method_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_APPLICATION_AUTHENTICATION_METHOD, to, move call, move about)? {
@@ -829,7 +829,7 @@ pub fn delete_application_grant(req: DeleteApplicationGrantRequest) -> ()
     w.field_str("ApplicationArn", req.application_arn)
     w.field("GrantType", req.grant_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_APPLICATION_GRANT, to, move call, move about)? {
@@ -1290,7 +1290,7 @@ pub fn describe_application_assignment(req: DescribeApplicationAssignmentRequest
     w.field_str("PrincipalId", req.principal_id)
     w.field("PrincipalType", req.principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_APPLICATION_ASSIGNMENT, to, move call, move about)? {
@@ -1845,7 +1845,7 @@ pub fn get_application_authentication_method(req: GetApplicationAuthenticationMe
     w.field_str("ApplicationArn", req.application_arn)
     w.field("AuthenticationMethodType", req.authentication_method_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APPLICATION_AUTHENTICATION_METHOD, to, move call, move about)? {
@@ -1889,7 +1889,7 @@ pub fn get_application_grant(req: GetApplicationGrantRequest) -> GetApplicationG
     w.field_str("ApplicationArn", req.application_arn)
     w.field("GrantType", req.grant_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APPLICATION_GRANT, to, move call, move about)? {
@@ -2319,7 +2319,7 @@ pub fn list_account_assignments_for_principal(req: ListAccountAssignmentsForPrin
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCOUNT_ASSIGNMENTS_FOR_PRINCIPAL, to, move call, move about)? {
@@ -2401,7 +2401,7 @@ pub fn list_accounts_for_provisioned_permission_set(req: ListAccountsForProvisio
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCOUNTS_FOR_PROVISIONED_PERMISSION_SET, to, move call, move about)? {
@@ -2645,7 +2645,7 @@ pub fn list_application_assignments_for_principal(req: ListApplicationAssignment
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_APPLICATION_ASSIGNMENTS_FOR_PRINCIPAL, to, move call, move about)? {
@@ -3118,7 +3118,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("RegionScope", req.region_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INSTANCES, to, move call, move about)? {
@@ -3440,7 +3440,7 @@ pub fn list_permission_sets_provisioned_to_account(req: ListPermissionSetsProvis
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PERMISSION_SETS_PROVISIONED_TO_ACCOUNT, to, move call, move about)? {
@@ -3762,7 +3762,7 @@ pub fn provision_permission_set(req: ProvisionPermissionSetRequest) -> Provision
     w.field_opt("TargetId", req.target_id)
     w.field("TargetType", req.target_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PROVISION_PERMISSION_SET, to, move call, move about)? {
@@ -3986,7 +3986,7 @@ pub fn put_application_grant(req: PutApplicationGrantRequest) -> ()
     w.field("GrantType", req.grant_type)
     w.field("Grant", req.grant)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_APPLICATION_GRANT, to, move call, move about)? {
@@ -4036,7 +4036,7 @@ pub fn put_application_session_configuration(req: PutApplicationSessionConfigura
     w.field_str("ApplicationArn", req.application_arn)
     w.field_opt("UserBackgroundSessionApplicationStatus", req.user_background_session_application_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_APPLICATION_SESSION_CONFIGURATION, to, move call, move about)? {
@@ -4338,7 +4338,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     w.field_opt("Status", req.status)
     w.field_opt("PortalOptions", req.portal_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -4396,7 +4396,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     w.field_opt("PermissionSetsEnabled", req.permission_sets_enabled)
     w.field_opt("NetworkConfiguration", req.network_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {
@@ -4548,7 +4548,7 @@ pub fn update_trusted_token_issuer(req: UpdateTrustedTokenIssuerRequest) -> ()
     w.field_opt("Name", req.name)
     w.field_opt("TrustedTokenIssuerConfiguration", req.trusted_token_issuer_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TRUSTED_TOKEN_ISSUER, to, move call, move about)? {

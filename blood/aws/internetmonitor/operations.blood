@@ -792,7 +792,7 @@ pub fn start_query(req: StartQueryInput) -> StartQueryOutput
     w.field_opt("FilterParameters", req.filter_parameters)
     w.field_opt("LinkedAccountId", req.linked_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY, to, move call, move about)? {

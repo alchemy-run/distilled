@@ -179,7 +179,7 @@ pub fn create_address_list_import_job(req: CreateAddressListImportJobRequest) ->
     w.field_str("Name", req.name)
     w.field("ImportDataFormat", req.import_data_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ADDRESS_LIST_IMPORT_JOB, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn create_archive(req: CreateArchiveRequest) -> CreateArchiveResponse
     w.field_opt("KmsKeyArn", req.kms_key_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ARCHIVE, to, move call, move about)? {
@@ -276,7 +276,7 @@ pub fn create_ingress_point(req: CreateIngressPointRequest) -> CreateIngressPoin
     w.field_opt("TlsPolicy", req.tls_policy)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INGRESS_POINT, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn create_rule_set(req: CreateRuleSetRequest) -> CreateRuleSetResponse
     w.field("Rules", req.rules)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RULE_SET, to, move call, move about)? {
@@ -410,7 +410,7 @@ pub fn create_traffic_policy(req: CreateTrafficPolicyRequest) -> CreateTrafficPo
     w.field_opt("MaxMessageSizeBytes", req.max_message_size_bytes)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRAFFIC_POLICY, to, move call, move about)? {
@@ -1203,7 +1203,7 @@ pub fn get_ingress_point(req: GetIngressPointRequest) -> GetIngressPointResponse
     w.field_str("IngressPointId", req.ingress_point_id)
     w.field_opt("IncludeTrustStoreContents", req.include_trust_store_contents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_INGRESS_POINT, to, move call, move about)? {
@@ -2131,7 +2131,7 @@ pub fn list_rule_sets(req: ListRuleSetsRequest) -> ListRuleSetsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("PageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RULE_SETS, to, move call, move about)? {
@@ -2408,7 +2408,7 @@ pub fn start_archive_export(req: StartArchiveExportRequest) -> StartArchiveExpor
     w.field("ExportDestinationConfiguration", req.export_destination_configuration)
     w.field_opt("IncludeMetadata", req.include_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ARCHIVE_EXPORT, to, move call, move about)? {
@@ -2456,7 +2456,7 @@ pub fn start_archive_search(req: StartArchiveSearchRequest) -> StartArchiveSearc
     w.field("ToTimestamp", req.to_timestamp)
     w.field("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ARCHIVE_SEARCH, to, move call, move about)? {
@@ -2706,7 +2706,7 @@ pub fn update_archive(req: UpdateArchiveRequest) -> ()
     w.field_opt("ArchiveName", req.archive_name)
     w.field_opt("Retention", req.retention)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ARCHIVE, to, move call, move about)? {
@@ -2754,7 +2754,7 @@ pub fn update_ingress_point(req: UpdateIngressPointRequest) -> ()
     w.field_opt("IngressPointConfiguration", req.ingress_point_configuration)
     w.field_opt("TlsPolicy", req.tls_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INGRESS_POINT, to, move call, move about)? {
@@ -2838,7 +2838,7 @@ pub fn update_rule_set(req: UpdateRuleSetRequest) -> ()
     w.field_opt("RuleSetName", req.rule_set_name)
     w.field_opt("Rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RULE_SET, to, move call, move about)? {
@@ -2881,7 +2881,7 @@ pub fn update_traffic_policy(req: UpdateTrafficPolicyRequest) -> ()
     w.field_opt("DefaultAction", req.default_action)
     w.field_opt("MaxMessageSizeBytes", req.max_message_size_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TRAFFIC_POLICY, to, move call, move about)? {

@@ -50,7 +50,7 @@ pub fn availability_group_listeners_create_or_update(req: AvailabilityGroupListe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AVAILABILITY_GROUP_LISTENERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -885,7 +885,7 @@ pub fn sql_virtual_machine_groups_create_or_update(req: SqlVirtualMachineGroupsC
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_VIRTUAL_MACHINE_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -935,7 +935,7 @@ pub fn sql_virtual_machines_create_or_update(req: SqlVirtualMachinesCreateOrUpda
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_VIRTUAL_MACHINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -986,7 +986,7 @@ pub fn sql_virtual_machine_troubleshoot_troubleshoot(req: SqlVirtualMachineTroub
     w.field_opt("troubleshootingScenario", req.troubleshooting_scenario)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SQL_VIRTUAL_MACHINE_TROUBLESHOOT_TROUBLESHOOT, to, move call, move about)? {

@@ -61,7 +61,7 @@ pub fn create_monitor(req: CreateMonitorInput) -> CreateMonitorOutput
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_probe(req: CreateProbeInput) -> CreateProbeOutput
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROBE, to, move call, move about)? {
@@ -692,7 +692,7 @@ pub fn update_probe(req: UpdateProbeInput) -> UpdateProbeOutput
     w.field_opt("protocol", req.protocol)
     w.field_opt("packetSize", req.packet_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROBE, to, move call, move about)? {

@@ -94,7 +94,7 @@ pub fn bulk_create_advertisers_ad_assets(req: BulkCreateAdvertisersAdAssetsReque
     w.begin_object()
     w.field_opt("adAssets", req.ad_assets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_CREATE_ADVERTISERS_AD_ASSETS, to, move call, move about)? {
@@ -327,7 +327,7 @@ pub fn bulk_edit_assigned_targeting_options_advertisers_ad_groups(req: BulkEditA
     w.field_opt("deleteRequests", req.delete_requests)
     w.field_opt("createRequests", req.create_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_EDIT_ASSIGNED_TARGETING_OPTIONS_ADVERTISERS_AD_GROUPS, to, move call, move about)? {
@@ -388,7 +388,7 @@ pub fn bulk_edit_assigned_targeting_options_advertisers_line_items(req: BulkEdit
     w.field_opt("lineItemIds", req.line_item_ids)
     w.field_opt("deleteRequests", req.delete_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_EDIT_ASSIGNED_TARGETING_OPTIONS_ADVERTISERS_LINE_ITEMS, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn bulk_edit_assigned_user_roles_users(req: BulkEditAssignedUserRolesUsersRe
     w.field_opt("deletedAssignedUserRoles", req.deleted_assigned_user_roles)
     w.field_opt("createdAssignedUserRoles", req.created_assigned_user_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_EDIT_ASSIGNED_USER_ROLES_USERS, to, move call, move about)? {
@@ -835,7 +835,7 @@ pub fn create_advertisers(req: CreateAdvertisersRequest) -> Advertiser
     w.field_opt("prismaEnabled", req.prisma_enabled)
     w.field_opt("integrationDetails", req.integration_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS, to, move call, move about)? {
@@ -888,7 +888,7 @@ pub fn create_advertisers_ad_assets(req: CreateAdvertisersAdAssetsRequest) -> Ad
     w.begin_object()
     w.field_opt("adAsset", req.ad_asset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_AD_ASSETS, to, move call, move about)? {
@@ -959,7 +959,7 @@ pub fn create_advertisers_ad_group_ads(req: CreateAdvertisersAdGroupAdsRequest) 
     w.field_opt("name", req.name)
     w.field_opt("adUrls", req.ad_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_AD_GROUP_ADS, to, move call, move about)? {
@@ -1132,7 +1132,7 @@ pub fn create_advertisers_ad_groups_targeting_types_assigned_targeting_options(r
     w.field_opt("userRewardedContentDetails", req.user_rewarded_content_details)
     w.field_opt("negativeKeywordListDetails", req.negative_keyword_list_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_AD_GROUPS_TARGETING_TYPES_ASSIGNED_TARGETING_OPTIONS, to, move call, move about)? {
@@ -1195,7 +1195,7 @@ pub fn create_advertisers_ad_groups_youtube_asset_types_youtube_asset_associatio
     w.field_opt("name", req.name)
     w.field_opt("linkedYoutubeAsset", req.linked_youtube_asset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_AD_GROUPS_YOUTUBE_ASSET_TYPES_YOUTUBE_ASSET_ASSOCIATIONS, to, move call, move about)? {
@@ -1255,7 +1255,7 @@ pub fn create_advertisers_campaigns(req: CreateAdvertisersCampaignsRequest) -> C
     w.field_opt("campaignGoal", req.campaign_goal)
     w.field_opt("campaignId", req.campaign_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_CAMPAIGNS, to, move call, move about)? {
@@ -1472,7 +1472,7 @@ pub fn create_advertisers_creatives(req: CreateAdvertisersCreativesRequest) -> C
     w.field_opt("dynamic", req.dynamic)
     w.field_opt("oggAudio", req.ogg_audio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_CREATIVES, to, move call, move about)? {
@@ -1732,7 +1732,7 @@ pub fn create_advertisers_line_items_targeting_types_assigned_targeting_options(
     w.field_opt("userRewardedContentDetails", req.user_rewarded_content_details)
     w.field_opt("negativeKeywordListDetails", req.negative_keyword_list_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_LINE_ITEMS_TARGETING_TYPES_ASSIGNED_TARGETING_OPTIONS, to, move call, move about)? {
@@ -1795,7 +1795,7 @@ pub fn create_advertisers_line_items_youtube_asset_types_youtube_asset_associati
     w.field_opt("name", req.name)
     w.field_opt("linkedYoutubeAsset", req.linked_youtube_asset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_LINE_ITEMS_YOUTUBE_ASSET_TYPES_YOUTUBE_ASSET_ASSOCIATIONS, to, move call, move about)? {
@@ -1850,7 +1850,7 @@ pub fn create_advertisers_location_lists(req: CreateAdvertisersLocationListsRequ
     w.field_opt("locationListId", req.location_list_id)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_LOCATION_LISTS, to, move call, move about)? {
@@ -2126,7 +2126,7 @@ pub fn create_advertisers_targeting_types_assigned_targeting_options(req: Create
     w.field_opt("userRewardedContentDetails", req.user_rewarded_content_details)
     w.field_opt("negativeKeywordListDetails", req.negative_keyword_list_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISERS_TARGETING_TYPES_ASSIGNED_TARGETING_OPTIONS, to, move call, move about)? {
@@ -2185,7 +2185,7 @@ pub fn create_custom_bidding_algorithms(req: CreateCustomBiddingAlgorithmsReques
     w.field_opt("customBiddingAlgorithmId", req.custom_bidding_algorithm_id)
     w.field_opt("advertiserId", req.advertiser_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_BIDDING_ALGORITHMS, to, move call, move about)? {
@@ -2251,7 +2251,7 @@ pub fn create_custom_bidding_algorithms_rules(req: CreateCustomBiddingAlgorithms
     w.field_opt("rules", req.rules)
     w.field_opt("customBiddingAlgorithmRulesId", req.custom_bidding_algorithm_rules_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_BIDDING_ALGORITHMS_RULES, to, move call, move about)? {
@@ -2317,7 +2317,7 @@ pub fn create_custom_bidding_algorithms_scripts(req: CreateCustomBiddingAlgorith
     w.field_opt("errors", req.errors)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_BIDDING_ALGORITHMS_SCRIPTS, to, move call, move about)? {
@@ -2387,7 +2387,7 @@ pub fn create_first_party_and_partner_audiences(req: CreateFirstPartyAndPartnerA
     w.field_opt("audienceType", req.audience_type)
     w.field_opt("displayAudienceSize", req.display_audience_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FIRST_PARTY_AND_PARTNER_AUDIENCES, to, move call, move about)? {
@@ -2455,7 +2455,7 @@ pub fn create_guaranteed_orders(req: CreateGuaranteedOrdersRequest) -> Guarantee
     w.field_opt("readWritePartnerId", req.read_write_partner_id)
     w.field_opt("exchange", req.exchange)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GUARANTEED_ORDERS, to, move call, move about)? {
@@ -2646,7 +2646,7 @@ pub fn create_inventory_sources(req: CreateInventorySourcesRequest) -> Inventory
     w.field_opt("publisherName", req.publisher_name)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVENTORY_SOURCES, to, move call, move about)? {
@@ -2871,7 +2871,7 @@ pub fn create_partners_targeting_types_assigned_targeting_options(req: CreatePar
     w.field_opt("userRewardedContentDetails", req.user_rewarded_content_details)
     w.field_opt("negativeKeywordListDetails", req.negative_keyword_list_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARTNERS_TARGETING_TYPES_ASSIGNED_TARGETING_OPTIONS, to, move call, move about)? {
@@ -2930,7 +2930,7 @@ pub fn create_sdfdownloadtasks(req: CreateSdfdownloadtasksRequest) -> Operation
     w.field_opt("advertiserId", req.advertiser_id)
     w.field_opt("idFilter", req.id_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SDFDOWNLOADTASKS, to, move call, move about)? {
@@ -2987,7 +2987,7 @@ pub fn create_users(req: CreateUsersRequest) -> User
     w.field_opt("lastLoginTime", req.last_login_time)
     w.field_opt("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS, to, move call, move about)? {
@@ -4149,7 +4149,7 @@ pub fn duplicate_advertisers_line_items(req: DuplicateAdvertisersLineItemsReques
     w.field_opt("targetDisplayName", req.target_display_name)
     w.field_opt("containsEuPoliticalAds", req.contains_eu_political_ads)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_ADVERTISERS_LINE_ITEMS, to, move call, move about)? {
@@ -4205,7 +4205,7 @@ pub fn edit_assigned_targeting_options_advertisers(req: EditAssignedTargetingOpt
     w.field_opt("createRequests", req.create_requests)
     w.field_opt("deleteRequests", req.delete_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_ASSIGNED_TARGETING_OPTIONS_ADVERTISERS, to, move call, move about)? {
@@ -4261,7 +4261,7 @@ pub fn edit_assigned_targeting_options_partners(req: EditAssignedTargetingOption
     w.field_opt("deleteRequests", req.delete_requests)
     w.field_opt("createRequests", req.create_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_ASSIGNED_TARGETING_OPTIONS_PARTNERS, to, move call, move about)? {
@@ -4318,7 +4318,7 @@ pub fn edit_customer_match_members_first_party_and_partner_audiences(req: EditCu
     w.field_opt("addedContactInfoList", req.added_contact_info_list)
     w.field_opt("advertiserId", req.advertiser_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_CUSTOMER_MATCH_MEMBERS_FIRST_PARTY_AND_PARTNER_AUDIENCES, to, move call, move about)? {
@@ -4487,7 +4487,7 @@ pub fn generate_reach_forecast_advertisers_reach_forecast(req: GenerateReachFore
     w.field_opt("additionalApplicationInfo", req.additional_application_info)
     w.field_opt("minEffectiveFrequency", req.min_effective_frequency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_REACH_FORECAST_ADVERTISERS_REACH_FORECAST, to, move call, move about)? {
@@ -9143,7 +9143,7 @@ pub fn patch_advertisers(req: PatchAdvertisersRequest) -> Advertiser
     w.field_opt("prismaEnabled", req.prisma_enabled)
     w.field_opt("integrationDetails", req.integration_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISERS, to, move call, move about)? {
@@ -9205,7 +9205,7 @@ pub fn patch_advertisers_ad_assets(req: PatchAdvertisersAdAssetsRequest) -> AdAs
     w.field_opt("name", req.name)
     w.field_opt("syntheticContentAttestationStatus", req.synthetic_content_attestation_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISERS_AD_ASSETS, to, move call, move about)? {
@@ -9279,7 +9279,7 @@ pub fn patch_advertisers_ad_group_ads(req: PatchAdvertisersAdGroupAdsRequest) ->
     w.field_opt("name", req.name)
     w.field_opt("adUrls", req.ad_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISERS_AD_GROUP_ADS, to, move call, move about)? {
@@ -9407,7 +9407,7 @@ pub fn patch_advertisers_campaigns(req: PatchAdvertisersCampaignsRequest) -> Cam
     w.field_opt("frequencyCap", req.frequency_cap)
     w.field_opt("campaignGoal", req.campaign_goal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISERS_CAMPAIGNS, to, move call, move about)? {
@@ -9572,7 +9572,7 @@ pub fn patch_advertisers_creatives(req: PatchAdvertisersCreativesRequest) -> Cre
     w.field_opt("dynamic", req.dynamic)
     w.field_opt("oggAudio", req.ogg_audio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISERS_CREATIVES, to, move call, move about)? {
@@ -9787,7 +9787,7 @@ pub fn patch_advertisers_location_lists(req: PatchAdvertisersLocationListsReques
     w.field_opt("name", req.name)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISERS_LOCATION_LISTS, to, move call, move about)? {
@@ -9909,7 +9909,7 @@ pub fn patch_custom_bidding_algorithms(req: PatchCustomBiddingAlgorithmsRequest)
     w.field_opt("thirdPartyOptimizationPartner", req.third_party_optimization_partner)
     w.field_opt("advertiserId", req.advertiser_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOM_BIDDING_ALGORITHMS, to, move call, move about)? {
@@ -9983,7 +9983,7 @@ pub fn patch_first_party_and_partner_audiences(req: PatchFirstPartyAndPartnerAud
     w.field_opt("audienceType", req.audience_type)
     w.field_opt("displayAudienceSize", req.display_audience_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FIRST_PARTY_AND_PARTNER_AUDIENCES, to, move call, move about)? {
@@ -10117,7 +10117,7 @@ pub fn patch_guaranteed_orders(req: PatchGuaranteedOrdersRequest) -> GuaranteedO
     w.field_opt("readWritePartnerId", req.read_write_partner_id)
     w.field_opt("exchange", req.exchange)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_GUARANTEED_ORDERS, to, move call, move about)? {
@@ -10255,7 +10255,7 @@ pub fn patch_inventory_sources(req: PatchInventorySourcesRequest) -> InventorySo
     w.field_opt("publisherName", req.publisher_name)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INVENTORY_SOURCES, to, move call, move about)? {
@@ -10378,7 +10378,7 @@ pub fn patch_users(req: PatchUsersRequest) -> User
     w.field_opt("lastLoginTime", req.last_login_time)
     w.field_opt("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS, to, move call, move about)? {
@@ -10664,7 +10664,7 @@ pub fn upload_advertisers_ad_assets(req: UploadAdvertisersAdAssetsRequest) -> Up
     w.field_opt("syntheticContentAttestationStatus", req.synthetic_content_attestation_status)
     w.field_opt("adAssetType", req.ad_asset_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v4/advertisers/"

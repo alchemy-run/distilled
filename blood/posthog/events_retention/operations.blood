@@ -221,7 +221,7 @@ pub fn update_events_retention(req: UpdateEventsRetentionRequest) -> EventsReten
     w.begin_object()
     w.field("retention_months", req.retention_months)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_EVENTS_RETENTION, to, move call, move about)? {
@@ -266,7 +266,7 @@ pub fn update_organization_events_retention(req: UpdateOrganizationEventsRetenti
     w.begin_object()
     w.field("retention_months", req.retention_months)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_EVENTS_RETENTION, to, move call, move about)? {

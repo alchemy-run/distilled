@@ -32,7 +32,7 @@ pub fn check_name_availability(req: CheckNameAvailabilityRequest) -> CheckNameAv
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_NAME_AVAILABILITY, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_or_update_service_group(req: CreateOrUpdateServiceGroupRequest) ->
     w.field_opt("kind", req.kind)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_SERVICE_GROUP, to, move call, move about)? {
@@ -1005,7 +1005,7 @@ pub fn update_service_group(req: UpdateServiceGroupRequest) -> UpdateServiceGrou
     w.field_opt("kind", req.kind)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_GROUP, to, move call, move about)? {

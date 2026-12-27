@@ -123,7 +123,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     w.field_opt("kmsKey", req.kms_key)
     w.field_opt("effectiveVersion", req.effective_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -180,7 +180,7 @@ pub fn create_projects_locations_instances_directory_policies(req: CreateProject
     w.field_opt("name", req.name)
     w.field_opt("directoryPath", req.directory_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_INSTANCES_DIRECTORY_POLICIES, to, move call, move about)? {
@@ -246,7 +246,7 @@ pub fn create_projects_locations_instances_mirrors(req: CreateProjectsLocationsI
     w.field_opt("createTime", req.create_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_INSTANCES_MIRRORS, to, move call, move about)? {
@@ -1238,7 +1238,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     w.field_opt("kmsKey", req.kms_key)
     w.field_opt("effectiveVersion", req.effective_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -1302,7 +1302,7 @@ pub fn patch_projects_locations_instances_mirrors(req: PatchProjectsLocationsIns
     w.field_opt("createTime", req.create_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_INSTANCES_MIRRORS, to, move call, move about)? {
@@ -1353,7 +1353,7 @@ pub fn reschedule_maintenance_projects_locations_instances(req: RescheduleMainte
     w.field_opt("requestId", req.request_id)
     w.field_opt("reschedule", req.reschedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESCHEDULE_MAINTENANCE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -1405,7 +1405,7 @@ pub fn set_iam_policy_projects_locations_instances(req: SetIamPolicyProjectsLoca
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -1457,7 +1457,7 @@ pub fn set_iam_policy_projects_locations_instances_directory_policies(req: SetIa
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_INSTANCES_DIRECTORY_POLICIES, to, move call, move about)? {

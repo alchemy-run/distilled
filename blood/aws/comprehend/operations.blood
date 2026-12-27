@@ -86,7 +86,7 @@ pub fn batch_detect_entities(req: BatchDetectEntitiesRequest) -> BatchDetectEnti
     w.field("TextList", req.text_list)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DETECT_ENTITIES, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn batch_detect_key_phrases(req: BatchDetectKeyPhrasesRequest) -> BatchDetec
     w.field("TextList", req.text_list)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DETECT_KEY_PHRASES, to, move call, move about)? {
@@ -176,7 +176,7 @@ pub fn batch_detect_sentiment(req: BatchDetectSentimentRequest) -> BatchDetectSe
     w.field("TextList", req.text_list)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DETECT_SENTIMENT, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn batch_detect_syntax(req: BatchDetectSyntaxRequest) -> BatchDetectSyntaxRe
     w.field("TextList", req.text_list)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DETECT_SYNTAX, to, move call, move about)? {
@@ -270,7 +270,7 @@ pub fn batch_detect_targeted_sentiment(req: BatchDetectTargetedSentimentRequest)
     w.field("TextList", req.text_list)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DETECT_TARGETED_SENTIMENT, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn classify_document(req: ClassifyDocumentRequest) -> ClassifyDocumentRespon
     w.field_opt("Bytes", req.bytes)
     w.field_opt("DocumentReaderConfig", req.document_reader_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CLASSIFY_DOCUMENT, to, move call, move about)? {
@@ -379,7 +379,7 @@ pub fn contains_pii_entities(req: ContainsPiiEntitiesRequest) -> ContainsPiiEnti
     w.field_str("Text", req.text)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CONTAINS_PII_ENTITIES, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_str("ClientRequestToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -498,7 +498,7 @@ pub fn create_document_classifier(req: CreateDocumentClassifierRequest) -> Creat
     w.field_opt("ModelKmsKeyId", req.model_kms_key_id)
     w.field_opt("ModelPolicy", req.model_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DOCUMENT_CLASSIFIER, to, move call, move about)? {
@@ -619,7 +619,7 @@ pub fn create_entity_recognizer(req: CreateEntityRecognizerRequest) -> CreateEnt
     w.field_opt("ModelKmsKeyId", req.model_kms_key_id)
     w.field_opt("ModelPolicy", req.model_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENTITY_RECOGNIZER, to, move call, move about)? {
@@ -689,7 +689,7 @@ pub fn create_flywheel(req: CreateFlywheelRequest) -> CreateFlywheelResponse
     w.field_str("ClientRequestToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FLYWHEEL, to, move call, move about)? {
@@ -1704,7 +1704,7 @@ pub fn detect_entities(req: DetectEntitiesRequest) -> DetectEntitiesResponse
     w.field_opt("Bytes", req.bytes)
     w.field_opt("DocumentReaderConfig", req.document_reader_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_ENTITIES, to, move call, move about)? {
@@ -1747,7 +1747,7 @@ pub fn detect_key_phrases(req: DetectKeyPhrasesRequest) -> DetectKeyPhrasesRespo
     w.field("Text", req.text)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_KEY_PHRASES, to, move call, move about)? {
@@ -1790,7 +1790,7 @@ pub fn detect_pii_entities(req: DetectPiiEntitiesRequest) -> DetectPiiEntitiesRe
     w.field_str("Text", req.text)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_PII_ENTITIES, to, move call, move about)? {
@@ -1833,7 +1833,7 @@ pub fn detect_sentiment(req: DetectSentimentRequest) -> DetectSentimentResponse
     w.field("Text", req.text)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_SENTIMENT, to, move call, move about)? {
@@ -1878,7 +1878,7 @@ pub fn detect_syntax(req: DetectSyntaxRequest) -> DetectSyntaxResponse
     w.field("Text", req.text)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_SYNTAX, to, move call, move about)? {
@@ -1923,7 +1923,7 @@ pub fn detect_targeted_sentiment(req: DetectTargetedSentimentRequest) -> DetectT
     w.field("Text", req.text)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_TARGETED_SENTIMENT, to, move call, move about)? {
@@ -1969,7 +1969,7 @@ pub fn detect_toxic_content(req: DetectToxicContentRequest) -> DetectToxicConten
     w.field("TextSegments", req.text_segments)
     w.field("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_TOXIC_CONTENT, to, move call, move about)? {
@@ -3218,7 +3218,7 @@ pub fn start_document_classification_job(req: StartDocumentClassificationJobRequ
     w.field_opt("Tags", req.tags)
     w.field_opt("FlywheelArn", req.flywheel_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DOCUMENT_CLASSIFICATION_JOB, to, move call, move about)? {
@@ -3274,7 +3274,7 @@ pub fn start_dominant_language_detection_job(req: StartDominantLanguageDetection
     w.field_opt("VpcConfig", req.vpc_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DOMINANT_LANGUAGE_DETECTION_JOB, to, move call, move about)? {
@@ -3336,7 +3336,7 @@ pub fn start_entities_detection_job(req: StartEntitiesDetectionJobRequest) -> St
     w.field_opt("Tags", req.tags)
     w.field_opt("FlywheelArn", req.flywheel_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ENTITIES_DETECTION_JOB, to, move call, move about)? {
@@ -3392,7 +3392,7 @@ pub fn start_events_detection_job(req: StartEventsDetectionJobRequest) -> StartE
     w.field("TargetEventTypes", req.target_event_types)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_EVENTS_DETECTION_JOB, to, move call, move about)? {
@@ -3495,7 +3495,7 @@ pub fn start_key_phrases_detection_job(req: StartKeyPhrasesDetectionJobRequest) 
     w.field_opt("VpcConfig", req.vpc_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_KEY_PHRASES_DETECTION_JOB, to, move call, move about)? {
@@ -3549,7 +3549,7 @@ pub fn start_pii_entities_detection_job(req: StartPiiEntitiesDetectionJobRequest
     w.field_str("ClientRequestToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PII_ENTITIES_DETECTION_JOB, to, move call, move about)? {
@@ -3604,7 +3604,7 @@ pub fn start_sentiment_detection_job(req: StartSentimentDetectionJobRequest) -> 
     w.field_opt("VpcConfig", req.vpc_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SENTIMENT_DETECTION_JOB, to, move call, move about)? {
@@ -3660,7 +3660,7 @@ pub fn start_targeted_sentiment_detection_job(req: StartTargetedSentimentDetecti
     w.field_opt("VpcConfig", req.vpc_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TARGETED_SENTIMENT_DETECTION_JOB, to, move call, move about)? {
@@ -3715,7 +3715,7 @@ pub fn start_topics_detection_job(req: StartTopicsDetectionJobRequest) -> StartT
     w.field_opt("VpcConfig", req.vpc_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TOPICS_DETECTION_JOB, to, move call, move about)? {

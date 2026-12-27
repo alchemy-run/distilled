@@ -284,7 +284,7 @@ pub fn create_projects_locations_certificates(req: CreateProjectsLocationsCertif
     w.field_opt("requestorId", req.requestor_id)
     w.field_opt("credentialId", req.credential_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CERTIFICATES, to, move call, move about)? {
@@ -337,7 +337,7 @@ pub fn create_projects_locations_cloud_functions(req: CreateProjectsLocationsClo
     w.field_opt("gcfApiVersion", req.gcf_api_version)
     w.field_opt("functionName", req.function_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLOUD_FUNCTIONS, to, move call, move about)? {
@@ -621,7 +621,7 @@ pub fn create_projects_locations_products_certificates(req: CreateProjectsLocati
     w.field_opt("requestorId", req.requestor_id)
     w.field_opt("credentialId", req.credential_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRODUCTS_CERTIFICATES, to, move call, move about)? {
@@ -674,7 +674,7 @@ pub fn create_projects_locations_products_cloud_functions(req: CreateProjectsLoc
     w.field_opt("gcfApiVersion", req.gcf_api_version)
     w.field_opt("functionName", req.function_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRODUCTS_CLOUD_FUNCTIONS, to, move call, move about)? {
@@ -2336,7 +2336,7 @@ pub fn generate_open_api_spec_projects_locations(req: GenerateOpenApiSpecProject
     w.field_opt("apiTriggerResources", req.api_trigger_resources)
     w.field_opt("fileFormat", req.file_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_OPEN_API_SPEC_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -4943,7 +4943,7 @@ pub fn patch_projects_locations_certificates(req: PatchProjectsLocationsCertific
     w.field_opt("requestorId", req.requestor_id)
     w.field_opt("credentialId", req.credential_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CERTIFICATES, to, move call, move about)? {
@@ -5224,7 +5224,7 @@ pub fn patch_projects_locations_products_certificates(req: PatchProjectsLocation
     w.field_opt("requestorId", req.requestor_id)
     w.field_opt("credentialId", req.credential_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRODUCTS_CERTIFICATES, to, move call, move about)? {
@@ -5654,7 +5654,7 @@ pub fn provision_client_post_processor_projects_locations_clients(req: Provision
     w.begin_object()
     w.field_opt("workflows", req.workflows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_CLIENT_POST_PROCESSOR_PROJECTS_LOCATIONS_CLIENTS, to, move call, move about)? {
@@ -6984,7 +6984,7 @@ pub fn upload_projects_locations_integrations_versions(req: UploadProjectsLocati
     w.field_opt("content", req.content)
     w.field_opt("fileFormat", req.file_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_PROJECTS_LOCATIONS_INTEGRATIONS_VERSIONS, to, move call, move about)? {
@@ -7037,7 +7037,7 @@ pub fn upload_projects_locations_integrations_versions_test_cases(req: UploadPro
     w.field_opt("content", req.content)
     w.field_opt("fileFormat", req.file_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_PROJECTS_LOCATIONS_INTEGRATIONS_VERSIONS_TEST_CASES, to, move call, move about)? {
@@ -7090,7 +7090,7 @@ pub fn upload_projects_locations_products_integrations_versions(req: UploadProje
     w.field_opt("content", req.content)
     w.field_opt("fileFormat", req.file_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_PROJECTS_LOCATIONS_PRODUCTS_INTEGRATIONS_VERSIONS, to, move call, move about)? {
@@ -7143,7 +7143,7 @@ pub fn upload_projects_locations_templates(req: UploadProjectsLocationsTemplates
     w.field_opt("fileFormat", req.file_format)
     w.field_opt("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_PROJECTS_LOCATIONS_TEMPLATES, to, move call, move about)? {

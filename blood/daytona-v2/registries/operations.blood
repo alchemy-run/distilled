@@ -205,7 +205,7 @@ pub fn set_registry(req: SetRegistryRequest) -> Registry
     w.field_opt("password", req.password)
     w.field_str("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_REGISTRY, to, move call, move about)? {

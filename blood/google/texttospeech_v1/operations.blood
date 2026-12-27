@@ -298,7 +298,7 @@ pub fn synthesize_long_audio_projects_locations(req: SynthesizeLongAudioProjects
     w.field_opt("input", req.input)
     w.field_opt("voice", req.voice)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SYNTHESIZE_LONG_AUDIO_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -348,7 +348,7 @@ pub fn synthesize_text(req: SynthesizeTextRequest) -> SynthesizeSpeechResponse
     w.field_opt("voice", req.voice)
     w.field_opt("advancedVoiceOptions", req.advanced_voice_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SYNTHESIZE_TEXT, to, move call, move about)? {

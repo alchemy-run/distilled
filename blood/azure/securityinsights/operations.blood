@@ -167,7 +167,7 @@ pub fn bookmarks_create_or_update(req: BookmarksCreateOrUpdateRequest) -> Bookma
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BOOKMARKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -209,7 +209,7 @@ pub fn create_metadata(req: CreateMetadataRequest) -> CreateMetadataResponse
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_METADATA, to, move call, move about)? {
@@ -293,7 +293,7 @@ pub fn create_source_control(req: CreateSourceControlRequest) -> CreateSourceCon
     w.field("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SOURCE_CONTROL, to, move call, move about)? {
@@ -994,7 +994,7 @@ pub fn delete_source_control(req: DeleteSourceControlRequest) -> Warning
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_SOURCE_CONTROL, to, move call, move about)? {
@@ -2020,7 +2020,7 @@ pub fn incidents_create_or_update(req: IncidentsCreateOrUpdateRequest) -> Incide
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INCIDENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2064,7 +2064,7 @@ pub fn incident_tasks_create_or_update(req: IncidentTasksCreateOrUpdateRequest) 
     w.field("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INCIDENT_TASKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2106,7 +2106,7 @@ pub fn install_content_package(req: InstallContentPackageRequest) -> InstallCont
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INSTALL_CONTENT_PACKAGE, to, move call, move about)? {
@@ -2148,7 +2148,7 @@ pub fn install_content_template(req: InstallContentTemplateRequest) -> InstallCo
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INSTALL_CONTENT_TEMPLATE, to, move call, move about)? {
@@ -3704,7 +3704,7 @@ pub fn list_source_control_repositories(req: ListSourceControlRepositoriesReques
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
@@ -4332,7 +4332,7 @@ pub fn threat_intelligence_indicator_query_indicators(req: ThreatIntelligenceInd
     w.field_opt("keywords", req.keywords)
     w.field_opt("skipToken", req.skip_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
@@ -4444,7 +4444,7 @@ pub fn update_metadata(req: UpdateMetadataRequest) -> UpdateMetadataResponse
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_METADATA, to, move call, move about)? {
@@ -4488,7 +4488,7 @@ pub fn watchlist_items_create_or_update(req: WatchlistItemsCreateOrUpdateRequest
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WATCHLIST_ITEMS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4539,7 +4539,7 @@ pub fn watchlists_create_or_update(req: WatchlistsCreateOrUpdateRequest) -> Watc
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WATCHLISTS_CREATE_OR_UPDATE, to, move call, move about)? {

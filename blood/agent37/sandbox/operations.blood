@@ -69,7 +69,7 @@ pub fn create_billing_top_up(req: CreateBillingTopUpRequest) -> CreateBillingTop
     w.begin_object()
     w.field("amount_usd", req.amount_usd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_TOP_UP, to, move call, move about)? {
@@ -1908,7 +1908,7 @@ pub fn signup(req: SignupRequest) -> SignupResponse
     w.field_opt("name", req.name)
     w.field_opt("top_up_usd", req.top_up_usd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNUP, to, move call, move about)? {

@@ -112,7 +112,7 @@ pub fn shared_volume_get_or_create(req: SharedVolumeGetOrCreateRequest) -> Share
     w.field_opt("objectCreationType", req.object_creation_type)
     w.field_opt("appId", req.app_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SharedVolumeGetOrCreateResponse>(SHARED_VOLUME_GET_OR_CREATE, to, target, data, 617, 618, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

@@ -77,7 +77,7 @@ pub fn commit_reconcile_run(req: CommitReconcileRunRequest) -> CommitReconcileRu
     w.begin_object()
     w.field("report", req.report)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_RECONCILE_RUN, to, move call, move about)? {
@@ -605,7 +605,7 @@ pub fn submit_reconcile_proposals(req: SubmitReconcileProposalsRequest) -> Submi
     w.begin_object()
     w.field("proposals", req.proposals)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_RECONCILE_PROPOSALS, to, move call, move about)? {

@@ -101,7 +101,7 @@ pub fn continue_service_deployment(req: ContinueServiceDeploymentRequest) -> Con
     w.field_str("hookId", req.hook_id)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CONTINUE_SERVICE_DEPLOYMENT, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_opt("defaultCapacityProviderStrategy", req.default_capacity_provider_strategy)
     w.field_opt("serviceConnectDefaults", req.service_connect_defaults)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -410,7 +410,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     w.field_opt("tags", req.tags)
     w.field_opt("propagateTags", req.propagate_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GATEWAY, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn delete_account_setting(req: DeleteAccountSettingRequest) -> DeleteAccount
     w.field("name", req.name)
     w.field_opt("principalArn", req.principal_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ACCOUNT_SETTING, to, move call, move about)? {
@@ -769,7 +769,7 @@ pub fn delete_attributes(req: DeleteAttributesRequest) -> DeleteAttributesRespon
     w.field_opt("cluster", req.cluster)
     w.field("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ATTRIBUTES, to, move call, move about)? {
@@ -1436,7 +1436,7 @@ pub fn describe_capacity_providers(req: DescribeCapacityProvidersRequest) -> Des
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CAPACITY_PROVIDERS, to, move call, move about)? {
@@ -1482,7 +1482,7 @@ pub fn describe_clusters(req: DescribeClustersRequest) -> DescribeClustersRespon
     w.field_opt("clusters", req.clusters)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CLUSTERS, to, move call, move about)? {
@@ -1527,7 +1527,7 @@ pub fn describe_container_instances(req: DescribeContainerInstancesRequest) -> D
     w.field("containerInstances", req.container_instances)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONTAINER_INSTANCES, to, move call, move about)? {
@@ -1763,7 +1763,7 @@ pub fn describe_express_gateway_service(req: DescribeExpressGatewayServiceReques
     w.field_str("serviceArn", req.service_arn)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EXPRESS_GATEWAY_SERVICE, to, move call, move about)? {
@@ -2058,7 +2058,7 @@ pub fn describe_services(req: DescribeServicesRequest) -> DescribeServicesRespon
     w.field("services", req.services)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SERVICES, to, move call, move about)? {
@@ -2105,7 +2105,7 @@ pub fn describe_task_definition(req: DescribeTaskDefinitionRequest) -> DescribeT
     w.field_str("taskDefinition", req.task_definition)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_TASK_DEFINITION, to, move call, move about)? {
@@ -2152,7 +2152,7 @@ pub fn describe_tasks(req: DescribeTasksRequest) -> DescribeTasksResponse
     w.field("tasks", req.tasks)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_TASKS, to, move call, move about)? {
@@ -2204,7 +2204,7 @@ pub fn describe_task_sets(req: DescribeTaskSetsRequest) -> DescribeTaskSetsRespo
     w.field_opt("taskSets", req.task_sets)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_TASK_SETS, to, move call, move about)? {
@@ -2455,7 +2455,7 @@ pub fn list_account_settings(req: ListAccountSettingsRequest) -> ListAccountSett
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCOUNT_SETTINGS, to, move call, move about)? {
@@ -2541,7 +2541,7 @@ pub fn list_attributes(req: ListAttributesRequest) -> ListAttributesResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ATTRIBUTES, to, move call, move about)? {
@@ -2702,7 +2702,7 @@ pub fn list_container_instances(req: ListContainerInstancesRequest) -> ListConta
     w.field_opt("maxResults", req.max_results)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTAINER_INSTANCES, to, move call, move about)? {
@@ -2884,7 +2884,7 @@ pub fn list_daemon_task_definitions(req: ListDaemonTaskDefinitionsRequest) -> Li
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DAEMON_TASK_DEFINITIONS, to, move call, move about)? {
@@ -2932,7 +2932,7 @@ pub fn list_gateway_cluster_associations(req: ListGatewayClusterAssociationsRequ
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GATEWAY_CLUSTER_ASSOCIATIONS, to, move call, move about)? {
@@ -3020,7 +3020,7 @@ pub fn list_gateway_routes(req: ListGatewayRoutesRequest) -> ListGatewayRoutesRe
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GATEWAY_ROUTES, to, move call, move about)? {
@@ -3103,7 +3103,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> ListGatewaysResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GATEWAYS, to, move call, move about)? {
@@ -3242,7 +3242,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     w.field_opt("schedulingStrategy", req.scheduling_strategy)
     w.field_opt("resourceManagementType", req.resource_management_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SERVICES, to, move call, move about)? {
@@ -3454,7 +3454,7 @@ pub fn list_task_definition_families(req: ListTaskDefinitionFamiliesRequest) -> 
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TASK_DEFINITION_FAMILIES, to, move call, move about)? {
@@ -3535,7 +3535,7 @@ pub fn list_task_definitions(req: ListTaskDefinitionsRequest) -> ListTaskDefinit
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TASK_DEFINITIONS, to, move call, move about)? {
@@ -3623,7 +3623,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     w.field_opt("launchType", req.launch_type)
     w.field_opt("daemonName", req.daemon_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TASKS, to, move call, move about)? {
@@ -3706,7 +3706,7 @@ pub fn put_account_setting(req: PutAccountSettingRequest) -> PutAccountSettingRe
     w.field_str("value", req.value)
     w.field_opt("principalArn", req.principal_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_SETTING, to, move call, move about)? {
@@ -3749,7 +3749,7 @@ pub fn put_account_setting_default(req: PutAccountSettingDefaultRequest) -> PutA
     w.field("name", req.name)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_SETTING_DEFAULT, to, move call, move about)? {
@@ -3800,7 +3800,7 @@ pub fn put_attributes(req: PutAttributesRequest) -> PutAttributesResponse
     w.field_opt("cluster", req.cluster)
     w.field("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ATTRIBUTES, to, move call, move about)? {
@@ -4292,7 +4292,7 @@ pub fn stop_service_deployment(req: StopServiceDeploymentRequest) -> StopService
     w.field_str("serviceDeploymentArn", req.service_deployment_arn)
     w.field_opt("stopType", req.stop_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(STOP_SERVICE_DEPLOYMENT, to, move call, move about)? {
@@ -4450,7 +4450,7 @@ pub fn submit_container_state_change(req: SubmitContainerStateChangeRequest) -> 
     w.field_opt("reason", req.reason)
     w.field_opt("networkBindings", req.network_bindings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SUBMIT_CONTAINER_STATE_CHANGE, to, move call, move about)? {
@@ -4698,7 +4698,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("configuration", req.configuration)
     w.field_opt("serviceConnectDefaults", req.service_connect_defaults)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -4744,7 +4744,7 @@ pub fn update_cluster_settings(req: UpdateClusterSettingsRequest) -> UpdateClust
     w.field_str("cluster", req.cluster)
     w.field("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLUSTER_SETTINGS, to, move call, move about)? {
@@ -4894,7 +4894,7 @@ pub fn update_container_instances_state(req: UpdateContainerInstancesStateReques
     w.field("containerInstances", req.container_instances)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONTAINER_INSTANCES_STATE, to, move call, move about)? {
@@ -5084,7 +5084,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> UpdateGatewayResponse
     w.field_opt("configuration", req.configuration)
     w.field_opt("propagateTags", req.propagate_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GATEWAY, to, move call, move about)? {

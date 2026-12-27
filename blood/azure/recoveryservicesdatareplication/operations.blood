@@ -91,7 +91,7 @@ pub fn create_fabric(req: CreateFabricRequest) -> CreateFabricResponse
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FABRIC, to, move call, move about)? {
@@ -140,7 +140,7 @@ pub fn create_fabric_agent(req: CreateFabricAgentRequest) -> CreateFabricAgentRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FABRIC_AGENT, to, move call, move about)? {
@@ -189,7 +189,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -238,7 +238,7 @@ pub fn create_protected_item(req: CreateProtectedItemRequest) -> CreateProtected
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PROTECTED_ITEM, to, move call, move about)? {
@@ -287,7 +287,7 @@ pub fn create_replication_extension(req: CreateReplicationExtensionRequest) -> C
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_EXTENSION, to, move call, move about)? {
@@ -337,7 +337,7 @@ pub fn create_vault(req: CreateVaultRequest) -> CreateVaultResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VAULT, to, move call, move about)? {
@@ -2259,7 +2259,7 @@ pub fn post_deployment_preflight(req: PostDeploymentPreflightRequest) -> Deploym
     w.begin_object()
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_DEPLOYMENT_PREFLIGHT, to, move call, move about)? {
@@ -2309,7 +2309,7 @@ pub fn protected_item_planned_failover(req: ProtectedItemPlannedFailoverRequest)
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROTECTED_ITEM_PLANNED_FAILOVER, to, move call, move about)? {
@@ -2357,7 +2357,7 @@ pub fn update_fabric(req: UpdateFabricRequest) -> UpdateFabricResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FABRIC, to, move call, move about)? {
@@ -2399,7 +2399,7 @@ pub fn update_private_endpoint_connection(req: UpdatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -2448,7 +2448,7 @@ pub fn update_protected_item(req: UpdateProtectedItemRequest) -> UpdateProtected
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROTECTED_ITEM, to, move call, move about)? {
@@ -2497,7 +2497,7 @@ pub fn update_vault(req: UpdateVaultRequest) -> UpdateVaultResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VAULT, to, move call, move about)? {

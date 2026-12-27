@@ -38,7 +38,7 @@ pub fn check_pool_name_availability(req: CheckPoolNameAvailabilityRequest) -> Ch
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_POOL_NAME_AVAILABILITY, to, move call, move about)? {
@@ -600,7 +600,7 @@ pub fn pools_create_or_update(req: PoolsCreateOrUpdateRequest) -> PoolsCreateOrU
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -716,7 +716,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POOL, to, move call, move about)? {

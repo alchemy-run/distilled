@@ -573,7 +573,7 @@ pub fn import_events(req: ImportEventsRequest) -> Event
     w.field_opt("attendeesOmitted", req.attendees_omitted)
     w.field_opt("organizer", req.organizer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_EVENTS, to, move call, move about)? {
@@ -874,7 +874,7 @@ pub fn insert_events(req: InsertEventsRequest) -> Event
     w.field_opt("attendeesOmitted", req.attendees_omitted)
     w.field_opt("organizer", req.organizer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_EVENTS, to, move call, move about)? {
@@ -1723,7 +1723,7 @@ pub fn patch_events(req: PatchEventsRequest) -> Event
     w.field_opt("attendeesOmitted", req.attendees_omitted)
     w.field_opt("organizer", req.organizer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_EVENTS, to, move call, move about)? {
@@ -2238,7 +2238,7 @@ pub fn update_events(req: UpdateEventsRequest) -> Event
     w.field_opt("attendeesOmitted", req.attendees_omitted)
     w.field_opt("organizer", req.organizer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EVENTS, to, move call, move about)? {

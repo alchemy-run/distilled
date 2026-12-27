@@ -112,7 +112,7 @@ pub fn batch_create_bill_scenario_usage_modification(req: BatchCreateBillScenari
     w.field("usageModifications", req.usage_modifications)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_BILL_SCENARIO_USAGE_MODIFICATION, to, move call, move about)? {
@@ -173,7 +173,7 @@ pub fn batch_create_workload_estimate_usage(req: BatchCreateWorkloadEstimateUsag
     w.field("usage", req.usage)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_WORKLOAD_ESTIMATE_USAGE, to, move call, move about)? {
@@ -474,7 +474,7 @@ pub fn batch_update_bill_scenario_usage_modification(req: BatchUpdateBillScenari
     w.field_str("billScenarioId", req.bill_scenario_id)
     w.field("usageModifications", req.usage_modifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_BILL_SCENARIO_USAGE_MODIFICATION, to, move call, move about)? {
@@ -531,7 +531,7 @@ pub fn batch_update_workload_estimate_usage(req: BatchUpdateWorkloadEstimateUsag
     w.field_str("workloadEstimateId", req.workload_estimate_id)
     w.field("usage", req.usage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_WORKLOAD_ESTIMATE_USAGE, to, move call, move about)? {
@@ -649,7 +649,7 @@ pub fn create_bill_scenario(req: CreateBillScenarioRequest) -> CreateBillScenari
     w.field_opt("groupSharingPreference", req.group_sharing_preference)
     w.field_opt("costCategoryGroupSharingPreferenceArn", req.cost_category_group_sharing_preference_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BILL_SCENARIO, to, move call, move about)? {
@@ -704,7 +704,7 @@ pub fn create_workload_estimate(req: CreateWorkloadEstimateRequest) -> CreateWor
     w.field_opt("rateType", req.rate_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKLOAD_ESTIMATE, to, move call, move about)? {
@@ -1300,7 +1300,7 @@ pub fn list_bill_estimate_input_usage_modifications(req: ListBillEstimateInputUs
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILL_ESTIMATE_INPUT_USAGE_MODIFICATIONS, to, move call, move about)? {
@@ -1385,7 +1385,7 @@ pub fn list_bill_estimate_line_items(req: ListBillEstimateLineItemsRequest) -> L
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILL_ESTIMATE_LINE_ITEMS, to, move call, move about)? {
@@ -1469,7 +1469,7 @@ pub fn list_bill_estimates(req: ListBillEstimatesRequest) -> ListBillEstimatesRe
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILL_ESTIMATES, to, move call, move about)? {
@@ -1636,7 +1636,7 @@ pub fn list_bill_scenarios(req: ListBillScenariosRequest) -> ListBillScenariosRe
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILL_SCENARIOS, to, move call, move about)? {
@@ -1720,7 +1720,7 @@ pub fn list_bill_scenario_usage_modifications(req: ListBillScenarioUsageModifica
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILL_SCENARIO_USAGE_MODIFICATIONS, to, move call, move about)? {
@@ -1850,7 +1850,7 @@ pub fn list_workload_estimates(req: ListWorkloadEstimatesRequest) -> ListWorkloa
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKLOAD_ESTIMATES, to, move call, move about)? {
@@ -1934,7 +1934,7 @@ pub fn list_workload_estimate_usage(req: ListWorkloadEstimateUsageRequest) -> Li
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKLOAD_ESTIMATE_USAGE, to, move call, move about)? {
@@ -2117,7 +2117,7 @@ pub fn update_bill_estimate(req: UpdateBillEstimateRequest) -> UpdateBillEstimat
     w.field_opt("name", req.name)
     w.field_opt("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BILL_ESTIMATE, to, move call, move about)? {
@@ -2172,7 +2172,7 @@ pub fn update_bill_scenario(req: UpdateBillScenarioRequest) -> UpdateBillScenari
     w.field_opt("groupSharingPreference", req.group_sharing_preference)
     w.field_opt("costCategoryGroupSharingPreferenceArn", req.cost_category_group_sharing_preference_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BILL_SCENARIO, to, move call, move about)? {
@@ -2223,7 +2223,7 @@ pub fn update_preferences(req: UpdatePreferencesRequest) -> UpdatePreferencesRes
     w.field_opt("memberAccountRateTypeSelections", req.member_account_rate_type_selections)
     w.field_opt("standaloneAccountRateTypeSelections", req.standalone_account_rate_type_selections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PREFERENCES, to, move call, move about)? {
@@ -2275,7 +2275,7 @@ pub fn update_workload_estimate(req: UpdateWorkloadEstimateRequest) -> UpdateWor
     w.field_opt("name", req.name)
     w.field_opt("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKLOAD_ESTIMATE, to, move call, move about)? {

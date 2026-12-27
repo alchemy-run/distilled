@@ -379,7 +379,7 @@ pub fn power_cloud_server_action(req: PowerCloudServerActionRequest) -> std.json
     w.field_str("cloudServerId", req.cloud_server_id)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POWER_CLOUD_SERVER_ACTION, to, move call, move about)? {
@@ -490,7 +490,7 @@ pub fn update_cloud_server_firewall(req: UpdateCloudServerFirewallRequest) -> st
     w.field_str("cloudServerId", req.cloud_server_id)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CLOUD_SERVER_FIREWALL, to, move call, move about)? {

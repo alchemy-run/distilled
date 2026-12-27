@@ -800,7 +800,7 @@ pub fn create_device(req: CreateDeviceRequest) -> CreateDeviceResponse
     w.field_opt("systemLabels", req.system_labels)
     w.field_patch("trustType", req.trust_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE, to, move call, move about)? {
@@ -4468,7 +4468,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     w.field_opt("systemLabels", req.system_labels)
     w.field_patch("trustType", req.trust_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE, to, move call, move about)? {
@@ -4535,7 +4535,7 @@ pub fn update_device_by_device_id(req: UpdateDeviceByDeviceIdRequest) -> UpdateD
     w.field_opt("systemLabels", req.system_labels)
     w.field_patch("trustType", req.trust_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_BY_DEVICE_ID, to, move call, move about)? {

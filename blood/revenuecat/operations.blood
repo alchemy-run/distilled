@@ -405,7 +405,7 @@ pub fn attach_products_to_package(req: AttachProductsToPackageRequest) -> Packag
     w.begin_object()
     w.field("products", req.products)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_PRODUCTS_TO_PACKAGE, to, move call, move about)? {
@@ -621,7 +621,7 @@ pub fn configure_app_store_server_notifications(req: ConfigureAppStoreServerNoti
     w.field_opt("environment", req.environment)
     w.field_opt("overwrite", req.overwrite)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONFIGURE_APP_STORE_SERVER_NOTIFICATIONS, to, move call, move about)? {
@@ -723,7 +723,7 @@ pub fn create_audience(req: CreateAudienceRequest) -> Audience
     w.field_str("name", req.name)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUDIENCE, to, move call, move about)? {
@@ -904,7 +904,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> Customer
     w.field_str("id", req.id)
     w.field_opt("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER, to, move call, move about)? {
@@ -1126,7 +1126,7 @@ pub fn create_font(req: CreateFontRequest) -> Font
     w.field("content_type", req.content_type)
     w.field_str("file_data_base64", req.file_data_base64)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FONT, to, move call, move about)? {
@@ -1278,7 +1278,7 @@ pub fn create_media_asset(req: CreateMediaAssetRequest) -> MediaAsset
     w.field("content_type", req.content_type)
     w.field_str("file_data_base64", req.file_data_base64)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEDIA_ASSET, to, move call, move about)? {
@@ -1552,7 +1552,7 @@ pub fn create_product(req: CreateProductRequest) -> Product
     w.field_patch("subscription", req.subscription)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT, to, move call, move about)? {
@@ -1609,7 +1609,7 @@ pub fn create_product_in_store(req: CreateProductInStoreRequest) -> StoreProduct
     w.begin_object()
     w.field_opt("store_information", req.store_information)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_IN_STORE, to, move call, move about)? {
@@ -1886,7 +1886,7 @@ pub fn create_webhook_integration(req: CreateWebhookIntegrationRequest) -> Webho
     w.field_patch("app_id", req.app_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK_INTEGRATION, to, move call, move about)? {
@@ -2816,7 +2816,7 @@ pub fn duplicate_paywall(req: DuplicatePaywallRequest) -> Paywall
     w.field_opt("source_version", req.source_version)
     w.field_opt("offering", req.offering)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_PAYWALL, to, move call, move about)? {
@@ -8527,7 +8527,7 @@ pub fn set_customer_attributes(req: SetCustomerAttributesRequest) -> CustomerAtt
     w.begin_object()
     w.field("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_CUSTOMER_ATTRIBUTES, to, move call, move about)? {
@@ -8941,7 +8941,7 @@ pub fn update_app(req: UpdateAppRequest) -> App
     w.field_opt("roku", req.roku)
     w.field_opt("paddle", req.paddle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_APP, to, move call, move about)? {
@@ -8995,7 +8995,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> Audience
     w.field_opt("name", req.name)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_AUDIENCE, to, move call, move about)? {
@@ -9218,7 +9218,7 @@ pub fn update_iam_attribute_permissions(req: UpdateIamAttributePermissionsReques
     w.field_opt("custom_defaults", req.custom_defaults)
     w.field_opt("custom_overrides", req.custom_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_IAM_ATTRIBUTE_PERMISSIONS, to, move call, move about)? {
@@ -9346,7 +9346,7 @@ pub fn update_iam_settings(req: UpdateIamSettingsRequest) -> IAMSettings
     w.field_opt("sdk_virtual_currency_spend_enabled", req.sdk_virtual_currency_spend_enabled)
     w.field_opt("signing_algorithm", req.signing_algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_IAM_SETTINGS, to, move call, move about)? {
@@ -9629,7 +9629,7 @@ pub fn update_product(req: UpdateProductRequest) -> Product
     w.field_opt("display_name", req.display_name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PRODUCT, to, move call, move about)? {
@@ -9689,7 +9689,7 @@ pub fn update_project_customer_center(req: UpdateProjectCustomerCenterRequest) -
     w.field_opt("support", req.support)
     w.field_opt("change_plans", req.change_plans)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_CUSTOMER_CENTER, to, move call, move about)? {
@@ -9862,7 +9862,7 @@ pub fn update_webhook_integration(req: UpdateWebhookIntegrationRequest) -> Webho
     w.field_patch("app_id", req.app_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK_INTEGRATION, to, move call, move about)? {

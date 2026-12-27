@@ -44,7 +44,7 @@ pub fn create_course_lesson(req: CreateCourseLessonRequest) -> CourseLesson
     w.field_patch("thumbnail", req.thumbnail)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSE_LESSON, to, move call, move about)? {
@@ -409,7 +409,7 @@ pub fn update_course_lesson(req: UpdateCourseLessonRequest) -> CourseLesson
     w.field_patch("title", req.title)
     w.field_patch("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COURSE_LESSON, to, move call, move about)? {

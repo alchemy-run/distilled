@@ -70,7 +70,7 @@ pub fn create_job_job(req: CreateJobJobRequest) -> CreateJobJobResponse
     w.field_opt("networkConfiguration", req.network_configuration)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -137,7 +137,7 @@ pub fn create_job_schedule_job_schedule(req: CreateJobScheduleJobScheduleRequest
     w.field("jobSpecification", req.job_specification)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -295,7 +295,7 @@ pub fn create_pool_pool(req: CreatePoolPoolRequest) -> CreatePoolPoolResponse
     w.field_opt("mountConfiguration", req.mount_configuration)
     w.field_opt("upgradePolicy", req.upgrade_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -377,7 +377,7 @@ pub fn create_task_task(req: CreateTaskTaskRequest) -> CreateTaskTaskResponse
     w.field_opt("dependsOn", req.depends_on)
     w.field_opt("applicationPackageReferences", req.application_package_references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -455,7 +455,7 @@ pub fn create_task_task_collection(req: CreateTaskTaskCollectionRequest) -> Batc
     w.begin_object()
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -993,7 +993,7 @@ pub fn disable_job_job(req: DisableJobJobRequest) -> DisableJobJobResponse
     w.begin_object()
     w.field("disableTasks", req.disable_tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -1147,7 +1147,7 @@ pub fn disable_node_node_scheduling(req: DisableNodeNodeSchedulingRequest) -> Di
     w.begin_object()
     w.field_opt("nodeDisableSchedulingOption", req.node_disable_scheduling_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4011,7 +4011,7 @@ pub fn nodes_deallocate_node(req: NodesDeallocateNodeRequest) -> NodesDeallocate
     w.begin_object()
     w.field_opt("nodeDeallocateOption", req.node_deallocate_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4080,7 +4080,7 @@ pub fn nodes_reimage_node(req: NodesReimageNodeRequest) -> NodesReimageNodeRespo
     w.begin_object()
     w.field_opt("nodeReimageOption", req.node_reimage_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4289,7 +4289,7 @@ pub fn reboot_node_node(req: RebootNodeNodeRequest) -> RebootNodeNodeResponse
     w.begin_object()
     w.field_opt("nodeRebootOption", req.node_reboot_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4359,7 +4359,7 @@ pub fn remove_pool_nodes(req: RemovePoolNodesRequest) -> RemovePoolNodesResponse
     w.field_opt("resizeTimeout", req.resize_timeout)
     w.field_opt("nodeDeallocationOption", req.node_deallocation_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4445,7 +4445,7 @@ pub fn replace_job_job(req: ReplaceJobJobRequest) -> ReplaceJobJobResponse
     w.field_opt("onAllTasksComplete", req.on_all_tasks_complete)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4529,7 +4529,7 @@ pub fn replace_job_schedule_job_schedule(req: ReplaceJobScheduleJobScheduleReque
     w.field("jobSpecification", req.job_specification)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4686,7 +4686,7 @@ pub fn replace_pool_pool_properties(req: ReplacePoolPoolPropertiesRequest) -> Re
     w.field("applicationPackageReferences", req.application_package_references)
     w.field("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -4844,7 +4844,7 @@ pub fn resize_pool_pool(req: ResizePoolPoolRequest) -> ResizePoolPoolResponse
     w.field_opt("resizeTimeout", req.resize_timeout)
     w.field_opt("nodeDeallocationOption", req.node_deallocation_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -5386,7 +5386,7 @@ pub fn update_job_job(req: UpdateJobJobRequest) -> UpdateJobJobResponse
     w.field_opt("metadata", req.metadata)
     w.field_opt("networkConfiguration", req.network_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -5470,7 +5470,7 @@ pub fn update_job_schedule_job_schedule(req: UpdateJobScheduleJobScheduleRequest
     w.field_opt("jobSpecification", req.job_specification)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {
@@ -5563,7 +5563,7 @@ pub fn update_pool_pool(req: UpdatePoolPoolRequest) -> UpdatePoolPoolResponse
     w.field_opt("mountConfiguration", req.mount_configuration)
     w.field_opt("upgradePolicy", req.upgrade_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.client_request_id is .Some(v) {

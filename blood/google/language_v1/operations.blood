@@ -44,7 +44,7 @@ pub fn analyze_entities_documents(req: AnalyzeEntitiesDocumentsRequest) -> Analy
     w.field_opt("document", req.document)
     w.field_opt("encodingType", req.encoding_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_ENTITIES_DOCUMENTS, to, move call, move about)? {
@@ -93,7 +93,7 @@ pub fn analyze_entity_sentiment_documents(req: AnalyzeEntitySentimentDocumentsRe
     w.field_opt("document", req.document)
     w.field_opt("encodingType", req.encoding_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_ENTITY_SENTIMENT_DOCUMENTS, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn analyze_sentiment_documents(req: AnalyzeSentimentDocumentsRequest) -> Ana
     w.field_opt("encodingType", req.encoding_type)
     w.field_opt("document", req.document)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_SENTIMENT_DOCUMENTS, to, move call, move about)? {
@@ -190,7 +190,7 @@ pub fn analyze_syntax_documents(req: AnalyzeSyntaxDocumentsRequest) -> AnalyzeSy
     w.field_opt("document", req.document)
     w.field_opt("encodingType", req.encoding_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_SYNTAX_DOCUMENTS, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn annotate_text_documents(req: AnnotateTextDocumentsRequest) -> AnnotateTex
     w.field_opt("encodingType", req.encoding_type)
     w.field_opt("document", req.document)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANNOTATE_TEXT_DOCUMENTS, to, move call, move about)? {
@@ -288,7 +288,7 @@ pub fn classify_text_documents(req: ClassifyTextDocumentsRequest) -> ClassifyTex
     w.field_opt("document", req.document)
     w.field_opt("classificationModelOptions", req.classification_model_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLASSIFY_TEXT_DOCUMENTS, to, move call, move about)? {
@@ -335,7 +335,7 @@ pub fn moderate_text_documents(req: ModerateTextDocumentsRequest) -> ModerateTex
     w.begin_object()
     w.field_opt("document", req.document)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODERATE_TEXT_DOCUMENTS, to, move call, move about)? {

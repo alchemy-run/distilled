@@ -174,7 +174,7 @@ pub fn create_ai_agent_version(req: CreateAIAgentVersionRequest) -> CreateAIAgen
     w.field_opt("modifiedTime", req.modified_time)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AI_AGENT_VERSION, to, move call, move about)? {
@@ -304,7 +304,7 @@ pub fn create_ai_guardrail_version(req: CreateAIGuardrailVersionRequest) -> Crea
     w.field_opt("modifiedTime", req.modified_time)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AI_GUARDRAIL_VERSION, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn create_ai_prompt_version(req: CreateAIPromptVersionRequest) -> CreateAIPr
     w.field_opt("modifiedTime", req.modified_time)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AI_PROMPT_VERSION, to, move call, move about)? {

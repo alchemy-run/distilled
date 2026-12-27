@@ -220,7 +220,7 @@ pub fn enterprise_mcc_cache_nodes_operations_create_or_update(req: EnterpriseMcc
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENTERPRISE_MCC_CACHE_NODES_OPERATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -341,7 +341,7 @@ pub fn enterprise_mcc_customers_create_or_update(req: EnterpriseMccCustomersCrea
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENTERPRISE_MCC_CUSTOMERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -672,7 +672,7 @@ pub fn isp_cache_nodes_operations_create_or_update(req: IspCacheNodesOperationsC
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ISP_CACHE_NODES_OPERATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -793,7 +793,7 @@ pub fn isp_customers_create_or_update(req: IspCustomersCreateOrUpdateRequest) ->
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ISP_CUSTOMERS_CREATE_OR_UPDATE, to, move call, move about)? {

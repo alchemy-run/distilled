@@ -50,18 +50,19 @@ priv const APPEND_BLOB_APPEND_BLOCK_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn append_blob_append_block_from_url_read(got: distilled.Got) -> AppendBlobAppendBlockFromUrlResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = AppendBlobAppendBlockFromUrlResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_blob_append_offset = got.response.header("x-ms-blob-append-offset")
-    value.x_ms_blob_committed_block_count = distilled.header_int(got.response.header("x-ms-blob-committed-block-count"))
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_blob_append_offset = distilled.header_in(got.response, lengths, "x-ms-blob-append-offset")
+    value.x_ms_blob_committed_block_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-committed-block-count"))
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -229,10 +230,11 @@ priv const BLOB_ABORT_COPY_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn blob_abort_copy_from_url_read(got: distilled.Got) -> BlobAbortCopyFromURLResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlobAbortCopyFromURLResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -326,13 +328,14 @@ priv const BLOB_ACQUIRE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn blob_acquire_lease_read(got: distilled.Got) -> BlobAcquireLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlobAcquireLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -443,13 +446,14 @@ priv const BLOB_BREAK_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn blob_break_lease_read(got: distilled.Got) -> BlobBreakLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlobBreakLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_time = distilled.header_int(got.response.header("x-ms-lease-time"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_time = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-lease-time"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -557,13 +561,14 @@ priv const BLOB_CHANGE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn blob_change_lease_read(got: distilled.Got) -> BlobChangeLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlobChangeLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -703,7 +708,7 @@ pub fn blob_query(req: BlobQueryRequest, f: ([u8]) -> () fails E) -> http.Client
     w.field_opt("InputSerialization", req.input_serialization)
     w.field_opt("OutputSerialization", req.output_serialization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = azure.xml_document("QueryRequest", "BlobQueryRequest", data, XML)
     let headers: Vec<(str, str)> = []
     if req.x_ms_lease_id is .Some(v) {
@@ -794,12 +799,13 @@ priv const BLOB_RELEASE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn blob_release_lease_read(got: distilled.Got) -> BlobReleaseLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlobReleaseLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -905,15 +911,16 @@ priv const BLOB_START_COPY_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn blob_start_copy_from_url_read(got: distilled.Got) -> BlobStartCopyFromURLResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlobStartCopyFromURLResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
     value
 }
 
@@ -1060,20 +1067,21 @@ priv const BLOCK_APPEND_BLOB_APPEND: Vec<distilled.Spec> = [.{
 
 priv fn block_append_blob_append_read(got: distilled.Got) -> BlockAppendBlobAppendResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlockAppendBlobAppendResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_blob_append_offset = got.response.header("x-ms-blob-append-offset")
-    value.x_ms_blob_committed_block_count = distilled.header_int(got.response.header("x-ms-blob-committed-block-count"))
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_structured_body = got.response.header("x-ms-structured-body")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_blob_append_offset = distilled.header_in(got.response, lengths, "x-ms-blob-append-offset")
+    value.x_ms_blob_committed_block_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-committed-block-count"))
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_structured_body = distilled.header_in(got.response, lengths, "x-ms-structured-body")
     value
 }
 
@@ -1214,14 +1222,15 @@ priv const BLOCK_BLOB_GET_BLOCK_LIST: Vec<distilled.Spec> = [.{
 
 priv fn block_blob_get_block_list_read(got: distilled.Got) -> BlockBlobGetBlockListResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "BlockBlobGetBlockListResponse", XML)).read<BlockBlobGetBlockListResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_type = got.response.header("Content-Type")
-    value.x_ms_blob_content_length = distilled.header_int(got.response.header("x-ms-blob-content-length"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.x_ms_blob_content_length = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-content-length"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1320,16 +1329,17 @@ priv const BLOCK_BLOB_STAGE_BLOCK: Vec<distilled.Spec> = [.{
 
 priv fn block_blob_stage_block_read(got: distilled.Got) -> BlockBlobStageBlockResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlockBlobStageBlockResponse {}
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_structured_body = got.response.header("x-ms-structured-body")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_structured_body = distilled.header_in(got.response, lengths, "x-ms-structured-body")
     value
 }
 
@@ -1448,15 +1458,16 @@ priv const BLOCK_BLOB_STAGE_BLOCK_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn block_blob_stage_block_from_url_read(got: distilled.Got) -> BlockBlobStageBlockFromURLResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = BlockBlobStageBlockFromURLResponse {}
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -1599,15 +1610,16 @@ priv const CLEAR_PAGE_BLOB_PAGES: Vec<distilled.Spec> = [.{
 
 priv fn clear_page_blob_pages_read(got: distilled.Got) -> ClearPageBlobPagesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ClearPageBlobPagesResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1738,13 +1750,14 @@ priv const CONTAINER_ACQUIRE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn container_acquire_lease_read(got: distilled.Got) -> ContainerAcquireLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ContainerAcquireLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1844,13 +1857,14 @@ priv const CONTAINER_BREAK_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn container_break_lease_read(got: distilled.Got) -> ContainerBreakLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ContainerBreakLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_time = distilled.header_int(got.response.header("x-ms-lease-time"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_time = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-lease-time"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1947,13 +1961,14 @@ priv const CONTAINER_CHANGE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn container_change_lease_read(got: distilled.Got) -> ContainerChangeLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ContainerChangeLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -2049,10 +2064,11 @@ priv const CONTAINER_FILTER_BLOBS: Vec<distilled.Spec> = [.{
 
 priv fn container_filter_blobs_read(got: distilled.Got) -> ContainerFilterBlobsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "ContainerFilterBlobsResponse", XML)).read<ContainerFilterBlobsResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -2153,12 +2169,13 @@ priv const CONTAINER_RELEASE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn container_release_lease_read(got: distilled.Got) -> ContainerReleaseLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ContainerReleaseLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -2253,18 +2270,19 @@ priv const COPY_BLOB_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn copy_blob_from_url_read(got: distilled.Got) -> CopyBlobFromURLResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CopyBlobFromURLResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -2418,14 +2436,15 @@ priv const COPY_PAGE_BLOB_INCREMENTAL: Vec<distilled.Spec> = [.{
 
 priv fn copy_page_blob_incremental_read(got: distilled.Got) -> CopyPageBlobIncrementalResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CopyPageBlobIncrementalResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
     value
 }
 
@@ -2534,17 +2553,18 @@ priv const CREATE_APPEND_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn create_append_blob_read(got: distilled.Got) -> CreateAppendBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateAppendBlobResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -2696,15 +2716,16 @@ priv const CREATE_BLOB_SNAPSHOT: Vec<distilled.Spec> = [.{
 
 priv fn create_blob_snapshot_read(got: distilled.Got) -> CreateBlobSnapshotResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateBlobSnapshotResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.x_ms_snapshot = got.response.header("x-ms-snapshot")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.x_ms_snapshot = distilled.header_in(got.response, lengths, "x-ms-snapshot")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -2828,12 +2849,13 @@ priv const CREATE_CONTAINER: Vec<distilled.Spec> = [.{
 
 priv fn create_container_read(got: distilled.Got) -> CreateContainerResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateContainerResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -2957,7 +2979,7 @@ pub fn create_container_session(req: CreateContainerSessionRequest) -> CreateSes
     w.begin_object()
     w.field("AuthenticationType", req.authentication_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = azure.xml_document("CreateSessionRequest", "CreateContainerSessionRequest", data, XML)
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -3021,17 +3043,18 @@ priv const CREATE_PAGE_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn create_page_blob_read(got: distilled.Got) -> CreatePageBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreatePageBlobResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -3190,10 +3213,11 @@ priv const DELETE_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn delete_blob_read(got: distilled.Got) -> DeleteBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DeleteBlobResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -3326,10 +3350,11 @@ priv const DELETE_BLOB_IMMUTABILITY_POLICY: Vec<distilled.Spec> = [.{
 
 priv fn delete_blob_immutability_policy_read(got: distilled.Got) -> DeleteBlobImmutabilityPolicyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DeleteBlobImmutabilityPolicyResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -3423,10 +3448,11 @@ priv const DELETE_CONTAINER: Vec<distilled.Spec> = [.{
 
 priv fn delete_container_read(got: distilled.Got) -> DeleteContainerResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DeleteContainerResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -3649,13 +3675,14 @@ priv const GET_BLOB_ACCOUNT_INFO: Vec<distilled.Spec> = [.{
 
 priv fn get_blob_account_info_read(got: distilled.Got) -> GetBlobAccountInfoResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetBlobAccountInfoResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_sku_name = got.response.header("x-ms-sku-name")
-    value.x_ms_account_kind = got.response.header("x-ms-account-kind")
-    value.x_ms_is_hns_enabled = if got.response.header("x-ms-is-hns-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_sku_name = distilled.header_in(got.response, lengths, "x-ms-sku-name")
+    value.x_ms_account_kind = distilled.header_in(got.response, lengths, "x-ms-account-kind")
+    value.x_ms_is_hns_enabled = if distilled.header_in(got.response, lengths, "x-ms-is-hns-enabled") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -3743,61 +3770,62 @@ priv const GET_BLOB_LAYOUT: Vec<distilled.Spec> = [.{
 
 priv fn get_blob_layout_read(got: distilled.Got) -> GetBlobLayoutResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetBlobLayoutResponse", XML)).read<GetBlobLayoutResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_blob_content_length = distilled.header_int(got.response.header("x-ms-blob-content-length"))
-    value.x_ms_blob_content_type = got.response.header("x-ms-blob-content-type")
-    value.x_ms_blob_content_encoding = got.response.header("x-ms-blob-content-encoding")
-    value.x_ms_blob_content_md5 = got.response.header("x-ms-blob-content-md5")
-    value.x_ms_blob_creation_time = got.response.header("x-ms-blob-creation-time")
-    value.x_ms_creation_time = got.response.header("x-ms-creation-time")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_blob_content_length = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-content-length"))
+    value.x_ms_blob_content_type = distilled.header_in(got.response, lengths, "x-ms-blob-content-type")
+    value.x_ms_blob_content_encoding = distilled.header_in(got.response, lengths, "x-ms-blob-content-encoding")
+    value.x_ms_blob_content_md5 = distilled.header_in(got.response, lengths, "x-ms-blob-content-md5")
+    value.x_ms_blob_creation_time = distilled.header_in(got.response, lengths, "x-ms-blob-creation-time")
+    value.x_ms_creation_time = distilled.header_in(got.response, lengths, "x-ms-creation-time")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.x_ms_or_policy_id = got.response.header("x-ms-or-policy-id")
+    value.x_ms_or_policy_id = distilled.header_in(got.response, lengths, "x-ms-or-policy-id")
     value.object_replication_rules = .Some(distilled.prefixed_headers(got.response, "x-ms-or-"))
-    value.x_ms_blob_type = got.response.header("x-ms-blob-type")
-    value.x_ms_copy_completion_time = got.response.header("x-ms-copy-completion-time")
-    value.x_ms_copy_status_description = got.response.header("x-ms-copy-status-description")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_progress = got.response.header("x-ms-copy-progress")
-    value.x_ms_copy_source = got.response.header("x-ms-copy-source")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
-    value.x_ms_incremental_copy = if got.response.header("x-ms-incremental-copy") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_copy_destination_snapshot = got.response.header("x-ms-copy-destination-snapshot")
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.content_type = got.response.header("Content-Type")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.content_encoding = got.response.header("Content-Encoding")
-    value.content_disposition = got.response.header("Content-Disposition")
-    value.content_language = got.response.header("Content-Language")
-    value.cache_control = got.response.header("Cache-Control")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.accept_ranges = got.response.header("Accept-Ranges")
-    value.x_ms_blob_committed_block_count = distilled.header_int(got.response.header("x-ms-blob-committed-block-count"))
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_access_tier = got.response.header("x-ms-access-tier")
-    value.x_ms_access_tier_inferred = if got.response.header("x-ms-access-tier-inferred") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_smart_access_tier = got.response.header("x-ms-smart-access-tier")
-    value.x_ms_archive_status = got.response.header("x-ms-archive-status")
-    value.x_ms_access_tier_change_time = got.response.header("x-ms-access-tier-change-time")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.x_ms_is_current_version = if got.response.header("x-ms-is-current-version") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_tag_count = distilled.header_int(got.response.header("x-ms-tag-count"))
-    value.x_ms_expiry_time = got.response.header("x-ms-expiry-time")
-    value.x_ms_blob_sealed = if got.response.header("x-ms-blob-sealed") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_rehydrate_priority = got.response.header("x-ms-rehydrate-priority")
-    value.x_ms_last_access_time = got.response.header("x-ms-last-access-time")
-    value.x_ms_immutability_policy_until_date = got.response.header("x-ms-immutability-policy-until-date")
-    value.x_ms_immutability_policy_mode = got.response.header("x-ms-immutability-policy-mode")
-    value.x_ms_legal_hold = if got.response.header("x-ms-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_blob_type = distilled.header_in(got.response, lengths, "x-ms-blob-type")
+    value.x_ms_copy_completion_time = distilled.header_in(got.response, lengths, "x-ms-copy-completion-time")
+    value.x_ms_copy_status_description = distilled.header_in(got.response, lengths, "x-ms-copy-status-description")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_progress = distilled.header_in(got.response, lengths, "x-ms-copy-progress")
+    value.x_ms_copy_source = distilled.header_in(got.response, lengths, "x-ms-copy-source")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
+    value.x_ms_incremental_copy = if distilled.header_in(got.response, lengths, "x-ms-incremental-copy") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_copy_destination_snapshot = distilled.header_in(got.response, lengths, "x-ms-copy-destination-snapshot")
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.content_encoding = distilled.header_in(got.response, lengths, "Content-Encoding")
+    value.content_disposition = distilled.header_in(got.response, lengths, "Content-Disposition")
+    value.content_language = distilled.header_in(got.response, lengths, "Content-Language")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.accept_ranges = distilled.header_in(got.response, lengths, "Accept-Ranges")
+    value.x_ms_blob_committed_block_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-committed-block-count"))
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_access_tier = distilled.header_in(got.response, lengths, "x-ms-access-tier")
+    value.x_ms_access_tier_inferred = if distilled.header_in(got.response, lengths, "x-ms-access-tier-inferred") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_smart_access_tier = distilled.header_in(got.response, lengths, "x-ms-smart-access-tier")
+    value.x_ms_archive_status = distilled.header_in(got.response, lengths, "x-ms-archive-status")
+    value.x_ms_access_tier_change_time = distilled.header_in(got.response, lengths, "x-ms-access-tier-change-time")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.x_ms_is_current_version = if distilled.header_in(got.response, lengths, "x-ms-is-current-version") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_tag_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-tag-count"))
+    value.x_ms_expiry_time = distilled.header_in(got.response, lengths, "x-ms-expiry-time")
+    value.x_ms_blob_sealed = if distilled.header_in(got.response, lengths, "x-ms-blob-sealed") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_rehydrate_priority = distilled.header_in(got.response, lengths, "x-ms-rehydrate-priority")
+    value.x_ms_last_access_time = distilled.header_in(got.response, lengths, "x-ms-last-access-time")
+    value.x_ms_immutability_policy_until_date = distilled.header_in(got.response, lengths, "x-ms-immutability-policy-until-date")
+    value.x_ms_immutability_policy_mode = distilled.header_in(got.response, lengths, "x-ms-immutability-policy-mode")
+    value.x_ms_legal_hold = if distilled.header_in(got.response, lengths, "x-ms-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -3928,56 +3956,57 @@ priv const GET_BLOB_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn get_blob_properties_read(got: distilled.Got) -> GetBlobPropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetBlobPropertiesResponse {}
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_creation_time = got.response.header("x-ms-creation-time")
+    let lengths = distilled.header_lengths(got.response)
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_creation_time = distilled.header_in(got.response, lengths, "x-ms-creation-time")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.x_ms_or_policy_id = got.response.header("x-ms-or-policy-id")
+    value.x_ms_or_policy_id = distilled.header_in(got.response, lengths, "x-ms-or-policy-id")
     value.object_replication_rules = .Some(distilled.prefixed_headers(got.response, "x-ms-or-"))
-    value.x_ms_blob_type = got.response.header("x-ms-blob-type")
-    value.x_ms_copy_completion_time = got.response.header("x-ms-copy-completion-time")
-    value.x_ms_copy_status_description = got.response.header("x-ms-copy-status-description")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_progress = got.response.header("x-ms-copy-progress")
-    value.x_ms_copy_source = got.response.header("x-ms-copy-source")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
-    value.x_ms_incremental_copy = if got.response.header("x-ms-incremental-copy") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_copy_destination_snapshot = got.response.header("x-ms-copy-destination-snapshot")
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.content_type = got.response.header("Content-Type")
-    value.e_tag = got.response.header("ETag")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.content_encoding = got.response.header("Content-Encoding")
-    value.content_disposition = got.response.header("Content-Disposition")
-    value.content_language = got.response.header("Content-Language")
-    value.cache_control = got.response.header("Cache-Control")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.accept_ranges = got.response.header("Accept-Ranges")
-    value.x_ms_blob_committed_block_count = distilled.header_int(got.response.header("x-ms-blob-committed-block-count"))
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_access_tier = got.response.header("x-ms-access-tier")
-    value.x_ms_access_tier_inferred = if got.response.header("x-ms-access-tier-inferred") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_archive_status = got.response.header("x-ms-archive-status")
-    value.x_ms_access_tier_change_time = got.response.header("x-ms-access-tier-change-time")
-    value.x_ms_smart_access_tier = got.response.header("x-ms-smart-access-tier")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.x_ms_is_current_version = if got.response.header("x-ms-is-current-version") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_tag_count = distilled.header_int(got.response.header("x-ms-tag-count"))
-    value.x_ms_expiry_time = got.response.header("x-ms-expiry-time")
-    value.x_ms_blob_sealed = if got.response.header("x-ms-blob-sealed") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_rehydrate_priority = got.response.header("x-ms-rehydrate-priority")
-    value.x_ms_last_access_time = got.response.header("x-ms-last-access-time")
-    value.x_ms_immutability_policy_until_date = got.response.header("x-ms-immutability-policy-until-date")
-    value.x_ms_immutability_policy_mode = got.response.header("x-ms-immutability-policy-mode")
-    value.x_ms_legal_hold = if got.response.header("x-ms-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_blob_type = distilled.header_in(got.response, lengths, "x-ms-blob-type")
+    value.x_ms_copy_completion_time = distilled.header_in(got.response, lengths, "x-ms-copy-completion-time")
+    value.x_ms_copy_status_description = distilled.header_in(got.response, lengths, "x-ms-copy-status-description")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_progress = distilled.header_in(got.response, lengths, "x-ms-copy-progress")
+    value.x_ms_copy_source = distilled.header_in(got.response, lengths, "x-ms-copy-source")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
+    value.x_ms_incremental_copy = if distilled.header_in(got.response, lengths, "x-ms-incremental-copy") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_copy_destination_snapshot = distilled.header_in(got.response, lengths, "x-ms-copy-destination-snapshot")
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.content_encoding = distilled.header_in(got.response, lengths, "Content-Encoding")
+    value.content_disposition = distilled.header_in(got.response, lengths, "Content-Disposition")
+    value.content_language = distilled.header_in(got.response, lengths, "Content-Language")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.accept_ranges = distilled.header_in(got.response, lengths, "Accept-Ranges")
+    value.x_ms_blob_committed_block_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-committed-block-count"))
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_access_tier = distilled.header_in(got.response, lengths, "x-ms-access-tier")
+    value.x_ms_access_tier_inferred = if distilled.header_in(got.response, lengths, "x-ms-access-tier-inferred") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_archive_status = distilled.header_in(got.response, lengths, "x-ms-archive-status")
+    value.x_ms_access_tier_change_time = distilled.header_in(got.response, lengths, "x-ms-access-tier-change-time")
+    value.x_ms_smart_access_tier = distilled.header_in(got.response, lengths, "x-ms-smart-access-tier")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.x_ms_is_current_version = if distilled.header_in(got.response, lengths, "x-ms-is-current-version") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_tag_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-tag-count"))
+    value.x_ms_expiry_time = distilled.header_in(got.response, lengths, "x-ms-expiry-time")
+    value.x_ms_blob_sealed = if distilled.header_in(got.response, lengths, "x-ms-blob-sealed") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_rehydrate_priority = distilled.header_in(got.response, lengths, "x-ms-rehydrate-priority")
+    value.x_ms_last_access_time = distilled.header_in(got.response, lengths, "x-ms-last-access-time")
+    value.x_ms_immutability_policy_until_date = distilled.header_in(got.response, lengths, "x-ms-immutability-policy-until-date")
+    value.x_ms_immutability_policy_mode = distilled.header_in(got.response, lengths, "x-ms-immutability-policy-mode")
+    value.x_ms_legal_hold = if distilled.header_in(got.response, lengths, "x-ms-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -4097,10 +4126,11 @@ priv const GET_BLOB_TAGS: Vec<distilled.Spec> = [.{
 
 priv fn get_blob_tags_read(got: distilled.Got) -> GetBlobTagsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetBlobTagsResponse", XML)).read<GetBlobTagsResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -4295,13 +4325,14 @@ priv const GET_CONTAINER_ACCOUNT_INFO: Vec<distilled.Spec> = [.{
 
 priv fn get_container_account_info_read(got: distilled.Got) -> GetContainerAccountInfoResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetContainerAccountInfoResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_sku_name = got.response.header("x-ms-sku-name")
-    value.x_ms_account_kind = got.response.header("x-ms-account-kind")
-    value.x_ms_is_hns_enabled = if got.response.header("x-ms-is-hns-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_sku_name = distilled.header_in(got.response, lengths, "x-ms-sku-name")
+    value.x_ms_account_kind = distilled.header_in(got.response, lengths, "x-ms-account-kind")
+    value.x_ms_is_hns_enabled = if distilled.header_in(got.response, lengths, "x-ms-is-hns-enabled") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -4387,22 +4418,23 @@ priv const GET_CONTAINER_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn get_container_properties_read(got: distilled.Got) -> GetContainerPropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetContainerPropertiesResponse {}
-    value.e_tag = got.response.header("ETag")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_blob_public_access = got.response.header("x-ms-blob-public-access")
-    value.x_ms_has_immutability_policy = if got.response.header("x-ms-has-immutability-policy") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_has_legal_hold = if got.response.header("x-ms-has-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_default_encryption_scope = got.response.header("x-ms-default-encryption-scope")
-    value.x_ms_deny_encryption_scope_override = if got.response.header("x-ms-deny-encryption-scope-override") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_immutable_storage_with_versioning_enabled = if got.response.header("x-ms-immutable-storage-with-versioning-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_blob_public_access = distilled.header_in(got.response, lengths, "x-ms-blob-public-access")
+    value.x_ms_has_immutability_policy = if distilled.header_in(got.response, lengths, "x-ms-has-immutability-policy") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_has_legal_hold = if distilled.header_in(got.response, lengths, "x-ms-has-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_default_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-default-encryption-scope")
+    value.x_ms_deny_encryption_scope_override = if distilled.header_in(got.response, lengths, "x-ms-deny-encryption-scope-override") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_immutable_storage_with_versioning_enabled = if distilled.header_in(got.response, lengths, "x-ms-immutable-storage-with-versioning-enabled") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -4492,13 +4524,14 @@ priv const GET_PAGE_BLOB_PAGE_RANGES: Vec<distilled.Spec> = [.{
 
 priv fn get_page_blob_page_ranges_read(got: distilled.Got) -> GetPageBlobPageRangesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetPageBlobPageRangesResponse", XML)).read<GetPageBlobPageRangesResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_blob_content_length = distilled.header_int(got.response.header("x-ms-blob-content-length"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_blob_content_length = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-content-length"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -4651,13 +4684,14 @@ priv const GET_PAGE_BLOB_PAGE_RANGES_DIFF: Vec<distilled.Spec> = [.{
 
 priv fn get_page_blob_page_ranges_diff_read(got: distilled.Got) -> GetPageBlobPageRangesDiffResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetPageBlobPageRangesDiffResponse", XML)).read<GetPageBlobPageRangesDiffResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_blob_content_length = distilled.header_int(got.response.header("x-ms-blob-content-length"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_blob_content_length = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-content-length"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -4816,13 +4850,14 @@ priv const GET_SERVICE_ACCOUNT_INFO: Vec<distilled.Spec> = [.{
 
 priv fn get_service_account_info_read(got: distilled.Got) -> GetServiceAccountInfoResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetServiceAccountInfoResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_sku_name = got.response.header("x-ms-sku-name")
-    value.x_ms_account_kind = got.response.header("x-ms-account-kind")
-    value.x_ms_is_hns_enabled = if got.response.header("x-ms-is-hns-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_sku_name = distilled.header_in(got.response, lengths, "x-ms-sku-name")
+    value.x_ms_account_kind = distilled.header_in(got.response, lengths, "x-ms-account-kind")
+    value.x_ms_is_hns_enabled = if distilled.header_in(got.response, lengths, "x-ms-is-hns-enabled") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -4993,10 +5028,11 @@ priv const GET_SERVICE_STATISTICS: Vec<distilled.Spec> = [.{
 
 priv fn get_service_statistics_read(got: distilled.Got) -> GetServiceStatisticsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetServiceStatisticsResponse", XML)).read<GetServiceStatisticsResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5082,10 +5118,11 @@ priv const GET_SERVICE_USER_DELEGATION_KEY: Vec<distilled.Spec> = [.{
 
 priv fn get_service_user_delegation_key_read(got: distilled.Got) -> GetServiceUserDelegationKeyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetServiceUserDelegationKeyResponse", XML)).read<GetServiceUserDelegationKeyResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5179,18 +5216,19 @@ priv const LIST_BLOCK_BLOB_COMMIT_BLOCK: Vec<distilled.Spec> = [.{
 
 priv fn list_block_blob_commit_block_read(got: distilled.Got) -> ListBlockBlobCommitBlockResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ListBlockBlobCommitBlockResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -5367,11 +5405,12 @@ priv const LIST_CONTAINER_BLOB_FLAT_SEGMENT: Vec<distilled.Spec> = [.{
 
 priv fn list_container_blob_flat_segment_read(got: distilled.Got) -> ListContainerBlobFlatSegmentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "ListContainerBlobFlatSegmentResponse", XML)).read<ListContainerBlobFlatSegmentResponse>()?
-    value.content_type = got.response.header("Content-Type")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5611,11 +5650,12 @@ priv const LIST_CONTAINER_BLOB_HIERARCHY_SEGMENT: Vec<distilled.Spec> = [.{
 
 priv fn list_container_blob_hierarchy_segment_read(got: distilled.Got) -> ListContainerBlobHierarchySegmentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "ListContainerBlobHierarchySegmentResponse", XML)).read<ListContainerBlobHierarchySegmentResponse>()?
-    value.content_type = got.response.header("Content-Type")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5992,18 +6032,19 @@ priv const PUT_BLOCK_BLOB_BLOB_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn put_block_blob_blob_from_url_read(got: distilled.Got) -> PutBlockBlobBlobFromUrlResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = PutBlockBlobBlobFromUrlResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -6196,10 +6237,11 @@ priv const RENAME_CONTAINER: Vec<distilled.Spec> = [.{
 
 priv fn rename_container_read(got: distilled.Got) -> RenameContainerResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RenameContainerResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -6290,13 +6332,14 @@ priv const RENEW_BLOB_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn renew_blob_lease_read(got: distilled.Got) -> RenewBlobLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RenewBlobLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -6402,13 +6445,14 @@ priv const RENEW_CONTAINER_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn renew_container_lease_read(got: distilled.Got) -> RenewContainerLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RenewContainerLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -6503,13 +6547,14 @@ priv const RESIZE_PAGE_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn resize_page_blob_read(got: distilled.Got) -> ResizePageBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ResizePageBlobResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -6629,10 +6674,11 @@ priv const RESTORE_CONTAINER: Vec<distilled.Spec> = [.{
 
 priv fn restore_container_read(got: distilled.Got) -> RestoreContainerResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RestoreContainerResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -6725,13 +6771,14 @@ priv const SEAL_APPEND_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn seal_append_blob_read(got: distilled.Got) -> SealAppendBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SealAppendBlobResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_blob_sealed = if got.response.header("x-ms-blob-sealed") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_blob_sealed = if distilled.header_in(got.response, lengths, "x-ms-blob-sealed") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -6839,10 +6886,11 @@ priv const SERVICE_FILTER_BLOBS: Vec<distilled.Spec> = [.{
 
 priv fn service_filter_blobs_read(got: distilled.Got) -> ServiceFilterBlobsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "ServiceFilterBlobsResponse", XML)).read<ServiceFilterBlobsResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -6942,12 +6990,13 @@ priv const SET_BLOB_EXPIRY: Vec<distilled.Spec> = [.{
 
 priv fn set_blob_expiry_read(got: distilled.Got) -> SetBlobExpiryResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetBlobExpiryResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -7040,13 +7089,14 @@ priv const SET_BLOB_HTTP_HEADERS: Vec<distilled.Spec> = [.{
 
 priv fn set_blob_http_headers_read(got: distilled.Got) -> SetBlobHTTPHeadersResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetBlobHTTPHeadersResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -7171,12 +7221,13 @@ priv const SET_BLOB_IMMUTABILITY_POLICY: Vec<distilled.Spec> = [.{
 
 priv fn set_blob_immutability_policy_read(got: distilled.Got) -> SetBlobImmutabilityPolicyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetBlobImmutabilityPolicyResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_immutability_policy_until_date = got.response.header("x-ms-immutability-policy-until-date")
-    value.x_ms_immutability_policy_mode = got.response.header("x-ms-immutability-policy-mode")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_immutability_policy_until_date = distilled.header_in(got.response, lengths, "x-ms-immutability-policy-until-date")
+    value.x_ms_immutability_policy_mode = distilled.header_in(got.response, lengths, "x-ms-immutability-policy-mode")
     value
 }
 
@@ -7280,11 +7331,12 @@ priv const SET_BLOB_LEGAL_HOLD: Vec<distilled.Spec> = [.{
 
 priv fn set_blob_legal_hold_read(got: distilled.Got) -> SetBlobLegalHoldResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetBlobLegalHoldResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_legal_hold = if got.response.header("x-ms-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_legal_hold = if distilled.header_in(got.response, lengths, "x-ms-legal-hold") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -7380,16 +7432,17 @@ priv const SET_BLOB_METADATA: Vec<distilled.Spec> = [.{
 
 priv fn set_blob_metadata_read(got: distilled.Got) -> SetBlobMetadataResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetBlobMetadataResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 
@@ -7514,10 +7567,11 @@ priv const SET_BLOB_TAGS: Vec<distilled.Spec> = [.{
 
 priv fn set_blob_tags_read(got: distilled.Got) -> SetBlobTagsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetBlobTagsResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -7750,12 +7804,13 @@ priv const SET_CONTAINER_ACCESS_POLICY: Vec<distilled.Spec> = [.{
 
 priv fn set_container_access_policy_read(got: distilled.Got) -> SetContainerAccessPolicyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetContainerAccessPolicyResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -7860,12 +7915,13 @@ priv const SET_CONTAINER_METADATA: Vec<distilled.Spec> = [.{
 
 priv fn set_container_metadata_read(got: distilled.Got) -> SetContainerMetadataResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetContainerMetadataResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -8231,10 +8287,11 @@ priv const UNDELETE_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn undelete_blob_read(got: distilled.Got) -> UndeleteBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UndeleteBlobResponse {}
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -8323,13 +8380,14 @@ priv const UPDATE_PAGE_BLOB_SEQUENCE_NUMBER: Vec<distilled.Spec> = [.{
 
 priv fn update_page_blob_sequence_number_read(got: distilled.Got) -> UpdatePageBlobSequenceNumberResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UpdatePageBlobSequenceNumberResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -8440,19 +8498,20 @@ priv const UPLOAD_BLOCK_BLOB: Vec<distilled.Spec> = [.{
 
 priv fn upload_block_blob_read(got: distilled.Got) -> UploadBlockBlobResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadBlockBlobResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.x_ms_version_id = got.response.header("x-ms-version-id")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_structured_body = got.response.header("x-ms-structured-body")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.x_ms_version_id = distilled.header_in(got.response, lengths, "x-ms-version-id")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_structured_body = distilled.header_in(got.response, lengths, "x-ms-structured-body")
     value
 }
 
@@ -8625,19 +8684,20 @@ priv const UPLOAD_PAGE_BLOB_PAGES: Vec<distilled.Spec> = [.{
 
 priv fn upload_page_blob_pages_read(got: distilled.Got) -> UploadPageBlobPagesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadPageBlobPagesResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
-    value.x_ms_structured_body = got.response.header("x-ms-structured-body")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
+    value.x_ms_structured_body = distilled.header_in(got.response, lengths, "x-ms-structured-body")
     value
 }
 
@@ -8782,17 +8842,18 @@ priv const UPLOAD_PAGE_BLOB_PAGES_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn upload_page_blob_pages_from_url_read(got: distilled.Got) -> UploadPageBlobPagesFromURLResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadPageBlobPagesFromURLResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_blob_sequence_number = distilled.header_int(got.response.header("x-ms-blob-sequence-number"))
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_encryption_key_sha256 = got.response.header("x-ms-encryption-key-sha256")
-    value.x_ms_encryption_scope = got.response.header("x-ms-encryption-scope")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_blob_sequence_number = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-blob-sequence-number"))
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_encryption_key_sha256 = distilled.header_in(got.response, lengths, "x-ms-encryption-key-sha256")
+    value.x_ms_encryption_scope = distilled.header_in(got.response, lengths, "x-ms-encryption-scope")
     value
 }
 

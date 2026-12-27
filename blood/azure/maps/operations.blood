@@ -55,7 +55,7 @@ pub fn accounts_create_or_update(req: AccountsCreateOrUpdateRequest) -> Accounts
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -106,7 +106,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -545,7 +545,7 @@ pub fn list_account_sas(req: ListAccountSasRequest) -> MapsAccountSasToken
     w.field_str("start", req.start)
     w.field_str("expiry", req.expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ACCOUNT_SAS, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn regenerate_account_keys(req: RegenerateAccountKeysRequest) -> MapsAccount
     w.begin_object()
     w.field("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_ACCOUNT_KEYS, to, move call, move about)? {
@@ -839,7 +839,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {

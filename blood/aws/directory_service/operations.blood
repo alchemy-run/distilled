@@ -293,7 +293,7 @@ pub fn connect_directory(req: ConnectDirectoryRequest) -> ConnectDirectoryResult
     w.field_opt("Tags", req.tags)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CONNECT_DIRECTORY, to, move call, move about)? {
@@ -501,7 +501,7 @@ pub fn create_directory(req: CreateDirectoryRequest) -> CreateDirectoryResult
     w.field_opt("Tags", req.tags)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DIRECTORY, to, move call, move about)? {
@@ -659,7 +659,7 @@ pub fn create_microsoft_ad(req: CreateMicrosoftADRequest) -> CreateMicrosoftADRe
     w.field_opt("Tags", req.tags)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MICROSOFT_AD, to, move call, move about)? {
@@ -761,7 +761,7 @@ pub fn create_trust(req: CreateTrustRequest) -> CreateTrustResult
     w.field_opt("ConditionalForwarderIpv6Addrs", req.conditional_forwarder_ipv6_addrs)
     w.field_opt("SelectiveAuth", req.selective_auth)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRUST, to, move call, move about)? {
@@ -1304,7 +1304,7 @@ pub fn describe_client_authentication_settings(req: DescribeClientAuthentication
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CLIENT_AUTHENTICATION_SETTINGS, to, move call, move about)? {
@@ -1673,7 +1673,7 @@ pub fn describe_hybrid_ad_update(req: DescribeHybridADUpdateRequest) -> Describe
     w.field_opt("UpdateType", req.update_type)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_HYBRID_AD_UPDATE, to, move call, move about)? {
@@ -1721,7 +1721,7 @@ pub fn describe_ldaps_settings(req: DescribeLDAPSSettingsRequest) -> DescribeLDA
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_LDAPS_SETTINGS, to, move call, move about)? {
@@ -1885,7 +1885,7 @@ pub fn describe_settings(req: DescribeSettingsRequest) -> DescribeSettingsResult
     w.field_opt("Status", req.status)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SETTINGS, to, move call, move about)? {
@@ -2184,7 +2184,7 @@ pub fn describe_update_directory(req: DescribeUpdateDirectoryRequest) -> Describ
     w.field_opt("RegionName", req.region_name)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_UPDATE_DIRECTORY, to, move call, move about)? {
@@ -2317,7 +2317,7 @@ pub fn disable_client_authentication(req: DisableClientAuthenticationRequest) ->
     w.field_str("DirectoryId", req.directory_id)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_CLIENT_AUTHENTICATION, to, move call, move about)? {
@@ -2414,7 +2414,7 @@ pub fn disable_ldaps(req: DisableLDAPSRequest) -> ()
     w.field_str("DirectoryId", req.directory_id)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_LDAPS, to, move call, move about)? {
@@ -2603,7 +2603,7 @@ pub fn enable_client_authentication(req: EnableClientAuthenticationRequest) -> (
     w.field_str("DirectoryId", req.directory_id)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_CLIENT_AUTHENTICATION, to, move call, move about)? {
@@ -2702,7 +2702,7 @@ pub fn enable_ldaps(req: EnableLDAPSRequest) -> ()
     w.field_str("DirectoryId", req.directory_id)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_LDAPS, to, move call, move about)? {
@@ -2750,7 +2750,7 @@ pub fn enable_radius(req: EnableRadiusRequest) -> ()
     w.field_str("DirectoryId", req.directory_id)
     w.field("RadiusSettings", req.radius_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_RADIUS, to, move call, move about)? {
@@ -3395,7 +3395,7 @@ pub fn register_certificate(req: RegisterCertificateRequest) -> RegisterCertific
     w.field_opt("Type", req.r#type)
     w.field_opt("ClientCertAuthSettings", req.client_cert_auth_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_CERTIFICATE, to, move call, move about)? {
@@ -3791,7 +3791,7 @@ pub fn share_directory(req: ShareDirectoryRequest) -> ShareDirectoryResult
     w.field("ShareTarget", req.share_target)
     w.field("ShareMethod", req.share_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SHARE_DIRECTORY, to, move call, move about)? {
@@ -3947,7 +3947,7 @@ pub fn unshare_directory(req: UnshareDirectoryRequest) -> UnshareDirectoryResult
     w.field_str("DirectoryId", req.directory_id)
     w.field("UnshareTarget", req.unshare_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UNSHARE_DIRECTORY, to, move call, move about)? {
@@ -4048,7 +4048,7 @@ pub fn update_directory_setup(req: UpdateDirectorySetupRequest) -> ()
     w.field_opt("NetworkUpdateSettings", req.network_update_settings)
     w.field_opt("CreateSnapshotBeforeUpdate", req.create_snapshot_before_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DIRECTORY_SETUP, to, move call, move about)? {
@@ -4205,7 +4205,7 @@ pub fn update_radius(req: UpdateRadiusRequest) -> ()
     w.field_str("DirectoryId", req.directory_id)
     w.field("RadiusSettings", req.radius_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RADIUS, to, move call, move about)? {
@@ -4298,7 +4298,7 @@ pub fn update_trust(req: UpdateTrustRequest) -> UpdateTrustResult
     w.field_str("TrustId", req.trust_id)
     w.field_opt("SelectiveAuth", req.selective_auth)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TRUST, to, move call, move about)? {

@@ -49,7 +49,7 @@ pub fn grant_role_privilege(req: GrantRolePrivilegeRequest) -> ()
     w.field_opt("tableName", req.table_name)
     w.field_opt("columnName", req.column_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GRANT_ROLE_PRIVILEGE, to, move call, move about)? {
@@ -186,7 +186,7 @@ pub fn revoke_role_privilege(req: RevokeRolePrivilegeRequest) -> ()
     w.field_opt("columnName", req.column_name)
     w.field("revokeAction", req.revoke_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_ROLE_PRIVILEGE, to, move call, move about)? {

@@ -220,7 +220,7 @@ pub fn benefit_grants_update(req: BenefitGrantsUpdateRequest) -> BenefitGrant
     w.begin_object()
     w.field_patch("manually_revoked_at", req.manually_revoked_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(BENEFIT_GRANTS_UPDATE, to, move call, move about)? {
@@ -2063,7 +2063,7 @@ pub fn customer_portal_customers_update(req: CustomerPortalCustomersUpdateReques
     w.field_patch("tax_id", req.tax_id)
     w.field_opt("default_payment_method_id", req.default_payment_method_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CUSTOMER_PORTAL_CUSTOMERS_UPDATE, to, move call, move about)? {
@@ -2471,7 +2471,7 @@ pub fn customer_portal_members_add_member(req: CustomerPortalMembersAddMemberReq
     w.field_patch("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CUSTOMER_PORTAL_MEMBERS_ADD_MEMBER, to, move call, move about)? {
@@ -2635,7 +2635,7 @@ pub fn customer_portal_members_update_member(req: CustomerPortalMembersUpdateMem
     w.field_opt("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CUSTOMER_PORTAL_MEMBERS_UPDATE_MEMBER, to, move call, move about)? {
@@ -3005,7 +3005,7 @@ pub fn customer_portal_orders_update(req: CustomerPortalOrdersUpdateRequest) -> 
     w.field_patch("tax_id", req.tax_id)
     w.field_patch("discount_code", req.discount_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CUSTOMER_PORTAL_ORDERS_UPDATE, to, move call, move about)? {
@@ -4301,7 +4301,7 @@ pub fn customers_members_create(req: CustomersMembersCreateRequest) -> Member
     w.field_patch("external_id", req.external_id)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CUSTOMERS_MEMBERS_CREATE, to, move call, move about)? {
@@ -4350,7 +4350,7 @@ pub fn customers_members_create_external(req: CustomersMembersCreateExternalRequ
     w.field_patch("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CUSTOMERS_MEMBERS_CREATE_EXTERNAL, to, move call, move about)? {
@@ -4726,7 +4726,7 @@ pub fn customers_members_update(req: CustomersMembersUpdateRequest) -> Member
     w.field_opt("email", req.email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CUSTOMERS_MEMBERS_UPDATE, to, move call, move about)? {
@@ -4774,7 +4774,7 @@ pub fn customers_members_update_external(req: CustomersMembersUpdateExternalRequ
     w.field_opt("email", req.email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CUSTOMERS_MEMBERS_UPDATE_EXTERNAL, to, move call, move about)? {
@@ -5580,7 +5580,7 @@ pub fn events_ingest(req: EventsIngestRequest) -> EventsIngestResponse
     w.begin_object()
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EVENTS_INGEST, to, move call, move about)? {
@@ -6497,7 +6497,7 @@ pub fn license_keys_update(req: LicenseKeysUpdateRequest) -> LicenseKeyRead
     w.field_patch("limit_usage", req.limit_usage)
     w.field_patch("expires_at", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(LICENSE_KEYS_UPDATE, to, move call, move about)? {
@@ -7014,7 +7014,7 @@ pub fn oauth2_clients_oauth2_create_client(req: Oauth2ClientsOauth2CreateClientR
     w.field_patch("policy_uri", req.policy_uri)
     w.field_opt("default_sub_type", req.default_sub_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OAUTH2_CLIENTS_OAUTH2_CREATE_CLIENT, to, move call, move about)? {
@@ -7133,7 +7133,7 @@ pub fn oauth2_clients_oauth2_update_client(req: Oauth2ClientsOauth2UpdateClientR
     w.field_patch("policy_uri", req.policy_uri)
     w.field_opt("default_sub_type", req.default_sub_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(OAUTH2_CLIENTS_OAUTH2_UPDATE_CLIENT, to, move call, move about)? {
@@ -7168,7 +7168,7 @@ pub fn oauth2_introspect_token(req: Oauth2IntrospectTokenRequest) -> IntrospectT
     w.field_str("client_id", req.client_id)
     w.field("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OAUTH2_INTROSPECT_TOKEN, to, move call, move about)? {
@@ -7226,7 +7226,7 @@ pub fn oauth2_revoke_token(req: Oauth2RevokeTokenRequest) -> std.json.Value
     w.field_opt("client_id", req.client_id)
     w.field_opt("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OAUTH2_REVOKE_TOKEN, to, move call, move about)? {
@@ -7705,7 +7705,7 @@ pub fn orders_update(req: OrdersUpdateRequest) -> Order
     w.field_patch("tax_id", req.tax_id)
     w.field_patch("discount_code", req.discount_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(ORDERS_UPDATE, to, move call, move about)? {
@@ -8023,7 +8023,7 @@ pub fn organizations_create(req: OrganizationsCreateRequest) -> Organization
     w.field_opt("default_presentment_currency", req.default_presentment_currency)
     w.field_opt("default_tax_behavior", req.default_tax_behavior)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ORGANIZATIONS_CREATE, to, move call, move about)? {
@@ -8314,7 +8314,7 @@ pub fn organizations_update(req: OrganizationsUpdateRequest) -> Organization
     w.field_opt("default_tax_behavior", req.default_tax_behavior)
     w.field_opt("sso_enforced", req.sso_enforced)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(ORGANIZATIONS_UPDATE, to, move call, move about)? {
@@ -8374,7 +8374,7 @@ pub fn organizations_update_external(req: OrganizationsUpdateExternalRequest) ->
     w.field_opt("default_tax_behavior", req.default_tax_behavior)
     w.field_opt("sso_enforced", req.sso_enforced)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(ORGANIZATIONS_UPDATE_EXTERNAL, to, move call, move about)? {
@@ -8549,7 +8549,7 @@ pub fn platform_webhooks_create_endpoint(req: PlatformWebhooksCreateEndpointRequ
     w.field_opt("format", req.format)
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PLATFORM_WEBHOOKS_CREATE_ENDPOINT, to, move call, move about)? {
@@ -8909,7 +8909,7 @@ pub fn platform_webhooks_update_endpoint(req: PlatformWebhooksUpdateEndpointRequ
     w.field_opt("events", req.events)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PLATFORM_WEBHOOKS_UPDATE_ENDPOINT, to, move call, move about)? {
@@ -9906,7 +9906,7 @@ pub fn webhooks_create_webhook_endpoint(req: WebhooksCreateWebhookEndpointReques
     w.field("events", req.events)
     w.field_patch("organization_id", req.organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WEBHOOKS_CREATE_WEBHOOK_ENDPOINT, to, move call, move about)? {
@@ -10272,7 +10272,7 @@ pub fn webhooks_update_webhook_endpoint(req: WebhooksUpdateWebhookEndpointReques
     w.field_opt("events", req.events)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(WEBHOOKS_UPDATE_WEBHOOK_ENDPOINT, to, move call, move about)? {

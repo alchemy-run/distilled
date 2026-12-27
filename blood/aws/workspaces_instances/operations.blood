@@ -95,7 +95,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> CreateVolumeResponse
     w.field_opt("Throughput", req.throughput)
     w.field_opt("VolumeType", req.volume_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -144,7 +144,7 @@ pub fn create_workspace_instance(req: CreateWorkspaceInstanceRequest) -> CreateW
     w.field("ManagedInstance", req.managed_instance)
     w.field_opt("BillingConfiguration", req.billing_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKSPACE_INSTANCE, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn disassociate_volume(req: DisassociateVolumeRequest) -> ()
     w.field_opt("Device", req.device)
     w.field_opt("DisassociateMode", req.disassociate_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_VOLUME, to, move call, move about)? {
@@ -372,7 +372,7 @@ pub fn list_instance_types(req: ListInstanceTypesRequest) -> ListInstanceTypesRe
     w.field_opt("NextToken", req.next_token)
     w.field_opt("InstanceConfigurationFilter", req.instance_configuration_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INSTANCE_TYPES, to, move call, move about)? {
@@ -569,7 +569,7 @@ pub fn list_workspace_instances(req: ListWorkspaceInstancesRequest) -> ListWorks
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKSPACE_INSTANCES, to, move call, move about)? {
@@ -669,7 +669,7 @@ pub fn modify_volume(req: ModifyVolumeRequest) -> ModifyVolumeResponse
     w.field_opt("Throughput", req.throughput)
     w.field_opt("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_VOLUME, to, move call, move about)? {

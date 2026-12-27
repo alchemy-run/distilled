@@ -65,11 +65,12 @@ priv const DESCRIBE_OBJECT: Vec<distilled.Spec> = [.{
 
 priv fn describe_object_read(got: distilled.Got) -> DescribeObjectResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DescribeObjectResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.content_type = got.response.header("Content-Type")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.cache_control = got.response.header("Cache-Control")
-    value.last_modified = got.response.header("Last-Modified")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
     value
 }
 

@@ -55,7 +55,7 @@ pub fn create_web_function(req: CreateWebFunctionRequest) -> CreateWebFunctionRe
     w.field_opt("endpointConfig", req.endpoint_config)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_FUNCTION, to, move call, move about)? {
@@ -126,7 +126,7 @@ pub fn create_web_function_endpoint(req: CreateWebFunctionEndpointRequest) -> Cr
     w.field_opt("scalingConfig", req.scaling_config)
     w.field_opt("throttleConfig", req.throttle_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_FUNCTION_ENDPOINT, to, move call, move about)? {
@@ -192,7 +192,7 @@ pub fn create_web_function_revision(req: CreateWebFunctionRevisionRequest) -> Cr
     w.field("buildConfig", req.build_config)
     w.field("serviceConfig", req.service_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_FUNCTION_REVISION, to, move call, move about)? {
@@ -1169,7 +1169,7 @@ pub fn update_web_function_endpoint(req: UpdateWebFunctionEndpointRequest) -> Up
     w.field_opt("scalingConfig", req.scaling_config)
     w.field_opt("throttleConfig", req.throttle_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WEB_FUNCTION_ENDPOINT, to, move call, move about)? {

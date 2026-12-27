@@ -41,7 +41,7 @@ pub fn create_configuration_in_resource_group(req: CreateConfigurationInResource
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CONFIGURATION_IN_RESOURCE_GROUP, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn create_configuration_in_subscription(req: CreateConfigurationInSubscripti
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CONFIGURATION_IN_SUBSCRIPTION, to, move call, move about)? {
@@ -899,7 +899,7 @@ pub fn predict(req: PredictRequest) -> PredictionResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREDICT, to, move call, move about)? {
@@ -978,7 +978,7 @@ pub fn update_recommendation(req: UpdateRecommendationRequest) -> UpdateRecommen
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RECOMMENDATION, to, move call, move about)? {

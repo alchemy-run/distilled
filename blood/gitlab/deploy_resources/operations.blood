@@ -71,7 +71,7 @@ pub fn create_group_deploy_token(req: CreateGroupDeployTokenRequest) -> APIEntit
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_DEPLOY_TOKEN, to, move call, move about)? {
@@ -184,7 +184,7 @@ pub fn create_project_deployment(req: CreateProjectDeploymentRequest) -> APIEnti
     w.field("tag", req.tag)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_DEPLOYMENT, to, move call, move about)? {
@@ -224,7 +224,7 @@ pub fn create_project_deployment_approval(req: CreateProjectDeploymentApprovalRe
     w.field_patch("comment", req.comment)
     w.field_patch("represented_as", req.represented_as)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_DEPLOYMENT_APPROVAL, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn create_project_deploy_token(req: CreateProjectDeployTokenRequest) -> APIE
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_DEPLOY_TOKEN, to, move call, move about)? {
@@ -1392,7 +1392,7 @@ pub fn put_project_deployment(req: PutProjectDeploymentRequest) -> APIEntitiesDe
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_DEPLOYMENT, to, move call, move about)? {

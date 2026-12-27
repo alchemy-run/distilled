@@ -463,7 +463,7 @@ pub fn create_browser_settings(req: CreateBrowserSettingsRequest) -> CreateBrows
     w.field_str("clientToken", token)
     w.field_opt("webContentFilteringPolicy", req.web_content_filtering_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BROWSER_SETTINGS, to, move call, move about)? {
@@ -822,7 +822,7 @@ pub fn create_session_logger(req: CreateSessionLoggerRequest) -> CreateSessionLo
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SESSION_LOGGER, to, move call, move about)? {
@@ -1005,7 +1005,7 @@ pub fn create_user_settings(req: CreateUserSettingsRequest) -> CreateUserSetting
     w.field_opt("brandingConfigurationInput", req.branding_configuration_input)
     w.field_opt("webAuthnAllowed", req.web_authn_allowed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER_SETTINGS, to, move call, move about)? {
@@ -3563,7 +3563,7 @@ pub fn update_browser_settings(req: UpdateBrowserSettingsRequest) -> UpdateBrows
     w.field_str("clientToken", token)
     w.field_opt("webContentFilteringPolicy", req.web_content_filtering_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BROWSER_SETTINGS, to, move call, move about)? {
@@ -3903,7 +3903,7 @@ pub fn update_session_logger(req: UpdateSessionLoggerRequest) -> UpdateSessionLo
     w.field_opt("logConfiguration", req.log_configuration)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SESSION_LOGGER, to, move call, move about)? {
@@ -4080,7 +4080,7 @@ pub fn update_user_settings(req: UpdateUserSettingsRequest) -> UpdateUserSetting
     w.field_opt("brandingConfigurationInput", req.branding_configuration_input)
     w.field_opt("webAuthnAllowed", req.web_authn_allowed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER_SETTINGS, to, move call, move about)? {

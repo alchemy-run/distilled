@@ -40,7 +40,7 @@ pub fn check_digital_twin_name_availability(req: CheckDigitalTwinNameAvailabilit
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_DIGITAL_TWIN_NAME_AVAILABILITY, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn digital_twins_create_or_update(req: DigitalTwinsCreateOrUpdateRequest) ->
     w.field_patch("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DIGITAL_TWINS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -266,7 +266,7 @@ pub fn digital_twins_endpoint_create_or_update(req: DigitalTwinsEndpointCreateOr
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DIGITAL_TWINS_ENDPOINT_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -880,7 +880,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -921,7 +921,7 @@ pub fn time_series_database_connections_create_or_update(req: TimeSeriesDatabase
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TIME_SERIES_DATABASE_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -962,7 +962,7 @@ pub fn update_digital_twin(req: UpdateDigitalTwinRequest) -> UpdateDigitalTwinRe
     w.field_patch("identity", req.identity)
     w.field_patch("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DIGITAL_TWIN, to, move call, move about)? {

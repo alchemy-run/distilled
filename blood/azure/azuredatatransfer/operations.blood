@@ -100,7 +100,7 @@ pub fn connections_create_or_update(req: ConnectionsCreateOrUpdateRequest) -> Co
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -413,7 +413,7 @@ pub fn execute_pipeline_action(req: ExecutePipelineActionRequest) -> ExecutePipe
     w.field("targets", req.targets)
     w.field_opt("justification", req.justification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_PIPELINE_ACTION, to, move call, move about)? {
@@ -466,7 +466,7 @@ pub fn flows_create_or_update(req: FlowsCreateOrUpdateRequest) -> FlowsCreateOrU
     w.field_opt("plan", req.plan)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FLOWS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -839,7 +839,7 @@ pub fn list_azure_data_transfer_approved_schemas(req: ListAzureDataTransferAppro
     w.field_opt("pipeline", req.pipeline)
     w.field_opt("direction", req.direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_AZURE_DATA_TRANSFER_APPROVED_SCHEMAS, to, move call, move about)? {
@@ -1267,7 +1267,7 @@ pub fn list_list_schemas(req: ListListSchemasRequest) -> SchemasListResult
     w.field_opt("schemaUri", req.schema_uri)
     w.field_opt("schemaType", req.schema_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_LIST_SCHEMAS, to, move call, move about)? {
@@ -1512,7 +1512,7 @@ pub fn pipelines_create_or_update(req: PipelinesCreateOrUpdateRequest) -> Pipeli
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PIPELINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1809,7 +1809,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONNECTION, to, move call, move about)? {
@@ -1859,7 +1859,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLOW, to, move call, move about)? {
@@ -1909,7 +1909,7 @@ pub fn update_pipeline(req: UpdatePipelineRequest) -> UpdatePipelineResponse
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PIPELINE, to, move call, move about)? {
@@ -1948,7 +1948,7 @@ pub fn validate_azure_data_transfer_schema(req: ValidateAzureDataTransferSchemaR
     w.field_opt("schemaUri", req.schema_uri)
     w.field_opt("schemaType", req.schema_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_AZURE_DATA_TRANSFER_SCHEMA, to, move call, move about)? {

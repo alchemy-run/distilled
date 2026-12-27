@@ -48,7 +48,7 @@ pub fn ack_message(req: AckMessageRequest) -> AckMessageResponse
     w.field_opt("acks", req.acks)
     w.field_opt("retries", req.retries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACK_MESSAGE, to, move call, move about)? {
@@ -94,7 +94,7 @@ pub fn ack_message_preview(req: AckMessagePreviewRequest) -> AckMessagePreviewRe
     w.field_opt("acks", req.acks)
     w.field_opt("retries", req.retries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACK_MESSAGE_PREVIEW, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn bulk_push_messages(req: BulkPushMessagesRequest) -> BulkPushMessagesRespo
     w.field_opt("delay_seconds", req.delay_seconds)
     w.field_opt("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_PUSH_MESSAGES, to, move call, move about)? {
@@ -194,7 +194,7 @@ pub fn create_consumer(req: CreateConsumerRequest) -> Option<ConsumerResponse>
     w.field_opt("settings", req.settings)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONSUMER, to, move call, move about)? {
@@ -244,7 +244,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResponse
     w.field_str("queue_name", req.queue_name)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUEUE, to, move call, move about)? {
@@ -295,7 +295,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     w.field_opt("name", req.name)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBSCRIPTION, to, move call, move about)? {
@@ -474,7 +474,7 @@ pub fn edit_queue(req: EditQueueRequest) -> EditQueueResponse
     w.field_opt("queue_name", req.queue_name)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_QUEUE, to, move call, move about)? {
@@ -524,7 +524,7 @@ pub fn edit_subscription(req: EditSubscriptionRequest) -> EditSubscriptionRespon
     w.field_opt("events", req.events)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SUBSCRIPTION, to, move call, move about)? {
@@ -568,7 +568,7 @@ pub fn extend_message_leases(req: ExtendMessageLeasesRequest) -> ExtendMessageLe
     w.field_opt("extend", req.extend)
     w.field_opt("visibility_timeout_ms", req.visibility_timeout_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTEND_MESSAGE_LEASES, to, move call, move about)? {
@@ -1030,7 +1030,7 @@ pub fn peek_message(req: PeekMessageRequest) -> PeekMessageResponse
     w.begin_object()
     w.field_opt("batch_size", req.batch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PEEK_MESSAGE, to, move call, move about)? {
@@ -1068,7 +1068,7 @@ pub fn preview_message(req: PreviewMessageRequest) -> PreviewMessageResponse
     w.begin_object()
     w.field_opt("batch_size", req.batch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_MESSAGE, to, move call, move about)? {
@@ -1115,7 +1115,7 @@ pub fn pull_message(req: PullMessageRequest) -> PullMessageResponse
     w.field_opt("batch_size", req.batch_size)
     w.field_opt("visibility_timeout_ms", req.visibility_timeout_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PULL_MESSAGE, to, move call, move about)? {
@@ -1261,7 +1261,7 @@ pub fn replace_consumer(req: ReplaceConsumerRequest) -> Option<ConsumerResponse>
     w.field_opt("settings", req.settings)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CONSUMER, to, move call, move about)? {
@@ -1360,7 +1360,7 @@ pub fn update_queue(req: UpdateQueueRequest) -> UpdateQueueResponse
     w.field_opt("queue_name", req.queue_name)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_QUEUE, to, move call, move about)? {

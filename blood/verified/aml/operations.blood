@@ -357,7 +357,7 @@ pub fn create_person(req: CreatePersonRequest) -> CreatePersonResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PERSON, to, move call, move about)? {
@@ -401,7 +401,7 @@ pub fn create_person_attachment(req: CreatePersonAttachmentRequest) -> CreatePer
     w.field_str("attachmentType", req.attachment_type)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PERSON_ATTACHMENT, to, move call, move about)? {
@@ -523,7 +523,7 @@ pub fn create_person_people_register_norway(req: CreatePersonPeopleRegisterNorwa
     w.begin_object()
     w.field_opt("searchParameters", req.search_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PERSON_PEOPLE_REGISTER_NORWAY, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn create_policy_group(req: CreatePolicyGroupRequest) -> CreatePolicyGroupRe
     w.field_opt("policies", req.policies)
     w.field_opt("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICY_GROUP, to, move call, move about)? {
@@ -648,7 +648,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("assignee", req.assignee)
     w.field_opt("manager", req.manager)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -861,7 +861,7 @@ pub fn create_project_assessment_score(req: CreateProjectAssessmentScoreRequest)
     w.field("isOverride", req.is_override)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ASSESSMENT_SCORE, to, move call, move about)? {
@@ -987,7 +987,7 @@ pub fn create_project_attachment(req: CreateProjectAttachmentRequest) -> CreateP
     w.field_str("attachmentType", req.attachment_type)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ATTACHMENT, to, move call, move about)? {
@@ -1028,7 +1028,7 @@ pub fn create_project_company(req: CreateProjectCompanyRequest) -> CreateProject
     w.begin_object()
     w.field("blocks", req.blocks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_COMPANY, to, move call, move about)? {
@@ -1075,7 +1075,7 @@ pub fn create_project_form(req: CreateProjectFormRequest) -> CreateProjectFormRe
     w.field_opt("formId", req.form_id)
     w.field_opt("resend", req.resend)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_FORM, to, move call, move about)? {
@@ -1235,7 +1235,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field_str("url", req.url)
     w.field("subscriptions", req.subscriptions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -2059,7 +2059,7 @@ pub fn export(req: ExportRequest) -> ExportResponse
     w.field("filters", req.filters)
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT, to, move call, move about)? {
@@ -4546,7 +4546,7 @@ pub fn put_person_data(req: PutPersonDataRequest) -> PutPersonDataResponse
     w.begin_object()
     w.field_opt("person_info", req.person_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PERSON_DATA, to, move call, move about)? {
@@ -4589,7 +4589,7 @@ pub fn put_person_data_select_active_source(req: PutPersonDataSelectActiveSource
     w.begin_object()
     w.field_opt("person_info", req.person_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PERSON_DATA_SELECT_ACTIVE_SOURCE, to, move call, move about)? {
@@ -4640,7 +4640,7 @@ pub fn put_person_idcontrol(req: PutPersonIdcontrolRequest) -> PutPersonIdcontro
     w.field_opt("comment", req.comment)
     w.field_opt("formId", req.form_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PERSON_IDCONTROL, to, move call, move about)? {
@@ -5243,7 +5243,7 @@ pub fn put_project_data(req: PutProjectDataRequest) -> PutProjectDataResponse
     w.field_opt("company_shareholders", req.company_shareholders)
     w.field_opt("ownership_map", req.ownership_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_DATA, to, move call, move about)? {
@@ -5291,7 +5291,7 @@ pub fn put_project_data_select_active_source(req: PutProjectDataSelectActiveSour
     w.field_opt("company_shareholders", req.company_shareholders)
     w.field_opt("ownership_map", req.ownership_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_DATA_SELECT_ACTIVE_SOURCE, to, move call, move about)? {
@@ -5457,7 +5457,7 @@ pub fn put_role_add(req: PutRoleAddRequest) -> PutRoleAddResponse
     w.field_opt("source", req.source)
     w.field_opt("skipMonitoring", req.skip_monitoring)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ROLE_ADD, to, move call, move about)? {
@@ -5524,7 +5524,7 @@ pub fn put_role_remove(req: PutRoleRemoveRequest) -> PutRoleRemoveResponse
     w.field_opt("source", req.source)
     w.field_opt("skipMonitoring", req.skip_monitoring)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ROLE_REMOVE, to, move call, move about)? {
@@ -5603,7 +5603,7 @@ pub fn put_webhook(req: PutWebhookRequest) -> PutWebhookResponse
     w.field_opt("url", req.url)
     w.field_opt("subscriptions", req.subscriptions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_WEBHOOK, to, move call, move about)? {
@@ -5835,7 +5835,7 @@ pub fn update_person_data(req: UpdatePersonDataRequest) -> UpdatePersonDataRespo
     w.begin_object()
     w.field_opt("person_info", req.person_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PERSON_DATA, to, move call, move about)? {
@@ -5885,7 +5885,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("identity", req.identity)
     w.field_opt("country", req.country)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -5933,7 +5933,7 @@ pub fn update_project_data(req: UpdateProjectDataRequest) -> UpdateProjectDataRe
     w.field_opt("company_shareholders", req.company_shareholders)
     w.field_opt("ownership_map", req.ownership_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_DATA, to, move call, move about)? {

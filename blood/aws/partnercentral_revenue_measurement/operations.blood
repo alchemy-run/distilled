@@ -45,7 +45,7 @@ pub fn create_marketplace_revenue_share(req: CreateMarketplaceRevenueShareInput)
     w.field("Products", req.products)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_MARKETPLACE_REVENUE_SHARE, to, move call, move about)? {
@@ -100,7 +100,7 @@ pub fn create_marketplace_revenue_share_allocation(req: CreateMarketplaceRevenue
     w.field_str("EffectiveUntil", req.effective_until)
     w.field_str("RevenueSharePercent", req.revenue_share_percent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_MARKETPLACE_REVENUE_SHARE_ALLOCATION, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn create_revenue_attribution(req: CreateRevenueAttributionInput) -> CreateR
     w.field_opt("Tags", req.tags)
     w.field_opt("Context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_REVENUE_ATTRIBUTION, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn get_marketplace_revenue_share(req: GetMarketplaceRevenueShareInput) -> Ge
     w.field_str("Identifier", req.identifier)
     w.field_opt("Revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_MARKETPLACE_REVENUE_SHARE, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn get_marketplace_revenue_share_allocation(req: GetMarketplaceRevenueShareA
     w.field_str("MarketplaceRevenueShareAllocationId", req.marketplace_revenue_share_allocation_id)
     w.field_opt("MarketplaceRevenueShareRevision", req.marketplace_revenue_share_revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_MARKETPLACE_REVENUE_SHARE_ALLOCATION, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn get_revenue_attribution(req: GetRevenueAttributionInput) -> GetRevenueAtt
     w.field_str("Identifier", req.identifier)
     w.field_opt("Revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_REVENUE_ATTRIBUTION, to, move call, move about)? {
@@ -347,7 +347,7 @@ pub fn get_revenue_attribution_allocation(req: GetRevenueAttributionAllocationIn
     w.field_str("RevenueAttributionAllocationId", req.revenue_attribution_allocation_id)
     w.field_opt("RevenueAttributionRevision", req.revenue_attribution_revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_REVENUE_ATTRIBUTION_ALLOCATION, to, move call, move about)? {
@@ -393,7 +393,7 @@ pub fn get_revenue_attribution_allocations_task(req: GetRevenueAttributionAlloca
     w.field("Catalog", req.catalog)
     w.field_str("RevenueAttributionIdentifier", req.revenue_attribution_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_REVENUE_ATTRIBUTION_ALLOCATIONS_TASK, to, move call, move about)? {
@@ -450,7 +450,7 @@ pub fn list_marketplace_revenue_share_allocations(req: ListMarketplaceRevenueSha
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MarketplaceRevenueShareRevision", req.marketplace_revenue_share_revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_MARKETPLACE_REVENUE_SHARE_ALLOCATIONS, to, move call, move about)? {
@@ -537,7 +537,7 @@ pub fn list_marketplace_revenue_shares(req: ListMarketplaceRevenueSharesInput) -
     w.field_opt("CreatedAfter", req.created_after)
     w.field_opt("CreatedBefore", req.created_before)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["CreatedAfter", "CreatedBefore"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_MARKETPLACE_REVENUE_SHARES, to, move call, move about)? {
@@ -630,7 +630,7 @@ pub fn list_revenue_attribution_allocations(req: ListRevenueAttributionAllocatio
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_REVENUE_ATTRIBUTION_ALLOCATIONS, to, move call, move about)? {
@@ -716,7 +716,7 @@ pub fn list_revenue_attributions(req: ListRevenueAttributionsInput) -> ListReven
     w.field_opt("NextToken", req.next_token)
     w.field_opt("ContextFilters", req.context_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["CreatedAfter", "CreatedBefore"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_REVENUE_ATTRIBUTIONS, to, move call, move about)? {
@@ -846,7 +846,7 @@ pub fn start_revenue_attribution_allocations_task(req: StartRevenueAttributionAl
     w.field_str("ClientToken", token)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(START_REVENUE_ATTRIBUTION_ALLOCATIONS_TASK, to, move call, move about)? {
@@ -995,7 +995,7 @@ pub fn update_marketplace_revenue_share(req: UpdateMarketplaceRevenueShareInput)
     w.field_str("Revision", req.revision)
     w.field("Products", req.products)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_MARKETPLACE_REVENUE_SHARE, to, move call, move about)? {
@@ -1050,7 +1050,7 @@ pub fn update_marketplace_revenue_share_allocation(req: UpdateMarketplaceRevenue
     w.field_opt("RevenueSharePercent", req.revenue_share_percent)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_MARKETPLACE_REVENUE_SHARE_ALLOCATION, to, move call, move about)? {
@@ -1102,7 +1102,7 @@ pub fn update_revenue_attribution(req: UpdateRevenueAttributionInput) -> UpdateR
     w.field_str("Revision", req.revision)
     w.field_opt("Context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_REVENUE_ATTRIBUTION, to, move call, move about)? {

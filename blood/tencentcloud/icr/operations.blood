@@ -33,7 +33,7 @@ pub fn get_industry_v1_home_members(req: GetIndustryV1HomeMembersRequest) -> Get
     w.field("Payload", req.payload)
     w.field_opt("Metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

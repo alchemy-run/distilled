@@ -82,7 +82,7 @@ pub fn create_account_view(req: CreateAccountViewRequest) -> AccountView
     w.field_str("name", req.name)
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_VIEW, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn update_account_views_partial(req: UpdateAccountViewsPartialRequest) -> Ac
     w.field_opt("visibility", req.visibility)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT_VIEWS_PARTIAL, to, move call, move about)? {

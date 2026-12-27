@@ -144,7 +144,7 @@ pub fn add_group_members(req: AddGroupMembersRequest) -> ()
     w.begin_object()
     w.field("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_GROUP_MEMBERS, to, move call, move about)? {
@@ -788,7 +788,7 @@ pub fn create_context(req: CreateContextRequest) -> CreateContextResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTEXT, to, move call, move about)? {
@@ -830,7 +830,7 @@ pub fn create_context_restriction(req: CreateContextRestrictionRequest) -> Creat
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTEXT_RESTRICTION, to, move call, move about)? {
@@ -1001,7 +1001,7 @@ pub fn create_factory_check_run(req: CreateFactoryCheckRunRequest) -> CreateFact
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACTORY_CHECK_RUN, to, move call, move about)? {
@@ -1042,7 +1042,7 @@ pub fn create_factory_comment(req: CreateFactoryCommentRequest) -> CreateFactory
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACTORY_COMMENT, to, move call, move about)? {
@@ -1091,7 +1091,7 @@ pub fn create_factory_environment(req: CreateFactoryEnvironmentRequest) -> Creat
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACTORY_ENVIRONMENT, to, move call, move about)? {
@@ -1147,7 +1147,7 @@ pub fn create_factory_event(req: CreateFactoryEventRequest) -> CreateFactoryEven
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACTORY_EVENT, to, move call, move about)? {
@@ -1191,7 +1191,7 @@ pub fn create_factory_factory(req: CreateFactoryFactoryRequest) -> CreateFactory
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACTORY_FACTORY, to, move call, move about)? {
@@ -1261,7 +1261,7 @@ pub fn create_factory_plan(req: CreateFactoryPlanRequest) -> CreateFactoryPlanRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACTORY_PLAN, to, move call, move about)? {
@@ -1299,7 +1299,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -1752,7 +1752,7 @@ pub fn create_sidecar_snapshot(req: CreateSidecarSnapshotRequest) -> CreateSidec
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIDECAR_SNAPSHOT, to, move call, move about)? {
@@ -1791,7 +1791,7 @@ pub fn create_signing_certificate(req: CreateSigningCertificateRequest) -> Creat
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNING_CERTIFICATE, to, move call, move about)? {
@@ -1828,7 +1828,7 @@ pub fn create_signing_config(req: CreateSigningConfigRequest) -> CreateSigningCo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNING_CONFIG, to, move call, move about)? {
@@ -9489,7 +9489,7 @@ pub fn remove_group_members(req: RemoveGroupMembersRequest) -> ()
     w.begin_object()
     w.field("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_GROUP_MEMBERS, to, move call, move about)? {
@@ -9816,7 +9816,7 @@ pub fn replace_factory_environment(req: ReplaceFactoryEnvironmentRequest) -> Rep
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FACTORY_ENVIRONMENT, to, move call, move about)? {
@@ -9917,7 +9917,7 @@ pub fn replace_factory_worker(req: ReplaceFactoryWorkerRequest) -> ReplaceFactor
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FACTORY_WORKER, to, move call, move about)? {
@@ -9981,7 +9981,7 @@ pub fn replace_factory_worker_sessions(req: ReplaceFactoryWorkerSessionsRequest)
     w.begin_object()
     w.field_patch("sessions", req.sessions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FACTORY_WORKER_SESSIONS, to, move call, move about)? {
@@ -10075,7 +10075,7 @@ pub fn replace_org_sso_group_mappings(req: ReplaceOrgSsoGroupMappingsRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ORG_SSO_GROUP_MAPPINGS, to, move call, move about)? {
@@ -10124,7 +10124,7 @@ pub fn report_factory_plan_cost(req: ReportFactoryPlanCostRequest) -> ReportFact
     w.begin_object()
     w.field_patch("cost_usd", req.cost_usd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_FACTORY_PLAN_COST, to, move call, move about)? {

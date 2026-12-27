@@ -33,7 +33,7 @@ pub fn object_suggest(req: ObjectSuggestRequest) -> ObjectSuggestResponse
     w.field_opt("query", req.query)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ObjectSuggestResponse>(OBJECT_SUGGEST, to, target, data, 422, 423, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

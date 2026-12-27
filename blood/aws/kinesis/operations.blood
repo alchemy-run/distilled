@@ -226,7 +226,7 @@ pub fn create_channel(req: CreateChannelInput) -> CreateChannelOutput
     w.field_opt("Tags", req.tags)
     w.field_opt("LoggingConfiguration", req.logging_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL, to, move call, move about)? {
@@ -400,7 +400,7 @@ pub fn create_stream(req: CreateStreamInput) -> ()
     w.field_opt("MaxRecordSizeInKiB", req.max_record_size_in_ki_b)
     w.field_opt("RecordDistributionStrategy", req.record_distribution_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STREAM, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn disable_enhanced_monitoring(req: DisableEnhancedMonitoringInput) -> Enhan
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("StreamId", req.stream_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_ENHANCED_MONITORING, to, move call, move about)? {
@@ -1194,7 +1194,7 @@ pub fn enable_enhanced_monitoring(req: EnableEnhancedMonitoringInput) -> Enhance
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("StreamId", req.stream_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_ENHANCED_MONITORING, to, move call, move about)? {
@@ -2872,7 +2872,7 @@ pub fn start_stream_encryption(req: StartStreamEncryptionInput) -> ()
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("StreamId", req.stream_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_STREAM_ENCRYPTION, to, move call, move about)? {
@@ -2947,7 +2947,7 @@ pub fn stop_stream_encryption(req: StopStreamEncryptionInput) -> ()
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("StreamId", req.stream_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(STOP_STREAM_ENCRYPTION, to, move call, move about)? {
@@ -3168,7 +3168,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsInput) -> UpdateAccount
     w.begin_object()
     w.field("MinimumThroughputBillingCommitment", req.minimum_throughput_billing_commitment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCOUNT_SETTINGS, to, move call, move about)? {
@@ -3379,7 +3379,7 @@ pub fn update_queue(req: UpdateQueueInput) -> UpdateQueueOutput
     w.field_str("QueueARN", req.queue_arn)
     w.field("QueueAttributes", req.queue_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUEUE, to, move call, move about)? {
@@ -3518,7 +3518,7 @@ pub fn update_shard_count(req: UpdateShardCountInput) -> UpdateShardCountOutput
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("StreamId", req.stream_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SHARD_COUNT, to, move call, move about)? {
@@ -3576,7 +3576,7 @@ pub fn update_stream_mode(req: UpdateStreamModeInput) -> ()
     w.field("StreamModeDetails", req.stream_mode_details)
     w.field_opt("WarmThroughputMiBps", req.warm_throughput_mi_bps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STREAM_MODE, to, move call, move about)? {
@@ -3643,7 +3643,7 @@ pub fn update_stream_record_distribution_strategy(req: UpdateStreamRecordDistrib
     w.field_opt("StreamId", req.stream_id)
     w.field("RecordDistributionStrategy", req.record_distribution_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STREAM_RECORD_DISTRIBUTION_STRATEGY, to, move call, move about)? {

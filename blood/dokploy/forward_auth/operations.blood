@@ -393,7 +393,7 @@ pub fn set_forward_auth_domain(req: SetForwardAuthDomainRequest) -> std.json.Val
     w.field_opt("certificateType", req.certificate_type)
     w.field_opt("customCertResolver", req.custom_cert_resolver)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_FORWARD_AUTH_DOMAIN, to, move call, move about)? {

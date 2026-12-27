@@ -293,7 +293,7 @@ pub fn taxonomy_suggestions_bulk_review_create(req: TaxonomySuggestionsBulkRevie
     w.field_patch("reason_code", req.reason_code)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TAXONOMY_SUGGESTIONS_BULK_REVIEW_CREATE, to, move call, move about)? {
@@ -332,7 +332,7 @@ pub fn taxonomy_suggestions_reject_create(req: TaxonomySuggestionsRejectCreateRe
     w.field_patch("reason_code", req.reason_code)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TAXONOMY_SUGGESTIONS_REJECT_CREATE, to, move call, move about)? {

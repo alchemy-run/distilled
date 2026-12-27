@@ -55,7 +55,7 @@ pub fn create_ad_group(req: CreateAdGroupRequest) -> AdGroup
     w.field_opt("status", req.status)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -436,7 +436,7 @@ pub fn update_ad_group(req: UpdateAdGroupRequest) -> AdGroup
     w.field_opt("status", req.status)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD_GROUP, to, move call, move about)? {

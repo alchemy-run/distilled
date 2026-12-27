@@ -872,7 +872,7 @@ pub fn get_latest_version_from_hash(req: GetLatestVersionFromHashRequest) -> Get
     w.field("game_versions", req.game_versions)
     w.field_opt("version_types", req.version_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_LATEST_VERSION_FROM_HASH, to, move call, move about)? {
@@ -914,7 +914,7 @@ pub fn get_latest_versions_from_hashes(req: GetLatestVersionsFromHashesRequest) 
     w.field("game_versions", req.game_versions)
     w.field_opt("version_types", req.version_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_LATEST_VERSIONS_FROM_HASHES, to, move call, move about)? {
@@ -1972,7 +1972,7 @@ pub fn modify_project(req: ModifyProjectRequest) -> ()
     w.field_patch("moderation_message", req.moderation_message)
     w.field_patch("moderation_message_body", req.moderation_message_body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MODIFY_PROJECT, to, move call, move about)? {
@@ -2104,7 +2104,7 @@ pub fn modify_user(req: ModifyUserRequest) -> ()
     w.field_opt("bio", req.bio)
     w.field_patch("payout_data", req.payout_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MODIFY_USER, to, move call, move about)? {
@@ -2155,7 +2155,7 @@ pub fn modify_version(req: ModifyVersionRequest) -> ()
     w.field_opt("primary_file", req.primary_file)
     w.field_opt("file_types", req.file_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MODIFY_VERSION, to, move call, move about)? {
@@ -2297,7 +2297,7 @@ pub fn schedule_project(req: ScheduleProjectRequest) -> ()
     w.field_str("time", req.time)
     w.field("requested_status", req.requested_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULE_PROJECT, to, move call, move about)? {
@@ -2339,7 +2339,7 @@ pub fn schedule_version(req: ScheduleVersionRequest) -> ()
     w.field_str("time", req.time)
     w.field("requested_status", req.requested_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULE_VERSION, to, move call, move about)? {
@@ -2432,7 +2432,7 @@ pub fn send_thread_message(req: SendThreadMessageRequest) -> Thread
     w.field_opt("old_status", req.old_status)
     w.field_opt("new_status", req.new_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_THREAD_MESSAGE, to, move call, move about)? {
@@ -2495,7 +2495,7 @@ pub fn submit_report(req: SubmitReportRequest) -> SubmitReportResponse
     w.field("item_type", req.item_type)
     w.field_str("body", req.body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_REPORT, to, move call, move about)? {
@@ -2697,7 +2697,7 @@ pub fn versions_from_hashes(req: VersionsFromHashesRequest) -> Map<str, Version>
     w.field("hashes", req.hashes)
     w.field("algorithm", req.algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERSIONS_FROM_HASHES, to, move call, move about)? {

@@ -78,7 +78,7 @@ pub fn create_activity(req: CreateActivityRequest) -> CreateActivityResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTIVITY, to, move call, move about)? {
@@ -235,7 +235,7 @@ pub fn create_call_recording(req: CreateCallRecordingRequest) -> CreateCallRecor
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CALL_RECORDING, to, move call, move about)? {
@@ -276,7 +276,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CreateCommentResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMENT, to, move call, move about)? {
@@ -355,7 +355,7 @@ pub fn create_list(req: CreateListRequest) -> CreateListResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIST, to, move call, move about)? {
@@ -454,7 +454,7 @@ pub fn create_list_view(req: CreateListViewRequest) -> CreateListViewResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIST_VIEW, to, move call, move about)? {
@@ -494,7 +494,7 @@ pub fn create_meeting(req: CreateMeetingRequest) -> CreateMeetingResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEETING, to, move call, move about)? {
@@ -532,7 +532,7 @@ pub fn create_note(req: CreateNoteRequest) -> CreateNoteResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTE, to, move call, move about)? {
@@ -621,7 +621,7 @@ pub fn create_object_view(req: CreateObjectViewRequest) -> CreateObjectViewRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OBJECT_VIEW, to, move call, move about)? {
@@ -823,7 +823,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK, to, move call, move about)? {
@@ -862,7 +862,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -3685,7 +3685,7 @@ pub fn search_records(req: SearchRecordsRequest) -> SearchRecordsResponse
     w.field("objects", req.objects)
     w.field("request_as", req.request_as)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_RECORDS, to, move call, move about)? {
@@ -3892,7 +3892,7 @@ pub fn update_list(req: UpdateListRequest) -> UpdateListResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIST, to, move call, move about)? {
@@ -3993,7 +3993,7 @@ pub fn update_list_view(req: UpdateListViewRequest) -> UpdateListViewResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIST_VIEW, to, move call, move about)? {
@@ -4088,7 +4088,7 @@ pub fn update_note(req: UpdateNoteRequest) -> UpdateNoteResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NOTE, to, move call, move about)? {
@@ -4187,7 +4187,7 @@ pub fn update_object_view(req: UpdateObjectViewRequest) -> UpdateObjectViewRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OBJECT_VIEW, to, move call, move about)? {
@@ -4399,7 +4399,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {
@@ -4444,7 +4444,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -4714,7 +4714,7 @@ pub fn upsert_workspace_blocklist_addresses(req: UpsertWorkspaceBlocklistAddress
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_WORKSPACE_BLOCKLIST_ADDRESSES, to, move call, move about)? {

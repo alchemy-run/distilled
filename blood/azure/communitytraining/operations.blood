@@ -50,7 +50,7 @@ pub fn create_community_training(req: CreateCommunityTrainingRequest) -> CreateC
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_COMMUNITY_TRAINING, to, move call, move about)? {
@@ -367,7 +367,7 @@ pub fn update_community_training(req: UpdateCommunityTrainingRequest) -> UpdateC
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMMUNITY_TRAINING, to, move call, move about)? {

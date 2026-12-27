@@ -47,7 +47,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     w.field_opt("autoscalerSettings", req.autoscaler_settings)
     w.field_opt("frontierRecipeJson", req.frontier_recipe_json)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateEndpointResponse>(CREATE_ENDPOINT, to, target, data, 205, 206, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,7 +197,7 @@ pub fn list_endpoint(req: ListEndpointRequest) -> ListEndpointResponse
     w.field_opt("pagination", req.pagination)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ListEndpointResponse>(LIST_ENDPOINT, to, target, data, 222, 223, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -227,7 +227,7 @@ pub fn stop_endpoint(req: StopEndpointRequest) -> ()
     w.field_opt("endpointId", req.endpoint_id)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(STOP_ENDPOINT, to, target, data, 228, 229, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => match found.id {

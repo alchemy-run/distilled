@@ -40,7 +40,7 @@ pub fn apply_writes(req: ApplyWritesRequest) -> ApplyWritesResponse
     w.field("writes", req.writes)
     w.field_opt("swapCommit", req.swap_commit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {
@@ -87,7 +87,7 @@ pub fn create_record(req: CreateRecordRequest) -> CreateRecordResponse
     w.field("record", req.record)
     w.field_opt("swapCommit", req.swap_commit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {
@@ -435,7 +435,7 @@ pub fn put_record(req: PutRecordRequest) -> PutRecordResponse
     w.field_patch("swapRecord", req.swap_record)
     w.field_opt("swapCommit", req.swap_commit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {

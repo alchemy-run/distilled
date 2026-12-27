@@ -41,7 +41,7 @@ pub fn budgets_create_or_update(req: BudgetsCreateOrUpdateRequest) -> BudgetsCre
     w.field_opt("properties", req.properties)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BUDGETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -184,7 +184,7 @@ pub fn cost_allocation_rules_create_or_update(req: CostAllocationRulesCreateOrUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COST_ALLOCATION_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn create_generate_cost_details_report_operation(req: CreateGenerateCostDeta
     w.field_opt("billingPeriod", req.billing_period)
     w.field_opt("invoiceId", req.invoice_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GENERATE_COST_DETAILS_REPORT_OPERATION, to, move call, move about)? {
@@ -294,7 +294,7 @@ pub fn create_generate_detailed_cost_report_operation(req: CreateGenerateDetaile
     w.field_opt("invoiceId", req.invoice_id)
     w.field_opt("customerId", req.customer_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GENERATE_DETAILED_COST_REPORT_OPERATION, to, move call, move about)? {
@@ -910,7 +910,7 @@ pub fn exports_create_or_update(req: ExportsCreateOrUpdateRequest) -> ExportsCre
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EXPORTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -957,7 +957,7 @@ pub fn forecast_external_cloud_provider_usage(req: ForecastExternalCloudProvider
     w.field_opt("includeActualCost", req.include_actual_cost)
     w.field_opt("includeFreshPartialCost", req.include_fresh_partial_cost)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FORECAST_EXTERNAL_CLOUD_PROVIDER_USAGE, to, move call, move about)? {
@@ -1001,7 +1001,7 @@ pub fn forecast_usage(req: ForecastUsageRequest) -> ForecastUsageResponse
     w.field_opt("includeActualCost", req.include_actual_cost)
     w.field_opt("includeFreshPartialCost", req.include_fresh_partial_cost)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FORECAST_USAGE, to, move call, move about)? {
@@ -1051,7 +1051,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_billing_account
     w.field_str("endDate", req.end_date)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_GENERATE_BENEFIT_UTILIZATION_SUMMARIES_REPORT_BY_BILLING_ACCOUNT, to, move call, move about)? {
@@ -1102,7 +1102,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_billing_profile
     w.field_str("endDate", req.end_date)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_GENERATE_BENEFIT_UTILIZATION_SUMMARIES_REPORT_BY_BILLING_PROFILE, to, move call, move about)? {
@@ -1154,7 +1154,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_reservation_id(
     w.field_str("endDate", req.end_date)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_GENERATE_BENEFIT_UTILIZATION_SUMMARIES_REPORT_BY_RESERVATION_ID, to, move call, move about)? {
@@ -1205,7 +1205,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_reservation_ord
     w.field_str("endDate", req.end_date)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_GENERATE_BENEFIT_UTILIZATION_SUMMARIES_REPORT_BY_RESERVATION_ORDER_ID, to, move call, move about)? {
@@ -1257,7 +1257,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_savings_plan_id
     w.field_str("endDate", req.end_date)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_GENERATE_BENEFIT_UTILIZATION_SUMMARIES_REPORT_BY_SAVINGS_PLAN_ID, to, move call, move about)? {
@@ -1308,7 +1308,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_savings_plan_or
     w.field_str("endDate", req.end_date)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_GENERATE_BENEFIT_UTILIZATION_SUMMARIES_REPORT_BY_SAVINGS_PLAN_ORDER_ID, to, move call, move about)? {
@@ -2977,7 +2977,7 @@ pub fn markup_rules_create_or_update(req: MarkupRulesCreateOrUpdateRequest) -> M
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MARKUP_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3016,7 +3016,7 @@ pub fn query_usage(req: QueryUsageRequest) -> QueryUsageResponse
     w.field_opt("timePeriod", req.time_period)
     w.field("dataset", req.dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_USAGE, to, move call, move about)? {
@@ -3058,7 +3058,7 @@ pub fn query_usage_by_external_cloud_provider_type(req: QueryUsageByExternalClou
     w.field_opt("timePeriod", req.time_period)
     w.field("dataset", req.dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_USAGE_BY_EXTERNAL_CLOUD_PROVIDER_TYPE, to, move call, move about)? {
@@ -3157,7 +3157,7 @@ pub fn scheduled_actions_create_or_update(req: ScheduledActionsCreateOrUpdateReq
     w.field_opt("eTag", req.e_tag)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3196,7 +3196,7 @@ pub fn scheduled_actions_create_or_update_by_scope(req: ScheduledActionsCreateOr
     w.field_opt("eTag", req.e_tag)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_CREATE_OR_UPDATE_BY_SCOPE, to, move call, move about)? {
@@ -3269,7 +3269,7 @@ pub fn views_create_or_update(req: ViewsCreateOrUpdateRequest) -> ViewsCreateOrU
     w.field_opt("properties", req.properties)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIEWS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3309,7 +3309,7 @@ pub fn views_create_or_update_by_scope(req: ViewsCreateOrUpdateByScopeRequest) -
     w.field_opt("properties", req.properties)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIEWS_CREATE_OR_UPDATE_BY_SCOPE, to, move call, move about)? {

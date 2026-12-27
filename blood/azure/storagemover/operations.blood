@@ -43,7 +43,7 @@ pub fn agents_create_or_update(req: AgentsCreateOrUpdateRequest) -> AgentsCreate
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AGENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -384,7 +384,7 @@ pub fn endpoints_create_or_update(req: EndpointsCreateOrUpdateRequest) -> Endpoi
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -677,7 +677,7 @@ pub fn job_definitions_create_or_update(req: JobDefinitionsCreateOrUpdateRequest
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(JOB_DEFINITIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1529,7 +1529,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> UpdateAgentResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AGENT, to, move call, move about)? {
@@ -1572,7 +1572,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENDPOINT, to, move call, move about)? {
@@ -1616,7 +1616,7 @@ pub fn update_job_definition(req: UpdateJobDefinitionRequest) -> UpdateJobDefini
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOB_DEFINITION, to, move call, move about)? {

@@ -102,7 +102,7 @@ pub fn create_input_source(req: CreateInputSourceRequest) -> CreateInputSourceRe
     w.field("resourceConfiguration", req.resource_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INPUT_SOURCE, to, move call, move about)? {
@@ -163,7 +163,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_report(req: CreateReportRequest) -> CreateReportResponse
     w.field_opt("testRunId", req.test_run_id)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REPORT, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SERVICE, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn create_service_function(req: CreateServiceFunctionRequest) -> CreateServi
     w.field("criticality", req.criticality)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SERVICE_FUNCTION, to, move call, move about)? {
@@ -501,7 +501,7 @@ pub fn create_test(req: CreateTestRequest) -> CreateTestResponse
     w.field_opt("parameters", req.parameters)
     w.field_opt("testTemplateVersion", req.test_template_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TEST, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn create_test_template(req: CreateTestTemplateRequest) -> CreateTestTemplat
     w.field_opt("sharingEnabled", req.sharing_enabled)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TEST_TEMPLATE, to, move call, move about)? {
@@ -626,7 +626,7 @@ pub fn create_test_template_version(req: CreateTestTemplateVersionRequest) -> Cr
     w.field_opt("versionDescription", req.version_description)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TEST_TEMPLATE_VERSION, to, move call, move about)? {
@@ -1407,7 +1407,7 @@ pub fn get_resilience_score(req: GetResilienceScoreRequest) -> GetResilienceScor
     w.field_opt("signals", req.signals)
     w.field_opt("scoreThresholds", req.score_thresholds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESILIENCE_SCORE, to, move call, move about)? {
@@ -1827,7 +1827,7 @@ pub fn import_policy(req: ImportPolicyRequest) -> ImportPolicyResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_POLICY, to, move call, move about)? {
@@ -4310,7 +4310,7 @@ pub fn put_scoring_configuration(req: PutScoringConfigurationRequest) -> PutScor
     w.field_opt("signals", req.signals)
     w.field_opt("scoreThresholds", req.score_thresholds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_SCORING_CONFIGURATION, to, move call, move about)? {
@@ -4770,7 +4770,7 @@ pub fn update_dependency(req: UpdateDependencyRequest) -> UpdateDependencyRespon
     w.field_opt("criticality", req.criticality)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DEPENDENCY, to, move call, move about)? {
@@ -4821,7 +4821,7 @@ pub fn update_failure_mode_finding(req: UpdateFailureModeFindingRequest) -> Upda
     w.field_str("serviceArn", req.service_arn)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FAILURE_MODE_FINDING, to, move call, move about)? {
@@ -4875,7 +4875,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     w.field_opt("dataRecovery", req.data_recovery)
     w.field_opt("sharingEnabled", req.sharing_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_POLICY, to, move call, move about)? {
@@ -4933,7 +4933,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     w.field_opt("reportConfiguration", req.report_configuration)
     w.field_opt("devOpsAgentConfiguration", req.dev_ops_agent_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {
@@ -4986,7 +4986,7 @@ pub fn update_service_function(req: UpdateServiceFunctionRequest) -> UpdateServi
     w.field_opt("description", req.description)
     w.field_opt("criticality", req.criticality)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVICE_FUNCTION, to, move call, move about)? {
@@ -5090,7 +5090,7 @@ pub fn update_test(req: UpdateTestRequest) -> UpdateTestResponse
     w.field_opt("parameters", req.parameters)
     w.field_opt("testTemplateVersion", req.test_template_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TEST, to, move call, move about)? {

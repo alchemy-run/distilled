@@ -125,7 +125,7 @@ pub fn create_projects_locations_backends(req: CreateProjectsLocationsBackendsRe
     w.field_opt("deleteTime", req.delete_time)
     w.field_opt("runtime", req.runtime)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKENDS, to, move call, move about)? {
@@ -1378,7 +1378,7 @@ pub fn patch_projects_locations_backends(req: PatchProjectsLocationsBackendsRequ
     w.field_opt("deleteTime", req.delete_time)
     w.field_opt("runtime", req.runtime)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKENDS, to, move call, move about)? {
@@ -1519,7 +1519,7 @@ pub fn patch_projects_locations_backends_traffic(req: PatchProjectsLocationsBack
     w.field_opt("etag", req.etag)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKENDS_TRAFFIC, to, move call, move about)? {

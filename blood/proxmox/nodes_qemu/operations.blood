@@ -2235,7 +2235,7 @@ pub fn post_nodes_by_node_qemu(req: PostNodesByNodeQemuRequest) -> str
     w.field_opt("vmstatestorage", req.vmstatestorage)
     w.field_opt("watchdog", req.watchdog)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU, to, move call, move about)? {
@@ -2276,7 +2276,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_agent(req: PostNodesByNodeQemuByVmidAgent
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_AGENT, to, move call, move about)? {
@@ -2814,7 +2814,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_clone(req: PostNodesByNodeQemuByVmidClone
     w.field_opt("storage", req.storage)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_CLONE, to, move call, move about)? {
@@ -3005,7 +3005,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_config(req: PostNodesByNodeQemuByVmidConf
     w.field_opt("vmstatestorage", req.vmstatestorage)
     w.field_opt("watchdog", req.watchdog)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_CONFIG, to, move call, move about)? {
@@ -3049,7 +3049,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_dbus_vmstate(req: PostNodesByNodeQemuByVm
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_DBUS_VMSTATE, to, move call, move about)? {
@@ -3249,7 +3249,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_firewall_rules(req: PostNodesByNodeQemuBy
     w.field_opt("sport", req.sport)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_FIREWALL_RULES, to, move call, move about)? {
@@ -3312,7 +3312,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_migrate(req: PostNodesByNodeQemuByVmidMig
         w.field("with-local-disks", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_MIGRATE, to, move call, move about)? {
@@ -3410,7 +3410,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_move_disk(req: PostNodesByNodeQemuByVmidM
     w.field_opt("target-disk", req.target_disk)
     w.field_opt("target-vmid", req.target_vmid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_MOVE_DISK, to, move call, move about)? {
@@ -3911,7 +3911,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_status_start(req: PostNodesByNodeQemuByVm
         w.field("with-conntrack-state", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_STATUS_START, to, move call, move about)? {
@@ -4059,7 +4059,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_template(req: PostNodesByNodeQemuByVmidTe
     w.begin_object()
     w.field_opt("disk", req.disk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_TEMPLATE, to, move call, move about)? {
@@ -4103,7 +4103,7 @@ pub fn post_nodes_by_node_qemu_by_vmid_termproxy(req: PostNodesByNodeQemuByVmidT
     w.begin_object()
     w.field_opt("serial", req.serial)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_QEMU_BY_VMID_TERMPROXY, to, move call, move about)? {
@@ -4379,7 +4379,7 @@ pub fn put_nodes_by_node_qemu_by_vmid_config(req: PutNodesByNodeQemuByVmidConfig
     w.field_opt("vmstatestorage", req.vmstatestorage)
     w.field_opt("watchdog", req.watchdog)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_QEMU_BY_VMID_CONFIG, to, move call, move about)? {
@@ -4545,7 +4545,7 @@ pub fn put_nodes_by_node_qemu_by_vmid_firewall_options(req: PutNodesByNodeQemuBy
         w.field("radv", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_QEMU_BY_VMID_FIREWALL_OPTIONS, to, move call, move about)? {
@@ -4606,7 +4606,7 @@ pub fn put_nodes_by_node_qemu_by_vmid_firewall_rules_by_pos(req: PutNodesByNodeQ
     w.field_opt("sport", req.sport)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_QEMU_BY_VMID_FIREWALL_RULES_BY_POS, to, move call, move about)? {
@@ -4655,7 +4655,7 @@ pub fn put_nodes_by_node_qemu_by_vmid_resize(req: PutNodesByNodeQemuByVmidResize
         w.field("skiplock", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     match move distilled.call(PUT_NODES_BY_NODE_QEMU_BY_VMID_RESIZE, to, move call, move about)? {

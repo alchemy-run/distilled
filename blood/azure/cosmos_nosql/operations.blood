@@ -31,10 +31,11 @@ priv const CREATE_DOCUMENT: Vec<distilled.Spec> = [.{
 
 priv fn create_document_read(got: distilled.Got) -> CreateDocumentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateDocumentResponse { document: got.read<Option<std.json.Value>>()? }
-    value.etag = got.response.header("etag")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 
@@ -169,10 +170,11 @@ priv const GET_DOCUMENT: Vec<distilled.Spec> = [.{
 
 priv fn get_document_read(got: distilled.Got) -> GetDocumentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetDocumentResponse { document: got.read<Option<std.json.Value>>()? }
-    value.etag = got.response.header("etag")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 
@@ -238,11 +240,12 @@ priv const LIST_DOCUMENTS: Vec<distilled.Spec> = [.{
 
 priv fn list_documents_read(got: distilled.Got) -> ListDocumentsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<ListDocumentsResponse>()?
-    value.continuation = got.response.header("x-ms-continuation")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.etag = got.response.header("etag")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.continuation = distilled.header_in(got.response, lengths, "x-ms-continuation")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 
@@ -323,10 +326,11 @@ priv const PATCH_DOCUMENT: Vec<distilled.Spec> = [.{
 
 priv fn patch_document_read(got: distilled.Got) -> PatchDocumentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = PatchDocumentResponse { document: got.read<Option<std.json.Value>>()? }
-    value.etag = got.response.header("etag")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 
@@ -401,11 +405,12 @@ priv const QUERY_DOCUMENTS: Vec<distilled.Spec> = [.{
 
 priv fn query_documents_read(got: distilled.Got) -> QueryDocumentsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<QueryDocumentsResponse>()?
-    value.continuation = got.response.header("x-ms-continuation")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.etag = got.response.header("etag")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.continuation = distilled.header_in(got.response, lengths, "x-ms-continuation")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 
@@ -488,10 +493,11 @@ priv const REPLACE_DOCUMENT: Vec<distilled.Spec> = [.{
 
 priv fn replace_document_read(got: distilled.Got) -> ReplaceDocumentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ReplaceDocumentResponse { document: got.read<Option<std.json.Value>>()? }
-    value.etag = got.response.header("etag")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 
@@ -566,10 +572,11 @@ priv const UPSERT_DOCUMENT: Vec<distilled.Spec> = [.{
 
 priv fn upsert_document_read(got: distilled.Got) -> UpsertDocumentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UpsertDocumentResponse { document: got.read<Option<std.json.Value>>()? }
-    value.etag = got.response.header("etag")
-    value.request_charge = distilled.header_float(got.response.header("x-ms-request-charge"))
-    value.session_token = got.response.header("x-ms-session-token")
-    value.activity_id = got.response.header("x-ms-activity-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.request_charge = distilled.header_float(distilled.header_in(got.response, lengths, "x-ms-request-charge"))
+    value.session_token = distilled.header_in(got.response, lengths, "x-ms-session-token")
+    value.activity_id = distilled.header_in(got.response, lengths, "x-ms-activity-id")
     value
 }
 

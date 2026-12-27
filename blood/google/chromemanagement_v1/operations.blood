@@ -1037,7 +1037,7 @@ pub fn create_customers_connector_configs(req: CreateCustomersConnectorConfigsRe
     w.field_opt("status", req.status)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_CONNECTOR_CONFIGS, to, move call, move about)? {
@@ -1102,7 +1102,7 @@ pub fn create_customers_enrollment_tokens(req: CreateCustomersEnrollmentTokensRe
     w.field_opt("tokenPermanentId", req.token_permanent_id)
     w.field_opt("customerId", req.customer_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_ENROLLMENT_TOKENS, to, move call, move about)? {
@@ -1214,7 +1214,7 @@ pub fn create_customers_telemetry_notification_configs(req: CreateCustomersTelem
     w.field_opt("customer", req.customer)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_TELEMETRY_NOTIFICATION_CONFIGS, to, move call, move about)? {
@@ -3521,7 +3521,7 @@ pub fn patch_customers_chrome_browsers(req: PatchCustomersChromeBrowsersRequest)
     w.field_opt("policyCount", req.policy_count)
     w.field_opt("lastRegistrationTime", req.last_registration_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOMERS_CHROME_BROWSERS, to, move call, move about)? {
@@ -3577,7 +3577,7 @@ pub fn patch_customers_connector_configs(req: PatchCustomersConnectorConfigsRequ
     w.field_opt("status", req.status)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOMERS_CONNECTOR_CONFIGS, to, move call, move about)? {
@@ -3978,7 +3978,7 @@ pub fn sign_data_customers_certificate_provisioning_processes(req: SignDataCusto
     w.field_opt("signatureAlgorithm", req.signature_algorithm)
     w.field_opt("signData", req.sign_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_DATA_CUSTOMERS_CERTIFICATE_PROVISIONING_PROCESSES, to, move call, move about)? {

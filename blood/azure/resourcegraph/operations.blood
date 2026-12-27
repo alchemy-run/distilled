@@ -337,7 +337,7 @@ pub fn resources(req: ResourcesRequest) -> QueryResponse
     w.field_opt("options", req.options)
     w.field_opt("facets", req.facets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESOURCES, to, move call, move about)? {

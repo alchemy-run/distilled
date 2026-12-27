@@ -109,7 +109,7 @@ pub fn add_application_input(req: AddApplicationInputRequest) -> ()
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("Input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_APPLICATION_INPUT, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn add_application_output(req: AddApplicationOutputRequest) -> ()
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("Output", req.output)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_APPLICATION_OUTPUT, to, move call, move about)? {
@@ -290,7 +290,7 @@ pub fn add_application_reference_data_source(req: AddApplicationReferenceDataSou
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("ReferenceDataSource", req.reference_data_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_APPLICATION_REFERENCE_DATA_SOURCE, to, move call, move about)? {
@@ -362,7 +362,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("ApplicationCode", req.application_code)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -728,7 +728,7 @@ pub fn discover_input_schema(req: DiscoverInputSchemaRequest) -> DiscoverInputSc
     w.field_opt("S3Configuration", req.s3_configuration)
     w.field_opt("InputProcessingConfiguration", req.input_processing_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISCOVER_INPUT_SCHEMA, to, move call, move about)? {
@@ -869,7 +869,7 @@ pub fn start_application(req: StartApplicationRequest) -> ()
     w.field_str("ApplicationName", req.application_name)
     w.field("InputConfigurations", req.input_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_APPLICATION, to, move call, move about)? {
@@ -1066,7 +1066,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("ApplicationUpdate", req.application_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {

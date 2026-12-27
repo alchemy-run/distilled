@@ -345,7 +345,7 @@ pub fn create_operation(req: CreateOperationRequest) -> CreateOperationResponse
     w.field_str("host", req.host)
     w.field("method", req.method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATION, to, move call, move about)? {
@@ -542,7 +542,7 @@ pub fn edit_discovery_operation(req: EditDiscoveryOperationRequest) -> EditDisco
     w.begin_object()
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_DISCOVERY_OPERATION, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn edit_label_user(req: EditLabelUserRequest) -> EditLabelUserResponse
     w.field_opt("description", req.description)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_LABEL_USER, to, move call, move about)? {
@@ -1210,7 +1210,7 @@ pub fn update_label_user(req: UpdateLabelUserRequest) -> UpdateLabelUserResponse
     w.field_opt("description", req.description)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LABEL_USER, to, move call, move about)? {

@@ -48,7 +48,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> SandboxEnvironmentDTO
     w.field_opt("private", req.private)
     w.field_patch("custom_image_id", req.custom_image_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn update_sandbox_partial(req: UpdateSandboxPartialRequest) -> SandboxEnviro
     w.field_opt("private", req.private)
     w.field_patch("custom_image_id", req.custom_image_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SANDBOX_PARTIAL, to, move call, move about)? {

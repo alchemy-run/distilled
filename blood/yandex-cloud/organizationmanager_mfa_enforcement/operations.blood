@@ -68,7 +68,7 @@ pub fn create_mfa_enforcement(req: CreateMfaEnforcementRequest) -> CreateMfaEnfo
     w.field_opt("description", req.description)
     w.field_opt("ssprPolicies", req.sspr_policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MFA_ENFORCEMENT, to, move call, move about)? {
@@ -397,7 +397,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> UpdateAudienceResponse
     w.begin_object()
     w.field_opt("audienceDeltas", req.audience_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUDIENCE, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn update_excluded_audience(req: UpdateExcludedAudienceRequest) -> UpdateExc
     w.begin_object()
     w.field_opt("audienceDeltas", req.audience_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXCLUDED_AUDIENCE, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn update_mfa_enforcement(req: UpdateMfaEnforcementRequest) -> UpdateMfaEnfo
     w.field_opt("description", req.description)
     w.field_opt("ssprPolicies", req.sspr_policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MFA_ENFORCEMENT, to, move call, move about)? {

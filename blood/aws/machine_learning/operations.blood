@@ -42,7 +42,7 @@ pub fn add_tags(req: AddTagsInput) -> AddTagsOutput
     w.field_str("ResourceId", req.resource_id)
     w.field("ResourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_TAGS, to, move call, move about)? {
@@ -400,7 +400,7 @@ pub fn create_ml_model(req: CreateMLModelInput) -> CreateMLModelOutput
     w.field_opt("Recipe", req.recipe)
     w.field_opt("RecipeUri", req.recipe_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ML_MODEL, to, move call, move about)? {
@@ -695,7 +695,7 @@ pub fn delete_tags(req: DeleteTagsInput) -> DeleteTagsOutput
     w.field_str("ResourceId", req.resource_id)
     w.field("ResourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_TAGS, to, move call, move about)? {
@@ -745,7 +745,7 @@ pub fn describe_batch_predictions(req: DescribeBatchPredictionsInput) -> Describ
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BATCH_PREDICTIONS, to, move call, move about)? {
@@ -826,7 +826,7 @@ pub fn describe_data_sources(req: DescribeDataSourcesInput) -> DescribeDataSourc
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_DATA_SOURCES, to, move call, move about)? {
@@ -908,7 +908,7 @@ pub fn describe_evaluations(req: DescribeEvaluationsInput) -> DescribeEvaluation
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EVALUATIONS, to, move call, move about)? {
@@ -989,7 +989,7 @@ pub fn describe_ml_models(req: DescribeMLModelsInput) -> DescribeMLModelsOutput
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ML_MODELS, to, move call, move about)? {
@@ -1062,7 +1062,7 @@ pub fn describe_tags(req: DescribeTagsInput) -> DescribeTagsOutput
     w.field_str("ResourceId", req.resource_id)
     w.field("ResourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_TAGS, to, move call, move about)? {

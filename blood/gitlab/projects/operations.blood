@@ -366,7 +366,7 @@ pub fn create_project_ai_agent_audit_event(req: CreateProjectAiAgentAuditEventRe
     w.field("session_id", req.session_id)
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_AI_AGENT_AUDIT_EVENT, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn create_project_ai_agent_identity(req: CreateProjectAiAgentIdentityRequest
     w.field("agent_type", req.agent_type)
     w.field_str("machine_fingerprint", req.machine_fingerprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_AI_AGENT_IDENTITY, to, move call, move about)? {
@@ -450,7 +450,7 @@ pub fn create_project_ai_agent_session(req: CreateProjectAiAgentSessionRequest) 
     w.field_opt("agent_version", req.agent_version)
     w.field_opt("parent_idempotency_key", req.parent_idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_AI_AGENT_SESSION, to, move call, move about)? {
@@ -555,7 +555,7 @@ pub fn create_project_fork(req: CreateProjectForkRequest) -> APIEntitiesProject
     w.field_patch("mr_default_target_self", req.mr_default_target_self)
     w.field_patch("branches", req.branches)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_FORK, to, move call, move about)? {
@@ -590,7 +590,7 @@ pub fn create_project_housekeeping(req: CreateProjectHousekeepingRequest) -> ()
     w.begin_object()
     w.field_patch("task", req.task)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_HOUSEKEEPING, to, move call, move about)? {
@@ -647,7 +647,7 @@ pub fn create_project_issue(req: CreateProjectIssueRequest) -> APIEntitiesIssueD
     w.field_patch("epic_id", req.epic_id)
     w.field_patch("epic_iid", req.epic_iid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ISSUE, to, move call, move about)? {
@@ -777,7 +777,7 @@ pub fn create_project_packages_protection_rule(req: CreateProjectPackagesProtect
     w.field_patch("minimum_access_level_for_delete", req.minimum_access_level_for_delete)
     w.field_patch("minimum_access_level_for_push", req.minimum_access_level_for_push)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_PACKAGES_PROTECTION_RULE, to, move call, move about)? {
@@ -816,7 +816,7 @@ pub fn create_project_registry_protection_repository_rule(req: CreateProjectRegi
     w.field_patch("minimum_access_level_for_push", req.minimum_access_level_for_push)
     w.field_patch("minimum_access_level_for_delete", req.minimum_access_level_for_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_REGISTRY_PROTECTION_REPOSITORY_RULE, to, move call, move about)? {
@@ -855,7 +855,7 @@ pub fn create_project_registry_protection_tag_rule(req: CreateProjectRegistryPro
     w.field("minimum_access_level_for_push", req.minimum_access_level_for_push)
     w.field("minimum_access_level_for_delete", req.minimum_access_level_for_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_REGISTRY_PROTECTION_TAG_RULE, to, move call, move about)? {
@@ -952,7 +952,7 @@ pub fn create_project_share(req: CreateProjectShareRequest) -> APIEntitiesProjec
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("member_role_id", req.member_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_SHARE, to, move call, move about)? {
@@ -1019,7 +1019,7 @@ pub fn create_project_terraform_state_protection_rule(req: CreateProjectTerrafor
     w.field("minimum_access_level_for_write", req.minimum_access_level_for_write)
     w.field_patch("allowed_from", req.allowed_from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_TERRAFORM_STATE_PROTECTION_RULE, to, move call, move about)? {
@@ -4335,7 +4335,7 @@ pub fn put_project_issue(req: PutProjectIssueRequest) -> APIEntitiesIssueDetails
     w.field_patch("epic_iid", req.epic_iid)
     w.field_patch("created_at", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_ISSUE, to, move call, move about)? {
@@ -4490,7 +4490,7 @@ pub fn update_project_ai_agent_session(req: UpdateProjectAiAgentSessionRequest) 
     w.field("status", req.status)
     w.field_opt("jsonl_sha256", req.jsonl_sha256)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_AI_AGENT_SESSION, to, move call, move about)? {
@@ -4597,7 +4597,7 @@ pub fn update_project_packages_protection_rule(req: UpdateProjectPackagesProtect
     w.field_patch("minimum_access_level_for_delete", req.minimum_access_level_for_delete)
     w.field_patch("minimum_access_level_for_push", req.minimum_access_level_for_push)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_PACKAGES_PROTECTION_RULE, to, move call, move about)? {
@@ -4637,7 +4637,7 @@ pub fn update_project_registry_protection_repository_rule(req: UpdateProjectRegi
     w.field_patch("minimum_access_level_for_push", req.minimum_access_level_for_push)
     w.field_patch("minimum_access_level_for_delete", req.minimum_access_level_for_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_REGISTRY_PROTECTION_REPOSITORY_RULE, to, move call, move about)? {
@@ -4677,7 +4677,7 @@ pub fn update_project_registry_protection_tag_rule(req: UpdateProjectRegistryPro
     w.field_patch("minimum_access_level_for_push", req.minimum_access_level_for_push)
     w.field_patch("minimum_access_level_for_delete", req.minimum_access_level_for_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_REGISTRY_PROTECTION_TAG_RULE, to, move call, move about)? {
@@ -5047,7 +5047,7 @@ pub fn update_project_terraform_state_protection_rule(req: UpdateProjectTerrafor
     w.field_patch("minimum_access_level_for_write", req.minimum_access_level_for_write)
     w.field_patch("allowed_from", req.allowed_from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_TERRAFORM_STATE_PROTECTION_RULE, to, move call, move about)? {

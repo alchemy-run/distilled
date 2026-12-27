@@ -87,7 +87,7 @@ pub fn create_entitlement(req: CreateEntitlementRequest) -> CreateEntitlementRes
     w.field("entitlementType", req.entitlement_type)
     w.field("vmIds", req.vm_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENTITLEMENT, to, move call, move about)? {
@@ -154,7 +154,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     w.field_opt("vcfHostnames", req.vcf_hostnames)
     w.field_opt("siteId", req.site_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -201,7 +201,7 @@ pub fn create_environment_connector(req: CreateEnvironmentConnectorRequest) -> C
     w.field_str("applianceFqdn", req.appliance_fqdn)
     w.field_str("secretIdentifier", req.secret_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT_CONNECTOR, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn create_environment_host(req: CreateEnvironmentHostRequest) -> CreateEnvir
     w.field("host", req.host)
     w.field_opt("esxVersion", req.esx_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT_HOST, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn delete_entitlement(req: DeleteEntitlementRequest) -> DeleteEntitlementRes
     w.field("entitlementType", req.entitlement_type)
     w.field("vmIds", req.vm_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ENTITLEMENT, to, move call, move about)? {
@@ -809,7 +809,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     w.field_opt("maxResults", req.max_results)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENVIRONMENTS, to, move call, move about)? {
@@ -993,7 +993,7 @@ pub fn list_vm_entitlements(req: ListVmEntitlementsRequest) -> ListVmEntitlement
     w.field_str("connectorId", req.connector_id)
     w.field("entitlementType", req.entitlement_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_VM_ENTITLEMENTS, to, move call, move about)? {

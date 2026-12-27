@@ -121,7 +121,7 @@ pub fn create_enterprises(req: CreateEnterprisesRequest) -> Enterprise
     w.field_opt("signinDetails", req.signin_details)
     w.field_opt("logo", req.logo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTERPRISES, to, move call, move about)? {
@@ -185,7 +185,7 @@ pub fn create_enterprises_enrollment_tokens(req: CreateEnterprisesEnrollmentToke
     w.field_opt("allowPersonalUsage", req.allow_personal_usage)
     w.field_opt("qrCode", req.qr_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTERPRISES_ENROLLMENT_TOKENS, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_enterprises_migration_tokens(req: CreateEnterprisesMigrationTokens
     w.field_opt("device", req.device)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTERPRISES_MIGRATION_TOKENS, to, move call, move about)? {
@@ -306,7 +306,7 @@ pub fn create_enterprises_web_apps(req: CreateEnterprisesWebAppsRequest) -> WebA
     w.field_opt("icons", req.icons)
     w.field_opt("versionCode", req.version_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTERPRISES_WEB_APPS, to, move call, move about)? {
@@ -362,7 +362,7 @@ pub fn create_enterprises_web_tokens(req: CreateEnterprisesWebTokensRequest) -> 
     w.field_opt("name", req.name)
     w.field_opt("enabledFeatures", req.enabled_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTERPRISES_WEB_TOKENS, to, move call, move about)? {
@@ -1156,7 +1156,7 @@ pub fn issue_command_enterprises_devices(req: IssueCommandEnterprisesDevicesRequ
     w.field_opt("addEsimParams", req.add_esim_params)
     w.field_opt("startLostModeParams", req.start_lost_mode_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ISSUE_COMMAND_ENTERPRISES_DEVICES, to, move call, move about)? {
@@ -1735,7 +1735,7 @@ pub fn patch_enterprises(req: PatchEnterprisesRequest) -> Enterprise
     w.field_opt("signinDetails", req.signin_details)
     w.field_opt("logo", req.logo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ENTERPRISES, to, move call, move about)? {
@@ -2038,7 +2038,7 @@ pub fn patch_enterprises_web_apps(req: PatchEnterprisesWebAppsRequest) -> WebApp
     w.field_opt("icons", req.icons)
     w.field_opt("versionCode", req.version_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ENTERPRISES_WEB_APPS, to, move call, move about)? {

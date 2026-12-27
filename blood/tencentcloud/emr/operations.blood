@@ -35,7 +35,7 @@ pub fn add_metric_scale_strategy(req: AddMetricScaleStrategyRequest) -> AddMetri
     w.field_opt("LoadAutoScaleStrategy", req.load_auto_scale_strategy)
     w.field_opt("TimeAutoScaleStrategy", req.time_auto_scale_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3127,7 +3127,7 @@ pub fn modify_auto_scale_strategy(req: ModifyAutoScaleStrategyRequest) -> Modify
     w.field_opt("TimeAutoScaleStrategies", req.time_auto_scale_strategies)
     w.field_opt("GroupId", req.group_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -4055,7 +4055,7 @@ pub fn scale_out_cluster(req: ScaleOutClusterRequest) -> ScaleOutClusterResponse
     w.field_opt("WarehouseName", req.warehouse_name)
     w.field_opt("PartitionNumber", req.partition_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -4123,7 +4123,7 @@ pub fn scale_out_instance(req: ScaleOutInstanceRequest) -> ScaleOutInstanceRespo
     w.field_opt("PartitionNumber", req.partition_number)
     w.field_opt("NodeType", req.node_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -76,7 +76,7 @@ pub fn check_storage_sync_service_name_availability(req: CheckStorageSyncService
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_STORAGE_SYNC_SERVICE_NAME_AVAILABILITY, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -468,7 +468,7 @@ pub fn create_server_endpoint(req: CreateServerEndpointRequest) -> CreateServerE
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SERVER_ENDPOINT, to, move call, move about)? {
@@ -519,7 +519,7 @@ pub fn create_storage_sync_service(req: CreateStorageSyncServiceRequest) -> Crea
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_STORAGE_SYNC_SERVICE, to, move call, move about)? {
@@ -560,7 +560,7 @@ pub fn create_sync_group(req: CreateSyncGroupRequest) -> CreateSyncGroupResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SYNC_GROUP, to, move call, move about)? {
@@ -2005,7 +2005,7 @@ pub fn trigger_cloud_endpoint_change_detection(req: TriggerCloudEndpointChangeDe
     w.field_opt("changeDetectionMode", req.change_detection_mode)
     w.field_opt("paths", req.paths)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_CLOUD_ENDPOINT_CHANGE_DETECTION, to, move call, move about)? {
@@ -2209,7 +2209,7 @@ pub fn update_server_endpoint(req: UpdateServerEndpointRequest) -> UpdateServerE
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_ENDPOINT, to, move call, move about)? {
@@ -2259,7 +2259,7 @@ pub fn update_storage_sync_service(req: UpdateStorageSyncServiceRequest) -> Upda
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_SYNC_SERVICE, to, move call, move about)? {

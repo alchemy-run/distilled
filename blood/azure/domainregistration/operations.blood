@@ -158,7 +158,7 @@ pub fn domains_create_or_update(req: DomainsCreateOrUpdateRequest) -> DomainsCre
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DOMAINS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -919,7 +919,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {

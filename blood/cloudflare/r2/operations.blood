@@ -182,7 +182,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     w.field_str("name", req.name)
     w.field_opt("storageClass", req.storage_class)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -279,7 +279,7 @@ pub fn create_bucket_domain_custom(req: CreateBucketDomainCustomRequest) -> Crea
     w.field_opt("minTLS", req.min_tls)
     w.field_str("zoneId", req.zone_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -387,7 +387,7 @@ pub fn create_bucket_event_notification(req: CreateBucketEventNotificationReques
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -454,7 +454,7 @@ pub fn create_bucket_job(req: CreateBucketJobRequest) -> Option<R2BucketJob>
     w.field_opt("destinationStorageClass", req.destination_storage_class)
     w.field_opt("sourceStorageClass", req.source_storage_class)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.cf_r2_data_catalog_check is .Some(v) {
@@ -502,7 +502,7 @@ pub fn create_super_slurper_job(req: CreateSuperSlurperJobRequest) -> CreateSupe
     w.field_opt("source", req.source)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUPER_SLURPER_JOB, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_temporary_credentials(req: CreateTemporaryCredentialsRequest) -> C
     w.field_opt("prefixes", req.prefixes)
     w.field("ttlSeconds", req.ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.cf_r2_jurisdiction is .Some(v) {
@@ -1037,7 +1037,7 @@ pub fn edit_bucket_domain_custom(req: EditBucketDomainCustomRequest) -> EditBuck
     w.field_opt("enabled", req.enabled)
     w.field_opt("minTLS", req.min_tls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -1088,7 +1088,7 @@ pub fn enable_bucket_sippy(req: EnableBucketSippyRequest) -> EnableBucketSippyRe
     w.field_opt("destination", req.destination)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -1523,17 +1523,18 @@ priv const GET_OBJECT: Vec<distilled.Spec> = [.{
 
 priv fn get_object_read(got: distilled.Got) -> GetObjectResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetObjectResponse { body: got.read<std.json.Value>()? }
-    value.etag = got.response.header("etag")
-    value.content_type = got.response.header("content-type")
-    value.content_length = distilled.header_int(got.response.header("content-length"))
-    value.content_encoding = got.response.header("content-encoding")
-    value.content_disposition = got.response.header("content-disposition")
-    value.content_language = got.response.header("content-language")
-    value.content_range = got.response.header("content-range")
-    value.cache_control = got.response.header("cache-control")
-    value.expires = got.response.header("expires")
-    value.last_modified = got.response.header("last-modified")
-    value.cf_r2_storage_class = if got.response.header("cf-r2-storage-class") is .Some(h) { .Some(GetBucketObjectResponseCfR2StorageClass.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.etag = distilled.header_in(got.response, lengths, "etag")
+    value.content_type = distilled.header_in(got.response, lengths, "content-type")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "content-length"))
+    value.content_encoding = distilled.header_in(got.response, lengths, "content-encoding")
+    value.content_disposition = distilled.header_in(got.response, lengths, "content-disposition")
+    value.content_language = distilled.header_in(got.response, lengths, "content-language")
+    value.content_range = distilled.header_in(got.response, lengths, "content-range")
+    value.cache_control = distilled.header_in(got.response, lengths, "cache-control")
+    value.expires = distilled.header_in(got.response, lengths, "expires")
+    value.last_modified = distilled.header_in(got.response, lengths, "last-modified")
+    value.cf_r2_storage_class = if distilled.header_in(got.response, lengths, "cf-r2-storage-class") is .Some(h) { .Some(GetBucketObjectResponseCfR2StorageClass.from_str(h)) } else { .None }
     value
 }
 
@@ -2288,7 +2289,7 @@ pub fn replace_bucket_cors(req: ReplaceBucketCorsRequest) -> Option<std.json.Val
     w.begin_object()
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -2390,7 +2391,7 @@ pub fn replace_bucket_lifecycle(req: ReplaceBucketLifecycleRequest) -> Option<st
     w.begin_object()
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -2441,7 +2442,7 @@ pub fn replace_bucket_lock(req: ReplaceBucketLockRequest) -> Option<std.json.Val
     w.begin_object()
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.jurisdiction is .Some(v) {
@@ -2529,7 +2530,7 @@ pub fn update_super_slurper_connectivity_precheck_source(req: UpdateSuperSlurper
     w.field_opt("vendor", req.vendor)
     w.field_patch("jurisdiction", req.jurisdiction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SUPER_SLURPER_CONNECTIVITY_PRECHECK_SOURCE, to, move call, move about)? {
@@ -2567,7 +2568,7 @@ pub fn update_super_slurper_connectivity_precheck_target(req: UpdateSuperSlurper
     w.field("secret", req.secret)
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SUPER_SLURPER_CONNECTIVITY_PRECHECK_TARGET, to, move call, move about)? {

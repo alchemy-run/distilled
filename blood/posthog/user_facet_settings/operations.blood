@@ -69,7 +69,7 @@ pub fn update_user_facet_settings_partial(req: UpdateUserFacetSettingsPartialReq
     w.begin_object()
     w.field_opt("custom_facets", req.custom_facets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_FACET_SETTINGS_PARTIAL, to, move call, move about)? {

@@ -129,7 +129,7 @@ pub fn create_group_member_role(req: CreateGroupMemberRoleRequest) -> APIEntitie
     w.field_patch("read_admin_users", req.read_admin_users)
     w.field_patch("read_vulnerability", req.read_vulnerability)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_MEMBER_ROLE, to, move call, move about)? {
@@ -213,7 +213,7 @@ pub fn create_member_role(req: CreateMemberRoleRequest) -> APIEntitiesMemberRole
     w.field_patch("read_admin_users", req.read_admin_users)
     w.field_patch("read_vulnerability", req.read_vulnerability)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEMBER_ROLE, to, move call, move about)? {

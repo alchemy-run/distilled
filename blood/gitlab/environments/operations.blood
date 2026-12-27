@@ -43,7 +43,7 @@ pub fn create_project_environment(req: CreateProjectEnvironmentRequest) -> APIEn
     w.field_patch("description", req.description)
     w.field_patch("auto_stop_setting", req.auto_stop_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ENVIRONMENT, to, move call, move about)? {
@@ -355,7 +355,7 @@ pub fn put_project_environment(req: PutProjectEnvironmentRequest) -> APIEntities
     w.field_patch("description", req.description)
     w.field_patch("auto_stop_setting", req.auto_stop_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_ENVIRONMENT, to, move call, move about)? {

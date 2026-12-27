@@ -69,7 +69,7 @@ pub fn activate_passive_deposit_address(req: ActivatePassiveDepositAddressReques
     w.field_opt("returnAddress", req.return_address)
     w.field_opt("idempotencyKey", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -106,7 +106,7 @@ pub fn batch_refund_payments(req: BatchRefundPaymentsRequest) -> BatchRefundResp
     w.field("paymentIds", req.payment_ids)
     w.field("refundReason", req.refund_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BATCH_REFUND_PAYMENTS, to, move call, move about)? {
@@ -137,7 +137,7 @@ pub fn block_marketplace_seller(req: BlockMarketplaceSellerRequest) -> ()
     w.field_str("reason", req.reason)
     w.field("level", req.level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BLOCK_MARKETPLACE_SELLER, to, move call, move about)? {
@@ -174,7 +174,7 @@ pub fn block_or_unblock_withdrawer(req: BlockOrUnblockWithdrawerRequest) -> ()
     w.field_str("reason", req.reason)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BLOCK_OR_UNBLOCK_WITHDRAWER, to, move call, move about)? {
@@ -213,7 +213,7 @@ pub fn create_crypto_withdraw_deposit(req: CreateCryptoWithdrawDepositRequest) -
     w.field_opt("returnAddress", req.return_address)
     w.field_opt("idempotencyKey", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -246,7 +246,7 @@ pub fn create_export(req: CreateExportRequest) -> IExport
     w.field("format", req.format)
     w.field("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPORT, to, move call, move about)? {
@@ -344,7 +344,7 @@ pub fn do_payout(req: DoPayoutRequest) -> GetWithdrawTransactionResponse
     w.field("speed", req.speed)
     w.field_str("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DO_PAYOUT, to, move call, move about)? {
@@ -387,7 +387,7 @@ pub fn edit_merchant(req: EditMerchantRequest) -> ExternalMerchantResponse
     w.field_opt("colors", req.colors)
     w.field_opt("password", req.password)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_MERCHANT, to, move call, move about)? {
@@ -983,7 +983,7 @@ pub fn get_delegated_crypto_payout_quote(req: GetDelegatedCryptoPayoutQuoteReque
     w.field("amount", req.amount)
     w.field("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DELEGATED_CRYPTO_PAYOUT_QUOTE, to, move call, move about)? {
@@ -1017,7 +1017,7 @@ pub fn get_delegated_payout_quote(req: GetDelegatedPayoutQuoteRequest) -> Delega
     w.field_str("account", req.account)
     w.field("amount", req.amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DELEGATED_PAYOUT_QUOTE, to, move call, move about)? {
@@ -1449,7 +1449,7 @@ pub fn mint_credits(req: MintCreditsRequest) -> MerchantMintCreditsResponse200
     w.field("amount", req.amount)
     w.field_opt("idempotencyKey", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MINT_CREDITS, to, move call, move about)? {
@@ -1522,7 +1522,7 @@ pub fn payout_from_delegated_settlement_wallet(req: PayoutFromDelegatedSettlemen
     w.field("account", req.account)
     w.field("amount", req.amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PAYOUT_FROM_DELEGATED_SETTLEMENT_WALLET, to, move call, move about)? {
@@ -1567,7 +1567,7 @@ pub fn refund_payment(req: RefundPaymentRequest) -> MerchantRefundPaymentRespons
     w.field_opt("partialAmount", req.partial_amount)
     w.field("refundReason", req.refund_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REFUND_PAYMENT, to, move call, move about)? {
@@ -1630,7 +1630,7 @@ pub fn request_program_approval(req: RequestProgramApprovalRequest) -> ()
     w.field("blockchain", req.blockchain)
     w.field_str("programId", req.program_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_PROGRAM_APPROVAL, to, move call, move about)? {
@@ -1900,7 +1900,7 @@ pub fn unblock_account(req: UnblockAccountRequest) -> ()
     w.field_str("reason", req.reason)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UNBLOCK_ACCOUNT, to, move call, move about)? {
@@ -2002,7 +2002,7 @@ pub fn update_attempt_limit_setting(req: UpdateAttemptLimitSettingRequest) -> ()
     w.field_opt("merchantId", req.merchant_id)
     w.field("setting", req.setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ATTEMPT_LIMIT_SETTING, to, move call, move about)? {

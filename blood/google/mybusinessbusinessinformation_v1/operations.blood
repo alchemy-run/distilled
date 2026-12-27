@@ -119,7 +119,7 @@ pub fn create_accounts_locations(req: CreateAccountsLocationsRequest) -> Locatio
     w.field_opt("relationshipData", req.relationship_data)
     w.field_opt("openInfo", req.open_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_LOCATIONS, to, move call, move about)? {
@@ -666,7 +666,7 @@ pub fn patch_locations(req: PatchLocationsRequest) -> Location
     w.field_opt("relationshipData", req.relationship_data)
     w.field_opt("openInfo", req.open_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS, to, move call, move about)? {
@@ -758,7 +758,7 @@ pub fn search_google_locations(req: SearchGoogleLocationsRequest) -> SearchGoogl
     w.field_opt("location", req.location)
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_GOOGLE_LOCATIONS, to, move call, move about)? {

@@ -171,7 +171,7 @@ pub fn post_custom_column(req: PostCustomColumnRequest) -> CustomColumn
     w.field_str("name", req.name)
     w.field_str("expr", req.expr)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CUSTOM_COLUMN, to, move call, move about)? {
@@ -218,7 +218,7 @@ pub fn put_custom_column(req: PutCustomColumnRequest) -> CustomColumn
     w.field_str("name", req.name)
     w.field_str("expr", req.expr)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CUSTOM_COLUMN, to, move call, move about)? {

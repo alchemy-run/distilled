@@ -362,7 +362,7 @@ pub fn app_service_environments_create_or_update_multi_role_pool(req: AppService
     w.field_opt("sku", req.sku)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_SERVICE_ENVIRONMENTS_CREATE_OR_UPDATE_MULTI_ROLE_POOL, to, move call, move about)? {
@@ -412,7 +412,7 @@ pub fn app_service_environments_create_or_update_worker_pool(req: AppServiceEnvi
     w.field_opt("sku", req.sku)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_SERVICE_ENVIRONMENTS_CREATE_OR_UPDATE_WORKER_POOL, to, move call, move about)? {
@@ -577,7 +577,7 @@ pub fn app_service_plans_create_or_update(req: AppServicePlansCreateOrUpdateRequ
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_SERVICE_PLANS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -622,7 +622,7 @@ pub fn app_service_plans_create_or_update_vnet_route(req: AppServicePlansCreateO
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_SERVICE_PLANS_CREATE_OR_UPDATE_VNET_ROUTE, to, move call, move about)? {
@@ -778,7 +778,7 @@ pub fn check_name_availability(req: CheckNameAvailabilityRequest) -> ResourceNam
     w.field_opt("isFqdn", req.is_fqdn)
     w.field_opt("environmentId", req.environment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_NAME_AVAILABILITY, to, move call, move about)? {
@@ -1061,7 +1061,7 @@ pub fn create_web_app_function(req: CreateWebAppFunctionRequest) -> CreateWebApp
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WEB_APP_FUNCTION, to, move call, move about)? {
@@ -1114,7 +1114,7 @@ pub fn create_web_app_instance_function_slot(req: CreateWebAppInstanceFunctionSl
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WEB_APP_INSTANCE_FUNCTION_SLOT, to, move call, move about)? {
@@ -12406,7 +12406,7 @@ pub fn kube_environments_create_or_update(req: KubeEnvironmentsCreateOrUpdateReq
     w.field_opt("extendedLocation", req.extended_location)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(KUBE_ENVIRONMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -18249,7 +18249,7 @@ pub fn list_web_app_backup_status_secrets(req: ListWebAppBackupStatusSecretsRequ
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_WEB_APP_BACKUP_STATUS_SECRETS, to, move call, move about)? {
@@ -18299,7 +18299,7 @@ pub fn list_web_app_backup_status_secrets_slot(req: ListWebAppBackupStatusSecret
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_WEB_APP_BACKUP_STATUS_SECRETS_SLOT, to, move call, move about)? {
@@ -21682,7 +21682,7 @@ pub fn list_web_app_publishing_profile_xml_with_secrets(req: ListWebAppPublishin
     w.field_opt("format", req.format)
     w.field_opt("includeDisasterRecoveryEndpoints", req.include_disaster_recovery_endpoints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_WEB_APP_PUBLISHING_PROFILE_XML_WITH_SECRETS, to, move call, move about)? {
@@ -21726,7 +21726,7 @@ pub fn list_web_app_publishing_profile_xml_with_secrets_slot(req: ListWebAppPubl
     w.field_opt("format", req.format)
     w.field_opt("includeDisasterRecoveryEndpoints", req.include_disaster_recovery_endpoints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_WEB_APP_PUBLISHING_PROFILE_XML_WITH_SECRETS_SLOT, to, move call, move about)? {
@@ -24762,7 +24762,7 @@ pub fn migrate_web_app_my_sql(req: MigrateWebAppMySqlRequest) -> MigrateWebAppMy
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATE_WEB_APP_MY_SQL, to, move call, move about)? {
@@ -25243,7 +25243,7 @@ pub fn regenerate_workflow_access_key(req: RegenerateWorkflowAccessKeyRequest) -
     w.begin_object()
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_WORKFLOW_ACCESS_KEY, to, move call, move about)? {
@@ -25285,7 +25285,7 @@ pub fn regional_check_name_availability(req: RegionalCheckNameAvailabilityReques
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGIONAL_CHECK_NAME_AVAILABILITY, to, move call, move about)? {
@@ -25785,7 +25785,7 @@ pub fn restore_web_app(req: RestoreWebAppRequest) -> RestoreWebAppResponse
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_WEB_APP, to, move call, move about)? {
@@ -25835,7 +25835,7 @@ pub fn restore_web_app_from_backup_blob(req: RestoreWebAppFromBackupBlobRequest)
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_WEB_APP_FROM_BACKUP_BLOB, to, move call, move about)? {
@@ -25887,7 +25887,7 @@ pub fn restore_web_app_from_backup_blob_slot(req: RestoreWebAppFromBackupBlobSlo
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_WEB_APP_FROM_BACKUP_BLOB_SLOT, to, move call, move about)? {
@@ -26043,7 +26043,7 @@ pub fn restore_web_app_slot(req: RestoreWebAppSlotRequest) -> RestoreWebAppSlotR
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_WEB_APP_SLOT, to, move call, move about)? {
@@ -26493,7 +26493,7 @@ pub fn site_silo_resources_create_or_update_site_silo(req: SiteSiloResourcesCrea
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SITE_SILO_RESOURCES_CREATE_OR_UPDATE_SITE_SILO, to, move call, move about)? {
@@ -27223,7 +27223,7 @@ pub fn static_sites_create_or_update_static_site(req: StaticSitesCreateOrUpdateS
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STATIC_SITES_CREATE_OR_UPDATE_STATIC_SITE, to, move call, move about)? {
@@ -28658,7 +28658,7 @@ pub fn update_app_service_environment_multi_role_pool(req: UpdateAppServiceEnvir
     w.field_opt("sku", req.sku)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_SERVICE_ENVIRONMENT_MULTI_ROLE_POOL, to, move call, move about)? {
@@ -28701,7 +28701,7 @@ pub fn update_app_service_environment_worker_pool(req: UpdateAppServiceEnvironme
     w.field_opt("sku", req.sku)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_SERVICE_ENVIRONMENT_WORKER_POOL, to, move call, move about)? {
@@ -28742,7 +28742,7 @@ pub fn update_app_service_plan(req: UpdateAppServicePlanRequest) -> UpdateAppSer
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_SERVICE_PLAN, to, move call, move about)? {
@@ -28831,7 +28831,7 @@ pub fn update_app_service_plan_vnet_route(req: UpdateAppServicePlanVnetRouteRequ
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_SERVICE_PLAN_VNET_ROUTE, to, move call, move about)? {
@@ -28912,7 +28912,7 @@ pub fn update_kube_environment(req: UpdateKubeEnvironmentRequest) -> UpdateKubeE
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KUBE_ENVIRONMENT, to, move call, move about)? {
@@ -28952,7 +28952,7 @@ pub fn update_managed_traffic_config_resource_managed_traffic_config(req: Update
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MANAGED_TRAFFIC_CONFIG_RESOURCE_MANAGED_TRAFFIC_CONFIG, to, move call, move about)? {
@@ -29362,7 +29362,7 @@ pub fn update_static_site_static_site(req: UpdateStaticSiteStaticSiteRequest) ->
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STATIC_SITE_STATIC_SITE, to, move call, move about)? {
@@ -29578,7 +29578,7 @@ pub fn update_web_app_auth_settings(req: UpdateWebAppAuthSettingsRequest) -> Upd
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_AUTH_SETTINGS, to, move call, move about)? {
@@ -29622,7 +29622,7 @@ pub fn update_web_app_auth_settings_slot(req: UpdateWebAppAuthSettingsSlotReques
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_AUTH_SETTINGS_SLOT, to, move call, move about)? {
@@ -29664,7 +29664,7 @@ pub fn update_web_app_auth_settings_v2(req: UpdateWebAppAuthSettingsV2Request) -
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_AUTH_SETTINGS_V2, to, move call, move about)? {
@@ -29708,7 +29708,7 @@ pub fn update_web_app_auth_settings_v2_slot(req: UpdateWebAppAuthSettingsV2SlotR
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_AUTH_SETTINGS_V2_SLOT, to, move call, move about)? {
@@ -29836,7 +29836,7 @@ pub fn update_web_app_backup_configuration(req: UpdateWebAppBackupConfigurationR
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_BACKUP_CONFIGURATION, to, move call, move about)? {
@@ -29880,7 +29880,7 @@ pub fn update_web_app_backup_configuration_slot(req: UpdateWebAppBackupConfigura
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_BACKUP_CONFIGURATION_SLOT, to, move call, move about)? {
@@ -30092,7 +30092,7 @@ pub fn update_web_app_diagnostic_logs_config(req: UpdateWebAppDiagnosticLogsConf
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_DIAGNOSTIC_LOGS_CONFIG, to, move call, move about)? {
@@ -30136,7 +30136,7 @@ pub fn update_web_app_diagnostic_logs_config_slot(req: UpdateWebAppDiagnosticLog
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_DIAGNOSTIC_LOGS_CONFIG_SLOT, to, move call, move about)? {
@@ -31520,7 +31520,7 @@ pub fn validate_workflow(req: ValidateWorkflowRequest) -> ()
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_WORKFLOW, to, move call, move about)? {
@@ -31870,7 +31870,7 @@ pub fn web_apps_backup(req: WebAppsBackupRequest) -> WebAppsBackupResponse
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WEB_APPS_BACKUP, to, move call, move about)? {
@@ -31913,7 +31913,7 @@ pub fn web_apps_backup_slot(req: WebAppsBackupSlotRequest) -> WebAppsBackupSlotR
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WEB_APPS_BACKUP_SLOT, to, move call, move about)? {
@@ -32432,7 +32432,7 @@ pub fn web_apps_create_or_update_egress_config(req: WebAppsCreateOrUpdateEgressC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_EGRESS_CONFIG, to, move call, move about)? {
@@ -32482,7 +32482,7 @@ pub fn web_apps_create_or_update_egress_config_slot(req: WebAppsCreateOrUpdateEg
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_EGRESS_CONFIG_SLOT, to, move call, move about)? {
@@ -32612,7 +32612,7 @@ pub fn web_apps_create_or_update_host_name_binding(req: WebAppsCreateOrUpdateHos
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_HOST_NAME_BINDING, to, move call, move about)? {
@@ -32656,7 +32656,7 @@ pub fn web_apps_create_or_update_host_name_binding_slot(req: WebAppsCreateOrUpda
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_HOST_NAME_BINDING_SLOT, to, move call, move about)? {
@@ -32878,7 +32878,7 @@ pub fn web_apps_create_or_update_public_certificate(req: WebAppsCreateOrUpdatePu
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_PUBLIC_CERTIFICATE, to, move call, move about)? {
@@ -32922,7 +32922,7 @@ pub fn web_apps_create_or_update_public_certificate_slot(req: WebAppsCreateOrUpd
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_PUBLIC_CERTIFICATE_SLOT, to, move call, move about)? {
@@ -33055,7 +33055,7 @@ pub fn web_apps_create_or_update_site_container(req: WebAppsCreateOrUpdateSiteCo
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_SITE_CONTAINER, to, move call, move about)? {
@@ -33100,7 +33100,7 @@ pub fn web_apps_create_or_update_site_container_slot(req: WebAppsCreateOrUpdateS
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_APPS_CREATE_OR_UPDATE_SITE_CONTAINER_SLOT, to, move call, move about)? {
@@ -33651,7 +33651,7 @@ pub fn web_apps_discover_backup(req: WebAppsDiscoverBackupRequest) -> WebAppsDis
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WEB_APPS_DISCOVER_BACKUP, to, move call, move about)? {
@@ -33697,7 +33697,7 @@ pub fn web_apps_discover_backup_slot(req: WebAppsDiscoverBackupSlotRequest) -> W
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WEB_APPS_DISCOVER_BACKUP_SLOT, to, move call, move about)? {

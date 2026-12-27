@@ -163,7 +163,7 @@ pub fn update_setup(req: UpdateSetupRequest) -> std.json.Value
     w.field_opt("languages", req.languages)
     w.field_opt("ai_findings_option", req.ai_findings_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETUP, to, move call, move about)? {

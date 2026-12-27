@@ -278,7 +278,7 @@ pub fn create_schema_validation_schema(req: CreateSchemaValidationSchemaRequest)
     w.field_str("source", req.source)
     w.field("validation_enabled", req.validation_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEMA_VALIDATION_SCHEMA, to, move call, move about)? {
@@ -325,7 +325,7 @@ pub fn create_token_validation_configuration(req: CreateTokenValidationConfigura
     w.field("token_sources", req.token_sources)
     w.field("token_type", req.token_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN_VALIDATION_CONFIGURATION, to, move call, move about)? {
@@ -373,7 +373,7 @@ pub fn create_token_validation_rule(req: CreateTokenValidationRuleRequest) -> Cr
     w.field("selector", req.selector)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN_VALIDATION_RULE, to, move call, move about)? {
@@ -648,7 +648,7 @@ pub fn edit_schema_validation_legacy_settings(req: EditSchemaValidationLegacySet
     w.field_patch("validation_default_mitigation_action", req.validation_default_mitigation_action)
     w.field_patch("validation_override_mitigation_action", req.validation_override_mitigation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SCHEMA_VALIDATION_LEGACY_SETTINGS, to, move call, move about)? {
@@ -688,7 +688,7 @@ pub fn edit_schema_validation_settings(req: EditSchemaValidationSettingsRequest)
     w.field_opt("validation_default_mitigation_action", req.validation_default_mitigation_action)
     w.field_patch("validation_override_mitigation_action", req.validation_override_mitigation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SCHEMA_VALIDATION_SETTINGS, to, move call, move about)? {
@@ -775,7 +775,7 @@ pub fn edit_token_validation_configuration_credentials(req: EditTokenValidationC
     w.begin_object()
     w.field("keys", req.keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_TOKEN_VALIDATION_CONFIGURATION_CREDENTIALS, to, move call, move about)? {
@@ -822,7 +822,7 @@ pub fn edit_token_validation_rule(req: EditTokenValidationRuleRequest) -> EditTo
     w.field_opt("title", req.title)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_TOKEN_VALIDATION_RULE, to, move call, move about)? {
@@ -2132,7 +2132,7 @@ pub fn replace_session_identifier(req: ReplaceSessionIdentifierRequest) -> Repla
     w.begin_object()
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -2270,7 +2270,7 @@ pub fn update_schema_validation_legacy_settings(req: UpdateSchemaValidationLegac
     w.field("validation_default_mitigation_action", req.validation_default_mitigation_action)
     w.field_patch("validation_override_mitigation_action", req.validation_override_mitigation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_VALIDATION_LEGACY_SETTINGS, to, move call, move about)? {
@@ -2316,7 +2316,7 @@ pub fn update_schema_validation_legacy_settings_operation(req: UpdateSchemaValid
     w.begin_object()
     w.field_patch("mitigation_action", req.mitigation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_VALIDATION_LEGACY_SETTINGS_OPERATION, to, move call, move about)? {
@@ -2361,7 +2361,7 @@ pub fn update_schema_validation_settings(req: UpdateSchemaValidationSettingsRequ
     w.field("validation_default_mitigation_action", req.validation_default_mitigation_action)
     w.field_patch("validation_override_mitigation_action", req.validation_override_mitigation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_VALIDATION_SETTINGS, to, move call, move about)? {
@@ -2406,7 +2406,7 @@ pub fn update_schema_validation_settings_operation(req: UpdateSchemaValidationSe
     w.begin_object()
     w.field("mitigation_action", req.mitigation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_VALIDATION_SETTINGS_OPERATION, to, move call, move about)? {
@@ -2455,7 +2455,7 @@ pub fn update_session_identifier(req: UpdateSessionIdentifierRequest) -> UpdateS
     w.begin_object()
     w.field("auth_id_characteristics", req.auth_id_characteristics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SESSION_IDENTIFIER, to, move call, move about)? {
@@ -2503,7 +2503,7 @@ pub fn update_token_validation_configuration_credentials(req: UpdateTokenValidat
     w.begin_object()
     w.field("keys", req.keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TOKEN_VALIDATION_CONFIGURATION_CREDENTIALS, to, move call, move about)? {

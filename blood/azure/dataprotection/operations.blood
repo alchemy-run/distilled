@@ -102,7 +102,7 @@ pub fn backup_instances_create_or_update(req: BackupInstancesCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BACKUP_INSTANCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -151,7 +151,7 @@ pub fn backup_instances_trigger_cross_region_restore(req: BackupInstancesTrigger
     w.field("restoreRequestObject", req.restore_request_object)
     w.field("crossRegionRestoreDetails", req.cross_region_restore_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BACKUP_INSTANCES_TRIGGER_CROSS_REGION_RESTORE, to, move call, move about)? {
@@ -247,7 +247,7 @@ pub fn backup_instances_validate_cross_region_restore(req: BackupInstancesValida
     w.field("restoreRequestObject", req.restore_request_object)
     w.field("crossRegionRestoreDetails", req.cross_region_restore_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BACKUP_INSTANCES_VALIDATE_CROSS_REGION_RESTORE, to, move call, move about)? {
@@ -297,7 +297,7 @@ pub fn backup_instances_validate_for_modify_backup(req: BackupInstancesValidateF
     w.begin_object()
     w.field("backupInstance", req.backup_instance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BACKUP_INSTANCES_VALIDATE_FOR_MODIFY_BACKUP, to, move call, move about)? {
@@ -347,7 +347,7 @@ pub fn backup_instances_validate_for_restore(req: BackupInstancesValidateForRest
     w.begin_object()
     w.field("restoreRequestObject", req.restore_request_object)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BACKUP_INSTANCES_VALIDATE_FOR_RESTORE, to, move call, move about)? {
@@ -388,7 +388,7 @@ pub fn backup_policies_create_or_update(req: BackupPoliciesCreateOrUpdateRequest
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BACKUP_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3205,7 +3205,7 @@ pub fn restorable_time_ranges_find(req: RestorableTimeRangesFindRequest) -> Rest
     w.field_opt("startTime", req.start_time)
     w.field_opt("endTime", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORABLE_TIME_RANGES_FIND, to, move call, move about)? {
@@ -3445,7 +3445,7 @@ pub fn sync_backup_instance_backup_instance(req: SyncBackupInstanceBackupInstanc
     w.begin_object()
     w.field_opt("syncType", req.sync_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SYNC_BACKUP_INSTANCE_BACKUP_INSTANCE, to, move call, move about)? {
@@ -3497,7 +3497,7 @@ pub fn trigger_backup_instance_rehydrate(req: TriggerBackupInstanceRehydrateRequ
     w.field_opt("rehydrationPriority", req.rehydration_priority)
     w.field_str("rehydrationRetentionDuration", req.rehydration_retention_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_BACKUP_INSTANCE_REHYDRATE, to, move call, move about)? {
@@ -3680,7 +3680,7 @@ pub fn validate_backup_instance_for_backup(req: ValidateBackupInstanceForBackupR
     w.begin_object()
     w.field("backupInstance", req.backup_instance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_BACKUP_INSTANCE_FOR_BACKUP, to, move call, move about)? {

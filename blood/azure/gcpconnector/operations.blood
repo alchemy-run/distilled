@@ -51,7 +51,7 @@ pub fn big_query_datasets_create_or_replace(req: BigQueryDatasetsCreateOrReplace
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BIG_QUERY_DATASETS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn cloud_functions_create_or_replace(req: CloudFunctionsCreateOrReplaceReque
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLOUD_FUNCTIONS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -146,7 +146,7 @@ pub fn compute_instances_create_or_replace(req: ComputeInstancesCreateOrReplaceR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMPUTE_INSTANCES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn container_clusters_create_or_replace(req: ContainerClustersCreateOrReplac
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_CLUSTERS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -1393,7 +1393,7 @@ pub fn sql_admin_instances_create_or_replace(req: SQLAdminInstancesCreateOrRepla
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_ADMIN_INSTANCES_CREATE_OR_REPLACE, to, move call, move about)? {

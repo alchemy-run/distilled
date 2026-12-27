@@ -93,7 +93,7 @@ pub fn create_chat_completion(req: CreateChatCompletionRequest) -> ()
     w.field_patch("current_file", req.current_file)
     w.field_patch("additional_context", req.additional_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHAT_COMPLETION, to, move call, move about)? {
@@ -125,7 +125,7 @@ pub fn create_duo_code_review_evaluation(req: CreateDuoCodeReviewEvaluationReque
     w.field("mr_description", req.mr_description)
     w.field("files_content", req.files_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DUO_CODE_REVIEW_EVALUATION, to, move call, move about)? {

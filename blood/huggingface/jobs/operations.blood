@@ -165,7 +165,7 @@ pub fn create_scheduled_job(req: CreateScheduledJobRequest) -> CreateScheduledJo
     w.field_opt("suspend", req.suspend)
     w.field_opt("concurrency", req.concurrency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULED_JOB, to, move call, move about)? {

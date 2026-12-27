@@ -256,7 +256,7 @@ pub fn append_auto_run_artifact(req: AppendAutoRunArtifactRequest) -> AutoRun
     w.field_patch("externalId", req.external_id)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPEND_AUTO_RUN_ARTIFACT, to, move call, move about)? {
@@ -449,7 +449,7 @@ pub fn bulk_import_experiment_templates(req: BulkImportExperimentTemplatesReques
     w.begin_object()
     w.field("templates", req.templates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_IMPORT_EXPERIMENT_TEMPLATES, to, move call, move about)? {
@@ -588,7 +588,7 @@ pub fn create_attribute(req: CreateAttributeRequest) -> CreateAttributeResponse
     w.field_opt("tags", req.tags)
     w.field_opt("customFields", req.custom_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTRIBUTE, to, move call, move about)? {
@@ -1040,7 +1040,7 @@ pub fn create_config_revision_revert(req: CreateConfigRevisionRevertRequest) -> 
     w.field_opt("comment", req.comment)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIG_REVISION_REVERT, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn create_config_revision_submit_review(req: CreateConfigRevisionSubmitRevie
     w.field_opt("comment", req.comment)
     w.field_opt("skipAutoPublish", req.skip_auto_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIG_REVISION_SUBMIT_REVIEW, to, move call, move about)? {
@@ -1209,7 +1209,7 @@ pub fn create_constant(req: CreateConstantRequest) -> CreateConstantResponse
     w.field_opt("project", req.project)
     w.field_opt("owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONSTANT, to, move call, move about)? {
@@ -1492,7 +1492,7 @@ pub fn create_constant_revision_revert(req: CreateConstantRevisionRevertRequest)
     w.field_opt("skipSchemaValidation", req.skip_schema_validation)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONSTANT_REVISION_REVERT, to, move call, move about)? {
@@ -1589,7 +1589,7 @@ pub fn create_constant_revision_submit_review(req: CreateConstantRevisionSubmitR
     w.field_opt("comment", req.comment)
     w.field_opt("skipAutoPublish", req.skip_auto_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONSTANT_REVISION_SUBMIT_REVIEW, to, move call, move about)? {
@@ -1674,7 +1674,7 @@ pub fn create_contextual_bandit(req: CreateContextualBanditRequest) -> CreateCon
     w.field_opt("conversionWindowValue", req.conversion_window_value)
     w.field_opt("conversionWindowUnit", req.conversion_window_unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTEXTUAL_BANDIT, to, move call, move about)? {
@@ -1745,7 +1745,7 @@ pub fn create_contextual_bandit_visual_changeset(req: CreateContextualBanditVisu
     w.field_str("editorUrl", req.editor_url)
     w.field("urlPatterns", req.url_patterns)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTEXTUAL_BANDIT_VISUAL_CHANGESET, to, move call, move about)? {
@@ -1820,7 +1820,7 @@ pub fn create_custom_hook(req: CreateCustomHookRequest) -> CreateCustomHookRespo
     w.field_opt("entityId", req.entity_id)
     w.field_opt("incrementalChangesOnly", req.incremental_changes_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_HOOK, to, move call, move about)? {
@@ -1902,7 +1902,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     w.field_opt("maxConcurrentQueries", req.max_concurrent_queries)
     w.field_opt("queryCacheTTLMins", req.query_cache_ttl_mins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_SOURCE, to, move call, move about)? {
@@ -2022,7 +2022,7 @@ pub fn create_dimension(req: CreateDimensionRequest) -> CreateDimensionResponse
     w.field_opt("nullLabel", req.null_label)
     w.field_opt("managedBy", req.managed_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DIMENSION, to, move call, move about)? {
@@ -2100,7 +2100,7 @@ pub fn create_event_webhook(req: CreateEventWebhookRequest) -> CreateEventWebhoo
     w.field_patch("timeoutSeconds", req.timeout_seconds)
     w.field_opt("datadog", req.datadog)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT_WEBHOOK, to, move call, move about)? {
@@ -2256,7 +2256,7 @@ pub fn create_experiment_archive(req: CreateExperimentArchiveRequest) -> CreateE
     w.begin_object()
     w.field_opt("linkedChanges", req.linked_changes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT_ARCHIVE, to, move call, move about)? {
@@ -2378,7 +2378,7 @@ pub fn create_experiment_snapshot(req: CreateExperimentSnapshotRequest) -> Creat
     w.field_opt("updateScope", req.update_scope)
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT_SNAPSHOT, to, move call, move about)? {
@@ -2517,7 +2517,7 @@ pub fn create_experiment_stop(req: CreateExperimentStopRequest) -> CreateExperim
     w.field_opt("dateEnded", req.date_ended)
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT_STOP, to, move call, move about)? {
@@ -2572,7 +2572,7 @@ pub fn create_experiment_template(req: CreateExperimentTemplateRequest) -> Creat
     w.field("targeting", req.targeting)
     w.field_opt("customMetricSlices", req.custom_metric_slices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT_TEMPLATE, to, move call, move about)? {
@@ -2681,7 +2681,7 @@ pub fn create_fact_table_filter(req: CreateFactTableFilterRequest) -> CreateFact
     w.field_str("value", req.value)
     w.field_opt("managedBy", req.managed_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACT_TABLE_FILTER, to, move call, move about)? {
@@ -2721,7 +2721,7 @@ pub fn create_fact_table_virtual_column(req: CreateFactTableVirtualColumnRequest
     w.field("datatype", req.datatype)
     w.field_str("sql", req.sql)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FACT_TABLE_VIRTUAL_COLUMN, to, move call, move about)? {
@@ -2985,7 +2985,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     w.field_opt("format", req.format)
     w.field_opt("hashAttribute", req.hash_attribute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE, to, move call, move about)? {
@@ -3090,7 +3090,7 @@ pub fn create_population(req: CreatePopulationRequest) -> CreatePopulationRespon
     w.field("userIdTypes", req.user_id_types)
     w.field("steps", req.steps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POPULATION, to, move call, move about)? {
@@ -3125,7 +3125,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("restrictAccess", req.restrict_access)
     w.field_opt("allowTargeting", req.allow_targeting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -3204,7 +3204,7 @@ pub fn create_ramp_schedule(req: CreateRampScheduleRequest) -> CreateRampSchedul
     w.field_opt("templateId", req.template_id)
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RAMP_SCHEDULE, to, move call, move about)? {
@@ -3239,7 +3239,7 @@ pub fn create_ramp_schedule_template(req: CreateRampScheduleTemplateRequest) -> 
     w.field_opt("lockdownConfig", req.lockdown_config)
     w.field_opt("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RAMP_SCHEDULE_TEMPLATE, to, move call, move about)? {
@@ -3284,7 +3284,7 @@ pub fn create_release_publish_revision(req: CreateReleasePublishRevisionRequest)
     w.field_opt("skipHooks", req.skip_hooks)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RELEASE_PUBLISH_REVISION, to, move call, move about)? {
@@ -3402,7 +3402,7 @@ pub fn create_saved_group(req: CreateSavedGroupRequest) -> CreateSavedGroupRespo
     w.field_opt("projects", req.projects)
     w.field_opt("bypassApproval", req.bypass_approval)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SAVED_GROUP, to, move call, move about)? {
@@ -3766,7 +3766,7 @@ pub fn create_saved_group_revision_revert(req: CreateSavedGroupRevisionRevertReq
     w.field_opt("comment", req.comment)
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SAVED_GROUP_REVISION_REVERT, to, move call, move about)? {
@@ -3861,7 +3861,7 @@ pub fn create_saved_group_revision_submit_review(req: CreateSavedGroupRevisionSu
     w.field_opt("comment", req.comment)
     w.field_opt("skipAutoPublish", req.skip_auto_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SAVED_GROUP_REVISION_SUBMIT_REVIEW, to, move call, move about)? {
@@ -4069,7 +4069,7 @@ pub fn create_sdk_connection(req: CreateSdkConnectionRequest) -> CreateSdkConnec
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SDK_CONNECTION, to, move call, move about)? {
@@ -4342,7 +4342,7 @@ pub fn create_sdk_connection_revision_revert(req: CreateSdkConnectionRevisionRev
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SDK_CONNECTION_REVISION_REVERT, to, move call, move about)? {
@@ -4431,7 +4431,7 @@ pub fn create_sdk_connection_revision_submit_review(req: CreateSdkConnectionRevi
     w.field_opt("comment", req.comment)
     w.field_opt("skipAutoPublish", req.skip_auto_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SDK_CONNECTION_REVISION_SUBMIT_REVIEW, to, move call, move about)? {
@@ -4513,7 +4513,7 @@ pub fn create_sdk_connection_revision_webhook(req: CreateSdkConnectionRevisionWe
     w.field_opt("headers", req.headers)
     w.field_patch("timeoutSeconds", req.timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SDK_CONNECTION_REVISION_WEBHOOK, to, move call, move about)? {
@@ -4561,7 +4561,7 @@ pub fn create_sdk_connection_webhook(req: CreateSdkConnectionWebhookRequest) -> 
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SDK_CONNECTION_WEBHOOK, to, move call, move about)? {
@@ -4629,7 +4629,7 @@ pub fn create_segment(req: CreateSegmentRequest) -> CreateSegmentResponse
     w.field_opt("factTableId", req.fact_table_id)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEGMENT, to, move call, move about)? {
@@ -13064,7 +13064,7 @@ pub fn post_copy_transform(req: PostCopyTransformRequest) -> std.json.Value
     w.field_str("copy", req.r#copy)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_COPY_TRANSFORM, to, move call, move about)? {
@@ -13162,7 +13162,7 @@ pub fn post_fact_metric(req: PostFactMetricRequest) -> PostFactMetricResponse
     w.field_opt("metricAutoSlices", req.metric_auto_slices)
     w.field_opt("replaces", req.replaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FACT_METRIC, to, move call, move about)? {
@@ -13203,7 +13203,7 @@ pub fn post_fact_metric_analysis(req: PostFactMetricAnalysisRequest) -> PostFact
     w.field_opt("additionalDenominatorFilters", req.additional_denominator_filters)
     w.field_opt("useCache", req.use_cache)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FACT_METRIC_ANALYSIS, to, move call, move about)? {
@@ -13585,7 +13585,7 @@ pub fn post_feature_revision_revert_v2(req: PostFeatureRevisionRevertV2Request) 
     w.field_opt("skipSchemaValidation", req.skip_schema_validation)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FEATURE_REVISION_REVERT_V2, to, move call, move about)? {
@@ -13643,7 +13643,7 @@ pub fn post_feature_revision_rule_add_v2(req: PostFeatureRevisionRuleAddV2Reques
     w.field_opt("skipHooks", req.skip_hooks)
     w.field_opt("allowUnscopedRules", req.allow_unscoped_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FEATURE_REVISION_RULE_ADD_V2, to, move call, move about)? {
@@ -13789,7 +13789,7 @@ pub fn post_feature_revision_submit_review_v2(req: PostFeatureRevisionSubmitRevi
     w.field_opt("action", req.action)
     w.field_opt("skipAutoPublish", req.skip_auto_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FEATURE_REVISION_SUBMIT_REVIEW_V2, to, move call, move about)? {
@@ -14035,7 +14035,7 @@ pub fn post_funnel_exploration(req: PostFunnelExplorationRequest) -> PostFunnelE
     w.field_str("type", req.r#type)
     w.field("dataset", req.dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FUNNEL_EXPLORATION, to, move call, move about)? {
@@ -14077,7 +14077,7 @@ pub fn post_journey_exploration(req: PostJourneyExplorationRequest) -> PostJourn
     w.field_str("type", req.r#type)
     w.field("dataset", req.dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_JOURNEY_EXPLORATION, to, move call, move about)? {
@@ -14118,7 +14118,7 @@ pub fn post_metric(req: PostMetricRequest) -> PostMetricResponse
     w.field_opt("sqlBuilder", req.sql_builder)
     w.field_opt("mixpanel", req.mixpanel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_METRIC, to, move call, move about)? {
@@ -14289,7 +14289,7 @@ pub fn post_variation_image_upload(req: PostVariationImageUploadRequest) -> Post
     w.field("contentType", req.content_type)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_VARIATION_IMAGE_UPLOAD, to, move call, move about)? {
@@ -14329,7 +14329,7 @@ pub fn post_visual_change(req: PostVisualChangeRequest) -> PostVisualChangeRespo
     w.field_opt("allowRunningExperiment", req.allow_running_experiment)
     w.field_opt("domMutations", req.dom_mutations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_VISUAL_CHANGE, to, move call, move about)? {
@@ -14365,7 +14365,7 @@ pub fn post_visual_changesets(req: PostVisualChangesetsRequest) -> PostVisualCha
     w.field_str("editorUrl", req.editor_url)
     w.field("urlPatterns", req.url_patterns)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_VISUAL_CHANGESETS, to, move call, move about)? {
@@ -14472,7 +14472,7 @@ pub fn put_approval_settings(req: PutApprovalSettingsRequest) -> PutApprovalSett
     w.field_opt("approvalFlows", req.approval_flows)
     w.field_opt("targetingReviewMode", req.targeting_review_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_APPROVAL_SETTINGS, to, move call, move about)? {
@@ -14553,7 +14553,7 @@ pub fn put_attribute(req: PutAttributeRequest) -> PutAttributeResponse
     w.field_opt("tags", req.tags)
     w.field_opt("customFields", req.custom_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ATTRIBUTE, to, move call, move about)? {
@@ -14765,7 +14765,7 @@ pub fn put_config_revision_property(req: PutConfigRevisionPropertyRequest) -> Pu
     w.field("value", req.value)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CONFIG_REVISION_PROPERTY, to, move call, move about)? {
@@ -15099,7 +15099,7 @@ pub fn put_event_webhook(req: PutEventWebhookRequest) -> PutEventWebhookResponse
     w.field_patch("timeoutSeconds", req.timeout_seconds)
     w.field_opt("datadog", req.datadog)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EVENT_WEBHOOK, to, move call, move about)? {
@@ -15149,7 +15149,7 @@ pub fn put_experiment_schedule(req: PutExperimentScheduleRequest) -> PutExperime
     w.field_opt("stopAfter", req.stop_after)
     w.field_opt("scheduledStopPlan", req.scheduled_stop_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EXPERIMENT_SCHEDULE, to, move call, move about)? {
@@ -15470,7 +15470,7 @@ pub fn put_feature_revision_rule_ramp_schedule_v2(req: PutFeatureRevisionRuleRam
     w.field_opt("revisionComment", req.revision_comment)
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_FEATURE_REVISION_RULE_RAMP_SCHEDULE_V2, to, move call, move about)? {
@@ -15529,7 +15529,7 @@ pub fn put_feature_revision_rule_v2(req: PutFeatureRevisionRuleV2Request) -> Put
     w.field_opt("skipHooks", req.skip_hooks)
     w.field_opt("allowUnscopedRules", req.allow_unscoped_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_FEATURE_REVISION_RULE_V2, to, move call, move about)? {
@@ -15577,7 +15577,7 @@ pub fn put_metric(req: PutMetricRequest) -> PutMetricResponse
     w.field_opt("sqlBuilder", req.sql_builder)
     w.field_opt("mixpanel", req.mixpanel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_METRIC, to, move call, move about)? {
@@ -15614,7 +15614,7 @@ pub fn put_namespace(req: PutNamespaceRequest) -> PutNamespaceResponse
     w.field_opt("status", req.status)
     w.field_opt("hashAttribute", req.hash_attribute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NAMESPACE, to, move call, move about)? {
@@ -15689,7 +15689,7 @@ pub fn put_project(req: PutProjectRequest) -> PutProjectResponse
     w.field_opt("restrictAccess", req.restrict_access)
     w.field_opt("allowTargeting", req.allow_targeting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT, to, move call, move about)? {
@@ -15728,7 +15728,7 @@ pub fn put_report_metadata(req: PutReportMetadataRequest) -> PutReportMetadataRe
     w.field_opt("shareLevel", req.share_level)
     w.field_opt("editLevel", req.edit_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_REPORT_METADATA, to, move call, move about)? {
@@ -16058,7 +16058,7 @@ pub fn put_sdk_connection(req: PutSdkConnectionRequest) -> PutSdkConnectionRespo
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SDK_CONNECTION, to, move call, move about)? {
@@ -16171,7 +16171,7 @@ pub fn put_sdk_connection_revision_settings(req: PutSdkConnectionRevisionSetting
     w.field_opt("revisionTitle", req.revision_title)
     w.field_opt("revisionComment", req.revision_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SDK_CONNECTION_REVISION_SETTINGS, to, move call, move about)? {
@@ -16220,7 +16220,7 @@ pub fn put_sdk_connection_revision_webhook(req: PutSdkConnectionRevisionWebhookR
     w.field_opt("headers", req.headers)
     w.field_patch("timeoutSeconds", req.timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SDK_CONNECTION_REVISION_WEBHOOK, to, move call, move about)? {
@@ -16268,7 +16268,7 @@ pub fn put_sdk_webhook(req: PutSdkWebhookRequest) -> PutSdkWebhookResponse
     w.field_opt("skipHooks", req.skip_hooks)
     w.field_opt("sdkConnections", req.sdk_connections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SDK_WEBHOOK, to, move call, move about)? {
@@ -16309,7 +16309,7 @@ pub fn put_visual_change(req: PutVisualChangeRequest) -> PutVisualChangeResponse
     w.field_opt("allowRunningExperiment", req.allow_running_experiment)
     w.field_opt("domMutations", req.dom_mutations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VISUAL_CHANGE, to, move call, move about)? {
@@ -16346,7 +16346,7 @@ pub fn put_visual_changeset(req: PutVisualChangesetRequest) -> PutVisualChangese
     w.field_opt("allowRunningExperiment", req.allow_running_experiment)
     w.field_opt("visualChanges", req.visual_changes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VISUAL_CHANGESET, to, move call, move about)? {
@@ -16760,7 +16760,7 @@ pub fn revert_feature_v2(req: RevertFeatureV2Request) -> RevertFeatureV2Response
     w.field_opt("skipSchemaValidation", req.skip_schema_validation)
     w.field_opt("skipHooks", req.skip_hooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVERT_FEATURE_V2, to, move call, move about)? {
@@ -17105,7 +17105,7 @@ pub fn set_monitoring_mode_ramp_schedule(req: SetMonitoringModeRampScheduleReque
     w.begin_object()
     w.field("monitoringMode", req.monitoring_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MONITORING_MODE_RAMP_SCHEDULE, to, move call, move about)? {
@@ -17844,7 +17844,7 @@ pub fn update_contextual_bandit(req: UpdateContextualBanditRequest) -> UpdateCon
     w.field_opt("prerequisites", req.prerequisites)
     w.field_opt("seed", req.seed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTEXTUAL_BANDIT, to, move call, move about)? {
@@ -17984,7 +17984,7 @@ pub fn update_contextual_bandit_variations(req: UpdateContextualBanditVariations
     w.field_opt("removeVariationIds", req.remove_variation_ids)
     w.field_opt("updateVariations", req.update_variations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CONTEXTUAL_BANDIT_VARIATIONS, to, move call, move about)? {
@@ -18068,7 +18068,7 @@ pub fn update_custom_hook(req: UpdateCustomHookRequest) -> UpdateCustomHookRespo
     w.field_patch("entityId", req.entity_id)
     w.field_opt("incrementalChangesOnly", req.incremental_changes_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_HOOK, to, move call, move about)? {
@@ -18147,7 +18147,7 @@ pub fn update_dashboard_draft(req: UpdateDashboardDraftRequest) -> UpdateDashboa
     w.field_opt("title", req.title)
     w.field_opt("globalControls", req.global_controls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD_DRAFT, to, move call, move about)? {
@@ -18193,7 +18193,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     w.field_opt("maxConcurrentQueries", req.max_concurrent_queries)
     w.field_opt("queryCacheTTLMins", req.query_cache_ttl_mins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DATA_SOURCE, to, move call, move about)? {
@@ -18235,7 +18235,7 @@ pub fn update_dimension(req: UpdateDimensionRequest) -> UpdateDimensionResponse
     w.field_opt("nullLabel", req.null_label)
     w.field_opt("managedBy", req.managed_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DIMENSION, to, move call, move about)? {
@@ -18398,7 +18398,7 @@ pub fn update_experiment_template(req: UpdateExperimentTemplateRequest) -> Updat
     w.field_opt("targeting", req.targeting)
     w.field_opt("customMetricSlices", req.custom_metric_slices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENT_TEMPLATE, to, move call, move about)? {
@@ -18460,7 +18460,7 @@ pub fn update_fact_metric(req: UpdateFactMetricRequest) -> UpdateFactMetricRespo
     w.field_opt("replaces", req.replaces)
     w.field_opt("archived", req.archived)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_FACT_METRIC, to, move call, move about)? {
@@ -18546,7 +18546,7 @@ pub fn update_fact_table_filter(req: UpdateFactTableFilterRequest) -> UpdateFact
     w.field_opt("value", req.value)
     w.field_opt("managedBy", req.managed_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_FACT_TABLE_FILTER, to, move call, move about)? {
@@ -18586,7 +18586,7 @@ pub fn update_fact_table_virtual_column(req: UpdateFactTableVirtualColumnRequest
     w.field_opt("datatype", req.datatype)
     w.field_opt("sql", req.sql)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_FACT_TABLE_VIRTUAL_COLUMN, to, move call, move about)? {
@@ -18959,7 +18959,7 @@ pub fn update_population(req: UpdatePopulationRequest) -> UpdatePopulationRespon
     w.field_opt("steps", req.steps)
     w.field_opt("owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POPULATION, to, move call, move about)? {
@@ -19011,7 +19011,7 @@ pub fn update_ramp_schedule(req: UpdateRampScheduleRequest) -> UpdateRampSchedul
     w.field_opt("experimentHealthAction", req.experiment_health_action)
     w.field_opt("lockdownConfig", req.lockdown_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RAMP_SCHEDULE, to, move call, move about)? {
@@ -19050,7 +19050,7 @@ pub fn update_ramp_schedule_lockdown(req: UpdateRampScheduleLockdownRequest) -> 
     w.begin_object()
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RAMP_SCHEDULE_LOCKDOWN, to, move call, move about)? {
@@ -19100,7 +19100,7 @@ pub fn update_ramp_schedule_monitoring(req: UpdateRampScheduleMonitoringRequest)
     w.field_opt("exposureQuery", req.exposure_query)
     w.field_opt("exposureQueryId", req.exposure_query_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RAMP_SCHEDULE_MONITORING, to, move call, move about)? {
@@ -19142,7 +19142,7 @@ pub fn update_ramp_schedule_steps(req: UpdateRampScheduleStepsRequest) -> Update
     w.begin_object()
     w.field("steps", req.steps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RAMP_SCHEDULE_STEPS, to, move call, move about)? {
@@ -19182,7 +19182,7 @@ pub fn update_ramp_schedule_template(req: UpdateRampScheduleTemplateRequest) -> 
     w.field_opt("lockdownConfig", req.lockdown_config)
     w.field_opt("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RAMP_SCHEDULE_TEMPLATE, to, move call, move about)? {
@@ -19344,7 +19344,7 @@ pub fn update_segment(req: UpdateSegmentRequest) -> UpdateSegmentResponse
     w.field_opt("factTableId", req.fact_table_id)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SEGMENT, to, move call, move about)? {

@@ -162,7 +162,7 @@ pub fn create_projects_sites(req: CreateProjectsSitesRequest) -> Site
     w.field_opt("defaultUrl", req.default_url)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SITES, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn create_projects_sites_channels(req: CreateProjectsSitesChannelsRequest) -
     w.field_opt("release", req.release)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SITES_CHANNELS, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_projects_sites_channels_releases(req: CreateProjectsSitesChannelsR
     w.field_opt("name", req.name)
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SITES_CHANNELS_RELEASES, to, move call, move about)? {
@@ -408,7 +408,7 @@ pub fn create_projects_sites_domains(req: CreateProjectsSitesDomainsRequest) -> 
     w.field_opt("status", req.status)
     w.field_opt("domainName", req.domain_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SITES_DOMAINS, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn create_projects_sites_releases(req: CreateProjectsSitesReleasesRequest) -
     w.field_opt("name", req.name)
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SITES_RELEASES, to, move call, move about)? {
@@ -534,7 +534,7 @@ pub fn create_projects_sites_versions(req: CreateProjectsSitesVersionsRequest) -
     w.field_opt("labels", req.labels)
     w.field_opt("deleteTime", req.delete_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SITES_VERSIONS, to, move call, move about)? {
@@ -595,7 +595,7 @@ pub fn create_sites_channels(req: CreateSitesChannelsRequest) -> Channel
     w.field_opt("release", req.release)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_CHANNELS, to, move call, move about)? {
@@ -654,7 +654,7 @@ pub fn create_sites_channels_releases(req: CreateSitesChannelsReleasesRequest) -
     w.field_opt("name", req.name)
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_CHANNELS_RELEASES, to, move call, move about)? {
@@ -709,7 +709,7 @@ pub fn create_sites_domains(req: CreateSitesDomainsRequest) -> Domain
     w.field_opt("status", req.status)
     w.field_opt("domainName", req.domain_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_DOMAINS, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn create_sites_releases(req: CreateSitesReleasesRequest) -> Release
     w.field_opt("name", req.name)
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_RELEASES, to, move call, move about)? {
@@ -835,7 +835,7 @@ pub fn create_sites_versions(req: CreateSitesVersionsRequest) -> Version
     w.field_opt("labels", req.labels)
     w.field_opt("deleteTime", req.delete_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_VERSIONS, to, move call, move about)? {
@@ -2843,7 +2843,7 @@ pub fn patch_projects_sites(req: PatchProjectsSitesRequest) -> Site
     w.field_opt("defaultUrl", req.default_url)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SITES, to, move call, move about)? {
@@ -2903,7 +2903,7 @@ pub fn patch_projects_sites_channels(req: PatchProjectsSitesChannelsRequest) -> 
     w.field_opt("release", req.release)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SITES_CHANNELS, to, move call, move about)? {
@@ -3040,7 +3040,7 @@ pub fn patch_projects_sites_versions(req: PatchProjectsSitesVersionsRequest) -> 
     w.field_opt("labels", req.labels)
     w.field_opt("deleteTime", req.delete_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SITES_VERSIONS, to, move call, move about)? {
@@ -3100,7 +3100,7 @@ pub fn patch_sites_channels(req: PatchSitesChannelsRequest) -> Channel
     w.field_opt("release", req.release)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SITES_CHANNELS, to, move call, move about)? {
@@ -3165,7 +3165,7 @@ pub fn patch_sites_versions(req: PatchSitesVersionsRequest) -> Version
     w.field_opt("labels", req.labels)
     w.field_opt("deleteTime", req.delete_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SITES_VERSIONS, to, move call, move about)? {
@@ -3477,7 +3477,7 @@ pub fn update_projects_sites_domains(req: UpdateProjectsSitesDomainsRequest) -> 
     w.field_opt("status", req.status)
     w.field_opt("domainName", req.domain_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_SITES_DOMAINS, to, move call, move about)? {
@@ -3531,7 +3531,7 @@ pub fn update_sites_domains(req: UpdateSitesDomainsRequest) -> Domain
     w.field_opt("status", req.status)
     w.field_opt("domainName", req.domain_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SITES_DOMAINS, to, move call, move about)? {

@@ -48,7 +48,7 @@ pub fn create_folders_locations_replays(req: CreateFoldersLocationsReplaysReques
     w.field_opt("config", req.config)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_LOCATIONS_REPLAYS, to, move call, move about)? {
@@ -163,7 +163,7 @@ pub fn create_organizations_locations_replays(req: CreateOrganizationsLocationsR
     w.field_opt("config", req.config)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_LOCATIONS_REPLAYS, to, move call, move about)? {
@@ -216,7 +216,7 @@ pub fn create_projects_locations_replays(req: CreateProjectsLocationsReplaysRequ
     w.field_opt("config", req.config)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPLAYS, to, move call, move about)? {

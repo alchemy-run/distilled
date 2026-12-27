@@ -378,7 +378,7 @@ pub fn capture_payment_intent(req: CapturePaymentIntentRequest) -> CapturePaymen
     w.field_opt("captureAmount", req.capture_amount)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_id is .Some(v) {
@@ -702,7 +702,7 @@ pub fn create_payment_instrument(req: CreatePaymentInstrumentRequest) -> CreateP
     w.field("paymentInstrumentDetails", req.payment_instrument_details)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_id is .Some(v) {
@@ -777,7 +777,7 @@ pub fn create_payment_intent(req: CreatePaymentIntentRequest) -> CreatePaymentIn
     w.field("captureStrategy", req.capture_strategy)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_id is .Some(v) {
@@ -843,7 +843,7 @@ pub fn create_payment_session(req: CreatePaymentSessionRequest) -> CreatePayment
     w.field("expiryTimeInMinutes", req.expiry_time_in_minutes)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_id is .Some(v) {
@@ -2025,7 +2025,7 @@ pub fn get_payment_instrument_balance(req: GetPaymentInstrumentBalanceRequest) -
     w.field("chain", req.chain)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_id is .Some(v) {
@@ -2309,7 +2309,7 @@ pub fn get_resource_oauth2_token(req: GetResourceOauth2TokenRequest) -> GetResou
     w.field_opt("resources", req.resources)
     w.field_opt("audiences", req.audiences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_OAUTH2_TOKEN, to, move call, move about)? {
@@ -2363,7 +2363,7 @@ pub fn get_resource_payment_token(req: GetResourcePaymentTokenRequest) -> GetRes
     w.field_str("resourceCredentialProviderName", req.resource_credential_provider_name)
     w.field("paymentTokenRequest", req.payment_token_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_PAYMENT_TOKEN, to, move call, move about)? {
@@ -2943,7 +2943,7 @@ pub fn invoke_browser(req: InvokeBrowserRequest) -> InvokeBrowserResponse
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amzn-browser-session-id", req.session_id.clone()))
@@ -3018,7 +3018,7 @@ pub fn invoke_code_interpreter(req: InvokeCodeInterpreterRequest, f: (move CodeI
     w.field("name", req.name)
     w.field_opt("arguments", req.arguments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.session_id is .Some(v) {
@@ -3606,7 +3606,7 @@ pub fn list_browser_sessions(req: ListBrowserSessionsRequest) -> ListBrowserSess
     w.field_opt("nextToken", req.next_token)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BROWSER_SESSIONS, to, move call, move about)? {
@@ -3671,7 +3671,7 @@ pub fn list_code_interpreter_sessions(req: ListCodeInterpreterSessionsRequest) -
     w.field_opt("nextToken", req.next_token)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CODE_INTERPRETER_SESSIONS, to, move call, move about)? {
@@ -3921,7 +3921,7 @@ pub fn list_memory_extraction_jobs(req: ListMemoryExtractionJobsInput) -> ListMe
     w.field_opt("filter", req.filter)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MEMORY_EXTRACTION_JOBS, to, move call, move about)? {
@@ -4385,7 +4385,7 @@ pub fn list_sessions(req: ListSessionsInput) -> ListSessionsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SESSIONS, to, move call, move about)? {
@@ -4789,7 +4789,7 @@ pub fn start_batch_evaluation(req: StartBatchEvaluationRequest) -> StartBatchEva
     w.field_opt("outputConfig", req.output_config)
     w.field_opt("datasetExecutionConfig", req.dataset_execution_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_BATCH_EVALUATION, to, move call, move about)? {
@@ -4874,7 +4874,7 @@ pub fn start_browser_session(req: StartBrowserSessionRequest) -> StartBrowserSes
     w.field_opt("filesystemConfigurations", req.filesystem_configurations)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.trace_id is .Some(v) {
@@ -5519,7 +5519,7 @@ pub fn update_ab_test(req: UpdateABTestRequest) -> UpdateABTestResponse
     w.field_opt("roleArn", req.role_arn)
     w.field_opt("executionStatus", req.execution_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AB_TEST, to, move call, move about)? {
@@ -5577,7 +5577,7 @@ pub fn update_agent_insight(req: UpdateAgentInsightRequest) -> UpdateAgentInsigh
     w.begin_object()
     w.field("archiveStatus", req.archive_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_INSIGHT, to, move call, move about)? {
@@ -5639,7 +5639,7 @@ pub fn update_browser_stream(req: UpdateBrowserStreamRequest) -> UpdateBrowserSt
     w.field("streamUpdate", req.stream_update)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BROWSER_STREAM, to, move call, move about)? {

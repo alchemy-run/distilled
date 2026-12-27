@@ -255,7 +255,7 @@ pub fn create_resource_configuration(req: CreateResourceConfigurationRequest) ->
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE_CONFIGURATION, to, move call, move about)? {

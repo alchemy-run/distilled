@@ -140,7 +140,7 @@ pub fn create_address_book_entry(req: CreateAddressBookEntryRequest) -> CreateAd
     w.field("address", req.address)
     w.field_opt("defaultShipping", req.default_shipping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADDRESS_BOOK_ENTRY, to, move call, move about)? {
@@ -233,7 +233,7 @@ pub fn create_discount(req: CreateDiscountRequest) -> DiscountResponse
     w.field_str("validFrom", req.valid_from)
     w.field_opt("validTo", req.valid_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DISCOUNT, to, move call, move about)? {
@@ -294,7 +294,7 @@ pub fn create_order(req: CreateOrderRequest) -> Order
     w.field_opt("subtotal", req.subtotal)
     w.field_opt("taxTotal", req.tax_total)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
@@ -381,7 +381,7 @@ pub fn create_product_variant(req: CreateProductVariantRequest) -> ProductVarian
     w.field_str("sku", req.sku)
     w.field_opt("stock", req.stock)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_VARIANT, to, move call, move about)? {
@@ -426,7 +426,7 @@ pub fn create_webhook_subscription(req: CreateWebhookSubscriptionRequest) -> Ext
     w.field_str("endpointUrl", req.endpoint_url)
     w.field_opt("topics", req.topics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK_SUBSCRIPTION, to, move call, move about)? {
@@ -1776,7 +1776,7 @@ pub fn get_transactions_summaries(req: GetTransactionsSummariesRequest) -> Retri
     w.field("contactIds", req.contact_ids)
     w.field("groupBy", req.group_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_TRANSACTIONS_SUMMARIES, to, move call, move about)? {
@@ -1990,7 +1990,7 @@ pub fn query_contacts(req: QueryContactsRequest) -> PaginatedQueryContactsRespon
     w.field_opt("sortDirection", req.sort_direction)
     w.field_opt("sortField", req.sort_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_CONTACTS, to, move call, move about)? {
@@ -2155,7 +2155,7 @@ pub fn update_address_book_entry(req: UpdateAddressBookEntryRequest) -> UpdateAd
     w.field("address", req.address)
     w.field_opt("defaultShipping", req.default_shipping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ADDRESS_BOOK_ENTRY, to, move call, move about)? {
@@ -2253,7 +2253,7 @@ pub fn update_discount(req: UpdateDiscountRequest) -> DiscountResponse
     w.field_str("validFrom", req.valid_from)
     w.field_opt("validTo", req.valid_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DISCOUNT, to, move call, move about)? {
@@ -2446,7 +2446,7 @@ pub fn update_product_variant(req: UpdateProductVariantRequest) -> ProductVarian
     w.field_opt("shippingMeasurements", req.shipping_measurements)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PRODUCT_VARIANT, to, move call, move about)? {

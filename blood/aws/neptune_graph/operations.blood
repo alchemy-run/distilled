@@ -332,7 +332,7 @@ pub fn create_graph_using_import_task(req: CreateGraphUsingImportTaskInput) -> C
     w.field_opt("blankNodeHandling", req.blank_node_handling)
     w.field_str("roleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GRAPH_USING_IMPORT_TASK, to, move call, move about)? {
@@ -1727,7 +1727,7 @@ pub fn start_import_task(req: StartImportTaskInput) -> StartImportTaskOutput
     w.field_opt("blankNodeHandling", req.blank_node_handling)
     w.field_str("roleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_IMPORT_TASK, to, move call, move about)? {

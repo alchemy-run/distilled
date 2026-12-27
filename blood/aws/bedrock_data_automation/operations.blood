@@ -51,7 +51,7 @@ pub fn copy_blueprint_stage(req: CopyBlueprintStageRequest) -> ()
     w.field("targetStage", req.target_stage)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(COPY_BLUEPRINT_STAGE, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_blueprint(req: CreateBlueprintRequest) -> CreateBlueprintResponse
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_BLUEPRINT, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn create_data_automation_project(req: CreateDataAutomationProjectRequest) -
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_AUTOMATION_PROJECT, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn get_blueprint(req: GetBlueprintRequest) -> GetBlueprintResponse
     w.field_opt("blueprintVersion", req.blueprint_version)
     w.field_opt("blueprintStage", req.blueprint_stage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_BLUEPRINT, to, move call, move about)? {
@@ -731,7 +731,7 @@ pub fn get_data_automation_project(req: GetDataAutomationProjectRequest) -> GetD
     w.begin_object()
     w.field_opt("projectStage", req.project_stage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DATA_AUTOMATION_PROJECT, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn invoke_blueprint_optimization_async(req: InvokeBlueprintOptimizationAsync
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC, to, move call, move about)? {
@@ -851,7 +851,7 @@ pub fn invoke_data_automation_library_ingestion_job(req: InvokeDataAutomationLib
     w.field_opt("notificationConfiguration", req.notification_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(INVOKE_DATA_AUTOMATION_LIBRARY_INGESTION_JOB, to, move call, move about)? {
@@ -906,7 +906,7 @@ pub fn list_blueprints(req: ListBlueprintsRequest) -> ListBlueprintsResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("projectFilter", req.project_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BLUEPRINTS, to, move call, move about)? {
@@ -988,7 +988,7 @@ pub fn list_data_automation_libraries(req: ListDataAutomationLibrariesRequest) -
     w.field_opt("nextToken", req.next_token)
     w.field_opt("projectFilter", req.project_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATA_AUTOMATION_LIBRARIES, to, move call, move about)? {
@@ -1252,7 +1252,7 @@ pub fn list_data_automation_projects(req: ListDataAutomationProjectsRequest) -> 
     w.field_opt("resourceOwner", req.resource_owner)
     w.field_opt("libraryFilter", req.library_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATA_AUTOMATION_PROJECTS, to, move call, move about)? {
@@ -1492,7 +1492,7 @@ pub fn update_blueprint(req: UpdateBlueprintRequest) -> UpdateBlueprintResponse
     w.field_opt("blueprintStage", req.blueprint_stage)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BLUEPRINT, to, move call, move about)? {
@@ -1614,7 +1614,7 @@ pub fn update_data_automation_project(req: UpdateDataAutomationProjectRequest) -
     w.field_opt("dataAutomationLibraryConfiguration", req.data_automation_library_configuration)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_AUTOMATION_PROJECT, to, move call, move about)? {

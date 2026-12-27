@@ -80,7 +80,7 @@ pub fn create_oauth_client(req: CreateOauthClientRequest) -> CreateOauthClientRe
     w.field("token_endpoint_auth_method", req.token_endpoint_auth_method)
     w.field_opt("tos_uri", req.tos_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OAUTH_CLIENT, to, move call, move about)? {
@@ -193,7 +193,7 @@ pub fn create_user_group(req: CreateUserGroupRequest) -> CreateUserGroupResponse
     w.field_str("name", req.name)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_GROUP, to, move call, move about)? {
@@ -1123,7 +1123,7 @@ pub fn update_oauth_client(req: UpdateOauthClientRequest) -> UpdateOauthClientRe
     w.field_opt("tos_uri", req.tos_uri)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OAUTH_CLIENT, to, move call, move about)? {
@@ -1244,7 +1244,7 @@ pub fn update_user_group(req: UpdateUserGroupRequest) -> UpdateUserGroupResponse
     w.field_opt("name", req.name)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER_GROUP, to, move call, move about)? {

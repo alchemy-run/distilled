@@ -52,7 +52,7 @@ pub fn create_bot(req: CreateBotRequest) -> CreateBotResponse
     w.field("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_BOT, to, move call, move about)? {
@@ -438,7 +438,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     w.field_opt("identity", req.identity)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOT, to, move call, move about)? {

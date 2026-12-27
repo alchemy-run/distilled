@@ -143,23 +143,24 @@ priv const CREATE_DIRECTORY: Vec<distilled.Spec> = [.{
 
 priv fn create_directory_read(got: distilled.Got) -> CreateDirectoryResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateDirectoryResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -285,26 +286,27 @@ priv const CREATE_FILE: Vec<distilled.Spec> = [.{
 
 priv fn create_file_read(got: distilled.Got) -> CreateFileResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateFileResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.x_ms_structured_body = got.response.header("x-ms-structured-body")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.x_ms_structured_body = distilled.header_in(got.response, lengths, "x-ms-structured-body")
     value
 }
 
@@ -466,22 +468,23 @@ priv const CREATE_FILE_HARD_LINK: Vec<distilled.Spec> = [.{
 
 priv fn create_file_hard_link_read(got: distilled.Got) -> CreateFileHardLinkResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateFileHardLinkResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_link_count = distilled.header_int(got.response.header("x-ms-link-count"))
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_link_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-link-count"))
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -573,21 +576,22 @@ priv const CREATE_FILE_SYMBOLIC_LINK: Vec<distilled.Spec> = [.{
 
 priv fn create_file_symbolic_link_read(got: distilled.Got) -> CreateFileSymbolicLinkResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateFileSymbolicLinkResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -696,16 +700,17 @@ priv const CREATE_SHARE: Vec<distilled.Spec> = [.{
 
 priv fn create_share_read(got: distilled.Got) -> CreateShareResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateShareResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_share_quota = distilled.header_int(got.response.header("x-ms-share-quota"))
-    value.x_ms_share_provisioned_iops = distilled.header_int(got.response.header("x-ms-share-provisioned-iops"))
-    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(got.response.header("x-ms-share-provisioned-bandwidth-mibps"))
-    value.x_ms_share_included_burst_iops = distilled.header_int(got.response.header("x-ms-share-included-burst-iops"))
-    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(got.response.header("x-ms-share-max-burst-credits-for-iops"))
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_share_quota = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-quota"))
+    value.x_ms_share_provisioned_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-iops"))
+    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-bandwidth-mibps"))
+    value.x_ms_share_included_burst_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-included-burst-iops"))
+    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-max-burst-credits-for-iops"))
     value
 }
 
@@ -833,10 +838,11 @@ priv const CREATE_SHARE_PERMISSION: Vec<distilled.Spec> = [.{
 
 priv fn create_share_permission_read(got: distilled.Got) -> CreateSharePermissionResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateSharePermissionResponse {}
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
     value
 }
 
@@ -921,12 +927,13 @@ priv const CREATE_SHARE_SNAPSHOT: Vec<distilled.Spec> = [.{
 
 priv fn create_share_snapshot_read(got: distilled.Got) -> CreateShareSnapshotResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = CreateShareSnapshotResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.x_ms_snapshot = got.response.header("x-ms-snapshot")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.x_ms_snapshot = distilled.header_in(got.response, lengths, "x-ms-snapshot")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1104,10 +1111,11 @@ priv const DELETE_FILE: Vec<distilled.Spec> = [.{
 
 priv fn delete_file_read(got: distilled.Got) -> DeleteFileResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DeleteFileResponse {}
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_link_count = distilled.header_int(got.response.header("x-ms-link-count"))
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_link_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-link-count"))
     value
 }
 
@@ -1195,11 +1203,12 @@ priv const DELETE_SHARE: Vec<distilled.Spec> = [.{
 
 priv fn delete_share_read(got: distilled.Got) -> DeleteShareResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DeleteShareResponse {}
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_file_share_usage_bytes = distilled.header_int(got.response.header("x-ms-file-share-usage-bytes"))
-    value.x_ms_file_share_snapshot_usage_bytes = distilled.header_int(got.response.header("x-ms-file-share-snapshot-usage-bytes"))
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_file_share_usage_bytes = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-file-share-usage-bytes"))
+    value.x_ms_file_share_snapshot_usage_bytes = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-file-share-snapshot-usage-bytes"))
     value
 }
 
@@ -1291,12 +1300,13 @@ priv const DIRECTORY_FORCE_CLOSE_HANDLES: Vec<distilled.Spec> = [.{
 
 priv fn directory_force_close_handles_read(got: distilled.Got) -> DirectoryForceCloseHandlesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = DirectoryForceCloseHandlesResponse {}
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_marker = got.response.header("x-ms-marker")
-    value.x_ms_number_of_handles_closed = distilled.header_int(got.response.header("x-ms-number-of-handles-closed"))
-    value.x_ms_number_of_handles_failed = distilled.header_int(got.response.header("x-ms-number-of-handles-failed"))
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_marker = distilled.header_in(got.response, lengths, "x-ms-marker")
+    value.x_ms_number_of_handles_closed = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-number-of-handles-closed"))
+    value.x_ms_number_of_handles_failed = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-number-of-handles-failed"))
     value
 }
 
@@ -1394,10 +1404,11 @@ priv const DIRECTORY_LIST_FILES_AND_DIRECTORIES_SEGMENT: Vec<distilled.Spec> = [
 
 priv fn directory_list_files_and_directories_segment_read(got: distilled.Got) -> DirectoryListFilesAndDirectoriesSegmentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "DirectoryListFilesAndDirectoriesSegmentResponse", XML)).read<DirectoryListFilesAndDirectoriesSegmentResponse>()?
-    value.content_type = got.response.header("Content-Type")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1631,13 +1642,14 @@ priv const FILE_ACQUIRE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn file_acquire_lease_read(got: distilled.Got) -> FileAcquireLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = FileAcquireLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1735,13 +1747,14 @@ priv const FILE_BREAK_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn file_break_lease_read(got: distilled.Got) -> FileBreakLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = FileBreakLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1836,13 +1849,14 @@ priv const FILE_CHANGE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn file_change_lease_read(got: distilled.Got) -> FileChangeLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = FileChangeLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1938,12 +1952,13 @@ priv const FILE_FORCE_CLOSE_HANDLES: Vec<distilled.Spec> = [.{
 
 priv fn file_force_close_handles_read(got: distilled.Got) -> FileForceCloseHandlesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = FileForceCloseHandlesResponse {}
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_marker = got.response.header("x-ms-marker")
-    value.x_ms_number_of_handles_closed = distilled.header_int(got.response.header("x-ms-number-of-handles-closed"))
-    value.x_ms_number_of_handles_failed = distilled.header_int(got.response.header("x-ms-number-of-handles-failed"))
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_marker = distilled.header_in(got.response, lengths, "x-ms-marker")
+    value.x_ms_number_of_handles_closed = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-number-of-handles-closed"))
+    value.x_ms_number_of_handles_failed = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-number-of-handles-failed"))
     value
 }
 
@@ -2038,12 +2053,13 @@ priv const FILE_GET_RANGE_LIST: Vec<distilled.Spec> = [.{
 
 priv fn file_get_range_list_read(got: distilled.Got) -> FileGetRangeListResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "FileGetRangeListResponse", XML)).read<FileGetRangeListResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_content_length = distilled.header_int(got.response.header("x-ms-content-length"))
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_content_length = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-content-length"))
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -2185,12 +2201,13 @@ priv const FILE_RELEASE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn file_release_lease_read(got: distilled.Got) -> FileReleaseLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = FileReleaseLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -2283,13 +2300,14 @@ priv const FILE_START_COPY: Vec<distilled.Spec> = [.{
 
 priv fn file_start_copy_read(got: distilled.Got) -> FileStartCopyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = FileStartCopyResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
     value
 }
 
@@ -2432,25 +2450,26 @@ priv const GET_DIRECTORY_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn get_directory_properties_read(got: distilled.Got) -> GetDirectoryPropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetDirectoryPropertiesResponse {}
-    value.e_tag = got.response.header("ETag")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_name = got.response.header("x-ms-file-name")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_name = distilled.header_in(got.response, lengths, "x-ms-file-name")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -2542,25 +2561,26 @@ priv const GET_DIRECTORY_PROPERTIES_BY_FILE_ID: Vec<distilled.Spec> = [.{
 
 priv fn get_directory_properties_by_file_id_read(got: distilled.Got) -> GetDirectoryPropertiesByFileIdResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetDirectoryPropertiesByFileIdResponse {}
-    value.e_tag = got.response.header("ETag")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_name = got.response.header("x-ms-file-name")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_name = distilled.header_in(got.response, lengths, "x-ms-file-name")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -2653,44 +2673,45 @@ priv const GET_FILE_HARD_LINKS: Vec<distilled.Spec> = [.{
 
 priv fn get_file_hard_links_read(got: distilled.Got) -> GetFileHardLinksResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetFileHardLinksResponse", XML)).read<GetFileHardLinksResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.x_ms_type = got.response.header("x-ms-type")
-    value.x_ms_content_type = got.response.header("x-ms-content-type")
-    value.x_ms_content_length = distilled.header_int(got.response.header("x-ms-content-length"))
-    value.x_ms_content_md5 = got.response.header("x-ms-content-md5")
-    value.x_ms_content_encoding = got.response.header("x-ms-content-encoding")
-    value.x_ms_content_language = got.response.header("x-ms-content-language")
-    value.x_ms_cache_control = got.response.header("x-ms-cache-control")
-    value.x_ms_content_disposition = got.response.header("x-ms-content-disposition")
-    value.x_ms_copy_completion_time = got.response.header("x-ms-copy-completion-time")
-    value.x_ms_copy_status_description = got.response.header("x-ms-copy-status-description")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_progress = got.response.header("x-ms-copy-progress")
-    value.x_ms_copy_source = got.response.header("x-ms-copy-source")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_name = got.response.header("x-ms-file-name")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_link_count = distilled.header_int(got.response.header("x-ms-link-count"))
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
+    value.x_ms_type = distilled.header_in(got.response, lengths, "x-ms-type")
+    value.x_ms_content_type = distilled.header_in(got.response, lengths, "x-ms-content-type")
+    value.x_ms_content_length = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-content-length"))
+    value.x_ms_content_md5 = distilled.header_in(got.response, lengths, "x-ms-content-md5")
+    value.x_ms_content_encoding = distilled.header_in(got.response, lengths, "x-ms-content-encoding")
+    value.x_ms_content_language = distilled.header_in(got.response, lengths, "x-ms-content-language")
+    value.x_ms_cache_control = distilled.header_in(got.response, lengths, "x-ms-cache-control")
+    value.x_ms_content_disposition = distilled.header_in(got.response, lengths, "x-ms-content-disposition")
+    value.x_ms_copy_completion_time = distilled.header_in(got.response, lengths, "x-ms-copy-completion-time")
+    value.x_ms_copy_status_description = distilled.header_in(got.response, lengths, "x-ms-copy-status-description")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_progress = distilled.header_in(got.response, lengths, "x-ms-copy-progress")
+    value.x_ms_copy_source = distilled.header_in(got.response, lengths, "x-ms-copy-source")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_name = distilled.header_in(got.response, lengths, "x-ms-file-name")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_link_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-link-count"))
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
     value
 }
 
@@ -2786,43 +2807,44 @@ priv const GET_FILE_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn get_file_properties_read(got: distilled.Got) -> GetFilePropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetFilePropertiesResponse {}
-    value.last_modified = got.response.header("Last-Modified")
+    let lengths = distilled.header_lengths(got.response)
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.x_ms_type = got.response.header("x-ms-type")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.content_type = got.response.header("Content-Type")
-    value.e_tag = got.response.header("ETag")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.content_encoding = got.response.header("Content-Encoding")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_disposition = got.response.header("Content-Disposition")
-    value.content_language = got.response.header("Content-Language")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_copy_completion_time = got.response.header("x-ms-copy-completion-time")
-    value.x_ms_copy_status_description = got.response.header("x-ms-copy-status-description")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_progress = got.response.header("x-ms-copy-progress")
-    value.x_ms_copy_source = got.response.header("x-ms-copy-source")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_name = got.response.header("x-ms-file-name")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_link_count = distilled.header_int(got.response.header("x-ms-link-count"))
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    value.x_ms_type = distilled.header_in(got.response, lengths, "x-ms-type")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.content_encoding = distilled.header_in(got.response, lengths, "Content-Encoding")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_disposition = distilled.header_in(got.response, lengths, "Content-Disposition")
+    value.content_language = distilled.header_in(got.response, lengths, "Content-Language")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_copy_completion_time = distilled.header_in(got.response, lengths, "x-ms-copy-completion-time")
+    value.x_ms_copy_status_description = distilled.header_in(got.response, lengths, "x-ms-copy-status-description")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_progress = distilled.header_in(got.response, lengths, "x-ms-copy-progress")
+    value.x_ms_copy_source = distilled.header_in(got.response, lengths, "x-ms-copy-source")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_name = distilled.header_in(got.response, lengths, "x-ms-file-name")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_link_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-link-count"))
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -2914,43 +2936,44 @@ priv const GET_FILE_PROPERTIES_BY_FILE_ID: Vec<distilled.Spec> = [.{
 
 priv fn get_file_properties_by_file_id_read(got: distilled.Got) -> GetFilePropertiesByFileIdResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetFilePropertiesByFileIdResponse {}
-    value.last_modified = got.response.header("Last-Modified")
+    let lengths = distilled.header_lengths(got.response)
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.x_ms_type = got.response.header("x-ms-type")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.content_type = got.response.header("Content-Type")
-    value.e_tag = got.response.header("ETag")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.content_encoding = got.response.header("Content-Encoding")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_disposition = got.response.header("Content-Disposition")
-    value.content_language = got.response.header("Content-Language")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_copy_completion_time = got.response.header("x-ms-copy-completion-time")
-    value.x_ms_copy_status_description = got.response.header("x-ms-copy-status-description")
-    value.x_ms_copy_id = got.response.header("x-ms-copy-id")
-    value.x_ms_copy_progress = got.response.header("x-ms-copy-progress")
-    value.x_ms_copy_source = got.response.header("x-ms-copy-source")
-    value.x_ms_copy_status = got.response.header("x-ms-copy-status")
-    value.x_ms_server_encrypted = if got.response.header("x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_name = got.response.header("x-ms-file-name")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_link_count = distilled.header_int(got.response.header("x-ms-link-count"))
-    value.x_ms_file_file_type = got.response.header("x-ms-file-file-type")
+    value.x_ms_type = distilled.header_in(got.response, lengths, "x-ms-type")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.content_encoding = distilled.header_in(got.response, lengths, "Content-Encoding")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_disposition = distilled.header_in(got.response, lengths, "Content-Disposition")
+    value.content_language = distilled.header_in(got.response, lengths, "Content-Language")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_copy_completion_time = distilled.header_in(got.response, lengths, "x-ms-copy-completion-time")
+    value.x_ms_copy_status_description = distilled.header_in(got.response, lengths, "x-ms-copy-status-description")
+    value.x_ms_copy_id = distilled.header_in(got.response, lengths, "x-ms-copy-id")
+    value.x_ms_copy_progress = distilled.header_in(got.response, lengths, "x-ms-copy-progress")
+    value.x_ms_copy_source = distilled.header_in(got.response, lengths, "x-ms-copy-source")
+    value.x_ms_copy_status = distilled.header_in(got.response, lengths, "x-ms-copy-status")
+    value.x_ms_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_name = distilled.header_in(got.response, lengths, "x-ms-file-name")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_link_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-link-count"))
+    value.x_ms_file_file_type = distilled.header_in(got.response, lengths, "x-ms-file-file-type")
     value
 }
 
@@ -3044,13 +3067,14 @@ priv const GET_FILE_SYMBOLIC_LINK: Vec<distilled.Spec> = [.{
 
 priv fn get_file_symbolic_link_read(got: distilled.Got) -> GetFileSymbolicLinkResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetFileSymbolicLinkResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_link_text = got.response.header("x-ms-link-text")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_link_text = distilled.header_in(got.response, lengths, "x-ms-link-text")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
     value
 }
 
@@ -3221,10 +3245,11 @@ priv const GET_SERVICE_USER_DELEGATION_KEY: Vec<distilled.Spec> = [.{
 
 priv fn get_service_user_delegation_key_read(got: distilled.Got) -> GetServiceUserDelegationKeyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetServiceUserDelegationKeyResponse", XML)).read<GetServiceUserDelegationKeyResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -3480,39 +3505,40 @@ priv const GET_SHARE_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn get_share_properties_read(got: distilled.Got) -> GetSharePropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetSharePropertiesResponse {}
-    value.e_tag = got.response.header("ETag")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_share_quota = distilled.header_int(got.response.header("x-ms-share-quota"))
-    value.x_ms_share_provisioned_iops = distilled.header_int(got.response.header("x-ms-share-provisioned-iops"))
-    value.x_ms_share_provisioned_ingress_mbps = distilled.header_int(got.response.header("x-ms-share-provisioned-ingress-mbps"))
-    value.x_ms_share_provisioned_egress_mbps = distilled.header_int(got.response.header("x-ms-share-provisioned-egress-mbps"))
-    value.x_ms_share_next_allowed_quota_downgrade_time = got.response.header("x-ms-share-next-allowed-quota-downgrade-time")
-    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(got.response.header("x-ms-share-provisioned-bandwidth-mibps"))
-    value.x_ms_lease_duration = got.response.header("x-ms-lease-duration")
-    value.x_ms_lease_state = got.response.header("x-ms-lease-state")
-    value.x_ms_lease_status = got.response.header("x-ms-lease-status")
-    value.x_ms_access_tier = got.response.header("x-ms-access-tier")
-    value.x_ms_access_tier_change_time = got.response.header("x-ms-access-tier-change-time")
-    value.x_ms_access_tier_transition_state = got.response.header("x-ms-access-tier-transition-state")
-    value.x_ms_enabled_protocols = got.response.header("x-ms-enabled-protocols")
-    value.x_ms_root_squash = got.response.header("x-ms-root-squash")
-    value.x_ms_enable_snapshot_virtual_directory_access = if got.response.header("x-ms-enable-snapshot-virtual-directory-access") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_share_creation_time = got.response.header("x-ms-share-creation-time")
-    value.x_ms_share_paid_bursting_enabled = if got.response.header("x-ms-share-paid-bursting-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_share_paid_bursting_max_iops = distilled.header_int(got.response.header("x-ms-share-paid-bursting-max-iops"))
-    value.x_ms_share_paid_bursting_max_bandwidth_mibps = distilled.header_int(got.response.header("x-ms-share-paid-bursting-max-bandwidth-mibps"))
-    value.x_ms_share_included_burst_iops = distilled.header_int(got.response.header("x-ms-share-included-burst-iops"))
-    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(got.response.header("x-ms-share-max-burst-credits-for-iops"))
-    value.x_ms_share_next_allowed_provisioned_iops_downgrade_time = got.response.header("x-ms-share-next-allowed-provisioned-iops-downgrade-time")
-    value.x_ms_share_next_allowed_provisioned_bandwidth_downgrade_time = got.response.header("x-ms-share-next-allowed-provisioned-bandwidth-downgrade-time")
-    value.x_ms_enable_smb_directory_lease = if got.response.header("x-ms-enable-smb-directory-lease") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_blob_container_for_xfiles_change_feed = got.response.header("x-ms-file-blob-container-for-xfiles-change-feed")
-    value.x_ms_file_change_feed_retention_in_days = distilled.header_int(got.response.header("x-ms-file-change-feed-retention-in-days"))
-    value.x_ms_file_enable_change_feed = if got.response.header("x-ms-file-enable-change-feed") is .Some(h) { .Some(h == "true") } else { .None }
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_share_quota = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-quota"))
+    value.x_ms_share_provisioned_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-iops"))
+    value.x_ms_share_provisioned_ingress_mbps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-ingress-mbps"))
+    value.x_ms_share_provisioned_egress_mbps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-egress-mbps"))
+    value.x_ms_share_next_allowed_quota_downgrade_time = distilled.header_in(got.response, lengths, "x-ms-share-next-allowed-quota-downgrade-time")
+    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-bandwidth-mibps"))
+    value.x_ms_lease_duration = distilled.header_in(got.response, lengths, "x-ms-lease-duration")
+    value.x_ms_lease_state = distilled.header_in(got.response, lengths, "x-ms-lease-state")
+    value.x_ms_lease_status = distilled.header_in(got.response, lengths, "x-ms-lease-status")
+    value.x_ms_access_tier = distilled.header_in(got.response, lengths, "x-ms-access-tier")
+    value.x_ms_access_tier_change_time = distilled.header_in(got.response, lengths, "x-ms-access-tier-change-time")
+    value.x_ms_access_tier_transition_state = distilled.header_in(got.response, lengths, "x-ms-access-tier-transition-state")
+    value.x_ms_enabled_protocols = distilled.header_in(got.response, lengths, "x-ms-enabled-protocols")
+    value.x_ms_root_squash = distilled.header_in(got.response, lengths, "x-ms-root-squash")
+    value.x_ms_enable_snapshot_virtual_directory_access = if distilled.header_in(got.response, lengths, "x-ms-enable-snapshot-virtual-directory-access") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_share_creation_time = distilled.header_in(got.response, lengths, "x-ms-share-creation-time")
+    value.x_ms_share_paid_bursting_enabled = if distilled.header_in(got.response, lengths, "x-ms-share-paid-bursting-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_share_paid_bursting_max_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-paid-bursting-max-iops"))
+    value.x_ms_share_paid_bursting_max_bandwidth_mibps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-paid-bursting-max-bandwidth-mibps"))
+    value.x_ms_share_included_burst_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-included-burst-iops"))
+    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-max-burst-credits-for-iops"))
+    value.x_ms_share_next_allowed_provisioned_iops_downgrade_time = distilled.header_in(got.response, lengths, "x-ms-share-next-allowed-provisioned-iops-downgrade-time")
+    value.x_ms_share_next_allowed_provisioned_bandwidth_downgrade_time = distilled.header_in(got.response, lengths, "x-ms-share-next-allowed-provisioned-bandwidth-downgrade-time")
+    value.x_ms_enable_smb_directory_lease = if distilled.header_in(got.response, lengths, "x-ms-enable-smb-directory-lease") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_blob_container_for_xfiles_change_feed = distilled.header_in(got.response, lengths, "x-ms-file-blob-container-for-xfiles-change-feed")
+    value.x_ms_file_change_feed_retention_in_days = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-file-change-feed-retention-in-days"))
+    value.x_ms_file_enable_change_feed = if distilled.header_in(got.response, lengths, "x-ms-file-enable-change-feed") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -3601,11 +3627,12 @@ priv const GET_SHARE_STATISTICS: Vec<distilled.Spec> = [.{
 
 priv fn get_share_statistics_read(got: distilled.Got) -> GetShareStatisticsResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetShareStatisticsResponse", XML)).read<GetShareStatisticsResponse>()?
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -3690,10 +3717,11 @@ priv const LIST_DIRECTORY_HANDLES: Vec<distilled.Spec> = [.{
 
 priv fn list_directory_handles_read(got: distilled.Got) -> ListDirectoryHandlesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "ListDirectoryHandlesResponse", XML)).read<ListDirectoryHandlesResponse>()?
-    value.content_type = got.response.header("Content-Type")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -3792,10 +3820,11 @@ priv const LIST_FILE_HANDLES: Vec<distilled.Spec> = [.{
 
 priv fn list_file_handles_read(got: distilled.Got) -> ListFileHandlesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "ListFileHandlesResponse", XML)).read<ListFileHandlesResponse>()?
-    value.content_type = got.response.header("Content-Type")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -4021,19 +4050,20 @@ priv const RENAME_DIRECTORY: Vec<distilled.Spec> = [.{
 
 priv fn rename_directory_read(got: distilled.Got) -> RenameDirectoryResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RenameDirectoryResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
     value
 }
 
@@ -4163,19 +4193,20 @@ priv const RENAME_FILE: Vec<distilled.Spec> = [.{
 
 priv fn rename_file_read(got: distilled.Got) -> RenameFileResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RenameFileResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
     value
 }
 
@@ -4308,13 +4339,14 @@ priv const RENEW_SHARE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn renew_share_lease_read(got: distilled.Got) -> RenewShareLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RenewShareLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -4405,17 +4437,18 @@ priv const RESTORE_SHARE: Vec<distilled.Spec> = [.{
 
 priv fn restore_share_read(got: distilled.Got) -> RestoreShareResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RestoreShareResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_share_quota = distilled.header_int(got.response.header("x-ms-share-quota"))
-    value.x_ms_share_provisioned_iops = distilled.header_int(got.response.header("x-ms-share-provisioned-iops"))
-    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(got.response.header("x-ms-share-provisioned-bandwidth-mibps"))
-    value.x_ms_share_included_burst_iops = distilled.header_int(got.response.header("x-ms-share-included-burst-iops"))
-    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(got.response.header("x-ms-share-max-burst-credits-for-iops"))
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_share_quota = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-quota"))
+    value.x_ms_share_provisioned_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-iops"))
+    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-bandwidth-mibps"))
+    value.x_ms_share_included_burst_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-included-burst-iops"))
+    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-max-burst-credits-for-iops"))
     value
 }
 
@@ -4507,11 +4540,12 @@ priv const SET_DIRECTORY_METADATA: Vec<distilled.Spec> = [.{
 
 priv fn set_directory_metadata_read(got: distilled.Got) -> SetDirectoryMetadataResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetDirectoryMetadataResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -4604,22 +4638,23 @@ priv const SET_DIRECTORY_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn set_directory_properties_read(got: distilled.Got) -> SetDirectoryPropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetDirectoryPropertiesResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
     value
 }
 
@@ -4737,23 +4772,24 @@ priv const SET_FILE_HTTP_HEADERS: Vec<distilled.Spec> = [.{
 
 priv fn set_file_http_headers_read(got: distilled.Got) -> SetFileHTTPHeadersResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetFileHTTPHeadersResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_permission_key = got.response.header("x-ms-file-permission-key")
-    value.x_ms_file_attributes = got.response.header("x-ms-file-attributes")
-    value.x_ms_file_creation_time = got.response.header("x-ms-file-creation-time")
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_file_change_time = got.response.header("x-ms-file-change-time")
-    value.x_ms_file_id = got.response.header("x-ms-file-id")
-    value.x_ms_file_parent_id = got.response.header("x-ms-file-parent-id")
-    value.x_ms_mode = got.response.header("x-ms-mode")
-    value.x_ms_owner = got.response.header("x-ms-owner")
-    value.x_ms_group = got.response.header("x-ms-group")
-    value.x_ms_link_count = distilled.header_int(got.response.header("x-ms-link-count"))
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_permission_key = distilled.header_in(got.response, lengths, "x-ms-file-permission-key")
+    value.x_ms_file_attributes = distilled.header_in(got.response, lengths, "x-ms-file-attributes")
+    value.x_ms_file_creation_time = distilled.header_in(got.response, lengths, "x-ms-file-creation-time")
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_file_change_time = distilled.header_in(got.response, lengths, "x-ms-file-change-time")
+    value.x_ms_file_id = distilled.header_in(got.response, lengths, "x-ms-file-id")
+    value.x_ms_file_parent_id = distilled.header_in(got.response, lengths, "x-ms-file-parent-id")
+    value.x_ms_mode = distilled.header_in(got.response, lengths, "x-ms-mode")
+    value.x_ms_owner = distilled.header_in(got.response, lengths, "x-ms-owner")
+    value.x_ms_group = distilled.header_in(got.response, lengths, "x-ms-group")
+    value.x_ms_link_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-link-count"))
     value
 }
 
@@ -4895,11 +4931,12 @@ priv const SET_FILE_METADATA: Vec<distilled.Spec> = [.{
 
 priv fn set_file_metadata_read(got: distilled.Got) -> SetFileMetadataResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetFileMetadataResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -5087,11 +5124,12 @@ priv const SET_SHARE_ACCESS_POLICY: Vec<distilled.Spec> = [.{
 
 priv fn set_share_access_policy_read(got: distilled.Got) -> SetShareAccessPolicyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetShareAccessPolicyResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5182,11 +5220,12 @@ priv const SET_SHARE_METADATA: Vec<distilled.Spec> = [.{
 
 priv fn set_share_metadata_read(got: distilled.Got) -> SetShareMetadataResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetShareMetadataResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5277,19 +5316,20 @@ priv const SET_SHARE_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn set_share_properties_read(got: distilled.Got) -> SetSharePropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = SetSharePropertiesResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_share_quota = distilled.header_int(got.response.header("x-ms-share-quota"))
-    value.x_ms_share_provisioned_iops = distilled.header_int(got.response.header("x-ms-share-provisioned-iops"))
-    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(got.response.header("x-ms-share-provisioned-bandwidth-mibps"))
-    value.x_ms_share_included_burst_iops = distilled.header_int(got.response.header("x-ms-share-included-burst-iops"))
-    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(got.response.header("x-ms-share-max-burst-credits-for-iops"))
-    value.x_ms_share_next_allowed_quota_downgrade_time = got.response.header("x-ms-share-next-allowed-quota-downgrade-time")
-    value.x_ms_share_next_allowed_provisioned_iops_downgrade_time = got.response.header("x-ms-share-next-allowed-provisioned-iops-downgrade-time")
-    value.x_ms_share_next_allowed_provisioned_bandwidth_downgrade_time = got.response.header("x-ms-share-next-allowed-provisioned-bandwidth-downgrade-time")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_share_quota = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-quota"))
+    value.x_ms_share_provisioned_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-iops"))
+    value.x_ms_share_provisioned_bandwidth_mibps = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-provisioned-bandwidth-mibps"))
+    value.x_ms_share_included_burst_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-included-burst-iops"))
+    value.x_ms_share_max_burst_credits_for_iops = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-share-max-burst-credits-for-iops"))
+    value.x_ms_share_next_allowed_quota_downgrade_time = distilled.header_in(got.response, lengths, "x-ms-share-next-allowed-quota-downgrade-time")
+    value.x_ms_share_next_allowed_provisioned_iops_downgrade_time = distilled.header_in(got.response, lengths, "x-ms-share-next-allowed-provisioned-iops-downgrade-time")
+    value.x_ms_share_next_allowed_provisioned_bandwidth_downgrade_time = distilled.header_in(got.response, lengths, "x-ms-share-next-allowed-provisioned-bandwidth-downgrade-time")
     value
 }
 
@@ -5411,13 +5451,14 @@ priv const SHARE_ACQUIRE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn share_acquire_lease_read(got: distilled.Got) -> ShareAcquireLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ShareAcquireLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5513,14 +5554,15 @@ priv const SHARE_BREAK_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn share_break_lease_read(got: distilled.Got) -> ShareBreakLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ShareBreakLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_time = distilled.header_int(got.response.header("x-ms-lease-time"))
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_time = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-lease-time"))
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5616,13 +5658,14 @@ priv const SHARE_CHANGE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn share_change_lease_read(got: distilled.Got) -> ShareChangeLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ShareChangeLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_lease_id = got.response.header("x-ms-lease-id")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_lease_id = distilled.header_in(got.response, lengths, "x-ms-lease-id")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5716,12 +5759,13 @@ priv const SHARE_RELEASE_LEASE: Vec<distilled.Spec> = [.{
 
 priv fn share_release_lease_read(got: distilled.Got) -> ShareReleaseLeaseResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = ShareReleaseLeaseResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -5812,15 +5856,16 @@ priv const UPLOAD_FILE_RANGE: Vec<distilled.Spec> = [.{
 
 priv fn upload_file_range_read(got: distilled.Got) -> UploadFileRangeResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadFileRangeResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_md5 = got.response.header("Content-MD5")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
-    value.x_ms_structured_body = got.response.header("x-ms-structured-body")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_md5 = distilled.header_in(got.response, lengths, "Content-MD5")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
+    value.x_ms_structured_body = distilled.header_in(got.response, lengths, "x-ms-structured-body")
     value
 }
 
@@ -5929,14 +5974,15 @@ priv const UPLOAD_FILE_RANGE_FROM_URL: Vec<distilled.Spec> = [.{
 
 priv fn upload_file_range_from_url_read(got: distilled.Got) -> UploadFileRangeFromURLResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadFileRangeFromURLResponse {}
-    value.e_tag = got.response.header("ETag")
-    value.last_modified = got.response.header("Last-Modified")
-    value.x_ms_content_crc64 = got.response.header("x-ms-content-crc64")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_request_server_encrypted = if got.response.header("x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
-    value.x_ms_file_last_write_time = got.response.header("x-ms-file-last-write-time")
+    let lengths = distilled.header_lengths(got.response)
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.x_ms_content_crc64 = distilled.header_in(got.response, lengths, "x-ms-content-crc64")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_request_server_encrypted = if distilled.header_in(got.response, lengths, "x-ms-request-server-encrypted") is .Some(h) { .Some(h == "true") } else { .None }
+    value.x_ms_file_last_write_time = distilled.header_in(got.response, lengths, "x-ms-file-last-write-time")
     value
 }
 

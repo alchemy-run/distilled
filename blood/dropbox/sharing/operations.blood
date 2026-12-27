@@ -50,7 +50,7 @@ pub fn add_file_member(req: AddFileMemberRequest) -> Vec<SharingApiv2FileMemberA
     w.field("members", req.members)
     w.field_opt("quiet", req.quiet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -114,7 +114,7 @@ pub fn add_folder_member(req: AddFolderMemberRequest) -> ()
     w.field_opt("quiet", req.quiet)
     w.field_str("shared_folder_id", req.shared_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -352,7 +352,7 @@ pub fn create_shared_link_with_settings(req: CreateSharedLinkWithSettingsRequest
     w.field_str("path", req.path)
     w.field_patch("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -412,7 +412,7 @@ pub fn get_file_metadata(req: GetFileMetadataRequest) -> SharingApiv2SharedFileM
     w.field_patch("actions", req.actions)
     w.field_str("file", req.file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -472,7 +472,7 @@ pub fn get_file_metadata_batch(req: GetFileMetadataBatchRequest) -> Vec<SharingA
     w.field_patch("actions", req.actions)
     w.field("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -532,7 +532,7 @@ pub fn get_folder_metadata(req: GetFolderMetadataRequest) -> GetFolderMetadataRe
     w.field_patch("actions", req.actions)
     w.field_str("shared_folder_id", req.shared_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -702,7 +702,7 @@ pub fn list_file_members(req: ListFileMembersRequest) -> SharingApiv2SharedFileM
     w.field_opt("include_inherited", req.include_inherited)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -889,7 +889,7 @@ pub fn list_folder_members(req: ListFolderMembersRequest) -> SharingApiv2SharedF
     w.field_patch("path", req.path)
     w.field_str("shared_folder_id", req.shared_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1408,7 +1408,7 @@ pub fn modify_shared_link_settings(req: ModifySharedLinkSettingsRequest) -> Shar
     w.field("settings", req.settings)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1695,7 +1695,7 @@ pub fn remove_file_member2(req: RemoveFileMember2Request) -> SharingApiv2FileMem
     w.field_str("file", req.file)
     w.field("member", req.member)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1756,7 +1756,7 @@ pub fn remove_folder_member(req: RemoveFolderMemberRequest) -> AsyncCommonLaunch
     w.field("member", req.member)
     w.field_str("shared_folder_id", req.shared_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1879,7 +1879,7 @@ pub fn set_access_inheritance(req: SetAccessInheritanceRequest) -> SharingApiv2S
     w.field_patch("access_inheritance", req.access_inheritance)
     w.field_str("shared_folder_id", req.shared_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1947,7 +1947,7 @@ pub fn share_folder(req: ShareFolderRequest) -> SharingApiv2ShareFolderLaunch
     w.field_patch("actions", req.actions)
     w.field_patch("link_settings", req.link_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -2251,7 +2251,7 @@ pub fn update_file_member(req: UpdateFileMemberRequest) -> SharingApiv2MemberAcc
     w.field_str("file", req.file)
     w.field("member", req.member)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -2311,7 +2311,7 @@ pub fn update_file_policy(req: UpdateFilePolicyRequest) -> SharingApiv2SharedFil
     w.field_patch("link_settings", req.link_settings)
     w.field_patch("viewer_info_policy", req.viewer_info_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -2369,7 +2369,7 @@ pub fn update_folder_member(req: UpdateFolderMemberRequest) -> SharingApiv2Membe
     w.field("member", req.member)
     w.field_str("shared_folder_id", req.shared_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -2435,7 +2435,7 @@ pub fn update_folder_policy(req: UpdateFolderPolicyRequest) -> UpdateFolderPolic
     w.field_patch("shared_link_policy", req.shared_link_policy)
     w.field_patch("viewer_info_policy", req.viewer_info_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {

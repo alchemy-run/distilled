@@ -65,7 +65,7 @@ pub fn accounts_projects(req: AccountsProjectsRequest) -> GoogleCloudIdentitytoo
     w.field_opt("phoneNumber", req.phone_number)
     w.field_opt("captchaResponse", req.captcha_response)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACCOUNTS_PROJECTS, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn accounts_projects_tenants(req: AccountsProjectsTenantsRequest) -> GoogleC
     w.field_opt("phoneNumber", req.phone_number)
     w.field_opt("captchaResponse", req.captcha_response)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACCOUNTS_PROJECTS_TENANTS, to, move call, move about)? {
@@ -204,7 +204,7 @@ pub fn batch_create_projects_accounts(req: BatchCreateProjectsAccountsRequest) -
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("delegatedProjectNumber", req.delegated_project_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_ACCOUNTS, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn batch_create_projects_tenants_accounts(req: BatchCreateProjectsTenantsAcc
     w.field_opt("signerKey", req.signer_key)
     w.field_opt("delegatedProjectNumber", req.delegated_project_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_TENANTS_ACCOUNTS, to, move call, move about)? {
@@ -1283,7 +1283,7 @@ pub fn query_accounts_projects(req: QueryAccountsProjectsRequest) -> GoogleCloud
     w.field_opt("limit", req.limit)
     w.field_opt("sortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_ACCOUNTS_PROJECTS, to, move call, move about)? {
@@ -1339,7 +1339,7 @@ pub fn query_projects_accounts(req: QueryProjectsAccountsRequest) -> GoogleCloud
     w.field_opt("limit", req.limit)
     w.field_opt("sortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PROJECTS_ACCOUNTS, to, move call, move about)? {
@@ -1396,7 +1396,7 @@ pub fn query_projects_tenants_accounts(req: QueryProjectsTenantsAccountsRequest)
     w.field_opt("limit", req.limit)
     w.field_opt("sortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PROJECTS_TENANTS_ACCOUNTS, to, move call, move about)? {
@@ -1517,7 +1517,7 @@ pub fn send_oob_code_accounts(req: SendOobCodeAccountsRequest) -> GoogleCloudIde
     w.field_opt("newEmail", req.new_email)
     w.field_opt("captchaResp", req.captcha_resp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_OOB_CODE_ACCOUNTS, to, move call, move about)? {
@@ -1587,7 +1587,7 @@ pub fn send_oob_code_projects_accounts(req: SendOobCodeProjectsAccountsRequest) 
     w.field_opt("newEmail", req.new_email)
     w.field_opt("captchaResp", req.captcha_resp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_OOB_CODE_PROJECTS_ACCOUNTS, to, move call, move about)? {
@@ -1658,7 +1658,7 @@ pub fn send_oob_code_projects_tenants_accounts(req: SendOobCodeProjectsTenantsAc
     w.field_opt("newEmail", req.new_email)
     w.field_opt("captchaResp", req.captcha_resp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_OOB_CODE_PROJECTS_TENANTS_ACCOUNTS, to, move call, move about)? {
@@ -1718,7 +1718,7 @@ pub fn send_verification_code_accounts(req: SendVerificationCodeAccountsRequest)
     w.field_opt("captchaResponse", req.captcha_response)
     w.field_opt("clientType", req.client_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_VERIFICATION_CODE_ACCOUNTS, to, move call, move about)? {
@@ -2020,7 +2020,7 @@ pub fn sign_in_with_password_accounts(req: SignInWithPasswordAccountsRequest) ->
     w.field_opt("captchaChallenge", req.captcha_challenge)
     w.field_opt("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_IN_WITH_PASSWORD_ACCOUNTS, to, move call, move about)? {
@@ -2080,7 +2080,7 @@ pub fn sign_in_with_phone_number_accounts(req: SignInWithPhoneNumberAccountsRequ
     w.field_opt("verificationProof", req.verification_proof)
     w.field_opt("temporaryProof", req.temporary_proof)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_IN_WITH_PHONE_NUMBER_ACCOUNTS, to, move call, move about)? {
@@ -2148,7 +2148,7 @@ pub fn sign_up_accounts(req: SignUpAccountsRequest) -> GoogleCloudIdentitytoolki
     w.field_opt("phoneNumber", req.phone_number)
     w.field_opt("captchaResponse", req.captcha_response)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_UP_ACCOUNTS, to, move call, move about)? {
@@ -2222,7 +2222,7 @@ pub fn update_accounts(req: UpdateAccountsRequest) -> GoogleCloudIdentitytoolkit
     w.field_opt("mfa", req.mfa)
     w.field_opt("captchaChallenge", req.captcha_challenge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS, to, move call, move about)? {
@@ -2298,7 +2298,7 @@ pub fn update_projects_accounts(req: UpdateProjectsAccountsRequest) -> GoogleClo
     w.field_opt("mfa", req.mfa)
     w.field_opt("captchaChallenge", req.captcha_challenge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_ACCOUNTS, to, move call, move about)? {
@@ -2375,7 +2375,7 @@ pub fn update_projects_tenants_accounts(req: UpdateProjectsTenantsAccountsReques
     w.field_opt("mfa", req.mfa)
     w.field_opt("captchaChallenge", req.captcha_challenge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_TENANTS_ACCOUNTS, to, move call, move about)? {

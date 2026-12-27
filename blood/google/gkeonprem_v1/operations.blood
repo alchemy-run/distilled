@@ -139,7 +139,7 @@ pub fn create_projects_locations_bare_metal_admin_clusters(req: CreateProjectsLo
     w.field_opt("nodeAccessConfig", req.node_access_config)
     w.field_opt("clusterOperations", req.cluster_operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BARE_METAL_ADMIN_CLUSTERS, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn create_projects_locations_bare_metal_clusters(req: CreateProjectsLocation
     w.field_opt("controlPlane", req.control_plane)
     w.field_opt("binaryAuthorization", req.binary_authorization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BARE_METAL_CLUSTERS, to, move call, move about)? {
@@ -302,7 +302,7 @@ pub fn create_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: 
     w.field_opt("name", req.name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BARE_METAL_CLUSTERS_BARE_METAL_NODE_POOLS, to, move call, move about)? {
@@ -394,7 +394,7 @@ pub fn create_projects_locations_vmware_admin_clusters(req: CreateProjectsLocati
     w.field_opt("annotations", req.annotations)
     w.field_opt("imageType", req.image_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VMWARE_ADMIN_CLUSTERS, to, move call, move about)? {
@@ -490,7 +490,7 @@ pub fn create_projects_locations_vmware_clusters(req: CreateProjectsLocationsVmw
     w.field_opt("enableControlPlaneV2", req.enable_control_plane_v2)
     w.field_opt("dataplaneV2", req.dataplane_v2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VMWARE_CLUSTERS, to, move call, move about)? {
@@ -561,7 +561,7 @@ pub fn create_projects_locations_vmware_clusters_vmware_node_pools(req: CreatePr
     w.field_opt("state", req.state)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VMWARE_CLUSTERS_VMWARE_NODE_POOLS, to, move call, move about)? {
@@ -3051,7 +3051,7 @@ pub fn patch_projects_locations_bare_metal_admin_clusters(req: PatchProjectsLoca
     w.field_opt("nodeAccessConfig", req.node_access_config)
     w.field_opt("clusterOperations", req.cluster_operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BARE_METAL_ADMIN_CLUSTERS, to, move call, move about)? {
@@ -3140,7 +3140,7 @@ pub fn patch_projects_locations_bare_metal_clusters(req: PatchProjectsLocationsB
     w.field_opt("controlPlane", req.control_plane)
     w.field_opt("binaryAuthorization", req.binary_authorization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BARE_METAL_CLUSTERS, to, move call, move about)? {
@@ -3210,7 +3210,7 @@ pub fn patch_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: P
     w.field_opt("upgradePolicy", req.upgrade_policy)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BARE_METAL_CLUSTERS_BARE_METAL_NODE_POOLS, to, move call, move about)? {
@@ -3296,7 +3296,7 @@ pub fn patch_projects_locations_vmware_admin_clusters(req: PatchProjectsLocation
     w.field_opt("annotations", req.annotations)
     w.field_opt("imageType", req.image_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VMWARE_ADMIN_CLUSTERS, to, move call, move about)? {
@@ -3385,7 +3385,7 @@ pub fn patch_projects_locations_vmware_clusters(req: PatchProjectsLocationsVmwar
     w.field_opt("enableControlPlaneV2", req.enable_control_plane_v2)
     w.field_opt("dataplaneV2", req.dataplane_v2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VMWARE_CLUSTERS, to, move call, move about)? {
@@ -3453,7 +3453,7 @@ pub fn patch_projects_locations_vmware_clusters_vmware_node_pools(req: PatchProj
     w.field_opt("state", req.state)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VMWARE_CLUSTERS_VMWARE_NODE_POOLS, to, move call, move about)? {

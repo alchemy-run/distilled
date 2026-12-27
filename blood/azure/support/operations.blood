@@ -41,7 +41,7 @@ pub fn check_communication_name_availability(req: CheckCommunicationNameAvailabi
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_COMMUNICATION_NAME_AVAILABILITY, to, move call, move about)? {
@@ -79,7 +79,7 @@ pub fn check_communications_no_subscription_name_availability(req: CheckCommunic
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_COMMUNICATIONS_NO_SUBSCRIPTION_NAME_AVAILABILITY, to, move call, move about)? {
@@ -117,7 +117,7 @@ pub fn check_support_ticket_name_availability(req: CheckSupportTicketNameAvailab
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_SUPPORT_TICKET_NAME_AVAILABILITY, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn check_support_tickets_no_subscription_name_availability(req: CheckSupport
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_SUPPORT_TICKETS_NO_SUBSCRIPTION_NAME_AVAILABILITY, to, move call, move about)? {
@@ -439,7 +439,7 @@ pub fn create_support_ticket(req: CreateSupportTicketRequest) -> CreateSupportTi
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SUPPORT_TICKET, to, move call, move about)? {
@@ -493,7 +493,7 @@ pub fn create_support_tickets_no_subscription(req: CreateSupportTicketsNoSubscri
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SUPPORT_TICKETS_NO_SUBSCRIPTION, to, move call, move about)? {
@@ -1678,7 +1678,7 @@ pub fn update_support_ticket(req: UpdateSupportTicketRequest) -> UpdateSupportTi
     w.field_opt("advancedDiagnosticConsent", req.advanced_diagnostic_consent)
     w.field_opt("secondaryConsent", req.secondary_consent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUPPORT_TICKET, to, move call, move about)? {
@@ -1720,7 +1720,7 @@ pub fn update_support_tickets_no_subscription(req: UpdateSupportTicketsNoSubscri
     w.field_opt("advancedDiagnosticConsent", req.advanced_diagnostic_consent)
     w.field_opt("secondaryConsent", req.secondary_consent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUPPORT_TICKETS_NO_SUBSCRIPTION, to, move call, move about)? {

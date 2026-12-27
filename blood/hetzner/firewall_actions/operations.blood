@@ -44,7 +44,7 @@ pub fn apply_firewall_to_resources(req: ApplyFirewallToResourcesRequest) -> Appl
     w.begin_object()
     w.field("apply_to", req.apply_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_FIREWALL_TO_RESOURCES, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn remove_firewall_from_resources(req: RemoveFirewallFromResourcesRequest) -
     w.begin_object()
     w.field("remove_from", req.remove_from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_FIREWALL_FROM_RESOURCES, to, move call, move about)? {
@@ -300,7 +300,7 @@ pub fn set_firewall_rules(req: SetFirewallRulesRequest) -> SetFirewallRulesRespo
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_FIREWALL_RULES, to, move call, move about)? {

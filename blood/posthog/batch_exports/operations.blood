@@ -52,7 +52,7 @@ pub fn batch_exports_backfills_cancel_create(req: BatchExportsBackfillsCancelCre
     w.field_opt("team", req.team)
     w.field_opt("batch_export", req.batch_export)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_EXPORTS_BACKFILLS_CANCEL_CREATE, to, move call, move about)? {
@@ -150,7 +150,7 @@ pub fn batch_exports_runs_cancel_create(req: BatchExportsRunsCancelCreateRequest
     w.field_patch("batch_export_on_demand", req.batch_export_on_demand)
     w.field_patch("backfill", req.backfill)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_EXPORTS_RUNS_CANCEL_CREATE, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn batch_exports_runs_retry_create(req: BatchExportsRunsRetryCreateRequest) 
     w.field_patch("batch_export_on_demand", req.batch_export_on_demand)
     w.field_patch("backfill", req.backfill)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_EXPORTS_RUNS_RETRY_CREATE, to, move call, move about)? {
@@ -369,7 +369,7 @@ pub fn create_batch_exports_backfill(req: CreateBatchExportsBackfillRequest) -> 
     w.field_opt("team", req.team)
     w.field_opt("batch_export", req.batch_export)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BATCH_EXPORTS_BACKFILL, to, move call, move about)? {

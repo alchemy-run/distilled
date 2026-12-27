@@ -245,7 +245,7 @@ pub fn create_issue_field_for_authenticated_user(req: CreateIssueFieldForAuthent
     w.field_opt("visibility", req.visibility)
     w.field_patch("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ISSUE_FIELD_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -279,7 +279,7 @@ pub fn create_issue_type_for_authenticated_user(req: CreateIssueTypeForAuthentic
     w.field_patch("description", req.description)
     w.field_patch("color", req.color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ISSUE_TYPE_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -2342,7 +2342,7 @@ pub fn set_primary_email_visibility_for_authenticated_user(req: SetPrimaryEmailV
     w.begin_object()
     w.field("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_PRIMARY_EMAIL_VISIBILITY_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -2476,7 +2476,7 @@ pub fn update_issue_field_for_authenticated_user(req: UpdateIssueFieldForAuthent
     w.field_opt("visibility", req.visibility)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ISSUE_FIELD_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -2515,7 +2515,7 @@ pub fn update_issue_type_for_authenticated_user(req: UpdateIssueTypeForAuthentic
     w.field_patch("description", req.description)
     w.field_patch("color", req.color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ISSUE_TYPE_FOR_AUTHENTICATED_USER, to, move call, move about)? {

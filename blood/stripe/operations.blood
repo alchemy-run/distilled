@@ -56,7 +56,7 @@ pub fn create_account(req: CreateAccountRequest) -> Account
     w.field_opt("tos_acceptance", req.tos_acceptance)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -140,7 +140,7 @@ pub fn create_account_link(req: CreateAccountLinkRequest) -> AccountLink
     w.field_opt("return_url", req.return_url)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -247,7 +247,7 @@ pub fn create_account_person(req: CreateAccountPersonRequest) -> Person
     w.field_opt("us_cfpb_data", req.us_cfpb_data)
     w.field_opt("verification", req.verification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -289,7 +289,7 @@ pub fn create_account_reject(req: CreateAccountRejectRequest) -> Account
     w.field_opt("payouts_action", req.payouts_action)
     w.field("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -327,7 +327,7 @@ pub fn create_account_session(req: CreateAccountSessionRequest) -> AccountSessio
     w.field("components", req.components)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -496,7 +496,7 @@ pub fn create_apps_install(req: CreateAppsInstallRequest) -> AppsInstall
     w.field_opt("code_challenge_method", req.code_challenge_method)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -573,7 +573,7 @@ pub fn create_apps_secret(req: CreateAppsSecretRequest) -> AppsSecret
     w.field_str("payload", req.payload)
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -610,7 +610,7 @@ pub fn create_apps_secrets_delete(req: CreateAppsSecretsDeleteRequest) -> AppsSe
     w.field_str("name", req.name)
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -685,7 +685,7 @@ pub fn create_billing_alert(req: CreateBillingAlertRequest) -> BillingAlert
     w.field_str("title", req.title)
     w.field_opt("usage_threshold", req.usage_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -846,7 +846,7 @@ pub fn create_billing_credit_grant(req: CreateBillingCreditGrantRequest) -> Bill
     w.field_opt("name", req.name)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1193,7 +1193,7 @@ pub fn create_billing_meter_event_adjustment(req: CreateBillingMeterEventAdjustm
     w.field_opt("expand", req.expand)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1231,7 +1231,7 @@ pub fn create_billing_meter_event_adjustment2(req: CreateBillingMeterEventAdjust
     w.field_str("event_name", req.event_name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1378,7 +1378,7 @@ pub fn create_billing_portal_configuration(req: CreateBillingPortalConfiguration
     w.field_opt("metadata", req.metadata)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1421,7 +1421,7 @@ pub fn create_billing_portal_session(req: CreateBillingPortalSessionRequest) -> 
     w.field_opt("on_behalf_of", req.on_behalf_of)
     w.field_opt("return_url", req.return_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1476,7 +1476,7 @@ pub fn create_charge(req: CreateChargeRequest) -> Charge
     w.field_opt("transfer_data", req.transfer_data)
     w.field_opt("transfer_group", req.transfer_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1775,7 +1775,7 @@ pub fn create_commerce_product_catalog_import(req: CreateCommerceProductCatalogI
     w.field("metadata", req.metadata)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1821,7 +1821,7 @@ pub fn create_core_account(req: CreateCoreAccountRequest) -> V2CoreAccount
     w.field_opt("include", req.include)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1860,7 +1860,7 @@ pub fn create_core_account_close(req: CreateCoreAccountCloseRequest) -> V2CoreAc
     w.begin_object()
     w.field_opt("applied_configurations", req.applied_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1897,7 +1897,7 @@ pub fn create_core_account_link(req: CreateCoreAccountLinkRequest) -> V2CoreAcco
     w.field_str("account", req.account)
     w.field("use_case", req.use_case)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1953,7 +1953,7 @@ pub fn create_core_account_person(req: CreateCoreAccountPersonRequest) -> V2Core
     w.field_opt("script_names", req.script_names)
     w.field_opt("surname", req.surname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2011,7 +2011,7 @@ pub fn create_core_account_person_token(req: CreateCoreAccountPersonTokenRequest
     w.field_opt("script_names", req.script_names)
     w.field_opt("surname", req.surname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2050,7 +2050,7 @@ pub fn create_core_account_reject(req: CreateCoreAccountRejectRequest) -> V2Core
     w.field_opt("preserve_operations", req.preserve_operations)
     w.field("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_ACCOUNT_REJECT, to, move call, move about)? {
@@ -2089,7 +2089,7 @@ pub fn create_core_account_token(req: CreateCoreAccountTokenRequest) -> V2CoreAc
     w.field_opt("display_name", req.display_name)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2127,7 +2127,7 @@ pub fn create_core_account_unreject(req: CreateCoreAccountUnrejectRequest) -> V2
     w.begin_object()
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_ACCOUNT_UNREJECT, to, move call, move about)? {
@@ -2160,7 +2160,7 @@ pub fn create_core_claimable_sandbox(req: CreateCoreClaimableSandboxRequest) -> 
     w.field("onboarding_link_details", req.onboarding_link_details)
     w.field("prefill", req.prefill)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_CLAIMABLE_SANDBOX, to, move call, move about)? {
@@ -2241,7 +2241,7 @@ pub fn create_core_event_destination(req: CreateCoreEventDestinationRequest) -> 
     w.field("type", req.r#type)
     w.field_opt("webhook_endpoint", req.webhook_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2384,7 +2384,7 @@ pub fn create_core_vault_gb_bank_account(req: CreateCoreVaultGbBankAccountReques
     w.field_opt("iban", req.iban)
     w.field_opt("sort_code", req.sort_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2485,7 +2485,7 @@ pub fn create_core_vault_us_bank_account(req: CreateCoreVaultUsBankAccountReques
     w.field_opt("fedwire_routing_number", req.fedwire_routing_number)
     w.field_opt("routing_number", req.routing_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2743,7 +2743,7 @@ pub fn create_credit_note(req: CreateCreditNoteRequest) -> CreditNote
     w.field_opt("refunds", req.refunds)
     w.field_opt("shipping_cost", req.shipping_cost)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2839,7 +2839,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> Customer
     w.field_opt("test_clock", req.test_clock)
     w.field_opt("validate", req.validate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2882,7 +2882,7 @@ pub fn create_customer_balance_transaction(req: CreateCustomerBalanceTransaction
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2921,7 +2921,7 @@ pub fn create_customer_cash_balance(req: CreateCustomerCashBalanceRequest) -> Ca
     w.field_opt("expand", req.expand)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2966,7 +2966,7 @@ pub fn create_customer_funding_instruction(req: CreateCustomerFundingInstruction
     w.field_opt("expand", req.expand)
     w.field("funding_type", req.funding_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3006,7 +3006,7 @@ pub fn create_customer_session(req: CreateCustomerSessionRequest) -> CustomerSes
     w.field_opt("customer_account", req.customer_account)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3132,7 +3132,7 @@ pub fn create_customer_tax_ids(req: CreateCustomerTaxIdsRequest) -> TaxId
     w.field("type", req.r#type)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3331,7 +3331,7 @@ pub fn create_file_link(req: CreateFileLinkRequest) -> FileLink
     w.field_str("file", req.file)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3411,7 +3411,7 @@ pub fn create_financial_connections_account_refresh(req: CreateFinancialConnecti
     w.field_opt("expand", req.expand)
     w.field("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3452,7 +3452,7 @@ pub fn create_financial_connections_account_subscribe(req: CreateFinancialConnec
     w.field_opt("expand", req.expand)
     w.field("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3492,7 +3492,7 @@ pub fn create_financial_connections_account_unsubscribe(req: CreateFinancialConn
     w.field_opt("expand", req.expand)
     w.field("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3536,7 +3536,7 @@ pub fn create_financial_connections_session(req: CreateFinancialConnectionsSessi
     w.field_opt("prefetch", req.prefetch)
     w.field_opt("return_url", req.return_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3576,7 +3576,7 @@ pub fn create_forwarding_request(req: CreateForwardingRequestRequest) -> Forward
     w.field_opt("request", req.request)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3626,7 +3626,7 @@ pub fn create_identity_verification_session(req: CreateIdentityVerificationSessi
     w.field_opt("type", req.r#type)
     w.field_opt("verification_flow", req.verification_flow)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3830,7 +3830,7 @@ pub fn create_invoice_add_line(req: CreateInvoiceAddLineRequest) -> Invoice
     w.field_opt("invoice_metadata", req.invoice_metadata)
     w.field("lines", req.lines)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -3973,7 +3973,7 @@ pub fn create_invoiceitem(req: CreateInvoiceitemRequest) -> Invoiceitem
     w.field_opt("tax_rates", req.tax_rates)
     w.field_opt("unit_amount_decimal", req.unit_amount_decimal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4060,7 +4060,7 @@ pub fn create_invoice_pay(req: CreateInvoicePayRequest) -> Invoice
     w.field_opt("payment_method", req.payment_method)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4101,7 +4101,7 @@ pub fn create_invoice_remove_line(req: CreateInvoiceRemoveLineRequest) -> Invoic
     w.field_opt("invoice_metadata", req.invoice_metadata)
     w.field("lines", req.lines)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4246,7 +4246,7 @@ pub fn create_invoices_create_preview(req: CreateInvoicesCreatePreviewRequest) -
     w.field_opt("subscription", req.subscription)
     w.field_opt("subscription_details", req.subscription_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4330,7 +4330,7 @@ pub fn create_invoice_update_line(req: CreateInvoiceUpdateLineRequest) -> Invoic
     w.field_opt("invoice_metadata", req.invoice_metadata)
     w.field("lines", req.lines)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4426,7 +4426,7 @@ pub fn create_issuing_card(req: CreateIssuingCardRequest) -> IssuingCard
     w.field_opt("status", req.status)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4473,7 +4473,7 @@ pub fn create_issuing_cardholder(req: CreateIssuingCardholderRequest) -> Issuing
     w.field_opt("status", req.status)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4517,7 +4517,7 @@ pub fn create_issuing_dispute(req: CreateIssuingDisputeRequest) -> IssuingDisput
     w.field_opt("transaction", req.transaction)
     w.field_opt("treasury", req.treasury)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4559,7 +4559,7 @@ pub fn create_issuing_dispute_submit(req: CreateIssuingDisputeSubmitRequest) -> 
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4602,7 +4602,7 @@ pub fn create_issuing_personalization_design(req: CreateIssuingPersonalizationDe
     w.field_opt("preferences", req.preferences)
     w.field_opt("transfer_lookup_key", req.transfer_lookup_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4639,7 +4639,7 @@ pub fn create_money_management_financial_address(req: CreateMoneyManagementFinan
     w.field_str("financial_account", req.financial_account)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4720,7 +4720,7 @@ pub fn create_money_management_outbound_payment(req: CreateMoneyManagementOutbou
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.field("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4788,7 +4788,7 @@ pub fn create_money_management_outbound_setup_intent(req: CreateMoneyManagementO
     w.field_opt("payout_method_data", req.payout_method_data)
     w.field_opt("usage_intent", req.usage_intent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4861,7 +4861,7 @@ pub fn create_money_management_payout_intent(req: CreateMoneyManagementPayoutInt
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.field("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5163,7 +5163,7 @@ pub fn create_money_management_test_helpers_financial_address_credit(req: Create
     w.field("network", req.network)
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5271,7 +5271,7 @@ pub fn create_payment_intent(req: CreatePaymentIntentRequest) -> PaymentIntent
     w.field_opt("transfer_group", req.transfer_group)
     w.field_opt("use_stripe_sdk", req.use_stripe_sdk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5360,7 +5360,7 @@ pub fn create_payment_intent_cancel(req: CreatePaymentIntentCancelRequest) -> Pa
     w.field_opt("cancellation_reason", req.cancellation_reason)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5411,7 +5411,7 @@ pub fn create_payment_intent_capture(req: CreatePaymentIntentCaptureRequest) -> 
     w.field_opt("statement_descriptor_suffix", req.statement_descriptor_suffix)
     w.field_opt("transfer_data", req.transfer_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5489,7 +5489,7 @@ pub fn create_payment_intent_confirm(req: CreatePaymentIntentConfirmRequest) -> 
     w.field_opt("shipping", req.shipping)
     w.field_opt("use_stripe_sdk", req.use_stripe_sdk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5554,7 +5554,7 @@ pub fn create_payment_intent_increment_authorization(req: CreatePaymentIntentInc
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.field_opt("transfer_data", req.transfer_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5660,7 +5660,7 @@ pub fn create_payment_link(req: CreatePaymentLinkRequest) -> PaymentLink
     w.field_opt("tax_id_collection", req.tax_id_collection)
     w.field_opt("transfer_data", req.transfer_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5766,7 +5766,7 @@ pub fn create_payment_method(req: CreatePaymentMethodRequest) -> PaymentMethod
     w.field_opt("wero", req.wero)
     w.field_opt("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -5918,7 +5918,7 @@ pub fn create_payment_method_configuration(req: CreatePaymentMethodConfiguration
     w.field_opt("wero", req.wero)
     w.field_opt("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6088,7 +6088,7 @@ pub fn create_payment_record_report_payment_attempt(req: CreatePaymentRecordRepo
     w.field_opt("payment_method_details", req.payment_method_details)
     w.field_opt("shipping_details", req.shipping_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6129,7 +6129,7 @@ pub fn create_payment_record_report_payment_attempt_canceled(req: CreatePaymentR
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6170,7 +6170,7 @@ pub fn create_payment_record_report_payment_attempt_failed(req: CreatePaymentRec
     w.field("failed_at", req.failed_at)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6211,7 +6211,7 @@ pub fn create_payment_record_report_payment_attempt_guaranteed(req: CreatePaymen
     w.field("guaranteed_at", req.guaranteed_at)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6254,7 +6254,7 @@ pub fn create_payment_record_report_payment_attempt_informational(req: CreatePay
     w.field_opt("metadata", req.metadata)
     w.field_opt("shipping_details", req.shipping_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6299,7 +6299,7 @@ pub fn create_payment_record_report_refund(req: CreatePaymentRecordReportRefundR
     w.field("processor_details", req.processor_details)
     w.field_opt("refunded", req.refunded)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6349,7 +6349,7 @@ pub fn create_payment_records_report_payment(req: CreatePaymentRecordsReportPaym
     w.field_opt("processor_details", req.processor_details)
     w.field_opt("shipping_details", req.shipping_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6399,7 +6399,7 @@ pub fn create_payout(req: CreatePayoutRequest) -> Payout
     w.field_opt("source_type", req.source_type)
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6537,7 +6537,7 @@ pub fn create_plan(req: CreatePlanRequest) -> Plan
     w.field_opt("trial_period_days", req.trial_period_days)
     w.field_opt("usage_type", req.usage_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6683,7 +6683,7 @@ pub fn create_product_catalog_trial_offer(req: CreateProductCatalogTrialOfferReq
     w.field_opt("nickname", req.nickname)
     w.field_str("price", req.price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6826,7 +6826,7 @@ pub fn create_quote(req: CreateQuoteRequest) -> Quote
     w.field_opt("test_clock", req.test_clock)
     w.field_opt("transfer_data", req.transfer_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -6982,7 +6982,7 @@ pub fn create_radar_payment_evaluation(req: CreateRadarPaymentEvaluationRequest)
     w.field("payment_details", req.payment_details)
     w.field_opt("requested_signals", req.requested_signals)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7112,7 +7112,7 @@ pub fn create_refund(req: CreateRefundRequest) -> Refund
     w.field_opt("refund_application_fee", req.refund_application_fee)
     w.field_opt("reverse_transfer", req.reverse_transfer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7190,7 +7190,7 @@ pub fn create_reporting_report_run(req: CreateReportingReportRunRequest) -> Repo
     w.field_opt("parameters", req.parameters)
     w.field_str("report_type", req.report_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7288,7 +7288,7 @@ pub fn create_setup_intent(req: CreateSetupIntentRequest) -> SetupIntent
     w.field_opt("usage", req.usage)
     w.field_opt("use_stripe_sdk", req.use_stripe_sdk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7331,7 +7331,7 @@ pub fn create_setup_intent_cancel(req: CreateSetupIntentCancelRequest) -> SetupI
     w.field_opt("cancellation_reason", req.cancellation_reason)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7385,7 +7385,7 @@ pub fn create_setup_intent_confirm(req: CreateSetupIntentConfirmRequest) -> Setu
     w.field_opt("return_url", req.return_url)
     w.field_opt("use_stripe_sdk", req.use_stripe_sdk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7507,7 +7507,7 @@ pub fn create_signals_account_activity(req: CreateSignalsAccountActivityRequest)
     w.field_opt("registration_decision", req.registration_decision)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_ACCOUNT_ACTIVITY, to, move call, move about)? {
@@ -7539,7 +7539,7 @@ pub fn create_signals_account_evaluation(req: CreateSignalsAccountEvaluationRequ
     w.field("account_details", req.account_details)
     w.field("requested_signals", req.requested_signals)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_ACCOUNT_EVALUATION, to, move call, move about)? {
@@ -7586,7 +7586,7 @@ pub fn create_source(req: CreateSourceRequest) -> Source
     w.field_opt("type", req.r#type)
     w.field_opt("usage", req.usage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7703,7 +7703,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> Subscription
     w.field_opt("trial_period_days", req.trial_period_days)
     w.field_opt("trial_settings", req.trial_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7752,7 +7752,7 @@ pub fn create_subscription_item(req: CreateSubscriptionItemRequest) -> Subscript
     w.field_str("subscription", req.subscription)
     w.field_opt("tax_rates", req.tax_rates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7791,7 +7791,7 @@ pub fn create_subscription_migrate(req: CreateSubscriptionMigrateRequest) -> Sub
     w.field("billing_mode", req.billing_mode)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7835,7 +7835,7 @@ pub fn create_subscription_pause(req: CreateSubscriptionPauseRequest) -> Subscri
     w.field_opt("invoicing_behavior", req.invoicing_behavior)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7885,7 +7885,7 @@ pub fn create_subscription_resume(req: CreateSubscriptionResumeRequest) -> Subsc
     w.field_opt("proration_behavior", req.proration_behavior)
     w.field_opt("proration_date", req.proration_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7931,7 +7931,7 @@ pub fn create_subscription_schedule(req: CreateSubscriptionScheduleRequest) -> S
     w.field_opt("phases", req.phases)
     w.field_opt("start_date", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8059,7 +8059,7 @@ pub fn create_tax_calculation(req: CreateTaxCalculationRequest) -> TaxCalculatio
     w.field_opt("shipping_cost", req.shipping_cost)
     w.field_opt("tax_date", req.tax_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8097,7 +8097,7 @@ pub fn create_tax_ids(req: CreateTaxIdsRequest) -> TaxId
     w.field("type", req.r#type)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8137,7 +8137,7 @@ pub fn create_tax_location(req: CreateTaxLocationRequest) -> TaxLocation
     w.field_opt("expand", req.expand)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8182,7 +8182,7 @@ pub fn create_tax_rate(req: CreateTaxRateRequest) -> TaxRate
     w.field_opt("state", req.state)
     w.field_opt("tax_type", req.tax_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8221,7 +8221,7 @@ pub fn create_tax_registration(req: CreateTaxRegistrationRequest) -> TaxRegistra
     w.field_opt("expand", req.expand)
     w.field_opt("expires_at", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8260,7 +8260,7 @@ pub fn create_tax_settings(req: CreateTaxSettingsRequest) -> TaxSettings
     w.field_opt("expand", req.expand)
     w.field_opt("head_office", req.head_office)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8343,7 +8343,7 @@ pub fn create_tax_transactions_create_reversal(req: CreateTaxTransactionsCreateR
     w.field_str("reference", req.reference)
     w.field_opt("shipping_cost", req.shipping_cost)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8395,7 +8395,7 @@ pub fn create_terminal_configuration(req: CreateTerminalConfigurationRequest) ->
     w.field_opt("verifone_v660p", req.verifone_v660p)
     w.field_opt("wifi", req.wifi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8474,7 +8474,7 @@ pub fn create_terminal_deploy_plan(req: CreateTerminalDeployPlanRequest) -> Term
     w.field_opt("preferred_device_assets", req.preferred_device_assets)
     w.field_opt("rollout_percentages", req.rollout_percentages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMINAL_DEPLOY_PLAN, to, move call, move about)? {
@@ -8617,7 +8617,7 @@ pub fn create_terminal_device_asset(req: CreateTerminalDeviceAssetRequest) -> Te
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMINAL_DEVICE_ASSET, to, move call, move about)? {
@@ -8723,7 +8723,7 @@ pub fn create_terminal_device_asset_version(req: CreateTerminalDeviceAssetVersio
     w.field_opt("expand", req.expand)
     w.field_str("file", req.file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMINAL_DEVICE_ASSET_VERSION, to, move call, move about)? {
@@ -8828,7 +8828,7 @@ pub fn create_terminal_device_deploy_group(req: CreateTerminalDeviceDeployGroupR
     w.field_opt("is_default", req.is_default)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMINAL_DEVICE_DEPLOY_GROUP, to, move call, move about)? {
@@ -8871,7 +8871,7 @@ pub fn create_terminal_location(req: CreateTerminalLocationRequest) -> TerminalL
     w.field_opt("metadata", req.metadata)
     w.field_opt("phone", req.phone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8911,7 +8911,7 @@ pub fn create_terminal_onboarding_link(req: CreateTerminalOnboardingLinkRequest)
     w.field("link_type", req.link_type)
     w.field_opt("on_behalf_of", req.on_behalf_of)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8950,7 +8950,7 @@ pub fn create_terminal_reader(req: CreateTerminalReaderRequest) -> TerminalReade
     w.field_opt("metadata", req.metadata)
     w.field_str("registration_code", req.registration_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9075,7 +9075,7 @@ pub fn create_terminal_reader_collect_payment_method(req: CreateTerminalReaderCo
     w.field_opt("expand", req.expand)
     w.field_str("payment_intent", req.payment_intent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9159,7 +9159,7 @@ pub fn create_terminal_reader_process_payment_intent(req: CreateTerminalReaderPr
     w.field_str("payment_intent", req.payment_intent)
     w.field_opt("process_config", req.process_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9202,7 +9202,7 @@ pub fn create_terminal_reader_process_setup_intent(req: CreateTerminalReaderProc
     w.field_opt("process_config", req.process_config)
     w.field_str("setup_intent", req.setup_intent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9291,7 +9291,7 @@ pub fn create_terminal_reader_set_reader_display(req: CreateTerminalReaderSetRea
     w.field_opt("expand", req.expand)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9333,7 +9333,7 @@ pub fn create_test_helpers_confirmation_token(req: CreateTestHelpersConfirmation
     w.field_opt("setup_future_usage", req.setup_future_usage)
     w.field_opt("shipping", req.shipping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9425,7 +9425,7 @@ pub fn create_test_helpers_issuing_authorization(req: CreateTestHelpersIssuingAu
     w.field_opt("verification_data", req.verification_data)
     w.field_opt("wallet", req.wallet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9466,7 +9466,7 @@ pub fn create_test_helpers_issuing_authorization_capture(req: CreateTestHelpersI
     w.field_opt("expand", req.expand)
     w.field_opt("purchase_details", req.purchase_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9546,7 +9546,7 @@ pub fn create_test_helpers_issuing_authorization_finalize_amount(req: CreateTest
     w.field_opt("fleet", req.fleet)
     w.field_opt("fuel", req.fuel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9979,7 +9979,7 @@ pub fn create_test_helpers_issuing_personalization_design_reject(req: CreateTest
     w.field_opt("expand", req.expand)
     w.field("rejection_reasons", req.rejection_reasons)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10059,7 +10059,7 @@ pub fn create_test_helpers_issuing_transactions_create_force_capture(req: Create
     w.field_opt("merchant_data", req.merchant_data)
     w.field_opt("purchase_details", req.purchase_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10100,7 +10100,7 @@ pub fn create_test_helpers_issuing_transactions_create_unlinked_refund(req: Crea
     w.field_opt("merchant_data", req.merchant_data)
     w.field_opt("purchase_details", req.purchase_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10138,7 +10138,7 @@ pub fn create_test_helpers_money_management_recipient_verification(req: CreateTe
     w.field_str("payout_method", req.payout_method)
     w.field_opt("recipient", req.recipient)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10219,7 +10219,7 @@ pub fn create_test_helpers_terminal_reader_present_payment_method(req: CreateTes
     w.field_opt("interac_present", req.interac_present)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10259,7 +10259,7 @@ pub fn create_test_helpers_terminal_reader_succeed_input_collection(req: CreateT
     w.field_opt("expand", req.expand)
     w.field_opt("skip_non_required_inputs", req.skip_non_required_inputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10418,7 +10418,7 @@ pub fn create_test_helpers_treasury_inbound_transfer_fail(req: CreateTestHelpers
     w.field_opt("expand", req.expand)
     w.field_opt("failure_details", req.failure_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10459,7 +10459,7 @@ pub fn create_test_helpers_treasury_inbound_transfer_return(req: CreateTestHelpe
     w.field_opt("expand", req.expand)
     w.field_opt("failure_details", req.failure_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10620,7 +10620,7 @@ pub fn create_test_helpers_treasury_outbound_payment_return(req: CreateTestHelpe
     w.field_opt("expand", req.expand)
     w.field_opt("returned_details", req.returned_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10741,7 +10741,7 @@ pub fn create_test_helpers_treasury_outbound_transfer_return(req: CreateTestHelp
     w.field_opt("expand", req.expand)
     w.field_opt("returned_details", req.returned_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10784,7 +10784,7 @@ pub fn create_test_helpers_treasury_received_credit(req: CreateTestHelpersTreasu
     w.field_opt("initiating_payment_method_details", req.initiating_payment_method_details)
     w.field("network", req.network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10827,7 +10827,7 @@ pub fn create_test_helpers_treasury_received_debit(req: CreateTestHelpersTreasur
     w.field_opt("initiating_payment_method_details", req.initiating_payment_method_details)
     w.field("network", req.network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10882,7 +10882,7 @@ pub fn create_three_d_secure_authentication(req: CreateThreeDSecureAuthenticatio
     w.field_opt("shipping_address", req.shipping_address)
     w.field_opt("submit", req.submit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10923,7 +10923,7 @@ pub fn create_three_d_secure_authentication_cancel(req: CreateThreeDSecureAuthen
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -10966,7 +10966,7 @@ pub fn create_three_d_secure_authentication_submit(req: CreateThreeDSecureAuthen
     w.field_opt("fingerprinting_result", req.fingerprinting_result)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11013,7 +11013,7 @@ pub fn create_token(req: CreateTokenRequest) -> Token
     w.field_opt("person", req.person)
     w.field_opt("pii", req.pii)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11057,7 +11057,7 @@ pub fn create_topup(req: CreateTopupRequest) -> Topup
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.field_opt("transfer_group", req.transfer_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11140,7 +11140,7 @@ pub fn create_transfer(req: CreateTransferRequest) -> Transfer
     w.field_opt("source_type", req.source_type)
     w.field_opt("transfer_group", req.transfer_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11187,7 +11187,7 @@ pub fn create_transfer_reversal(req: CreateTransferReversalRequest) -> TransferR
     w.field_opt("metadata", req.metadata)
     w.field_opt("refund_application_fee", req.refund_application_fee)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11302,7 +11302,7 @@ pub fn create_treasury_financial_account(req: CreateTreasuryFinancialAccountRequ
     w.field_opt("platform_restrictions", req.platform_restrictions)
     w.field("supported_currencies", req.supported_currencies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11343,7 +11343,7 @@ pub fn create_treasury_financial_account_close(req: CreateTreasuryFinancialAccou
     w.field_opt("expand", req.expand)
     w.field_opt("forwarding_settings", req.forwarding_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11514,7 +11514,7 @@ pub fn create_treasury_outbound_payment(req: CreateTreasuryOutboundPaymentReques
     w.field_opt("metadata", req.metadata)
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11596,7 +11596,7 @@ pub fn create_treasury_outbound_transfer(req: CreateTreasuryOutboundTransferRequ
     w.field_opt("metadata", req.metadata)
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -11683,7 +11683,7 @@ pub fn create_webhook_endpoint(req: CreateWebhookEndpointRequest) -> WebhookEndp
     w.field_opt("metadata", req.metadata)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -12366,7 +12366,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> Subscription
     w.field_opt("invoice_now", req.invoice_now)
     w.field_opt("prorate", req.prorate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_SUBSCRIPTION, to, move call, move about)? {
@@ -12434,7 +12434,7 @@ pub fn delete_subscription_item(req: DeleteSubscriptionItemRequest) -> DeletedSu
     w.field_opt("proration_behavior", req.proration_behavior)
     w.field_opt("proration_date", req.proration_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_SUBSCRIPTION_ITEM, to, move call, move about)? {
@@ -24532,7 +24532,7 @@ pub fn update_account(req: UpdateAccountRequest) -> Account
     w.field_opt("settings", req.settings)
     w.field_opt("tos_acceptance", req.tos_acceptance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -24634,7 +24634,7 @@ pub fn update_account_external_account(req: UpdateAccountExternalAccountRequest)
     w.field_opt("metadata", req.metadata)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -24701,7 +24701,7 @@ pub fn update_account_person(req: UpdateAccountPersonRequest) -> Person
     w.field_opt("us_cfpb_data", req.us_cfpb_data)
     w.field_opt("verification", req.verification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -24743,7 +24743,7 @@ pub fn update_application_fee_refund(req: UpdateApplicationFeeRefundRequest) -> 
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -24826,7 +24826,7 @@ pub fn update_billing_credit_grant(req: UpdateBillingCreditGrantRequest) -> Bill
     w.field_opt("expires_at", req.expires_at)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -24947,7 +24947,7 @@ pub fn update_billing_portal_configuration(req: UpdateBillingPortalConfiguration
     w.field_opt("metadata", req.metadata)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -24992,7 +24992,7 @@ pub fn update_charge(req: UpdateChargeRequest) -> Charge
     w.field_opt("shipping", req.shipping)
     w.field_opt("transfer_group", req.transfer_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25075,7 +25075,7 @@ pub fn update_climate_order(req: UpdateClimateOrderRequest) -> ClimateOrder
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25121,7 +25121,7 @@ pub fn update_core_account(req: UpdateCoreAccountRequest) -> V2CoreAccount
     w.field_opt("include", req.include)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25177,7 +25177,7 @@ pub fn update_core_account_person(req: UpdateCoreAccountPersonRequest) -> V2Core
     w.field_opt("script_names", req.script_names)
     w.field_opt("surname", req.surname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25221,7 +25221,7 @@ pub fn update_core_event_destination(req: UpdateCoreEventDestinationRequest) -> 
     w.field_opt("name", req.name)
     w.field_opt("webhook_endpoint", req.webhook_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25408,7 +25408,7 @@ pub fn update_customer(req: UpdateCustomerRequest) -> Customer
     w.field_opt("tax_exempt", req.tax_exempt)
     w.field_opt("validate", req.validate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25450,7 +25450,7 @@ pub fn update_customer_balance_transaction(req: UpdateCustomerBalanceTransaction
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25502,7 +25502,7 @@ pub fn update_customer_source(req: UpdateCustomerSourceRequest) -> UpdateCustome
     w.field_opt("name", req.name)
     w.field_opt("owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25549,7 +25549,7 @@ pub fn update_dispute(req: UpdateDisputeRequest) -> Dispute
     w.field_opt("metadata", req.metadata)
     w.field_opt("submit", req.submit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25589,7 +25589,7 @@ pub fn update_entitlements_feature(req: UpdateEntitlementsFeatureRequest) -> Ent
     w.field_opt("metadata", req.metadata)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25629,7 +25629,7 @@ pub fn update_file_link(req: UpdateFileLinkRequest) -> FileLink
     w.field_opt("expires_at", req.expires_at)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25672,7 +25672,7 @@ pub fn update_identity_verification_session(req: UpdateIdentityVerificationSessi
     w.field_opt("provided_details", req.provided_details)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25795,7 +25795,7 @@ pub fn update_invoiceitem(req: UpdateInvoiceitemRequest) -> Invoiceitem
     w.field_opt("tax_rates", req.tax_rates)
     w.field_opt("unit_amount_decimal", req.unit_amount_decimal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25850,7 +25850,7 @@ pub fn update_invoice_line(req: UpdateInvoiceLineRequest) -> LineItem
     w.field_opt("tax_amounts", req.tax_amounts)
     w.field_opt("tax_rates", req.tax_rates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25890,7 +25890,7 @@ pub fn update_issuing_authorization(req: UpdateIssuingAuthorizationRequest) -> I
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25936,7 +25936,7 @@ pub fn update_issuing_card(req: UpdateIssuingCardRequest) -> IssuingCard
     w.field_opt("spending_controls", req.spending_controls)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -25983,7 +25983,7 @@ pub fn update_issuing_cardholder(req: UpdateIssuingCardholderRequest) -> Issuing
     w.field_opt("spending_controls", req.spending_controls)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26025,7 +26025,7 @@ pub fn update_issuing_dispute(req: UpdateIssuingDisputeRequest) -> IssuingDisput
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26070,7 +26070,7 @@ pub fn update_issuing_personalization_design(req: UpdateIssuingPersonalizationDe
     w.field_opt("preferences", req.preferences)
     w.field_opt("transfer_lookup_key", req.transfer_lookup_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26109,7 +26109,7 @@ pub fn update_issuing_token(req: UpdateIssuingTokenRequest) -> IssuingToken
     w.field_opt("expand", req.expand)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26148,7 +26148,7 @@ pub fn update_issuing_transaction(req: UpdateIssuingTransactionRequest) -> Issui
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26223,7 +26223,7 @@ pub fn update_money_management_outbound_setup_intent(req: UpdateMoneyManagementO
     w.field_opt("payout_method", req.payout_method)
     w.field_opt("payout_method_data", req.payout_method_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26265,7 +26265,7 @@ pub fn update_money_management_payout_intent(req: UpdateMoneyManagementPayoutInt
     w.field_opt("statement_descriptor", req.statement_descriptor)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26367,7 +26367,7 @@ pub fn update_payment_intent(req: UpdatePaymentIntentRequest) -> PaymentIntent
     w.field_opt("transfer_data", req.transfer_data)
     w.field_opt("transfer_group", req.transfer_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26434,7 +26434,7 @@ pub fn update_payment_link(req: UpdatePaymentLinkRequest) -> PaymentLink
     w.field_opt("tax_id_collection", req.tax_id_collection)
     w.field_opt("transfer_data", req.transfer_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26477,7 +26477,7 @@ pub fn update_payment_method(req: UpdatePaymentMethodRequest) -> PaymentMethod
     w.field_opt("metadata", req.metadata)
     w.field_opt("us_bank_account", req.us_bank_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26579,7 +26579,7 @@ pub fn update_payment_method_configuration(req: UpdatePaymentMethodConfiguration
     w.field_opt("wero", req.wero)
     w.field_opt("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26657,7 +26657,7 @@ pub fn update_payout(req: UpdatePayoutRequest) -> Payout
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26701,7 +26701,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> Plan
     w.field_opt("product", req.product)
     w.field_opt("trial_period_days", req.trial_period_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26798,7 +26798,7 @@ pub fn update_product(req: UpdateProductRequest) -> Product
     w.field_opt("unit_label", req.unit_label)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -26933,7 +26933,7 @@ pub fn update_quote(req: UpdateQuoteRequest) -> Quote
     w.field_opt("subscription_data", req.subscription_data)
     w.field_opt("transfer_data", req.transfer_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27015,7 +27015,7 @@ pub fn update_refund(req: UpdateRefundRequest) -> Refund
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27064,7 +27064,7 @@ pub fn update_setup_intent(req: UpdateSetupIntentRequest) -> SetupIntent
     w.field_opt("payment_method_data", req.payment_method_data)
     w.field_opt("payment_method_options", req.payment_method_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27151,7 +27151,7 @@ pub fn update_source(req: UpdateSourceRequest) -> Source
     w.field_opt("owner", req.owner)
     w.field_opt("source_order", req.source_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27253,7 +27253,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> Subscription
     w.field_opt("trial_from_plan", req.trial_from_plan)
     w.field_opt("trial_settings", req.trial_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27304,7 +27304,7 @@ pub fn update_subscription_item(req: UpdateSubscriptionItemRequest) -> Subscript
     w.field_opt("quantity", req.quantity)
     w.field_opt("tax_rates", req.tax_rates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27347,7 +27347,7 @@ pub fn update_subscription_schedule(req: UpdateSubscriptionScheduleRequest) -> S
     w.field_opt("phases", req.phases)
     w.field_opt("proration_behavior", req.proration_behavior)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27392,7 +27392,7 @@ pub fn update_tax_rate(req: UpdateTaxRateRequest) -> TaxRate
     w.field_opt("state", req.state)
     w.field_opt("tax_type", req.tax_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27433,7 +27433,7 @@ pub fn update_tax_registration(req: UpdateTaxRegistrationRequest) -> TaxRegistra
     w.field_opt("expand", req.expand)
     w.field_opt("expires_at", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27487,7 +27487,7 @@ pub fn update_terminal_configuration(req: UpdateTerminalConfigurationRequest) ->
     w.field_opt("verifone_v660p", req.verifone_v660p)
     w.field_opt("wifi", req.wifi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27526,7 +27526,7 @@ pub fn update_terminal_device_asset_version(req: UpdateTerminalDeviceAssetVersio
     w.field_opt("app_review", req.app_review)
     w.field_opt("expand", req.expand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TERMINAL_DEVICE_ASSET_VERSION, to, move call, move about)? {
@@ -27563,7 +27563,7 @@ pub fn update_terminal_device_deploy_group(req: UpdateTerminalDeviceDeployGroupR
     w.field_opt("expand", req.expand)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TERMINAL_DEVICE_DEPLOY_GROUP, to, move call, move about)? {
@@ -27608,7 +27608,7 @@ pub fn update_terminal_location(req: UpdateTerminalLocationRequest) -> UpdateTer
     w.field_opt("metadata", req.metadata)
     w.field_opt("phone", req.phone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27648,7 +27648,7 @@ pub fn update_terminal_reader(req: UpdateTerminalReaderRequest) -> UpdateTermina
     w.field_opt("label", req.label)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27688,7 +27688,7 @@ pub fn update_test_helpers_treasury_outbound_payment(req: UpdateTestHelpersTreas
     w.field_opt("expand", req.expand)
     w.field("tracking_details", req.tracking_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27728,7 +27728,7 @@ pub fn update_test_helpers_treasury_outbound_transfer(req: UpdateTestHelpersTrea
     w.field_opt("expand", req.expand)
     w.field("tracking_details", req.tracking_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27768,7 +27768,7 @@ pub fn update_topup(req: UpdateTopupRequest) -> Topup
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27809,7 +27809,7 @@ pub fn update_transfer(req: UpdateTransferRequest) -> Transfer
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27851,7 +27851,7 @@ pub fn update_transfer_reversal(req: UpdateTransferReversalRequest) -> TransferR
     w.field_opt("expand", req.expand)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27893,7 +27893,7 @@ pub fn update_treasury_financial_account(req: UpdateTreasuryFinancialAccountRequ
     w.field_opt("nickname", req.nickname)
     w.field_opt("platform_restrictions", req.platform_restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -27936,7 +27936,7 @@ pub fn update_webhook_endpoint(req: UpdateWebhookEndpointRequest) -> WebhookEndp
     w.field_opt("metadata", req.metadata)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

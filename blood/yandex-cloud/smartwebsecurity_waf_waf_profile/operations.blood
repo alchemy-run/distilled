@@ -39,7 +39,7 @@ pub fn create_waf_profile(req: CreateWafProfileRequest) -> CreateWafProfileRespo
     w.field_opt("ruleSets", req.rule_sets)
     w.field_opt("matchAllRuleSets", req.match_all_rule_sets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAF_PROFILE, to, move call, move about)? {
@@ -167,7 +167,7 @@ pub fn update_waf_profile(req: UpdateWafProfileRequest) -> UpdateWafProfileRespo
     w.field_opt("ruleSets", req.rule_sets)
     w.field_opt("matchAllRuleSets", req.match_all_rule_sets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WAF_PROFILE, to, move call, move about)? {

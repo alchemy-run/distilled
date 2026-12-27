@@ -52,7 +52,7 @@ pub fn create_authentication_v1_self_subject_review(req: CreateAuthenticationV1S
     w.field_opt("metadata", req.metadata)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_V1_SELF_SUBJECT_REVIEW, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_authentication_v1_token_review(req: CreateAuthenticationV1TokenRev
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_V1_TOKEN_REVIEW, to, move call, move about)? {

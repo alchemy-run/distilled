@@ -74,7 +74,7 @@ pub fn create_patch(req: CreatePatchRequest) -> std.json.Value
     w.field_patch("applicationId", req.application_id)
     w.field_patch("composeId", req.compose_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PATCH, to, move call, move about)? {
@@ -147,7 +147,7 @@ pub fn ensure_patch_repo(req: EnsurePatchRepoRequest) -> std.json.Value
     w.field_str("id", req.id)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENSURE_PATCH_REPO, to, move call, move about)? {
@@ -258,7 +258,7 @@ pub fn mark_patch_file_for_deletion(req: MarkPatchFileForDeletionRequest) -> std
     w.field("type", req.r#type)
     w.field_str("filePath", req.file_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MARK_PATCH_FILE_FOR_DELETION, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn save_file_as_patch(req: SaveFileAsPatchRequest) -> std.json.Value
     w.field_str("content", req.content)
     w.field_opt("patchType", req.patch_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_FILE_AS_PATCH, to, move call, move about)? {
@@ -453,7 +453,7 @@ pub fn update_patch(req: UpdatePatchRequest) -> std.json.Value
     w.field_opt("createdAt", req.created_at)
     w.field_patch("updatedAt", req.updated_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PATCH, to, move call, move about)? {

@@ -2429,7 +2429,7 @@ pub fn boost_status(req: BoostStatusRequest) -> Status
     w.begin_object()
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BOOST_STATUS, to, move call, move about)? {
@@ -3217,7 +3217,7 @@ pub fn edit_status(req: EditStatusRequest) -> Status
     w.field_opt("poll", req.poll)
     w.field_opt("quote_approval_policy", req.quote_approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_STATUS, to, move call, move about)? {
@@ -3254,7 +3254,7 @@ pub fn edit_status_interaction_policies(req: EditStatusInteractionPoliciesReques
     w.begin_object()
     w.field_opt("quote_approval_policy", req.quote_approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_STATUS_INTERACTION_POLICIES, to, move call, move about)? {
@@ -5221,7 +5221,7 @@ pub fn mute_account(req: MuteAccountRequest) -> Relationship
     w.field_opt("notifications", req.notifications)
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTE_ACCOUNT, to, move call, move about)? {
@@ -5421,7 +5421,7 @@ pub fn post_new_status(req: PostNewStatusRequest) -> Status
     w.field_opt("quoted_status_id", req.quoted_status_id)
     w.field_opt("quote_approval_policy", req.quote_approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

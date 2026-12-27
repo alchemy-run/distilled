@@ -58,7 +58,7 @@ pub fn create_payment_quote(req: CreatePaymentQuoteRequest) -> PaymentQuote
     w.field_patch("shipping_address", req.shipping_address)
     w.field_patch("tax_ids", req.tax_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

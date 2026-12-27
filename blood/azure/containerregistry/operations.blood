@@ -75,7 +75,7 @@ pub fn check_registry_name_availability(req: CheckRegistryNameAvailabilityReques
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_REGISTRY_NAME_AVAILABILITY, to, move call, move about)? {
@@ -173,7 +173,7 @@ pub fn create_connected_registry(req: CreateConnectedRegistryRequest) -> CreateC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CONNECTED_REGISTRY, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn create_credential_set(req: CreateCredentialSetRequest) -> CreateCredentia
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CREDENTIAL_SET, to, move call, move about)? {
@@ -274,7 +274,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     w.field("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REGISTRY, to, move call, move about)? {
@@ -325,7 +325,7 @@ pub fn create_replication(req: CreateReplicationRequest) -> CreateReplicationRes
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_TOKEN, to, move call, move about)? {
@@ -518,7 +518,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -1032,7 +1032,7 @@ pub fn generate_registry_credentials(req: GenerateRegistryCredentialsRequest) ->
     w.field_opt("expiry", req.expiry)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_REGISTRY_CREDENTIALS, to, move call, move about)? {
@@ -1609,7 +1609,7 @@ pub fn import_registry_image(req: ImportRegistryImageRequest) -> ImportRegistryI
     w.field_opt("untaggedTargetRepositories", req.untagged_target_repositories)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_REGISTRY_IMAGE, to, move call, move about)? {
@@ -2796,7 +2796,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2836,7 +2836,7 @@ pub fn regenerate_registry_credential(req: RegenerateRegistryCredentialRequest) 
     w.begin_object()
     w.field("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_REGISTRY_CREDENTIAL, to, move call, move about)? {
@@ -3005,7 +3005,7 @@ pub fn update_connected_registry(req: UpdateConnectedRegistryRequest) -> UpdateC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONNECTED_REGISTRY, to, move call, move about)? {
@@ -3055,7 +3055,7 @@ pub fn update_credential_set(req: UpdateCredentialSetRequest) -> UpdateCredentia
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CREDENTIAL_SET, to, move call, move about)? {
@@ -3105,7 +3105,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRY, to, move call, move about)? {
@@ -3337,7 +3337,7 @@ pub fn update_token(req: UpdateTokenRequest) -> UpdateTokenResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOKEN, to, move call, move about)? {
@@ -3387,7 +3387,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

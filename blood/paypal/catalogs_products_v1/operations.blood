@@ -44,7 +44,7 @@ pub fn create_product(req: CreateProductRequest) -> Product
     w.field_opt("image_url", req.image_url)
     w.field_opt("home_url", req.home_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.prefer is .Some(v) {

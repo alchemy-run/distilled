@@ -314,7 +314,7 @@ pub fn channel_create_batch_quick_sign_url(req: ChannelCreateBatchQuickSignUrlRe
     w.field_opt("ExpiredOn", req.expired_on)
     w.field_opt("JumpToDetail", req.jump_to_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -441,7 +441,7 @@ pub fn channel_create_dynamic_flow_approver(req: ChannelCreateDynamicFlowApprove
     w.field("FillDynamicFlowList", req.fill_dynamic_flow_list)
     w.field_opt("Agent", req.agent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -579,7 +579,7 @@ pub fn channel_create_flow_by_files(req: ChannelCreateFlowByFilesRequest) -> Cha
     w.field_opt("OpenDynamicSignFlow", req.open_dynamic_sign_flow)
     w.field_opt("FlowOperateLimit", req.flow_operate_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -619,7 +619,7 @@ pub fn channel_create_flow_group_by_files(req: ChannelCreateFlowGroupByFilesRequ
     w.field_opt("ApproverVerifyType", req.approver_verify_type)
     w.field_opt("FlowGroupOptions", req.flow_group_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -657,7 +657,7 @@ pub fn channel_create_flow_group_by_templates(req: ChannelCreateFlowGroupByTempl
     w.field("FlowInfos", req.flow_infos)
     w.field_str("FlowGroupName", req.flow_group_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -777,7 +777,7 @@ pub fn channel_create_flow_sign_url(req: ChannelCreateFlowSignUrlRequest) -> Cha
     w.field_opt("UrlType", req.url_type)
     w.field_opt("ExpiredOn", req.expired_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -989,7 +989,7 @@ pub fn channel_create_prepare_flow(req: ChannelCreatePrepareFlowRequest) -> Chan
     w.field_opt("FlowOption", req.flow_option)
     w.field_opt("FlowId", req.flow_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1031,7 +1031,7 @@ pub fn channel_create_prepare_flow_group(req: ChannelCreatePrepareFlowGroupReque
     w.field_opt("FlowGroupType", req.flow_group_type)
     w.field_opt("FlowGroupDeadline", req.flow_group_deadline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2614,7 +2614,7 @@ pub fn create_flows_by_templates(req: CreateFlowsByTemplatesRequest) -> CreateFl
     w.field_opt("NeedPreview", req.need_preview)
     w.field_opt("PreviewType", req.preview_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3849,7 +3849,7 @@ pub fn prepare_flows(req: PrepareFlowsRequest) -> PrepareFlowsResponse
     w.field("FlowInfos", req.flow_infos)
     w.field_str("JumpUrl", req.jump_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

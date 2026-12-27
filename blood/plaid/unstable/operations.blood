@@ -34,7 +34,7 @@ pub fn beta_issues_v1_match(req: BetaIssuesV1MatchRequest) -> BetaIssuesV1MatchR
     w.field("identifier_type", req.identifier_type)
     w.field_str("identifier", req.identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BETA_ISSUES_V1_MATCH, to, move call, move about)? {
@@ -82,7 +82,7 @@ pub fn create_beta_partner_customer_v1(req: CreateBetaPartnerCustomerV1Request) 
     w.field_opt("bank_addendum_acceptance", req.bank_addendum_acceptance)
     w.field_opt("questionnaires", req.questionnaires)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BETA_PARTNER_CUSTOMER_V1, to, move call, move about)? {
@@ -119,7 +119,7 @@ pub fn create_transactions_rule(req: CreateTransactionsRuleRequest) -> Transacti
     w.field_str("pfc_detailed_category", req.pfc_detailed_category)
     w.field("rule_details", req.rule_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSACTIONS_RULE, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn enable_beta_partner_customer_v1(req: EnableBetaPartnerCustomerV1Request) 
     w.field_str("end_customer_client_id", req.end_customer_client_id)
     w.field_opt("products", req.products)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_BETA_PARTNER_CUSTOMER_V1, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn list_beta_webhook_events(req: ListBetaWebhookEventsRequest) -> BetaWebhoo
     w.field_opt("item_ids", req.item_ids)
     w.field_opt("delivery_statuses", req.delivery_statuses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_BETA_WEBHOOK_EVENTS, to, move call, move about)? {
@@ -641,7 +641,7 @@ pub fn update_beta_partner_customer_v1(req: UpdateBetaPartnerCustomerV1Request) 
     w.field_opt("bank_addendum_acceptance", req.bank_addendum_acceptance)
     w.field_opt("questionnaires", req.questionnaires)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BETA_PARTNER_CUSTOMER_V1, to, move call, move about)? {

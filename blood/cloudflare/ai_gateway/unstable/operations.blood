@@ -222,7 +222,7 @@ pub fn create_model_alias(req: CreateModelAliasRequest) -> CreateModelAliasRespo
     w.field_str("name", req.name)
     w.field_patch("routing", req.routing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MODEL_ALIAS, to, move call, move about)? {
@@ -265,7 +265,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.field_str("name", req.name)
     w.field("resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -308,7 +308,7 @@ pub fn create_policy_draft(req: CreatePolicyDraftRequest) -> CreatePolicyDraftRe
     w.field_str("name", req.name)
     w.field("resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICY_DRAFT, to, move call, move about)? {
@@ -521,7 +521,7 @@ pub fn edit_policy(req: EditPolicyRequest) -> EditPolicyResponse
     w.field_opt("name", req.name)
     w.field_opt("resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_POLICY, to, move call, move about)? {
@@ -1263,7 +1263,7 @@ pub fn update_model_alias(req: UpdateModelAliasRequest) -> UpdateModelAliasRespo
     w.field_str("name", req.name)
     w.field_patch("routing", req.routing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MODEL_ALIAS, to, move call, move about)? {
@@ -1307,7 +1307,7 @@ pub fn update_policy_draft(req: UpdatePolicyDraftRequest) -> UpdatePolicyDraftRe
     w.field_str("name", req.name)
     w.field("resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POLICY_DRAFT, to, move call, move about)? {

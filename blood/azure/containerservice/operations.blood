@@ -144,7 +144,7 @@ pub fn agent_pools_create_or_update(req: AgentPoolsCreateOrUpdateRequest) -> Age
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AGENT_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -329,7 +329,7 @@ pub fn auto_upgrade_profiles_create_or_update(req: AutoUpgradeProfilesCreateOrUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTO_UPGRADE_PROFILES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -421,7 +421,7 @@ pub fn create_deployment_safeguard(req: CreateDeploymentSafeguardRequest) -> Cre
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT_SAFEGUARD, to, move call, move about)? {
@@ -1241,7 +1241,7 @@ pub fn fleet_managed_namespaces_create_or_update(req: FleetManagedNamespacesCrea
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FLEET_MANAGED_NAMESPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1290,7 +1290,7 @@ pub fn fleets_create_or_update(req: FleetsCreateOrUpdateRequest) -> FleetsCreate
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FLEETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1338,7 +1338,7 @@ pub fn fleet_update_strategies_create_or_update(req: FleetUpdateStrategiesCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FLEET_UPDATE_STRATEGIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4368,7 +4368,7 @@ pub fn maintenance_configurations_create_or_update(req: MaintenanceConfiguration
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MAINTENANCE_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4474,7 +4474,7 @@ pub fn managed_namespaces_create_or_update(req: ManagedNamespacesCreateOrUpdateR
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_NAMESPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4747,7 +4747,7 @@ pub fn snapshots_create_or_update(req: SnapshotsCreateOrUpdateRequest) -> Snapsh
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SNAPSHOTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5022,7 +5022,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> UpdateFleetResponse
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLEET, to, move call, move about)? {
@@ -5072,7 +5072,7 @@ pub fn update_fleet_managed_namespace(req: UpdateFleetManagedNamespaceRequest) -
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLEET_MANAGED_NAMESPACE, to, move call, move about)? {
@@ -5170,7 +5170,7 @@ pub fn update_gate(req: UpdateGateRequest) -> UpdateGateResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GATE, to, move call, move about)? {
@@ -5300,7 +5300,7 @@ pub fn update_private_endpoint_connection(req: UpdatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -5348,7 +5348,7 @@ pub fn update_runs_create_or_update(req: UpdateRunsCreateOrUpdateRequest) -> Upd
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RUNS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5398,7 +5398,7 @@ pub fn update_runs_skip(req: UpdateRunsSkipRequest) -> UpdateRunsSkipResponse
     w.begin_object()
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RUNS_SKIP, to, move call, move about)? {

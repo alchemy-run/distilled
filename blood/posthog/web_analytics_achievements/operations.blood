@@ -172,7 +172,7 @@ pub fn web_analytics_achievements_record_interaction(req: WebAnalyticsAchievemen
     w.begin_object()
     w.field("interaction_kind", req.interaction_kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WEB_ANALYTICS_ACHIEVEMENTS_RECORD_INTERACTION, to, move call, move about)? {

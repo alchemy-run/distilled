@@ -140,7 +140,7 @@ pub fn batch_process_media(req: BatchProcessMediaRequest) -> BatchProcessMediaRe
     w.field_opt("SkipMateData", req.skip_mate_data)
     w.field_opt("TaskMode", req.task_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -765,7 +765,7 @@ pub fn create_ai_recognition_template(req: CreateAIRecognitionTemplateRequest) -
     w.field_opt("AsrWordsConfigure", req.asr_words_configure)
     w.field_opt("TranslateConfigure", req.translate_configure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -808,7 +808,7 @@ pub fn create_animated_graphics_template(req: CreateAnimatedGraphicsTemplateRequ
     w.field_opt("Name", req.name)
     w.field_opt("Comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1420,7 +1420,7 @@ pub fn create_smart_erase_template(req: CreateSmartEraseTemplateRequest) -> Crea
     w.field_opt("EraseWatermarkConfig", req.erase_watermark_config)
     w.field_opt("ErasePrivacyConfig", req.erase_privacy_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1468,7 +1468,7 @@ pub fn create_smart_subtitle_template(req: CreateSmartSubtitleTemplateRequest) -
     w.field_opt("SpeakerMode", req.speaker_mode)
     w.field_opt("SpeakerLabel", req.speaker_label)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1939,7 +1939,7 @@ pub fn create_subtitle_embed_template(req: CreateSubtitleEmbedTemplateRequest) -
     w.field_opt("Comment", req.comment)
     w.field_opt("SubtitleEmbedConfig", req.subtitle_embed_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2141,7 +2141,7 @@ pub fn create_watermark_template(req: CreateWatermarkTemplateRequest) -> CreateW
     w.field_opt("TextTemplate", req.text_template)
     w.field_opt("SvgTemplate", req.svg_template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -6689,7 +6689,7 @@ pub fn edit_media(req: EditMediaRequest) -> EditMediaResponse
     w.field_opt("SessionContext", req.session_context)
     w.field_opt("ResourceId", req.resource_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7043,7 +7043,7 @@ pub fn modify_ai_recognition_template(req: ModifyAIRecognitionTemplateRequest) -
     w.field_opt("AsrWordsConfigure", req.asr_words_configure)
     w.field_opt("TranslateConfigure", req.translate_configure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7087,7 +7087,7 @@ pub fn modify_animated_graphics_template(req: ModifyAnimatedGraphicsTemplateRequ
     w.field_opt("Quality", req.quality)
     w.field_opt("Comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7585,7 +7585,7 @@ pub fn modify_smart_erase_template(req: ModifySmartEraseTemplateRequest) -> Modi
     w.field_opt("EraseWatermarkConfig", req.erase_watermark_config)
     w.field_opt("ErasePrivacyConfig", req.erase_privacy_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7634,7 +7634,7 @@ pub fn modify_smart_subtitle_template(req: ModifySmartSubtitleTemplateRequest) -
     w.field_opt("SpeakerMode", req.speaker_mode)
     w.field_opt("SpeakerLabel", req.speaker_label)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8109,7 +8109,7 @@ pub fn modify_subtitle_embed_template(req: ModifySubtitleEmbedTemplateRequest) -
     w.field_opt("Comment", req.comment)
     w.field_opt("SubtitleEmbedConfig", req.subtitle_embed_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8154,7 +8154,7 @@ pub fn modify_transcode_template(req: ModifyTranscodeTemplateRequest) -> ModifyT
     w.field_opt("TEHDConfig", req.tehd_config)
     w.field_opt("EnhanceConfig", req.enhance_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8198,7 +8198,7 @@ pub fn modify_watermark_template(req: ModifyWatermarkTemplateRequest) -> ModifyW
     w.field_opt("TextTemplate", req.text_template)
     w.field_opt("SvgTemplate", req.svg_template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

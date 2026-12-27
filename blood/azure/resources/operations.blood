@@ -44,7 +44,7 @@ pub fn application_definitions_create_or_update(req: ApplicationDefinitionsCreat
     w.field_opt("sku", req.sku)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATION_DEFINITIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -90,7 +90,7 @@ pub fn applications_create_or_update(req: ApplicationsCreateOrUpdateRequest) -> 
     w.field_str("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -132,7 +132,7 @@ pub fn applications_create_or_update_by_id(req: ApplicationsCreateOrUpdateByIdRe
     w.field_str("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATIONS_CREATE_OR_UPDATE_BY_ID, to, move call, move about)? {
@@ -2191,7 +2191,7 @@ pub fn deployments_create_or_update_at_management_group_scope(req: DeploymentsCr
     w.field("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEPLOYMENTS_CREATE_OR_UPDATE_AT_MANAGEMENT_GROUP_SCOPE, to, move call, move about)? {
@@ -2335,7 +2335,7 @@ pub fn deployments_create_or_update_at_tenant_scope(req: DeploymentsCreateOrUpda
     w.field("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEPLOYMENTS_CREATE_OR_UPDATE_AT_TENANT_SCOPE, to, move call, move about)? {
@@ -2793,7 +2793,7 @@ pub fn deployments_what_if(req: DeploymentsWhatIfRequest) -> WhatIfOperationResu
     w.field_opt("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOYMENTS_WHAT_IF, to, move call, move about)? {
@@ -2841,7 +2841,7 @@ pub fn deployments_what_if_at_management_group_scope(req: DeploymentsWhatIfAtMan
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOYMENTS_WHAT_IF_AT_MANAGEMENT_GROUP_SCOPE, to, move call, move about)? {
@@ -2889,7 +2889,7 @@ pub fn deployments_what_if_at_subscription_scope(req: DeploymentsWhatIfAtSubscri
     w.field_opt("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOYMENTS_WHAT_IF_AT_SUBSCRIPTION_SCOPE, to, move call, move about)? {
@@ -2935,7 +2935,7 @@ pub fn deployments_what_if_at_tenant_scope(req: DeploymentsWhatIfAtTenantScopeRe
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOYMENTS_WHAT_IF_AT_TENANT_SCOPE, to, move call, move about)? {
@@ -3241,7 +3241,7 @@ pub fn export_resource_group_template(req: ExportResourceGroupTemplateRequest) -
     w.field_opt("options", req.options)
     w.field_opt("outputFormat", req.output_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_RESOURCE_GROUP_TEMPLATE, to, move call, move about)? {
@@ -10273,7 +10273,7 @@ pub fn management_locks_create_or_update_at_resource_group_level(req: Management
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGEMENT_LOCKS_CREATE_OR_UPDATE_AT_RESOURCE_GROUP_LEVEL, to, move call, move about)? {
@@ -10329,7 +10329,7 @@ pub fn management_locks_create_or_update_at_resource_level(req: ManagementLocksC
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGEMENT_LOCKS_CREATE_OR_UPDATE_AT_RESOURCE_LEVEL, to, move call, move about)? {
@@ -10369,7 +10369,7 @@ pub fn management_locks_create_or_update_at_subscription_level(req: ManagementLo
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGEMENT_LOCKS_CREATE_OR_UPDATE_AT_SUBSCRIPTION_LEVEL, to, move call, move about)? {
@@ -10406,7 +10406,7 @@ pub fn management_locks_create_or_update_by_scope(req: ManagementLocksCreateOrUp
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGEMENT_LOCKS_CREATE_OR_UPDATE_BY_SCOPE, to, move call, move about)? {
@@ -10806,7 +10806,7 @@ pub fn policy_tokens_acquire(req: PolicyTokensAcquireRequest) -> PolicyTokenResp
     w.field("operation", req.operation)
     w.field_opt("changeReference", req.change_reference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POLICY_TOKENS_ACQUIRE, to, move call, move about)? {
@@ -10844,7 +10844,7 @@ pub fn policy_tokens_acquire_at_management_group(req: PolicyTokensAcquireAtManag
     w.field("operation", req.operation)
     w.field_opt("changeReference", req.change_reference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POLICY_TOKENS_ACQUIRE_AT_MANAGEMENT_GROUP, to, move call, move about)? {
@@ -10884,7 +10884,7 @@ pub fn policy_tokens_acquire_at_resource_group(req: PolicyTokensAcquireAtResourc
     w.field("operation", req.operation)
     w.field_opt("changeReference", req.change_reference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POLICY_TOKENS_ACQUIRE_AT_RESOURCE_GROUP, to, move call, move about)? {
@@ -10951,7 +10951,7 @@ pub fn put_data_boundary(req: PutDataBoundaryRequest) -> PutDataBoundaryResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DATA_BOUNDARY, to, move call, move about)? {
@@ -10988,7 +10988,7 @@ pub fn put_private_link_association(req: PutPrivateLinkAssociationRequest) -> Pr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_LINK_ASSOCIATION, to, move call, move about)? {
@@ -11451,7 +11451,7 @@ pub fn subscription_feature_registrations_create_or_update(req: SubscriptionFeat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SUBSCRIPTION_FEATURE_REGISTRATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -11607,7 +11607,7 @@ pub fn template_specs_create_or_update(req: TemplateSpecsCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TEMPLATE_SPECS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -11650,7 +11650,7 @@ pub fn template_spec_versions_create_or_update(req: TemplateSpecVersionsCreateOr
     w.field("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TEMPLATE_SPEC_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -11763,7 +11763,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -11806,7 +11806,7 @@ pub fn update_application_by_id(req: UpdateApplicationByIdRequest) -> UpdateAppl
     w.field_str("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_BY_ID, to, move call, move about)? {
@@ -12134,7 +12134,7 @@ pub fn update_tag_at_scope(req: UpdateTagAtScopeRequest) -> UpdateTagAtScopeResp
     w.field_opt("operation", req.operation)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TAG_AT_SCOPE, to, move call, move about)? {
@@ -12315,7 +12315,7 @@ pub fn validate_deployment_at_management_group_scope(req: ValidateDeploymentAtMa
     w.field("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DEPLOYMENT_AT_MANAGEMENT_GROUP_SCOPE, to, move call, move about)? {
@@ -12462,7 +12462,7 @@ pub fn validate_deployment_at_tenant_scope(req: ValidateDeploymentAtTenantScopeR
     w.field("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DEPLOYMENT_AT_TENANT_SCOPE, to, move call, move about)? {
@@ -12647,7 +12647,7 @@ pub fn validate_resource_validator_resources(req: ValidateResourceValidatorResou
     w.field_opt("validationType", req.validation_type)
     w.field_opt("performPreflightWithoutRbacWriteCheck", req.perform_preflight_without_rbac_write_check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RESOURCE_VALIDATOR_RESOURCES, to, move call, move about)? {

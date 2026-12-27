@@ -118,7 +118,7 @@ pub fn update_online_distribution_sms_configuration(req: UpdateOnlineDistributio
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ONLINE_DISTRIBUTION_SMS_CONFIGURATION, to, move call, move about)? {

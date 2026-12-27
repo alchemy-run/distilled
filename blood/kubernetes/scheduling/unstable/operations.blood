@@ -52,7 +52,7 @@ pub fn create_scheduling_v1alpha3_namespaced_composite_pod_group(req: CreateSche
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1ALPHA3_NAMESPACED_COMPOSITE_POD_GROUP, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn create_scheduling_v1alpha3_namespaced_pod_group(req: CreateSchedulingV1al
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1ALPHA3_NAMESPACED_POD_GROUP, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn create_scheduling_v1alpha3_namespaced_workload(req: CreateSchedulingV1alp
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1ALPHA3_NAMESPACED_WORKLOAD, to, move call, move about)? {
@@ -204,7 +204,7 @@ pub fn create_scheduling_v1beta1_namespaced_composite_pod_group(req: CreateSched
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1BETA1_NAMESPACED_COMPOSITE_POD_GROUP, to, move call, move about)? {
@@ -255,7 +255,7 @@ pub fn create_scheduling_v1beta1_namespaced_pod_group(req: CreateSchedulingV1bet
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1BETA1_NAMESPACED_POD_GROUP, to, move call, move about)? {
@@ -305,7 +305,7 @@ pub fn create_scheduling_v1beta1_namespaced_workload(req: CreateSchedulingV1beta
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1BETA1_NAMESPACED_WORKLOAD, to, move call, move about)? {
@@ -1996,7 +1996,7 @@ pub fn patch_scheduling_v1alpha3_namespaced_composite_pod_group(req: PatchSchedu
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2057,7 +2057,7 @@ pub fn patch_scheduling_v1alpha3_namespaced_composite_pod_group_status(req: Patc
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2117,7 +2117,7 @@ pub fn patch_scheduling_v1alpha3_namespaced_pod_group(req: PatchSchedulingV1alph
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2178,7 +2178,7 @@ pub fn patch_scheduling_v1alpha3_namespaced_pod_group_status(req: PatchSchedulin
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2237,7 +2237,7 @@ pub fn patch_scheduling_v1alpha3_namespaced_workload(req: PatchSchedulingV1alpha
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2297,7 +2297,7 @@ pub fn patch_scheduling_v1beta1_namespaced_composite_pod_group(req: PatchSchedul
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2358,7 +2358,7 @@ pub fn patch_scheduling_v1beta1_namespaced_composite_pod_group_status(req: Patch
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2418,7 +2418,7 @@ pub fn patch_scheduling_v1beta1_namespaced_pod_group(req: PatchSchedulingV1beta1
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2479,7 +2479,7 @@ pub fn patch_scheduling_v1beta1_namespaced_pod_group_status(req: PatchScheduling
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2538,7 +2538,7 @@ pub fn patch_scheduling_v1beta1_namespaced_workload(req: PatchSchedulingV1beta1N
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2929,7 +2929,7 @@ pub fn replace_scheduling_v1alpha3_namespaced_composite_pod_group(req: ReplaceSc
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1ALPHA3_NAMESPACED_COMPOSITE_POD_GROUP, to, move call, move about)? {
@@ -2982,7 +2982,7 @@ pub fn replace_scheduling_v1alpha3_namespaced_composite_pod_group_status(req: Re
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1ALPHA3_NAMESPACED_COMPOSITE_POD_GROUP_STATUS, to, move call, move about)? {
@@ -3034,7 +3034,7 @@ pub fn replace_scheduling_v1alpha3_namespaced_pod_group(req: ReplaceSchedulingV1
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1ALPHA3_NAMESPACED_POD_GROUP, to, move call, move about)? {
@@ -3087,7 +3087,7 @@ pub fn replace_scheduling_v1alpha3_namespaced_pod_group_status(req: ReplaceSched
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1ALPHA3_NAMESPACED_POD_GROUP_STATUS, to, move call, move about)? {
@@ -3138,7 +3138,7 @@ pub fn replace_scheduling_v1alpha3_namespaced_workload(req: ReplaceSchedulingV1a
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1ALPHA3_NAMESPACED_WORKLOAD, to, move call, move about)? {
@@ -3190,7 +3190,7 @@ pub fn replace_scheduling_v1beta1_namespaced_composite_pod_group(req: ReplaceSch
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1BETA1_NAMESPACED_COMPOSITE_POD_GROUP, to, move call, move about)? {
@@ -3243,7 +3243,7 @@ pub fn replace_scheduling_v1beta1_namespaced_composite_pod_group_status(req: Rep
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1BETA1_NAMESPACED_COMPOSITE_POD_GROUP_STATUS, to, move call, move about)? {
@@ -3295,7 +3295,7 @@ pub fn replace_scheduling_v1beta1_namespaced_pod_group(req: ReplaceSchedulingV1b
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1BETA1_NAMESPACED_POD_GROUP, to, move call, move about)? {
@@ -3348,7 +3348,7 @@ pub fn replace_scheduling_v1beta1_namespaced_pod_group_status(req: ReplaceSchedu
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1BETA1_NAMESPACED_POD_GROUP_STATUS, to, move call, move about)? {
@@ -3399,7 +3399,7 @@ pub fn replace_scheduling_v1beta1_namespaced_workload(req: ReplaceSchedulingV1be
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1BETA1_NAMESPACED_WORKLOAD, to, move call, move about)? {

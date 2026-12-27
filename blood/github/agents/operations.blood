@@ -122,7 +122,7 @@ pub fn create_org_variable(req: CreateOrgVariableRequest) -> std.json.Value
     w.field("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_VARIABLE, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn create_or_update_org_secret(req: CreateOrUpdateOrgSecretRequest) -> std.j
     w.field("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_ORG_SECRET, to, move call, move about)? {
@@ -1463,7 +1463,7 @@ pub fn update_org_variable(req: UpdateOrgVariableRequest) -> ()
     w.field_opt("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_VARIABLE, to, move call, move about)? {

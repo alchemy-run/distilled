@@ -51,7 +51,7 @@ pub fn create_batch_synthese(req: CreateBatchSyntheseRequest) -> CreateBatchSynt
     w.field_opt("properties", req.properties)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.operation_id is .Some(v) {

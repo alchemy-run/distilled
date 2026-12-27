@@ -184,7 +184,7 @@ pub fn attach_upload_to_transaction(req: AttachUploadToTransactionRequest) -> Ap
     w.begin_object()
     w.field("attachmentType", req.attachment_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_UPLOAD_TO_TRANSACTION, to, move call, move about)? {
@@ -324,7 +324,7 @@ pub fn bulk_update_books_journal_entries(req: BulkUpdateBooksJournalEntriesReque
     w.begin_object()
     w.field("updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BULK_UPDATE_BOOKS_JOURNAL_ENTRIES, to, move call, move about)? {
@@ -634,7 +634,7 @@ pub fn categorize_books_transactions(req: CategorizeBooksTransactionsRequest) ->
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CATEGORIZE_BOOKS_TRANSACTIONS, to, move call, move about)? {
@@ -753,7 +753,7 @@ pub fn create_books_bill(req: CreateBooksBillRequest) -> BooksAPIBill
     w.field_opt("referenceNumber", req.reference_number)
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKS_BILL, to, move call, move about)? {
@@ -812,7 +812,7 @@ pub fn create_books_categorization_rule(req: CreateBooksCategorizationRuleReques
     w.field("conditions", req.conditions)
     w.field("outputs", req.outputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKS_CATEGORIZATION_RULE, to, move call, move about)? {
@@ -860,7 +860,7 @@ pub fn create_books_close(req: CreateBooksCloseRequest) -> CreateBooksAPICloseRe
     w.begin_object()
     w.field("closeDate", req.close_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKS_CLOSE, to, move call, move about)? {
@@ -936,7 +936,7 @@ pub fn create_books_invoice(req: CreateBooksInvoiceRequest) -> BooksAPIInvoice
     w.field_patch("notes", req.notes)
     w.field_str("referenceNumber", req.reference_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKS_INVOICE, to, move call, move about)? {
@@ -992,7 +992,7 @@ pub fn create_books_ledgers(req: CreateBooksLedgersRequest) -> CreateBooksAPILed
     w.begin_object()
     w.field("ledgers", req.ledgers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKS_LEDGERS, to, move call, move about)? {
@@ -1065,7 +1065,7 @@ pub fn create_books_payment_applications(req: CreateBooksPaymentApplicationsRequ
     w.field_patch("adjustments", req.adjustments)
     w.field("applications", req.applications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKS_PAYMENT_APPLICATIONS, to, move call, move about)? {
@@ -1213,7 +1213,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> ApiV1BudgetIdResponse
     w.field_patch("name", req.name)
     w.field_patch("startDate", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUDGET, to, move call, move about)? {
@@ -1254,7 +1254,7 @@ pub fn create_card(req: CreateCardRequest) -> Card
     w.field("type", req.r#type)
     w.field("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CARD, to, move call, move about)? {
@@ -1333,7 +1333,7 @@ pub fn create_category(req: CreateCategoryRequest) -> CategoryData
     w.field("visibleForOther", req.visible_for_other)
     w.field("visibleForReimbursements", req.visible_for_reimbursements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CATEGORY, to, move call, move about)? {
@@ -1370,7 +1370,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> ApiV1ArCustomerResponseDat
     w.field("email", req.email)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER, to, move call, move about)? {
@@ -1412,7 +1412,7 @@ pub fn create_internal_transfer(req: CreateInternalTransferRequest) -> InternalT
     w.field_patch("note", req.note)
     w.field_str("sourceAccountId", req.source_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTERNAL_TRANSFER, to, move call, move about)? {
@@ -1464,7 +1464,7 @@ pub fn create_invoice(req: CreateInvoiceRequest) -> ApiV1ArInvoiceResponse
     w.field_patch("servicePeriodStartDate", req.service_period_start_date)
     w.field("useRealAccountNumber", req.use_real_account_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVOICE, to, move call, move about)? {
@@ -1502,7 +1502,7 @@ pub fn create_product(req: CreateProductRequest) -> ApiV1ArProductResponseData
     w.field_str("name", req.name)
     w.field("unitPrice", req.unit_price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT, to, move call, move about)? {
@@ -1584,7 +1584,7 @@ pub fn create_recipient(req: CreateRecipientRequest) -> RecipientInfo
     w.field_opt("realTimePaymentRoutingInfo", req.real_time_payment_routing_info)
     w.field_opt("requireApproval", req.require_approval)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RECIPIENT, to, move call, move about)? {
@@ -1628,7 +1628,7 @@ pub fn create_recipient_invite(req: CreateRecipientInviteRequest) -> RecipientIn
     w.field("requireTaxDocument", req.require_tax_document)
     w.field("sendEmail", req.send_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RECIPIENT_INVITE, to, move call, move about)? {
@@ -1669,7 +1669,7 @@ pub fn create_reimbursement(req: CreateReimbursementRequest) -> ApiV1CreateReimb
     w.field_str("merchantName", req.merchant_name)
     w.field_patch("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REIMBURSEMENT, to, move call, move about)? {
@@ -1719,7 +1719,7 @@ pub fn create_spend_request(req: CreateSpendRequestRequest) -> ApiV1CreateSpendR
     w.field_patch("nickname", req.nickname)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPEND_REQUEST, to, move call, move about)? {
@@ -1771,7 +1771,7 @@ pub fn create_transaction(req: CreateTransactionRequest) -> Transaction
     w.field_opt("purpose", req.purpose)
     w.field_str("recipientId", req.recipient_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSACTION, to, move call, move about)? {
@@ -1809,7 +1809,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> ApiWebhookResponse
     w.field_patch("filterPaths", req.filter_paths)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -2371,7 +2371,7 @@ pub fn edit_category(req: EditCategoryRequest) -> CategoryData
     w.field_patch("visibleForOther", req.visible_for_other)
     w.field_patch("visibleForReimbursements", req.visible_for_reimbursements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_CATEGORY, to, move call, move about)? {
@@ -6810,7 +6810,7 @@ pub fn match_books_payroll_payment(req: MatchBooksPayrollPaymentRequest) -> ()
     w.field("applications", req.applications)
     w.field_str("lineEntryId", req.line_entry_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MATCH_BOOKS_PAYROLL_PAYMENT, to, move call, move about)? {
@@ -6890,7 +6890,7 @@ pub fn obtain_access_token(req: ObtainAccessTokenRequest) -> OAuth2TokenResponse
     w.field("refresh_token", req.refresh_token)
     w.field_str("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OBTAIN_ACCESS_TOKEN, to, move call, move about)? {
@@ -6941,7 +6941,7 @@ pub fn request_send_money(req: RequestSendMoneyRequest) -> SendMoneyApprovalRequ
     w.field_opt("purpose", req.purpose)
     w.field_str("recipientId", req.recipient_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_SEND_MONEY, to, move call, move about)? {
@@ -6982,7 +6982,7 @@ pub fn request_transfer_money(req: RequestTransferMoneyRequest) -> TransferMoney
     w.field_patch("note", req.note)
     w.field_str("sourceAccountId", req.source_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_TRANSFER_MONEY, to, move call, move about)? {
@@ -7045,7 +7045,7 @@ pub fn set_books_ledger_opening_balances(req: SetBooksLedgerOpeningBalancesReque
     w.begin_object()
     w.field("openingBalances", req.opening_balances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BOOKS_LEDGER_OPENING_BALANCES, to, move call, move about)? {
@@ -7089,7 +7089,7 @@ pub fn set_transaction_category(req: SetTransactionCategoryRequest) -> SetTransa
     w.begin_object()
     w.field("assignments", req.assignments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_TRANSACTION_CATEGORY, to, move call, move about)? {
@@ -7330,7 +7330,7 @@ pub fn update_books_bill(req: UpdateBooksBillRequest) -> BooksAPIBill
     w.field_patch("referenceNumber", req.reference_number)
     w.field_patch("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOOKS_BILL, to, move call, move about)? {
@@ -7409,7 +7409,7 @@ pub fn update_books_invoice(req: UpdateBooksInvoiceRequest) -> BooksAPIInvoice
     w.field_patch("notes", req.notes)
     w.field_patch("referenceNumber", req.reference_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOOKS_INVOICE, to, move call, move about)? {
@@ -7475,7 +7475,7 @@ pub fn update_books_ledgers(req: UpdateBooksLedgersRequest) -> UpdateBooksAPILed
     w.begin_object()
     w.field("ledgers", req.ledgers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BOOKS_LEDGERS, to, move call, move about)? {
@@ -7631,7 +7631,7 @@ pub fn update_budget(req: UpdateBudgetRequest) -> ApiV1BudgetIdResponse
     w.field_patch("name", req.name)
     w.field_patch("startDate", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BUDGET, to, move call, move about)? {
@@ -7674,7 +7674,7 @@ pub fn update_card(req: UpdateCardRequest) -> Card
     w.field_opt("nickname", req.nickname)
     w.field_patch("spendLimit", req.spend_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CARD, to, move call, move about)? {
@@ -7719,7 +7719,7 @@ pub fn update_customer(req: UpdateCustomerRequest) -> ApiV1ArCustomerResponseDat
     w.field_str("name", req.name)
     w.field("resendOpenInvoices", req.resend_open_invoices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER, to, move call, move about)? {
@@ -7774,7 +7774,7 @@ pub fn update_invoice(req: UpdateInvoiceRequest) -> ApiV1ArInvoiceResponse
     w.field_patch("servicePeriodStartDate", req.service_period_start_date)
     w.field("useRealAccountNumber", req.use_real_account_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INVOICE, to, move call, move about)? {
@@ -7824,7 +7824,7 @@ pub fn update_recipient(req: UpdateRecipientRequest) -> RecipientInfo
     w.field_opt("nickname", req.nickname)
     w.field_opt("realTimePaymentRoutingInfo", req.real_time_payment_routing_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RECIPIENT, to, move call, move about)? {
@@ -7872,7 +7872,7 @@ pub fn update_reimbursement(req: UpdateReimbursementRequest) -> ApiV1CreateReimb
     w.field_str("merchantName", req.merchant_name)
     w.field_patch("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REIMBURSEMENT, to, move call, move about)? {
@@ -7925,7 +7925,7 @@ pub fn update_spend_request(req: UpdateSpendRequestRequest) -> ApiV1SpendRequest
     w.field_patch("expirationDate", req.expiration_date)
     w.field_str("memo", req.memo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SPEND_REQUEST, to, move call, move about)? {
@@ -7971,7 +7971,7 @@ pub fn update_transaction(req: UpdateTransactionRequest) -> Transaction
     w.field_opt("categoryId", req.category_id)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRANSACTION, to, move call, move about)? {
@@ -8018,7 +8018,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> ApiWebhookResponse
     w.field_patch("status", req.status)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -8157,7 +8157,7 @@ pub fn verify_webhook(req: VerifyWebhookRequest) -> ()
     w.begin_object()
     w.field_patch("eventType", req.event_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERIFY_WEBHOOK, to, move call, move about)? {

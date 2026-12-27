@@ -92,7 +92,7 @@ pub fn create_ingestion(req: CreateIngestionRequest) -> CreateIngestionResponse
     w.field_opt("skipExistingItems", req.skip_existing_items)
     w.field_opt("keepOriginalAssets", req.keep_original_assets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INGESTION, to, move call, move about)? {
@@ -305,7 +305,7 @@ pub fn create_stac_collection_render_option(req: CreateStacCollectionRenderOptio
     w.field_opt("legend", req.legend)
     w.field_opt("conditions", req.conditions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STAC_COLLECTION_RENDER_OPTION, to, move call, move about)? {
@@ -11652,7 +11652,7 @@ pub fn replace_stac_collection_partition_type(req: ReplaceStacCollectionPartitio
     w.begin_object()
     w.field_opt("scheme", req.scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_STAC_COLLECTION_PARTITION_TYPE, to, move call, move about)? {
@@ -11699,7 +11699,7 @@ pub fn replace_stac_collection_render_option(req: ReplaceStacCollectionRenderOpt
     w.field_opt("legend", req.legend)
     w.field_opt("conditions", req.conditions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_STAC_COLLECTION_RENDER_OPTION, to, move call, move about)? {
@@ -11958,7 +11958,7 @@ pub fn update_ingestion(req: UpdateIngestionRequest) -> IngestionDefinition
     w.field_opt("skipExistingItems", req.skip_existing_items)
     w.field_opt("keepOriginalAssets", req.keep_original_assets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INGESTION, to, move call, move about)? {

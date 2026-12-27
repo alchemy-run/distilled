@@ -74,7 +74,7 @@ pub fn check_vault_name_availability(req: CheckVaultNameAvailabilityRequest) -> 
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_VAULT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -118,7 +118,7 @@ pub fn create_key_if_not_exist(req: CreateKeyIfNotExistRequest) -> CreateKeyIfNo
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_KEY_IF_NOT_EXIST, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn create_managed_hsm_key_if_not_exist(req: CreateManagedHsmKeyIfNotExistReq
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MANAGED_HSM_KEY_IF_NOT_EXIST, to, move call, move about)? {
@@ -1927,7 +1927,7 @@ pub fn managed_hsms_create_or_update(req: ManagedHsmsCreateOrUpdateRequest) -> M
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_HSMS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2065,7 +2065,7 @@ pub fn put_mhsm_private_endpoint_connection(req: PutMHSMPrivateEndpointConnectio
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_MHSM_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -2115,7 +2115,7 @@ pub fn put_private_endpoint_connection(req: PutPrivateEndpointConnectionRequest)
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -2210,7 +2210,7 @@ pub fn update_managed_hsm(req: UpdateManagedHsmRequest) -> UpdateManagedHsmRespo
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_HSM, to, move call, move about)? {
@@ -2294,7 +2294,7 @@ pub fn update_vault(req: UpdateVaultRequest) -> UpdateVaultResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VAULT, to, move call, move about)? {
@@ -2336,7 +2336,7 @@ pub fn update_vault_access_policy(req: UpdateVaultAccessPolicyRequest) -> VaultA
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VAULT_ACCESS_POLICY, to, move call, move about)? {
@@ -2385,7 +2385,7 @@ pub fn vaults_create_or_update(req: VaultsCreateOrUpdateRequest) -> VaultsCreate
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VAULTS_CREATE_OR_UPDATE, to, move call, move about)? {

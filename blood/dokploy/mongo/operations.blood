@@ -71,7 +71,7 @@ pub fn change_mongo_status(req: ChangeMongoStatusRequest) -> std.json.Value
     w.field_str("mongoId", req.mongo_id)
     w.field("applicationStatus", req.application_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_MONGO_STATUS, to, move call, move about)? {
@@ -452,7 +452,7 @@ pub fn save_mongo_external_port(req: SaveMongoExternalPortRequest) -> std.json.V
     w.field_str("mongoId", req.mongo_id)
     w.field("externalPort", req.external_port)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_MONGO_EXTERNAL_PORT, to, move call, move about)? {
@@ -652,7 +652,7 @@ pub fn update_mongo(req: UpdateMongoRequest) -> std.json.Value
     w.field_patch("networkIds", req.network_ids)
     w.field_opt("detachDokployNetwork", req.detach_dokploy_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MONGO, to, move call, move about)? {

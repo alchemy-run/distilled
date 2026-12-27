@@ -945,7 +945,7 @@ pub fn upsert_connector_project_connection(req: UpsertConnectorProjectConnection
     w.begin_object()
     w.field("environments", req.environments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPSERT_CONNECTOR_PROJECT_CONNECTION, to, move call, move about)? {

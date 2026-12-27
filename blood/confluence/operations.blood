@@ -60,7 +60,7 @@ pub fn add_blog_post_permissions(req: AddBlogPostPermissionsRequest) -> ContentP
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_BLOG_POST_PERMISSIONS, to, move call, move about)? {
@@ -114,7 +114,7 @@ pub fn add_database_permissions(req: AddDatabasePermissionsRequest) -> ContentPe
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DATABASE_PERMISSIONS, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn add_folder_permissions(req: AddFolderPermissionsRequest) -> ContentPermis
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_FOLDER_PERMISSIONS, to, move call, move about)? {
@@ -221,7 +221,7 @@ pub fn add_page_permissions(req: AddPagePermissionsRequest) -> ContentPermission
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PAGE_PERMISSIONS, to, move call, move about)? {
@@ -275,7 +275,7 @@ pub fn add_slide_permissions(req: AddSlidePermissionsRequest) -> ContentPermissi
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SLIDE_PERMISSIONS, to, move call, move about)? {
@@ -329,7 +329,7 @@ pub fn add_whiteboard_permissions(req: AddWhiteboardPermissionsRequest) -> Conte
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_WHITEBOARD_PERMISSIONS, to, move call, move about)? {
@@ -372,7 +372,7 @@ pub fn convert_content_ids_to_content_types(req: ConvertContentIdsToContentTypes
     w.begin_object()
     w.field("contentIds", req.content_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERT_CONTENT_IDS_TO_CONTENT_TYPES, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn create_attachment_property(req: CreateAttachmentPropertyRequest) -> Conte
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTACHMENT_PROPERTY, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn create_blog_post(req: CreateBlogPostRequest) -> CreateBlogPostResponse
     w.field_opt("body", req.body)
     w.field_opt("createdAt", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BLOG_POST, to, move call, move about)? {
@@ -513,7 +513,7 @@ pub fn create_blogpost_property(req: CreateBlogpostPropertyRequest) -> ContentPr
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BLOGPOST_PROPERTY, to, move call, move about)? {
@@ -599,7 +599,7 @@ pub fn create_comment_property(req: CreateCommentPropertyRequest) -> ContentProp
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMENT_PROPERTY, to, move call, move about)? {
@@ -647,7 +647,7 @@ pub fn create_custom_content(req: CreateCustomContentRequest) -> CreateCustomCon
     w.field_str("title", req.title)
     w.field("body", req.body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_CONTENT, to, move call, move about)? {
@@ -693,7 +693,7 @@ pub fn create_custom_content_property(req: CreateCustomContentPropertyRequest) -
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_CONTENT_PROPERTY, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn create_database_property(req: CreateDatabasePropertyRequest) -> ContentPr
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE_PROPERTY, to, move call, move about)? {
@@ -873,7 +873,7 @@ pub fn create_folder_property(req: CreateFolderPropertyRequest) -> ContentProper
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDER_PROPERTY, to, move call, move about)? {
@@ -922,7 +922,7 @@ pub fn create_footer_comment(req: CreateFooterCommentRequest) -> CreateFooterCom
     w.field_opt("customContentId", req.custom_content_id)
     w.field_opt("body", req.body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOOTER_COMMENT, to, move call, move about)? {
@@ -969,7 +969,7 @@ pub fn create_inline_comment(req: CreateInlineCommentRequest) -> CreateInlineCom
     w.field_opt("body", req.body)
     w.field_opt("inlineCommentProperties", req.inline_comment_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INLINE_COMMENT, to, move call, move about)? {
@@ -1026,7 +1026,7 @@ pub fn create_page(req: CreatePageRequest) -> CreatePageResponse
     w.field_opt("body", req.body)
     w.field_opt("subtype", req.subtype)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAGE, to, move call, move about)? {
@@ -1072,7 +1072,7 @@ pub fn create_page_property(req: CreatePagePropertyRequest) -> ContentProperty
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAGE_PROPERTY, to, move call, move about)? {
@@ -1160,7 +1160,7 @@ pub fn create_smart_link_property(req: CreateSmartLinkPropertyRequest) -> Conten
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMART_LINK_PROPERTY, to, move call, move about)? {
@@ -1207,7 +1207,7 @@ pub fn create_space(req: CreateSpaceRequest) -> CreateSpaceResponse
     w.field_opt("createPrivateSpace", req.create_private_space)
     w.field_opt("templateKey", req.template_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACE, to, move call, move about)? {
@@ -1253,7 +1253,7 @@ pub fn create_space_property(req: CreateSpacePropertyRequest) -> SpaceProperty
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACE_PROPERTY, to, move call, move about)? {
@@ -1345,7 +1345,7 @@ pub fn create_whiteboard(req: CreateWhiteboardRequest) -> CreateWhiteboardRespon
     w.field_opt("templateKey", req.template_key)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHITEBOARD, to, move call, move about)? {
@@ -1391,7 +1391,7 @@ pub fn create_whiteboard_property(req: CreateWhiteboardPropertyRequest) -> Conte
     w.field_opt("key", req.key)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHITEBOARD_PROPERTY, to, move call, move about)? {
@@ -12273,7 +12273,7 @@ pub fn post_blog_post_classification_level(req: PostBlogPostClassificationLevelR
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_BLOG_POST_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12321,7 +12321,7 @@ pub fn post_database_classification_level(req: PostDatabaseClassificationLevelRe
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_DATABASE_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12369,7 +12369,7 @@ pub fn post_page_classification_level(req: PostPageClassificationLevelRequest) -
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_PAGE_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12517,7 +12517,7 @@ pub fn post_whiteboard_classification_level(req: PostWhiteboardClassificationLev
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_WHITEBOARD_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12564,7 +12564,7 @@ pub fn put_blog_post_classification_level(req: PutBlogPostClassificationLevelReq
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BLOG_POST_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12611,7 +12611,7 @@ pub fn put_database_classification_level(req: PutDatabaseClassificationLevelRequ
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DATABASE_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12658,7 +12658,7 @@ pub fn put_page_classification_level(req: PutPageClassificationLevelRequest) -> 
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PAGE_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12751,7 +12751,7 @@ pub fn put_whiteboard_classification_level(req: PutWhiteboardClassificationLevel
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_WHITEBOARD_CLASSIFICATION_LEVEL, to, move call, move about)? {
@@ -12834,7 +12834,7 @@ pub fn set_blog_post_permissions(req: SetBlogPostPermissionsRequest) -> ContentP
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BLOG_POST_PERMISSIONS, to, move call, move about)? {
@@ -12882,7 +12882,7 @@ pub fn set_blog_post_restriction_state(req: SetBlogPostRestrictionStateRequest) 
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BLOG_POST_RESTRICTION_STATE, to, move call, move about)? {
@@ -12930,7 +12930,7 @@ pub fn set_database_permissions(req: SetDatabasePermissionsRequest) -> ContentPe
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DATABASE_PERMISSIONS, to, move call, move about)? {
@@ -12978,7 +12978,7 @@ pub fn set_database_restriction_state(req: SetDatabaseRestrictionStateRequest) -
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DATABASE_RESTRICTION_STATE, to, move call, move about)? {
@@ -13026,7 +13026,7 @@ pub fn set_folder_permissions(req: SetFolderPermissionsRequest) -> ContentPermis
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_FOLDER_PERMISSIONS, to, move call, move about)? {
@@ -13074,7 +13074,7 @@ pub fn set_folder_restriction_state(req: SetFolderRestrictionStateRequest) -> Re
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_FOLDER_RESTRICTION_STATE, to, move call, move about)? {
@@ -13123,7 +13123,7 @@ pub fn set_page_permissions(req: SetPagePermissionsRequest) -> ContentPermission
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PAGE_PERMISSIONS, to, move call, move about)? {
@@ -13171,7 +13171,7 @@ pub fn set_page_restriction_state(req: SetPageRestrictionStateRequest) -> Restri
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PAGE_RESTRICTION_STATE, to, move call, move about)? {
@@ -13219,7 +13219,7 @@ pub fn set_slide_permissions(req: SetSlidePermissionsRequest) -> ContentPermissi
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SLIDE_PERMISSIONS, to, move call, move about)? {
@@ -13267,7 +13267,7 @@ pub fn set_slide_restriction_state(req: SetSlideRestrictionStateRequest) -> Rest
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SLIDE_RESTRICTION_STATE, to, move call, move about)? {
@@ -13361,7 +13361,7 @@ pub fn set_whiteboard_permissions(req: SetWhiteboardPermissionsRequest) -> Conte
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_WHITEBOARD_PERMISSIONS, to, move call, move about)? {
@@ -13409,7 +13409,7 @@ pub fn set_whiteboard_restriction_state(req: SetWhiteboardRestrictionStateReques
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_WHITEBOARD_RESTRICTION_STATE, to, move call, move about)? {
@@ -13458,7 +13458,7 @@ pub fn update_attachment_property_by_id(req: UpdateAttachmentPropertyByIdRequest
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ATTACHMENT_PROPERTY_BY_ID, to, move call, move about)? {
@@ -13507,7 +13507,7 @@ pub fn update_blog_post(req: UpdateBlogPostRequest) -> UpdateBlogPostResponse
     w.field("version", req.version)
     w.field_opt("createdAt", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BLOG_POST, to, move call, move about)? {
@@ -13556,7 +13556,7 @@ pub fn update_blogpost_property_by_id(req: UpdateBlogpostPropertyByIdRequest) ->
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BLOGPOST_PROPERTY_BY_ID, to, move call, move about)? {
@@ -13605,7 +13605,7 @@ pub fn update_comment_property_by_id(req: UpdateCommentPropertyByIdRequest) -> C
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMMENT_PROPERTY_BY_ID, to, move call, move about)? {
@@ -13661,7 +13661,7 @@ pub fn update_custom_content(req: UpdateCustomContentRequest) -> UpdateCustomCon
     w.field("body", req.body)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_CONTENT, to, move call, move about)? {
@@ -13710,7 +13710,7 @@ pub fn update_custom_content_property_by_id(req: UpdateCustomContentPropertyById
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_CONTENT_PROPERTY_BY_ID, to, move call, move about)? {
@@ -13759,7 +13759,7 @@ pub fn update_database_property_by_id(req: UpdateDatabasePropertyByIdRequest) ->
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATABASE_PROPERTY_BY_ID, to, move call, move about)? {
@@ -13808,7 +13808,7 @@ pub fn update_folder_property_by_id(req: UpdateFolderPropertyByIdRequest) -> Con
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FOLDER_PROPERTY_BY_ID, to, move call, move about)? {
@@ -13855,7 +13855,7 @@ pub fn update_footer_comment(req: UpdateFooterCommentRequest) -> FooterCommentMo
     w.field_opt("body", req.body)
     w.field_opt("_links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FOOTER_COMMENT, to, move call, move about)? {
@@ -13902,7 +13902,7 @@ pub fn update_inline_comment(req: UpdateInlineCommentRequest) -> UpdateInlineCom
     w.field_opt("body", req.body)
     w.field_opt("resolved", req.resolved)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INLINE_COMMENT, to, move call, move about)? {
@@ -13956,7 +13956,7 @@ pub fn update_page(req: UpdatePageRequest) -> UpdatePageResponse
     w.field("body", req.body)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PAGE, to, move call, move about)? {
@@ -14006,7 +14006,7 @@ pub fn update_page_property_by_id(req: UpdatePagePropertyByIdRequest) -> Content
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PAGE_PROPERTY_BY_ID, to, move call, move about)? {
@@ -14053,7 +14053,7 @@ pub fn update_page_title(req: UpdatePageTitleRequest) -> UpdatePageTitleResponse
     w.field("status", req.status)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PAGE_TITLE, to, move call, move about)? {
@@ -14104,7 +14104,7 @@ pub fn update_smart_link_property_by_id(req: UpdateSmartLinkPropertyByIdRequest)
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SMART_LINK_PROPERTY_BY_ID, to, move call, move about)? {
@@ -14153,7 +14153,7 @@ pub fn update_space_property_by_id(req: UpdateSpacePropertyByIdRequest) -> Space
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SPACE_PROPERTY_BY_ID, to, move call, move about)? {
@@ -14261,7 +14261,7 @@ pub fn update_task(req: UpdateTaskRequest) -> Task
     w.field_opt("dueAt", req.due_at)
     w.field_opt("completedAt", req.completed_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {
@@ -14310,7 +14310,7 @@ pub fn update_whiteboard_property_by_id(req: UpdateWhiteboardPropertyByIdRequest
     w.field_opt("value", req.value)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WHITEBOARD_PROPERTY_BY_ID, to, move call, move about)? {

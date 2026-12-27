@@ -142,7 +142,7 @@ pub fn duplicate_project(req: DuplicateProjectRequest) -> std.json.Value
     w.field_opt("selectedServices", req.selected_services)
     w.field_opt("duplicateInSameProject", req.duplicate_in_same_project)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_PROJECT, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn reassign_project(req: ReassignProjectRequest) -> std.json.Value
     w.field("environmentIds", req.environment_ids)
     w.field("services", req.services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REASSIGN_PROJECT, to, move call, move about)? {

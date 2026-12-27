@@ -411,7 +411,7 @@ pub fn configure_application_secret_manager(req: ConfigureApplicationSecretManag
     w.field_str("integration_token_uuid", req.integration_token_uuid)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CONFIGURE_APPLICATION_SECRET_MANAGER, to, move call, move about)? {
@@ -543,7 +543,7 @@ pub fn create_cloud_token(req: CreateCloudTokenRequest) -> CreateCloudTokenRespo
     w.field("token", req.token)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_TOKEN, to, move call, move about)? {
@@ -605,7 +605,7 @@ pub fn create_database_backup(req: CreateDatabaseBackupRequest) -> CreateDatabas
     w.field_opt("timeout", req.timeout)
     w.field_opt("missing_backup_notification_days", req.missing_backup_notification_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE_BACKUP, to, move call, move about)? {
@@ -1345,7 +1345,7 @@ pub fn create_dockerfile_application(req: CreateDockerfileApplicationRequest) ->
     w.field_opt("is_container_label_escape_enabled", req.is_container_label_escape_enabled)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOCKERFILE_APPLICATION, to, move call, move about)? {
@@ -1478,7 +1478,7 @@ pub fn create_dockerimage_application(req: CreateDockerimageApplicationRequest) 
     w.field_opt("is_container_label_escape_enabled", req.is_container_label_escape_enabled)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOCKERIMAGE_APPLICATION, to, move call, move about)? {
@@ -1971,7 +1971,7 @@ pub fn create_preview_deployment_by_application_uuid(req: CreatePreviewDeploymen
     w.field_opt("force", req.force)
     w.field_opt("instant_deploy", req.instant_deploy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PREVIEW_DEPLOYMENT_BY_APPLICATION_UUID, to, move call, move about)? {
@@ -2128,7 +2128,7 @@ pub fn create_private_deploy_key_application(req: CreatePrivateDeployKeyApplicat
     w.field_opt("tags", req.tags)
     w.field_opt("is_preserve_repository_enabled", req.is_preserve_repository_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIVATE_DEPLOY_KEY_APPLICATION, to, move call, move about)? {
@@ -2284,7 +2284,7 @@ pub fn create_private_gitea_app_application(req: CreatePrivateGiteaAppApplicatio
     w.field_opt("tags", req.tags)
     w.field_opt("is_preserve_repository_enabled", req.is_preserve_repository_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIVATE_GITEA_APP_APPLICATION, to, move call, move about)? {
@@ -2440,7 +2440,7 @@ pub fn create_private_github_app_application(req: CreatePrivateGithubAppApplicat
     w.field_opt("tags", req.tags)
     w.field_opt("is_preserve_repository_enabled", req.is_preserve_repository_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIVATE_GITHUB_APP_APPLICATION, to, move call, move about)? {
@@ -2725,7 +2725,7 @@ pub fn create_public_application(req: CreatePublicApplicationRequest) -> CreateP
     w.field_opt("tags", req.tags)
     w.field_opt("is_preserve_repository_enabled", req.is_preserve_repository_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PUBLIC_APPLICATION, to, move call, move about)? {
@@ -2774,7 +2774,7 @@ pub fn create_s3_storage(req: CreateS3StorageRequest) -> CreateS3StorageResponse
     w.field_patch("private_key_uuid", req.private_key_uuid)
     w.field_opt("is_usable", req.is_usable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_S3_STORAGE, to, move call, move about)? {
@@ -2922,7 +2922,7 @@ pub fn create_secret_manager_integration_token(req: CreateSecretManagerIntegrati
     w.field_opt("proxied_dns", req.proxied_dns)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECRET_MANAGER_INTEGRATION_TOKEN, to, move call, move about)? {
@@ -2971,7 +2971,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     w.field_opt("proxy_type", req.proxy_type)
     w.field_opt("ssh_host_key", req.ssh_host_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -3021,7 +3021,7 @@ pub fn create_server_destination(req: CreateServerDestinationRequest) -> Destina
     w.field_str("network", req.network)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER_DESTINATION, to, move call, move about)? {
@@ -3273,7 +3273,7 @@ pub fn create_storage_by_application_uuid(req: CreateStorageByApplicationUuidReq
     w.field_opt("is_directory", req.is_directory)
     w.field_opt("fs_path", req.fs_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_BY_APPLICATION_UUID, to, move call, move about)? {
@@ -3325,7 +3325,7 @@ pub fn create_storage_by_database_uuid(req: CreateStorageByDatabaseUuidRequest) 
     w.field_opt("is_directory", req.is_directory)
     w.field_opt("fs_path", req.fs_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_BY_DATABASE_UUID, to, move call, move about)? {
@@ -3378,7 +3378,7 @@ pub fn create_storage_by_service_uuid(req: CreateStorageByServiceUuidRequest) ->
     w.field_opt("is_directory", req.is_directory)
     w.field_opt("fs_path", req.fs_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_BY_SERVICE_UUID, to, move call, move about)? {
@@ -8217,7 +8217,7 @@ pub fn import_server_transfer_bundle(req: ImportServerTransferBundleRequest) -> 
     w.field_opt("preserve_uuids", req.preserve_uuids)
     w.field_opt("adopt_mode", req.adopt_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_SERVER_TRANSFER_BUNDLE, to, move call, move about)? {
@@ -10601,7 +10601,7 @@ pub fn patch_service_application_by_service_and_app_uuid(req: PatchServiceApplic
     w.field_opt("redirect", req.redirect)
     w.field_patch("max_restart_count", req.max_restart_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SERVICE_APPLICATION_BY_SERVICE_AND_APP_UUID, to, move call, move about)? {
@@ -11672,7 +11672,7 @@ pub fn set_application_storage_backup_schedule(req: SetApplicationStorageBackupS
     w.field_opt("timeout", req.timeout)
     w.field_opt("missing_backup_notification_days", req.missing_backup_notification_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_APPLICATION_STORAGE_BACKUP_SCHEDULE, to, move call, move about)? {
@@ -11737,7 +11737,7 @@ pub fn set_database_storage_backup_schedule(req: SetDatabaseStorageBackupSchedul
     w.field_opt("timeout", req.timeout)
     w.field_opt("missing_backup_notification_days", req.missing_backup_notification_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DATABASE_STORAGE_BACKUP_SCHEDULE, to, move call, move about)? {
@@ -11789,7 +11789,7 @@ pub fn set_secret_manager_source(req: SetSecretManagerSourceRequest) -> ()
     w.field_str("integration_token_uuid", req.integration_token_uuid)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_SECRET_MANAGER_SOURCE, to, move call, move about)? {
@@ -11853,7 +11853,7 @@ pub fn set_service_storage_backup_schedule(req: SetServiceStorageBackupScheduleR
     w.field_opt("timeout", req.timeout)
     w.field_opt("missing_backup_notification_days", req.missing_backup_notification_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SERVICE_STORAGE_BACKUP_SCHEDULE, to, move call, move about)? {
@@ -12375,7 +12375,7 @@ pub fn update_application_by_uuid(req: UpdateApplicationByUuidRequest) -> Update
     w.field_opt("is_container_label_escape_enabled", req.is_container_label_escape_enabled)
     w.field_opt("is_preserve_repository_enabled", req.is_preserve_repository_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_BY_UUID, to, move call, move about)? {
@@ -12729,7 +12729,7 @@ pub fn update_database_backup(req: UpdateDatabaseBackupRequest) -> ()
     w.field_opt("timeout", req.timeout)
     w.field_opt("missing_backup_notification_days", req.missing_backup_notification_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATABASE_BACKUP, to, move call, move about)? {
@@ -13440,7 +13440,7 @@ pub fn update_integration_token_by_uuid(req: UpdateIntegrationTokenByUuidRequest
     w.field_opt("proxied_dns", req.proxied_dns)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEGRATION_TOKEN_BY_UUID, to, move call, move about)? {
@@ -13493,7 +13493,7 @@ pub fn update_preview_domains_by_pull_request_id(req: UpdatePreviewDomainsByPull
     w.field_patch("docker_compose_domains", req.docker_compose_domains)
     w.field_opt("force_domain_override", req.force_domain_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PREVIEW_DOMAINS_BY_PULL_REQUEST_ID, to, move call, move about)? {
@@ -13858,7 +13858,7 @@ pub fn update_server_by_uuid(req: UpdateServerByUuidRequest) -> Server
     w.field_opt("server_timezone", req.server_timezone)
     w.field_opt("backup_compression_cpu_percentage", req.backup_compression_cpu_percentage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_BY_UUID, to, move call, move about)? {
@@ -14013,7 +14013,7 @@ pub fn update_server_image_scanning(req: UpdateServerImageScanningRequest) -> ()
     w.field_opt("image_scan_grype_timeout", req.image_scan_grype_timeout)
     w.field_opt("image_scan_cpus", req.image_scan_cpus)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_IMAGE_SCANNING, to, move call, move about)? {
@@ -14132,7 +14132,7 @@ pub fn update_server_proxy(req: UpdateServerProxyRequest) -> UpdateServerProxyRe
     w.field_patch("traefik_certificate_resolver", req.traefik_certificate_resolver)
     w.field_opt("proxy_type", req.proxy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_PROXY, to, move call, move about)? {
@@ -14195,7 +14195,7 @@ pub fn update_server_sentinel(req: UpdateServerSentinelRequest) -> ()
     w.field_patch("geoip_maxmind_license_key", req.geoip_maxmind_license_key)
     w.field_opt("traffic_ip_mode", req.traffic_ip_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_SENTINEL, to, move call, move about)? {
@@ -14354,7 +14354,7 @@ pub fn update_storage_by_application_uuid(req: UpdateStorageByApplicationUuidReq
     w.field_opt("mount_path", req.mount_path)
     w.field_patch("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_BY_APPLICATION_UUID, to, move call, move about)? {
@@ -14408,7 +14408,7 @@ pub fn update_storage_by_database_uuid(req: UpdateStorageByDatabaseUuidRequest) 
     w.field_opt("mount_path", req.mount_path)
     w.field_patch("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_BY_DATABASE_UUID, to, move call, move about)? {
@@ -14462,7 +14462,7 @@ pub fn update_storage_by_service_uuid(req: UpdateStorageByServiceUuidRequest) ->
     w.field_opt("mount_path", req.mount_path)
     w.field_patch("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_BY_SERVICE_UUID, to, move call, move about)? {

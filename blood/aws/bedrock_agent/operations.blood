@@ -59,7 +59,7 @@ pub fn associate_agent_collaborator(req: AssociateAgentCollaboratorRequest) -> A
     w.field_opt("relayConversationHistory", req.relay_conversation_history)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_AGENT_COLLABORATOR, to, move call, move about)? {
@@ -124,7 +124,7 @@ pub fn associate_agent_knowledge_base(req: AssociateAgentKnowledgeBaseRequest) -
     w.field_str("description", req.description)
     w.field_opt("knowledgeBaseState", req.knowledge_base_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_AGENT_KNOWLEDGE_BASE, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn create_agent_action_group(req: CreateAgentActionGroupRequest) -> CreateAg
     w.field_opt("actionGroupState", req.action_group_state)
     w.field_opt("functionSchema", req.function_schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT_ACTION_GROUP, to, move call, move about)? {
@@ -431,7 +431,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     w.field_opt("serverSideEncryptionConfiguration", req.server_side_encryption_configuration)
     w.field_opt("vectorIngestionConfiguration", req.vector_ingestion_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_SOURCE, to, move call, move about)? {
@@ -562,7 +562,7 @@ pub fn create_flow_alias(req: CreateFlowAliasRequest) -> CreateFlowAliasResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FLOW_ALIAS, to, move call, move about)? {
@@ -716,7 +716,7 @@ pub fn create_knowledge_base(req: CreateKnowledgeBaseRequest) -> CreateKnowledge
     w.field_opt("trustedIdentitySources", req.trusted_identity_sources)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_KNOWLEDGE_BASE, to, move call, move about)? {
@@ -1038,7 +1038,7 @@ pub fn create_vpc_configuration(req: CreateVpcConfigurationRequest) -> CreateVpc
     w.field_opt("name", req.name)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VPC_CONFIGURATION, to, move call, move about)? {
@@ -1578,7 +1578,7 @@ pub fn delete_knowledge_base_documents(req: DeleteKnowledgeBaseDocumentsRequest)
     w.field_str("clientToken", token)
     w.field("documentIdentifiers", req.document_identifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_KNOWLEDGE_BASE_DOCUMENTS, to, move call, move about)? {
@@ -2567,7 +2567,7 @@ pub fn get_knowledge_base_documents(req: GetKnowledgeBaseDocumentsRequest) -> Ge
     w.begin_object()
     w.field("documentIdentifiers", req.document_identifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_KNOWLEDGE_BASE_DOCUMENTS, to, move call, move about)? {
@@ -3769,7 +3769,7 @@ pub fn list_ingestion_jobs(req: ListIngestionJobsRequest) -> ListIngestionJobsRe
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INGESTION_JOBS, to, move call, move about)? {
@@ -4914,7 +4914,7 @@ pub fn update_agent_action_group(req: UpdateAgentActionGroupRequest) -> UpdateAg
     w.field_opt("apiSchema", req.api_schema)
     w.field_opt("functionSchema", req.function_schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_ACTION_GROUP, to, move call, move about)? {
@@ -4978,7 +4978,7 @@ pub fn update_agent_alias(req: UpdateAgentAliasRequest) -> UpdateAgentAliasRespo
     w.field_opt("routingConfiguration", req.routing_configuration)
     w.field_opt("aliasInvocationState", req.alias_invocation_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_ALIAS, to, move call, move about)? {
@@ -5044,7 +5044,7 @@ pub fn update_agent_collaborator(req: UpdateAgentCollaboratorRequest) -> UpdateA
     w.field("collaborationInstruction", req.collaboration_instruction)
     w.field_opt("relayConversationHistory", req.relay_conversation_history)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_COLLABORATOR, to, move call, move about)? {
@@ -5106,7 +5106,7 @@ pub fn update_agent_knowledge_base(req: UpdateAgentKnowledgeBaseRequest) -> Upda
     w.field_opt("description", req.description)
     w.field_opt("knowledgeBaseState", req.knowledge_base_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_KNOWLEDGE_BASE, to, move call, move about)? {
@@ -5170,7 +5170,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     w.field_opt("serverSideEncryptionConfiguration", req.server_side_encryption_configuration)
     w.field_opt("vectorIngestionConfiguration", req.vector_ingestion_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_SOURCE, to, move call, move about)? {
@@ -5303,7 +5303,7 @@ pub fn update_flow_alias(req: UpdateFlowAliasRequest) -> UpdateFlowAliasResponse
     w.field("routingConfiguration", req.routing_configuration)
     w.field_opt("concurrencyConfiguration", req.concurrency_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW_ALIAS, to, move call, move about)? {
@@ -5374,7 +5374,7 @@ pub fn update_knowledge_base(req: UpdateKnowledgeBaseRequest) -> UpdateKnowledge
     w.field_opt("userContextModeForRetrieval", req.user_context_mode_for_retrieval)
     w.field_opt("trustedIdentitySources", req.trusted_identity_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_KNOWLEDGE_BASE, to, move call, move about)? {

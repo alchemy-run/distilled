@@ -42,7 +42,7 @@ pub fn create_endpoint_healthcheck(req: CreateEndpointHealthcheckRequest) -> Cre
     w.field_str("endpoint", req.endpoint)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENDPOINT_HEALTHCHECK, to, move call, move about)? {
@@ -83,7 +83,7 @@ pub fn create_traceroute(req: CreateTracerouteRequest) -> Option<Vec<TargetResul
     w.field_opt("options", req.options)
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACEROUTE, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn update_endpoint_healthcheck(req: UpdateEndpointHealthcheckRequest) -> Upd
     w.field_str("endpoint", req.endpoint)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ENDPOINT_HEALTHCHECK, to, move call, move about)? {

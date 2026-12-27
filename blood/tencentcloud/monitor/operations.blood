@@ -283,7 +283,7 @@ pub fn create_alarm_history_shield(req: CreateAlarmHistoryShieldRequest) -> Crea
     w.field_opt("TimeZone", req.time_zone)
     w.field_opt("SessionId", req.session_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -439,7 +439,7 @@ pub fn create_alarm_shield(req: CreateAlarmShieldRequest) -> CreateAlarmShieldRe
     w.field_opt("ShieldMetricFlag", req.shield_metric_flag)
     w.field_opt("ShieldEventFlag", req.shield_event_flag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -778,7 +778,7 @@ pub fn create_on_call_form(req: CreateOnCallFormRequest) -> CreateOnCallFormResp
     w.field_opt("CoverStaffInfos", req.cover_staff_infos)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -825,7 +825,7 @@ pub fn create_policy_group(req: CreatePolicyGroupRequest) -> CreatePolicyGroupRe
     w.field_opt("BackEndCall", req.back_end_call)
     w.field_opt("IsUnionRule", req.is_union_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5445,7 +5445,7 @@ pub fn modify_alarm_history_shield(req: ModifyAlarmHistoryShieldRequest) -> Modi
     w.field_opt("TimeZone", req.time_zone)
     w.field_opt("SessionId", req.session_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -6998,7 +6998,7 @@ pub fn update_on_call_form(req: UpdateOnCallFormRequest) -> UpdateOnCallFormResp
     w.field_opt("OnCallFormDesc", req.on_call_form_desc)
     w.field_opt("CoverStaffInfos", req.cover_staff_infos)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -34,9 +34,10 @@ pub struct AllowedNodeTypeModificationsMessage {
 
 impl aws.FromXml for AllowedNodeTypeModificationsMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AllowedNodeTypeModificationsMessage {
-            scale_up_modifications: aws.read_list<str>(d, at, "ScaleUpModifications", "member")?,
-            scale_down_modifications: aws.read_list<str>(d, at, "ScaleDownModifications", "member")?,
+            scale_up_modifications: aws.read_list<str>(d, at, mut near, "ScaleUpModifications", "member")?,
+            scale_down_modifications: aws.read_list<str>(d, at, mut near, "ScaleDownModifications", "member")?,
         }
     }
 }
@@ -51,9 +52,10 @@ pub struct Authentication {
 
 impl aws.FromXml for Authentication {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Authentication {
-            r#type: aws.read_opt<AuthenticationType>(d, at, "Type")?,
-            password_count: aws.read_opt<i64>(d, at, "PasswordCount")?,
+            r#type: aws.read_opt<AuthenticationType>(d, at, mut near, "Type")?,
+            password_count: aws.read_opt<i64>(d, at, mut near, "PasswordCount")?,
         }
     }
 }
@@ -105,8 +107,9 @@ pub struct AuthorizeCacheSecurityGroupIngressResult {
 
 impl aws.FromXml for AuthorizeCacheSecurityGroupIngressResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AuthorizeCacheSecurityGroupIngressResult {
-            cache_security_group: aws.read_opt<CacheSecurityGroup>(d, at, "CacheSecurityGroup")?,
+            cache_security_group: aws.read_opt<CacheSecurityGroup>(d, at, mut near, "CacheSecurityGroup")?,
         }
     }
 }
@@ -152,8 +155,9 @@ pub struct AvailabilityZone {
 
 impl aws.FromXml for AvailabilityZone {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AvailabilityZone {
-            name: aws.read_opt<str>(d, at, "Name")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
         }
     }
 }
@@ -360,40 +364,41 @@ pub struct CacheCluster {
 
 impl aws.FromXml for CacheCluster {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheCluster {
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            configuration_endpoint: aws.read_opt<Endpoint>(d, at, "ConfigurationEndpoint")?,
-            client_download_landing_page: aws.read_opt<str>(d, at, "ClientDownloadLandingPage")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            engine_version: aws.read_opt<str>(d, at, "EngineVersion")?,
-            cache_cluster_status: aws.read_opt<str>(d, at, "CacheClusterStatus")?,
-            num_cache_nodes: aws.read_opt<i64>(d, at, "NumCacheNodes")?,
-            preferred_availability_zone: aws.read_opt<str>(d, at, "PreferredAvailabilityZone")?,
-            preferred_outpost_arn: aws.read_opt<str>(d, at, "PreferredOutpostArn")?,
-            cache_cluster_create_time: aws.read_opt<str>(d, at, "CacheClusterCreateTime")?,
-            preferred_maintenance_window: aws.read_opt<str>(d, at, "PreferredMaintenanceWindow")?,
-            pending_modified_values: aws.read_opt<PendingModifiedValues>(d, at, "PendingModifiedValues")?,
-            notification_configuration: aws.read_opt<NotificationConfiguration>(d, at, "NotificationConfiguration")?,
-            cache_security_groups: aws.read_list<CacheSecurityGroupMembership>(d, at, "CacheSecurityGroups", "CacheSecurityGroup")?,
-            cache_parameter_group: aws.read_opt<CacheParameterGroupStatus>(d, at, "CacheParameterGroup")?,
-            cache_subnet_group_name: aws.read_opt<str>(d, at, "CacheSubnetGroupName")?,
-            cache_nodes: aws.read_list<CacheNode>(d, at, "CacheNodes", "CacheNode")?,
-            auto_minor_version_upgrade: aws.read_opt<bool>(d, at, "AutoMinorVersionUpgrade")?,
-            security_groups: aws.read_list<SecurityGroupMembership>(d, at, "SecurityGroups", "member")?,
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            snapshot_retention_limit: aws.read_opt<i64>(d, at, "SnapshotRetentionLimit")?,
-            snapshot_window: aws.read_opt<str>(d, at, "SnapshotWindow")?,
-            auth_token_enabled: aws.read_opt<bool>(d, at, "AuthTokenEnabled")?,
-            auth_token_last_modified_date: aws.read_opt<str>(d, at, "AuthTokenLastModifiedDate")?,
-            transit_encryption_enabled: aws.read_opt<bool>(d, at, "TransitEncryptionEnabled")?,
-            at_rest_encryption_enabled: aws.read_opt<bool>(d, at, "AtRestEncryptionEnabled")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            replication_group_log_delivery_enabled: aws.read_opt<bool>(d, at, "ReplicationGroupLogDeliveryEnabled")?,
-            log_delivery_configurations: aws.read_list<LogDeliveryConfiguration>(d, at, "LogDeliveryConfigurations", "LogDeliveryConfiguration")?,
-            network_type: aws.read_opt<NetworkType>(d, at, "NetworkType")?,
-            ip_discovery: aws.read_opt<IpDiscovery>(d, at, "IpDiscovery")?,
-            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, "TransitEncryptionMode")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            configuration_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "ConfigurationEndpoint")?,
+            client_download_landing_page: aws.read_opt<str>(d, at, mut near, "ClientDownloadLandingPage")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            engine_version: aws.read_opt<str>(d, at, mut near, "EngineVersion")?,
+            cache_cluster_status: aws.read_opt<str>(d, at, mut near, "CacheClusterStatus")?,
+            num_cache_nodes: aws.read_opt<i64>(d, at, mut near, "NumCacheNodes")?,
+            preferred_availability_zone: aws.read_opt<str>(d, at, mut near, "PreferredAvailabilityZone")?,
+            preferred_outpost_arn: aws.read_opt<str>(d, at, mut near, "PreferredOutpostArn")?,
+            cache_cluster_create_time: aws.read_opt<str>(d, at, mut near, "CacheClusterCreateTime")?,
+            preferred_maintenance_window: aws.read_opt<str>(d, at, mut near, "PreferredMaintenanceWindow")?,
+            pending_modified_values: aws.read_opt<PendingModifiedValues>(d, at, mut near, "PendingModifiedValues")?,
+            notification_configuration: aws.read_opt<NotificationConfiguration>(d, at, mut near, "NotificationConfiguration")?,
+            cache_security_groups: aws.read_list<CacheSecurityGroupMembership>(d, at, mut near, "CacheSecurityGroups", "CacheSecurityGroup")?,
+            cache_parameter_group: aws.read_opt<CacheParameterGroupStatus>(d, at, mut near, "CacheParameterGroup")?,
+            cache_subnet_group_name: aws.read_opt<str>(d, at, mut near, "CacheSubnetGroupName")?,
+            cache_nodes: aws.read_list<CacheNode>(d, at, mut near, "CacheNodes", "CacheNode")?,
+            auto_minor_version_upgrade: aws.read_opt<bool>(d, at, mut near, "AutoMinorVersionUpgrade")?,
+            security_groups: aws.read_list<SecurityGroupMembership>(d, at, mut near, "SecurityGroups", "member")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            snapshot_retention_limit: aws.read_opt<i64>(d, at, mut near, "SnapshotRetentionLimit")?,
+            snapshot_window: aws.read_opt<str>(d, at, mut near, "SnapshotWindow")?,
+            auth_token_enabled: aws.read_opt<bool>(d, at, mut near, "AuthTokenEnabled")?,
+            auth_token_last_modified_date: aws.read_opt<str>(d, at, mut near, "AuthTokenLastModifiedDate")?,
+            transit_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "TransitEncryptionEnabled")?,
+            at_rest_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "AtRestEncryptionEnabled")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            replication_group_log_delivery_enabled: aws.read_opt<bool>(d, at, mut near, "ReplicationGroupLogDeliveryEnabled")?,
+            log_delivery_configurations: aws.read_list<LogDeliveryConfiguration>(d, at, mut near, "LogDeliveryConfigurations", "LogDeliveryConfiguration")?,
+            network_type: aws.read_opt<NetworkType>(d, at, mut near, "NetworkType")?,
+            ip_discovery: aws.read_opt<IpDiscovery>(d, at, mut near, "IpDiscovery")?,
+            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, mut near, "TransitEncryptionMode")?,
         }
     }
 }
@@ -409,9 +414,10 @@ pub struct CacheClusterMessage {
 
 impl aws.FromXml for CacheClusterMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheClusterMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            cache_clusters: aws.read_list<CacheCluster>(d, at, "CacheClusters", "CacheCluster")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            cache_clusters: aws.read_list<CacheCluster>(d, at, mut near, "CacheClusters", "CacheCluster")?,
         }
     }
 }
@@ -436,12 +442,13 @@ pub struct CacheEngineVersion {
 
 impl aws.FromXml for CacheEngineVersion {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheEngineVersion {
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            engine_version: aws.read_opt<str>(d, at, "EngineVersion")?,
-            cache_parameter_group_family: aws.read_opt<str>(d, at, "CacheParameterGroupFamily")?,
-            cache_engine_description: aws.read_opt<str>(d, at, "CacheEngineDescription")?,
-            cache_engine_version_description: aws.read_opt<str>(d, at, "CacheEngineVersionDescription")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            engine_version: aws.read_opt<str>(d, at, mut near, "EngineVersion")?,
+            cache_parameter_group_family: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupFamily")?,
+            cache_engine_description: aws.read_opt<str>(d, at, mut near, "CacheEngineDescription")?,
+            cache_engine_version_description: aws.read_opt<str>(d, at, mut near, "CacheEngineVersionDescription")?,
         }
     }
 }
@@ -457,9 +464,10 @@ pub struct CacheEngineVersionMessage {
 
 impl aws.FromXml for CacheEngineVersionMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheEngineVersionMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            cache_engine_versions: aws.read_list<CacheEngineVersion>(d, at, "CacheEngineVersions", "CacheEngineVersion")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            cache_engine_versions: aws.read_list<CacheEngineVersion>(d, at, mut near, "CacheEngineVersions", "CacheEngineVersion")?,
         }
     }
 }
@@ -548,15 +556,16 @@ pub struct CacheNode {
 
 impl aws.FromXml for CacheNode {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheNode {
-            cache_node_id: aws.read_opt<str>(d, at, "CacheNodeId")?,
-            cache_node_status: aws.read_opt<str>(d, at, "CacheNodeStatus")?,
-            cache_node_create_time: aws.read_opt<str>(d, at, "CacheNodeCreateTime")?,
-            endpoint: aws.read_opt<Endpoint>(d, at, "Endpoint")?,
-            parameter_group_status: aws.read_opt<str>(d, at, "ParameterGroupStatus")?,
-            source_cache_node_id: aws.read_opt<str>(d, at, "SourceCacheNodeId")?,
-            customer_availability_zone: aws.read_opt<str>(d, at, "CustomerAvailabilityZone")?,
-            customer_outpost_arn: aws.read_opt<str>(d, at, "CustomerOutpostArn")?,
+            cache_node_id: aws.read_opt<str>(d, at, mut near, "CacheNodeId")?,
+            cache_node_status: aws.read_opt<str>(d, at, mut near, "CacheNodeStatus")?,
+            cache_node_create_time: aws.read_opt<str>(d, at, mut near, "CacheNodeCreateTime")?,
+            endpoint: aws.read_opt<Endpoint>(d, at, mut near, "Endpoint")?,
+            parameter_group_status: aws.read_opt<str>(d, at, mut near, "ParameterGroupStatus")?,
+            source_cache_node_id: aws.read_opt<str>(d, at, mut near, "SourceCacheNodeId")?,
+            customer_availability_zone: aws.read_opt<str>(d, at, mut near, "CustomerAvailabilityZone")?,
+            customer_outpost_arn: aws.read_opt<str>(d, at, mut near, "CustomerOutpostArn")?,
         }
     }
 }
@@ -593,16 +602,17 @@ pub struct CacheNodeTypeSpecificParameter {
 
 impl aws.FromXml for CacheNodeTypeSpecificParameter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheNodeTypeSpecificParameter {
-            parameter_name: aws.read_opt<str>(d, at, "ParameterName")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            source: aws.read_opt<str>(d, at, "Source")?,
-            data_type: aws.read_opt<str>(d, at, "DataType")?,
-            allowed_values: aws.read_opt<str>(d, at, "AllowedValues")?,
-            is_modifiable: aws.read_opt<bool>(d, at, "IsModifiable")?,
-            minimum_engine_version: aws.read_opt<str>(d, at, "MinimumEngineVersion")?,
-            cache_node_type_specific_values: aws.read_list<CacheNodeTypeSpecificValue>(d, at, "CacheNodeTypeSpecificValues", "CacheNodeTypeSpecificValue")?,
-            change_type: aws.read_opt<ChangeType>(d, at, "ChangeType")?,
+            parameter_name: aws.read_opt<str>(d, at, mut near, "ParameterName")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            source: aws.read_opt<str>(d, at, mut near, "Source")?,
+            data_type: aws.read_opt<str>(d, at, mut near, "DataType")?,
+            allowed_values: aws.read_opt<str>(d, at, mut near, "AllowedValues")?,
+            is_modifiable: aws.read_opt<bool>(d, at, mut near, "IsModifiable")?,
+            minimum_engine_version: aws.read_opt<str>(d, at, mut near, "MinimumEngineVersion")?,
+            cache_node_type_specific_values: aws.read_list<CacheNodeTypeSpecificValue>(d, at, mut near, "CacheNodeTypeSpecificValues", "CacheNodeTypeSpecificValue")?,
+            change_type: aws.read_opt<ChangeType>(d, at, mut near, "ChangeType")?,
         }
     }
 }
@@ -617,9 +627,10 @@ pub struct CacheNodeTypeSpecificValue {
 
 impl aws.FromXml for CacheNodeTypeSpecificValue {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheNodeTypeSpecificValue {
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            value: aws.read_opt<str>(d, at, "Value")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            value: aws.read_opt<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -646,15 +657,16 @@ pub struct CacheNodeUpdateStatus {
 
 impl aws.FromXml for CacheNodeUpdateStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheNodeUpdateStatus {
-            cache_node_id: aws.read_opt<str>(d, at, "CacheNodeId")?,
-            node_update_status: aws.read_opt<NodeUpdateStatus>(d, at, "NodeUpdateStatus")?,
-            node_deletion_date: aws.read_opt<str>(d, at, "NodeDeletionDate")?,
-            node_update_start_date: aws.read_opt<str>(d, at, "NodeUpdateStartDate")?,
-            node_update_end_date: aws.read_opt<str>(d, at, "NodeUpdateEndDate")?,
-            node_update_initiated_by: aws.read_opt<NodeUpdateInitiatedBy>(d, at, "NodeUpdateInitiatedBy")?,
-            node_update_initiated_date: aws.read_opt<str>(d, at, "NodeUpdateInitiatedDate")?,
-            node_update_status_modified_date: aws.read_opt<str>(d, at, "NodeUpdateStatusModifiedDate")?,
+            cache_node_id: aws.read_opt<str>(d, at, mut near, "CacheNodeId")?,
+            node_update_status: aws.read_opt<NodeUpdateStatus>(d, at, mut near, "NodeUpdateStatus")?,
+            node_deletion_date: aws.read_opt<str>(d, at, mut near, "NodeDeletionDate")?,
+            node_update_start_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateStartDate")?,
+            node_update_end_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateEndDate")?,
+            node_update_initiated_by: aws.read_opt<NodeUpdateInitiatedBy>(d, at, mut near, "NodeUpdateInitiatedBy")?,
+            node_update_initiated_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateInitiatedDate")?,
+            node_update_status_modified_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateStatusModifiedDate")?,
         }
     }
 }
@@ -679,12 +691,13 @@ pub struct CacheParameterGroup {
 
 impl aws.FromXml for CacheParameterGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheParameterGroup {
-            cache_parameter_group_name: aws.read_opt<str>(d, at, "CacheParameterGroupName")?,
-            cache_parameter_group_family: aws.read_opt<str>(d, at, "CacheParameterGroupFamily")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            is_global: aws.read_opt<bool>(d, at, "IsGlobal")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
+            cache_parameter_group_name: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupName")?,
+            cache_parameter_group_family: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupFamily")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            is_global: aws.read_opt<bool>(d, at, mut near, "IsGlobal")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
         }
     }
 }
@@ -702,10 +715,11 @@ pub struct CacheParameterGroupDetails {
 
 impl aws.FromXml for CacheParameterGroupDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheParameterGroupDetails {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            parameters: aws.read_list<Parameter>(d, at, "Parameters", "Parameter")?,
-            cache_node_type_specific_parameters: aws.read_list<CacheNodeTypeSpecificParameter>(d, at, "CacheNodeTypeSpecificParameters", "CacheNodeTypeSpecificParameter")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            parameters: aws.read_list<Parameter>(d, at, mut near, "Parameters", "Parameter")?,
+            cache_node_type_specific_parameters: aws.read_list<CacheNodeTypeSpecificParameter>(d, at, mut near, "CacheNodeTypeSpecificParameters", "CacheNodeTypeSpecificParameter")?,
         }
     }
 }
@@ -720,8 +734,9 @@ pub struct CacheParameterGroupNameMessage {
 
 impl aws.FromXml for CacheParameterGroupNameMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheParameterGroupNameMessage {
-            cache_parameter_group_name: aws.read_opt<str>(d, at, "CacheParameterGroupName")?,
+            cache_parameter_group_name: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupName")?,
         }
     }
 }
@@ -737,9 +752,10 @@ pub struct CacheParameterGroupsMessage {
 
 impl aws.FromXml for CacheParameterGroupsMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheParameterGroupsMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            cache_parameter_groups: aws.read_list<CacheParameterGroup>(d, at, "CacheParameterGroups", "CacheParameterGroup")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            cache_parameter_groups: aws.read_list<CacheParameterGroup>(d, at, mut near, "CacheParameterGroups", "CacheParameterGroup")?,
         }
     }
 }
@@ -757,10 +773,11 @@ pub struct CacheParameterGroupStatus {
 
 impl aws.FromXml for CacheParameterGroupStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheParameterGroupStatus {
-            cache_parameter_group_name: aws.read_opt<str>(d, at, "CacheParameterGroupName")?,
-            parameter_apply_status: aws.read_opt<str>(d, at, "ParameterApplyStatus")?,
-            cache_node_ids_to_reboot: aws.read_list<str>(d, at, "CacheNodeIdsToReboot", "CacheNodeId")?,
+            cache_parameter_group_name: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupName")?,
+            parameter_apply_status: aws.read_opt<str>(d, at, mut near, "ParameterApplyStatus")?,
+            cache_node_ids_to_reboot: aws.read_list<str>(d, at, mut near, "CacheNodeIdsToReboot", "CacheNodeId")?,
         }
     }
 }
@@ -785,12 +802,13 @@ pub struct CacheSecurityGroup {
 
 impl aws.FromXml for CacheSecurityGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheSecurityGroup {
-            owner_id: aws.read_opt<str>(d, at, "OwnerId")?,
-            cache_security_group_name: aws.read_opt<str>(d, at, "CacheSecurityGroupName")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            ec2_security_groups: aws.read_list<EC2SecurityGroup>(d, at, "EC2SecurityGroups", "EC2SecurityGroup")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
+            owner_id: aws.read_opt<str>(d, at, mut near, "OwnerId")?,
+            cache_security_group_name: aws.read_opt<str>(d, at, mut near, "CacheSecurityGroupName")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            ec2_security_groups: aws.read_list<EC2SecurityGroup>(d, at, mut near, "EC2SecurityGroups", "EC2SecurityGroup")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
         }
     }
 }
@@ -807,9 +825,10 @@ pub struct CacheSecurityGroupMembership {
 
 impl aws.FromXml for CacheSecurityGroupMembership {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheSecurityGroupMembership {
-            cache_security_group_name: aws.read_opt<str>(d, at, "CacheSecurityGroupName")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
+            cache_security_group_name: aws.read_opt<str>(d, at, mut near, "CacheSecurityGroupName")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -825,9 +844,10 @@ pub struct CacheSecurityGroupMessage {
 
 impl aws.FromXml for CacheSecurityGroupMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheSecurityGroupMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            cache_security_groups: aws.read_list<CacheSecurityGroup>(d, at, "CacheSecurityGroups", "CacheSecurityGroup")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            cache_security_groups: aws.read_list<CacheSecurityGroup>(d, at, mut near, "CacheSecurityGroups", "CacheSecurityGroup")?,
         }
     }
 }
@@ -855,13 +875,14 @@ pub struct CacheSubnetGroup {
 
 impl aws.FromXml for CacheSubnetGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheSubnetGroup {
-            cache_subnet_group_name: aws.read_opt<str>(d, at, "CacheSubnetGroupName")?,
-            cache_subnet_group_description: aws.read_opt<str>(d, at, "CacheSubnetGroupDescription")?,
-            vpc_id: aws.read_opt<str>(d, at, "VpcId")?,
-            subnets: aws.read_list<Subnet>(d, at, "Subnets", "Subnet")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            supported_network_types: aws.read_list<NetworkType>(d, at, "SupportedNetworkTypes", "member")?,
+            cache_subnet_group_name: aws.read_opt<str>(d, at, mut near, "CacheSubnetGroupName")?,
+            cache_subnet_group_description: aws.read_opt<str>(d, at, mut near, "CacheSubnetGroupDescription")?,
+            vpc_id: aws.read_opt<str>(d, at, mut near, "VpcId")?,
+            subnets: aws.read_list<Subnet>(d, at, mut near, "Subnets", "Subnet")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            supported_network_types: aws.read_list<NetworkType>(d, at, mut near, "SupportedNetworkTypes", "member")?,
         }
     }
 }
@@ -877,9 +898,10 @@ pub struct CacheSubnetGroupMessage {
 
 impl aws.FromXml for CacheSubnetGroupMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheSubnetGroupMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            cache_subnet_groups: aws.read_list<CacheSubnetGroup>(d, at, "CacheSubnetGroups", "CacheSubnetGroup")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            cache_subnet_groups: aws.read_list<CacheSubnetGroup>(d, at, mut near, "CacheSubnetGroups", "CacheSubnetGroup")?,
         }
     }
 }
@@ -900,9 +922,10 @@ impl aws.Query for CacheUsageLimits {
 
 impl aws.FromXml for CacheUsageLimits {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheUsageLimits {
-            data_storage: aws.read_opt<DataStorage>(d, at, "DataStorage")?,
-            ecpu_per_second: aws.read_opt<ECPUPerSecond>(d, at, "ECPUPerSecond")?,
+            data_storage: aws.read_opt<DataStorage>(d, at, mut near, "DataStorage")?,
+            ecpu_per_second: aws.read_opt<ECPUPerSecond>(d, at, mut near, "ECPUPerSecond")?,
         }
     }
 }
@@ -931,8 +954,9 @@ impl aws.Query for CloudWatchLogsDestinationDetails {
 
 impl aws.FromXml for CloudWatchLogsDestinationDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CloudWatchLogsDestinationDetails {
-            log_group: aws.read_opt<str>(d, at, "LogGroup")?,
+            log_group: aws.read_opt<str>(d, at, mut near, "LogGroup")?,
         }
     }
 }
@@ -969,9 +993,10 @@ pub struct CompleteMigrationResponse {
 
 impl aws.FromXml for CompleteMigrationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CompleteMigrationResponse {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -1049,8 +1074,9 @@ pub struct CopyServerlessCacheSnapshotResponse {
 
 impl aws.FromXml for CopyServerlessCacheSnapshotResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CopyServerlessCacheSnapshotResponse {
-            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, "ServerlessCacheSnapshot")?,
+            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, mut near, "ServerlessCacheSnapshot")?,
         }
     }
 }
@@ -1086,8 +1112,9 @@ pub struct CopySnapshotResult {
 
 impl aws.FromXml for CopySnapshotResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CopySnapshotResult {
-            snapshot: aws.read_opt<Snapshot>(d, at, "Snapshot")?,
+            snapshot: aws.read_opt<Snapshot>(d, at, mut near, "Snapshot")?,
         }
     }
 }
@@ -1304,8 +1331,9 @@ pub struct CreateCacheClusterResult {
 
 impl aws.FromXml for CreateCacheClusterResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateCacheClusterResult {
-            cache_cluster: aws.read_opt<CacheCluster>(d, at, "CacheCluster")?,
+            cache_cluster: aws.read_opt<CacheCluster>(d, at, mut near, "CacheCluster")?,
         }
     }
 }
@@ -1335,8 +1363,9 @@ pub struct CreateCacheParameterGroupResult {
 
 impl aws.FromXml for CreateCacheParameterGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateCacheParameterGroupResult {
-            cache_parameter_group: aws.read_opt<CacheParameterGroup>(d, at, "CacheParameterGroup")?,
+            cache_parameter_group: aws.read_opt<CacheParameterGroup>(d, at, mut near, "CacheParameterGroup")?,
         }
     }
 }
@@ -1360,8 +1389,9 @@ pub struct CreateCacheSecurityGroupResult {
 
 impl aws.FromXml for CreateCacheSecurityGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateCacheSecurityGroupResult {
-            cache_security_group: aws.read_opt<CacheSecurityGroup>(d, at, "CacheSecurityGroup")?,
+            cache_security_group: aws.read_opt<CacheSecurityGroup>(d, at, mut near, "CacheSecurityGroup")?,
         }
     }
 }
@@ -1387,8 +1417,9 @@ pub struct CreateCacheSubnetGroupResult {
 
 impl aws.FromXml for CreateCacheSubnetGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateCacheSubnetGroupResult {
-            cache_subnet_group: aws.read_opt<CacheSubnetGroup>(d, at, "CacheSubnetGroup")?,
+            cache_subnet_group: aws.read_opt<CacheSubnetGroup>(d, at, mut near, "CacheSubnetGroup")?,
         }
     }
 }
@@ -1419,8 +1450,9 @@ pub struct CreateGlobalReplicationGroupResult {
 
 impl aws.FromXml for CreateGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -1716,8 +1748,9 @@ pub struct CreateReplicationGroupResult {
 
 impl aws.FromXml for CreateReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateReplicationGroupResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -1790,8 +1823,9 @@ pub struct CreateServerlessCacheResponse {
 
 impl aws.FromXml for CreateServerlessCacheResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateServerlessCacheResponse {
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -1820,8 +1854,9 @@ pub struct CreateServerlessCacheSnapshotResponse {
 
 impl aws.FromXml for CreateServerlessCacheSnapshotResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateServerlessCacheSnapshotResponse {
-            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, "ServerlessCacheSnapshot")?,
+            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, mut near, "ServerlessCacheSnapshot")?,
         }
     }
 }
@@ -1848,8 +1883,9 @@ pub struct CreateSnapshotResult {
 
 impl aws.FromXml for CreateSnapshotResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateSnapshotResult {
-            snapshot: aws.read_opt<Snapshot>(d, at, "Snapshot")?,
+            snapshot: aws.read_opt<Snapshot>(d, at, mut near, "Snapshot")?,
         }
     }
 }
@@ -1922,10 +1958,11 @@ impl aws.Query for DataStorage {
 
 impl aws.FromXml for DataStorage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DataStorage {
-            maximum: aws.read_opt<i64>(d, at, "Maximum")?,
-            minimum: aws.read_opt<i64>(d, at, "Minimum")?,
-            unit: aws.read_need<DataStorageUnit>(d, at, "Unit")?,
+            maximum: aws.read_opt<i64>(d, at, mut near, "Maximum")?,
+            minimum: aws.read_opt<i64>(d, at, mut near, "Minimum")?,
+            unit: aws.read_need<DataStorageUnit>(d, at, mut near, "Unit")?,
         }
     }
 }
@@ -1978,8 +2015,9 @@ pub struct DecreaseNodeGroupsInGlobalReplicationGroupResult {
 
 impl aws.FromXml for DecreaseNodeGroupsInGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DecreaseNodeGroupsInGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -2015,8 +2053,9 @@ pub struct DecreaseReplicaCountResult {
 
 impl aws.FromXml for DecreaseReplicaCountResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DecreaseReplicaCountResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -2038,8 +2077,9 @@ pub struct DeleteCacheClusterResult {
 
 impl aws.FromXml for DeleteCacheClusterResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteCacheClusterResult {
-            cache_cluster: aws.read_opt<CacheCluster>(d, at, "CacheCluster")?,
+            cache_cluster: aws.read_opt<CacheCluster>(d, at, mut near, "CacheCluster")?,
         }
     }
 }
@@ -2108,8 +2148,9 @@ pub struct DeleteGlobalReplicationGroupResult {
 
 impl aws.FromXml for DeleteGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -2134,8 +2175,9 @@ pub struct DeleteReplicationGroupResult {
 
 impl aws.FromXml for DeleteReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteReplicationGroupResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -2156,8 +2198,9 @@ pub struct DeleteServerlessCacheResponse {
 
 impl aws.FromXml for DeleteServerlessCacheResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteServerlessCacheResponse {
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -2176,8 +2219,9 @@ pub struct DeleteServerlessCacheSnapshotResponse {
 
 impl aws.FromXml for DeleteServerlessCacheSnapshotResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteServerlessCacheSnapshotResponse {
-            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, "ServerlessCacheSnapshot")?,
+            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, mut near, "ServerlessCacheSnapshot")?,
         }
     }
 }
@@ -2194,8 +2238,9 @@ pub struct DeleteSnapshotResult {
 
 impl aws.FromXml for DeleteSnapshotResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteSnapshotResult {
-            snapshot: aws.read_opt<Snapshot>(d, at, "Snapshot")?,
+            snapshot: aws.read_opt<Snapshot>(d, at, mut near, "Snapshot")?,
         }
     }
 }
@@ -2351,8 +2396,9 @@ pub struct DescribeEngineDefaultParametersResult {
 
 impl aws.FromXml for DescribeEngineDefaultParametersResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeEngineDefaultParametersResult {
-            engine_defaults: aws.read_opt<EngineDefaults>(d, at, "EngineDefaults")?,
+            engine_defaults: aws.read_opt<EngineDefaults>(d, at, mut near, "EngineDefaults")?,
         }
     }
 }
@@ -2410,9 +2456,10 @@ pub struct DescribeGlobalReplicationGroupsResult {
 
 impl aws.FromXml for DescribeGlobalReplicationGroupsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeGlobalReplicationGroupsResult {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            global_replication_groups: aws.read_list<GlobalReplicationGroup>(d, at, "GlobalReplicationGroups", "GlobalReplicationGroup")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            global_replication_groups: aws.read_list<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroups", "GlobalReplicationGroup")?,
         }
     }
 }
@@ -2657,9 +2704,10 @@ pub struct DescribeServerlessCacheSnapshotsResponse {
 
 impl aws.FromXml for DescribeServerlessCacheSnapshotsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeServerlessCacheSnapshotsResponse {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            serverless_cache_snapshots: aws.read_list<ServerlessCacheSnapshot>(d, at, "ServerlessCacheSnapshots", "ServerlessCacheSnapshot")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            serverless_cache_snapshots: aws.read_list<ServerlessCacheSnapshot>(d, at, mut near, "ServerlessCacheSnapshots", "ServerlessCacheSnapshot")?,
         }
     }
 }
@@ -2689,9 +2737,10 @@ pub struct DescribeServerlessCachesResponse {
 
 impl aws.FromXml for DescribeServerlessCachesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeServerlessCachesResponse {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            serverless_caches: aws.read_list<ServerlessCache>(d, at, "ServerlessCaches", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            serverless_caches: aws.read_list<ServerlessCache>(d, at, mut near, "ServerlessCaches", "member")?,
         }
     }
 }
@@ -2722,9 +2771,10 @@ pub struct DescribeSnapshotsListMessage {
 
 impl aws.FromXml for DescribeSnapshotsListMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeSnapshotsListMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            snapshots: aws.read_list<Snapshot>(d, at, "Snapshots", "Snapshot")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            snapshots: aws.read_list<Snapshot>(d, at, mut near, "Snapshots", "Snapshot")?,
         }
     }
 }
@@ -2809,9 +2859,10 @@ pub struct DescribeUserGroupsResult {
 
 impl aws.FromXml for DescribeUserGroupsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeUserGroupsResult {
-            user_groups: aws.read_list<UserGroup>(d, at, "UserGroups", "member")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            user_groups: aws.read_list<UserGroup>(d, at, mut near, "UserGroups", "member")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -2844,9 +2895,10 @@ pub struct DescribeUsersResult {
 
 impl aws.FromXml for DescribeUsersResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeUsersResult {
-            users: aws.read_list<User>(d, at, "Users", "member")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            users: aws.read_list<User>(d, at, mut near, "Users", "member")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -2869,9 +2921,10 @@ impl aws.Query for DestinationDetails {
 
 impl aws.FromXml for DestinationDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DestinationDetails {
-            cloud_watch_logs_details: aws.read_opt<CloudWatchLogsDestinationDetails>(d, at, "CloudWatchLogsDetails")?,
-            kinesis_firehose_details: aws.read_opt<KinesisFirehoseDestinationDetails>(d, at, "KinesisFirehoseDetails")?,
+            cloud_watch_logs_details: aws.read_opt<CloudWatchLogsDestinationDetails>(d, at, mut near, "CloudWatchLogsDetails")?,
+            kinesis_firehose_details: aws.read_opt<KinesisFirehoseDestinationDetails>(d, at, mut near, "KinesisFirehoseDetails")?,
         }
     }
 }
@@ -2903,8 +2956,9 @@ pub struct DisassociateGlobalReplicationGroupResult {
 
 impl aws.FromXml for DisassociateGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DisassociateGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -2935,10 +2989,11 @@ pub struct EC2SecurityGroup {
 
 impl aws.FromXml for EC2SecurityGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EC2SecurityGroup {
-            status: aws.read_opt<str>(d, at, "Status")?,
-            ec2_security_group_name: aws.read_opt<str>(d, at, "EC2SecurityGroupName")?,
-            ec2_security_group_owner_id: aws.read_opt<str>(d, at, "EC2SecurityGroupOwnerId")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            ec2_security_group_name: aws.read_opt<str>(d, at, mut near, "EC2SecurityGroupName")?,
+            ec2_security_group_owner_id: aws.read_opt<str>(d, at, mut near, "EC2SecurityGroupOwnerId")?,
         }
     }
 }
@@ -2962,9 +3017,10 @@ impl aws.Query for ECPUPerSecond {
 
 impl aws.FromXml for ECPUPerSecond {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ECPUPerSecond {
-            maximum: aws.read_opt<i64>(d, at, "Maximum")?,
-            minimum: aws.read_opt<i64>(d, at, "Minimum")?,
+            maximum: aws.read_opt<i64>(d, at, mut near, "Maximum")?,
+            minimum: aws.read_opt<i64>(d, at, mut near, "Minimum")?,
         }
     }
 }
@@ -2991,9 +3047,10 @@ pub struct Endpoint {
 
 impl aws.FromXml for Endpoint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Endpoint {
-            address: aws.read_opt<str>(d, at, "Address")?,
-            port: aws.read_opt<i64>(d, at, "Port")?,
+            address: aws.read_opt<str>(d, at, mut near, "Address")?,
+            port: aws.read_opt<i64>(d, at, mut near, "Port")?,
         }
     }
 }
@@ -3018,11 +3075,12 @@ pub struct EngineDefaults {
 
 impl aws.FromXml for EngineDefaults {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EngineDefaults {
-            cache_parameter_group_family: aws.read_opt<str>(d, at, "CacheParameterGroupFamily")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            parameters: aws.read_list<Parameter>(d, at, "Parameters", "Parameter")?,
-            cache_node_type_specific_parameters: aws.read_list<CacheNodeTypeSpecificParameter>(d, at, "CacheNodeTypeSpecificParameters", "CacheNodeTypeSpecificParameter")?,
+            cache_parameter_group_family: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupFamily")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            parameters: aws.read_list<Parameter>(d, at, mut near, "Parameters", "Parameter")?,
+            cache_node_type_specific_parameters: aws.read_list<CacheNodeTypeSpecificParameter>(d, at, mut near, "CacheNodeTypeSpecificParameters", "CacheNodeTypeSpecificParameter")?,
         }
     }
 }
@@ -3044,11 +3102,12 @@ pub struct Event {
 
 impl aws.FromXml for Event {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Event {
-            source_identifier: aws.read_opt<str>(d, at, "SourceIdentifier")?,
-            source_type: aws.read_opt<SourceType>(d, at, "SourceType")?,
-            message: aws.read_opt<str>(d, at, "Message")?,
-            date: aws.read_opt<str>(d, at, "Date")?,
+            source_identifier: aws.read_opt<str>(d, at, mut near, "SourceIdentifier")?,
+            source_type: aws.read_opt<SourceType>(d, at, mut near, "SourceType")?,
+            message: aws.read_opt<str>(d, at, mut near, "Message")?,
+            date: aws.read_opt<str>(d, at, mut near, "Date")?,
         }
     }
 }
@@ -3064,9 +3123,10 @@ pub struct EventsMessage {
 
 impl aws.FromXml for EventsMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EventsMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            events: aws.read_list<Event>(d, at, "Events", "Event")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            events: aws.read_list<Event>(d, at, mut near, "Events", "Event")?,
         }
     }
 }
@@ -3088,8 +3148,9 @@ pub struct ExportServerlessCacheSnapshotResponse {
 
 impl aws.FromXml for ExportServerlessCacheSnapshotResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ExportServerlessCacheSnapshotResponse {
-            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, "ServerlessCacheSnapshot")?,
+            serverless_cache_snapshot: aws.read_opt<ServerlessCacheSnapshot>(d, at, mut near, "ServerlessCacheSnapshot")?,
         }
     }
 }
@@ -3109,8 +3170,9 @@ pub struct FailoverGlobalReplicationGroupResult {
 
 impl aws.FromXml for FailoverGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FailoverGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -3140,9 +3202,10 @@ pub struct GlobalNodeGroup {
 
 impl aws.FromXml for GlobalNodeGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GlobalNodeGroup {
-            global_node_group_id: aws.read_opt<str>(d, at, "GlobalNodeGroupId")?,
-            slots: aws.read_opt<str>(d, at, "Slots")?,
+            global_node_group_id: aws.read_opt<str>(d, at, mut near, "GlobalNodeGroupId")?,
+            slots: aws.read_opt<str>(d, at, mut near, "Slots")?,
         }
     }
 }
@@ -3191,20 +3254,21 @@ pub struct GlobalReplicationGroup {
 
 impl aws.FromXml for GlobalReplicationGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GlobalReplicationGroup {
-            global_replication_group_id: aws.read_opt<str>(d, at, "GlobalReplicationGroupId")?,
-            global_replication_group_description: aws.read_opt<str>(d, at, "GlobalReplicationGroupDescription")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            engine_version: aws.read_opt<str>(d, at, "EngineVersion")?,
-            members: aws.read_list<GlobalReplicationGroupMember>(d, at, "Members", "GlobalReplicationGroupMember")?,
-            cluster_enabled: aws.read_opt<bool>(d, at, "ClusterEnabled")?,
-            global_node_groups: aws.read_list<GlobalNodeGroup>(d, at, "GlobalNodeGroups", "GlobalNodeGroup")?,
-            auth_token_enabled: aws.read_opt<bool>(d, at, "AuthTokenEnabled")?,
-            transit_encryption_enabled: aws.read_opt<bool>(d, at, "TransitEncryptionEnabled")?,
-            at_rest_encryption_enabled: aws.read_opt<bool>(d, at, "AtRestEncryptionEnabled")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
+            global_replication_group_id: aws.read_opt<str>(d, at, mut near, "GlobalReplicationGroupId")?,
+            global_replication_group_description: aws.read_opt<str>(d, at, mut near, "GlobalReplicationGroupDescription")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            engine_version: aws.read_opt<str>(d, at, mut near, "EngineVersion")?,
+            members: aws.read_list<GlobalReplicationGroupMember>(d, at, mut near, "Members", "GlobalReplicationGroupMember")?,
+            cluster_enabled: aws.read_opt<bool>(d, at, mut near, "ClusterEnabled")?,
+            global_node_groups: aws.read_list<GlobalNodeGroup>(d, at, mut near, "GlobalNodeGroups", "GlobalNodeGroup")?,
+            auth_token_enabled: aws.read_opt<bool>(d, at, mut near, "AuthTokenEnabled")?,
+            transit_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "TransitEncryptionEnabled")?,
+            at_rest_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "AtRestEncryptionEnabled")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
         }
     }
 }
@@ -3220,9 +3284,10 @@ pub struct GlobalReplicationGroupInfo {
 
 impl aws.FromXml for GlobalReplicationGroupInfo {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GlobalReplicationGroupInfo {
-            global_replication_group_id: aws.read_opt<str>(d, at, "GlobalReplicationGroupId")?,
-            global_replication_group_member_role: aws.read_opt<str>(d, at, "GlobalReplicationGroupMemberRole")?,
+            global_replication_group_id: aws.read_opt<str>(d, at, mut near, "GlobalReplicationGroupId")?,
+            global_replication_group_member_role: aws.read_opt<str>(d, at, mut near, "GlobalReplicationGroupMemberRole")?,
         }
     }
 }
@@ -3244,12 +3309,13 @@ pub struct GlobalReplicationGroupMember {
 
 impl aws.FromXml for GlobalReplicationGroupMember {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GlobalReplicationGroupMember {
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            replication_group_region: aws.read_opt<str>(d, at, "ReplicationGroupRegion")?,
-            role: aws.read_opt<str>(d, at, "Role")?,
-            automatic_failover: aws.read_opt<AutomaticFailoverStatus>(d, at, "AutomaticFailover")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            replication_group_region: aws.read_opt<str>(d, at, mut near, "ReplicationGroupRegion")?,
+            role: aws.read_opt<str>(d, at, mut near, "Role")?,
+            automatic_failover: aws.read_opt<AutomaticFailoverStatus>(d, at, mut near, "AutomaticFailover")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -3273,8 +3339,9 @@ pub struct IncreaseNodeGroupsInGlobalReplicationGroupResult {
 
 impl aws.FromXml for IncreaseNodeGroupsInGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IncreaseNodeGroupsInGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -3303,8 +3370,9 @@ pub struct IncreaseReplicaCountResult {
 
 impl aws.FromXml for IncreaseReplicaCountResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IncreaseReplicaCountResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -3333,9 +3401,10 @@ pub struct Integration {
 
 impl aws.FromXml for Integration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Integration {
-            integration_type: aws.read_opt<IntegrationType>(d, at, "IntegrationType")?,
-            status: aws.read_opt<IntegrationStatus>(d, at, "Status")?,
+            integration_type: aws.read_opt<IntegrationType>(d, at, mut near, "IntegrationType")?,
+            status: aws.read_opt<IntegrationStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -3402,8 +3471,9 @@ impl aws.Query for KinesisFirehoseDestinationDetails {
 
 impl aws.FromXml for KinesisFirehoseDestinationDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KinesisFirehoseDestinationDetails {
-            delivery_stream: aws.read_opt<str>(d, at, "DeliveryStream")?,
+            delivery_stream: aws.read_opt<str>(d, at, mut near, "DeliveryStream")?,
         }
     }
 }
@@ -3457,13 +3527,14 @@ pub struct LogDeliveryConfiguration {
 
 impl aws.FromXml for LogDeliveryConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LogDeliveryConfiguration {
-            log_type: aws.read_opt<LogType>(d, at, "LogType")?,
-            destination_type: aws.read_opt<DestinationType>(d, at, "DestinationType")?,
-            destination_details: aws.read_opt<DestinationDetails>(d, at, "DestinationDetails")?,
-            log_format: aws.read_opt<LogFormat>(d, at, "LogFormat")?,
-            status: aws.read_opt<LogDeliveryConfigurationStatus>(d, at, "Status")?,
-            message: aws.read_opt<str>(d, at, "Message")?,
+            log_type: aws.read_opt<LogType>(d, at, mut near, "LogType")?,
+            destination_type: aws.read_opt<DestinationType>(d, at, mut near, "DestinationType")?,
+            destination_details: aws.read_opt<DestinationDetails>(d, at, mut near, "DestinationDetails")?,
+            log_format: aws.read_opt<LogFormat>(d, at, mut near, "LogFormat")?,
+            status: aws.read_opt<LogDeliveryConfigurationStatus>(d, at, mut near, "Status")?,
+            message: aws.read_opt<str>(d, at, mut near, "Message")?,
         }
     }
 }
@@ -3545,10 +3616,11 @@ pub struct MigrationSummary {
 
 impl aws.FromXml for MigrationSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MigrationSummary {
-            status: aws.read_opt<str>(d, at, "Status")?,
-            migration_endpoint: aws.read_opt<Endpoint>(d, at, "MigrationEndpoint")?,
-            cutover_mode: aws.read_opt<str>(d, at, "CutoverMode")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            migration_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "MigrationEndpoint")?,
+            cutover_mode: aws.read_opt<str>(d, at, mut near, "CutoverMode")?,
         }
     }
 }
@@ -3737,8 +3809,9 @@ pub struct ModifyCacheClusterResult {
 
 impl aws.FromXml for ModifyCacheClusterResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyCacheClusterResult {
-            cache_cluster: aws.read_opt<CacheCluster>(d, at, "CacheCluster")?,
+            cache_cluster: aws.read_opt<CacheCluster>(d, at, mut near, "CacheCluster")?,
         }
     }
 }
@@ -3771,8 +3844,9 @@ pub struct ModifyCacheSubnetGroupResult {
 
 impl aws.FromXml for ModifyCacheSubnetGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyCacheSubnetGroupResult {
-            cache_subnet_group: aws.read_opt<CacheSubnetGroup>(d, at, "CacheSubnetGroup")?,
+            cache_subnet_group: aws.read_opt<CacheSubnetGroup>(d, at, mut near, "CacheSubnetGroup")?,
         }
     }
 }
@@ -3808,8 +3882,9 @@ pub struct ModifyGlobalReplicationGroupResult {
 
 impl aws.FromXml for ModifyGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -3965,8 +4040,9 @@ pub struct ModifyReplicationGroupResult {
 
 impl aws.FromXml for ModifyReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyReplicationGroupResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -4011,8 +4087,9 @@ pub struct ModifyReplicationGroupShardConfigurationResult {
 
 impl aws.FromXml for ModifyReplicationGroupShardConfigurationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyReplicationGroupShardConfigurationResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -4060,8 +4137,9 @@ pub struct ModifyServerlessCacheResponse {
 
 impl aws.FromXml for ModifyServerlessCacheResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyServerlessCacheResponse {
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -4141,13 +4219,14 @@ pub struct NodeGroup {
 
 impl aws.FromXml for NodeGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NodeGroup {
-            node_group_id: aws.read_opt<str>(d, at, "NodeGroupId")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            primary_endpoint: aws.read_opt<Endpoint>(d, at, "PrimaryEndpoint")?,
-            reader_endpoint: aws.read_opt<Endpoint>(d, at, "ReaderEndpoint")?,
-            slots: aws.read_opt<str>(d, at, "Slots")?,
-            node_group_members: aws.read_list<NodeGroupMember>(d, at, "NodeGroupMembers", "NodeGroupMember")?,
+            node_group_id: aws.read_opt<str>(d, at, mut near, "NodeGroupId")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            primary_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "PrimaryEndpoint")?,
+            reader_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "ReaderEndpoint")?,
+            slots: aws.read_opt<str>(d, at, mut near, "Slots")?,
+            node_group_members: aws.read_list<NodeGroupMember>(d, at, mut near, "NodeGroupMembers", "NodeGroupMember")?,
         }
     }
 }
@@ -4191,14 +4270,15 @@ impl aws.Query for NodeGroupConfiguration {
 
 impl aws.FromXml for NodeGroupConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NodeGroupConfiguration {
-            node_group_id: aws.read_opt<str>(d, at, "NodeGroupId")?,
-            slots: aws.read_opt<str>(d, at, "Slots")?,
-            replica_count: aws.read_opt<i64>(d, at, "ReplicaCount")?,
-            primary_availability_zone: aws.read_opt<str>(d, at, "PrimaryAvailabilityZone")?,
-            replica_availability_zones: aws.read_list<str>(d, at, "ReplicaAvailabilityZones", "AvailabilityZone")?,
-            primary_outpost_arn: aws.read_opt<str>(d, at, "PrimaryOutpostArn")?,
-            replica_outpost_arns: aws.read_list<str>(d, at, "ReplicaOutpostArns", "OutpostArn")?,
+            node_group_id: aws.read_opt<str>(d, at, mut near, "NodeGroupId")?,
+            slots: aws.read_opt<str>(d, at, mut near, "Slots")?,
+            replica_count: aws.read_opt<i64>(d, at, mut near, "ReplicaCount")?,
+            primary_availability_zone: aws.read_opt<str>(d, at, mut near, "PrimaryAvailabilityZone")?,
+            replica_availability_zones: aws.read_list<str>(d, at, mut near, "ReplicaAvailabilityZones", "AvailabilityZone")?,
+            primary_outpost_arn: aws.read_opt<str>(d, at, mut near, "PrimaryOutpostArn")?,
+            replica_outpost_arns: aws.read_list<str>(d, at, mut near, "ReplicaOutpostArns", "OutpostArn")?,
         }
     }
 }
@@ -4226,13 +4306,14 @@ pub struct NodeGroupMember {
 
 impl aws.FromXml for NodeGroupMember {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NodeGroupMember {
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            cache_node_id: aws.read_opt<str>(d, at, "CacheNodeId")?,
-            read_endpoint: aws.read_opt<Endpoint>(d, at, "ReadEndpoint")?,
-            preferred_availability_zone: aws.read_opt<str>(d, at, "PreferredAvailabilityZone")?,
-            preferred_outpost_arn: aws.read_opt<str>(d, at, "PreferredOutpostArn")?,
-            current_role: aws.read_opt<str>(d, at, "CurrentRole")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            cache_node_id: aws.read_opt<str>(d, at, mut near, "CacheNodeId")?,
+            read_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "ReadEndpoint")?,
+            preferred_availability_zone: aws.read_opt<str>(d, at, mut near, "PreferredAvailabilityZone")?,
+            preferred_outpost_arn: aws.read_opt<str>(d, at, mut near, "PreferredOutpostArn")?,
+            current_role: aws.read_opt<str>(d, at, mut near, "CurrentRole")?,
         }
     }
 }
@@ -4261,16 +4342,17 @@ pub struct NodeGroupMemberUpdateStatus {
 
 impl aws.FromXml for NodeGroupMemberUpdateStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NodeGroupMemberUpdateStatus {
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            cache_node_id: aws.read_opt<str>(d, at, "CacheNodeId")?,
-            node_update_status: aws.read_opt<NodeUpdateStatus>(d, at, "NodeUpdateStatus")?,
-            node_deletion_date: aws.read_opt<str>(d, at, "NodeDeletionDate")?,
-            node_update_start_date: aws.read_opt<str>(d, at, "NodeUpdateStartDate")?,
-            node_update_end_date: aws.read_opt<str>(d, at, "NodeUpdateEndDate")?,
-            node_update_initiated_by: aws.read_opt<NodeUpdateInitiatedBy>(d, at, "NodeUpdateInitiatedBy")?,
-            node_update_initiated_date: aws.read_opt<str>(d, at, "NodeUpdateInitiatedDate")?,
-            node_update_status_modified_date: aws.read_opt<str>(d, at, "NodeUpdateStatusModifiedDate")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            cache_node_id: aws.read_opt<str>(d, at, mut near, "CacheNodeId")?,
+            node_update_status: aws.read_opt<NodeUpdateStatus>(d, at, mut near, "NodeUpdateStatus")?,
+            node_deletion_date: aws.read_opt<str>(d, at, mut near, "NodeDeletionDate")?,
+            node_update_start_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateStartDate")?,
+            node_update_end_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateEndDate")?,
+            node_update_initiated_by: aws.read_opt<NodeUpdateInitiatedBy>(d, at, mut near, "NodeUpdateInitiatedBy")?,
+            node_update_initiated_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateInitiatedDate")?,
+            node_update_status_modified_date: aws.read_opt<str>(d, at, mut near, "NodeUpdateStatusModifiedDate")?,
         }
     }
 }
@@ -4285,9 +4367,10 @@ pub struct NodeGroupUpdateStatus {
 
 impl aws.FromXml for NodeGroupUpdateStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NodeGroupUpdateStatus {
-            node_group_id: aws.read_opt<str>(d, at, "NodeGroupId")?,
-            node_group_member_update_status: aws.read_list<NodeGroupMemberUpdateStatus>(d, at, "NodeGroupMemberUpdateStatus", "NodeGroupMemberUpdateStatus")?,
+            node_group_id: aws.read_opt<str>(d, at, mut near, "NodeGroupId")?,
+            node_group_member_update_status: aws.read_list<NodeGroupMemberUpdateStatus>(d, at, mut near, "NodeGroupMemberUpdateStatus", "NodeGroupMemberUpdateStatus")?,
         }
     }
 }
@@ -4313,14 +4396,15 @@ pub struct NodeSnapshot {
 
 impl aws.FromXml for NodeSnapshot {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NodeSnapshot {
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            node_group_id: aws.read_opt<str>(d, at, "NodeGroupId")?,
-            cache_node_id: aws.read_opt<str>(d, at, "CacheNodeId")?,
-            node_group_configuration: aws.read_opt<NodeGroupConfiguration>(d, at, "NodeGroupConfiguration")?,
-            cache_size: aws.read_opt<str>(d, at, "CacheSize")?,
-            cache_node_create_time: aws.read_opt<str>(d, at, "CacheNodeCreateTime")?,
-            snapshot_create_time: aws.read_opt<str>(d, at, "SnapshotCreateTime")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            node_group_id: aws.read_opt<str>(d, at, mut near, "NodeGroupId")?,
+            cache_node_id: aws.read_opt<str>(d, at, mut near, "CacheNodeId")?,
+            node_group_configuration: aws.read_opt<NodeGroupConfiguration>(d, at, mut near, "NodeGroupConfiguration")?,
+            cache_size: aws.read_opt<str>(d, at, mut near, "CacheSize")?,
+            cache_node_create_time: aws.read_opt<str>(d, at, mut near, "CacheNodeCreateTime")?,
+            snapshot_create_time: aws.read_opt<str>(d, at, mut near, "SnapshotCreateTime")?,
         }
     }
 }
@@ -4360,9 +4444,10 @@ pub struct NotificationConfiguration {
 
 impl aws.FromXml for NotificationConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NotificationConfiguration {
-            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
-            topic_status: aws.read_opt<str>(d, at, "TopicStatus")?,
+            topic_arn: aws.read_opt<str>(d, at, mut near, "TopicArn")?,
+            topic_status: aws.read_opt<str>(d, at, mut near, "TopicStatus")?,
         }
     }
 }
@@ -4407,16 +4492,17 @@ pub struct Parameter {
 
 impl aws.FromXml for Parameter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Parameter {
-            parameter_name: aws.read_opt<str>(d, at, "ParameterName")?,
-            parameter_value: aws.read_opt<str>(d, at, "ParameterValue")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            source: aws.read_opt<str>(d, at, "Source")?,
-            data_type: aws.read_opt<str>(d, at, "DataType")?,
-            allowed_values: aws.read_opt<str>(d, at, "AllowedValues")?,
-            is_modifiable: aws.read_opt<bool>(d, at, "IsModifiable")?,
-            minimum_engine_version: aws.read_opt<str>(d, at, "MinimumEngineVersion")?,
-            change_type: aws.read_opt<ChangeType>(d, at, "ChangeType")?,
+            parameter_name: aws.read_opt<str>(d, at, mut near, "ParameterName")?,
+            parameter_value: aws.read_opt<str>(d, at, mut near, "ParameterValue")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            source: aws.read_opt<str>(d, at, mut near, "Source")?,
+            data_type: aws.read_opt<str>(d, at, mut near, "DataType")?,
+            allowed_values: aws.read_opt<str>(d, at, mut near, "AllowedValues")?,
+            is_modifiable: aws.read_opt<bool>(d, at, mut near, "IsModifiable")?,
+            minimum_engine_version: aws.read_opt<str>(d, at, mut near, "MinimumEngineVersion")?,
+            change_type: aws.read_opt<ChangeType>(d, at, mut near, "ChangeType")?,
         }
     }
 }
@@ -4461,11 +4547,12 @@ pub struct PendingLogDeliveryConfiguration {
 
 impl aws.FromXml for PendingLogDeliveryConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PendingLogDeliveryConfiguration {
-            log_type: aws.read_opt<LogType>(d, at, "LogType")?,
-            destination_type: aws.read_opt<DestinationType>(d, at, "DestinationType")?,
-            destination_details: aws.read_opt<DestinationDetails>(d, at, "DestinationDetails")?,
-            log_format: aws.read_opt<LogFormat>(d, at, "LogFormat")?,
+            log_type: aws.read_opt<LogType>(d, at, mut near, "LogType")?,
+            destination_type: aws.read_opt<DestinationType>(d, at, mut near, "DestinationType")?,
+            destination_details: aws.read_opt<DestinationDetails>(d, at, mut near, "DestinationDetails")?,
+            log_format: aws.read_opt<LogFormat>(d, at, mut near, "LogFormat")?,
         }
     }
 }
@@ -4499,16 +4586,17 @@ pub struct PendingModifiedValues {
 
 impl aws.FromXml for PendingModifiedValues {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PendingModifiedValues {
-            num_cache_nodes: aws.read_opt<i64>(d, at, "NumCacheNodes")?,
-            cache_node_ids_to_remove: aws.read_list<str>(d, at, "CacheNodeIdsToRemove", "CacheNodeId")?,
-            engine_version: aws.read_opt<str>(d, at, "EngineVersion")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            auth_token_status: aws.read_opt<AuthTokenUpdateStatus>(d, at, "AuthTokenStatus")?,
-            log_delivery_configurations: aws.read_list<PendingLogDeliveryConfiguration>(d, at, "LogDeliveryConfigurations", "member")?,
-            transit_encryption_enabled: aws.read_opt<bool>(d, at, "TransitEncryptionEnabled")?,
-            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, "TransitEncryptionMode")?,
-            scale_config: aws.read_opt<ScaleConfig>(d, at, "ScaleConfig")?,
+            num_cache_nodes: aws.read_opt<i64>(d, at, mut near, "NumCacheNodes")?,
+            cache_node_ids_to_remove: aws.read_list<str>(d, at, mut near, "CacheNodeIdsToRemove", "CacheNodeId")?,
+            engine_version: aws.read_opt<str>(d, at, mut near, "EngineVersion")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            auth_token_status: aws.read_opt<AuthTokenUpdateStatus>(d, at, mut near, "AuthTokenStatus")?,
+            log_delivery_configurations: aws.read_list<PendingLogDeliveryConfiguration>(d, at, mut near, "LogDeliveryConfigurations", "member")?,
+            transit_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "TransitEncryptionEnabled")?,
+            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, mut near, "TransitEncryptionMode")?,
+            scale_config: aws.read_opt<ScaleConfig>(d, at, mut near, "ScaleConfig")?,
         }
     }
 }
@@ -4532,8 +4620,9 @@ pub struct PrepareMigrationResponse {
 
 impl aws.FromXml for PrepareMigrationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PrepareMigrationResponse {
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -4552,11 +4641,12 @@ pub struct ProcessedUpdateAction {
 
 impl aws.FromXml for ProcessedUpdateAction {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ProcessedUpdateAction {
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            service_update_name: aws.read_opt<str>(d, at, "ServiceUpdateName")?,
-            update_action_status: aws.read_opt<UpdateActionStatus>(d, at, "UpdateActionStatus")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            service_update_name: aws.read_opt<str>(d, at, mut near, "ServiceUpdateName")?,
+            update_action_status: aws.read_opt<UpdateActionStatus>(d, at, mut near, "UpdateActionStatus")?,
         }
     }
 }
@@ -4584,8 +4674,9 @@ pub struct PurchaseReservedCacheNodesOfferingResult {
 
 impl aws.FromXml for PurchaseReservedCacheNodesOfferingResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PurchaseReservedCacheNodesOfferingResult {
-            reserved_cache_node: aws.read_opt<ReservedCacheNode>(d, at, "ReservedCacheNode")?,
+            reserved_cache_node: aws.read_opt<ReservedCacheNode>(d, at, mut near, "ReservedCacheNode")?,
         }
     }
 }
@@ -4603,8 +4694,9 @@ pub struct RebalanceSlotsInGlobalReplicationGroupResult {
 
 impl aws.FromXml for RebalanceSlotsInGlobalReplicationGroupResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RebalanceSlotsInGlobalReplicationGroupResult {
-            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, "GlobalReplicationGroup")?,
+            global_replication_group: aws.read_opt<GlobalReplicationGroup>(d, at, mut near, "GlobalReplicationGroup")?,
         }
     }
 }
@@ -4624,8 +4716,9 @@ pub struct RebootCacheClusterResult {
 
 impl aws.FromXml for RebootCacheClusterResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RebootCacheClusterResult {
-            cache_cluster: aws.read_opt<CacheCluster>(d, at, "CacheCluster")?,
+            cache_cluster: aws.read_opt<CacheCluster>(d, at, mut near, "CacheCluster")?,
         }
     }
 }
@@ -4641,9 +4734,10 @@ pub struct RecurringCharge {
 
 impl aws.FromXml for RecurringCharge {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RecurringCharge {
-            recurring_charge_amount: aws.read_opt<f64>(d, at, "RecurringChargeAmount")?,
-            recurring_charge_frequency: aws.read_opt<str>(d, at, "RecurringChargeFrequency")?,
+            recurring_charge_amount: aws.read_opt<f64>(d, at, mut near, "RecurringChargeAmount")?,
+            recurring_charge_frequency: aws.read_opt<str>(d, at, mut near, "RecurringChargeFrequency")?,
         }
     }
 }
@@ -4815,42 +4909,43 @@ pub struct ReplicationGroup {
 
 impl aws.FromXml for ReplicationGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationGroup {
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            global_replication_group_info: aws.read_opt<GlobalReplicationGroupInfo>(d, at, "GlobalReplicationGroupInfo")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            pending_modified_values: aws.read_opt<ReplicationGroupPendingModifiedValues>(d, at, "PendingModifiedValues")?,
-            member_clusters: aws.read_list<str>(d, at, "MemberClusters", "ClusterId")?,
-            node_groups: aws.read_list<NodeGroup>(d, at, "NodeGroups", "NodeGroup")?,
-            snapshotting_cluster_id: aws.read_opt<str>(d, at, "SnapshottingClusterId")?,
-            automatic_failover: aws.read_opt<AutomaticFailoverStatus>(d, at, "AutomaticFailover")?,
-            multi_az: aws.read_opt<MultiAZStatus>(d, at, "MultiAZ")?,
-            configuration_endpoint: aws.read_opt<Endpoint>(d, at, "ConfigurationEndpoint")?,
-            snapshot_retention_limit: aws.read_opt<i64>(d, at, "SnapshotRetentionLimit")?,
-            snapshot_window: aws.read_opt<str>(d, at, "SnapshotWindow")?,
-            cluster_enabled: aws.read_opt<bool>(d, at, "ClusterEnabled")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            auth_token_enabled: aws.read_opt<bool>(d, at, "AuthTokenEnabled")?,
-            auth_token_last_modified_date: aws.read_opt<str>(d, at, "AuthTokenLastModifiedDate")?,
-            transit_encryption_enabled: aws.read_opt<bool>(d, at, "TransitEncryptionEnabled")?,
-            at_rest_encryption_enabled: aws.read_opt<bool>(d, at, "AtRestEncryptionEnabled")?,
-            member_clusters_outpost_arns: aws.read_list<str>(d, at, "MemberClustersOutpostArns", "ReplicationGroupOutpostArn")?,
-            kms_key_id: aws.read_opt<str>(d, at, "KmsKeyId")?,
-            storage_encryption_type: aws.read_opt<StorageEncryptionType>(d, at, "StorageEncryptionType")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            user_group_ids: aws.read_list<str>(d, at, "UserGroupIds", "member")?,
-            log_delivery_configurations: aws.read_list<LogDeliveryConfiguration>(d, at, "LogDeliveryConfigurations", "LogDeliveryConfiguration")?,
-            replication_group_create_time: aws.read_opt<str>(d, at, "ReplicationGroupCreateTime")?,
-            data_tiering: aws.read_opt<DataTieringStatus>(d, at, "DataTiering")?,
-            auto_minor_version_upgrade: aws.read_opt<bool>(d, at, "AutoMinorVersionUpgrade")?,
-            network_type: aws.read_opt<NetworkType>(d, at, "NetworkType")?,
-            ip_discovery: aws.read_opt<IpDiscovery>(d, at, "IpDiscovery")?,
-            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, "TransitEncryptionMode")?,
-            cluster_mode: aws.read_opt<ClusterMode>(d, at, "ClusterMode")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            durability: aws.read_opt<Durability>(d, at, "Durability")?,
-            effective_durability: aws.read_opt<EffectiveDurability>(d, at, "EffectiveDurability")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            global_replication_group_info: aws.read_opt<GlobalReplicationGroupInfo>(d, at, mut near, "GlobalReplicationGroupInfo")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            pending_modified_values: aws.read_opt<ReplicationGroupPendingModifiedValues>(d, at, mut near, "PendingModifiedValues")?,
+            member_clusters: aws.read_list<str>(d, at, mut near, "MemberClusters", "ClusterId")?,
+            node_groups: aws.read_list<NodeGroup>(d, at, mut near, "NodeGroups", "NodeGroup")?,
+            snapshotting_cluster_id: aws.read_opt<str>(d, at, mut near, "SnapshottingClusterId")?,
+            automatic_failover: aws.read_opt<AutomaticFailoverStatus>(d, at, mut near, "AutomaticFailover")?,
+            multi_az: aws.read_opt<MultiAZStatus>(d, at, mut near, "MultiAZ")?,
+            configuration_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "ConfigurationEndpoint")?,
+            snapshot_retention_limit: aws.read_opt<i64>(d, at, mut near, "SnapshotRetentionLimit")?,
+            snapshot_window: aws.read_opt<str>(d, at, mut near, "SnapshotWindow")?,
+            cluster_enabled: aws.read_opt<bool>(d, at, mut near, "ClusterEnabled")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            auth_token_enabled: aws.read_opt<bool>(d, at, mut near, "AuthTokenEnabled")?,
+            auth_token_last_modified_date: aws.read_opt<str>(d, at, mut near, "AuthTokenLastModifiedDate")?,
+            transit_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "TransitEncryptionEnabled")?,
+            at_rest_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "AtRestEncryptionEnabled")?,
+            member_clusters_outpost_arns: aws.read_list<str>(d, at, mut near, "MemberClustersOutpostArns", "ReplicationGroupOutpostArn")?,
+            kms_key_id: aws.read_opt<str>(d, at, mut near, "KmsKeyId")?,
+            storage_encryption_type: aws.read_opt<StorageEncryptionType>(d, at, mut near, "StorageEncryptionType")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            user_group_ids: aws.read_list<str>(d, at, mut near, "UserGroupIds", "member")?,
+            log_delivery_configurations: aws.read_list<LogDeliveryConfiguration>(d, at, mut near, "LogDeliveryConfigurations", "LogDeliveryConfiguration")?,
+            replication_group_create_time: aws.read_opt<str>(d, at, mut near, "ReplicationGroupCreateTime")?,
+            data_tiering: aws.read_opt<DataTieringStatus>(d, at, mut near, "DataTiering")?,
+            auto_minor_version_upgrade: aws.read_opt<bool>(d, at, mut near, "AutoMinorVersionUpgrade")?,
+            network_type: aws.read_opt<NetworkType>(d, at, mut near, "NetworkType")?,
+            ip_discovery: aws.read_opt<IpDiscovery>(d, at, mut near, "IpDiscovery")?,
+            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, mut near, "TransitEncryptionMode")?,
+            cluster_mode: aws.read_opt<ClusterMode>(d, at, mut near, "ClusterMode")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            durability: aws.read_opt<Durability>(d, at, mut near, "Durability")?,
+            effective_durability: aws.read_opt<EffectiveDurability>(d, at, mut near, "EffectiveDurability")?,
         }
     }
 }
@@ -4866,9 +4961,10 @@ pub struct ReplicationGroupMessage {
 
 impl aws.FromXml for ReplicationGroupMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationGroupMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            replication_groups: aws.read_list<ReplicationGroup>(d, at, "ReplicationGroups", "ReplicationGroup")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            replication_groups: aws.read_list<ReplicationGroup>(d, at, mut near, "ReplicationGroups", "ReplicationGroup")?,
         }
     }
 }
@@ -4905,16 +5001,17 @@ pub struct ReplicationGroupPendingModifiedValues {
 
 impl aws.FromXml for ReplicationGroupPendingModifiedValues {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationGroupPendingModifiedValues {
-            primary_cluster_id: aws.read_opt<str>(d, at, "PrimaryClusterId")?,
-            automatic_failover_status: aws.read_opt<PendingAutomaticFailoverStatus>(d, at, "AutomaticFailoverStatus")?,
-            resharding: aws.read_opt<ReshardingStatus>(d, at, "Resharding")?,
-            auth_token_status: aws.read_opt<AuthTokenUpdateStatus>(d, at, "AuthTokenStatus")?,
-            user_groups: aws.read_opt<UserGroupsUpdateStatus>(d, at, "UserGroups")?,
-            log_delivery_configurations: aws.read_list<PendingLogDeliveryConfiguration>(d, at, "LogDeliveryConfigurations", "member")?,
-            transit_encryption_enabled: aws.read_opt<bool>(d, at, "TransitEncryptionEnabled")?,
-            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, "TransitEncryptionMode")?,
-            cluster_mode: aws.read_opt<ClusterMode>(d, at, "ClusterMode")?,
+            primary_cluster_id: aws.read_opt<str>(d, at, mut near, "PrimaryClusterId")?,
+            automatic_failover_status: aws.read_opt<PendingAutomaticFailoverStatus>(d, at, mut near, "AutomaticFailoverStatus")?,
+            resharding: aws.read_opt<ReshardingStatus>(d, at, mut near, "Resharding")?,
+            auth_token_status: aws.read_opt<AuthTokenUpdateStatus>(d, at, mut near, "AuthTokenStatus")?,
+            user_groups: aws.read_opt<UserGroupsUpdateStatus>(d, at, mut near, "UserGroups")?,
+            log_delivery_configurations: aws.read_list<PendingLogDeliveryConfiguration>(d, at, mut near, "LogDeliveryConfigurations", "member")?,
+            transit_encryption_enabled: aws.read_opt<bool>(d, at, mut near, "TransitEncryptionEnabled")?,
+            transit_encryption_mode: aws.read_opt<TransitEncryptionMode>(d, at, mut near, "TransitEncryptionMode")?,
+            cluster_mode: aws.read_opt<ClusterMode>(d, at, mut near, "ClusterMode")?,
         }
     }
 }
@@ -5015,20 +5112,21 @@ pub struct ReservedCacheNode {
 
 impl aws.FromXml for ReservedCacheNode {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReservedCacheNode {
-            reserved_cache_node_id: aws.read_opt<str>(d, at, "ReservedCacheNodeId")?,
-            reserved_cache_nodes_offering_id: aws.read_opt<str>(d, at, "ReservedCacheNodesOfferingId")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            start_time: aws.read_opt<str>(d, at, "StartTime")?,
-            duration: aws.read_opt<i64>(d, at, "Duration")?,
-            fixed_price: aws.read_opt<f64>(d, at, "FixedPrice")?,
-            usage_price: aws.read_opt<f64>(d, at, "UsagePrice")?,
-            cache_node_count: aws.read_opt<i64>(d, at, "CacheNodeCount")?,
-            product_description: aws.read_opt<str>(d, at, "ProductDescription")?,
-            offering_type: aws.read_opt<str>(d, at, "OfferingType")?,
-            state: aws.read_opt<str>(d, at, "State")?,
-            recurring_charges: aws.read_list<RecurringCharge>(d, at, "RecurringCharges", "RecurringCharge")?,
-            reservation_arn: aws.read_opt<str>(d, at, "ReservationARN")?,
+            reserved_cache_node_id: aws.read_opt<str>(d, at, mut near, "ReservedCacheNodeId")?,
+            reserved_cache_nodes_offering_id: aws.read_opt<str>(d, at, mut near, "ReservedCacheNodesOfferingId")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            start_time: aws.read_opt<str>(d, at, mut near, "StartTime")?,
+            duration: aws.read_opt<i64>(d, at, mut near, "Duration")?,
+            fixed_price: aws.read_opt<f64>(d, at, mut near, "FixedPrice")?,
+            usage_price: aws.read_opt<f64>(d, at, mut near, "UsagePrice")?,
+            cache_node_count: aws.read_opt<i64>(d, at, mut near, "CacheNodeCount")?,
+            product_description: aws.read_opt<str>(d, at, mut near, "ProductDescription")?,
+            offering_type: aws.read_opt<str>(d, at, mut near, "OfferingType")?,
+            state: aws.read_opt<str>(d, at, mut near, "State")?,
+            recurring_charges: aws.read_list<RecurringCharge>(d, at, mut near, "RecurringCharges", "RecurringCharge")?,
+            reservation_arn: aws.read_opt<str>(d, at, mut near, "ReservationARN")?,
         }
     }
 }
@@ -5044,9 +5142,10 @@ pub struct ReservedCacheNodeMessage {
 
 impl aws.FromXml for ReservedCacheNodeMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReservedCacheNodeMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            reserved_cache_nodes: aws.read_list<ReservedCacheNode>(d, at, "ReservedCacheNodes", "ReservedCacheNode")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            reserved_cache_nodes: aws.read_list<ReservedCacheNode>(d, at, mut near, "ReservedCacheNodes", "ReservedCacheNode")?,
         }
     }
 }
@@ -5135,15 +5234,16 @@ pub struct ReservedCacheNodesOffering {
 
 impl aws.FromXml for ReservedCacheNodesOffering {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReservedCacheNodesOffering {
-            reserved_cache_nodes_offering_id: aws.read_opt<str>(d, at, "ReservedCacheNodesOfferingId")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            duration: aws.read_opt<i64>(d, at, "Duration")?,
-            fixed_price: aws.read_opt<f64>(d, at, "FixedPrice")?,
-            usage_price: aws.read_opt<f64>(d, at, "UsagePrice")?,
-            product_description: aws.read_opt<str>(d, at, "ProductDescription")?,
-            offering_type: aws.read_opt<str>(d, at, "OfferingType")?,
-            recurring_charges: aws.read_list<RecurringCharge>(d, at, "RecurringCharges", "RecurringCharge")?,
+            reserved_cache_nodes_offering_id: aws.read_opt<str>(d, at, mut near, "ReservedCacheNodesOfferingId")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            duration: aws.read_opt<i64>(d, at, mut near, "Duration")?,
+            fixed_price: aws.read_opt<f64>(d, at, mut near, "FixedPrice")?,
+            usage_price: aws.read_opt<f64>(d, at, mut near, "UsagePrice")?,
+            product_description: aws.read_opt<str>(d, at, mut near, "ProductDescription")?,
+            offering_type: aws.read_opt<str>(d, at, mut near, "OfferingType")?,
+            recurring_charges: aws.read_list<RecurringCharge>(d, at, mut near, "RecurringCharges", "RecurringCharge")?,
         }
     }
 }
@@ -5159,9 +5259,10 @@ pub struct ReservedCacheNodesOfferingMessage {
 
 impl aws.FromXml for ReservedCacheNodesOfferingMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReservedCacheNodesOfferingMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            reserved_cache_nodes_offerings: aws.read_list<ReservedCacheNodesOffering>(d, at, "ReservedCacheNodesOfferings", "ReservedCacheNodesOffering")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            reserved_cache_nodes_offerings: aws.read_list<ReservedCacheNodesOffering>(d, at, mut near, "ReservedCacheNodesOfferings", "ReservedCacheNodesOffering")?,
         }
     }
 }
@@ -5207,8 +5308,9 @@ pub struct ReshardingStatus {
 
 impl aws.FromXml for ReshardingStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReshardingStatus {
-            slot_migration: aws.read_opt<SlotMigration>(d, at, "SlotMigration")?,
+            slot_migration: aws.read_opt<SlotMigration>(d, at, mut near, "SlotMigration")?,
         }
     }
 }
@@ -5231,8 +5333,9 @@ pub struct RevokeCacheSecurityGroupIngressResult {
 
 impl aws.FromXml for RevokeCacheSecurityGroupIngressResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RevokeCacheSecurityGroupIngressResult {
-            cache_security_group: aws.read_opt<CacheSecurityGroup>(d, at, "CacheSecurityGroup")?,
+            cache_security_group: aws.read_opt<CacheSecurityGroup>(d, at, mut near, "CacheSecurityGroup")?,
         }
     }
 }
@@ -5257,9 +5360,10 @@ impl aws.Query for ScaleConfig {
 
 impl aws.FromXml for ScaleConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ScaleConfig {
-            scale_percentage: aws.read_opt<i64>(d, at, "ScalePercentage")?,
-            scale_interval_minutes: aws.read_opt<i64>(d, at, "ScaleIntervalMinutes")?,
+            scale_percentage: aws.read_opt<i64>(d, at, mut near, "ScalePercentage")?,
+            scale_interval_minutes: aws.read_opt<i64>(d, at, mut near, "ScaleIntervalMinutes")?,
         }
     }
 }
@@ -5289,9 +5393,10 @@ pub struct SecurityGroupMembership {
 
 impl aws.FromXml for SecurityGroupMembership {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SecurityGroupMembership {
-            security_group_id: aws.read_opt<str>(d, at, "SecurityGroupId")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
+            security_group_id: aws.read_opt<str>(d, at, mut near, "SecurityGroupId")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -5360,29 +5465,30 @@ pub struct ServerlessCache {
 
 impl aws.FromXml for ServerlessCache {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServerlessCache {
-            serverless_cache_name: aws.read_opt<str>(d, at, "ServerlessCacheName")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            create_time: aws.read_opt<str>(d, at, "CreateTime")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            major_engine_version: aws.read_opt<str>(d, at, "MajorEngineVersion")?,
-            full_engine_version: aws.read_opt<str>(d, at, "FullEngineVersion")?,
-            cache_usage_limits: aws.read_opt<CacheUsageLimits>(d, at, "CacheUsageLimits")?,
-            kms_key_id: aws.read_opt<str>(d, at, "KmsKeyId")?,
-            storage_encryption_type: aws.read_opt<StorageEncryptionType>(d, at, "StorageEncryptionType")?,
-            security_group_ids: aws.read_list<str>(d, at, "SecurityGroupIds", "SecurityGroupId")?,
-            endpoint: aws.read_opt<Endpoint>(d, at, "Endpoint")?,
-            reader_endpoint: aws.read_opt<Endpoint>(d, at, "ReaderEndpoint")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            user_group_id: aws.read_opt<str>(d, at, "UserGroupId")?,
-            subnet_ids: aws.read_list<str>(d, at, "SubnetIds", "SubnetId")?,
-            snapshot_retention_limit: aws.read_opt<i64>(d, at, "SnapshotRetentionLimit")?,
-            daily_snapshot_time: aws.read_opt<str>(d, at, "DailySnapshotTime")?,
-            network_type: aws.read_opt<NetworkType>(d, at, "NetworkType")?,
-            connection_type: aws.read_opt<ConnectionType>(d, at, "ConnectionType")?,
-            migration: aws.read_opt<MigrationSummary>(d, at, "Migration")?,
-            integrations: aws.read_list<Integration>(d, at, "Integrations", "Integration")?,
+            serverless_cache_name: aws.read_opt<str>(d, at, mut near, "ServerlessCacheName")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            create_time: aws.read_opt<str>(d, at, mut near, "CreateTime")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            major_engine_version: aws.read_opt<str>(d, at, mut near, "MajorEngineVersion")?,
+            full_engine_version: aws.read_opt<str>(d, at, mut near, "FullEngineVersion")?,
+            cache_usage_limits: aws.read_opt<CacheUsageLimits>(d, at, mut near, "CacheUsageLimits")?,
+            kms_key_id: aws.read_opt<str>(d, at, mut near, "KmsKeyId")?,
+            storage_encryption_type: aws.read_opt<StorageEncryptionType>(d, at, mut near, "StorageEncryptionType")?,
+            security_group_ids: aws.read_list<str>(d, at, mut near, "SecurityGroupIds", "SecurityGroupId")?,
+            endpoint: aws.read_opt<Endpoint>(d, at, mut near, "Endpoint")?,
+            reader_endpoint: aws.read_opt<Endpoint>(d, at, mut near, "ReaderEndpoint")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            user_group_id: aws.read_opt<str>(d, at, mut near, "UserGroupId")?,
+            subnet_ids: aws.read_list<str>(d, at, mut near, "SubnetIds", "SubnetId")?,
+            snapshot_retention_limit: aws.read_opt<i64>(d, at, mut near, "SnapshotRetentionLimit")?,
+            daily_snapshot_time: aws.read_opt<str>(d, at, mut near, "DailySnapshotTime")?,
+            network_type: aws.read_opt<NetworkType>(d, at, mut near, "NetworkType")?,
+            connection_type: aws.read_opt<ConnectionType>(d, at, mut near, "ConnectionType")?,
+            migration: aws.read_opt<MigrationSummary>(d, at, mut near, "Migration")?,
+            integrations: aws.read_list<Integration>(d, at, mut near, "Integrations", "Integration")?,
         }
     }
 }
@@ -5399,10 +5505,11 @@ pub struct ServerlessCacheConfiguration {
 
 impl aws.FromXml for ServerlessCacheConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServerlessCacheConfiguration {
-            serverless_cache_name: aws.read_opt<str>(d, at, "ServerlessCacheName")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            major_engine_version: aws.read_opt<str>(d, at, "MajorEngineVersion")?,
+            serverless_cache_name: aws.read_opt<str>(d, at, mut near, "ServerlessCacheName")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            major_engine_version: aws.read_opt<str>(d, at, mut near, "MajorEngineVersion")?,
         }
     }
 }
@@ -5442,16 +5549,17 @@ pub struct ServerlessCacheSnapshot {
 
 impl aws.FromXml for ServerlessCacheSnapshot {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServerlessCacheSnapshot {
-            serverless_cache_snapshot_name: aws.read_opt<str>(d, at, "ServerlessCacheSnapshotName")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            kms_key_id: aws.read_opt<str>(d, at, "KmsKeyId")?,
-            snapshot_type: aws.read_opt<str>(d, at, "SnapshotType")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            create_time: aws.read_opt<str>(d, at, "CreateTime")?,
-            expiry_time: aws.read_opt<str>(d, at, "ExpiryTime")?,
-            bytes_used_for_cache: aws.read_opt<str>(d, at, "BytesUsedForCache")?,
-            serverless_cache_configuration: aws.read_opt<ServerlessCacheConfiguration>(d, at, "ServerlessCacheConfiguration")?,
+            serverless_cache_snapshot_name: aws.read_opt<str>(d, at, mut near, "ServerlessCacheSnapshotName")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            kms_key_id: aws.read_opt<str>(d, at, mut near, "KmsKeyId")?,
+            snapshot_type: aws.read_opt<str>(d, at, mut near, "SnapshotType")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            create_time: aws.read_opt<str>(d, at, mut near, "CreateTime")?,
+            expiry_time: aws.read_opt<str>(d, at, mut near, "ExpiryTime")?,
+            bytes_used_for_cache: aws.read_opt<str>(d, at, mut near, "BytesUsedForCache")?,
+            serverless_cache_configuration: aws.read_opt<ServerlessCacheConfiguration>(d, at, mut near, "ServerlessCacheConfiguration")?,
         }
     }
 }
@@ -5492,19 +5600,20 @@ pub struct ServiceUpdate {
 
 impl aws.FromXml for ServiceUpdate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServiceUpdate {
-            service_update_name: aws.read_opt<str>(d, at, "ServiceUpdateName")?,
-            service_update_release_date: aws.read_opt<str>(d, at, "ServiceUpdateReleaseDate")?,
-            service_update_end_date: aws.read_opt<str>(d, at, "ServiceUpdateEndDate")?,
-            service_update_severity: aws.read_opt<ServiceUpdateSeverity>(d, at, "ServiceUpdateSeverity")?,
-            service_update_recommended_apply_by_date: aws.read_opt<str>(d, at, "ServiceUpdateRecommendedApplyByDate")?,
-            service_update_status: aws.read_opt<ServiceUpdateStatus>(d, at, "ServiceUpdateStatus")?,
-            service_update_description: aws.read_opt<str>(d, at, "ServiceUpdateDescription")?,
-            service_update_type: aws.read_opt<ServiceUpdateType>(d, at, "ServiceUpdateType")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            engine_version: aws.read_opt<str>(d, at, "EngineVersion")?,
-            auto_update_after_recommended_apply_by_date: aws.read_opt<bool>(d, at, "AutoUpdateAfterRecommendedApplyByDate")?,
-            estimated_update_time: aws.read_opt<str>(d, at, "EstimatedUpdateTime")?,
+            service_update_name: aws.read_opt<str>(d, at, mut near, "ServiceUpdateName")?,
+            service_update_release_date: aws.read_opt<str>(d, at, mut near, "ServiceUpdateReleaseDate")?,
+            service_update_end_date: aws.read_opt<str>(d, at, mut near, "ServiceUpdateEndDate")?,
+            service_update_severity: aws.read_opt<ServiceUpdateSeverity>(d, at, mut near, "ServiceUpdateSeverity")?,
+            service_update_recommended_apply_by_date: aws.read_opt<str>(d, at, mut near, "ServiceUpdateRecommendedApplyByDate")?,
+            service_update_status: aws.read_opt<ServiceUpdateStatus>(d, at, mut near, "ServiceUpdateStatus")?,
+            service_update_description: aws.read_opt<str>(d, at, mut near, "ServiceUpdateDescription")?,
+            service_update_type: aws.read_opt<ServiceUpdateType>(d, at, mut near, "ServiceUpdateType")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            engine_version: aws.read_opt<str>(d, at, mut near, "EngineVersion")?,
+            auto_update_after_recommended_apply_by_date: aws.read_opt<bool>(d, at, mut near, "AutoUpdateAfterRecommendedApplyByDate")?,
+            estimated_update_time: aws.read_opt<str>(d, at, mut near, "EstimatedUpdateTime")?,
         }
     }
 }
@@ -5532,9 +5641,10 @@ pub struct ServiceUpdatesMessage {
 
 impl aws.FromXml for ServiceUpdatesMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServiceUpdatesMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            service_updates: aws.read_list<ServiceUpdate>(d, at, "ServiceUpdates", "ServiceUpdate")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            service_updates: aws.read_list<ServiceUpdate>(d, at, mut near, "ServiceUpdates", "ServiceUpdate")?,
         }
     }
 }
@@ -5580,8 +5690,9 @@ pub struct SlotMigration {
 
 impl aws.FromXml for SlotMigration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SlotMigration {
-            progress_percentage: aws.read_opt<f64>(d, at, "ProgressPercentage")?,
+            progress_percentage: aws.read_opt<f64>(d, at, mut near, "ProgressPercentage")?,
         }
     }
 }
@@ -5745,36 +5856,37 @@ pub struct Snapshot {
 
 impl aws.FromXml for Snapshot {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Snapshot {
-            snapshot_name: aws.read_opt<str>(d, at, "SnapshotName")?,
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            replication_group_description: aws.read_opt<str>(d, at, "ReplicationGroupDescription")?,
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            snapshot_status: aws.read_opt<str>(d, at, "SnapshotStatus")?,
-            snapshot_source: aws.read_opt<str>(d, at, "SnapshotSource")?,
-            cache_node_type: aws.read_opt<str>(d, at, "CacheNodeType")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            engine_version: aws.read_opt<str>(d, at, "EngineVersion")?,
-            num_cache_nodes: aws.read_opt<i64>(d, at, "NumCacheNodes")?,
-            preferred_availability_zone: aws.read_opt<str>(d, at, "PreferredAvailabilityZone")?,
-            preferred_outpost_arn: aws.read_opt<str>(d, at, "PreferredOutpostArn")?,
-            cache_cluster_create_time: aws.read_opt<str>(d, at, "CacheClusterCreateTime")?,
-            preferred_maintenance_window: aws.read_opt<str>(d, at, "PreferredMaintenanceWindow")?,
-            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
-            port: aws.read_opt<i64>(d, at, "Port")?,
-            cache_parameter_group_name: aws.read_opt<str>(d, at, "CacheParameterGroupName")?,
-            cache_subnet_group_name: aws.read_opt<str>(d, at, "CacheSubnetGroupName")?,
-            vpc_id: aws.read_opt<str>(d, at, "VpcId")?,
-            auto_minor_version_upgrade: aws.read_opt<bool>(d, at, "AutoMinorVersionUpgrade")?,
-            snapshot_retention_limit: aws.read_opt<i64>(d, at, "SnapshotRetentionLimit")?,
-            snapshot_window: aws.read_opt<str>(d, at, "SnapshotWindow")?,
-            num_node_groups: aws.read_opt<i64>(d, at, "NumNodeGroups")?,
-            automatic_failover: aws.read_opt<AutomaticFailoverStatus>(d, at, "AutomaticFailover")?,
-            node_snapshots: aws.read_list<NodeSnapshot>(d, at, "NodeSnapshots", "NodeSnapshot")?,
-            kms_key_id: aws.read_opt<str>(d, at, "KmsKeyId")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            data_tiering: aws.read_opt<DataTieringStatus>(d, at, "DataTiering")?,
-            durability: aws.read_opt<Durability>(d, at, "Durability")?,
+            snapshot_name: aws.read_opt<str>(d, at, mut near, "SnapshotName")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            replication_group_description: aws.read_opt<str>(d, at, mut near, "ReplicationGroupDescription")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            snapshot_status: aws.read_opt<str>(d, at, mut near, "SnapshotStatus")?,
+            snapshot_source: aws.read_opt<str>(d, at, mut near, "SnapshotSource")?,
+            cache_node_type: aws.read_opt<str>(d, at, mut near, "CacheNodeType")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            engine_version: aws.read_opt<str>(d, at, mut near, "EngineVersion")?,
+            num_cache_nodes: aws.read_opt<i64>(d, at, mut near, "NumCacheNodes")?,
+            preferred_availability_zone: aws.read_opt<str>(d, at, mut near, "PreferredAvailabilityZone")?,
+            preferred_outpost_arn: aws.read_opt<str>(d, at, mut near, "PreferredOutpostArn")?,
+            cache_cluster_create_time: aws.read_opt<str>(d, at, mut near, "CacheClusterCreateTime")?,
+            preferred_maintenance_window: aws.read_opt<str>(d, at, mut near, "PreferredMaintenanceWindow")?,
+            topic_arn: aws.read_opt<str>(d, at, mut near, "TopicArn")?,
+            port: aws.read_opt<i64>(d, at, mut near, "Port")?,
+            cache_parameter_group_name: aws.read_opt<str>(d, at, mut near, "CacheParameterGroupName")?,
+            cache_subnet_group_name: aws.read_opt<str>(d, at, mut near, "CacheSubnetGroupName")?,
+            vpc_id: aws.read_opt<str>(d, at, mut near, "VpcId")?,
+            auto_minor_version_upgrade: aws.read_opt<bool>(d, at, mut near, "AutoMinorVersionUpgrade")?,
+            snapshot_retention_limit: aws.read_opt<i64>(d, at, mut near, "SnapshotRetentionLimit")?,
+            snapshot_window: aws.read_opt<str>(d, at, mut near, "SnapshotWindow")?,
+            num_node_groups: aws.read_opt<i64>(d, at, mut near, "NumNodeGroups")?,
+            automatic_failover: aws.read_opt<AutomaticFailoverStatus>(d, at, mut near, "AutomaticFailover")?,
+            node_snapshots: aws.read_list<NodeSnapshot>(d, at, mut near, "NodeSnapshots", "NodeSnapshot")?,
+            kms_key_id: aws.read_opt<str>(d, at, mut near, "KmsKeyId")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            data_tiering: aws.read_opt<DataTieringStatus>(d, at, mut near, "DataTiering")?,
+            durability: aws.read_opt<Durability>(d, at, mut near, "Durability")?,
         }
     }
 }
@@ -5853,9 +5965,10 @@ pub struct StartMigrationResponse {
 
 impl aws.FromXml for StartMigrationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StartMigrationResponse {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -5872,8 +5985,9 @@ pub struct StopMigrationResponse {
 
 impl aws.FromXml for StopMigrationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StopMigrationResponse {
-            serverless_cache: aws.read_opt<ServerlessCache>(d, at, "ServerlessCache")?,
+            serverless_cache: aws.read_opt<ServerlessCache>(d, at, mut near, "ServerlessCache")?,
         }
     }
 }
@@ -5907,11 +6021,12 @@ pub struct Subnet {
 
 impl aws.FromXml for Subnet {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Subnet {
-            subnet_identifier: aws.read_opt<str>(d, at, "SubnetIdentifier")?,
-            subnet_availability_zone: aws.read_opt<AvailabilityZone>(d, at, "SubnetAvailabilityZone")?,
-            subnet_outpost: aws.read_opt<SubnetOutpost>(d, at, "SubnetOutpost")?,
-            supported_network_types: aws.read_list<NetworkType>(d, at, "SupportedNetworkTypes", "member")?,
+            subnet_identifier: aws.read_opt<str>(d, at, mut near, "SubnetIdentifier")?,
+            subnet_availability_zone: aws.read_opt<AvailabilityZone>(d, at, mut near, "SubnetAvailabilityZone")?,
+            subnet_outpost: aws.read_opt<SubnetOutpost>(d, at, mut near, "SubnetOutpost")?,
+            supported_network_types: aws.read_list<NetworkType>(d, at, mut near, "SupportedNetworkTypes", "member")?,
         }
     }
 }
@@ -5924,8 +6039,9 @@ pub struct SubnetOutpost {
 
 impl aws.FromXml for SubnetOutpost {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SubnetOutpost {
-            subnet_outpost_arn: aws.read_opt<str>(d, at, "SubnetOutpostArn")?,
+            subnet_outpost_arn: aws.read_opt<str>(d, at, mut near, "SubnetOutpostArn")?,
         }
     }
 }
@@ -5950,9 +6066,10 @@ impl aws.Query for Tag {
 
 impl aws.FromXml for Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tag {
-            key: aws.read_opt<str>(d, at, "Key")?,
-            value: aws.read_opt<str>(d, at, "Value")?,
+            key: aws.read_opt<str>(d, at, mut near, "Key")?,
+            value: aws.read_opt<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -5966,8 +6083,9 @@ pub struct TagListMessage {
 
 impl aws.FromXml for TagListMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TagListMessage {
-            tag_list: aws.read_list<Tag>(d, at, "TagList", "Tag")?,
+            tag_list: aws.read_list<Tag>(d, at, mut near, "TagList", "Tag")?,
         }
     }
 }
@@ -5988,8 +6106,9 @@ pub struct TestFailoverResult {
 
 impl aws.FromXml for TestFailoverResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TestFailoverResult {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -6008,8 +6127,9 @@ pub struct TestMigrationResponse {
 
 impl aws.FromXml for TestMigrationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TestMigrationResponse {
-            replication_group: aws.read_opt<ReplicationGroup>(d, at, "ReplicationGroup")?,
+            replication_group: aws.read_opt<ReplicationGroup>(d, at, mut near, "ReplicationGroup")?,
         }
     }
 }
@@ -6068,12 +6188,13 @@ pub struct UnprocessedUpdateAction {
 
 impl aws.FromXml for UnprocessedUpdateAction {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UnprocessedUpdateAction {
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            service_update_name: aws.read_opt<str>(d, at, "ServiceUpdateName")?,
-            error_type: aws.read_opt<str>(d, at, "ErrorType")?,
-            error_message: aws.read_opt<str>(d, at, "ErrorMessage")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            service_update_name: aws.read_opt<str>(d, at, mut near, "ServiceUpdateName")?,
+            error_type: aws.read_opt<str>(d, at, mut near, "ErrorType")?,
+            error_message: aws.read_opt<str>(d, at, mut near, "ErrorMessage")?,
         }
     }
 }
@@ -6125,24 +6246,25 @@ pub struct UpdateAction {
 
 impl aws.FromXml for UpdateAction {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateAction {
-            replication_group_id: aws.read_opt<str>(d, at, "ReplicationGroupId")?,
-            cache_cluster_id: aws.read_opt<str>(d, at, "CacheClusterId")?,
-            service_update_name: aws.read_opt<str>(d, at, "ServiceUpdateName")?,
-            service_update_release_date: aws.read_opt<str>(d, at, "ServiceUpdateReleaseDate")?,
-            service_update_severity: aws.read_opt<ServiceUpdateSeverity>(d, at, "ServiceUpdateSeverity")?,
-            service_update_status: aws.read_opt<ServiceUpdateStatus>(d, at, "ServiceUpdateStatus")?,
-            service_update_recommended_apply_by_date: aws.read_opt<str>(d, at, "ServiceUpdateRecommendedApplyByDate")?,
-            service_update_type: aws.read_opt<ServiceUpdateType>(d, at, "ServiceUpdateType")?,
-            update_action_available_date: aws.read_opt<str>(d, at, "UpdateActionAvailableDate")?,
-            update_action_status: aws.read_opt<UpdateActionStatus>(d, at, "UpdateActionStatus")?,
-            nodes_updated: aws.read_opt<str>(d, at, "NodesUpdated")?,
-            update_action_status_modified_date: aws.read_opt<str>(d, at, "UpdateActionStatusModifiedDate")?,
-            sla_met: aws.read_opt<SlaMet>(d, at, "SlaMet")?,
-            node_group_update_status: aws.read_list<NodeGroupUpdateStatus>(d, at, "NodeGroupUpdateStatus", "NodeGroupUpdateStatus")?,
-            cache_node_update_status: aws.read_list<CacheNodeUpdateStatus>(d, at, "CacheNodeUpdateStatus", "CacheNodeUpdateStatus")?,
-            estimated_update_time: aws.read_opt<str>(d, at, "EstimatedUpdateTime")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
+            replication_group_id: aws.read_opt<str>(d, at, mut near, "ReplicationGroupId")?,
+            cache_cluster_id: aws.read_opt<str>(d, at, mut near, "CacheClusterId")?,
+            service_update_name: aws.read_opt<str>(d, at, mut near, "ServiceUpdateName")?,
+            service_update_release_date: aws.read_opt<str>(d, at, mut near, "ServiceUpdateReleaseDate")?,
+            service_update_severity: aws.read_opt<ServiceUpdateSeverity>(d, at, mut near, "ServiceUpdateSeverity")?,
+            service_update_status: aws.read_opt<ServiceUpdateStatus>(d, at, mut near, "ServiceUpdateStatus")?,
+            service_update_recommended_apply_by_date: aws.read_opt<str>(d, at, mut near, "ServiceUpdateRecommendedApplyByDate")?,
+            service_update_type: aws.read_opt<ServiceUpdateType>(d, at, mut near, "ServiceUpdateType")?,
+            update_action_available_date: aws.read_opt<str>(d, at, mut near, "UpdateActionAvailableDate")?,
+            update_action_status: aws.read_opt<UpdateActionStatus>(d, at, mut near, "UpdateActionStatus")?,
+            nodes_updated: aws.read_opt<str>(d, at, mut near, "NodesUpdated")?,
+            update_action_status_modified_date: aws.read_opt<str>(d, at, mut near, "UpdateActionStatusModifiedDate")?,
+            sla_met: aws.read_opt<SlaMet>(d, at, mut near, "SlaMet")?,
+            node_group_update_status: aws.read_list<NodeGroupUpdateStatus>(d, at, mut near, "NodeGroupUpdateStatus", "NodeGroupUpdateStatus")?,
+            cache_node_update_status: aws.read_list<CacheNodeUpdateStatus>(d, at, mut near, "CacheNodeUpdateStatus", "CacheNodeUpdateStatus")?,
+            estimated_update_time: aws.read_opt<str>(d, at, mut near, "EstimatedUpdateTime")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
         }
     }
 }
@@ -6156,9 +6278,10 @@ pub struct UpdateActionResultsMessage {
 
 impl aws.FromXml for UpdateActionResultsMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateActionResultsMessage {
-            processed_update_actions: aws.read_list<ProcessedUpdateAction>(d, at, "ProcessedUpdateActions", "ProcessedUpdateAction")?,
-            unprocessed_update_actions: aws.read_list<UnprocessedUpdateAction>(d, at, "UnprocessedUpdateActions", "UnprocessedUpdateAction")?,
+            processed_update_actions: aws.read_list<ProcessedUpdateAction>(d, at, mut near, "ProcessedUpdateActions", "ProcessedUpdateAction")?,
+            unprocessed_update_actions: aws.read_list<UnprocessedUpdateAction>(d, at, mut near, "UnprocessedUpdateActions", "UnprocessedUpdateAction")?,
         }
     }
 }
@@ -6174,9 +6297,10 @@ pub struct UpdateActionsMessage {
 
 impl aws.FromXml for UpdateActionsMessage {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateActionsMessage {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            update_actions: aws.read_list<UpdateAction>(d, at, "UpdateActions", "UpdateAction")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            update_actions: aws.read_list<UpdateAction>(d, at, mut near, "UpdateActions", "UpdateAction")?,
         }
     }
 }
@@ -6223,16 +6347,17 @@ pub struct User {
 
 impl aws.FromXml for User {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         User {
-            user_id: aws.read_opt<str>(d, at, "UserId")?,
-            user_name: aws.read_opt<str>(d, at, "UserName")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            minimum_engine_version: aws.read_opt<str>(d, at, "MinimumEngineVersion")?,
-            access_string: aws.read_opt<str>(d, at, "AccessString")?,
-            user_group_ids: aws.read_list<str>(d, at, "UserGroupIds", "member")?,
-            authentication: aws.read_opt<Authentication>(d, at, "Authentication")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
+            user_id: aws.read_opt<str>(d, at, mut near, "UserId")?,
+            user_name: aws.read_opt<str>(d, at, mut near, "UserName")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            minimum_engine_version: aws.read_opt<str>(d, at, mut near, "MinimumEngineVersion")?,
+            access_string: aws.read_opt<str>(d, at, mut near, "AccessString")?,
+            user_group_ids: aws.read_list<str>(d, at, mut near, "UserGroupIds", "member")?,
+            authentication: aws.read_opt<Authentication>(d, at, mut near, "Authentication")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
         }
     }
 }
@@ -6261,16 +6386,17 @@ pub struct UserGroup {
 
 impl aws.FromXml for UserGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UserGroup {
-            user_group_id: aws.read_opt<str>(d, at, "UserGroupId")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            engine: aws.read_opt<str>(d, at, "Engine")?,
-            user_ids: aws.read_list<str>(d, at, "UserIds", "member")?,
-            minimum_engine_version: aws.read_opt<str>(d, at, "MinimumEngineVersion")?,
-            pending_changes: aws.read_opt<UserGroupPendingChanges>(d, at, "PendingChanges")?,
-            replication_groups: aws.read_list<str>(d, at, "ReplicationGroups", "member")?,
-            serverless_caches: aws.read_list<str>(d, at, "ServerlessCaches", "member")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
+            user_group_id: aws.read_opt<str>(d, at, mut near, "UserGroupId")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            engine: aws.read_opt<str>(d, at, mut near, "Engine")?,
+            user_ids: aws.read_list<str>(d, at, mut near, "UserIds", "member")?,
+            minimum_engine_version: aws.read_opt<str>(d, at, mut near, "MinimumEngineVersion")?,
+            pending_changes: aws.read_opt<UserGroupPendingChanges>(d, at, mut near, "PendingChanges")?,
+            replication_groups: aws.read_list<str>(d, at, mut near, "ReplicationGroups", "member")?,
+            serverless_caches: aws.read_list<str>(d, at, mut near, "ServerlessCaches", "member")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
         }
     }
 }
@@ -6285,9 +6411,10 @@ pub struct UserGroupPendingChanges {
 
 impl aws.FromXml for UserGroupPendingChanges {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UserGroupPendingChanges {
-            user_ids_to_remove: aws.read_list<str>(d, at, "UserIdsToRemove", "member")?,
-            user_ids_to_add: aws.read_list<str>(d, at, "UserIdsToAdd", "member")?,
+            user_ids_to_remove: aws.read_list<str>(d, at, mut near, "UserIdsToRemove", "member")?,
+            user_ids_to_add: aws.read_list<str>(d, at, mut near, "UserIdsToAdd", "member")?,
         }
     }
 }
@@ -6302,9 +6429,10 @@ pub struct UserGroupsUpdateStatus {
 
 impl aws.FromXml for UserGroupsUpdateStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UserGroupsUpdateStatus {
-            user_group_ids_to_add: aws.read_list<str>(d, at, "UserGroupIdsToAdd", "member")?,
-            user_group_ids_to_remove: aws.read_list<str>(d, at, "UserGroupIdsToRemove", "member")?,
+            user_group_ids_to_add: aws.read_list<str>(d, at, mut near, "UserGroupIdsToAdd", "member")?,
+            user_group_ids_to_remove: aws.read_list<str>(d, at, mut near, "UserGroupIdsToRemove", "member")?,
         }
     }
 }

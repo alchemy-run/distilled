@@ -81,7 +81,7 @@ pub fn update_user_customer_analytics_config_partial(req: UpdateUserCustomerAnal
     w.field_opt("task_digest", req.task_digest)
     w.field_opt("account_detail_tabs", req.account_detail_tabs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_CUSTOMER_ANALYTICS_CONFIG_PARTIAL, to, move call, move about)? {

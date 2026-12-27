@@ -250,10 +250,25 @@ priv fn four_bytes(n: u32) -> str {
 pub fn prefixed_headers(res: http.ClientResponse, prefix: str) -> Map<str, str> {
     let out: Map<str, str> = Map.new()
     for h in res.headers.entries() {
-        let name = std.text.lower(h.name)
-        if name.starts_with(std.text.lower(prefix)) { out.insert("${name[prefix.len()..]}", std.text.from_utf8_lossy(h.value)) }
+        if h.name.len() >= prefix.len() && std.text.eq_ignore_ascii_case(h.name[..prefix.len()], prefix) {
+            out.insert(std.text.lower(h.name[prefix.len()..]), std.text.from_utf8_lossy(h.value))
+        }
     }
     out
+}
+
+/// The lengths of an answer's header names, a bit for each. An operation that reads forty headers
+/// of an answer that has ten looks only for those that can be there.
+pub fn header_lengths(res: http.ClientResponse) -> u64 {
+    let out: u64 = 0
+    for h in res.headers.entries() { out = out | (1u64 << (h.name.len() & 63)) }
+    out
+}
+
+/// The response header `name`, given the answer's [[header_lengths]].
+@inline(always)
+pub fn header_in(res: http.ClientResponse, lengths: u64, name: str) -> Option<str> {
+    if (lengths >> (name.len() & 63)) & 1 == 0 { .None } else { res.header(name) }
 }
 
 /// A numeric response header.

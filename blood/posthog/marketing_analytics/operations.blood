@@ -549,7 +549,7 @@ pub fn list_marketing_analytics_entity_ages(req: ListMarketingAnalyticsEntityAge
     w.field_patch("compare_to", req.compare_to)
     w.field_opt("integration_source_ids", req.integration_source_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_MARKETING_ANALYTICS_ENTITY_AGES, to, move call, move about)? {
@@ -588,7 +588,7 @@ pub fn list_marketing_analytics_entity_changes(req: ListMarketingAnalyticsEntity
     w.field_opt("ids", req.ids)
     w.field_opt("integration_source_ids", req.integration_source_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_MARKETING_ANALYTICS_ENTITY_CHANGES, to, move call, move about)? {

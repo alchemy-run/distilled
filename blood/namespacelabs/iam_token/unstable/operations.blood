@@ -44,7 +44,7 @@ pub fn batch_revoke_revokable_token(req: BatchRevokeRevokableTokenRequest) -> Ba
     w.field_opt("createdByActorId", req.created_by_actor_id)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_REVOKE_REVOKABLE_TOKEN, to, move call, move about)? {
@@ -102,7 +102,7 @@ pub fn create_revokable_token(req: CreateRevokableTokenRequest) -> CreateRevokab
     w.field_opt("access", req.access)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REVOKABLE_TOKEN, to, move call, move about)? {

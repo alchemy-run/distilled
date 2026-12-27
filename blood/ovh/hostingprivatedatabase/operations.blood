@@ -39,7 +39,7 @@ pub fn confirm_hosting_private_database_termination(req: ConfirmHostingPrivateDa
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_HOSTING_PRIVATE_DATABASE_TERMINATION, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn create_hosting_private_database_change_version(req: CreateHostingPrivateD
     w.begin_object()
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_PRIVATE_DATABASE_CHANGE_VERSION, to, move call, move about)? {
@@ -325,7 +325,7 @@ pub fn create_hosting_private_database_database_wizard(req: CreateHostingPrivate
     w.field("password", req.password)
     w.field_str("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_PRIVATE_DATABASE_DATABASE_WIZARD, to, move call, move about)? {
@@ -536,7 +536,7 @@ pub fn create_hosting_private_database_user_grant(req: CreateHostingPrivateDatab
     w.field_str("databaseName", req.database_name)
     w.field("grant", req.grant)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_PRIVATE_DATABASE_USER_GRANT, to, move call, move about)? {
@@ -2339,7 +2339,7 @@ pub fn update_hosting_private_database_user_grant(req: UpdateHostingPrivateDatab
     w.begin_object()
     w.field("grant", req.grant)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_HOSTING_PRIVATE_DATABASE_USER_GRANT, to, move call, move about)? {

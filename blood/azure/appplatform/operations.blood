@@ -86,7 +86,7 @@ pub fn api_portals_create_or_update(req: ApiPortalsCreateOrUpdateRequest) -> Api
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(API_PORTALS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -377,7 +377,7 @@ pub fn buildpack_binding_create_or_update(req: BuildpackBindingCreateOrUpdateReq
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BUILDPACK_BINDING_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -624,7 +624,7 @@ pub fn certificates_create_or_update(req: CertificatesCreateOrUpdateRequest) -> 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CERTIFICATES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -785,7 +785,7 @@ pub fn configuration_services_create_or_update(req: ConfigurationServicesCreateO
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -826,7 +826,7 @@ pub fn container_registries_create_or_update(req: ContainerRegistriesCreateOrUpd
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_REGISTRIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -913,7 +913,7 @@ pub fn customized_accelerators_create_or_update(req: CustomizedAcceleratorsCreat
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CUSTOMIZED_ACCELERATORS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1872,7 +1872,7 @@ pub fn dev_tool_portals_create_or_update(req: DevToolPortalsCreateOrUpdateReques
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEV_TOOL_PORTALS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2334,7 +2334,7 @@ pub fn gateway_route_configs_create_or_update(req: GatewayRouteConfigsCreateOrUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GATEWAY_ROUTE_CONFIGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2376,7 +2376,7 @@ pub fn gateways_create_or_update(req: GatewaysCreateOrUpdateRequest) -> Gateways
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GATEWAYS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6384,7 +6384,7 @@ pub fn monitoring_settings_update_patch(req: MonitoringSettingsUpdatePatchReques
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MONITORING_SETTINGS_UPDATE_PATCH, to, move call, move about)? {
@@ -6424,7 +6424,7 @@ pub fn monitoring_settings_update_put(req: MonitoringSettingsUpdatePutRequest) -
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MONITORING_SETTINGS_UPDATE_PUT, to, move call, move about)? {
@@ -6464,7 +6464,7 @@ pub fn regenerate_service_test_key(req: RegenerateServiceTestKeyRequest) -> Test
     w.begin_object()
     w.field("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_SERVICE_TEST_KEY, to, move call, move about)? {
@@ -6895,7 +6895,7 @@ pub fn storages_create_or_update(req: StoragesCreateOrUpdateRequest) -> Storages
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STORAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7276,7 +7276,7 @@ pub fn validate_configuration_service(req: ValidateConfigurationServiceRequest) 
     w.begin_object()
     w.field_opt("gitProperty", req.git_property)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CONFIGURATION_SERVICE, to, move call, move about)? {
@@ -7325,7 +7325,7 @@ pub fn validate_configuration_service_resource(req: ValidateConfigurationService
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CONFIGURATION_SERVICE_RESOURCE, to, move call, move about)? {
@@ -7374,7 +7374,7 @@ pub fn validate_container_registry(req: ValidateContainerRegistryRequest) -> Con
     w.begin_object()
     w.field("credentials", req.credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CONTAINER_REGISTRY, to, move call, move about)? {
@@ -7430,7 +7430,7 @@ pub fn validate_customized_accelerator(req: ValidateCustomizedAcceleratorRequest
     w.field_opt("acceleratorTags", req.accelerator_tags)
     w.field("gitRepository", req.git_repository)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CUSTOMIZED_ACCELERATOR, to, move call, move about)? {

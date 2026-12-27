@@ -71,7 +71,7 @@ pub fn create_envelope_descriptor_envelope(req: CreateEnvelopeDescriptorEnvelope
     w.field_opt("expiration", req.expiration)
     w.field_opt("documents", req.documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENVELOPE_DESCRIPTOR_ENVELOPE, to, move call, move about)? {
@@ -257,7 +257,7 @@ pub fn create_envelope_document_template_user_data(req: CreateEnvelopeDocumentTe
     w.field_opt("seller", req.seller)
     w.field_opt("customerName", req.customer_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENVELOPE_DOCUMENT_TEMPLATE_USER_DATA, to, move call, move about)? {

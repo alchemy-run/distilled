@@ -46,7 +46,7 @@ pub fn delete_recommendation_preferences(req: DeleteRecommendationPreferencesReq
     w.field_opt("scope", req.r#scope)
     w.field("recommendationPreferenceNames", req.recommendation_preference_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_RECOMMENDATION_PREFERENCES, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn describe_recommendation_export_jobs(req: DescribeRecommendationExportJobs
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_RECOMMENDATION_EXPORT_JOBS, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn export_auto_scaling_group_recommendations(req: ExportAutoScalingGroupReco
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.field_opt("recommendationPreferences", req.recommendation_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_AUTO_SCALING_GROUP_RECOMMENDATIONS, to, move call, move about)? {
@@ -256,7 +256,7 @@ pub fn export_ebs_volume_recommendations(req: ExportEBSVolumeRecommendationsRequ
     w.field_opt("fileFormat", req.file_format)
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_EBS_VOLUME_RECOMMENDATIONS, to, move call, move about)? {
@@ -317,7 +317,7 @@ pub fn export_ec2_instance_recommendations(req: ExportEC2InstanceRecommendations
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.field_opt("recommendationPreferences", req.recommendation_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_EC2_INSTANCE_RECOMMENDATIONS, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn export_ecs_service_recommendations(req: ExportECSServiceRecommendationsRe
     w.field_opt("fileFormat", req.file_format)
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_ECS_SERVICE_RECOMMENDATIONS, to, move call, move about)? {
@@ -436,7 +436,7 @@ pub fn export_idle_recommendations(req: ExportIdleRecommendationsRequest) -> Exp
     w.field_opt("fileFormat", req.file_format)
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_IDLE_RECOMMENDATIONS, to, move call, move about)? {
@@ -496,7 +496,7 @@ pub fn export_lambda_function_recommendations(req: ExportLambdaFunctionRecommend
     w.field_opt("fileFormat", req.file_format)
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_LAMBDA_FUNCTION_RECOMMENDATIONS, to, move call, move about)? {
@@ -556,7 +556,7 @@ pub fn export_license_recommendations(req: ExportLicenseRecommendationsRequest) 
     w.field_opt("fileFormat", req.file_format)
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_LICENSE_RECOMMENDATIONS, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn export_rds_database_recommendations(req: ExportRDSDatabaseRecommendations
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.field_opt("recommendationPreferences", req.recommendation_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_RDS_DATABASE_RECOMMENDATIONS, to, move call, move about)? {
@@ -675,7 +675,7 @@ pub fn get_auto_scaling_group_recommendations(req: GetAutoScalingGroupRecommenda
     w.field_opt("filters", req.filters)
     w.field_opt("recommendationPreferences", req.recommendation_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_AUTO_SCALING_GROUP_RECOMMENDATIONS, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn get_ebs_volume_recommendations(req: GetEBSVolumeRecommendationsRequest) -
     w.field_opt("filters", req.filters)
     w.field_opt("accountIds", req.account_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_EBS_VOLUME_RECOMMENDATIONS, to, move call, move about)? {
@@ -790,7 +790,7 @@ pub fn get_ec2_instance_recommendations(req: GetEC2InstanceRecommendationsReques
     w.field_opt("accountIds", req.account_ids)
     w.field_opt("recommendationPreferences", req.recommendation_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_EC2_INSTANCE_RECOMMENDATIONS, to, move call, move about)? {
@@ -960,7 +960,7 @@ pub fn get_ecs_service_recommendations(req: GetECSServiceRecommendationsRequest)
     w.field_opt("filters", req.filters)
     w.field_opt("accountIds", req.account_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ECS_SERVICE_RECOMMENDATIONS, to, move call, move about)? {
@@ -1108,7 +1108,7 @@ pub fn get_enrollment_statuses_for_organization(req: GetEnrollmentStatusesForOrg
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ENROLLMENT_STATUSES_FOR_ORGANIZATION, to, move call, move about)? {
@@ -1197,7 +1197,7 @@ pub fn get_idle_recommendations(req: GetIdleRecommendationsRequest) -> GetIdleRe
     w.field_opt("accountIds", req.account_ids)
     w.field_opt("orderBy", req.order_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_IDLE_RECOMMENDATIONS, to, move call, move about)? {
@@ -1253,7 +1253,7 @@ pub fn get_lambda_function_recommendations(req: GetLambdaFunctionRecommendations
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_LAMBDA_FUNCTION_RECOMMENDATIONS, to, move call, move about)? {
@@ -1344,7 +1344,7 @@ pub fn get_license_recommendations(req: GetLicenseRecommendationsRequest) -> Get
     w.field_opt("filters", req.filters)
     w.field_opt("accountIds", req.account_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_LICENSE_RECOMMENDATIONS, to, move call, move about)? {
@@ -1456,7 +1456,7 @@ pub fn get_rds_database_recommendations(req: GetRDSDatabaseRecommendationsReques
     w.field_opt("accountIds", req.account_ids)
     w.field_opt("recommendationPreferences", req.recommendation_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RDS_DATABASE_RECOMMENDATIONS, to, move call, move about)? {
@@ -1513,7 +1513,7 @@ pub fn get_recommendation_preferences(req: GetRecommendationPreferencesRequest) 
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RECOMMENDATION_PREFERENCES, to, move call, move about)? {
@@ -1702,7 +1702,7 @@ pub fn put_recommendation_preferences(req: PutRecommendationPreferencesRequest) 
     w.field_opt("preferredResources", req.preferred_resources)
     w.field_opt("savingsEstimationMode", req.savings_estimation_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_RECOMMENDATION_PREFERENCES, to, move call, move about)? {
@@ -1760,7 +1760,7 @@ pub fn update_enrollment_status(req: UpdateEnrollmentStatusRequest) -> UpdateEnr
     w.field("status", req.status)
     w.field_opt("includeMemberAccounts", req.include_member_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENROLLMENT_STATUS, to, move call, move about)? {

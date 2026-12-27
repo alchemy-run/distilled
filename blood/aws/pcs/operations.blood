@@ -53,7 +53,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -129,7 +129,7 @@ pub fn create_compute_node_group(req: CreateComputeNodeGroupRequest) -> CreateCo
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COMPUTE_NODE_GROUP, to, move call, move about)? {
@@ -922,7 +922,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("slurmConfiguration", req.slurm_configuration)
     w.field_opt("scheduler", req.scheduler)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -986,7 +986,7 @@ pub fn update_compute_node_group(req: UpdateComputeNodeGroupRequest) -> UpdateCo
     w.field_opt("instanceHealthChecks", req.instance_health_checks)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_COMPUTE_NODE_GROUP, to, move call, move about)? {

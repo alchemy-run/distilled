@@ -52,7 +52,7 @@ pub fn create_custom_environment(req: CreateCustomEnvironmentRequest) -> CreateC
     w.field_opt("branchMatcher", req.branch_matcher)
     w.field_opt("copyEnvVarsFrom", req.copy_env_vars_from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_ENVIRONMENT, to, move call, move about)? {
@@ -107,7 +107,7 @@ pub fn create_shared_env_variable(req: CreateSharedEnvVariableRequest) -> Create
     w.field_opt("target", req.target)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHARED_ENV_VARIABLE, to, move call, move about)? {
@@ -512,7 +512,7 @@ pub fn update_custom_environment(req: UpdateCustomEnvironmentRequest) -> UpdateC
     w.field_opt("description", req.description)
     w.field_patch("branchMatcher", req.branch_matcher)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_ENVIRONMENT, to, move call, move about)? {

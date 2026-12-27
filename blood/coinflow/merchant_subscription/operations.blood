@@ -67,7 +67,7 @@ pub fn create_plan(req: CreatePlanRequest) -> SubscriptionPlan
     w.field_opt("active", req.active)
     w.field_opt("merchantInitiated", req.merchant_initiated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLAN, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> SubscriptionPlan
     w.field_opt("active", req.active)
     w.field_opt("merchantInitiated", req.merchant_initiated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PLAN, to, move call, move about)? {

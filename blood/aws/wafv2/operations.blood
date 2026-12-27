@@ -120,7 +120,7 @@ pub fn check_capacity(req: CheckCapacityRequest) -> CheckCapacityResponse
     w.field("Scope", req.r#scope)
     w.field("Rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CHECK_CAPACITY, to, move call, move about)? {
@@ -174,7 +174,7 @@ pub fn create_api_key(req: CreateAPIKeyRequest) -> CreateAPIKeyResponse
     w.field("Scope", req.r#scope)
     w.field("TokenDomains", req.token_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_API_KEY, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn create_ip_set(req: CreateIPSetRequest) -> CreateIPSetResponse
     w.field("Addresses", req.addresses)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IP_SET, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_regex_pattern_set(req: CreateRegexPatternSetRequest) -> CreateRege
     w.field("RegularExpressionList", req.regular_expression_list)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REGEX_PATTERN_SET, to, move call, move about)? {
@@ -346,7 +346,7 @@ pub fn create_rule_group(req: CreateRuleGroupRequest) -> CreateRuleGroupResponse
     w.field_opt("CustomResponseBodies", req.custom_response_bodies)
     w.field_opt("MonetizationConfig", req.monetization_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RULE_GROUP, to, move call, move about)? {
@@ -430,7 +430,7 @@ pub fn create_web_acl(req: CreateWebACLRequest) -> CreateWebACLResponse
     w.field_opt("MonetizationConfig", req.monetization_config)
     w.field_opt("AnalyticsConfig", req.analytics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_ACL, to, move call, move about)? {
@@ -484,7 +484,7 @@ pub fn delete_api_key(req: DeleteAPIKeyRequest) -> ()
     w.field("Scope", req.r#scope)
     w.field_str("APIKey", req.api_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_API_KEY, to, move call, move about)? {
@@ -579,7 +579,7 @@ pub fn delete_ip_set(req: DeleteIPSetRequest) -> ()
     w.field_str("Id", req.id)
     w.field_str("LockToken", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_IP_SET, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn delete_logging_configuration(req: DeleteLoggingConfigurationRequest) -> (
     w.field_opt("LogType", req.log_type)
     w.field_opt("LogScope", req.log_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_LOGGING_CONFIGURATION, to, move call, move about)? {
@@ -716,7 +716,7 @@ pub fn delete_regex_pattern_set(req: DeleteRegexPatternSetRequest) -> ()
     w.field_str("Id", req.id)
     w.field_str("LockToken", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_REGEX_PATTERN_SET, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn delete_rule_group(req: DeleteRuleGroupRequest) -> ()
     w.field_str("Id", req.id)
     w.field_str("LockToken", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_RULE_GROUP, to, move call, move about)? {
@@ -834,7 +834,7 @@ pub fn delete_web_acl(req: DeleteWebACLRequest) -> ()
     w.field_str("Id", req.id)
     w.field_str("LockToken", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_WEB_ACL, to, move call, move about)? {
@@ -879,7 +879,7 @@ pub fn describe_all_managed_products(req: DescribeAllManagedProductsRequest) -> 
     w.begin_object()
     w.field("Scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ALL_MANAGED_PRODUCTS, to, move call, move about)? {
@@ -919,7 +919,7 @@ pub fn describe_managed_products_by_vendor(req: DescribeManagedProductsByVendorR
     w.field_str("VendorName", req.vendor_name)
     w.field("Scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MANAGED_PRODUCTS_BY_VENDOR, to, move call, move about)? {
@@ -965,7 +965,7 @@ pub fn describe_managed_rule_group(req: DescribeManagedRuleGroupRequest) -> Desc
     w.field("Scope", req.r#scope)
     w.field_opt("VersionName", req.version_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MANAGED_RULE_GROUP, to, move call, move about)? {
@@ -1066,7 +1066,7 @@ pub fn generate_mobile_sdk_release_url(req: GenerateMobileSdkReleaseUrlRequest) 
     w.field("Platform", req.platform)
     w.field_str("ReleaseVersion", req.release_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_MOBILE_SDK_RELEASE_URL, to, move call, move about)? {
@@ -1115,7 +1115,7 @@ pub fn get_decrypted_api_key(req: GetDecryptedAPIKeyRequest) -> GetDecryptedAPIK
     w.field("Scope", req.r#scope)
     w.field_str("APIKey", req.api_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DECRYPTED_API_KEY, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn get_event(req: GetEventRequest) -> GetEventResponse
     w.field_str("EventId", req.event_id)
     w.field_str("WebAclArn", req.web_acl_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_EVENT, to, move call, move about)? {
@@ -1206,7 +1206,7 @@ pub fn get_event_actor(req: GetEventActorRequest) -> GetEventActorResponse
     w.field("Scope", req.r#scope)
     w.field_str("EventActorId", req.event_actor_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_EVENT_ACTOR, to, move call, move about)? {
@@ -1249,7 +1249,7 @@ pub fn get_ip_set(req: GetIPSetRequest) -> GetIPSetResponse
     w.field("Scope", req.r#scope)
     w.field_str("Id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_IP_SET, to, move call, move about)? {
@@ -1292,7 +1292,7 @@ pub fn get_logging_configuration(req: GetLoggingConfigurationRequest) -> GetLogg
     w.field_opt("LogType", req.log_type)
     w.field_opt("LogScope", req.log_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_LOGGING_CONFIGURATION, to, move call, move about)? {
@@ -1341,7 +1341,7 @@ pub fn get_managed_rule_set(req: GetManagedRuleSetRequest) -> GetManagedRuleSetR
     w.field("Scope", req.r#scope)
     w.field_str("Id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MANAGED_RULE_SET, to, move call, move about)? {
@@ -1388,7 +1388,7 @@ pub fn get_mobile_sdk_release(req: GetMobileSdkReleaseRequest) -> GetMobileSdkRe
     w.field("Platform", req.platform)
     w.field_str("ReleaseVersion", req.release_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MOBILE_SDK_RELEASE, to, move call, move about)? {
@@ -1486,7 +1486,7 @@ pub fn get_rate_based_statement_managed_keys(req: GetRateBasedStatementManagedKe
     w.field_opt("RuleGroupRuleName", req.rule_group_rule_name)
     w.field_str("RuleName", req.rule_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RATE_BASED_STATEMENT_MANAGED_KEYS, to, move call, move about)? {
@@ -1530,7 +1530,7 @@ pub fn get_regex_pattern_set(req: GetRegexPatternSetRequest) -> GetRegexPatternS
     w.field("Scope", req.r#scope)
     w.field_str("Id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_REGEX_PATTERN_SET, to, move call, move about)? {
@@ -1732,7 +1732,7 @@ pub fn get_rule_group(req: GetRuleGroupRequest) -> GetRuleGroupResponse
     w.field_opt("Id", req.id)
     w.field_opt("ARN", req.arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RULE_GROUP, to, move call, move about)? {
@@ -1883,7 +1883,7 @@ pub fn get_web_acl(req: GetWebACLRequest) -> GetWebACLResponse
     w.field_opt("Id", req.id)
     w.field_opt("ARN", req.arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_WEB_ACL, to, move call, move about)? {
@@ -1985,7 +1985,7 @@ pub fn list_api_keys(req: ListAPIKeysRequest) -> ListAPIKeysResponse
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_API_KEYS, to, move call, move about)? {
@@ -2029,7 +2029,7 @@ pub fn list_available_managed_rule_groups(req: ListAvailableManagedRuleGroupsReq
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AVAILABLE_MANAGED_RULE_GROUPS, to, move call, move about)? {
@@ -2073,7 +2073,7 @@ pub fn list_available_managed_rule_group_versions(req: ListAvailableManagedRuleG
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AVAILABLE_MANAGED_RULE_GROUP_VERSIONS, to, move call, move about)? {
@@ -2273,7 +2273,7 @@ pub fn list_ip_sets(req: ListIPSetsRequest) -> ListIPSetsResponse
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IP_SETS, to, move call, move about)? {
@@ -2315,7 +2315,7 @@ pub fn list_logging_configurations(req: ListLoggingConfigurationsRequest) -> Lis
     w.field_opt("Limit", req.limit)
     w.field_opt("LogScope", req.log_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LOGGING_CONFIGURATIONS, to, move call, move about)? {
@@ -2362,7 +2362,7 @@ pub fn list_managed_rule_sets(req: ListManagedRuleSetsRequest) -> ListManagedRul
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MANAGED_RULE_SETS, to, move call, move about)? {
@@ -2408,7 +2408,7 @@ pub fn list_mobile_sdk_releases(req: ListMobileSdkReleasesRequest) -> ListMobile
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MOBILE_SDK_RELEASES, to, move call, move about)? {
@@ -2450,7 +2450,7 @@ pub fn list_regex_pattern_sets(req: ListRegexPatternSetsRequest) -> ListRegexPat
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REGEX_PATTERN_SETS, to, move call, move about)? {
@@ -2499,7 +2499,7 @@ pub fn list_resources_for_web_acl(req: ListResourcesForWebACLRequest) -> ListRes
     w.field_str("WebACLArn", req.web_acl_arn)
     w.field_opt("ResourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCES_FOR_WEB_ACL, to, move call, move about)? {
@@ -2542,7 +2542,7 @@ pub fn list_rule_groups(req: ListRuleGroupsRequest) -> ListRuleGroupsResponse
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RULE_GROUPS, to, move call, move about)? {
@@ -2689,7 +2689,7 @@ pub fn list_web_ac_ls(req: ListWebACLsRequest) -> ListWebACLsResponse
     w.field_opt("NextMarker", req.next_marker)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WEB_AC_LS, to, move call, move about)? {
@@ -2825,7 +2825,7 @@ pub fn put_managed_rule_set_versions(req: PutManagedRuleSetVersionsRequest) -> P
     w.field_opt("RecommendedVersion", req.recommended_version)
     w.field_opt("VersionsToPublish", req.versions_to_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_MANAGED_RULE_SET_VERSIONS, to, move call, move about)? {
@@ -3045,7 +3045,7 @@ pub fn update_ip_set(req: UpdateIPSetRequest) -> UpdateIPSetResponse
     w.field("Addresses", req.addresses)
     w.field_str("LockToken", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IP_SET, to, move call, move about)? {
@@ -3169,7 +3169,7 @@ pub fn update_regex_pattern_set(req: UpdateRegexPatternSetRequest) -> UpdateRege
     w.field("RegularExpressionList", req.regular_expression_list)
     w.field_str("LockToken", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGEX_PATTERN_SET, to, move call, move about)? {
@@ -3246,7 +3246,7 @@ pub fn update_rule_group(req: UpdateRuleGroupRequest) -> UpdateRuleGroupResponse
     w.field_opt("CustomResponseBodies", req.custom_response_bodies)
     w.field_opt("MonetizationConfig", req.monetization_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RULE_GROUP, to, move call, move about)? {
@@ -3346,7 +3346,7 @@ pub fn update_web_acl(req: UpdateWebACLRequest) -> UpdateWebACLResponse
     w.field_opt("MonetizationConfig", req.monetization_config)
     w.field_opt("AnalyticsConfig", req.analytics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WEB_ACL, to, move call, move about)? {

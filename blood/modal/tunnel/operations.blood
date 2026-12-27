@@ -32,7 +32,7 @@ pub fn start_tunnel(req: StartTunnelRequest) -> StartTunnelResponse
     w.field_opt("unencrypted", req.unencrypted)
     w.field_opt("tunnelType", req.tunnel_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, StartTunnelResponse>(START_TUNNEL, to, target, data, 696, 697, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

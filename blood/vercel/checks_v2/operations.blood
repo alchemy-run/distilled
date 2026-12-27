@@ -104,7 +104,7 @@ pub fn create_project_check(req: CreateProjectCheckRequest) -> CreateProjectChec
     w.field_opt("source", req.source)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_CHECK, to, move call, move about)? {
@@ -440,7 +440,7 @@ pub fn update_deployment_check_run(req: UpdateDeploymentCheckRunRequest) -> Upda
     w.field_opt("conclusion", req.conclusion)
     w.field_opt("conclusionText", req.conclusion_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEPLOYMENT_CHECK_RUN, to, move call, move about)? {
@@ -497,7 +497,7 @@ pub fn update_project_check(req: UpdateProjectCheckRequest) -> UpdateProjectChec
     w.field_opt("blocks", req.blocks)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_CHECK, to, move call, move about)? {

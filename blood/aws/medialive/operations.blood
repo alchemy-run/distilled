@@ -291,7 +291,7 @@ pub fn batch_update_schedule(req: BatchUpdateScheduleRequest) -> BatchUpdateSche
     w.field_opt("creates", req.creates)
     w.field_opt("deletes", req.deletes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_SCHEDULE, to, move call, move about)? {
@@ -739,7 +739,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_str("requestId", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -799,7 +799,7 @@ pub fn create_event_bridge_rule_template(req: CreateEventBridgeRuleTemplateReque
     w.field_opt("tags", req.tags)
     w.field_str("requestId", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EVENT_BRIDGE_RULE_TEMPLATE, to, move call, move about)? {
@@ -923,7 +923,7 @@ pub fn create_input(req: CreateInputRequest) -> CreateInputResponse
     w.field_opt("sdiSources", req.sdi_sources)
     w.field_opt("routerSettings", req.router_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INPUT, to, move call, move about)? {
@@ -1098,7 +1098,7 @@ pub fn create_multiplex_program(req: CreateMultiplexProgramRequest) -> CreateMul
     w.field_str("programName", req.program_name)
     w.field_str("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MULTIPLEX_PROGRAM, to, move call, move about)? {
@@ -1225,7 +1225,7 @@ pub fn create_node(req: CreateNodeRequest) -> CreateNodeResponse
     w.field_opt("role", req.role)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NODE, to, move call, move about)? {
@@ -1292,7 +1292,7 @@ pub fn create_node_registration_script(req: CreateNodeRegistrationScriptRequest)
     w.field_str("requestId", token)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NODE_REGISTRATION_SCRIPT, to, move call, move about)? {
@@ -1412,7 +1412,7 @@ pub fn create_sdi_source(req: CreateSdiSourceRequest) -> CreateSdiSourceResponse
     w.field_opt("tags", req.tags)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SDI_SOURCE, to, move call, move about)? {
@@ -5846,7 +5846,7 @@ pub fn purchase_offering(req: PurchaseOfferingRequest) -> PurchaseOfferingRespon
     w.field_opt("start", req.start)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PURCHASE_OFFERING, to, move call, move about)? {
@@ -5910,7 +5910,7 @@ pub fn reboot_input_device(req: RebootInputDeviceRequest) -> ()
     w.begin_object()
     w.field_opt("force", req.force)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REBOOT_INPUT_DEVICE, to, move call, move about)? {
@@ -6031,7 +6031,7 @@ pub fn restart_channel_pipelines(req: RestartChannelPipelinesRequest) -> Restart
     w.begin_object()
     w.field_opt("pipelineIds", req.pipeline_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESTART_CHANNEL_PIPELINES, to, move call, move about)? {
@@ -6862,7 +6862,7 @@ pub fn update_channel_class(req: UpdateChannelClassRequest) -> UpdateChannelClas
     w.field("channelClass", req.channel_class)
     w.field_opt("destinations", req.destinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHANNEL_CLASS, to, move call, move about)? {
@@ -7168,7 +7168,7 @@ pub fn update_event_bridge_rule_template(req: UpdateEventBridgeRuleTemplateReque
     w.field_opt("groupIdentifier", req.group_identifier)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_BRIDGE_RULE_TEMPLATE, to, move call, move about)? {
@@ -7291,7 +7291,7 @@ pub fn update_input(req: UpdateInputRequest) -> UpdateInputResponse
     w.field_opt("sdiSources", req.sdi_sources)
     w.field_opt("specialRouterSettings", req.special_router_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INPUT, to, move call, move about)? {
@@ -7354,7 +7354,7 @@ pub fn update_input_device(req: UpdateInputDeviceRequest) -> UpdateInputDeviceRe
     w.field_opt("uhdDeviceSettings", req.uhd_device_settings)
     w.field_opt("availabilityZone", req.availability_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INPUT_DEVICE, to, move call, move about)? {
@@ -7539,7 +7539,7 @@ pub fn update_multiplex_program(req: UpdateMultiplexProgramRequest) -> UpdateMul
     w.begin_object()
     w.field_opt("multiplexProgramSettings", req.multiplex_program_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MULTIPLEX_PROGRAM, to, move call, move about)? {
@@ -7662,7 +7662,7 @@ pub fn update_node(req: UpdateNodeRequest) -> UpdateNodeResponse
     w.field_opt("role", req.role)
     w.field_opt("sdiSourceMappings", req.sdi_source_mappings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NODE, to, move call, move about)? {
@@ -7725,7 +7725,7 @@ pub fn update_node_state(req: UpdateNodeStateRequest) -> UpdateNodeStateResponse
     w.begin_object()
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NODE_STATE, to, move call, move about)? {
@@ -7787,7 +7787,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> UpdateReservationRes
     w.field_opt("name", req.name)
     w.field_opt("renewalSettings", req.renewal_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESERVATION, to, move call, move about)? {
@@ -7848,7 +7848,7 @@ pub fn update_sdi_source(req: UpdateSdiSourceRequest) -> UpdateSdiSourceResponse
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SDI_SOURCE, to, move call, move about)? {

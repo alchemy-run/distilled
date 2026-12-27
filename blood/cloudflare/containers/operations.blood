@@ -166,7 +166,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     w.field_opt("is_public", req.is_public)
     w.field("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRY, to, move call, move about)? {
@@ -372,7 +372,7 @@ pub fn generate_registry_credentials(req: GenerateRegistryCredentialsRequest) ->
     w.field_opt("permissions", req.permissions)
     w.field_opt("service", req.r#service)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_REGISTRY_CREDENTIALS, to, move call, move about)? {

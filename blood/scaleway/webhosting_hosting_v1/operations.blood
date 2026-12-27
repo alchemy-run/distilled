@@ -92,7 +92,7 @@ pub fn create_hosting(req: CreateHostingRequest) -> Hosting
     w.field_opt("auto_config_domain_dns", req.auto_config_domain_dns)
     w.field_patch("offer_commitment_id", req.offer_commitment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING, to, move call, move about)? {

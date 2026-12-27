@@ -272,7 +272,7 @@ pub fn create_postgresql_catalog(req: CreatePostgresqlCatalogRequest) -> Postgre
     w.field_opt("sshTunnelId", req.ssh_tunnel_id)
     w.field_opt("privateLinkId", req.private_link_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTGRESQL_CATALOG, to, move call, move about)? {
@@ -396,7 +396,7 @@ pub fn create_snowflake_catalog(req: CreateSnowflakeCatalogRequest) -> Snowflake
     w.field_opt("warehouse", req.warehouse)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNOWFLAKE_CATALOG, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn create_sql_server_catalog(req: CreateSqlServerCatalogRequest) -> SqlServe
     w.field_opt("sshTunnelId", req.ssh_tunnel_id)
     w.field_opt("privateLinkId", req.private_link_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SQL_SERVER_CATALOG, to, move call, move about)? {
@@ -2561,7 +2561,7 @@ pub fn update_postgresql_catalog(req: UpdatePostgresqlCatalogRequest) -> Postgre
     w.field_opt("sshTunnelId", req.ssh_tunnel_id)
     w.field_opt("privateLinkId", req.private_link_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRESQL_CATALOG, to, move call, move about)? {
@@ -2709,7 +2709,7 @@ pub fn update_snowflake_catalog(req: UpdateSnowflakeCatalogRequest) -> Snowflake
     w.field_opt("warehouse", req.warehouse)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SNOWFLAKE_CATALOG, to, move call, move about)? {
@@ -2767,7 +2767,7 @@ pub fn update_sql_server_catalog(req: UpdateSqlServerCatalogRequest) -> SqlServe
     w.field_opt("sshTunnelId", req.ssh_tunnel_id)
     w.field_opt("privateLinkId", req.private_link_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_SERVER_CATALOG, to, move call, move about)? {

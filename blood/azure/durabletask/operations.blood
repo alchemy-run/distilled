@@ -860,7 +860,7 @@ pub fn retention_policies_create_or_replace(req: RetentionPoliciesCreateOrReplac
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RETENTION_POLICIES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn schedulers_create_or_update(req: SchedulersCreateOrUpdateRequest) -> Sche
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -958,7 +958,7 @@ pub fn schedulers_create_or_update_private_endpoint_connection(req: SchedulersCr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULERS_CREATE_OR_UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -1055,7 +1055,7 @@ pub fn update_retention_policy(req: UpdateRetentionPolicyRequest) -> UpdateReten
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RETENTION_POLICY, to, move call, move about)? {
@@ -1103,7 +1103,7 @@ pub fn update_scheduler(req: UpdateSchedulerRequest) -> UpdateSchedulerResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULER, to, move call, move about)? {
@@ -1152,7 +1152,7 @@ pub fn update_scheduler_private_endpoint_connection(req: UpdateSchedulerPrivateE
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULER_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {

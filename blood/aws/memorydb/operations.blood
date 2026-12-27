@@ -240,7 +240,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_opt("NetworkType", req.network_type)
     w.field_opt("IpDiscovery", req.ip_discovery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -527,7 +527,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_str("AccessString", req.access_string)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -1686,7 +1686,7 @@ pub fn describe_service_updates(req: DescribeServiceUpdatesRequest) -> DescribeS
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SERVICE_UPDATES, to, move call, move about)? {
@@ -2557,7 +2557,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("ACLName", req.acl_name)
     w.field_opt("IpDiscovery", req.ip_discovery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -2619,7 +2619,7 @@ pub fn update_multi_region_cluster(req: UpdateMultiRegionClusterRequest) -> Upda
     w.field_opt("MultiRegionParameterGroupName", req.multi_region_parameter_group_name)
     w.field_opt("UpdateStrategy", req.update_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MULTI_REGION_CLUSTER, to, move call, move about)? {
@@ -2761,7 +2761,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     w.field_opt("AuthenticationMode", req.authentication_mode)
     w.field_opt("AccessString", req.access_string)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

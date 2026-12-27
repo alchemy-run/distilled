@@ -154,7 +154,7 @@ pub fn update_query_advisor_recommendation_status(req: UpdateQueryAdvisorRecomme
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_QUERY_ADVISOR_RECOMMENDATION_STATUS, to, move call, move about)? {

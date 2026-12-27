@@ -119,7 +119,7 @@ pub fn create_projects_locations_nodes(req: CreateProjectsLocationsNodesRequest)
     w.field_opt("useServiceNetworking", req.use_service_networking)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_NODES, to, move call, move about)? {

@@ -39,7 +39,7 @@ pub fn confirm_dedicated_ceph_termination(req: ConfirmDedicatedCephTerminationRe
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_DEDICATED_CEPH_TERMINATION, to, move call, move about)? {
@@ -1071,7 +1071,7 @@ pub fn put_dedicated_ceph(req: PutDedicatedCephRequest) -> str
     w.field("crushTunables", req.crush_tunables)
     w.field_str("label", req.label)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     match move distilled.call(PUT_DEDICATED_CEPH, to, move call, move about)? {

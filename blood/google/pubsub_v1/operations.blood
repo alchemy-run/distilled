@@ -98,7 +98,7 @@ pub fn commit_projects_schemas(req: CommitProjectsSchemasRequest) -> PubsubSchem
     w.begin_object()
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_PROJECTS_SCHEMAS, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn create_projects_schemas(req: CreateProjectsSchemasRequest) -> PubsubSchem
     w.field_opt("type", req.r#type)
     w.field_opt("revisionCreateTime", req.revision_create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SCHEMAS, to, move call, move about)? {
@@ -2359,7 +2359,7 @@ pub fn validate_message_projects_schemas(req: ValidateMessageProjectsSchemasRequ
     w.field_opt("name", req.name)
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_MESSAGE_PROJECTS_SCHEMAS, to, move call, move about)? {
@@ -2409,7 +2409,7 @@ pub fn validate_projects_schemas(req: ValidateProjectsSchemasRequest) -> ()
     w.begin_object()
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_PROJECTS_SCHEMAS, to, move call, move about)? {

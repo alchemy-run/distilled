@@ -96,7 +96,7 @@ pub fn create_bounty(req: CreateBountyRequest) -> Bounty
     w.field_patch("publish_at_timezone", req.publish_at_timezone)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -441,7 +441,7 @@ pub fn update_bounty(req: UpdateBountyRequest) -> Bounty
     w.field_patch("publish_at_timezone", req.publish_at_timezone)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOUNTY, to, move call, move about)? {

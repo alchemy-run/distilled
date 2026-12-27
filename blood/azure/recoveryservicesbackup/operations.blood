@@ -54,7 +54,7 @@ pub fn bms_trigger_data_move(req: BMSTriggerDataMoveRequest) -> BMSTriggerDataMo
     w.field_opt("sourceContainerArmIds", req.source_container_arm_ids)
     w.field_opt("pauseGC", req.pause_gc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BMS_TRIGGER_DATA_MOVE, to, move call, move about)? {
@@ -309,7 +309,7 @@ pub fn execute_configure_source_scan(req: ExecuteConfigureSourceScanRequest) -> 
     w.begin_object()
     w.field_opt("sourceScanAction", req.source_scan_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_CONFIGURE_SOURCE_SCAN, to, move call, move about)? {
@@ -606,7 +606,7 @@ pub fn get_backup_status(req: GetBackupStatusRequest) -> BackupStatusResponse
     w.field_opt("resourceId", req.resource_id)
     w.field_opt("poLogicalName", req.po_logical_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_BACKUP_STATUS, to, move call, move about)? {
@@ -2871,7 +2871,7 @@ pub fn move_bms_prepare_data(req: MoveBMSPrepareDataRequest) -> MoveBMSPrepareDa
     w.field_opt("sourceContainerArmIds", req.source_container_arm_ids)
     w.field_opt("ignoreMoved", req.ignore_moved)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_BMS_PREPARE_DATA, to, move call, move about)? {
@@ -2929,7 +2929,7 @@ pub fn move_recovery_point(req: MoveRecoveryPointRequest) -> MoveRecoveryPointRe
     w.field_opt("sourceTierType", req.source_tier_type)
     w.field_opt("targetTierType", req.target_tier_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_RECOVERY_POINT, to, move call, move about)? {
@@ -2972,7 +2972,7 @@ pub fn patch_backup_resource_storage_configs_non_crr(req: PatchBackupResourceSto
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BACKUP_RESOURCE_STORAGE_CONFIGS_NON_CRR, to, move call, move about)? {
@@ -3069,7 +3069,7 @@ pub fn protected_items_create_or_update(req: ProtectedItemsCreateOrUpdateRequest
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROTECTED_ITEMS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3157,7 +3157,7 @@ pub fn protection_intent_create_or_update(req: ProtectionIntentCreateOrUpdateReq
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROTECTION_INTENT_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3202,7 +3202,7 @@ pub fn protection_policies_create_or_update(req: ProtectionPoliciesCreateOrUpdat
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROTECTION_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3255,7 +3255,7 @@ pub fn provision_item_level_recovery_connection(req: ProvisionItemLevelRecoveryC
     w.field_opt("eTag", req.e_tag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_ITEM_LEVEL_RECOVERY_CONNECTION, to, move call, move about)? {
@@ -3298,7 +3298,7 @@ pub fn put_backup_resource_vault_config(req: PutBackupResourceVaultConfigRequest
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BACKUP_RESOURCE_VAULT_CONFIG, to, move call, move about)? {
@@ -3350,7 +3350,7 @@ pub fn put_private_endpoint_connection(req: PutPrivateEndpointConnectionRequest)
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -3490,7 +3490,7 @@ pub fn register_protection_container(req: RegisterProtectionContainerRequest) ->
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTER_PROTECTION_CONTAINER, to, move call, move about)? {
@@ -3626,7 +3626,7 @@ pub fn trigger_backup(req: TriggerBackupRequest) -> ()
     w.field_opt("eTag", req.e_tag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_BACKUP, to, move call, move about)? {
@@ -3723,7 +3723,7 @@ pub fn trigger_restore(req: TriggerRestoreRequest) -> TriggerRestoreResponse
     w.field_opt("eTag", req.e_tag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_RESTORE, to, move call, move about)? {
@@ -3773,7 +3773,7 @@ pub fn trigger_validate_operation(req: TriggerValidateOperationRequest) -> Trigg
     w.field_str("id", req.id)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_VALIDATE_OPERATION, to, move call, move about)? {
@@ -3855,7 +3855,7 @@ pub fn update_backup_resource_encryption_config(req: UpdateBackupResourceEncrypt
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BACKUP_RESOURCE_ENCRYPTION_CONFIG, to, move call, move about)? {
@@ -3898,7 +3898,7 @@ pub fn update_backup_resource_storage_configs_non_crr(req: UpdateBackupResourceS
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BACKUP_RESOURCE_STORAGE_CONFIGS_NON_CRR, to, move call, move about)? {
@@ -3941,7 +3941,7 @@ pub fn update_backup_resource_vault_config(req: UpdateBackupResourceVaultConfigR
     w.field_opt("location", req.location)
     w.field_opt("eTag", req.e_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKUP_RESOURCE_VAULT_CONFIG, to, move call, move about)? {
@@ -4018,7 +4018,7 @@ pub fn validate_operation(req: ValidateOperationRequest2) -> ValidateOperationsR
     w.field_str("id", req.id)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_OPERATION, to, move call, move about)? {
@@ -4061,7 +4061,7 @@ pub fn validate_protection_intent(req: ValidateProtectionIntentRequest) -> PreVa
     w.field_opt("vaultId", req.vault_id)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_PROTECTION_INTENT, to, move call, move about)? {

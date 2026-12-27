@@ -539,7 +539,7 @@ pub fn create_click_stack_saved_search(req: CreateClickStackSavedSearchRequest) 
     w.field_opt("tags", req.tags)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLICK_STACK_SAVED_SEARCH, to, move call, move about)? {
@@ -638,7 +638,7 @@ pub fn create_click_stack_webhook(req: CreateClickStackWebhookRequest) -> ClickS
     w.field_opt("headers", req.headers)
     w.field_opt("queryParams", req.query_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLICK_STACK_WEBHOOK, to, move call, move about)? {
@@ -1539,7 +1539,7 @@ pub fn update_click_stack_saved_search(req: UpdateClickStackSavedSearchRequest) 
     w.field_opt("tags", req.tags)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CLICK_STACK_SAVED_SEARCH, to, move call, move about)? {
@@ -1645,7 +1645,7 @@ pub fn update_click_stack_webhook(req: UpdateClickStackWebhookRequest) -> ClickS
     w.field_opt("headers", req.headers)
     w.field_opt("queryParams", req.query_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CLICK_STACK_WEBHOOK, to, move call, move about)? {
@@ -1755,7 +1755,7 @@ pub fn validate_click_stack_webhook(req: ValidateClickStackWebhookRequest) -> Cl
     w.field_opt("headers", req.headers)
     w.field_opt("queryParams", req.query_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CLICK_STACK_WEBHOOK, to, move call, move about)? {

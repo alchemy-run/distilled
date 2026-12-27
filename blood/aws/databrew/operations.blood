@@ -107,7 +107,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_opt("PathOptions", req.path_options)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -170,7 +170,7 @@ pub fn create_profile_job(req: CreateProfileJobRequest) -> CreateProfileJobRespo
     w.field_opt("Timeout", req.timeout)
     w.field_opt("JobSample", req.job_sample)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROFILE_JOB, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_str("RoleArn", req.role_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn create_recipe_job(req: CreateRecipeJobRequest) -> CreateRecipeJobResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("Timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RECIPE_JOB, to, move call, move about)? {
@@ -1740,7 +1740,7 @@ pub fn send_project_session_action(req: SendProjectSessionActionRequest) -> Send
     w.field_opt("ClientSessionId", req.client_session_id)
     w.field_opt("ViewFrame", req.view_frame)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(SEND_PROJECT_SESSION_ACTION, to, move call, move about)? {
@@ -2020,7 +2020,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     w.field("Input", req.input)
     w.field_opt("PathOptions", req.path_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATASET, to, move call, move about)? {
@@ -2079,7 +2079,7 @@ pub fn update_profile_job(req: UpdateProfileJobRequest) -> UpdateProfileJobRespo
     w.field_opt("Timeout", req.timeout)
     w.field_opt("JobSample", req.job_sample)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROFILE_JOB, to, move call, move about)? {
@@ -2128,7 +2128,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("Sample", req.sample)
     w.field_str("RoleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -2232,7 +2232,7 @@ pub fn update_recipe_job(req: UpdateRecipeJobRequest) -> UpdateRecipeJobResponse
     w.field_str("RoleArn", req.role_arn)
     w.field_opt("Timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RECIPE_JOB, to, move call, move about)? {

@@ -88,7 +88,7 @@ pub fn create_suppression(req: CreateSuppressionRequest) -> CreateSuppressionRes
     w.field_opt("note", req.note)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUPPRESSION, to, move call, move about)? {
@@ -197,7 +197,7 @@ pub fn edit_suppression(req: EditSuppressionRequest) -> EditSuppressionResponse
     w.field_opt("note", req.note)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SUPPRESSION, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn import_suppression(req: ImportSuppressionRequest) -> ImportSuppressionRes
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_SUPPRESSION, to, move call, move about)? {
@@ -701,7 +701,7 @@ pub fn send_email_sending(req: SendEmailSendingRequest) -> SendEmailSendingRespo
     w.field_opt("text", req.text)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_EMAIL_SENDING, to, move call, move about)? {

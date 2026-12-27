@@ -617,7 +617,7 @@ pub fn update_subject_status(req: UpdateSubjectStatusRequest) -> UpdateSubjectSt
     w.field_opt("takedown", req.takedown)
     w.field_opt("deactivated", req.deactivated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {

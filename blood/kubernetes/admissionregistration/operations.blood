@@ -52,7 +52,7 @@ pub fn create_admissionregistration_v1_mutating_admission_policy(req: CreateAdmi
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1_MUTATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -107,7 +107,7 @@ pub fn create_admissionregistration_v1_mutating_admission_policy_binding(req: Cr
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1_MUTATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn create_admissionregistration_v1_mutating_webhook_configuration(req: Creat
     w.field_opt("metadata", req.metadata)
     w.field_opt("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1_MUTATING_WEBHOOK_CONFIGURATION, to, move call, move about)? {
@@ -218,7 +218,7 @@ pub fn create_admissionregistration_v1_validating_admission_policy(req: CreateAd
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1_VALIDATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_admissionregistration_v1_validating_admission_policy_binding(req: 
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1_VALIDATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -328,7 +328,7 @@ pub fn create_admissionregistration_v1_validating_webhook_configuration(req: Cre
     w.field_opt("metadata", req.metadata)
     w.field_opt("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1_VALIDATING_WEBHOOK_CONFIGURATION, to, move call, move about)? {
@@ -1653,7 +1653,7 @@ pub fn patch_admissionregistration_v1_mutating_admission_policy(req: PatchAdmiss
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1720,7 +1720,7 @@ pub fn patch_admissionregistration_v1_mutating_admission_policy_binding(req: Pat
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1787,7 +1787,7 @@ pub fn patch_admissionregistration_v1_mutating_webhook_configuration(req: PatchA
     w.field_opt("metadata", req.metadata)
     w.field_opt("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1855,7 +1855,7 @@ pub fn patch_admissionregistration_v1_validating_admission_policy(req: PatchAdmi
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1922,7 +1922,7 @@ pub fn patch_admissionregistration_v1_validating_admission_policy_binding(req: P
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1991,7 +1991,7 @@ pub fn patch_admissionregistration_v1_validating_admission_policy_status(req: Pa
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2058,7 +2058,7 @@ pub fn patch_admissionregistration_v1_validating_webhook_configuration(req: Patc
     w.field_opt("metadata", req.metadata)
     w.field_opt("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2382,7 +2382,7 @@ pub fn replace_admissionregistration_v1_mutating_admission_policy(req: ReplaceAd
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_MUTATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -2441,7 +2441,7 @@ pub fn replace_admissionregistration_v1_mutating_admission_policy_binding(req: R
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_MUTATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -2500,7 +2500,7 @@ pub fn replace_admissionregistration_v1_mutating_webhook_configuration(req: Repl
     w.field_opt("metadata", req.metadata)
     w.field_opt("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_MUTATING_WEBHOOK_CONFIGURATION, to, move call, move about)? {
@@ -2560,7 +2560,7 @@ pub fn replace_admissionregistration_v1_validating_admission_policy(req: Replace
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_VALIDATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -2619,7 +2619,7 @@ pub fn replace_admissionregistration_v1_validating_admission_policy_binding(req:
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_VALIDATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -2680,7 +2680,7 @@ pub fn replace_admissionregistration_v1_validating_admission_policy_status(req: 
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_VALIDATING_ADMISSION_POLICY_STATUS, to, move call, move about)? {
@@ -2739,7 +2739,7 @@ pub fn replace_admissionregistration_v1_validating_webhook_configuration(req: Re
     w.field_opt("metadata", req.metadata)
     w.field_opt("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1_VALIDATING_WEBHOOK_CONFIGURATION, to, move call, move about)? {

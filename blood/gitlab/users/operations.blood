@@ -464,7 +464,7 @@ pub fn create_user_runner(req: CreateUserRunnerRequest) -> APIEntitiesCiRunnerRe
     w.field_patch("token_expires_at", req.token_expires_at)
     w.field_patch("token_rotation_deadline", req.token_rotation_deadline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_RUNNER, to, move call, move about)? {
@@ -1843,7 +1843,7 @@ pub fn put_user_preferences(req: PutUserPreferencesRequest) -> APIEntitiesUserPr
     w.field_patch("mobile_push_working_days", req.mobile_push_working_days)
     w.field_patch("mobile_push_working_hours_time_zone", req.mobile_push_working_hours_time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_USER_PREFERENCES, to, move call, move about)? {
@@ -1877,7 +1877,7 @@ pub fn put_user_status(req: PutUserStatusRequest) -> APIEntitiesUserStatus
     w.field_patch("availability", req.availability)
     w.field_patch("clear_status_after", req.clear_status_after)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_USER_STATUS, to, move call, move about)? {
@@ -1942,7 +1942,7 @@ pub fn update_user_status(req: UpdateUserStatusRequest) -> APIEntitiesUserStatus
     w.field_patch("availability", req.availability)
     w.field_patch("clear_status_after", req.clear_status_after)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATUS, to, move call, move about)? {

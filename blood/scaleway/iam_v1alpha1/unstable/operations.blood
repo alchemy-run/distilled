@@ -115,7 +115,7 @@ pub fn add_saml_certificate(req: AddSamlCertificateRequest) -> SamlCertificate
     w.field("type", req.r#type)
     w.field_str("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SAML_CERTIFICATE, to, move call, move about)? {

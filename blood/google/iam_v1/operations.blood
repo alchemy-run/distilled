@@ -159,7 +159,7 @@ pub fn create_locations_workforce_pools(req: CreateLocationsWorkforcePoolsReques
     w.field_opt("displayName", req.display_name)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_WORKFORCE_POOLS, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_locations_workforce_pools_installed_apps(req: CreateLocationsWorkf
     w.field_opt("allScopesGranted", req.all_scopes_granted)
     w.field_opt("expireTime", req.expire_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn create_locations_workforce_pools_providers_keys(req: CreateLocationsWorkf
     w.field_opt("keyData", req.key_data)
     w.field_opt("use", req.use)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_WORKFORCE_POOLS_PROVIDERS_KEYS, to, move call, move about)? {
@@ -407,7 +407,7 @@ pub fn create_locations_workforce_pools_providers_scim_tenants(req: CreateLocati
     w.field_opt("purgeTime", req.purge_time)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_WORKFORCE_POOLS_PROVIDERS_SCIM_TENANTS, to, move call, move about)? {
@@ -465,7 +465,7 @@ pub fn create_locations_workforce_pools_providers_scim_tenants_tokens(req: Creat
     w.field_opt("displayName", req.display_name)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_WORKFORCE_POOLS_PROVIDERS_SCIM_TENANTS_TOKENS, to, move call, move about)? {
@@ -516,7 +516,7 @@ pub fn create_organizations_roles(req: CreateOrganizationsRolesRequest) -> Role
     w.field_opt("roleId", req.role_id)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ROLES, to, move call, move about)? {
@@ -580,7 +580,7 @@ pub fn create_projects_locations_oauth_clients(req: CreateProjectsLocationsOauth
     w.field_opt("disabled", req.disabled)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_OAUTH_CLIENTS, to, move call, move about)? {
@@ -698,7 +698,7 @@ pub fn create_projects_locations_workload_identity_pools(req: CreateProjectsLoca
     w.field_opt("mode", req.mode)
     w.field_opt("inlineCertificateIssuanceConfig", req.inline_certificate_issuance_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn create_projects_locations_workload_identity_pools_namespaces(req: CreateP
     w.field_opt("disabled", req.disabled)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_NAMESPACES, to, move call, move about)? {
@@ -813,7 +813,7 @@ pub fn create_projects_locations_workload_identity_pools_namespaces_managed_iden
     w.field_opt("name", req.name)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_NAMESPACES_MANAGED_IDENTITIES, to, move call, move about)? {
@@ -879,7 +879,7 @@ pub fn create_projects_locations_workload_identity_pools_providers(req: CreatePr
     w.field_opt("disabled", req.disabled)
     w.field_opt("attributeCondition", req.attribute_condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS, to, move call, move about)? {
@@ -936,7 +936,7 @@ pub fn create_projects_locations_workload_identity_pools_providers_keys(req: Cre
     w.field_opt("use", req.use)
     w.field_opt("keyData", req.key_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS_KEYS, to, move call, move about)? {
@@ -992,7 +992,7 @@ pub fn create_projects_roles(req: CreateProjectsRolesRequest) -> Role
     w.field_opt("roleId", req.role_id)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_ROLES, to, move call, move about)? {
@@ -1104,7 +1104,7 @@ pub fn create_projects_service_accounts_keys(req: CreateProjectsServiceAccountsK
     w.field_opt("privateKeyType", req.private_key_type)
     w.field_opt("keyAlgorithm", req.key_algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SERVICE_ACCOUNTS_KEYS, to, move call, move about)? {
@@ -4972,7 +4972,7 @@ pub fn patch_locations_workforce_pools(req: PatchLocationsWorkforcePoolsRequest)
     w.field_opt("state", req.state)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_WORKFORCE_POOLS, to, move call, move about)? {
@@ -5029,7 +5029,7 @@ pub fn patch_locations_workforce_pools_installed_apps(req: PatchLocationsWorkfor
     w.field_opt("allScopesGranted", req.all_scopes_granted)
     w.field_opt("expireTime", req.expire_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS, to, move call, move about)? {
@@ -5153,7 +5153,7 @@ pub fn patch_locations_workforce_pools_providers_scim_tenants(req: PatchLocation
     w.field_opt("purgeTime", req.purge_time)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_WORKFORCE_POOLS_PROVIDERS_SCIM_TENANTS, to, move call, move about)? {
@@ -5207,7 +5207,7 @@ pub fn patch_locations_workforce_pools_providers_scim_tenants_tokens(req: PatchL
     w.field_opt("securityToken", req.security_token)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_WORKFORCE_POOLS_PROVIDERS_SCIM_TENANTS_TOKENS, to, move call, move about)? {
@@ -5266,7 +5266,7 @@ pub fn patch_organizations_locations_workload_identity_pools(req: PatchOrganizat
     w.field_opt("mode", req.mode)
     w.field_opt("inlineCertificateIssuanceConfig", req.inline_certificate_issuance_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_LOCATIONS_WORKLOAD_IDENTITY_POOLS, to, move call, move about)? {
@@ -5323,7 +5323,7 @@ pub fn patch_organizations_roles(req: PatchOrganizationsRolesRequest) -> Role
     w.field_opt("deleted", req.deleted)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_ROLES, to, move call, move about)? {
@@ -5384,7 +5384,7 @@ pub fn patch_projects_locations_oauth_clients(req: PatchProjectsLocationsOauthCl
     w.field_opt("displayName", req.display_name)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_OAUTH_CLIENTS, to, move call, move about)? {
@@ -5497,7 +5497,7 @@ pub fn patch_projects_locations_workload_identity_pools(req: PatchProjectsLocati
     w.field_opt("mode", req.mode)
     w.field_opt("inlineCertificateIssuanceConfig", req.inline_certificate_issuance_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS, to, move call, move about)? {
@@ -5553,7 +5553,7 @@ pub fn patch_projects_locations_workload_identity_pools_namespaces(req: PatchPro
     w.field_opt("disabled", req.disabled)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_NAMESPACES, to, move call, move about)? {
@@ -5608,7 +5608,7 @@ pub fn patch_projects_locations_workload_identity_pools_namespaces_managed_ident
     w.field_opt("description", req.description)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_NAMESPACES_MANAGED_IDENTITIES, to, move call, move about)? {
@@ -5671,7 +5671,7 @@ pub fn patch_projects_locations_workload_identity_pools_providers(req: PatchProj
     w.field_opt("disabled", req.disabled)
     w.field_opt("attributeCondition", req.attribute_condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS, to, move call, move about)? {
@@ -5732,7 +5732,7 @@ pub fn patch_projects_roles(req: PatchProjectsRolesRequest) -> Role
     w.field_opt("deleted", req.deleted)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_ROLES, to, move call, move about)? {
@@ -5887,7 +5887,7 @@ pub fn query_grantable_roles_roles(req: QueryGrantableRolesRolesRequest) -> Quer
     w.field_opt("pageSize", req.page_size)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_GRANTABLE_ROLES_ROLES, to, move call, move about)? {
@@ -6241,7 +6241,7 @@ pub fn set_iam_policy_locations_workforce_pools(req: SetIamPolicyLocationsWorkfo
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_LOCATIONS_WORKFORCE_POOLS, to, move call, move about)? {
@@ -6292,7 +6292,7 @@ pub fn set_iam_policy_locations_workforce_pools_providers_scim_tenants(req: SetI
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_LOCATIONS_WORKFORCE_POOLS_PROVIDERS_SCIM_TENANTS, to, move call, move about)? {
@@ -6343,7 +6343,7 @@ pub fn set_iam_policy_projects_locations_workload_identity_pools(req: SetIamPoli
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS, to, move call, move about)? {
@@ -6405,7 +6405,7 @@ pub fn set_iam_policy_projects_service_accounts(req: SetIamPolicyProjectsService
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_SERVICE_ACCOUNTS, to, move call, move about)? {

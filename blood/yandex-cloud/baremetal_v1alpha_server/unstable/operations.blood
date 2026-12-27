@@ -39,7 +39,7 @@ pub fn create_batch(req: CreateBatchRequest) -> CreateBatchResponse
     w.field_opt("labels", req.labels)
     w.field_opt("count", req.count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BATCH, to, move call, move about)? {
@@ -76,7 +76,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     w.field_opt("osSettingsSpec", req.os_settings_spec)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -378,7 +378,7 @@ pub fn reboot_server(req: RebootServerRequest) -> RebootServerResponse
     w.begin_object()
     w.field_opt("rebootMode", req.reboot_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REBOOT_SERVER, to, move call, move about)? {
@@ -413,7 +413,7 @@ pub fn reinstall_server(req: ReinstallServerRequest) -> ReinstallServerResponse
     w.begin_object()
     w.field_opt("osSettingsSpec", req.os_settings_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REINSTALL_SERVER, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn update_server(req: UpdateServerRequest) -> UpdateServerResponse
     w.field_opt("networkInterfaces", req.network_interfaces)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER, to, move call, move about)? {

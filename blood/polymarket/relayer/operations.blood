@@ -216,7 +216,7 @@ pub fn submit(req: SubmitRequest) -> SubmitResponse
     w.field("signatureParams", req.signature_params)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT, to, move call, move about)? {

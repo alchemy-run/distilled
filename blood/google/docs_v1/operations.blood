@@ -56,7 +56,7 @@ pub fn batch_update_documents(req: BatchUpdateDocumentsRequest) -> BatchUpdateDo
     w.field_opt("writeControl", req.write_control)
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_DOCUMENTS, to, move call, move about)? {
@@ -122,7 +122,7 @@ pub fn create_documents(req: CreateDocumentsRequest) -> Document
     w.field_opt("footnotes", req.footnotes)
     w.field_opt("suggestionsViewMode", req.suggestions_view_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOCUMENTS, to, move call, move about)? {

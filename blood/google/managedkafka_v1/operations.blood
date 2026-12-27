@@ -158,7 +158,7 @@ pub fn check_compatibility_projects_locations_schema_registries_compatibility(re
     w.field_opt("schemaType", req.schema_type)
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_COMPATIBILITY_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_COMPATIBILITY, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn check_compatibility_projects_locations_schema_registries_contexts_compati
     w.field_opt("schemaType", req.schema_type)
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_COMPATIBILITY_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_CONTEXTS_COMPATIBILITY, to, move call, move about)? {
@@ -287,7 +287,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     w.field_opt("brokerDetails", req.broker_details)
     w.field_opt("updateOptions", req.update_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -471,7 +471,7 @@ pub fn create_projects_locations_connect_clusters(req: CreateProjectsLocationsCo
     w.field_opt("satisfiesPzi", req.satisfies_pzi)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CONNECT_CLUSTERS, to, move call, move about)? {
@@ -528,7 +528,7 @@ pub fn create_projects_locations_connect_clusters_connectors(req: CreateProjects
     w.field_opt("name", req.name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CONNECT_CLUSTERS_CONNECTORS, to, move call, move about)? {
@@ -637,7 +637,7 @@ pub fn create_projects_locations_schema_registries_contexts_subjects_versions(re
     w.field_opt("schemaType", req.schema_type)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_CONTEXTS_SUBJECTS_VERSIONS, to, move call, move about)? {
@@ -694,7 +694,7 @@ pub fn create_projects_locations_schema_registries_subjects_versions(req: Create
     w.field_opt("schemaType", req.schema_type)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_SUBJECTS_VERSIONS, to, move call, move about)? {
@@ -3596,7 +3596,7 @@ pub fn lookup_version_projects_locations_schema_registries_contexts_subjects(req
     w.field_opt("schemaType", req.schema_type)
     w.field_opt("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_VERSION_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_CONTEXTS_SUBJECTS, to, move call, move about)? {
@@ -3651,7 +3651,7 @@ pub fn lookup_version_projects_locations_schema_registries_subjects(req: LookupV
     w.field_opt("schemaType", req.schema_type)
     w.field_opt("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_VERSION_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_SUBJECTS, to, move call, move about)? {
@@ -3724,7 +3724,7 @@ pub fn patch_projects_locations_clusters(req: PatchProjectsLocationsClustersRequ
     w.field_opt("brokerDetails", req.broker_details)
     w.field_opt("updateOptions", req.update_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -3955,7 +3955,7 @@ pub fn patch_projects_locations_connect_clusters(req: PatchProjectsLocationsConn
     w.field_opt("kafkaCluster", req.kafka_cluster)
     w.field_opt("satisfiesPzi", req.satisfies_pzi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONNECT_CLUSTERS, to, move call, move about)? {
@@ -4010,7 +4010,7 @@ pub fn patch_projects_locations_connect_clusters_connectors(req: PatchProjectsLo
     w.field_opt("taskRestartPolicy", req.task_restart_policy)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONNECT_CLUSTERS_CONNECTORS, to, move call, move about)? {
@@ -4318,7 +4318,7 @@ pub fn update_projects_locations_schema_registries_config(req: UpdateProjectsLoc
     w.field_opt("compatibility", req.compatibility)
     w.field_opt("normalize", req.normalize)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_CONFIG, to, move call, move about)? {
@@ -4371,7 +4371,7 @@ pub fn update_projects_locations_schema_registries_contexts_config(req: UpdatePr
     w.field_opt("compatibility", req.compatibility)
     w.field_opt("normalize", req.normalize)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_CONTEXTS_CONFIG, to, move call, move about)? {
@@ -4422,7 +4422,7 @@ pub fn update_projects_locations_schema_registries_contexts_mode(req: UpdateProj
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_CONTEXTS_MODE, to, move call, move about)? {
@@ -4473,7 +4473,7 @@ pub fn update_projects_locations_schema_registries_mode(req: UpdateProjectsLocat
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_SCHEMA_REGISTRIES_MODE, to, move call, move about)? {

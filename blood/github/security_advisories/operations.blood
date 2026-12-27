@@ -88,7 +88,7 @@ pub fn create_private_vulnerability_report(req: CreatePrivateVulnerabilityReport
     w.field_patch("cvss_vector_string", req.cvss_vector_string)
     w.field_opt("start_private_fork", req.start_private_fork)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIVATE_VULNERABILITY_REPORT, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn create_repository_advisory(req: CreateRepositoryAdvisoryRequest) -> Repos
     w.field_patch("cvss_vector_string", req.cvss_vector_string)
     w.field_opt("start_private_fork", req.start_private_fork)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY_ADVISORY, to, move call, move about)? {
@@ -668,7 +668,7 @@ pub fn update_repository_advisory(req: UpdateRepositoryAdvisoryRequest) -> Repos
     w.field_patch("collaborating_users", req.collaborating_users)
     w.field_patch("collaborating_teams", req.collaborating_teams)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_ADVISORY, to, move call, move about)? {

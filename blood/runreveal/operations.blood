@@ -138,7 +138,7 @@ pub fn backfill_source(req: BackfillSourceRequest) -> BackfillSourceResponse
     w.field_opt("user", req.user)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BACKFILL_SOURCE, to, move call, move about)? {
@@ -560,7 +560,7 @@ pub fn create_agent(req: CreateAgentRequest) -> CreateAgentResponse
     w.field_opt("tools", req.tools)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT, to, move call, move about)? {
@@ -1006,7 +1006,7 @@ pub fn create_managed_enrichment(req: CreateManagedEnrichmentRequest) -> CreateM
     w.field_opt("updatedAt", req.updated_at)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_ENRICHMENT, to, move call, move about)? {
@@ -1115,7 +1115,7 @@ pub fn create_param(req: CreateParamRequest) -> CreateParamResponse
     w.field_opt("value", req.value)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARAM, to, move call, move about)? {
@@ -1291,7 +1291,7 @@ pub fn create_source(req: CreateSourceRequest) -> CreateSourceResponse
     w.field_opt("updatedAt", req.updated_at)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SOURCE, to, move call, move about)? {
@@ -1329,7 +1329,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     w.field_opt("version", req.version)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATE, to, move call, move about)? {
@@ -2387,7 +2387,7 @@ pub fn execute_pipeline_step(req: ExecutePipelineStepRequest) -> ExecutePipeline
     w.field_opt("id", req.id)
     w.field_opt("step_id", req.step_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_PIPELINE_STEP, to, move call, move about)? {
@@ -2519,7 +2519,7 @@ pub fn get_agent_run_facets(req: GetAgentRunFacetsRequest) -> GetAgentRunFacetsR
     w.field_opt("status", req.status)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_AGENT_RUN_FACETS, to, move call, move about)? {
@@ -2684,7 +2684,7 @@ pub fn get_alert_facets(req: GetAlertFacetsRequest) -> GetAlertFacetsResponse
     w.field_opt("sort", req.sort)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ALERT_FACETS, to, move call, move about)? {
@@ -3621,7 +3621,7 @@ pub fn get_investigation_metrics(req: GetInvestigationMetricsRequest) -> GetInve
     w.field_opt("since", req.since)
     w.field_opt("until", req.until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_INVESTIGATION_METRICS, to, move call, move about)? {
@@ -4667,7 +4667,7 @@ pub fn list_agent_runs(req: ListAgentRunsRequest) -> ListAgentRunsResponse
     w.field_opt("status", req.status)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_AGENT_RUNS, to, move call, move about)? {
@@ -5029,7 +5029,7 @@ pub fn list_alerts(req: ListAlertsRequest) -> ListAlertsResponse
     w.field_opt("sort", req.sort)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ALERTS, to, move call, move about)? {
@@ -7889,7 +7889,7 @@ pub fn plan_detection_sync(req: PlanDetectionSyncRequest) -> PlanDetectionSyncRe
     w.field_opt("NewDetections", req.new_detections)
     w.field_opt("Overwrite", req.overwrite)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PLAN_DETECTION_SYNC, to, move call, move about)? {
@@ -8448,7 +8448,7 @@ pub fn silence_agent(req: SilenceAgentRequest) -> SilenceAgentResponse
     w.field_opt("id", req.id)
     w.field_opt("silencedUntil", req.silenced_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SILENCE_AGENT, to, move call, move about)? {
@@ -8478,7 +8478,7 @@ pub fn silence_dest_health_check_subscription(req: SilenceDestHealthCheckSubscri
     w.field_opt("id", req.id)
     w.field_opt("silencedUntil", req.silenced_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SILENCE_DEST_HEALTH_CHECK_SUBSCRIPTION, to, move call, move about)? {
@@ -8508,7 +8508,7 @@ pub fn silence_health_check_subscription(req: SilenceHealthCheckSubscriptionRequ
     w.field_opt("id", req.id)
     w.field_opt("silencedUntil", req.silenced_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SILENCE_HEALTH_CHECK_SUBSCRIPTION, to, move call, move about)? {
@@ -8810,7 +8810,7 @@ pub fn test_source(req: TestSourceRequest) -> TestSourceResponse
     w.field_opt("updatedAt", req.updated_at)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_SOURCE, to, move call, move about)? {
@@ -9138,7 +9138,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> UpdateAgentResponse
     w.field_opt("skipPermissions", req.skip_permissions)
     w.field_opt("tools", req.tools)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AGENT, to, move call, move about)? {
@@ -9362,7 +9362,7 @@ pub fn update_dest_health_check_subscription(req: UpdateDestHealthCheckSubscript
     w.field_opt("silencedUntil", req.silenced_until)
     w.field_opt("throttle", req.throttle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEST_HEALTH_CHECK_SUBSCRIPTION, to, move call, move about)? {
@@ -9474,7 +9474,7 @@ pub fn update_detection_silenced(req: UpdateDetectionSilencedRequest) -> UpdateD
     w.field_opt("detection", req.detection)
     w.field_opt("silencedUntil", req.silenced_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DETECTION_SILENCED, to, move call, move about)? {
@@ -9581,7 +9581,7 @@ pub fn update_health_check_subscription(req: UpdateHealthCheckSubscriptionReques
     w.field_opt("silencedUntil", req.silenced_until)
     w.field_opt("throttle", req.throttle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HEALTH_CHECK_SUBSCRIPTION, to, move call, move about)? {
@@ -9711,7 +9711,7 @@ pub fn update_managed_detection_subscription_silence(req: UpdateManagedDetection
     w.field_opt("detection", req.detection)
     w.field_opt("silencedUntil", req.silenced_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MANAGED_DETECTION_SUBSCRIPTION_SILENCE, to, move call, move about)? {
@@ -9752,7 +9752,7 @@ pub fn update_managed_enrichment(req: UpdateManagedEnrichmentRequest) -> UpdateM
     w.field_opt("updatedAt", req.updated_at)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MANAGED_ENRICHMENT, to, move call, move about)? {
@@ -9860,7 +9860,7 @@ pub fn update_param(req: UpdateParamRequest) -> UpdateParamResponse
     w.field_opt("value", req.value)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PARAM, to, move call, move about)? {
@@ -10067,7 +10067,7 @@ pub fn update_source(req: UpdateSourceRequest) -> UpdateSourceResponse
     w.field_opt("updatedAt", req.updated_at)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SOURCE, to, move call, move about)? {
@@ -10135,7 +10135,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> UpdateTemplateResponse
     w.field_opt("version", req.version)
     w.field_opt("workspaceID", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TEMPLATE, to, move call, move about)? {

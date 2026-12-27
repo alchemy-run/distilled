@@ -35,7 +35,7 @@ pub fn create_scan_policy(req: CreateScanPolicyRequest) -> CreateScanPolicyRespo
     w.field_opt("rules", req.rules)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCAN_POLICY, to, move call, move about)? {
@@ -159,7 +159,7 @@ pub fn update_scan_policy(req: UpdateScanPolicyRequest) -> UpdateScanPolicyRespo
     w.field_opt("rules", req.rules)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCAN_POLICY, to, move call, move about)? {

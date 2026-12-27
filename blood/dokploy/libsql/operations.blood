@@ -34,7 +34,7 @@ pub fn change_libsql_status(req: ChangeLibsqlStatusRequest) -> std.json.Value
     w.field_str("libsqlId", req.libsql_id)
     w.field("applicationStatus", req.application_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_LIBSQL_STATUS, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn create_libsql(req: CreateLibsqlRequest) -> std.json.Value
     w.field("enableNamespaces", req.enable_namespaces)
     w.field("serverId", req.server_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIBSQL, to, move call, move about)? {
@@ -419,7 +419,7 @@ pub fn save_libsql_external_ports(req: SaveLibsqlExternalPortsRequest) -> std.js
     w.field_patch("externalGRPCPort", req.external_grpc_port)
     w.field_patch("externalAdminPort", req.external_admin_port)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_LIBSQL_EXTERNAL_PORTS, to, move call, move about)? {
@@ -561,7 +561,7 @@ pub fn update_libsql(req: UpdateLibsqlRequest) -> std.json.Value
     w.field_opt("detachDokployNetwork", req.detach_dokploy_network)
     w.field_opt("createdAt", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LIBSQL, to, move call, move about)? {

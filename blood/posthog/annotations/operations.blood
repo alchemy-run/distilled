@@ -90,7 +90,7 @@ pub fn create_annotation(req: CreateAnnotationRequest) -> Annotation
     w.field_patch("emoji", req.emoji)
     w.field_patch("hidden_in_user_interface", req.hidden_in_user_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANNOTATION, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn update_annotation(req: UpdateAnnotationRequest) -> Annotation
     w.field_patch("emoji", req.emoji)
     w.field_patch("hidden_in_user_interface", req.hidden_in_user_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ANNOTATION, to, move call, move about)? {
@@ -294,7 +294,7 @@ pub fn update_annotations_partial(req: UpdateAnnotationsPartialRequest) -> Annot
     w.field_patch("emoji", req.emoji)
     w.field_patch("hidden_in_user_interface", req.hidden_in_user_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ANNOTATIONS_PARTIAL, to, move call, move about)? {

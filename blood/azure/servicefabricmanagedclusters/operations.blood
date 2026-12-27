@@ -53,7 +53,7 @@ pub fn applications_create_or_update(req: ApplicationsCreateOrUpdateRequest) -> 
     w.field_opt("identity", req.identity)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -419,7 +419,7 @@ pub fn delete_node_type_node(req: DeleteNodeTypeNodeRequest) -> DeleteNodeTypeNo
     w.field_opt("force", req.force)
     w.field_opt("updateType", req.update_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_NODE_TYPE_NODE, to, move call, move about)? {
@@ -519,7 +519,7 @@ pub fn fetch_application_health(req: FetchApplicationHealthRequest) -> FetchAppl
     w.field_opt("excludeHealthStatistics", req.exclude_health_statistics)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FETCH_APPLICATION_HEALTH, to, move call, move about)? {
@@ -1790,7 +1790,7 @@ pub fn managed_clusters_create_or_update(req: ManagedClustersCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1841,7 +1841,7 @@ pub fn node_types_create_or_update(req: NodeTypesCreateOrUpdateRequest) -> NodeT
     w.field_opt("tags", req.tags)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NODE_TYPES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1894,7 +1894,7 @@ pub fn node_types_deallocate(req: NodeTypesDeallocateRequest) -> NodeTypesDeallo
     w.field_opt("force", req.force)
     w.field_opt("updateType", req.update_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NODE_TYPES_DEALLOCATE, to, move call, move about)? {
@@ -1947,7 +1947,7 @@ pub fn node_types_reimage(req: NodeTypesReimageRequest) -> NodeTypesReimageRespo
     w.field_opt("force", req.force)
     w.field_opt("updateType", req.update_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NODE_TYPES_REIMAGE, to, move call, move about)? {
@@ -2080,7 +2080,7 @@ pub fn redeploy_node_type(req: RedeployNodeTypeRequest) -> RedeployNodeTypeRespo
     w.field_opt("force", req.force)
     w.field_opt("updateType", req.update_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REDEPLOY_NODE_TYPE, to, move call, move about)? {
@@ -2188,7 +2188,7 @@ pub fn restart_node_type(req: RestartNodeTypeRequest) -> RestartNodeTypeResponse
     w.field_opt("force", req.force)
     w.field_opt("updateType", req.update_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTART_NODE_TYPE, to, move call, move about)? {
@@ -2244,7 +2244,7 @@ pub fn restart_service_replica(req: RestartServiceReplicaRequest) -> RestartServ
     w.field_opt("forceRestart", req.force_restart)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTART_SERVICE_REPLICA, to, move call, move about)? {
@@ -2348,7 +2348,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> Services
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2446,7 +2446,7 @@ pub fn start_node_type(req: StartNodeTypeRequest) -> StartNodeTypeResponse
     w.field_opt("force", req.force)
     w.field_opt("updateType", req.update_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_NODE_TYPE, to, move call, move about)? {
@@ -2633,7 +2633,7 @@ pub fn update_application_upgrade(req: UpdateApplicationUpgradeRequest) -> Updat
     w.field_opt("applicationHealthPolicy", req.application_health_policy)
     w.field_opt("updateDescription", req.update_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_UPGRADE, to, move call, move about)? {

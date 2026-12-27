@@ -92,7 +92,7 @@ pub fn get_shard_iterator(req: GetShardIteratorInput) -> GetShardIteratorOutput
     w.field("shardIteratorType", req.shard_iterator_type)
     w.field_opt("sequenceNumber", req.sequence_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SHARD_ITERATOR, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn get_stream(req: GetStreamInput) -> GetStreamOutput
     w.field_opt("shardFilter", req.shard_filter)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_STREAM, to, move call, move about)? {

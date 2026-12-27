@@ -349,7 +349,7 @@ pub fn v1_evidence_status_changed(req: V1EvidenceStatusChangedRequest) -> ()
     w.begin_object()
     w.field("evidence", req.evidence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_EVIDENCE_STATUS_CHANGED, to, move call, move about)? {
@@ -623,7 +623,7 @@ pub fn v1_information_request_status_changed(req: V1InformationRequestStatusChan
     w.begin_object()
     w.field("informationRequest", req.information_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_INFORMATION_REQUEST_STATUS_CHANGED, to, move call, move about)? {
@@ -748,7 +748,7 @@ pub fn v1_questionnaire_export_completed(req: V1QuestionnaireExportCompletedRequ
     w.field("questionnaire", req.questionnaire)
     w.field("export", req.export)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_QUESTIONNAIRE_EXPORT_COMPLETED, to, move call, move about)? {
@@ -778,7 +778,7 @@ pub fn v1_questionnaire_export_failed(req: V1QuestionnaireExportFailedRequest) -
     w.field("questionnaire", req.questionnaire)
     w.field("export", req.export)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_QUESTIONNAIRE_EXPORT_FAILED, to, move call, move about)? {
@@ -807,7 +807,7 @@ pub fn v1_questionnaire_status_changed(req: V1QuestionnaireStatusChangedRequest)
     w.begin_object()
     w.field("questionnaire", req.questionnaire)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_QUESTIONNAIRE_STATUS_CHANGED, to, move call, move about)? {
@@ -927,7 +927,7 @@ pub fn v1_vendor_decision_created(req: V1VendorDecisionCreatedRequest) -> ()
     w.begin_object()
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_VENDOR_DECISION_CREATED, to, move call, move about)? {
@@ -969,7 +969,7 @@ pub fn v2_trust_center_access_request_received(req: V2TrustCenterAccessRequestRe
     w.field("trustCenter", req.trust_center)
     w.field("accessRequest", req.access_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V2_TRUST_CENTER_ACCESS_REQUEST_RECEIVED, to, move call, move about)? {

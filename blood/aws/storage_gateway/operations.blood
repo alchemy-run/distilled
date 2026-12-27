@@ -598,7 +598,7 @@ pub fn create_nfs_file_share(req: CreateNFSFileShareInput) -> CreateNFSFileShare
     w.field_opt("BucketRegion", req.bucket_region)
     w.field_opt("AuditDestinationARN", req.audit_destination_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NFS_FILE_SHARE, to, move call, move about)? {
@@ -672,7 +672,7 @@ pub fn create_smb_file_share(req: CreateSMBFileShareInput) -> CreateSMBFileShare
     w.field_opt("BucketRegion", req.bucket_region)
     w.field_opt("OplocksEnabled", req.oplocks_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SMB_FILE_SHARE, to, move call, move about)? {
@@ -884,7 +884,7 @@ pub fn create_tape_pool(req: CreateTapePoolInput) -> CreateTapePoolOutput
     w.field_opt("RetentionLockTimeInDays", req.retention_lock_time_in_days)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TAPE_POOL, to, move call, move about)? {
@@ -3942,7 +3942,7 @@ pub fn start_cache_report(req: StartCacheReportInput) -> StartCacheReportOutput
     w.field_str("ClientToken", req.client_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_CACHE_REPORT, to, move call, move about)? {
@@ -4246,7 +4246,7 @@ pub fn update_gateway_information(req: UpdateGatewayInformationInput) -> UpdateG
     w.field_opt("CloudWatchLogGroupARN", req.cloud_watch_log_group_arn)
     w.field_opt("GatewayCapacity", req.gateway_capacity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GATEWAY_INFORMATION, to, move call, move about)? {
@@ -4357,7 +4357,7 @@ pub fn update_maintenance_start_time(req: UpdateMaintenanceStartTimeInput) -> Up
     w.field_opt("DayOfMonth", req.day_of_month)
     w.field_opt("SoftwareUpdatePreferences", req.software_update_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MAINTENANCE_START_TIME, to, move call, move about)? {
@@ -4414,7 +4414,7 @@ pub fn update_nfs_file_share(req: UpdateNFSFileShareInput) -> UpdateNFSFileShare
     w.field_opt("NotificationPolicy", req.notification_policy)
     w.field_opt("AuditDestinationARN", req.audit_destination_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NFS_FILE_SHARE, to, move call, move about)? {
@@ -4480,7 +4480,7 @@ pub fn update_smb_file_share(req: UpdateSMBFileShareInput) -> UpdateSMBFileShare
     w.field_opt("NotificationPolicy", req.notification_policy)
     w.field_opt("OplocksEnabled", req.oplocks_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SMB_FILE_SHARE, to, move call, move about)? {
@@ -4603,7 +4603,7 @@ pub fn update_smb_ldaps_settings(req: UpdateSMBLdapsSettingsInput) -> UpdateSMBL
     w.field("Transport", req.transport)
     w.field_opt("LdapsCaCertificateBundle", req.ldaps_ca_certificate_bundle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SMB_LDAPS_SETTINGS, to, move call, move about)? {
@@ -4685,7 +4685,7 @@ pub fn update_smb_security_strategy(req: UpdateSMBSecurityStrategyInput) -> Upda
     w.field_str("GatewayARN", req.gateway_arn)
     w.field("SMBSecurityStrategy", req.smb_security_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SMB_SECURITY_STRATEGY, to, move call, move about)? {

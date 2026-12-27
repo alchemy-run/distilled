@@ -573,7 +573,7 @@ pub fn list_acts(req: ListActsRequest) -> ListActsResponse
     w.begin_object()
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACTS, to, move call, move about)? {
@@ -711,7 +711,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     w.begin_object()
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SESSIONS, to, move call, move about)? {
@@ -801,7 +801,7 @@ pub fn list_workflow_definitions(req: ListWorkflowDefinitionsRequest) -> ListWor
     w.begin_object()
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKFLOW_DEFINITIONS, to, move call, move about)? {
@@ -896,7 +896,7 @@ pub fn list_workflow_runs(req: ListWorkflowRunsRequest) -> ListWorkflowRunsRespo
     w.begin_object()
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKFLOW_RUNS, to, move call, move about)? {
@@ -992,7 +992,7 @@ pub fn update_act(req: UpdateActRequest) -> ()
     w.field("status", req.status)
     w.field_opt("error", req.error)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACT, to, move call, move about)? {
@@ -1049,7 +1049,7 @@ pub fn update_workflow_run(req: UpdateWorkflowRunRequest) -> ()
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKFLOW_RUN, to, move call, move about)? {

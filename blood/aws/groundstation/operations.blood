@@ -90,7 +90,7 @@ pub fn create_config(req: CreateConfigRequest) -> ConfigIdResponse
     w.field("configData", req.config_data)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIG, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn create_dataflow_endpoint_group(req: CreateDataflowEndpointGroupRequest) -
     w.field_opt("contactPrePassDurationSeconds", req.contact_pre_pass_duration_seconds)
     w.field_opt("contactPostPassDurationSeconds", req.contact_post_pass_duration_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATAFLOW_ENDPOINT_GROUP, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn create_ephemeris(req: CreateEphemerisRequest) -> EphemerisIdResponse
     w.field_opt("ephemeris", req.ephemeris)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EPHEMERIS, to, move call, move about)? {
@@ -1081,7 +1081,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ListContactsResponse
     w.field_opt("missionProfileArn", req.mission_profile_arn)
     w.field_opt("ephemeris", req.ephemeris)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTACTS, to, move call, move about)? {
@@ -1330,7 +1330,7 @@ pub fn list_ephemerides(req: ListEphemeridesRequest) -> ListEphemeridesResponse
     w.field("endTime", req.end_time)
     w.field_opt("statusList", req.status_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EPHEMERIDES, to, move call, move about)? {
@@ -1822,7 +1822,7 @@ pub fn reserve_contact(req: ReserveContactRequest) -> ContactIdResponse
     w.field_opt("tags", req.tags)
     w.field_opt("trackingOverrides", req.tracking_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESERVE_CONTACT, to, move call, move about)? {
@@ -1959,7 +1959,7 @@ pub fn update_agent_status(req: UpdateAgentStatusRequest) -> UpdateAgentStatusRe
     w.field("aggregateStatus", req.aggregate_status)
     w.field("componentStatuses", req.component_statuses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_STATUS, to, move call, move about)? {
@@ -2010,7 +2010,7 @@ pub fn update_config(req: UpdateConfigRequest) -> ConfigIdResponse
     w.field_str("name", req.name)
     w.field("configData", req.config_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIG, to, move call, move about)? {

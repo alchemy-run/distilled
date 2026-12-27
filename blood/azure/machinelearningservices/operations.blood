@@ -113,7 +113,7 @@ pub fn batch_endpoints_create_or_update(req: BatchEndpointsCreateOrUpdateRequest
     w.field_opt("kind", req.kind)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BATCH_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -206,7 +206,7 @@ pub fn capability_hosts_create_or_update(req: CapabilityHostsCreateOrUpdateReque
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CAPABILITY_HOSTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -293,7 +293,7 @@ pub fn code_versions_create_or_get_start_pending_upload(req: CodeVersionsCreateO
     w.field_patch("pendingUploadId", req.pending_upload_id)
     w.field_opt("pendingUploadType", req.pending_upload_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CODE_VERSIONS_CREATE_OR_GET_START_PENDING_UPLOAD, to, move call, move about)? {
@@ -420,7 +420,7 @@ pub fn component_versions_create_or_update(req: ComponentVersionsCreateOrUpdateR
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMPONENT_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn compute_create_or_update(req: ComputeCreateOrUpdateRequest) -> ComputeCre
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMPUTE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn create_workspace_connection(req: CreateWorkspaceConnectionRequest) -> Cre
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WORKSPACE_CONNECTION, to, move call, move about)? {
@@ -558,7 +558,7 @@ pub fn data_containers_create_or_update(req: DataContainersCreateOrUpdateRequest
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATA_CONTAINERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn datastores_create_or_update(req: DatastoresCreateOrUpdateRequest) -> Data
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATASTORES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn data_versions_create_or_update(req: DataVersionsCreateOrUpdateRequest) ->
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATA_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2377,7 +2377,7 @@ pub fn environment_versions_create_or_update(req: EnvironmentVersionsCreateOrUpd
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENVIRONMENT_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2486,7 +2486,7 @@ pub fn featureset_versions_backfill(req: FeaturesetVersionsBackfillRequest) -> F
     w.field_opt("sparkConfiguration", req.spark_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FEATURESET_VERSIONS_BACKFILL, to, move call, move about)? {
@@ -2537,7 +2537,7 @@ pub fn featureset_versions_create_or_update(req: FeaturesetVersionsCreateOrUpdat
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FEATURESET_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2637,7 +2637,7 @@ pub fn featurestore_entity_versions_create_or_update(req: FeaturestoreEntityVers
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FEATURESTORE_ENTITY_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3546,7 +3546,7 @@ pub fn get_online_deployment_logs(req: GetOnlineDeploymentLogsRequest) -> Deploy
     w.field_opt("containerType", req.container_type)
     w.field_patch("tail", req.tail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ONLINE_DEPLOYMENT_LOGS, to, move call, move about)? {
@@ -8694,7 +8694,7 @@ pub fn managed_network_settings_rule_create_or_update(req: ManagedNetworkSetting
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_NETWORK_SETTINGS_RULE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8883,7 +8883,7 @@ pub fn online_deployments_create_or_update(req: OnlineDeploymentsCreateOrUpdateR
     w.field_opt("kind", req.kind)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ONLINE_DEPLOYMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8937,7 +8937,7 @@ pub fn online_endpoints_create_or_update(req: OnlineEndpointsCreateOrUpdateReque
     w.field_opt("kind", req.kind)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ONLINE_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8984,7 +8984,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9355,7 +9355,7 @@ pub fn regenerate_online_endpoint_keys(req: RegenerateOnlineEndpointKeysRequest)
     w.field("keyType", req.key_type)
     w.field_patch("keyValue", req.key_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_ONLINE_ENDPOINT_KEYS, to, move call, move about)? {
@@ -9407,7 +9407,7 @@ pub fn regenerate_serverless_endpoint_keys(req: RegenerateServerlessEndpointKeys
     w.field("keyType", req.key_type)
     w.field_patch("keyValue", req.key_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_SERVERLESS_ENDPOINT_KEYS, to, move call, move about)? {
@@ -9459,7 +9459,7 @@ pub fn registries_create_or_update(req: RegistriesCreateOrUpdateRequest) -> Regi
     w.field_opt("kind", req.kind)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9553,7 +9553,7 @@ pub fn registry_code_versions_create_or_get_start_pending_upload(req: RegistryCo
     w.field_patch("pendingUploadId", req.pending_upload_id)
     w.field_opt("pendingUploadType", req.pending_upload_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTRY_CODE_VERSIONS_CREATE_OR_GET_START_PENDING_UPLOAD, to, move call, move about)? {
@@ -9701,7 +9701,7 @@ pub fn registry_component_versions_create_or_update(req: RegistryComponentVersio
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRY_COMPONENT_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9750,7 +9750,7 @@ pub fn registry_data_containers_create_or_update(req: RegistryDataContainersCrea
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRY_DATA_CONTAINERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9796,7 +9796,7 @@ pub fn registry_data_versions_create_or_get_start_pending_upload(req: RegistryDa
     w.field_patch("pendingUploadId", req.pending_upload_id)
     w.field_opt("pendingUploadType", req.pending_upload_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTRY_DATA_VERSIONS_CREATE_OR_GET_START_PENDING_UPLOAD, to, move call, move about)? {
@@ -9847,7 +9847,7 @@ pub fn registry_data_versions_create_or_update(req: RegistryDataVersionsCreateOr
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRY_DATA_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9946,7 +9946,7 @@ pub fn registry_environment_versions_create_or_update(req: RegistryEnvironmentVe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRY_ENVIRONMENT_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -10040,7 +10040,7 @@ pub fn registry_model_versions_create_or_get_start_pending_upload(req: RegistryM
     w.field_patch("pendingUploadId", req.pending_upload_id)
     w.field_opt("pendingUploadType", req.pending_upload_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTRY_MODEL_VERSIONS_CREATE_OR_GET_START_PENDING_UPLOAD, to, move call, move about)? {
@@ -10143,7 +10143,7 @@ pub fn remove_registry_regions(req: RemoveRegistryRegionsRequest) -> RemoveRegis
     w.field_opt("kind", req.kind)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_REGISTRY_REGIONS, to, move call, move about)? {
@@ -10289,7 +10289,7 @@ pub fn serverless_endpoints_create_or_update(req: ServerlessEndpointsCreateOrUpd
     w.field_opt("kind", req.kind)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVERLESS_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -10583,7 +10583,7 @@ pub fn update_online_deployment(req: UpdateOnlineDeploymentRequest) -> UpdateOnl
     w.field_opt("tags", req.tags)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONLINE_DEPLOYMENT, to, move call, move about)? {
@@ -10671,7 +10671,7 @@ pub fn update_quotas(req: UpdateQuotasRequest) -> UpdateWorkspaceQuotasResult
     w.begin_object()
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_QUOTAS, to, move call, move about)? {
@@ -10712,7 +10712,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRY, to, move call, move about)? {
@@ -10814,7 +10814,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE, to, move call, move about)? {
@@ -10856,7 +10856,7 @@ pub fn update_workspace_connection(req: UpdateWorkspaceConnectionRequest) -> Upd
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE_CONNECTION, to, move call, move about)? {
@@ -10909,7 +10909,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACES_CREATE_OR_UPDATE, to, move call, move about)? {

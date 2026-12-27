@@ -183,7 +183,7 @@ pub fn add_project_symbol_source(req: AddProjectSymbolSourceRequest) -> AddProje
     w.field_opt("client_id", req.client_id)
     w.field_opt("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PROJECT_SYMBOL_SOURCE, to, move call, move about)? {
@@ -832,7 +832,7 @@ pub fn create_organization_external_user(req: CreateOrganizationExternalUserRequ
     w.field("integration_id", req.integration_id)
     w.field_patch("external_id", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_EXTERNAL_USER, to, move call, move about)? {
@@ -882,7 +882,7 @@ pub fn create_organization_forwarding(req: CreateOrganizationForwardingRequest) 
     w.field_opt("config", req.config)
     w.field_opt("project_ids", req.project_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_FORWARDING, to, move call, move about)? {
@@ -932,7 +932,7 @@ pub fn create_organization_issue_view(req: CreateOrganizationIssueViewRequest) -
     w.field_opt("querySort", req.query_sort)
     w.field_opt("starred", req.starred)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_ISSUE_VIEW, to, move call, move about)? {
@@ -983,7 +983,7 @@ pub fn create_organization_monitor(req: CreateOrganizationMonitorRequest) -> Cre
     w.field_patch("owner", req.owner)
     w.field_opt("is_muted", req.is_muted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_MONITOR, to, move call, move about)? {
@@ -1493,7 +1493,7 @@ pub fn create_project_key(req: CreateProjectKeyRequest) -> CreateProjectKeyRespo
     w.field_opt("rateLimit", req.rate_limit)
     w.field_opt("useCase", req.use_case)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_KEY, to, move call, move about)? {
@@ -1544,7 +1544,7 @@ pub fn create_project_preprod_size_analysis_skipped_status_check(req: CreateProj
     w.field_str("repository", req.repository)
     w.field("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_PREPROD_SIZE_ANALYSIS_SKIPPED_STATUS_CHECK, to, move call, move about)? {
@@ -1596,7 +1596,7 @@ pub fn create_project_preprod_snapshot_skipped_status_check(req: CreateProjectPr
     w.field_str("repository", req.repository)
     w.field("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_PREPROD_SNAPSHOT_SKIPPED_STATUS_CHECK, to, move call, move about)? {
@@ -1691,7 +1691,7 @@ pub fn create_team_external_team(req: CreateTeamExternalTeamRequest) -> CreateTe
     w.field("integration_id", req.integration_id)
     w.field_patch("external_id", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEAM_EXTERNAL_TEAM, to, move call, move about)? {
@@ -10192,7 +10192,7 @@ pub fn provision_organization_scim_v2_user(req: ProvisionOrganizationScimV2UserR
     w.field_str("userName", req.user_name)
     w.field_opt("sentryOrgRole", req.sentry_org_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_ORGANIZATION_SCIM_V2_USER, to, move call, move about)? {
@@ -10523,7 +10523,7 @@ pub fn start_organization_issue_autofix(req: StartOrganizationIssueAutofixReques
     w.field_opt("insert_index", req.insert_index)
     w.field_opt("referrer", req.referrer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_ORGANIZATION_ISSUE_AUTOFIX, to, move call, move about)? {
@@ -11047,7 +11047,7 @@ pub fn update_organization_external_user(req: UpdateOrganizationExternalUserRequ
     w.field("integration_id", req.integration_id)
     w.field_patch("external_id", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_EXTERNAL_USER, to, move call, move about)? {
@@ -11106,7 +11106,7 @@ pub fn update_organization_forwarding(req: UpdateOrganizationForwardingRequest) 
     w.field_opt("config", req.config)
     w.field_opt("project_ids", req.project_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_FORWARDING, to, move call, move about)? {
@@ -11170,7 +11170,7 @@ pub fn update_organization_issue(req: UpdateOrganizationIssueRequest) -> UpdateO
     w.field_opt("ignoreUserWindow", req.ignore_user_window)
     w.field_patch("snoozeDuration", req.snooze_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_ISSUE, to, move call, move about)? {
@@ -11260,7 +11260,7 @@ pub fn update_organization_issues(req: UpdateOrganizationIssuesRequest) -> Updat
     w.field_opt("ignoreUserWindow", req.ignore_user_window)
     w.field_patch("snoozeDuration", req.snooze_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_ISSUES, to, move call, move about)? {
@@ -11364,7 +11364,7 @@ pub fn update_organization_member_team(req: UpdateOrganizationMemberTeamRequest)
     w.begin_object()
     w.field_opt("teamRole", req.team_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_MEMBER_TEAM, to, move call, move about)? {
@@ -11416,7 +11416,7 @@ pub fn update_organization_monitor(req: UpdateOrganizationMonitorRequest) -> Upd
     w.field_patch("owner", req.owner)
     w.field_opt("is_muted", req.is_muted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_MONITOR, to, move call, move about)? {
@@ -11623,7 +11623,7 @@ pub fn update_organization_repository_settings(req: UpdateOrganizationRepository
     w.field_opt("enabledCodeReview", req.enabled_code_review)
     w.field_opt("codeReviewTriggers", req.code_review_triggers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_REPOSITORY_SETTINGS, to, move call, move about)? {
@@ -12087,7 +12087,7 @@ pub fn update_project_filter(req: UpdateProjectFilterRequest) -> ()
     w.field_opt("active", req.active)
     w.field_opt("subfilters", req.subfilters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT_FILTER, to, move call, move about)? {
@@ -12140,7 +12140,7 @@ pub fn update_project_key(req: UpdateProjectKeyRequest) -> UpdateProjectKeyRespo
     w.field_opt("browserSdkVersion", req.browser_sdk_version)
     w.field_opt("dynamicSdkLoaderOptions", req.dynamic_sdk_loader_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT_KEY, to, move call, move about)? {
@@ -12195,7 +12195,7 @@ pub fn update_project_monitor(req: UpdateProjectMonitorRequest) -> UpdateProject
     w.field_patch("owner", req.owner)
     w.field_opt("is_muted", req.is_muted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT_MONITOR, to, move call, move about)? {
@@ -12360,7 +12360,7 @@ pub fn update_project_symbol_source(req: UpdateProjectSymbolSourceRequest) -> Up
     w.field_opt("client_id", req.client_id)
     w.field_opt("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT_SYMBOL_SOURCE, to, move call, move about)? {
@@ -12518,7 +12518,7 @@ pub fn update_team_external_team(req: UpdateTeamExternalTeamRequest) -> UpdateTe
     w.field("integration_id", req.integration_id)
     w.field_patch("external_id", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TEAM_EXTERNAL_TEAM, to, move call, move about)? {

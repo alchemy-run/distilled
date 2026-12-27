@@ -99,7 +99,7 @@ pub fn get_queue(req: GetQueueRequest) -> GetQueueResponse
     w.field_opt("nValues", req.n_values)
     w.field_opt("partitionKey", req.partition_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, GetQueueResponse>(GET_QUEUE, to, target, data, 461, 462, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -130,7 +130,7 @@ pub fn list_queue(req: ListQueueRequest) -> ListQueueResponse
     w.field_opt("totalSizeLimit", req.total_size_limit)
     w.field_opt("pagination", req.pagination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ListQueueResponse>(LIST_QUEUE, to, target, data, 467, 468, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,7 +233,7 @@ pub fn queue_get_or_create(req: QueueGetOrCreateRequest) -> QueueGetOrCreateResp
     w.field_opt("environmentName", req.environment_name)
     w.field_opt("objectCreationType", req.object_creation_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, QueueGetOrCreateResponse>(QUEUE_GET_OR_CREATE, to, target, data, 459, 460, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,7 +330,7 @@ pub fn queue_next_items(req: QueueNextItemsRequest) -> QueueNextItemsResponse
     w.field_opt("lastEntryId", req.last_entry_id)
     w.field_opt("itemPollTimeout", req.item_poll_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, QueueNextItemsResponse>(QUEUE_NEXT_ITEMS, to, target, data, 471, 472, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

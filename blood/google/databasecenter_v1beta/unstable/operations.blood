@@ -125,7 +125,7 @@ pub fn aggregate_issue_stats_v1beta(req: AggregateIssueStatsV1betaRequest) -> Ag
     w.field_opt("filter", req.filter)
     w.field_opt("baselineDate", req.baseline_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AGGREGATE_ISSUE_STATS_V1BETA, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn query_database_resource_groups_v1beta(req: QueryDatabaseResourceGroupsV1b
     w.field_opt("signalFilters", req.signal_filters)
     w.field_opt("signalProductsFilters", req.signal_products_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_DATABASE_RESOURCE_GROUPS_V1BETA, to, move call, move about)? {
@@ -391,7 +391,7 @@ pub fn query_issues_v1beta(req: QueryIssuesV1betaRequest) -> QueryIssuesResponse
     w.field_opt("signalProductsFilters", req.signal_products_filters)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_ISSUES_V1BETA, to, move call, move about)? {

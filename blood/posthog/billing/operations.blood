@@ -793,7 +793,7 @@ pub fn create_billing_credits_purchase(req: CreateBillingCreditsPurchaseRequest)
     w.field_opt("retry_of", req.retry_of)
     w.field_opt("request_id", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_CREDITS_PURCHASE, to, move call, move about)? {
@@ -873,7 +873,7 @@ pub fn create_billing_organization_credits_purchase(req: CreateBillingOrganizati
     w.field_opt("retry_of", req.retry_of)
     w.field_opt("request_id", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_ORGANIZATION_CREDITS_PURCHASE, to, move call, move about)? {

@@ -54,7 +54,7 @@ pub fn create_accounts_containers(req: CreateAccountsContainersRequest) -> Conta
     w.field_opt("fingerprint", req.fingerprint)
     w.field_opt("usageContext", req.usage_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS, to, move call, move about)? {
@@ -115,7 +115,7 @@ pub fn create_accounts_containers_environments(req: CreateAccountsContainersEnvi
     w.field_opt("fingerprint", req.fingerprint)
     w.field_opt("authorizationTimestampMs", req.authorization_timestamp_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_ENVIRONMENTS, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn create_accounts_containers_tags(req: CreateAccountsContainersTagsRequest)
     w.field_opt("setupTag", req.setup_tag)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_TAGS, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn create_accounts_containers_triggers(req: CreateAccountsContainersTriggers
     w.field_opt("visibilitySelector", req.visibility_selector)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_TRIGGERS, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn create_accounts_containers_variables(req: CreateAccountsContainersVariabl
     w.field_opt("parentFolderId", req.parent_folder_id)
     w.field_opt("variableId", req.variable_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_VARIABLES, to, move call, move about)? {
@@ -483,7 +483,7 @@ pub fn create_accounts_permissions(req: CreateAccountsPermissionsRequest) -> Use
     w.field_opt("containerAccess", req.container_access)
     w.field_opt("emailAddress", req.email_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_PERMISSIONS, to, move call, move about)? {
@@ -1917,7 +1917,7 @@ pub fn update_accounts_containers(req: UpdateAccountsContainersRequest) -> Conta
     w.field_opt("timeZoneCountryId", req.time_zone_country_id)
     w.field_opt("usageContext", req.usage_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS, to, move call, move about)? {
@@ -1980,7 +1980,7 @@ pub fn update_accounts_containers_environments(req: UpdateAccountsContainersEnvi
     w.field_opt("authorizationCode", req.authorization_code)
     w.field_opt("authorizationTimestampMs", req.authorization_timestamp_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_ENVIRONMENTS, to, move call, move about)? {
@@ -2160,7 +2160,7 @@ pub fn update_accounts_containers_reauthorize_environments(req: UpdateAccountsCo
     w.field_opt("fingerprint", req.fingerprint)
     w.field_opt("authorizationTimestampMs", req.authorization_timestamp_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_REAUTHORIZE_ENVIRONMENTS, to, move call, move about)? {
@@ -2230,7 +2230,7 @@ pub fn update_accounts_containers_tags(req: UpdateAccountsContainersTagsRequest)
     w.field_opt("setupTag", req.setup_tag)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_TAGS, to, move call, move about)? {
@@ -2309,7 +2309,7 @@ pub fn update_accounts_containers_triggers(req: UpdateAccountsContainersTriggers
     w.field_opt("visibilitySelector", req.visibility_selector)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_TRIGGERS, to, move call, move about)? {
@@ -2373,7 +2373,7 @@ pub fn update_accounts_containers_variables(req: UpdateAccountsContainersVariabl
     w.field_opt("enablingTriggerId", req.enabling_trigger_id)
     w.field_opt("parentFolderId", req.parent_folder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_VARIABLES, to, move call, move about)? {
@@ -2436,7 +2436,7 @@ pub fn update_accounts_containers_versions(req: UpdateAccountsContainersVersions
     w.field_opt("notes", req.notes)
     w.field_opt("variable", req.variable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_VERSIONS, to, move call, move about)? {
@@ -2489,7 +2489,7 @@ pub fn update_accounts_permissions(req: UpdateAccountsPermissionsRequest) -> Use
     w.field_opt("containerAccess", req.container_access)
     w.field_opt("emailAddress", req.email_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_PERMISSIONS, to, move call, move about)? {

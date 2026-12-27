@@ -44,7 +44,7 @@ pub fn create_ai_duo_workflows_agent_workflow(req: CreateAiDuoWorkflowsAgentWork
     w.field_patch("issue_id", req.issue_id)
     w.field_patch("merge_request_id", req.merge_request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_DUO_WORKFLOWS_AGENT_WORKFLOW, to, move call, move about)? {
@@ -172,7 +172,7 @@ pub fn create_ai_duo_workflows_tools_risk_assessment_result(req: CreateAiDuoWork
     w.field_str("diff_sha", req.diff_sha)
     w.field("areas", req.areas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_DUO_WORKFLOWS_TOOLS_RISK_ASSESSMENT_RESULT, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn create_ai_duo_workflows_workflow(req: CreateAiDuoWorkflowsWorkflowRequest
     w.field_patch("merge_request_id", req.merge_request_id)
     w.field_patch("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_DUO_WORKFLOWS_WORKFLOW, to, move call, move about)? {
@@ -266,7 +266,7 @@ pub fn create_ai_duo_workflows_workflow_audit_event(req: CreateAiDuoWorkflowsWor
     w.begin_object()
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_DUO_WORKFLOWS_WORKFLOW_AUDIT_EVENT, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn create_ai_duo_workflows_workflow_checkpoint(req: CreateAiDuoWorkflowsWork
     w.field_patch("consumed_message_ids", req.consumed_message_ids)
     w.field_patch("channel_blobs", req.channel_blobs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_DUO_WORKFLOWS_WORKFLOW_CHECKPOINT, to, move call, move about)? {
@@ -457,7 +457,7 @@ pub fn create_ai_duo_workflows_workflow_event(req: CreateAiDuoWorkflowsWorkflowE
     w.field("message", req.message)
     w.field_patch("correlation_id", req.correlation_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_DUO_WORKFLOWS_WORKFLOW_EVENT, to, move call, move about)? {
@@ -684,7 +684,7 @@ pub fn create_project_merge_request_suggested_reviewer(req: CreateProjectMergeRe
     w.begin_object()
     w.field("suggestions", req.suggestions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_MERGE_REQUEST_SUGGESTED_REVIEWER, to, move call, move about)? {
@@ -1267,7 +1267,7 @@ pub fn put_ai_duo_workflows_workflow_event(req: PutAiDuoWorkflowsWorkflowEventRe
     w.begin_object()
     w.field("event_status", req.event_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AI_DUO_WORKFLOWS_WORKFLOW_EVENT, to, move call, move about)? {

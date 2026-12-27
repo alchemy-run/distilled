@@ -86,7 +86,7 @@ pub fn create_job_template(req: CreateJobTemplateRequest) -> CreateJobTemplateRe
     w.field_opt("tags", req.tags)
     w.field_opt("kmsKeyArn", req.kms_key_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_JOB_TEMPLATE, to, move call, move about)? {
@@ -142,7 +142,7 @@ pub fn create_managed_endpoint(req: CreateManagedEndpointRequest) -> CreateManag
     w.field_opt("tags", req.tags)
     w.field_opt("sessionIdleTimeoutInMinutes", req.session_idle_timeout_in_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MANAGED_ENDPOINT, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn create_security_configuration(req: CreateSecurityConfigurationRequest) ->
     w.field("securityConfigurationData", req.security_configuration_data)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SECURITY_CONFIGURATION, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn create_virtual_cluster(req: CreateVirtualClusterRequest) -> CreateVirtual
     w.field_opt("sessionEnabled", req.session_enabled)
     w.field_opt("schedulerConfiguration", req.scheduler_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VIRTUAL_CLUSTER, to, move call, move about)? {
@@ -1241,7 +1241,7 @@ pub fn start_job_run(req: StartJobRunRequest) -> StartJobRunResponse
     w.field_opt("jobTemplateParameters", req.job_template_parameters)
     w.field_opt("retryPolicyConfiguration", req.retry_policy_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_JOB_RUN, to, move call, move about)? {

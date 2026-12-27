@@ -233,7 +233,7 @@ pub fn batch_update_phone_number(req: BatchUpdatePhoneNumberRequest) -> BatchUpd
     w.begin_object()
     w.field("UpdatePhoneNumberRequestItems", req.update_phone_number_request_items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_PHONE_NUMBER, to, move call, move about)? {
@@ -288,7 +288,7 @@ pub fn create_phone_number_order(req: CreatePhoneNumberOrderRequest) -> CreatePh
     w.field("E164PhoneNumbers", req.e164_phone_numbers)
     w.field_opt("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PHONE_NUMBER_ORDER, to, move call, move about)? {
@@ -356,7 +356,7 @@ pub fn create_proxy_session(req: CreateProxySessionRequest) -> CreateProxySessio
     w.field_opt("GeoMatchLevel", req.geo_match_level)
     w.field_opt("GeoMatchParams", req.geo_match_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROXY_SESSION, to, move call, move about)? {
@@ -540,7 +540,7 @@ pub fn create_sip_rule(req: CreateSipRuleRequest) -> CreateSipRuleResponse
     w.field_opt("Disabled", req.disabled)
     w.field("TargetApplications", req.target_applications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SIP_RULE, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn create_voice_connector(req: CreateVoiceConnectorRequest) -> CreateVoiceCo
     w.field_opt("IntegrationType", req.integration_type)
     w.field_opt("NetworkType", req.network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOICE_CONNECTOR, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn create_voice_connector_group(req: CreateVoiceConnectorGroupRequest) -> Cr
     w.field_opt("VoiceConnectorItems", req.voice_connector_items)
     w.field_opt("CallDistributionType", req.call_distribution_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOICE_CONNECTOR_GROUP, to, move call, move about)? {
@@ -3974,7 +3974,7 @@ pub fn put_sip_media_application_alexa_skill_configuration(req: PutSipMediaAppli
     w.begin_object()
     w.field_opt("SipMediaApplicationAlexaSkillConfiguration", req.sip_media_application_alexa_skill_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_SIP_MEDIA_APPLICATION_ALEXA_SKILL_CONFIGURATION, to, move call, move about)? {
@@ -4158,7 +4158,7 @@ pub fn put_voice_connector_external_systems_configuration(req: PutVoiceConnector
     w.field_opt("SessionBorderControllerTypes", req.session_border_controller_types)
     w.field_opt("ContactCenterSystemTypes", req.contact_center_system_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_VOICE_CONNECTOR_EXTERNAL_SYSTEMS_CONFIGURATION, to, move call, move about)? {
@@ -4282,7 +4282,7 @@ pub fn put_voice_connector_origination(req: PutVoiceConnectorOriginationRequest)
     w.begin_object()
     w.field("Origination", req.origination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_VOICE_CONNECTOR_ORIGINATION, to, move call, move about)? {
@@ -4410,7 +4410,7 @@ pub fn put_voice_connector_streaming_configuration(req: PutVoiceConnectorStreami
     w.begin_object()
     w.field("StreamingConfiguration", req.streaming_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_VOICE_CONNECTOR_STREAMING_CONFIGURATION, to, move call, move about)? {
@@ -4753,7 +4753,7 @@ pub fn start_speaker_search_task(req: StartSpeakerSearchTaskRequest) -> StartSpe
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.field_opt("CallLeg", req.call_leg)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SPEAKER_SEARCH_TASK, to, move call, move about)? {
@@ -4831,7 +4831,7 @@ pub fn start_voice_tone_analysis_task(req: StartVoiceToneAnalysisTaskRequest) ->
     w.field("LanguageCode", req.language_code)
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_VOICE_TONE_ANALYSIS_TASK, to, move call, move about)? {
@@ -5185,7 +5185,7 @@ pub fn update_phone_number(req: UpdatePhoneNumberRequest) -> UpdatePhoneNumberRe
     w.field_opt("CallingName", req.calling_name)
     w.field_opt("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PHONE_NUMBER, to, move call, move about)? {
@@ -5302,7 +5302,7 @@ pub fn update_proxy_session(req: UpdateProxySessionRequest) -> UpdateProxySessio
     w.field("Capabilities", req.capabilities)
     w.field_opt("ExpiryMinutes", req.expiry_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROXY_SESSION, to, move call, move about)? {
@@ -5614,7 +5614,7 @@ pub fn update_voice_connector_group(req: UpdateVoiceConnectorGroupRequest) -> Up
     w.field("VoiceConnectorItems", req.voice_connector_items)
     w.field_opt("CallDistributionType", req.call_distribution_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_VOICE_CONNECTOR_GROUP, to, move call, move about)? {

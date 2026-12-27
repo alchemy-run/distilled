@@ -48,7 +48,7 @@ pub fn create_application(req: CreateApplicationRequest) -> Application
     w.field("scaling", req.scaling)
     w.field_opt("stopped", req.stopped)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -696,7 +696,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> Application
     w.field_opt("scaling", req.scaling)
     w.field_opt("stopped", req.stopped)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {

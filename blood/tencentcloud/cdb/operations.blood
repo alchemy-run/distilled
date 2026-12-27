@@ -3674,7 +3674,7 @@ pub fn describe_instance_upgrade_type(req: DescribeInstanceUpgradeTypeRequest) -
     w.field_opt("ClusterTopology", req.cluster_topology)
     w.field_opt("DstFourthZone", req.dst_fourth_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

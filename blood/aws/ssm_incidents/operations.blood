@@ -225,7 +225,7 @@ pub fn create_timeline_event(req: CreateTimelineEventInput) -> CreateTimelineEve
     w.field_str("eventData", req.event_data)
     w.field_opt("eventReferences", req.event_references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TIMELINE_EVENT, to, move call, move about)? {
@@ -1834,7 +1834,7 @@ pub fn update_timeline_event(req: UpdateTimelineEventInput) -> ()
     w.field_opt("eventData", req.event_data)
     w.field_opt("eventReferences", req.event_references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TIMELINE_EVENT, to, move call, move about)? {

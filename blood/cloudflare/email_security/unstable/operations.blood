@@ -42,7 +42,7 @@ pub fn bulk_apply_allow_policies(req: BulkApplyAllowPoliciesRequest) -> BulkAppl
     w.field("posts", req.posts)
     w.field("puts", req.puts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_APPLY_ALLOW_POLICIES, to, move call, move about)? {
@@ -83,7 +83,7 @@ pub fn bulk_apply_block_senders(req: BulkApplyBlockSendersRequest) -> BulkApplyB
     w.field("posts", req.posts)
     w.field("puts", req.puts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_APPLY_BLOCK_SENDERS, to, move call, move about)? {
@@ -124,7 +124,7 @@ pub fn bulk_apply_content_policies(req: BulkApplyContentPoliciesRequest) -> Bulk
     w.field("posts", req.posts)
     w.field("puts", req.puts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_APPLY_CONTENT_POLICIES, to, move call, move about)? {
@@ -164,7 +164,7 @@ pub fn bulk_apply_domains(req: BulkApplyDomainsRequest) -> BulkApplyDomainsRespo
     w.field("posts", req.posts)
     w.field("puts", req.puts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_APPLY_DOMAINS, to, move call, move about)? {
@@ -400,7 +400,7 @@ pub fn create_allow_policy(req: CreateAllowPolicyRequest) -> CreateAllowPolicyRe
     w.field("pattern_type", req.pattern_type)
     w.field("verify_sender", req.verify_sender)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALLOW_POLICY, to, move call, move about)? {
@@ -449,7 +449,7 @@ pub fn create_block_sender(req: CreateBlockSenderRequest) -> CreateBlockSenderRe
     w.field_str("pattern", req.pattern)
     w.field("pattern_type", req.pattern_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BLOCK_SENDER, to, move call, move about)? {
@@ -494,7 +494,7 @@ pub fn create_bulk_action(req: CreateBulkActionRequest) -> CreateBulkActionRespo
     w.field_patch("expected_disposition", req.expected_disposition)
     w.field("search_params", req.search_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BULK_ACTION, to, move call, move about)? {
@@ -535,7 +535,7 @@ pub fn create_content_policy(req: CreateContentPolicyRequest) -> CreateContentPo
     w.field_str("pattern", req.pattern)
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTENT_POLICY, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     w.field_patch("require_tls_outbound", req.require_tls_outbound)
     w.field_patch("transport", req.transport)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN, to, move call, move about)? {
@@ -630,7 +630,7 @@ pub fn create_impersonation_registry(req: CreateImpersonationRegistryRequest) ->
     w.field_str("name", req.name)
     w.field_patch("provenance", req.provenance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMPERSONATION_REGISTRY, to, move call, move about)? {
@@ -674,7 +674,7 @@ pub fn create_investigate_move(req: CreateInvestigateMoveRequest) -> Option<Vec<
     w.field("destination", req.destination)
     w.field_patch("expected_disposition", req.expected_disposition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVESTIGATE_MOVE, to, move call, move about)? {
@@ -716,7 +716,7 @@ pub fn create_investigate_reclassify(req: CreateInvestigateReclassifyRequest) ->
     w.field_opt("escalated_submission_id", req.escalated_submission_id)
     w.field("expected_disposition", req.expected_disposition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVESTIGATE_RECLASSIFY, to, move call, move about)? {
@@ -791,7 +791,7 @@ pub fn create_submission(req: CreateSubmissionRequest) -> CreateSubmissionRespon
     w.field_opt("messages", req.messages)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBMISSION, to, move call, move about)? {
@@ -1261,7 +1261,7 @@ pub fn edit_allow_policy(req: EditAllowPolicyRequest) -> EditAllowPolicyResponse
     w.field_opt("pattern_type", req.pattern_type)
     w.field_opt("verify_sender", req.verify_sender)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ALLOW_POLICY, to, move call, move about)? {
@@ -1312,7 +1312,7 @@ pub fn edit_block_sender(req: EditBlockSenderRequest) -> EditBlockSenderResponse
     w.field_opt("pattern", req.pattern)
     w.field_opt("pattern_type", req.pattern_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_BLOCK_SENDER, to, move call, move about)? {
@@ -1359,7 +1359,7 @@ pub fn edit_content_policy(req: EditContentPolicyRequest) -> EditContentPolicyRe
     w.field_opt("pattern", req.pattern)
     w.field_opt("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_CONTENT_POLICY, to, move call, move about)? {
@@ -1410,7 +1410,7 @@ pub fn edit_domain(req: EditDomainRequest) -> EditDomainResponse
     w.field_opt("require_tls_outbound", req.require_tls_outbound)
     w.field_opt("transport", req.transport)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_DOMAIN, to, move call, move about)? {
@@ -1464,7 +1464,7 @@ pub fn edit_impersonation_registry(req: EditImpersonationRegistryRequest) -> Edi
     w.field_opt("name", req.name)
     w.field_patch("provenance", req.provenance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_IMPERSONATION_REGISTRY, to, move call, move about)? {
@@ -3583,7 +3583,7 @@ pub fn move_investigate(req: MoveInvestigateRequest) -> Option<Vec<MoveResponseI
     w.field("ids", req.ids)
     w.field_opt("postfix_ids", req.postfix_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_INVESTIGATE, to, move call, move about)? {
@@ -3670,7 +3670,7 @@ pub fn update_allow_policy(req: UpdateAllowPolicyRequest) -> UpdateAllowPolicyRe
     w.field("pattern_type", req.pattern_type)
     w.field("verify_sender", req.verify_sender)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ALLOW_POLICY, to, move call, move about)? {
@@ -3712,7 +3712,7 @@ pub fn update_block_sender(req: UpdateBlockSenderRequest) -> UpdateBlockSenderRe
     w.field_str("pattern", req.pattern)
     w.field("pattern_type", req.pattern_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BLOCK_SENDER, to, move call, move about)? {
@@ -3758,7 +3758,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     w.field_patch("require_tls_outbound", req.require_tls_outbound)
     w.field_patch("transport", req.transport)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {

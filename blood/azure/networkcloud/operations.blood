@@ -51,7 +51,7 @@ pub fn access_bridges_create_or_update(req: AccessBridgesCreateOrUpdateRequest) 
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCESS_BRIDGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -102,7 +102,7 @@ pub fn agent_pools_create_or_update(req: AgentPoolsCreateOrUpdateRequest) -> Age
     w.field("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AGENT_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -152,7 +152,7 @@ pub fn assign_virtual_machine_relay(req: AssignVirtualMachineRelayRequest) -> As
     w.field_str("machineId", req.machine_id)
     w.field_opt("relayType", req.relay_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ASSIGN_VIRTUAL_MACHINE_RELAY, to, move call, move about)? {
@@ -203,7 +203,7 @@ pub fn bare_metal_machine_key_sets_create_or_update(req: BareMetalMachineKeySets
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BARE_METAL_MACHINE_KEY_SETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn bare_metal_machines_create_or_update(req: BareMetalMachinesCreateOrUpdate
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BARE_METAL_MACHINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -301,7 +301,7 @@ pub fn bare_metal_machines_power_off(req: BareMetalMachinesPowerOffRequest) -> B
     w.begin_object()
     w.field_opt("skipShutdown", req.skip_shutdown)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BARE_METAL_MACHINES_POWER_OFF, to, move call, move about)? {
@@ -349,7 +349,7 @@ pub fn bare_metal_machines_reimage(req: BareMetalMachinesReimageRequest) -> Bare
     w.begin_object()
     w.field_opt("safeguardMode", req.safeguard_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BARE_METAL_MACHINES_REIMAGE, to, move call, move about)? {
@@ -452,7 +452,7 @@ pub fn bmc_key_sets_create_or_update(req: BmcKeySetsCreateOrUpdateRequest) -> Bm
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BMC_KEY_SETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn cloud_services_networks_create_or_update(req: CloudServicesNetworksCreate
     w.field_opt("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLOUD_SERVICES_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn cluster_managers_create_or_update(req: ClusterManagersCreateOrUpdateReque
     w.field_opt("identity", req.identity)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTER_MANAGERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn clusters_continue_update_version(req: ClustersContinueUpdateVersionReques
     w.field_opt("machineGroupTargetingMode", req.machine_group_targeting_mode)
     w.field_opt("safeguardMode", req.safeguard_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLUSTERS_CONTINUE_UPDATE_VERSION, to, move call, move about)? {
@@ -653,7 +653,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     w.field_opt("identity", req.identity)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -703,7 +703,7 @@ pub fn clusters_inspect(req: ClustersInspectRequest) -> ClustersInspectResponse
     w.field_opt("additionalActions", req.additional_actions)
     w.field_opt("filterDevices", req.filter_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLUSTERS_INSPECT, to, move call, move about)? {
@@ -752,7 +752,7 @@ pub fn clusters_scan_runtime(req: ClustersScanRuntimeRequest) -> ClustersScanRun
     w.begin_object()
     w.field_opt("scanActivity", req.scan_activity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLUSTERS_SCAN_RUNTIME, to, move call, move about)? {
@@ -804,7 +804,7 @@ pub fn consoles_create_or_update(req: ConsolesCreateOrUpdateRequest) -> Consoles
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONSOLES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -852,7 +852,7 @@ pub fn cordon_bare_metal_machine(req: CordonBareMetalMachineRequest) -> CordonBa
     w.begin_object()
     w.field_opt("evacuate", req.evacuate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CORDON_BARE_METAL_MACHINE, to, move call, move about)? {
@@ -2611,7 +2611,7 @@ pub fn kubernetes_clusters_create_or_update(req: KubernetesClustersCreateOrUpdat
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(KUBERNETES_CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2661,7 +2661,7 @@ pub fn kubernetes_versions_create_or_update(req: KubernetesVersionsCreateOrUpdat
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(KUBERNETES_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2710,7 +2710,7 @@ pub fn l2_networks_create_or_update(req: L2NetworksCreateOrUpdateRequest) -> L2N
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(L2_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2759,7 +2759,7 @@ pub fn l3_networks_create_or_update(req: L3NetworksCreateOrUpdateRequest) -> L3N
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(L3_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5403,7 +5403,7 @@ pub fn metrics_configurations_create_or_update(req: MetricsConfigurationsCreateO
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(METRICS_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5453,7 +5453,7 @@ pub fn racks_create_or_update(req: RacksCreateOrUpdateRequest) -> RacksCreateOrU
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RACKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5507,7 +5507,7 @@ pub fn replace_bare_metal_machine(req: ReplaceBareMetalMachineRequest) -> Replac
     w.field_opt("serialNumber", req.serial_number)
     w.field_opt("storagePolicy", req.storage_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_BARE_METAL_MACHINE, to, move call, move about)? {
@@ -5975,7 +5975,7 @@ pub fn storage_appliances_create_or_update(req: StorageAppliancesCreateOrUpdateR
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STORAGE_APPLIANCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6073,7 +6073,7 @@ pub fn trunked_networks_create_or_update(req: TrunkedNetworksCreateOrUpdateReque
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TRUNKED_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6165,7 +6165,7 @@ pub fn update_access_bridge(req: UpdateAccessBridgeRequest) -> UpdateAccessBridg
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BRIDGE, to, move call, move about)? {
@@ -6417,7 +6417,7 @@ pub fn update_cloud_services_network(req: UpdateCloudServicesNetworkRequest) -> 
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLOUD_SERVICES_NETWORK, to, move call, move about)? {
@@ -6467,7 +6467,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -6508,7 +6508,7 @@ pub fn update_cluster_manager(req: UpdateClusterManagerRequest) -> UpdateCluster
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER_MANAGER, to, move call, move about)? {
@@ -6560,7 +6560,7 @@ pub fn update_cluster_manager_relay_private_endpoint_connection(req: UpdateClust
     w.field_opt("description", req.description)
     w.field_str("privateEndpointResourceId", req.private_endpoint_resource_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CLUSTER_MANAGER_RELAY_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -6609,7 +6609,7 @@ pub fn update_cluster_version(req: UpdateClusterVersionRequest) -> UpdateCluster
     w.field_opt("safeguardMode", req.safeguard_mode)
     w.field_str("targetClusterVersion", req.target_cluster_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CLUSTER_VERSION, to, move call, move about)? {
@@ -6660,7 +6660,7 @@ pub fn update_console(req: UpdateConsoleRequest) -> UpdateConsoleResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONSOLE, to, move call, move about)? {
@@ -7123,7 +7123,7 @@ pub fn update_virtual_machine(req: UpdateVirtualMachineRequest) -> UpdateVirtual
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE, to, move call, move about)? {
@@ -7212,7 +7212,7 @@ pub fn virtual_machines_create_or_update(req: VirtualMachinesCreateOrUpdateReque
     w.field("extendedLocation", req.extended_location)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7260,7 +7260,7 @@ pub fn virtual_machines_power_off(req: VirtualMachinesPowerOffRequest) -> Virtua
     w.begin_object()
     w.field_opt("skipShutdown", req.skip_shutdown)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIRTUAL_MACHINES_POWER_OFF, to, move call, move about)? {
@@ -7351,7 +7351,7 @@ pub fn volumes_create_or_update(req: VolumesCreateOrUpdateRequest) -> VolumesCre
     w.field("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VOLUMES_CREATE_OR_UPDATE, to, move call, move about)? {

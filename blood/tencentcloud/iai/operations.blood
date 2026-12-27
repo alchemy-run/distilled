@@ -240,7 +240,7 @@ pub fn create_face(req: CreateFaceRequest) -> CreateFaceResponse
     w.field_opt("Encryption", req.encryption)
     w.field_opt("EncryptedBody", req.encrypted_body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1127,7 +1127,7 @@ pub fn search_faces(req: SearchFacesRequest) -> SearchFacesResponse
     w.field_opt("Encryption", req.encryption)
     w.field_opt("EncryptedBody", req.encrypted_body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1172,7 +1172,7 @@ pub fn search_faces_returns_by_group(req: SearchFacesReturnsByGroupRequest) -> S
     w.field_opt("FaceMatchThreshold", req.face_match_threshold)
     w.field_opt("NeedRotateDetection", req.need_rotate_detection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1219,7 +1219,7 @@ pub fn search_persons(req: SearchPersonsRequest) -> SearchPersonsResponse
     w.field_opt("Encryption", req.encryption)
     w.field_opt("EncryptedBody", req.encrypted_body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1264,7 +1264,7 @@ pub fn search_persons_returns_by_group(req: SearchPersonsReturnsByGroupRequest) 
     w.field_opt("NeedPersonInfo", req.need_person_info)
     w.field_opt("NeedRotateDetection", req.need_rotate_detection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

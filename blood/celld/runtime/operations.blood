@@ -44,7 +44,7 @@ pub fn delete_kv(req: DeleteKvInput) -> DeleteKvOutput
     w.field("op", req.op)
     w.field("keys", req.keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -215,7 +215,7 @@ pub fn get_kv(req: GetKvInput) -> GetKvOutput
     w.field("op", req.op)
     w.field_str("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -270,7 +270,7 @@ pub fn get_kv_info(req: GetKvInfoInput) -> GetKvInfoOutput
     w.begin_object()
     w.field("op", req.op)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -326,7 +326,7 @@ pub fn get_queue_info(req: GetQueueInfoInput) -> GetQueueInfoOutput
     w.begin_object()
     w.field("op", req.op)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -385,7 +385,7 @@ pub fn list_kv(req: ListKvInput) -> ListKvOutput
     w.field("limit", req.limit)
     w.field_opt("after", req.after)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -499,7 +499,7 @@ pub fn pause_queue(req: PauseQueueInput) -> PauseQueueOutput
     w.begin_object()
     w.field("op", req.op)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -556,7 +556,7 @@ pub fn peek_queue(req: PeekQueueInput) -> PeekQueueOutput
     w.field("op", req.op)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -612,7 +612,7 @@ pub fn purge_queue(req: PurgeQueueInput) -> PurgeQueueOutput
     w.begin_object()
     w.field("op", req.op)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -673,7 +673,7 @@ pub fn put_kv(req: PutKvInput) -> PutKvOutput
     w.field_opt("expirationTtl", req.expiration_ttl)
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -734,7 +734,7 @@ pub fn put_kv_base64(req: PutKvBase64Input) -> PutKvBase64Output
     w.field_opt("expirationTtl", req.expiration_ttl)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -791,7 +791,7 @@ pub fn redrive_queue(req: RedriveQueueInput) -> RedriveQueueOutput
     w.field("op", req.op)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))
@@ -847,7 +847,7 @@ pub fn resume_queue(req: ResumeQueueInput) -> ResumeQueueOutput
     w.begin_object()
     w.field("op", req.op)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-cells-peer-version", req.peer_version.clone()))

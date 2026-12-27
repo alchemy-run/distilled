@@ -54,7 +54,7 @@ pub fn create_api(req: CreateApiRequest) -> CreateApiResponse
     w.field_opt("target", req.target)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_API, to, move call, move about)? {
@@ -165,7 +165,7 @@ pub fn create_authorizer(req: CreateAuthorizerRequest) -> CreateAuthorizerRespon
     w.field_opt("jwtConfiguration", req.jwt_configuration)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AUTHORIZER, to, move call, move about)? {
@@ -267,7 +267,7 @@ pub fn create_domain_name(req: CreateDomainNameRequest) -> CreateDomainNameRespo
     w.field_opt("routingMode", req.routing_mode)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DOMAIN_NAME, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> CreateIntegrationRes
     w.field_opt("timeoutInMillis", req.timeout_in_millis)
     w.field_opt("tlsConfig", req.tls_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_integration_response(req: CreateIntegrationResponseRequest) -> Cre
     w.field_opt("responseTemplates", req.response_templates)
     w.field_opt("templateSelectionExpression", req.template_selection_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INTEGRATION_RESPONSE, to, move call, move about)? {
@@ -637,7 +637,7 @@ pub fn create_product_rest_endpoint_page(req: CreateProductRestEndpointPageReque
     w.field("restEndpointIdentifier", req.rest_endpoint_identifier)
     w.field_opt("tryItState", req.try_it_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRODUCT_REST_ENDPOINT_PAGE, to, move call, move about)? {
@@ -697,7 +697,7 @@ pub fn create_route(req: CreateRouteRequest) -> CreateRouteResult
     w.field_opt("routeResponseSelectionExpression", req.route_response_selection_expression)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ROUTE, to, move call, move about)? {
@@ -4078,7 +4078,7 @@ pub fn update_api(req: UpdateApiRequest) -> UpdateApiResponse
     w.field_opt("target", req.target)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_API, to, move call, move about)? {
@@ -4191,7 +4191,7 @@ pub fn update_authorizer(req: UpdateAuthorizerRequest) -> UpdateAuthorizerRespon
     w.field_opt("jwtConfiguration", req.jwt_configuration)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AUTHORIZER, to, move call, move about)? {
@@ -4293,7 +4293,7 @@ pub fn update_domain_name(req: UpdateDomainNameRequest) -> UpdateDomainNameRespo
     w.field_opt("mutualTlsAuthentication", req.mutual_tls_authentication)
     w.field_opt("routingMode", req.routing_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DOMAIN_NAME, to, move call, move about)? {
@@ -4360,7 +4360,7 @@ pub fn update_integration(req: UpdateIntegrationRequest) -> UpdateIntegrationRes
     w.field_opt("timeoutInMillis", req.timeout_in_millis)
     w.field_opt("tlsConfig", req.tls_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTEGRATION, to, move call, move about)? {
@@ -4417,7 +4417,7 @@ pub fn update_integration_response(req: UpdateIntegrationResponseRequest) -> Upd
     w.field_opt("responseTemplates", req.response_templates)
     w.field_opt("templateSelectionExpression", req.template_selection_expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTEGRATION_RESPONSE, to, move call, move about)? {
@@ -4682,7 +4682,7 @@ pub fn update_product_rest_endpoint_page(req: UpdateProductRestEndpointPageReque
     w.field_opt("displayContent", req.display_content)
     w.field_opt("tryItState", req.try_it_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PRODUCT_REST_ENDPOINT_PAGE, to, move call, move about)? {
@@ -4743,7 +4743,7 @@ pub fn update_route(req: UpdateRouteRequest) -> UpdateRouteResult
     w.field_opt("routeResponseSelectionExpression", req.route_response_selection_expression)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ROUTE, to, move call, move about)? {

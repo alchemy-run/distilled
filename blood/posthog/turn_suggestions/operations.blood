@@ -38,7 +38,7 @@ pub fn create_turn_suggestions_resolve(req: CreateTurnSuggestionsResolveRequest)
     w.field("turn_index", req.turn_index)
     w.field("resolution", req.resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TURN_SUGGESTIONS_RESOLVE, to, move call, move about)? {

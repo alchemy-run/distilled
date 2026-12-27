@@ -279,7 +279,7 @@ pub fn create_navigation_policy(req: CreateNavigationPolicyRequest) -> Navigatio
     w.field_opt("unknownDomainBehavior", req.unknown_domain_behavior)
     w.field_opt("domainOverrides", req.domain_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAVIGATION_POLICY, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field_str("endpoint", req.endpoint)
     w.field("eventTypes", req.event_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -3187,7 +3187,7 @@ pub fn search_web(req: SearchWebRequest) -> SearchWebResponse
     w.field_opt("provider", req.provider)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_WEB, to, move call, move about)? {
@@ -3420,7 +3420,7 @@ pub fn update_navigation_policy(req: UpdateNavigationPolicyRequest) -> Navigatio
     w.field_opt("unknownDomainBehavior", req.unknown_domain_behavior)
     w.field_opt("domainOverrides", req.domain_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NAVIGATION_POLICY, to, move call, move about)? {
@@ -3498,7 +3498,7 @@ pub fn update_session(req: UpdateSessionRequest) -> Session
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SESSION, to, move call, move about)? {
@@ -3535,7 +3535,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     w.field_opt("endpoint", req.endpoint)
     w.field_opt("eventTypes", req.event_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

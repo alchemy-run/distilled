@@ -60,7 +60,7 @@ pub fn create_projects_locations_repositories(req: CreateProjectsLocationsReposi
     w.field_opt("name", req.name)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPOSITORIES, to, move call, move about)? {
@@ -1263,7 +1263,7 @@ pub fn patch_projects_locations_repositories(req: PatchProjectsLocationsReposito
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REPOSITORIES, to, move call, move about)? {
@@ -1525,7 +1525,7 @@ pub fn update_project_settings_projects(req: UpdateProjectSettingsProjectsReques
     w.field_opt("pullPercent", req.pull_percent)
     w.field_opt("legacyRedirectionState", req.legacy_redirection_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_SETTINGS_PROJECTS, to, move call, move about)? {

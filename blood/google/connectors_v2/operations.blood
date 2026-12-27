@@ -349,7 +349,7 @@ pub fn execute_http_request_projects_locations_connections(req: ExecuteHttpReque
     w.field_opt("rawBody", req.raw_body)
     w.field_opt("headers", req.headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_HTTP_REQUEST_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn execute_sql_query_projects_locations_connections(req: ExecuteSqlQueryProj
     w.begin_object()
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_SQL_QUERY_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {
@@ -555,7 +555,7 @@ pub fn generate_connection_toolspec_override_projects_locations_connections(req:
     w.begin_object()
     w.field_opt("toolNames", req.tool_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_CONNECTION_TOOLSPEC_OVERRIDE_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {

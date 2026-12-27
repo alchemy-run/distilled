@@ -361,7 +361,7 @@ pub fn test_telemetry_provider_connection_by_id(req: TestTelemetryProviderConnec
     w.field_str("telemetryProviderId", req.telemetry_provider_id)
     w.field_opt("signals", req.signals)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_TELEMETRY_PROVIDER_CONNECTION_BY_ID, to, move call, move about)? {

@@ -43,7 +43,7 @@ pub fn introspect_access_token(req: IntrospectAccessTokenRequest) -> Introspecti
     w.field("token", req.token)
     w.field_opt("token_type_hint", req.token_type_hint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTROSPECT_ACCESS_TOKEN, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn request_access_token(req: RequestAccessTokenRequest) -> TokenResponse
     w.field_opt("client_secret", req.client_secret)
     w.field("grant_type", req.grant_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_ACCESS_TOKEN, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn revoke_access_token(req: RevokeAccessTokenRequest) -> ()
     w.field("token", req.token)
     w.field_opt("token_type_hint", req.token_type_hint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_ACCESS_TOKEN, to, move call, move about)? {

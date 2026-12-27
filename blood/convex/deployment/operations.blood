@@ -196,7 +196,7 @@ pub fn create_import(req: CreateImportRequest) -> CreateImportResponse
     w.field("format", req.format)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMPORT, to, move call, move about)? {
@@ -276,7 +276,7 @@ pub fn create_usage_limit(req: CreateUsageLimitRequest) -> UsageLimitResponse
     w.field("limit", req.limit)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USAGE_LIMIT, to, move call, move about)? {
@@ -1219,7 +1219,7 @@ pub fn set_backup_schedule(req: SetBackupScheduleRequest) -> SetBackupScheduleRe
     w.field_opt("expirationDeltaSecs", req.expiration_delta_secs)
     w.field_opt("includeStorage", req.include_storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BACKUP_SCHEDULE, to, move call, move about)? {
@@ -1263,7 +1263,7 @@ pub fn start_data_sync(req: StartDataSyncRequest) -> DataSyncResponse
     w.field_patch("cursor", req.cursor)
     w.field_opt("selection", req.selection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_DATA_SYNC, to, move call, move about)? {
@@ -1358,7 +1358,7 @@ pub fn update_canonical_url(req: UpdateCanonicalUrlRequest) -> ()
     w.field("requestDestination", req.request_destination)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CANONICAL_URL, to, move call, move about)? {
@@ -1502,7 +1502,7 @@ pub fn update_usage_limit(req: UpdateUsageLimitRequest) -> UsageLimitResponse
     w.field("limit", req.limit)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_USAGE_LIMIT, to, move call, move about)? {

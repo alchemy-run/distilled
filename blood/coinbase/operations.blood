@@ -624,7 +624,7 @@ pub fn create_disbursement(req: CreateDisbursementRequest) -> Disbursement
     w.field_opt("metadata", req.metadata)
     w.field_opt("compliance", req.compliance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DISBURSEMENT, to, move call, move about)? {
@@ -660,7 +660,7 @@ pub fn create_end_user(req: CreateEndUserRequest) -> EndUser
     w.field_opt("evmAccount", req.evm_account)
     w.field_opt("solanaAccount", req.solana_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_END_USER, to, move call, move about)? {
@@ -730,7 +730,7 @@ pub fn create_evm_eip7702_delegation(req: CreateEvmEip7702DelegationRequest) -> 
     w.field("network", req.network)
     w.field_opt("enableSpendPermissions", req.enable_spend_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVM_EIP7702_DELEGATION, to, move call, move about)? {
@@ -776,7 +776,7 @@ pub fn create_evm_eip7702_delegation_with_end_user_account(req: CreateEvmEip7702
     w.field_opt("enableSpendPermissions", req.enable_spend_permissions)
     w.field_opt("walletSecretId", req.wallet_secret_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVM_EIP7702_DELEGATION_WITH_END_USER_ACCOUNT, to, move call, move about)? {
@@ -923,7 +923,7 @@ pub fn create_onramp_mobile_challenge(req: CreateOnrampMobileChallengeRequest) -
     w.field_opt("clientIp", req.client_ip)
     w.field_opt("partnerUserRef", req.partner_user_ref)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONRAMP_MOBILE_CHALLENGE, to, move call, move about)? {
@@ -1021,7 +1021,7 @@ pub fn create_onramp_order(req: CreateOnrampOrderRequest) -> CreateOnrampOrderRe
     w.field_opt("locale", req.locale)
     w.field_opt("userAuthToken", req.user_auth_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONRAMP_ORDER, to, move call, move about)? {
@@ -1076,7 +1076,7 @@ pub fn create_onramp_session(req: CreateOnrampSessionRequest) -> CreateOnrampSes
     w.field_opt("clientIp", req.client_ip)
     w.field_opt("partnerUserRef", req.partner_user_ref)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONRAMP_SESSION, to, move call, move about)? {
@@ -1120,7 +1120,7 @@ pub fn create_payment_session(req: CreatePaymentSessionRequest) -> PaymentSessio
     w.field_opt("metadata", req.metadata)
     w.field_opt("compliance", req.compliance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAYMENT_SESSION, to, move call, move about)? {
@@ -1231,7 +1231,7 @@ pub fn create_spend_permission(req: CreateSpendPermissionRequest) -> EvmUserOper
     w.field_opt("extraData", req.extra_data)
     w.field_opt("paymasterUrl", req.paymaster_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPEND_PERMISSION, to, move call, move about)? {
@@ -1275,7 +1275,7 @@ pub fn create_webhook_subscription(req: CreateWebhookSubscriptionRequest) -> Web
     w.field_opt("metadata", req.metadata)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK_SUBSCRIPTION, to, move call, move about)? {
@@ -2071,7 +2071,7 @@ pub fn get_onramp_user_limits(req: GetOnrampUserLimitsRequest) -> GetOnrampUserL
     w.field_str("userId", req.user_id)
     w.field("userIdType", req.user_id_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ONRAMP_USER_LIMITS, to, move call, move about)? {
@@ -2626,7 +2626,7 @@ pub fn import_end_user(req: ImportEndUserRequest) -> EndUser
     w.field("encryptedPrivateKey", req.encrypted_private_key)
     w.field("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_END_USER, to, move call, move about)? {
@@ -2725,7 +2725,7 @@ pub fn initiate_onramp_verification(req: InitiateOnrampVerificationRequest) -> O
     w.field("channel", req.channel)
     w.field_str("destination", req.destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INITIATE_ONRAMP_VERIFICATION, to, move call, move about)? {
@@ -3976,7 +3976,7 @@ pub fn request_evm_faucet(req: RequestEvmFaucetRequest) -> RequestEvmFaucetRespo
     w.field_str("address", req.address)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_EVM_FAUCET, to, move call, move about)? {
@@ -4018,7 +4018,7 @@ pub fn request_limits_upgrade(req: RequestLimitsUpgradeRequest) -> OnrampLimitUp
     w.field_opt("interactionMode", req.interaction_mode)
     w.field_opt("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_LIMITS_UPGRADE, to, move call, move about)? {
@@ -4052,7 +4052,7 @@ pub fn request_solana_faucet(req: RequestSolanaFaucetRequest) -> RequestSolanaFa
     w.field_str("address", req.address)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_SOLANA_FAUCET, to, move call, move about)? {
@@ -4205,7 +4205,7 @@ pub fn revoke_spend_permission(req: RevokeSpendPermissionRequest) -> EvmUserOper
     w.field_str("permissionHash", req.permission_hash)
     w.field_opt("paymasterUrl", req.paymaster_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_SPEND_PERMISSION, to, move call, move about)? {
@@ -4357,7 +4357,7 @@ pub fn send_evm_transaction(req: SendEvmTransactionRequest) -> SendEvmTransactio
     w.field("network", req.network)
     w.field_str("transaction", req.transaction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_EVM_TRANSACTION, to, move call, move about)? {
@@ -4418,7 +4418,7 @@ pub fn send_evm_transaction_with_end_user_account(req: SendEvmTransactionWithEnd
     w.field_opt("walletSecretId", req.wallet_secret_id)
     w.field_str("transaction", req.transaction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_EVM_TRANSACTION_WITH_END_USER_ACCOUNT, to, move call, move about)? {
@@ -4469,7 +4469,7 @@ pub fn send_solana_asset_with_end_user_account(req: SendSolanaAssetWithEndUserAc
     w.field_opt("walletSecretId", req.wallet_secret_id)
     w.field_opt("useCdpSponsor", req.use_cdp_sponsor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SOLANA_ASSET_WITH_END_USER_ACCOUNT, to, move call, move about)? {
@@ -4513,7 +4513,7 @@ pub fn send_solana_transaction(req: SendSolanaTransactionRequest) -> SendSolanaT
     w.field_str("transaction", req.transaction)
     w.field_opt("useCdpSponsor", req.use_cdp_sponsor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SOLANA_TRANSACTION, to, move call, move about)? {
@@ -4568,7 +4568,7 @@ pub fn send_solana_transaction_with_end_user_account(req: SendSolanaTransactionW
     w.field_str("transaction", req.transaction)
     w.field_opt("useCdpSponsor", req.use_cdp_sponsor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SOLANA_TRANSACTION_WITH_END_USER_ACCOUNT, to, move call, move about)? {
@@ -4898,7 +4898,7 @@ pub fn sign_evm_typed_data(req: SignEvmTypedDataRequest) -> SignEvmTypedDataResp
     w.field_str("primaryType", req.primary_type)
     w.field("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_EVM_TYPED_DATA, to, move call, move about)? {
@@ -4940,7 +4940,7 @@ pub fn sign_evm_typed_data_with_end_user_account(req: SignEvmTypedDataWithEndUse
     w.field("typedData", req.typed_data)
     w.field_opt("walletSecretId", req.wallet_secret_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_EVM_TYPED_DATA_WITH_END_USER_ACCOUNT, to, move call, move about)? {
@@ -4978,7 +4978,7 @@ pub fn sign_solana_message(req: SignSolanaMessageRequest) -> SignSolanaMessageRe
     w.field_str("message", req.message)
     w.field_opt("encoding", req.encoding)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_SOLANA_MESSAGE, to, move call, move about)? {
@@ -5063,7 +5063,7 @@ pub fn sign_solana_transaction(req: SignSolanaTransactionRequest) -> SignSolanaT
     w.field_opt("network", req.network)
     w.field_str("transaction", req.transaction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_SOLANA_TRANSACTION, to, move call, move about)? {
@@ -5111,7 +5111,7 @@ pub fn sign_solana_transaction_with_end_user_account(req: SignSolanaTransactionW
     w.field_str("transaction", req.transaction)
     w.field_opt("walletSecretId", req.wallet_secret_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_SOLANA_TRANSACTION_WITH_END_USER_ACCOUNT, to, move call, move about)? {
@@ -5468,7 +5468,7 @@ pub fn update_webhook_subscription(req: UpdateWebhookSubscriptionRequest) -> Web
     w.field_opt("metadata", req.metadata)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK_SUBSCRIPTION, to, move call, move about)? {

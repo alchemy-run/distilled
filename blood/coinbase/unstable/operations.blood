@@ -125,7 +125,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> Customer
     w.field_opt("taxAttestations", req.tax_attestations)
     w.field_opt("compliance", req.compliance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER, to, move call, move about)? {
@@ -207,7 +207,7 @@ pub fn create_evm_swap_quote(req: CreateEvmSwapQuoteRequest) -> CreateSwapQuoteR
     w.field_opt("gasPrice", req.gas_price)
     w.field_opt("slippageBps", req.slippage_bps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVM_SWAP_QUOTE, to, move call, move about)? {
@@ -248,7 +248,7 @@ pub fn create_mandate(req: CreateMandateRequest) -> Mandate
     w.field_opt("customerDisplay", req.customer_display)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANDATE, to, move call, move about)? {
@@ -295,7 +295,7 @@ pub fn create_top_up_link(req: CreateTopUpLinkRequest) -> TopUpLink
     w.field_opt("redirectUrl", req.redirect_url)
     w.field_opt("customerDisplay", req.customer_display)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOP_UP_LINK, to, move call, move about)? {
@@ -336,7 +336,7 @@ pub fn create_transfer(req: CreateTransferRequest) -> Transfer
     w.field_opt("metadata", req.metadata)
     w.field_opt("travelRule", req.travel_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSFER, to, move call, move about)? {
@@ -1738,7 +1738,7 @@ pub fn submit_deposit_travel_rule(req: SubmitDepositTravelRuleRequest) -> Deposi
     w.field_opt("originator", req.originator)
     w.field_opt("beneficiary", req.beneficiary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_DEPOSIT_TRAVEL_RULE, to, move call, move about)? {
@@ -1803,7 +1803,7 @@ pub fn update_customer_by_id(req: UpdateCustomerByIdRequest) -> Customer
     w.field_opt("taxAttestations", req.tax_attestations)
     w.field_opt("compliance", req.compliance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_BY_ID, to, move call, move about)? {
@@ -1837,7 +1837,7 @@ pub fn validate_x402_resource(req: ValidateX402ResourceRequest) -> X402ValidateR
     w.field_str("resource", req.resource)
     w.field_opt("method", req.method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_X402_RESOURCE, to, move call, move about)? {

@@ -47,7 +47,7 @@ pub fn create_projects_databases_collection_groups_indexes(req: CreateProjectsDa
     w.field_opt("queryScope", req.query_scope)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DATABASES_COLLECTION_GROUPS_INDEXES, to, move call, move about)? {
@@ -470,7 +470,7 @@ pub fn patch_projects_databases_collection_groups_fields(req: PatchProjectsDatab
     w.begin_object()
     w.field_opt("indexConfig", req.index_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_DATABASES_COLLECTION_GROUPS_FIELDS, to, move call, move about)? {

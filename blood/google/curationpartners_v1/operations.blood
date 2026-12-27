@@ -154,7 +154,7 @@ pub fn create_curators_curated_packages(req: CreateCuratorsCuratedPackagesReques
     w.field_opt("displayName", req.display_name)
     w.field_opt("feeCpm", req.fee_cpm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CURATORS_CURATED_PACKAGES, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn create_curators_data_segments(req: CreateCuratorsDataSegmentsRequest) -> 
     w.field_opt("userListId", req.user_list_id)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CURATORS_DATA_SEGMENTS, to, move call, move about)? {
@@ -954,7 +954,7 @@ pub fn patch_curators_curated_packages(req: PatchCuratorsCuratedPackagesRequest)
     w.field_opt("displayName", req.display_name)
     w.field_opt("feeCpm", req.fee_cpm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CURATORS_CURATED_PACKAGES, to, move call, move about)? {
@@ -1011,7 +1011,7 @@ pub fn patch_curators_data_segments(req: PatchCuratorsDataSegmentsRequest) -> Da
     w.field_opt("userListId", req.user_list_id)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CURATORS_DATA_SEGMENTS, to, move call, move about)? {

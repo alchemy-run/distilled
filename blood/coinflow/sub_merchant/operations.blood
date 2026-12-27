@@ -37,7 +37,7 @@ pub fn create_submerchant(req: CreateSubmerchantRequest) -> CreateSubmerchantRes
     w.field_str("email", req.email)
     w.field_opt("settlementWallet", req.settlement_wallet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBMERCHANT, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn set_submerchant_settlement_wallet(req: SetSubmerchantSettlementWalletRequ
     w.field_str("address", req.address)
     w.field("attested", req.attested)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SUBMERCHANT_SETTLEMENT_WALLET, to, move call, move about)? {
@@ -373,7 +373,7 @@ pub fn update_submerchant_profile(req: UpdateSubmerchantProfileRequest) -> Subme
     w.field_opt("fields", req.fields)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUBMERCHANT_PROFILE, to, move call, move about)? {

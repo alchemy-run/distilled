@@ -53,7 +53,7 @@ pub fn create_rbac_authorization_v1_cluster_role(req: CreateRbacAuthorizationV1C
     w.field_opt("metadata", req.metadata)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RBAC_AUTHORIZATION_V1_CLUSTER_ROLE, to, move call, move about)? {
@@ -109,7 +109,7 @@ pub fn create_rbac_authorization_v1_cluster_role_binding(req: CreateRbacAuthoriz
     w.field("roleRef", req.role_ref)
     w.field_opt("subjects", req.subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RBAC_AUTHORIZATION_V1_CLUSTER_ROLE_BINDING, to, move call, move about)? {
@@ -167,7 +167,7 @@ pub fn create_rbac_authorization_v1_namespaced_role(req: CreateRbacAuthorization
     w.field_opt("metadata", req.metadata)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RBAC_AUTHORIZATION_V1_NAMESPACED_ROLE, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn create_rbac_authorization_v1_namespaced_role_binding(req: CreateRbacAutho
     w.field("roleRef", req.role_ref)
     w.field_opt("subjects", req.subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RBAC_AUTHORIZATION_V1_NAMESPACED_ROLE_BINDING, to, move call, move about)? {
@@ -1286,7 +1286,7 @@ pub fn patch_rbac_authorization_v1_cluster_role(req: PatchRbacAuthorizationV1Clu
     w.field_opt("metadata", req.metadata)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1354,7 +1354,7 @@ pub fn patch_rbac_authorization_v1_cluster_role_binding(req: PatchRbacAuthorizat
     w.field_opt("roleRef", req.role_ref)
     w.field_opt("subjects", req.subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1423,7 +1423,7 @@ pub fn patch_rbac_authorization_v1_namespaced_role(req: PatchRbacAuthorizationV1
     w.field_opt("metadata", req.metadata)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1493,7 +1493,7 @@ pub fn patch_rbac_authorization_v1_namespaced_role_binding(req: PatchRbacAuthori
     w.field_opt("roleRef", req.role_ref)
     w.field_opt("subjects", req.subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1710,7 +1710,7 @@ pub fn replace_rbac_authorization_v1_cluster_role(req: ReplaceRbacAuthorizationV
     w.field_opt("metadata", req.metadata)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RBAC_AUTHORIZATION_V1_CLUSTER_ROLE, to, move call, move about)? {
@@ -1770,7 +1770,7 @@ pub fn replace_rbac_authorization_v1_cluster_role_binding(req: ReplaceRbacAuthor
     w.field("roleRef", req.role_ref)
     w.field_opt("subjects", req.subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RBAC_AUTHORIZATION_V1_CLUSTER_ROLE_BINDING, to, move call, move about)? {
@@ -1831,7 +1831,7 @@ pub fn replace_rbac_authorization_v1_namespaced_role(req: ReplaceRbacAuthorizati
     w.field_opt("metadata", req.metadata)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RBAC_AUTHORIZATION_V1_NAMESPACED_ROLE, to, move call, move about)? {
@@ -1893,7 +1893,7 @@ pub fn replace_rbac_authorization_v1_namespaced_role_binding(req: ReplaceRbacAut
     w.field("roleRef", req.role_ref)
     w.field_opt("subjects", req.subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RBAC_AUTHORIZATION_V1_NAMESPACED_ROLE_BINDING, to, move call, move about)? {

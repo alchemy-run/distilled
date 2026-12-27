@@ -39,11 +39,12 @@ pub struct BatchResultErrorEntry {
 
 impl aws.FromXml for BatchResultErrorEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         BatchResultErrorEntry {
-            id: aws.read_need<str>(d, at, "Id")?,
-            code: aws.read_need<str>(d, at, "Code")?,
-            message: aws.read_opt<str>(d, at, "Message")?,
-            sender_fault: aws.read_need<bool>(d, at, "SenderFault")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            code: aws.read_need<str>(d, at, mut near, "Code")?,
+            message: aws.read_opt<str>(d, at, mut near, "Message")?,
+            sender_fault: aws.read_need<bool>(d, at, mut near, "SenderFault")?,
         }
     }
 }
@@ -65,8 +66,9 @@ pub struct CheckIfPhoneNumberIsOptedOutResponse {
 
 impl aws.FromXml for CheckIfPhoneNumberIsOptedOutResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CheckIfPhoneNumberIsOptedOutResponse {
-            is_opted_out: aws.read_opt<bool>(d, at, "isOptedOut")?,
+            is_opted_out: aws.read_opt<bool>(d, at, mut near, "isOptedOut")?,
         }
     }
 }
@@ -92,8 +94,9 @@ pub struct ConfirmSubscriptionResponse {
 
 impl aws.FromXml for ConfirmSubscriptionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConfirmSubscriptionResponse {
-            subscription_arn: aws.read_opt<str>(d, at, "SubscriptionArn")?,
+            subscription_arn: aws.read_opt<str>(d, at, mut near, "SubscriptionArn")?,
         }
     }
 }
@@ -106,8 +109,9 @@ pub struct CreateEndpointResponse {
 
 impl aws.FromXml for CreateEndpointResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateEndpointResponse {
-            endpoint_arn: aws.read_opt<str>(d, at, "EndpointArn")?,
+            endpoint_arn: aws.read_opt<str>(d, at, mut near, "EndpointArn")?,
         }
     }
 }
@@ -134,8 +138,9 @@ pub struct CreatePlatformApplicationResponse {
 
 impl aws.FromXml for CreatePlatformApplicationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreatePlatformApplicationResponse {
-            platform_application_arn: aws.read_opt<str>(d, at, "PlatformApplicationArn")?,
+            platform_application_arn: aws.read_opt<str>(d, at, mut near, "PlatformApplicationArn")?,
         }
     }
 }
@@ -307,8 +312,9 @@ pub struct CreateTopicResponse {
 
 impl aws.FromXml for CreateTopicResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateTopicResponse {
-            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            topic_arn: aws.read_opt<str>(d, at, mut near, "TopicArn")?,
         }
     }
 }
@@ -385,9 +391,10 @@ pub struct Endpoint {
 
 impl aws.FromXml for Endpoint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Endpoint {
-            endpoint_arn: aws.read_opt<str>(d, at, "EndpointArn")?,
-            attributes: aws.read_map<str>(d, at, "Attributes", "entry", "key", "value")?,
+            endpoint_arn: aws.read_opt<str>(d, at, mut near, "EndpointArn")?,
+            attributes: aws.read_map<str>(d, at, mut near, "Attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -407,8 +414,9 @@ pub struct GetDataProtectionPolicyResponse {
 
 impl aws.FromXml for GetDataProtectionPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetDataProtectionPolicyResponse {
-            data_protection_policy: aws.read_opt<str>(d, at, "DataProtectionPolicy")?,
+            data_protection_policy: aws.read_opt<str>(d, at, mut near, "DataProtectionPolicy")?,
         }
     }
 }
@@ -436,8 +444,9 @@ pub struct GetEndpointAttributesResponse {
 
 impl aws.FromXml for GetEndpointAttributesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetEndpointAttributesResponse {
-            attributes: aws.read_map<str>(d, at, "Attributes", "entry", "key", "value")?,
+            attributes: aws.read_map<str>(d, at, mut near, "Attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -472,8 +481,9 @@ pub struct GetPlatformApplicationAttributesResponse {
 
 impl aws.FromXml for GetPlatformApplicationAttributesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetPlatformApplicationAttributesResponse {
-            attributes: aws.read_map<str>(d, at, "Attributes", "entry", "key", "value")?,
+            attributes: aws.read_map<str>(d, at, mut near, "Attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -495,8 +505,9 @@ pub struct GetSMSAttributesResponse {
 
 impl aws.FromXml for GetSMSAttributesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetSMSAttributesResponse {
-            attributes: aws.read_map<str>(d, at, "attributes", "entry", "key", "value")?,
+            attributes: aws.read_map<str>(d, at, mut near, "attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -511,8 +522,9 @@ pub struct GetSMSSandboxAccountStatusResult {
 
 impl aws.FromXml for GetSMSSandboxAccountStatusResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetSMSSandboxAccountStatusResult {
-            is_in_sandbox: aws.read_need<bool>(d, at, "IsInSandbox")?,
+            is_in_sandbox: aws.read_need<bool>(d, at, mut near, "IsInSandbox")?,
         }
     }
 }
@@ -565,8 +577,9 @@ pub struct GetSubscriptionAttributesResponse {
 
 impl aws.FromXml for GetSubscriptionAttributesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetSubscriptionAttributesResponse {
-            attributes: aws.read_map<str>(d, at, "Attributes", "entry", "key", "value")?,
+            attributes: aws.read_map<str>(d, at, mut near, "Attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -643,8 +656,9 @@ pub struct GetTopicAttributesResponse {
 
 impl aws.FromXml for GetTopicAttributesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetTopicAttributesResponse {
-            attributes: aws.read_map<str>(d, at, "Attributes", "entry", "key", "value")?,
+            attributes: aws.read_map<str>(d, at, mut near, "Attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -694,9 +708,10 @@ pub struct ListEndpointsByPlatformApplicationResponse {
 
 impl aws.FromXml for ListEndpointsByPlatformApplicationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListEndpointsByPlatformApplicationResponse {
-            endpoints: aws.read_list<Endpoint>(d, at, "Endpoints", "member")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            endpoints: aws.read_list<Endpoint>(d, at, mut near, "Endpoints", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -719,9 +734,10 @@ pub struct ListOriginationNumbersResult {
 
 impl aws.FromXml for ListOriginationNumbersResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListOriginationNumbersResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            phone_numbers: aws.read_list<PhoneNumberInformation>(d, at, "PhoneNumbers", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            phone_numbers: aws.read_list<PhoneNumberInformation>(d, at, mut near, "PhoneNumbers", "member")?,
         }
     }
 }
@@ -747,9 +763,10 @@ pub struct ListPhoneNumbersOptedOutResponse {
 
 impl aws.FromXml for ListPhoneNumbersOptedOutResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPhoneNumbersOptedOutResponse {
-            phone_numbers: aws.read_list<distilled.Secret>(d, at, "phoneNumbers", "member")?,
-            next_token: aws.read_opt<str>(d, at, "nextToken")?,
+            phone_numbers: aws.read_list<distilled.Secret>(d, at, mut near, "phoneNumbers", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "nextToken")?,
         }
     }
 }
@@ -774,9 +791,10 @@ pub struct ListPlatformApplicationsResponse {
 
 impl aws.FromXml for ListPlatformApplicationsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPlatformApplicationsResponse {
-            platform_applications: aws.read_list<PlatformApplication>(d, at, "PlatformApplications", "member")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            platform_applications: aws.read_list<PlatformApplication>(d, at, mut near, "PlatformApplications", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -799,9 +817,10 @@ pub struct ListSMSSandboxPhoneNumbersResult {
 
 impl aws.FromXml for ListSMSSandboxPhoneNumbersResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSMSSandboxPhoneNumbersResult {
-            phone_numbers: aws.read_list<SMSSandboxPhoneNumber>(d, at, "PhoneNumbers", "member")? ?? [],
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            phone_numbers: aws.read_list<SMSSandboxPhoneNumber>(d, at, mut near, "PhoneNumbers", "member")? ?? [],
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -825,9 +844,10 @@ pub struct ListSubscriptionsByTopicResponse {
 
 impl aws.FromXml for ListSubscriptionsByTopicResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSubscriptionsByTopicResponse {
-            subscriptions: aws.read_list<Subscription>(d, at, "Subscriptions", "member")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            subscriptions: aws.read_list<Subscription>(d, at, mut near, "Subscriptions", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -849,9 +869,10 @@ pub struct ListSubscriptionsResponse {
 
 impl aws.FromXml for ListSubscriptionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSubscriptionsResponse {
-            subscriptions: aws.read_list<Subscription>(d, at, "Subscriptions", "member")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            subscriptions: aws.read_list<Subscription>(d, at, mut near, "Subscriptions", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -868,8 +889,9 @@ pub struct ListTagsForResourceResponse {
 
 impl aws.FromXml for ListTagsForResourceResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListTagsForResourceResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -890,9 +912,10 @@ pub struct ListTopicsResponse {
 
 impl aws.FromXml for ListTopicsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListTopicsResponse {
-            topics: aws.read_list<Topic>(d, at, "Topics", "member")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            topics: aws.read_list<Topic>(d, at, mut near, "Topics", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -980,13 +1003,14 @@ pub struct PhoneNumberInformation {
 
 impl aws.FromXml for PhoneNumberInformation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PhoneNumberInformation {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            phone_number: aws.read_opt<distilled.Secret>(d, at, "PhoneNumber")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            iso2_country_code: aws.read_opt<str>(d, at, "Iso2CountryCode")?,
-            route_type: aws.read_opt<RouteType>(d, at, "RouteType")?,
-            number_capabilities: aws.read_list<NumberCapability>(d, at, "NumberCapabilities", "member")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            phone_number: aws.read_opt<distilled.Secret>(d, at, mut near, "PhoneNumber")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            iso2_country_code: aws.read_opt<str>(d, at, mut near, "Iso2CountryCode")?,
+            route_type: aws.read_opt<RouteType>(d, at, mut near, "RouteType")?,
+            number_capabilities: aws.read_list<NumberCapability>(d, at, mut near, "NumberCapabilities", "member")?,
         }
     }
 }
@@ -1001,9 +1025,10 @@ pub struct PlatformApplication {
 
 impl aws.FromXml for PlatformApplication {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PlatformApplication {
-            platform_application_arn: aws.read_opt<str>(d, at, "PlatformApplicationArn")?,
-            attributes: aws.read_map<str>(d, at, "Attributes", "entry", "key", "value")?,
+            platform_application_arn: aws.read_opt<str>(d, at, mut near, "PlatformApplicationArn")?,
+            attributes: aws.read_map<str>(d, at, mut near, "Attributes", "entry", "key", "value")?,
         }
     }
 }
@@ -1118,9 +1143,10 @@ pub struct PublishBatchResponse {
 
 impl aws.FromXml for PublishBatchResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublishBatchResponse {
-            successful: aws.read_list<PublishBatchResultEntry>(d, at, "Successful", "member")?,
-            failed: aws.read_list<BatchResultErrorEntry>(d, at, "Failed", "member")?,
+            successful: aws.read_list<PublishBatchResultEntry>(d, at, mut near, "Successful", "member")?,
+            failed: aws.read_list<BatchResultErrorEntry>(d, at, mut near, "Failed", "member")?,
         }
     }
 }
@@ -1140,10 +1166,11 @@ pub struct PublishBatchResultEntry {
 
 impl aws.FromXml for PublishBatchResultEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublishBatchResultEntry {
-            id: aws.read_opt<str>(d, at, "Id")?,
-            message_id: aws.read_opt<str>(d, at, "MessageId")?,
-            sequence_number: aws.read_opt<str>(d, at, "SequenceNumber")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
+            message_id: aws.read_opt<str>(d, at, mut near, "MessageId")?,
+            sequence_number: aws.read_opt<str>(d, at, mut near, "SequenceNumber")?,
         }
     }
 }
@@ -1270,9 +1297,10 @@ pub struct PublishResponse {
 
 impl aws.FromXml for PublishResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublishResponse {
-            message_id: aws.read_opt<str>(d, at, "MessageId")?,
-            sequence_number: aws.read_opt<str>(d, at, "SequenceNumber")?,
+            message_id: aws.read_opt<str>(d, at, mut near, "MessageId")?,
+            sequence_number: aws.read_opt<str>(d, at, mut near, "SequenceNumber")?,
         }
     }
 }
@@ -1659,9 +1687,10 @@ pub struct SMSSandboxPhoneNumber {
 
 impl aws.FromXml for SMSSandboxPhoneNumber {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SMSSandboxPhoneNumber {
-            phone_number: aws.read_opt<distilled.Secret>(d, at, "PhoneNumber")?,
-            status: aws.read_opt<SMSSandboxPhoneNumberVerificationStatus>(d, at, "Status")?,
+            phone_number: aws.read_opt<distilled.Secret>(d, at, mut near, "PhoneNumber")?,
+            status: aws.read_opt<SMSSandboxPhoneNumberVerificationStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1770,8 +1799,9 @@ pub struct SubscribeResponse {
 
 impl aws.FromXml for SubscribeResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SubscribeResponse {
-            subscription_arn: aws.read_opt<str>(d, at, "SubscriptionArn")?,
+            subscription_arn: aws.read_opt<str>(d, at, mut near, "SubscriptionArn")?,
         }
     }
 }
@@ -1792,12 +1822,13 @@ pub struct Subscription {
 
 impl aws.FromXml for Subscription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Subscription {
-            subscription_arn: aws.read_opt<str>(d, at, "SubscriptionArn")?,
-            owner: aws.read_opt<str>(d, at, "Owner")?,
-            protocol: aws.read_opt<str>(d, at, "Protocol")?,
-            endpoint: aws.read_opt<str>(d, at, "Endpoint")?,
-            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            subscription_arn: aws.read_opt<str>(d, at, mut near, "SubscriptionArn")?,
+            owner: aws.read_opt<str>(d, at, mut near, "Owner")?,
+            protocol: aws.read_opt<str>(d, at, mut near, "Protocol")?,
+            endpoint: aws.read_opt<str>(d, at, mut near, "Endpoint")?,
+            topic_arn: aws.read_opt<str>(d, at, mut near, "TopicArn")?,
         }
     }
 }
@@ -1819,9 +1850,10 @@ impl aws.Query for Tag {
 
 impl aws.FromXml for Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -1853,8 +1885,9 @@ pub struct Topic {
 
 impl aws.FromXml for Topic {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Topic {
-            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            topic_arn: aws.read_opt<str>(d, at, mut near, "TopicArn")?,
         }
     }
 }

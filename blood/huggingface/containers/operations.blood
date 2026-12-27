@@ -132,7 +132,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     w.field_opt("region", req.r#region)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUCKET, to, move call, move about)? {
@@ -496,7 +496,7 @@ pub fn update_bucket_settings(req: UpdateBucketSettingsRequest) -> UpdateBucketS
     w.field_opt("description", req.description)
     w.field_opt("cdnRegions", req.cdn_regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BUCKET_SETTINGS, to, move call, move about)? {

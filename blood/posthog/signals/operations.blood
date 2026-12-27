@@ -217,7 +217,7 @@ pub fn check_signals_scout_record_result(req: CheckSignalsScoutRecordResultReque
     w.field_str("explanation", req.explanation)
     w.field_patch("observed_value", req.observed_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_SIGNALS_SCOUT_RECORD_RESULT, to, move call, move about)? {
@@ -310,7 +310,7 @@ pub fn create_signals_anomalies_point(req: CreateSignalsAnomaliesPointRequest) -
     w.begin_object()
     w.field("series", req.series)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_ANOMALIES_POINT, to, move call, move about)? {
@@ -370,7 +370,7 @@ pub fn create_signals_config(req: CreateSignalsConfigRequest) -> SignalTeamConfi
     w.field_opt("auto_close_inactive_reports_after_days", req.auto_close_inactive_reports_after_days)
     w.field_opt("monitoring_opted_in", req.monitoring_opted_in)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_CONFIG, to, move call, move about)? {
@@ -568,7 +568,7 @@ pub fn create_signals_onboarding(req: CreateSignalsOnboardingRequest) -> InboxOn
     w.field("automatic_implementation", req.automatic_implementation)
     w.field("implementation_priority", req.implementation_priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_ONBOARDING, to, move call, move about)? {
@@ -611,7 +611,7 @@ pub fn create_signals_onboarding_complete(req: CreateSignalsOnboardingCompleteRe
     w.field("automatic_implementation", req.automatic_implementation)
     w.field("implementation_priority", req.implementation_priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_ONBOARDING_COMPLETE, to, move call, move about)? {
@@ -679,7 +679,7 @@ pub fn create_signals_onboarding_expose(req: CreateSignalsOnboardingExposeReques
     w.begin_object()
     w.field_opt("onboarding_origin", req.onboarding_origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_ONBOARDING_EXPOSE, to, move call, move about)? {
@@ -801,7 +801,7 @@ pub fn create_signals_report_artefact(req: CreateSignalsReportArtefactRequest) -
     w.field_str("artefact_type", req.artefact_type)
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORT_ARTEFACT, to, move call, move about)? {
@@ -857,7 +857,7 @@ pub fn create_signals_report_pr_review_comment(req: CreateSignalsReportPrReviewC
     w.field_patch("line", req.line)
     w.field_patch("side", req.side)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORT_PR_REVIEW_COMMENT, to, move call, move about)? {
@@ -908,7 +908,7 @@ pub fn create_signals_report_pr_review_comment_reaction(req: CreateSignalsReport
     w.begin_object()
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORT_PR_REVIEW_COMMENT_REACTION, to, move call, move about)? {
@@ -967,7 +967,7 @@ pub fn create_signals_reports_actions_run(req: CreateSignalsReportsActionsRunReq
     w.field_opt("message", req.message)
     w.field_opt("repository", req.repository)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORTS_ACTIONS_RUN, to, move call, move about)? {
@@ -1017,7 +1017,7 @@ pub fn create_signals_reports_feedback(req: CreateSignalsReportsFeedbackRequest)
     w.field("sentiment", req.sentiment)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORTS_FEEDBACK, to, move call, move about)? {
@@ -1173,7 +1173,7 @@ pub fn create_signals_reports_refund(req: CreateSignalsReportsRefundRequest) -> 
     w.field("reason", req.reason)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORTS_REFUND, to, move call, move about)? {
@@ -1253,7 +1253,7 @@ pub fn create_signals_reports_reviewers_me(req: CreateSignalsReportsReviewersMeR
     w.field_opt("removal_reason", req.removal_reason)
     w.field_opt("removal_note", req.removal_note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORTS_REVIEWERS_ME, to, move call, move about)? {
@@ -1348,7 +1348,7 @@ pub fn create_signals_reports_state(req: CreateSignalsReportsStateRequest) -> Si
     w.field_opt("corrected_repository", req.corrected_repository)
     w.field_opt("snooze_for", req.snooze_for)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_REPORTS_STATE, to, move call, move about)? {
@@ -1532,7 +1532,7 @@ pub fn create_signals_scout_chat_task(req: CreateSignalsScoutChatTaskRequest) ->
     w.field_opt("user_prompt", req.user_prompt)
     w.field_opt("slack_channels", req.slack_channels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_SCOUT_CHAT_TASK, to, move call, move about)? {
@@ -1692,7 +1692,7 @@ pub fn create_signals_scout_config_trial_evaluation(req: CreateSignalsScoutConfi
     w.field("variants", req.variants)
     w.field("rubric_source", req.rubric_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_SCOUT_CONFIG_TRIAL_EVALUATION, to, move call, move about)? {
@@ -1846,7 +1846,7 @@ pub fn create_signals_slack_channel_scout(req: CreateSignalsSlackChannelScoutReq
     w.field_opt("description", req.description)
     w.field_patch("run_cron_schedule", req.run_cron_schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNALS_SLACK_CHANNEL_SCOUT, to, move call, move about)? {
@@ -4742,7 +4742,7 @@ pub fn retry_signals_job_setup(req: RetrySignalsJobSetupRequest) -> JobState
     w.begin_object()
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RETRY_SIGNALS_JOB_SETUP, to, move call, move about)? {
@@ -5350,7 +5350,7 @@ pub fn signal_signals_scout_emit(req: SignalSignalsScoutEmitRequest) -> EmitFind
     w.field_patch("mcp_trace_id", req.mcp_trace_id)
     w.field_patch("finding_id", req.finding_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNAL_SIGNALS_SCOUT_EMIT, to, move call, move about)? {
@@ -5459,7 +5459,7 @@ pub fn signals_jobs_scout_context(req: SignalsJobsScoutContextRequest) -> ScoutJ
     w.field("section", req.section)
     w.field_opt("topic", req.topic)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNALS_JOBS_SCOUT_CONTEXT, to, move call, move about)? {
@@ -5829,7 +5829,7 @@ pub fn signals_reports_bulk_state_create(req: SignalsReportsBulkStateCreateReque
     w.field_opt("snooze_for", req.snooze_for)
     w.field("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNALS_REPORTS_BULK_STATE_CREATE, to, move call, move about)? {
@@ -6560,7 +6560,7 @@ pub fn signals_scout_lighthouse_audit(req: SignalsScoutLighthouseAuditRequest) -
     w.field_str("url", req.url)
     w.field_opt("form_factor", req.form_factor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNALS_SCOUT_LIGHTHOUSE_AUDIT, to, move call, move about)? {
@@ -6741,7 +6741,7 @@ pub fn signals_scout_report_blocker(req: SignalsScoutReportBlockerRequest) -> Re
     w.field_str("needed", req.needed)
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNALS_SCOUT_REPORT_BLOCKER, to, move call, move about)? {
@@ -7452,7 +7452,7 @@ pub fn submit_signals_scout_monitoring_result(req: SubmitSignalsScoutMonitoringR
     w.field_str("explanation", req.explanation)
     w.field("evidence_refs", req.evidence_refs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_SIGNALS_SCOUT_MONITORING_RESULT, to, move call, move about)? {
@@ -7587,7 +7587,7 @@ pub fn update_signals_job_context(req: UpdateSignalsJobContextRequest) -> JobSta
     w.field_opt("member_mode", req.member_mode)
     w.field_opt("member_ids", req.member_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_JOB_CONTEXT, to, move call, move about)? {
@@ -7625,7 +7625,7 @@ pub fn update_signals_job_progress(req: UpdateSignalsJobProgressRequest) -> JobS
     w.field_opt("metrics", req.metrics)
     w.field_opt("dashboard_ids", req.dashboard_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_JOB_PROGRESS, to, move call, move about)? {
@@ -7682,7 +7682,7 @@ pub fn update_signals_jobs_partial(req: UpdateSignalsJobsPartialRequest) -> JobS
     w.field_opt("notify", req.notify)
     w.field_opt("expected_brief", req.expected_brief)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_JOBS_PARTIAL, to, move call, move about)? {
@@ -7773,7 +7773,7 @@ pub fn update_signals_report_artefacts_partial(req: UpdateSignalsReportArtefacts
     w.begin_object()
     w.field_opt("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_REPORT_ARTEFACTS_PARTIAL, to, move call, move about)? {
@@ -8019,7 +8019,7 @@ pub fn update_signals_reports_priority(req: UpdateSignalsReportsPriorityRequest)
     w.begin_object()
     w.field("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_REPORTS_PRIORITY, to, move call, move about)? {
@@ -8110,7 +8110,7 @@ pub fn update_signals_reports_reviewer(req: UpdateSignalsReportsReviewerRequest)
     w.field_opt("removal_reason", req.removal_reason)
     w.field_opt("removal_note", req.removal_note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_REPORTS_REVIEWER, to, move call, move about)? {
@@ -8272,7 +8272,7 @@ pub fn update_signals_scout_rubric(req: UpdateSignalsScoutRubricRequest) -> Scou
     w.field("criteria", req.criteria)
     w.field_patch("adopt_generation_id", req.adopt_generation_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_SCOUT_RUBRIC, to, move call, move about)? {
@@ -8423,7 +8423,7 @@ pub fn update_signals_source_spend_limit(req: UpdateSignalsSourceSpendLimitReque
     w.field("spend_limit_usd", req.spend_limit_usd)
     w.field("spend_limit_window", req.spend_limit_window)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SIGNALS_SOURCE_SPEND_LIMIT, to, move call, move about)? {

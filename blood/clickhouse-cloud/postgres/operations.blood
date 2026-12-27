@@ -42,7 +42,7 @@ pub fn create_postgres_service_read_replica(req: CreatePostgresServiceReadReplic
     w.field_opt("pgBouncerConfig", req.pg_bouncer_config)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTGRES_SERVICE_READ_REPLICA, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn replace_postgres_service_config(req: ReplacePostgresServiceConfigRequest)
     w.field("pgConfig", req.pg_config)
     w.field("pgBouncerConfig", req.pg_bouncer_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_POSTGRES_SERVICE_CONFIG, to, move call, move about)? {
@@ -547,7 +547,7 @@ pub fn restore_postgres_service(req: RestorePostgresServiceRequest) -> PostgresS
     w.field_opt("pgBouncerConfig", req.pg_bouncer_config)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_POSTGRES_SERVICE, to, move call, move about)? {
@@ -594,7 +594,7 @@ pub fn update_postgres_service(req: UpdatePostgresServiceRequest) -> PostgresSer
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("mcpEnabled", req.mcp_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_SERVICE, to, move call, move about)? {
@@ -636,7 +636,7 @@ pub fn update_postgres_service_config(req: UpdatePostgresServiceConfigRequest) -
     w.field("pgConfig", req.pg_config)
     w.field("pgBouncerConfig", req.pg_bouncer_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_SERVICE_CONFIG, to, move call, move about)? {
@@ -674,7 +674,7 @@ pub fn update_postgres_service_password(req: UpdatePostgresServicePasswordReques
     w.begin_object()
     w.field_opt("password", req.password)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_SERVICE_PASSWORD, to, move call, move about)? {
@@ -714,7 +714,7 @@ pub fn update_postgres_service_state(req: UpdatePostgresServiceStateRequest) -> 
     w.begin_object()
     w.field_opt("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_SERVICE_STATE, to, move call, move about)? {

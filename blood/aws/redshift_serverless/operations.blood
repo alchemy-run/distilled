@@ -352,7 +352,7 @@ pub fn create_scheduled_action(req: CreateScheduledActionRequest) -> CreateSched
     w.field_opt("startTime", req.start_time)
     w.field_opt("endTime", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCHEDULED_ACTION, to, move call, move about)? {
@@ -2017,7 +2017,7 @@ pub fn list_recovery_points(req: ListRecoveryPointsRequest) -> ListRecoveryPoint
     w.field_opt("namespaceName", req.namespace_name)
     w.field_opt("namespaceArn", req.namespace_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RECOVERY_POINTS, to, move call, move about)? {
@@ -2446,7 +2446,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     w.field_opt("startTime", req.start_time)
     w.field_opt("endTime", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SNAPSHOTS, to, move call, move about)? {
@@ -3453,7 +3453,7 @@ pub fn update_scheduled_action(req: UpdateScheduledActionRequest) -> UpdateSched
     w.field_opt("startTime", req.start_time)
     w.field_opt("endTime", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCHEDULED_ACTION, to, move call, move about)? {

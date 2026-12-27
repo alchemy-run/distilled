@@ -314,7 +314,7 @@ pub fn create_liveness_session_operation_liveness_session(req: CreateLivenessSes
     w.field_opt("deviceCorrelationId", req.device_correlation_id)
     w.field_opt("authTokenTimeToLiveInSeconds", req.auth_token_time_to_live_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIVENESS_SESSION_OPERATION_LIVENESS_SESSION, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn create_person_group_operation_large_person_group(req: CreatePersonGroupOp
     w.field_opt("userData", req.user_data)
     w.field_opt("recognitionModel", req.recognition_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PERSON_GROUP_OPERATION_LARGE_PERSON_GROUP, to, move call, move about)? {
@@ -462,7 +462,7 @@ pub fn create_person_group_operation_person_group(req: CreatePersonGroupOperatio
     w.field_opt("userData", req.user_data)
     w.field_opt("recognitionModel", req.recognition_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PERSON_GROUP_OPERATION_PERSON_GROUP, to, move call, move about)? {
@@ -1317,7 +1317,7 @@ pub fn face_list_operations_create_face_list(req: FaceListOperationsCreateFaceLi
     w.field_opt("userData", req.user_data)
     w.field_opt("recognitionModel", req.recognition_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FACE_LIST_OPERATIONS_CREATE_FACE_LIST, to, move call, move about)? {
@@ -1365,7 +1365,7 @@ pub fn face_list_operations_create_large_face_list(req: FaceListOperationsCreate
     w.field_opt("userData", req.user_data)
     w.field_opt("recognitionModel", req.recognition_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FACE_LIST_OPERATIONS_CREATE_LARGE_FACE_LIST, to, move call, move about)? {
@@ -1887,7 +1887,7 @@ pub fn face_recognition_operations_find_similar(req: FaceRecognitionOperationsFi
     w.field_opt("mode", req.mode)
     w.field("faceIds", req.face_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FACE_RECOGNITION_OPERATIONS_FIND_SIMILAR, to, move call, move about)? {
@@ -1979,7 +1979,7 @@ pub fn face_recognition_operations_identify_from_dynamic_person_group(req: FaceR
     w.field_opt("maxNumOfCandidatesReturned", req.max_num_of_candidates_returned)
     w.field_opt("confidenceThreshold", req.confidence_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FACE_RECOGNITION_OPERATIONS_IDENTIFY_FROM_DYNAMIC_PERSON_GROUP, to, move call, move about)? {
@@ -2031,7 +2031,7 @@ pub fn face_recognition_operations_identify_from_large_person_group(req: FaceRec
     w.field_opt("maxNumOfCandidatesReturned", req.max_num_of_candidates_returned)
     w.field_opt("confidenceThreshold", req.confidence_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FACE_RECOGNITION_OPERATIONS_IDENTIFY_FROM_LARGE_PERSON_GROUP, to, move call, move about)? {
@@ -2081,7 +2081,7 @@ pub fn face_recognition_operations_identify_from_person_directory(req: FaceRecog
     w.field_opt("maxNumOfCandidatesReturned", req.max_num_of_candidates_returned)
     w.field_opt("confidenceThreshold", req.confidence_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FACE_RECOGNITION_OPERATIONS_IDENTIFY_FROM_PERSON_DIRECTORY, to, move call, move about)? {
@@ -2132,7 +2132,7 @@ pub fn face_recognition_operations_identify_from_person_group(req: FaceRecogniti
     w.field_opt("maxNumOfCandidatesReturned", req.max_num_of_candidates_returned)
     w.field_opt("confidenceThreshold", req.confidence_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FACE_RECOGNITION_OPERATIONS_IDENTIFY_FROM_PERSON_GROUP, to, move call, move about)? {
@@ -2793,7 +2793,7 @@ pub fn list_face_recognition_operations_find_similar_from_face(req: ListFaceReco
     w.field_opt("mode", req.mode)
     w.field_str("faceListId", req.face_list_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_FACE_RECOGNITION_OPERATIONS_FIND_SIMILAR_FROM_FACE, to, move call, move about)? {
@@ -2840,7 +2840,7 @@ pub fn list_face_recognition_operations_find_similar_from_large_face(req: ListFa
     w.field_opt("mode", req.mode)
     w.field_str("largeFaceListId", req.large_face_list_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_FACE_RECOGNITION_OPERATIONS_FIND_SIMILAR_FROM_LARGE_FACE, to, move call, move about)? {

@@ -71,7 +71,7 @@ pub fn conversations_tickets_bulk_update_status_create(req: ConversationsTickets
     w.field("ids", req.ids)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERSATIONS_TICKETS_BULK_UPDATE_STATUS_CREATE, to, move call, move about)? {
@@ -121,7 +121,7 @@ pub fn conversations_tickets_bulk_update_tags_create(req: ConversationsTicketsBu
     w.field("action", req.action)
     w.field("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERSATIONS_TICKETS_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {
@@ -410,7 +410,7 @@ pub fn create_conversations_macros(req: CreateConversationsMacrosRequest) -> Tic
     w.field_str("body", req.body)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_MACROS, to, move call, move about)? {
@@ -480,7 +480,7 @@ pub fn create_conversations_tickets_ai_feedback(req: CreateConversationsTicketsA
     w.field_opt("feedback_text", req.feedback_text)
     w.field_opt("reasons", req.reasons)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_TICKETS_AI_FEEDBACK, to, move call, move about)? {
@@ -521,7 +521,7 @@ pub fn create_conversations_tickets_ai_human_outcome(req: CreateConversationsTic
     w.field_str("message_id", req.message_id)
     w.field("outcome", req.outcome)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_TICKETS_AI_HUMAN_OUTCOME, to, move call, move about)? {
@@ -657,7 +657,7 @@ pub fn create_conversations_tickets_compose(req: CreateConversationsTicketsCompo
     w.field_opt("rich_content", req.rich_content)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_TICKETS_COMPOSE, to, move call, move about)? {
@@ -753,7 +753,7 @@ pub fn create_conversations_tickets_note(req: CreateConversationsTicketsNoteRequ
     w.field_str("message", req.message)
     w.field_opt("rich_content", req.rich_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_TICKETS_NOTE, to, move call, move about)? {
@@ -806,7 +806,7 @@ pub fn create_conversations_tickets_reply(req: CreateConversationsTicketsReplyRe
     w.field_opt("is_private", req.is_private)
     w.field_opt("rich_content", req.rich_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_TICKETS_REPLY, to, move call, move about)? {
@@ -853,7 +853,7 @@ pub fn create_conversations_view(req: CreateConversationsViewRequest) -> TicketV
     w.field_opt("filters", req.filters)
     w.field_opt("is_favorited", req.is_favorited)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_VIEW, to, move call, move about)? {
@@ -1474,7 +1474,7 @@ pub fn update_conversations_macros_partial(req: UpdateConversationsMacrosPartial
     w.field_opt("body", req.body)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSATIONS_MACROS_PARTIAL, to, move call, move about)? {
@@ -1527,7 +1527,7 @@ pub fn update_conversations_ticket(req: UpdateConversationsTicketRequest) -> Tic
     w.field_opt("cc_participants", req.cc_participants)
     w.field_opt("cc_participants_mode", req.cc_participants_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONVERSATIONS_TICKET, to, move call, move about)? {
@@ -1578,7 +1578,7 @@ pub fn update_conversations_tickets_notes_partial(req: UpdateConversationsTicket
     w.field_opt("message", req.message)
     w.field_opt("rich_content", req.rich_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSATIONS_TICKETS_NOTES_PARTIAL, to, move call, move about)? {
@@ -1636,7 +1636,7 @@ pub fn update_conversations_tickets_partial(req: UpdateConversationsTicketsParti
     w.field_opt("cc_participants", req.cc_participants)
     w.field_opt("cc_participants_mode", req.cc_participants_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSATIONS_TICKETS_PARTIAL, to, move call, move about)? {
@@ -1679,7 +1679,7 @@ pub fn update_conversations_views_partial(req: UpdateConversationsViewsPartialRe
     w.field_opt("filters", req.filters)
     w.field_opt("is_favorited", req.is_favorited)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSATIONS_VIEWS_PARTIAL, to, move call, move about)? {

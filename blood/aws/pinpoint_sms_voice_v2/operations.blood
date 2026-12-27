@@ -4608,7 +4608,7 @@ pub fn put_protect_configuration_rule_set_number_override(req: PutProtectConfigu
     w.field_str("Action", req.action)
     w.field_opt("ExpirationTimestamp", req.expiration_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PROTECT_CONFIGURATION_RULE_SET_NUMBER_OVERRIDE, to, move call, move about)? {
@@ -5199,7 +5199,7 @@ pub fn send_rcs_message(req: SendRcsMessageRequest) -> SendRcsMessageResult
     w.field_opt("Context", req.context)
     w.field_opt("MessageFeedbackEnabled", req.message_feedback_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_RCS_MESSAGE, to, move call, move about)? {

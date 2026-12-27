@@ -493,7 +493,7 @@ pub fn create_projects_locations_templates(req: CreateProjectsLocationsTemplates
     w.field_opt("environment", req.environment)
     w.field_opt("gcsPath", req.gcs_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_TEMPLATES, to, move call, move about)? {
@@ -553,7 +553,7 @@ pub fn create_projects_templates(req: CreateProjectsTemplatesRequest) -> Job
     w.field_opt("environment", req.environment)
     w.field_opt("gcsPath", req.gcs_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TEMPLATES, to, move call, move about)? {
@@ -1660,7 +1660,7 @@ pub fn launch_projects_locations_flex_templates(req: LaunchProjectsLocationsFlex
     w.field_opt("launchParameter", req.launch_parameter)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LAUNCH_PROJECTS_LOCATIONS_FLEX_TEMPLATES, to, move call, move about)? {
@@ -1733,7 +1733,7 @@ pub fn launch_projects_locations_templates(req: LaunchProjectsLocationsTemplates
     w.field_opt("parameters", req.parameters)
     w.field_opt("jobName", req.job_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LAUNCH_PROJECTS_LOCATIONS_TEMPLATES, to, move call, move about)? {
@@ -1807,7 +1807,7 @@ pub fn launch_projects_templates(req: LaunchProjectsTemplatesRequest) -> LaunchT
     w.field_opt("parameters", req.parameters)
     w.field_opt("jobName", req.job_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LAUNCH_PROJECTS_TEMPLATES, to, move call, move about)? {
@@ -2923,7 +2923,7 @@ pub fn send_capture_projects_jobs_debug(req: SendCaptureProjectsJobsDebugRequest
     w.field_opt("location", req.location)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_CAPTURE_PROJECTS_JOBS_DEBUG, to, move call, move about)? {
@@ -2980,7 +2980,7 @@ pub fn send_capture_projects_locations_jobs_debug(req: SendCaptureProjectsLocati
     w.field_opt("dataFormat", req.data_format)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_CAPTURE_PROJECTS_LOCATIONS_JOBS_DEBUG, to, move call, move about)? {

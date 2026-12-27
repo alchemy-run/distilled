@@ -37,7 +37,7 @@ pub fn change_support_plan(req: ChangeSupportPlanRequest) -> SupportPlan
     w.begin_object()
     w.field_opt("level", req.level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_SUPPORT_PLAN, to, move call, move about)? {
@@ -73,7 +73,7 @@ pub fn close_organization(req: CloseOrganizationRequest) -> ()
     w.field_opt("reasons", req.reasons)
     w.field_patch("details", req.details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOSE_ORGANIZATION, to, move call, move about)? {
@@ -261,7 +261,7 @@ pub fn set_organization_use_cases(req: SetOrganizationUseCasesRequest) -> SetOrg
     w.field_opt("organization_id", req.organization_id)
     w.field_opt("use_cases", req.use_cases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_ORGANIZATION_USE_CASES, to, move call, move about)? {
@@ -406,7 +406,7 @@ pub fn update_organization_details(req: UpdateOrganizationDetailsRequest) -> Org
     w.field_opt("type", req.r#type)
     w.field_patch("mfa_enforced", req.mfa_enforced)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_DETAILS, to, move call, move about)? {

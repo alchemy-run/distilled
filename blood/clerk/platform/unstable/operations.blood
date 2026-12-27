@@ -471,7 +471,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_patch("clone_instance_id", req.clone_instance_id)
     w.field_opt("proxy_path", req.proxy_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.clerk_recipient_public_key is .Some(v) {
@@ -672,7 +672,7 @@ pub fn create_jwt_template(req: CreateJWTTemplateRequest) -> JWTTemplate
     w.field_patch("signing_algorithm", req.signing_algorithm)
     w.field_patch("signing_key", req.signing_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JWT_TEMPLATE, to, move call, move about)? {
@@ -3746,7 +3746,7 @@ pub fn update_jwt_template(req: UpdateJWTTemplateRequest) -> JWTTemplate
     w.field_patch("signing_algorithm", req.signing_algorithm)
     w.field_patch("signing_key", req.signing_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JWT_TEMPLATE, to, move call, move about)? {

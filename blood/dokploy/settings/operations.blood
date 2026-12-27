@@ -36,7 +36,7 @@ pub fn assign_settings_domain_server(req: AssignSettingsDomainServerRequest) -> 
     w.field_patch("letsEncryptEmail", req.lets_encrypt_email)
     w.field_opt("https", req.https)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ASSIGN_SETTINGS_DOMAIN_SERVER, to, move call, move about)? {
@@ -2005,7 +2005,7 @@ pub fn update_settings_traefik_ports(req: UpdateSettingsTraefikPortsRequest) -> 
     w.field_opt("serverId", req.server_id)
     w.field("additionalPorts", req.additional_ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SETTINGS_TRAEFIK_PORTS, to, move call, move about)? {

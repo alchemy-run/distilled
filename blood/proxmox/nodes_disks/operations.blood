@@ -432,7 +432,7 @@ pub fn post_nodes_by_node_disks_directory(req: PostNodesByNodeDisksDirectoryRequ
     w.field_opt("filesystem", req.filesystem)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_DISKS_DIRECTORY, to, move call, move about)? {
@@ -589,7 +589,7 @@ pub fn post_nodes_by_node_disks_zfs(req: PostNodesByNodeDisksZfsRequest) -> str
     w.field_str("name", req.name)
     w.field("raidlevel", req.raidlevel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_DISKS_ZFS, to, move call, move about)? {

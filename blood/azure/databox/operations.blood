@@ -564,7 +564,7 @@ pub fn list_service_available_skus_by_resource_group(req: ListServiceAvailableSk
     w.field_str("country", req.country)
     w.field_opt("skuNames", req.sku_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-07-01")? }
@@ -640,7 +640,7 @@ pub fn mitigate(req: MitigateRequest) -> ()
     w.field_opt("customerResolutionCode", req.customer_resolution_code)
     w.field_opt("serialNumberCustomerResolutionMap", req.serial_number_customer_resolution_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MITIGATE, to, move call, move about)? {
@@ -681,7 +681,7 @@ pub fn service_region_configuration(req: ServiceRegionConfigurationRequest) -> R
     w.field_opt("datacenterAddressRequest", req.datacenter_address_request)
     w.field_opt("deviceCapabilityRequest", req.device_capability_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SERVICE_REGION_CONFIGURATION, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn service_region_configuration_by_resource_group(req: ServiceRegionConfigur
     w.field_opt("datacenterAddressRequest", req.datacenter_address_request)
     w.field_opt("deviceCapabilityRequest", req.device_capability_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SERVICE_REGION_CONFIGURATION_BY_RESOURCE_GROUP, to, move call, move about)? {

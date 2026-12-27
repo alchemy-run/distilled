@@ -90,7 +90,7 @@ pub fn bandwidth_schedules_create_or_update(req: BandwidthSchedulesCreateOrUpdat
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BANDWIDTH_SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -193,7 +193,7 @@ pub fn containers_create_or_update(req: ContainersCreateOrUpdateRequest) -> Cont
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn devices_create_or_update(req: DevicesCreateOrUpdateRequest) -> DevicesCre
     w.field_opt("etag", req.etag)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -803,7 +803,7 @@ pub fn devices_create_or_update_security_settings(req: DevicesCreateOrUpdateSecu
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEVICES_CREATE_OR_UPDATE_SECURITY_SETTINGS, to, move call, move about)? {
@@ -3016,7 +3016,7 @@ pub fn orders_create_or_update(req: OrdersCreateOrUpdateRequest) -> OrdersCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ORDERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3196,7 +3196,7 @@ pub fn shares_create_or_update(req: SharesCreateOrUpdateRequest) -> SharesCreate
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SHARES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3245,7 +3245,7 @@ pub fn storage_account_credentials_create_or_update(req: StorageAccountCredentia
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STORAGE_ACCOUNT_CREDENTIALS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3295,7 +3295,7 @@ pub fn storage_accounts_create_or_update(req: StorageAccountsCreateOrUpdateReque
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STORAGE_ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3422,7 +3422,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE, to, move call, move about)? {
@@ -3466,7 +3466,7 @@ pub fn update_device_extended_information(req: UpdateDeviceExtendedInformationRe
     w.field_opt("channelIntegrityKeyVersion", req.channel_integrity_key_version)
     w.field_opt("syncStatus", req.sync_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DEVICE_EXTENDED_INFORMATION, to, move call, move about)? {
@@ -3514,7 +3514,7 @@ pub fn update_diagnostic_settings_diagnostic_proactive_log_collection_settings(r
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DIAGNOSTIC_SETTINGS_DIAGNOSTIC_PROACTIVE_LOG_COLLECTION_SETTINGS, to, move call, move about)? {
@@ -3562,7 +3562,7 @@ pub fn update_diagnostic_settings_diagnostic_remote_support_settings(req: Update
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DIAGNOSTIC_SETTINGS_DIAGNOSTIC_REMOTE_SUPPORT_SETTINGS, to, move call, move about)? {
@@ -3602,7 +3602,7 @@ pub fn upload_device_certificate(req: UploadDeviceCertificateRequest) -> UploadC
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_DEVICE_CERTIFICATE, to, move call, move about)? {
@@ -3652,7 +3652,7 @@ pub fn users_create_or_update(req: UsersCreateOrUpdateRequest) -> UsersCreateOrU
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(USERS_CREATE_OR_UPDATE, to, move call, move about)? {

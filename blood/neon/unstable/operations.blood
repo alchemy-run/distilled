@@ -44,7 +44,7 @@ pub fn add_branch_neon_auth_oauth_provider(req: AddBranchNeonAuthOauthProviderRe
     w.field_opt("apple_team_id", req.apple_team_id)
     w.field_opt("apple_key_id", req.apple_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_BRANCH_NEON_AUTH_OAUTH_PROVIDER, to, move call, move about)? {
@@ -84,7 +84,7 @@ pub fn add_branch_neon_auth_trusted_domain(req: AddBranchNeonAuthTrustedDomainRe
     w.field_str("domain", req.domain)
     w.field("auth_provider", req.auth_provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_BRANCH_NEON_AUTH_TRUSTED_DOMAIN, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn create_credential(req: CreateCredentialRequest) -> CreateCredentialRespon
     w.field("principal_type", req.principal_type)
     w.field_opt("expires_at", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CREDENTIAL, to, move call, move about)? {
@@ -239,7 +239,7 @@ pub fn create_neon_auth(req: CreateNeonAuthRequest) -> NeonAuthCreateIntegration
     w.field("auth_provider", req.auth_provider)
     w.field_opt("database_name", req.database_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NEON_AUTH, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_neon_auth_o_auth_client(req: CreateNeonAuthOAuthClientRequest) -> 
     w.field("resources", req.resources)
     w.field_opt("skip_consent", req.skip_consent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NEON_AUTH_O_AUTH_CLIENT, to, move call, move about)? {
@@ -325,7 +325,7 @@ pub fn create_project_branch_bucket(req: CreateProjectBranchBucketRequest) -> Bu
     w.field_str("name", req.name)
     w.field_opt("access_level", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_BRANCH_BUCKET, to, move call, move about)? {
@@ -503,7 +503,7 @@ pub fn delete_branch_neon_auth_trusted_domain(req: DeleteBranchNeonAuthTrustedDo
     w.field("auth_provider", req.auth_provider)
     w.field("domains", req.domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_BRANCH_NEON_AUTH_TRUSTED_DOMAIN, to, move call, move about)? {
@@ -2026,7 +2026,7 @@ pub fn presign_project_branch_bucket_object(req: PresignProjectBranchBucketObjec
     w.field_opt("content_type", req.content_type)
     w.field_opt("expires_in_seconds", req.expires_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PRESIGN_PROJECT_BRANCH_BUCKET_OBJECT, to, move call, move about)? {
@@ -2111,7 +2111,7 @@ pub fn query_project_branch_logs(req: QueryProjectBranchLogsRequest) -> ProjectB
     w.field_opt("trace_id", req.trace_id)
     w.field_opt("logql", req.logql)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PROJECT_BRANCH_LOGS, to, move call, move about)? {
@@ -2811,7 +2811,7 @@ pub fn update_project_branch_role(req: UpdateProjectBranchRoleRequest) -> Update
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_BRANCH_ROLE, to, move call, move about)? {

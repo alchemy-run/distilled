@@ -55,7 +55,7 @@ pub fn create_monitor(req: CreateMonitorInput) -> CreateMonitorOutput
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -114,7 +114,7 @@ pub fn create_performance_monitor(req: CreatePerformanceMonitorInput) -> CreateP
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PERFORMANCE_MONITOR, to, move call, move about)? {
@@ -180,7 +180,7 @@ pub fn create_scope(req: CreateScopeInput) -> CreateScopeOutput
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCOPE, to, move call, move about)? {
@@ -1574,7 +1574,7 @@ pub fn start_query_monitor_top_contributors(req: StartQueryMonitorTopContributor
     w.field("destinationCategory", req.destination_category)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY_MONITOR_TOP_CONTRIBUTORS, to, move call, move about)? {
@@ -1641,7 +1641,7 @@ pub fn start_query_performance_monitor(req: StartQueryPerformanceMonitorInput) -
     w.field_opt("filterParameters", req.filter_parameters)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY_PERFORMANCE_MONITOR, to, move call, move about)? {
@@ -1707,7 +1707,7 @@ pub fn start_query_workload_insights_top_contributors(req: StartQueryWorkloadIns
     w.field("destinationCategory", req.destination_category)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY_WORKLOAD_INSIGHTS_TOP_CONTRIBUTORS, to, move call, move about)? {
@@ -1771,7 +1771,7 @@ pub fn start_query_workload_insights_top_contributors_data(req: StartQueryWorklo
     w.field("metricName", req.metric_name)
     w.field("destinationCategory", req.destination_category)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY_WORKLOAD_INSIGHTS_TOP_CONTRIBUTORS_DATA, to, move call, move about)? {
@@ -2142,7 +2142,7 @@ pub fn update_monitor(req: UpdateMonitorInput) -> UpdateMonitorOutput
     w.field_opt("remoteResourcesToRemove", req.remote_resources_to_remove)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MONITOR, to, move call, move about)? {
@@ -2202,7 +2202,7 @@ pub fn update_performance_monitor(req: UpdatePerformanceMonitorInput) -> UpdateP
     w.field_opt("targetsToRemove", req.targets_to_remove)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PERFORMANCE_MONITOR, to, move call, move about)? {
@@ -2263,7 +2263,7 @@ pub fn update_scope(req: UpdateScopeInput) -> UpdateScopeOutput
     w.field_opt("resourcesToAdd", req.resources_to_add)
     w.field_opt("resourcesToDelete", req.resources_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCOPE, to, move call, move about)? {

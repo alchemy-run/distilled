@@ -47,7 +47,7 @@ pub fn create_centralization_rule_for_organization(req: CreateCentralizationRule
     w.field("Rule", req.rule)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CENTRALIZATION_RULE_FOR_ORGANIZATION, to, move call, move about)? {
@@ -206,7 +206,7 @@ pub fn create_s3_table_integration(req: CreateS3TableIntegrationInput) -> Create
     w.field_str("RoleArn", req.role_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_S3_TABLE_INTEGRATION, to, move call, move about)? {
@@ -313,7 +313,7 @@ pub fn create_telemetry_rule(req: CreateTelemetryRuleInput) -> CreateTelemetryRu
     w.field("Rule", req.rule)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TELEMETRY_RULE, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn create_telemetry_rule_for_organization(req: CreateTelemetryRuleForOrganiz
     w.field("Rule", req.rule)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TELEMETRY_RULE_FOR_ORGANIZATION, to, move call, move about)? {
@@ -891,7 +891,7 @@ pub fn get_connector_telemetry_setup(req: GetConnectorTelemetrySetupInput) -> Ge
     w.field_str("ConnectorIdentifier", req.connector_identifier)
     w.field_opt("Format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CONNECTOR_TELEMETRY_SETUP, to, move call, move about)? {
@@ -1631,7 +1631,7 @@ pub fn list_resource_telemetry(req: ListResourceTelemetryInput) -> ListResourceT
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_TELEMETRY, to, move call, move about)? {
@@ -1715,7 +1715,7 @@ pub fn list_resource_telemetry_for_organization(req: ListResourceTelemetryForOrg
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_TELEMETRY_FOR_ORGANIZATION, to, move call, move about)? {
@@ -2165,7 +2165,7 @@ pub fn list_third_party_telemetry_enrichments(req: ListThirdPartyTelemetryEnrich
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_THIRD_PARTY_TELEMETRY_ENRICHMENTS, to, move call, move about)? {
@@ -2252,7 +2252,7 @@ pub fn put_connector_telemetry_manifest(req: PutConnectorTelemetryManifestInput)
     w.field_opt("ExpectedVersion", req.expected_version)
     w.field_opt("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_CONNECTOR_TELEMETRY_MANIFEST, to, move call, move about)? {
@@ -2759,7 +2759,7 @@ pub fn test_telemetry_pipeline(req: TestTelemetryPipelineInput) -> TestTelemetry
     w.field("Configuration", req.configuration)
     w.field_opt("SignalType", req.signal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_TELEMETRY_PIPELINE, to, move call, move about)? {
@@ -2857,7 +2857,7 @@ pub fn update_centralization_rule_for_organization(req: UpdateCentralizationRule
     w.field_str("RuleIdentifier", req.rule_identifier)
     w.field("Rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CENTRALIZATION_RULE_FOR_ORGANIZATION, to, move call, move about)? {
@@ -3037,7 +3037,7 @@ pub fn update_telemetry_rule(req: UpdateTelemetryRuleInput) -> UpdateTelemetryRu
     w.field_str("RuleIdentifier", req.rule_identifier)
     w.field("Rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TELEMETRY_RULE, to, move call, move about)? {
@@ -3090,7 +3090,7 @@ pub fn update_telemetry_rule_for_organization(req: UpdateTelemetryRuleForOrganiz
     w.field_str("RuleIdentifier", req.rule_identifier)
     w.field("Rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TELEMETRY_RULE_FOR_ORGANIZATION, to, move call, move about)? {

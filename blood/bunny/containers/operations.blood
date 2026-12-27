@@ -49,7 +49,7 @@ pub fn add_application(req: AddApplicationRequest) -> AddApplicationResponse
     w.field_opt("volumes", req.volumes)
     w.field_opt("gpu", req.gpu)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_APPLICATION, to, move call, move about)? {
@@ -112,7 +112,7 @@ pub fn add_application_container_template(req: AddApplicationContainerTemplateRe
     w.field_opt("endpoints", req.endpoints)
     w.field_opt("volumeMounts", req.volume_mounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_APPLICATION_CONTAINER_TEMPLATE, to, move call, move about)? {
@@ -166,7 +166,7 @@ pub fn add_application_endpoint(req: AddApplicationEndpointRequest) -> SaveEndpo
     w.field_opt("cdn", req.cdn)
     w.field_opt("anycast", req.anycast)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_APPLICATION_ENDPOINT, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn add_container_registry(req: AddContainerRegistryRequest) -> SaveContainer
     w.field_patch("hostName", req.host_name)
     w.field("passwordCredentials", req.password_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_CONTAINER_REGISTRY, to, move call, move about)? {
@@ -257,7 +257,7 @@ pub fn create_log_forwarding_configuration(req: CreateLogForwardingConfiguration
     w.field("format", req.format)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOG_FORWARDING_CONFIGURATION, to, move call, move about)? {
@@ -2012,7 +2012,7 @@ pub fn patch_application(req: PatchApplicationRequest) -> Application
     w.field_opt("rollingUpdateFailurePolicy", req.rolling_update_failure_policy)
     w.field_patch("deploy", req.deploy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_APPLICATION, to, move call, move about)? {
@@ -2075,7 +2075,7 @@ pub fn patch_application_container_template(req: PatchApplicationContainerTempla
     w.field_patch("endpoints", req.endpoints)
     w.field_patch("volumeMounts", req.volume_mounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_APPLICATION_CONTAINER_TEMPLATE, to, move call, move about)? {
@@ -2405,7 +2405,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> AddApplicationRespon
     w.field_opt("volumes", req.volumes)
     w.field_opt("gpu", req.gpu)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -2510,7 +2510,7 @@ pub fn update_application_endpoint(req: UpdateApplicationEndpointRequest) -> Sav
     w.field_opt("cdn", req.cdn)
     w.field_opt("anycast", req.anycast)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_ENDPOINT, to, move call, move about)? {
@@ -2616,7 +2616,7 @@ pub fn update_container_registry(req: UpdateContainerRegistryRequest) -> SaveCon
     w.field_patch("hostName", req.host_name)
     w.field("passwordCredentials", req.password_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTAINER_REGISTRY, to, move call, move about)? {
@@ -2667,7 +2667,7 @@ pub fn update_log_forwarding_configuration(req: UpdateLogForwardingConfiguration
     w.field("format", req.format)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOG_FORWARDING_CONFIGURATION, to, move call, move about)? {

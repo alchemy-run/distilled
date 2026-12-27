@@ -800,7 +800,7 @@ pub fn submit_image_to_video_job(req: SubmitImageToVideoJobRequest) -> SubmitIma
     w.field_opt("VoiceList", req.voice_list)
     w.field_opt("ExternalTaskId", req.external_task_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1087,7 +1087,7 @@ pub fn submit_text_to_video_job(req: SubmitTextToVideoJobRequest) -> SubmitTextT
     w.field_opt("CallbackUrl", req.callback_url)
     w.field_opt("ExternalTaskId", req.external_task_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1231,7 +1231,7 @@ pub fn submit_video_extend_kling_job(req: SubmitVideoExtendKlingJobRequest) -> S
     w.field_opt("LogoAdd", req.logo_add)
     w.field_opt("LogoParam", req.logo_param)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

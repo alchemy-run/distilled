@@ -158,7 +158,7 @@ pub fn domain_services_create_or_update(req: DomainServicesCreateOrUpdateRequest
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DOMAIN_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -599,7 +599,7 @@ pub fn update_domain_service(req: UpdateDomainServiceRequest) -> UpdateDomainSer
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN_SERVICE, to, move call, move about)? {

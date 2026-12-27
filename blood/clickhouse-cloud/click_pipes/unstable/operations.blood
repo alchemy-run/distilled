@@ -42,7 +42,7 @@ pub fn discover_click_pipe_schema(req: DiscoverClickPipeSchemaRequest) -> ClickP
     w.begin_object()
     w.field("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISCOVER_CLICK_PIPE_SCHEMA, to, move call, move about)? {

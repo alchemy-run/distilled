@@ -103,7 +103,7 @@ pub fn create_accounts(req: CreateAccountsRequest) -> Account
     w.field_opt("accountNumber", req.account_number)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS, to, move call, move about)? {
@@ -159,7 +159,7 @@ pub fn create_accounts_admins(req: CreateAccountsAdminsRequest) -> Admin
     w.field_opt("admin", req.admin)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_ADMINS, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn create_locations_admins(req: CreateLocationsAdminsRequest) -> Admin
     w.field_opt("admin", req.admin)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_ADMINS, to, move call, move about)? {
@@ -642,7 +642,7 @@ pub fn patch_accounts(req: PatchAccountsRequest) -> Account
     w.field_opt("primaryOwner", req.primary_owner)
     w.field_opt("accountNumber", req.account_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS, to, move call, move about)? {
@@ -697,7 +697,7 @@ pub fn patch_accounts_admins(req: PatchAccountsAdminsRequest) -> Admin
     w.field_opt("admin", req.admin)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_ADMINS, to, move call, move about)? {
@@ -752,7 +752,7 @@ pub fn patch_locations_admins(req: PatchLocationsAdminsRequest) -> Admin
     w.field_opt("admin", req.admin)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_ADMINS, to, move call, move about)? {

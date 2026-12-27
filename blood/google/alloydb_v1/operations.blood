@@ -134,7 +134,7 @@ pub fn create_projects_locations_backups(req: CreateProjectsLocationsBackupsRequ
     w.field_opt("etag", req.etag)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUPS, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     w.field_opt("migrationSource", req.migration_source)
     w.field_opt("sslConfig", req.ssl_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -326,7 +326,7 @@ pub fn create_projects_locations_clusters_instances(req: CreateProjectsLocations
     w.field_opt("writableNode", req.writable_node)
     w.field_opt("queryInsightsConfig", req.query_insights_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS_INSTANCES, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_projects_locations_clusters_users(req: CreateProjectsLocationsClus
     w.field_opt("password", req.password)
     w.field_opt("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS_USERS, to, move call, move about)? {
@@ -488,7 +488,7 @@ pub fn createsecondary_projects_locations_clusters(req: CreatesecondaryProjectsL
     w.field_opt("migrationSource", req.migration_source)
     w.field_opt("sslConfig", req.ssl_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATESECONDARY_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn createsecondary_projects_locations_clusters_instances(req: Createsecondar
     w.field_opt("writableNode", req.writable_node)
     w.field_opt("queryInsightsConfig", req.query_insights_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATESECONDARY_PROJECTS_LOCATIONS_CLUSTERS_INSTANCES, to, move call, move about)? {
@@ -1392,7 +1392,7 @@ pub fn inject_fault_projects_locations_clusters_instances(req: InjectFaultProjec
     w.field_opt("requestId", req.request_id)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INJECT_FAULT_PROJECTS_LOCATIONS_CLUSTERS_INSTANCES, to, move call, move about)? {
@@ -1961,7 +1961,7 @@ pub fn patch_projects_locations_backups(req: PatchProjectsLocationsBackupsReques
     w.field_opt("etag", req.etag)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUPS, to, move call, move about)? {
@@ -2059,7 +2059,7 @@ pub fn patch_projects_locations_clusters(req: PatchProjectsLocationsClustersRequ
     w.field_opt("migrationSource", req.migration_source)
     w.field_opt("sslConfig", req.ssl_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2154,7 +2154,7 @@ pub fn patch_projects_locations_clusters_instances(req: PatchProjectsLocationsCl
     w.field_opt("writableNode", req.writable_node)
     w.field_opt("queryInsightsConfig", req.query_insights_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLUSTERS_INSTANCES, to, move call, move about)? {
@@ -2219,7 +2219,7 @@ pub fn patch_projects_locations_clusters_users(req: PatchProjectsLocationsCluste
     w.field_opt("password", req.password)
     w.field_opt("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLUSTERS_USERS, to, move call, move about)? {
@@ -2378,7 +2378,7 @@ pub fn restore_from_cloud_sql_projects_locations_clusters(req: RestoreFromCloudS
     w.field_opt("clusterId", req.cluster_id)
     w.field_opt("cloudsqlBackupRunSource", req.cloudsql_backup_run_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_FROM_CLOUD_SQL_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2437,7 +2437,7 @@ pub fn restore_projects_locations_clusters(req: RestoreProjectsLocationsClusters
     w.field_opt("requestId", req.request_id)
     w.field_opt("backupdrPitrSource", req.backupdr_pitr_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2545,7 +2545,7 @@ pub fn upgrade_projects_locations_clusters(req: UpgradeProjectsLocationsClusters
     w.field_opt("etag", req.etag)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPGRADE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {

@@ -80,7 +80,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ACCOUNT, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -873,7 +873,7 @@ pub fn private_endpoint_connection_proxies_create_or_update(req: PrivateEndpoint
     w.field_opt("status", req.status)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTION_PROXIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -915,7 +915,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -956,7 +956,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     w.field_opt("identity", req.identity)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {
@@ -1088,7 +1088,7 @@ pub fn validate_private_endpoint_connection_proxy(req: ValidatePrivateEndpointCo
     w.field_opt("status", req.status)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_PRIVATE_ENDPOINT_CONNECTION_PROXY, to, move call, move about)? {

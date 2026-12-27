@@ -50,7 +50,7 @@ pub fn create_dns_firewall(req: CreateDnsFirewallRequest) -> CreateDnsFirewallRe
     w.field("upstream_ips", req.upstream_ips)
     w.field_opt("dns_firewall_ip_count", req.dns_firewall_ip_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS_FIREWALL, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn edit_dns_firewall(req: EditDnsFirewallRequest) -> EditDnsFirewallResponse
     w.field_opt("retries", req.retries)
     w.field_opt("upstream_ips", req.upstream_ips)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_DNS_FIREWALL, to, move call, move about)? {

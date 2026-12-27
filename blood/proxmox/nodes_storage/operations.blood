@@ -533,7 +533,7 @@ pub fn post_nodes_by_node_storage_by_storage_content(req: PostNodesByNodeStorage
     w.field_str("size", req.size)
     w.field("vmid", req.vmid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_STORAGE_BY_STORAGE_CONTENT, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn post_nodes_by_node_storage_by_storage_download_url(req: PostNodesByNodeSt
         w.field("verify-certificates", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_STORAGE_BY_STORAGE_DOWNLOAD_URL, to, move call, move about)? {
@@ -696,7 +696,7 @@ pub fn post_nodes_by_node_storage_by_storage_upload(req: PostNodesByNodeStorageB
     w.field_str("filename", req.filename)
     w.field_opt("tmpfilename", req.tmpfilename)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_STORAGE_BY_STORAGE_UPLOAD, to, move call, move about)? {

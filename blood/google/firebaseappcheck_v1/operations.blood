@@ -274,7 +274,7 @@ pub fn batch_update_projects_services(req: BatchUpdateProjectsServicesRequest) -
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_PROJECTS_SERVICES, to, move call, move about)? {
@@ -327,7 +327,7 @@ pub fn batch_update_projects_services_resource_policies(req: BatchUpdateProjects
     w.field_opt("requests", req.requests)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_PROJECTS_SERVICES_RESOURCE_POLICIES, to, move call, move about)? {
@@ -441,7 +441,7 @@ pub fn create_projects_services_resource_policies(req: CreateProjectsServicesRes
     w.field_opt("targetResource", req.target_resource)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SERVICES_RESOURCE_POLICIES, to, move call, move about)? {
@@ -2171,7 +2171,7 @@ pub fn patch_projects_apps_play_integrity_config(req: PatchProjectsAppsPlayInteg
     w.field_opt("tokenTtl", req.token_ttl)
     w.field_opt("deviceIntegrity", req.device_integrity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_APPS_PLAY_INTEGRITY_CONFIG, to, move call, move about)? {
@@ -2229,7 +2229,7 @@ pub fn patch_projects_apps_recaptcha_enterprise_config(req: PatchProjectsAppsRec
     w.field_opt("tokenTtl", req.token_ttl)
     w.field_opt("riskAnalysis", req.risk_analysis)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_APPS_RECAPTCHA_ENTERPRISE_CONFIG, to, move call, move about)? {
@@ -2288,7 +2288,7 @@ pub fn patch_projects_apps_recaptcha_v3_config(req: PatchProjectsAppsRecaptchaV3
     w.field_opt("minValidScore", req.min_valid_score)
     w.field_opt("tokenTtl", req.token_ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_APPS_RECAPTCHA_V3_CONFIG, to, move call, move about)? {
@@ -2345,7 +2345,7 @@ pub fn patch_projects_services(req: PatchProjectsServicesRequest) -> GoogleFireb
     w.field_opt("replayProtection", req.replay_protection)
     w.field_opt("enforcementMode", req.enforcement_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SERVICES, to, move call, move about)? {
@@ -2402,7 +2402,7 @@ pub fn patch_projects_services_resource_policies(req: PatchProjectsServicesResou
     w.field_opt("updateTime", req.update_time)
     w.field_opt("targetResource", req.target_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SERVICES_RESOURCE_POLICIES, to, move call, move about)? {

@@ -35,7 +35,7 @@ pub fn search_by_image(req: SearchByImageRequest) -> SearchByImageResponse
     w.field_opt("page", req.page)
     w.field_opt("familyMode", req.family_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_BY_IMAGE, to, move call, move about)? {
@@ -68,7 +68,7 @@ pub fn search_image_search(req: SearchImageSearchRequest) -> SearchImageSearchRe
     w.field_opt("folderId", req.folder_id)
     w.field_opt("userAgent", req.user_agent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_IMAGE_SEARCH, to, move call, move about)? {

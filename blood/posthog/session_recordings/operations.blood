@@ -46,7 +46,7 @@ pub fn create_session_recordings_sharing_password(req: CreateSessionRecordingsSh
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSION_RECORDINGS_SHARING_PASSWORD, to, move call, move about)? {
@@ -174,7 +174,7 @@ pub fn session_recordings_sharing_refresh_create(req: SessionRecordingsSharingRe
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SESSION_RECORDINGS_SHARING_REFRESH_CREATE, to, move call, move about)? {

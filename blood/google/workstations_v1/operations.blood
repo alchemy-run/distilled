@@ -285,7 +285,7 @@ pub fn create_projects_locations_workstation_clusters_workstation_configs_workst
     w.field_opt("persistentDirectories", req.persistent_directories)
     w.field_opt("reconciling", req.reconciling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKSTATION_CLUSTERS_WORKSTATION_CONFIGS_WORKSTATIONS, to, move call, move about)? {
@@ -1528,7 +1528,7 @@ pub fn patch_projects_locations_workstation_clusters_workstation_configs_worksta
     w.field_opt("persistentDirectories", req.persistent_directories)
     w.field_opt("reconciling", req.reconciling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_WORKSTATION_CLUSTERS_WORKSTATION_CONFIGS_WORKSTATIONS, to, move call, move about)? {
@@ -1580,7 +1580,7 @@ pub fn set_iam_policy_projects_locations_workstation_clusters_workstation_config
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_WORKSTATION_CLUSTERS_WORKSTATION_CONFIGS, to, move call, move about)? {
@@ -1632,7 +1632,7 @@ pub fn set_iam_policy_projects_locations_workstation_clusters_workstation_config
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_WORKSTATION_CLUSTERS_WORKSTATION_CONFIGS_WORKSTATIONS, to, move call, move about)? {

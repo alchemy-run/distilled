@@ -10,9 +10,10 @@ pub struct AccessPoliciesStatus {
 
 impl aws.FromXml for AccessPoliciesStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessPoliciesStatus {
-            options: aws.read_need<str>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<str>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -80,12 +81,13 @@ impl aws.Query for AnalysisOptions {
 
 impl aws.FromXml for AnalysisOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AnalysisOptions {
-            synonyms: aws.read_opt<str>(d, at, "Synonyms")?,
-            stopwords: aws.read_opt<str>(d, at, "Stopwords")?,
-            stemming_dictionary: aws.read_opt<str>(d, at, "StemmingDictionary")?,
-            japanese_tokenization_dictionary: aws.read_opt<str>(d, at, "JapaneseTokenizationDictionary")?,
-            algorithmic_stemming: aws.read_opt<AlgorithmicStemming>(d, at, "AlgorithmicStemming")?,
+            synonyms: aws.read_opt<str>(d, at, mut near, "Synonyms")?,
+            stopwords: aws.read_opt<str>(d, at, mut near, "Stopwords")?,
+            stemming_dictionary: aws.read_opt<str>(d, at, mut near, "StemmingDictionary")?,
+            japanese_tokenization_dictionary: aws.read_opt<str>(d, at, mut near, "JapaneseTokenizationDictionary")?,
+            algorithmic_stemming: aws.read_opt<AlgorithmicStemming>(d, at, mut near, "AlgorithmicStemming")?,
         }
     }
 }
@@ -111,10 +113,11 @@ impl aws.Query for AnalysisScheme {
 
 impl aws.FromXml for AnalysisScheme {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AnalysisScheme {
-            analysis_scheme_name: aws.read_need<str>(d, at, "AnalysisSchemeName")?,
-            analysis_scheme_language: aws.read_need<AnalysisSchemeLanguage>(d, at, "AnalysisSchemeLanguage")?,
-            analysis_options: aws.read_opt<AnalysisOptions>(d, at, "AnalysisOptions")?,
+            analysis_scheme_name: aws.read_need<str>(d, at, mut near, "AnalysisSchemeName")?,
+            analysis_scheme_language: aws.read_need<AnalysisSchemeLanguage>(d, at, mut near, "AnalysisSchemeLanguage")?,
+            analysis_options: aws.read_opt<AnalysisOptions>(d, at, mut near, "AnalysisOptions")?,
         }
     }
 }
@@ -174,9 +177,10 @@ pub struct AnalysisSchemeStatus {
 
 impl aws.FromXml for AnalysisSchemeStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AnalysisSchemeStatus {
-            options: aws.read_need<AnalysisScheme>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<AnalysisScheme>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -190,9 +194,10 @@ pub struct AvailabilityOptionsStatus {
 
 impl aws.FromXml for AvailabilityOptionsStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AvailabilityOptionsStatus {
-            options: aws.read_need<bool>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<bool>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -211,8 +216,9 @@ pub struct BuildSuggestersResponse {
 
 impl aws.FromXml for BuildSuggestersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         BuildSuggestersResponse {
-            field_names: aws.read_list<str>(d, at, "FieldNames", "member")?,
+            field_names: aws.read_list<str>(d, at, mut near, "FieldNames", "member")?,
         }
     }
 }
@@ -234,8 +240,9 @@ pub struct CreateDomainResponse {
 
 impl aws.FromXml for CreateDomainResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateDomainResponse {
-            domain_status: aws.read_opt<DomainStatus>(d, at, "DomainStatus")?,
+            domain_status: aws.read_opt<DomainStatus>(d, at, mut near, "DomainStatus")?,
         }
     }
 }
@@ -267,12 +274,13 @@ impl aws.Query for DateArrayOptions {
 
 impl aws.FromXml for DateArrayOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DateArrayOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_fields: aws.read_opt<str>(d, at, "SourceFields")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_fields: aws.read_opt<str>(d, at, mut near, "SourceFields")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
         }
     }
 }
@@ -307,13 +315,14 @@ impl aws.Query for DateOptions {
 
 impl aws.FromXml for DateOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DateOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_field: aws.read_opt<str>(d, at, "SourceField")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            sort_enabled: aws.read_opt<bool>(d, at, "SortEnabled")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_field: aws.read_opt<str>(d, at, mut near, "SourceField")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            sort_enabled: aws.read_opt<bool>(d, at, mut near, "SortEnabled")?,
         }
     }
 }
@@ -333,8 +342,9 @@ pub struct DefineAnalysisSchemeResponse {
 
 impl aws.FromXml for DefineAnalysisSchemeResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DefineAnalysisSchemeResponse {
-            analysis_scheme: aws.read_need<AnalysisSchemeStatus>(d, at, "AnalysisScheme")?,
+            analysis_scheme: aws.read_need<AnalysisSchemeStatus>(d, at, mut near, "AnalysisScheme")?,
         }
     }
 }
@@ -354,8 +364,9 @@ pub struct DefineExpressionResponse {
 
 impl aws.FromXml for DefineExpressionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DefineExpressionResponse {
-            expression: aws.read_need<ExpressionStatus>(d, at, "Expression")?,
+            expression: aws.read_need<ExpressionStatus>(d, at, mut near, "Expression")?,
         }
     }
 }
@@ -376,8 +387,9 @@ pub struct DefineIndexFieldResponse {
 
 impl aws.FromXml for DefineIndexFieldResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DefineIndexFieldResponse {
-            index_field: aws.read_need<IndexFieldStatus>(d, at, "IndexField")?,
+            index_field: aws.read_need<IndexFieldStatus>(d, at, mut near, "IndexField")?,
         }
     }
 }
@@ -397,8 +409,9 @@ pub struct DefineSuggesterResponse {
 
 impl aws.FromXml for DefineSuggesterResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DefineSuggesterResponse {
-            suggester: aws.read_need<SuggesterStatus>(d, at, "Suggester")?,
+            suggester: aws.read_need<SuggesterStatus>(d, at, mut near, "Suggester")?,
         }
     }
 }
@@ -421,8 +434,9 @@ pub struct DeleteAnalysisSchemeResponse {
 
 impl aws.FromXml for DeleteAnalysisSchemeResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteAnalysisSchemeResponse {
-            analysis_scheme: aws.read_need<AnalysisSchemeStatus>(d, at, "AnalysisScheme")?,
+            analysis_scheme: aws.read_need<AnalysisSchemeStatus>(d, at, mut near, "AnalysisScheme")?,
         }
     }
 }
@@ -442,8 +456,9 @@ pub struct DeleteDomainResponse {
 
 impl aws.FromXml for DeleteDomainResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteDomainResponse {
-            domain_status: aws.read_opt<DomainStatus>(d, at, "DomainStatus")?,
+            domain_status: aws.read_opt<DomainStatus>(d, at, mut near, "DomainStatus")?,
         }
     }
 }
@@ -465,8 +480,9 @@ pub struct DeleteExpressionResponse {
 
 impl aws.FromXml for DeleteExpressionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteExpressionResponse {
-            expression: aws.read_need<ExpressionStatus>(d, at, "Expression")?,
+            expression: aws.read_need<ExpressionStatus>(d, at, mut near, "Expression")?,
         }
     }
 }
@@ -488,8 +504,9 @@ pub struct DeleteIndexFieldResponse {
 
 impl aws.FromXml for DeleteIndexFieldResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteIndexFieldResponse {
-            index_field: aws.read_need<IndexFieldStatus>(d, at, "IndexField")?,
+            index_field: aws.read_need<IndexFieldStatus>(d, at, mut near, "IndexField")?,
         }
     }
 }
@@ -511,8 +528,9 @@ pub struct DeleteSuggesterResponse {
 
 impl aws.FromXml for DeleteSuggesterResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteSuggesterResponse {
-            suggester: aws.read_need<SuggesterStatus>(d, at, "Suggester")?,
+            suggester: aws.read_need<SuggesterStatus>(d, at, mut near, "Suggester")?,
         }
     }
 }
@@ -541,8 +559,9 @@ pub struct DescribeAnalysisSchemesResponse {
 
 impl aws.FromXml for DescribeAnalysisSchemesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeAnalysisSchemesResponse {
-            analysis_schemes: aws.read_list<AnalysisSchemeStatus>(d, at, "AnalysisSchemes", "member")? ?? [],
+            analysis_schemes: aws.read_list<AnalysisSchemeStatus>(d, at, mut near, "AnalysisSchemes", "member")? ?? [],
         }
     }
 }
@@ -568,8 +587,9 @@ pub struct DescribeAvailabilityOptionsResponse {
 
 impl aws.FromXml for DescribeAvailabilityOptionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeAvailabilityOptionsResponse {
-            availability_options: aws.read_opt<AvailabilityOptionsStatus>(d, at, "AvailabilityOptions")?,
+            availability_options: aws.read_opt<AvailabilityOptionsStatus>(d, at, mut near, "AvailabilityOptions")?,
         }
     }
 }
@@ -594,8 +614,9 @@ pub struct DescribeDomainEndpointOptionsResponse {
 
 impl aws.FromXml for DescribeDomainEndpointOptionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeDomainEndpointOptionsResponse {
-            domain_endpoint_options: aws.read_opt<DomainEndpointOptionsStatus>(d, at, "DomainEndpointOptions")?,
+            domain_endpoint_options: aws.read_opt<DomainEndpointOptionsStatus>(d, at, mut near, "DomainEndpointOptions")?,
         }
     }
 }
@@ -616,8 +637,9 @@ pub struct DescribeDomainsResponse {
 
 impl aws.FromXml for DescribeDomainsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeDomainsResponse {
-            domain_status_list: aws.read_list<DomainStatus>(d, at, "DomainStatusList", "member")? ?? [],
+            domain_status_list: aws.read_list<DomainStatus>(d, at, mut near, "DomainStatusList", "member")? ?? [],
         }
     }
 }
@@ -646,8 +668,9 @@ pub struct DescribeExpressionsResponse {
 
 impl aws.FromXml for DescribeExpressionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeExpressionsResponse {
-            expressions: aws.read_list<ExpressionStatus>(d, at, "Expressions", "member")? ?? [],
+            expressions: aws.read_list<ExpressionStatus>(d, at, mut near, "Expressions", "member")? ?? [],
         }
     }
 }
@@ -677,8 +700,9 @@ pub struct DescribeIndexFieldsResponse {
 
 impl aws.FromXml for DescribeIndexFieldsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeIndexFieldsResponse {
-            index_fields: aws.read_list<IndexFieldStatus>(d, at, "IndexFields", "member")? ?? [],
+            index_fields: aws.read_list<IndexFieldStatus>(d, at, mut near, "IndexFields", "member")? ?? [],
         }
     }
 }
@@ -697,8 +721,9 @@ pub struct DescribeScalingParametersResponse {
 
 impl aws.FromXml for DescribeScalingParametersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeScalingParametersResponse {
-            scaling_parameters: aws.read_need<ScalingParametersStatus>(d, at, "ScalingParameters")?,
+            scaling_parameters: aws.read_need<ScalingParametersStatus>(d, at, mut near, "ScalingParameters")?,
         }
     }
 }
@@ -723,8 +748,9 @@ pub struct DescribeServiceAccessPoliciesResponse {
 
 impl aws.FromXml for DescribeServiceAccessPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeServiceAccessPoliciesResponse {
-            access_policies: aws.read_need<AccessPoliciesStatus>(d, at, "AccessPolicies")?,
+            access_policies: aws.read_need<AccessPoliciesStatus>(d, at, mut near, "AccessPolicies")?,
         }
     }
 }
@@ -752,8 +778,9 @@ pub struct DescribeSuggestersResponse {
 
 impl aws.FromXml for DescribeSuggestersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeSuggestersResponse {
-            suggesters: aws.read_list<SuggesterStatus>(d, at, "Suggesters", "member")? ?? [],
+            suggesters: aws.read_list<SuggesterStatus>(d, at, mut near, "Suggesters", "member")? ?? [],
         }
     }
 }
@@ -788,10 +815,11 @@ impl aws.Query for DocumentSuggesterOptions {
 
 impl aws.FromXml for DocumentSuggesterOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DocumentSuggesterOptions {
-            source_field: aws.read_need<str>(d, at, "SourceField")?,
-            fuzzy_matching: aws.read_opt<SuggesterFuzzyMatching>(d, at, "FuzzyMatching")?,
-            sort_expression: aws.read_opt<str>(d, at, "SortExpression")?,
+            source_field: aws.read_need<str>(d, at, mut near, "SourceField")?,
+            fuzzy_matching: aws.read_opt<SuggesterFuzzyMatching>(d, at, mut near, "FuzzyMatching")?,
+            sort_expression: aws.read_opt<str>(d, at, mut near, "SortExpression")?,
         }
     }
 }
@@ -813,9 +841,10 @@ impl aws.Query for DomainEndpointOptions {
 
 impl aws.FromXml for DomainEndpointOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DomainEndpointOptions {
-            enforce_https: aws.read_opt<bool>(d, at, "EnforceHTTPS")?,
-            tls_security_policy: aws.read_opt<TLSSecurityPolicy>(d, at, "TLSSecurityPolicy")?,
+            enforce_https: aws.read_opt<bool>(d, at, mut near, "EnforceHTTPS")?,
+            tls_security_policy: aws.read_opt<TLSSecurityPolicy>(d, at, mut near, "TLSSecurityPolicy")?,
         }
     }
 }
@@ -830,9 +859,10 @@ pub struct DomainEndpointOptionsStatus {
 
 impl aws.FromXml for DomainEndpointOptionsStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DomainEndpointOptionsStatus {
-            options: aws.read_need<DomainEndpointOptions>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<DomainEndpointOptions>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -871,20 +901,21 @@ pub struct DomainStatus {
 
 impl aws.FromXml for DomainStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DomainStatus {
-            domain_id: aws.read_need<str>(d, at, "DomainId")?,
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            arn: aws.read_opt<str>(d, at, "ARN")?,
-            created: aws.read_opt<bool>(d, at, "Created")?,
-            deleted: aws.read_opt<bool>(d, at, "Deleted")?,
-            doc_service: aws.read_opt<ServiceEndpoint>(d, at, "DocService")?,
-            search_service: aws.read_opt<ServiceEndpoint>(d, at, "SearchService")?,
-            requires_index_documents: aws.read_need<bool>(d, at, "RequiresIndexDocuments")?,
-            processing: aws.read_opt<bool>(d, at, "Processing")?,
-            search_instance_type: aws.read_opt<str>(d, at, "SearchInstanceType")?,
-            search_partition_count: aws.read_opt<i64>(d, at, "SearchPartitionCount")?,
-            search_instance_count: aws.read_opt<i64>(d, at, "SearchInstanceCount")?,
-            limits: aws.read_opt<Limits>(d, at, "Limits")?,
+            domain_id: aws.read_need<str>(d, at, mut near, "DomainId")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            arn: aws.read_opt<str>(d, at, mut near, "ARN")?,
+            created: aws.read_opt<bool>(d, at, mut near, "Created")?,
+            deleted: aws.read_opt<bool>(d, at, mut near, "Deleted")?,
+            doc_service: aws.read_opt<ServiceEndpoint>(d, at, mut near, "DocService")?,
+            search_service: aws.read_opt<ServiceEndpoint>(d, at, mut near, "SearchService")?,
+            requires_index_documents: aws.read_need<bool>(d, at, mut near, "RequiresIndexDocuments")?,
+            processing: aws.read_opt<bool>(d, at, mut near, "Processing")?,
+            search_instance_type: aws.read_opt<str>(d, at, mut near, "SearchInstanceType")?,
+            search_partition_count: aws.read_opt<i64>(d, at, mut near, "SearchPartitionCount")?,
+            search_instance_count: aws.read_opt<i64>(d, at, mut near, "SearchInstanceCount")?,
+            limits: aws.read_opt<Limits>(d, at, mut near, "Limits")?,
         }
     }
 }
@@ -917,12 +948,13 @@ impl aws.Query for DoubleArrayOptions {
 
 impl aws.FromXml for DoubleArrayOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DoubleArrayOptions {
-            default_value: aws.read_opt<f64>(d, at, "DefaultValue")?,
-            source_fields: aws.read_opt<str>(d, at, "SourceFields")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
+            default_value: aws.read_opt<f64>(d, at, mut near, "DefaultValue")?,
+            source_fields: aws.read_opt<str>(d, at, mut near, "SourceFields")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
         }
     }
 }
@@ -960,13 +992,14 @@ impl aws.Query for DoubleOptions {
 
 impl aws.FromXml for DoubleOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DoubleOptions {
-            default_value: aws.read_opt<f64>(d, at, "DefaultValue")?,
-            source_field: aws.read_opt<str>(d, at, "SourceField")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            sort_enabled: aws.read_opt<bool>(d, at, "SortEnabled")?,
+            default_value: aws.read_opt<f64>(d, at, mut near, "DefaultValue")?,
+            source_field: aws.read_opt<str>(d, at, mut near, "SourceField")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            sort_enabled: aws.read_opt<bool>(d, at, mut near, "SortEnabled")?,
         }
     }
 }
@@ -987,9 +1020,10 @@ impl aws.Query for Expression {
 
 impl aws.FromXml for Expression {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Expression {
-            expression_name: aws.read_need<str>(d, at, "ExpressionName")?,
-            expression_value: aws.read_need<str>(d, at, "ExpressionValue")?,
+            expression_name: aws.read_need<str>(d, at, mut near, "ExpressionName")?,
+            expression_value: aws.read_need<str>(d, at, mut near, "ExpressionValue")?,
         }
     }
 }
@@ -1003,9 +1037,10 @@ pub struct ExpressionStatus {
 
 impl aws.FromXml for ExpressionStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ExpressionStatus {
-            options: aws.read_need<Expression>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<Expression>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1025,8 +1060,9 @@ pub struct IndexDocumentsResponse {
 
 impl aws.FromXml for IndexDocumentsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IndexDocumentsResponse {
-            field_names: aws.read_list<str>(d, at, "FieldNames", "member")?,
+            field_names: aws.read_list<str>(d, at, mut near, "FieldNames", "member")?,
         }
     }
 }
@@ -1079,20 +1115,21 @@ impl aws.Query for IndexField {
 
 impl aws.FromXml for IndexField {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IndexField {
-            index_field_name: aws.read_need<str>(d, at, "IndexFieldName")?,
-            index_field_type: aws.read_need<IndexFieldType>(d, at, "IndexFieldType")?,
-            int_options: aws.read_opt<IntOptions>(d, at, "IntOptions")?,
-            double_options: aws.read_opt<DoubleOptions>(d, at, "DoubleOptions")?,
-            literal_options: aws.read_opt<LiteralOptions>(d, at, "LiteralOptions")?,
-            text_options: aws.read_opt<TextOptions>(d, at, "TextOptions")?,
-            date_options: aws.read_opt<DateOptions>(d, at, "DateOptions")?,
-            lat_lon_options: aws.read_opt<LatLonOptions>(d, at, "LatLonOptions")?,
-            int_array_options: aws.read_opt<IntArrayOptions>(d, at, "IntArrayOptions")?,
-            double_array_options: aws.read_opt<DoubleArrayOptions>(d, at, "DoubleArrayOptions")?,
-            literal_array_options: aws.read_opt<LiteralArrayOptions>(d, at, "LiteralArrayOptions")?,
-            text_array_options: aws.read_opt<TextArrayOptions>(d, at, "TextArrayOptions")?,
-            date_array_options: aws.read_opt<DateArrayOptions>(d, at, "DateArrayOptions")?,
+            index_field_name: aws.read_need<str>(d, at, mut near, "IndexFieldName")?,
+            index_field_type: aws.read_need<IndexFieldType>(d, at, mut near, "IndexFieldType")?,
+            int_options: aws.read_opt<IntOptions>(d, at, mut near, "IntOptions")?,
+            double_options: aws.read_opt<DoubleOptions>(d, at, mut near, "DoubleOptions")?,
+            literal_options: aws.read_opt<LiteralOptions>(d, at, mut near, "LiteralOptions")?,
+            text_options: aws.read_opt<TextOptions>(d, at, mut near, "TextOptions")?,
+            date_options: aws.read_opt<DateOptions>(d, at, mut near, "DateOptions")?,
+            lat_lon_options: aws.read_opt<LatLonOptions>(d, at, mut near, "LatLonOptions")?,
+            int_array_options: aws.read_opt<IntArrayOptions>(d, at, mut near, "IntArrayOptions")?,
+            double_array_options: aws.read_opt<DoubleArrayOptions>(d, at, mut near, "DoubleArrayOptions")?,
+            literal_array_options: aws.read_opt<LiteralArrayOptions>(d, at, mut near, "LiteralArrayOptions")?,
+            text_array_options: aws.read_opt<TextArrayOptions>(d, at, mut near, "TextArrayOptions")?,
+            date_array_options: aws.read_opt<DateArrayOptions>(d, at, mut near, "DateArrayOptions")?,
         }
     }
 }
@@ -1105,9 +1142,10 @@ pub struct IndexFieldStatus {
 
 impl aws.FromXml for IndexFieldStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IndexFieldStatus {
-            options: aws.read_need<IndexField>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<IndexField>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1166,12 +1204,13 @@ impl aws.Query for IntArrayOptions {
 
 impl aws.FromXml for IntArrayOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IntArrayOptions {
-            default_value: aws.read_opt<i64>(d, at, "DefaultValue")?,
-            source_fields: aws.read_opt<str>(d, at, "SourceFields")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
+            default_value: aws.read_opt<i64>(d, at, mut near, "DefaultValue")?,
+            source_fields: aws.read_opt<str>(d, at, mut near, "SourceFields")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
         }
     }
 }
@@ -1208,13 +1247,14 @@ impl aws.Query for IntOptions {
 
 impl aws.FromXml for IntOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IntOptions {
-            default_value: aws.read_opt<i64>(d, at, "DefaultValue")?,
-            source_field: aws.read_opt<str>(d, at, "SourceField")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            sort_enabled: aws.read_opt<bool>(d, at, "SortEnabled")?,
+            default_value: aws.read_opt<i64>(d, at, mut near, "DefaultValue")?,
+            source_field: aws.read_opt<str>(d, at, mut near, "SourceField")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            sort_enabled: aws.read_opt<bool>(d, at, mut near, "SortEnabled")?,
         }
     }
 }
@@ -1249,13 +1289,14 @@ impl aws.Query for LatLonOptions {
 
 impl aws.FromXml for LatLonOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LatLonOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_field: aws.read_opt<str>(d, at, "SourceField")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            sort_enabled: aws.read_opt<bool>(d, at, "SortEnabled")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_field: aws.read_opt<str>(d, at, mut near, "SourceField")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            sort_enabled: aws.read_opt<bool>(d, at, mut near, "SortEnabled")?,
         }
     }
 }
@@ -1267,9 +1308,10 @@ pub struct Limits {
 
 impl aws.FromXml for Limits {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Limits {
-            maximum_replication_count: aws.read_need<i64>(d, at, "MaximumReplicationCount")?,
-            maximum_partition_count: aws.read_need<i64>(d, at, "MaximumPartitionCount")?,
+            maximum_replication_count: aws.read_need<i64>(d, at, mut near, "MaximumReplicationCount")?,
+            maximum_partition_count: aws.read_need<i64>(d, at, mut near, "MaximumPartitionCount")?,
         }
     }
 }
@@ -1286,8 +1328,9 @@ pub struct ListDomainNamesResponse {
 
 impl aws.FromXml for ListDomainNamesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListDomainNamesResponse {
-            domain_names: aws.read_map<str>(d, at, "DomainNames", "entry", "key", "value")?,
+            domain_names: aws.read_map<str>(d, at, mut near, "DomainNames", "entry", "key", "value")?,
         }
     }
 }
@@ -1320,12 +1363,13 @@ impl aws.Query for LiteralArrayOptions {
 
 impl aws.FromXml for LiteralArrayOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LiteralArrayOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_fields: aws.read_opt<str>(d, at, "SourceFields")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_fields: aws.read_opt<str>(d, at, mut near, "SourceFields")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
         }
     }
 }
@@ -1359,13 +1403,14 @@ impl aws.Query for LiteralOptions {
 
 impl aws.FromXml for LiteralOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LiteralOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_field: aws.read_opt<str>(d, at, "SourceField")?,
-            facet_enabled: aws.read_opt<bool>(d, at, "FacetEnabled")?,
-            search_enabled: aws.read_opt<bool>(d, at, "SearchEnabled")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            sort_enabled: aws.read_opt<bool>(d, at, "SortEnabled")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_field: aws.read_opt<str>(d, at, mut near, "SourceField")?,
+            facet_enabled: aws.read_opt<bool>(d, at, mut near, "FacetEnabled")?,
+            search_enabled: aws.read_opt<bool>(d, at, mut near, "SearchEnabled")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            sort_enabled: aws.read_opt<bool>(d, at, mut near, "SortEnabled")?,
         }
     }
 }
@@ -1412,12 +1457,13 @@ pub struct OptionStatus {
 
 impl aws.FromXml for OptionStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OptionStatus {
-            creation_date: aws.read_need<str>(d, at, "CreationDate")?,
-            update_date: aws.read_need<str>(d, at, "UpdateDate")?,
-            update_version: aws.read_opt<i64>(d, at, "UpdateVersion")?,
-            state: aws.read_need<OptionState>(d, at, "State")?,
-            pending_deletion: aws.read_opt<bool>(d, at, "PendingDeletion")?,
+            creation_date: aws.read_need<str>(d, at, mut near, "CreationDate")?,
+            update_date: aws.read_need<str>(d, at, mut near, "UpdateDate")?,
+            update_version: aws.read_opt<i64>(d, at, mut near, "UpdateVersion")?,
+            state: aws.read_need<OptionState>(d, at, mut near, "State")?,
+            pending_deletion: aws.read_opt<bool>(d, at, mut near, "PendingDeletion")?,
         }
     }
 }
@@ -1473,10 +1519,11 @@ impl aws.Query for ScalingParameters {
 
 impl aws.FromXml for ScalingParameters {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ScalingParameters {
-            desired_instance_type: aws.read_opt<PartitionInstanceType>(d, at, "DesiredInstanceType")?,
-            desired_replication_count: aws.read_opt<i64>(d, at, "DesiredReplicationCount")?,
-            desired_partition_count: aws.read_opt<i64>(d, at, "DesiredPartitionCount")?,
+            desired_instance_type: aws.read_opt<PartitionInstanceType>(d, at, mut near, "DesiredInstanceType")?,
+            desired_replication_count: aws.read_opt<i64>(d, at, mut near, "DesiredReplicationCount")?,
+            desired_partition_count: aws.read_opt<i64>(d, at, mut near, "DesiredPartitionCount")?,
         }
     }
 }
@@ -1489,9 +1536,10 @@ pub struct ScalingParametersStatus {
 
 impl aws.FromXml for ScalingParametersStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ScalingParametersStatus {
-            options: aws.read_need<ScalingParameters>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<ScalingParameters>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1503,8 +1551,9 @@ pub struct ServiceEndpoint {
 
 impl aws.FromXml for ServiceEndpoint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServiceEndpoint {
-            endpoint: aws.read_opt<str>(d, at, "Endpoint")?,
+            endpoint: aws.read_opt<str>(d, at, mut near, "Endpoint")?,
         }
     }
 }
@@ -1526,9 +1575,10 @@ impl aws.Query for Suggester {
 
 impl aws.FromXml for Suggester {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Suggester {
-            suggester_name: aws.read_need<str>(d, at, "SuggesterName")?,
-            document_suggester_options: aws.read_need<DocumentSuggesterOptions>(d, at, "DocumentSuggesterOptions")?,
+            suggester_name: aws.read_need<str>(d, at, mut near, "SuggesterName")?,
+            document_suggester_options: aws.read_need<DocumentSuggesterOptions>(d, at, mut near, "DocumentSuggesterOptions")?,
         }
     }
 }
@@ -1554,9 +1604,10 @@ pub struct SuggesterStatus {
 
 impl aws.FromXml for SuggesterStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SuggesterStatus {
-            options: aws.read_need<Suggester>(d, at, "Options")?,
-            status: aws.read_need<OptionStatus>(d, at, "Status")?,
+            options: aws.read_need<Suggester>(d, at, mut near, "Options")?,
+            status: aws.read_need<OptionStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1589,12 +1640,13 @@ impl aws.Query for TextArrayOptions {
 
 impl aws.FromXml for TextArrayOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TextArrayOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_fields: aws.read_opt<str>(d, at, "SourceFields")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            highlight_enabled: aws.read_opt<bool>(d, at, "HighlightEnabled")?,
-            analysis_scheme: aws.read_opt<str>(d, at, "AnalysisScheme")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_fields: aws.read_opt<str>(d, at, mut near, "SourceFields")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            highlight_enabled: aws.read_opt<bool>(d, at, mut near, "HighlightEnabled")?,
+            analysis_scheme: aws.read_opt<str>(d, at, mut near, "AnalysisScheme")?,
         }
     }
 }
@@ -1629,13 +1681,14 @@ impl aws.Query for TextOptions {
 
 impl aws.FromXml for TextOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TextOptions {
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            source_field: aws.read_opt<str>(d, at, "SourceField")?,
-            return_enabled: aws.read_opt<bool>(d, at, "ReturnEnabled")?,
-            sort_enabled: aws.read_opt<bool>(d, at, "SortEnabled")?,
-            highlight_enabled: aws.read_opt<bool>(d, at, "HighlightEnabled")?,
-            analysis_scheme: aws.read_opt<str>(d, at, "AnalysisScheme")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            source_field: aws.read_opt<str>(d, at, mut near, "SourceField")?,
+            return_enabled: aws.read_opt<bool>(d, at, mut near, "ReturnEnabled")?,
+            sort_enabled: aws.read_opt<bool>(d, at, mut near, "SortEnabled")?,
+            highlight_enabled: aws.read_opt<bool>(d, at, mut near, "HighlightEnabled")?,
+            analysis_scheme: aws.read_opt<str>(d, at, mut near, "AnalysisScheme")?,
         }
     }
 }
@@ -1674,8 +1727,9 @@ pub struct UpdateAvailabilityOptionsResponse {
 
 impl aws.FromXml for UpdateAvailabilityOptionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateAvailabilityOptionsResponse {
-            availability_options: aws.read_opt<AvailabilityOptionsStatus>(d, at, "AvailabilityOptions")?,
+            availability_options: aws.read_opt<AvailabilityOptionsStatus>(d, at, mut near, "AvailabilityOptions")?,
         }
     }
 }
@@ -1701,8 +1755,9 @@ pub struct UpdateDomainEndpointOptionsResponse {
 
 impl aws.FromXml for UpdateDomainEndpointOptionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateDomainEndpointOptionsResponse {
-            domain_endpoint_options: aws.read_opt<DomainEndpointOptionsStatus>(d, at, "DomainEndpointOptions")?,
+            domain_endpoint_options: aws.read_opt<DomainEndpointOptionsStatus>(d, at, mut near, "DomainEndpointOptions")?,
         }
     }
 }
@@ -1723,8 +1778,9 @@ pub struct UpdateScalingParametersResponse {
 
 impl aws.FromXml for UpdateScalingParametersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateScalingParametersResponse {
-            scaling_parameters: aws.read_need<ScalingParametersStatus>(d, at, "ScalingParameters")?,
+            scaling_parameters: aws.read_need<ScalingParametersStatus>(d, at, mut near, "ScalingParameters")?,
         }
     }
 }
@@ -1747,8 +1803,9 @@ pub struct UpdateServiceAccessPoliciesResponse {
 
 impl aws.FromXml for UpdateServiceAccessPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateServiceAccessPoliciesResponse {
-            access_policies: aws.read_need<AccessPoliciesStatus>(d, at, "AccessPolicies")?,
+            access_policies: aws.read_need<AccessPoliciesStatus>(d, at, mut near, "AccessPolicies")?,
         }
     }
 }

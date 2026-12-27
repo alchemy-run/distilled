@@ -454,7 +454,7 @@ pub fn create_entitlement_management_role_assignment_schedule_requests(req: Crea
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTITLEMENT_MANAGEMENT_ROLE_ASSIGNMENT_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -495,7 +495,7 @@ pub fn create_entitlement_management_role_assignment_schedules(req: CreateEntitl
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTITLEMENT_MANAGEMENT_ROLE_ASSIGNMENT_SCHEDULES, to, move call, move about)? {
@@ -619,7 +619,7 @@ pub fn create_entitlement_management_role_eligibility_schedule_requests(req: Cre
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTITLEMENT_MANAGEMENT_ROLE_ELIGIBILITY_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -659,7 +659,7 @@ pub fn create_entitlement_management_role_eligibility_schedules(req: CreateEntit
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTITLEMENT_MANAGEMENT_ROLE_ELIGIBILITY_SCHEDULES, to, move call, move about)? {
@@ -946,7 +946,7 @@ pub fn create_role_assignment_schedule_requests(req: CreateRoleAssignmentSchedul
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE_ASSIGNMENT_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -987,7 +987,7 @@ pub fn create_role_assignment_schedules(req: CreateRoleAssignmentSchedulesReques
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE_ASSIGNMENT_SCHEDULES, to, move call, move about)? {
@@ -1160,7 +1160,7 @@ pub fn create_role_eligibility_schedule_requests(req: CreateRoleEligibilitySched
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE_ELIGIBILITY_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -1200,7 +1200,7 @@ pub fn create_role_eligibility_schedules(req: CreateRoleEligibilitySchedulesRequ
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE_ELIGIBILITY_SCHEDULES, to, move call, move about)? {
@@ -11260,7 +11260,7 @@ pub fn update_entitlement_management_role_assignment_schedule_requests(req: Upda
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENTITLEMENT_MANAGEMENT_ROLE_ASSIGNMENT_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -11306,7 +11306,7 @@ pub fn update_entitlement_management_role_assignment_schedules(req: UpdateEntitl
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENTITLEMENT_MANAGEMENT_ROLE_ASSIGNMENT_SCHEDULES, to, move call, move about)? {
@@ -11445,7 +11445,7 @@ pub fn update_entitlement_management_role_eligibility_schedule_requests(req: Upd
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENTITLEMENT_MANAGEMENT_ROLE_ELIGIBILITY_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -11490,7 +11490,7 @@ pub fn update_entitlement_management_role_eligibility_schedules(req: UpdateEntit
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENTITLEMENT_MANAGEMENT_ROLE_ELIGIBILITY_SCHEDULES, to, move call, move about)? {
@@ -11577,7 +11577,7 @@ pub fn update_request(req: UpdateRequestRequest) -> Option<UnifiedRoleAssignment
     w.field_patch("scheduleInfo", req.schedule_info)
     w.field_patch("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_REQUEST, to, move call, move about)? {
@@ -11874,7 +11874,7 @@ pub fn update_role_assignment_schedule_requests(req: UpdateRoleAssignmentSchedul
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROLE_ASSIGNMENT_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -11920,7 +11920,7 @@ pub fn update_role_assignment_schedules(req: UpdateRoleAssignmentSchedulesReques
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROLE_ASSIGNMENT_SCHEDULES, to, move call, move about)? {
@@ -12107,7 +12107,7 @@ pub fn update_role_eligibility_schedule_requests(req: UpdateRoleEligibilitySched
     w.field_patch("targetScheduleId", req.target_schedule_id)
     w.field_patch("ticketInfo", req.ticket_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROLE_ELIGIBILITY_SCHEDULE_REQUESTS, to, move call, move about)? {
@@ -12152,7 +12152,7 @@ pub fn update_role_eligibility_schedules(req: UpdateRoleEligibilitySchedulesRequ
     w.field_patch("memberType", req.member_type)
     w.field_patch("scheduleInfo", req.schedule_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROLE_ELIGIBILITY_SCHEDULES, to, move call, move about)? {
@@ -12221,7 +12221,7 @@ pub fn update_unified_role_assignment_schedule_request_request(req: UpdateUnifie
     w.field_patch("scheduleInfo", req.schedule_info)
     w.field_patch("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_UNIFIED_ROLE_ASSIGNMENT_SCHEDULE_REQUEST_REQUEST, to, move call, move about)? {

@@ -37,7 +37,7 @@ pub fn create_mcp_server_installation(req: CreateMcpServerInstallationRequest) -
     w.field_opt("auth_type", req.auth_type)
     w.field_opt("is_enabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_SERVER_INSTALLATION, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_mcp_server_installations_proxy(req: CreateMcpServerInstallationsPr
     w.field_opt("auth_type", req.auth_type)
     w.field_opt("is_enabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_SERVER_INSTALLATIONS_PROXY, to, move call, move about)? {
@@ -406,7 +406,7 @@ pub fn mcp_server_installations_install_custom_create(req: McpServerInstallation
     w.field_opt("agent_scope", req.agent_scope)
     w.field_opt("return_path", req.return_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MCP_SERVER_INSTALLATIONS_INSTALL_CUSTOM_CREATE, to, move call, move about)? {
@@ -447,7 +447,7 @@ pub fn mcp_server_installations_install_template_create(req: McpServerInstallati
     w.field_opt("agent_scope", req.agent_scope)
     w.field_opt("return_path", req.return_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MCP_SERVER_INSTALLATIONS_INSTALL_TEMPLATE_CREATE, to, move call, move about)? {
@@ -485,7 +485,7 @@ pub fn mcp_server_installations_tools_refresh_create(req: McpServerInstallations
     w.field_opt("auth_type", req.auth_type)
     w.field_opt("is_enabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MCP_SERVER_INSTALLATIONS_TOOLS_REFRESH_CREATE, to, move call, move about)? {
@@ -556,7 +556,7 @@ pub fn update_mcp_server_installation(req: UpdateMcpServerInstallationRequest) -
     w.field_opt("auth_type", req.auth_type)
     w.field_opt("is_enabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MCP_SERVER_INSTALLATION, to, move call, move about)? {
@@ -632,7 +632,7 @@ pub fn update_mcp_server_installations_tools_partial(req: UpdateMcpServerInstall
     w.begin_object()
     w.field_opt("approval_state", req.approval_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MCP_SERVER_INSTALLATIONS_TOOLS_PARTIAL, to, move call, move about)? {

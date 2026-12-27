@@ -63,7 +63,7 @@ pub fn connect_token(req: ConnectTokenRequest) -> ConnectTokenResponse
     w.field_opt("refresh_token", req.refresh_token)
     w.field_opt("code_verifier", req.code_verifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONNECT_TOKEN, to, move call, move about)? {

@@ -47,7 +47,7 @@ pub fn amend_margin_order(req: AmendMarginOrderRequest) -> AmendMarginOrderRespo
     w.field_opt("updated_client_order_id", req.updated_client_order_id)
     w.field_opt("expiration_time", req.expiration_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AMEND_MARGIN_ORDER, to, move call, move about)? {
@@ -235,7 +235,7 @@ pub fn create_margin_fcm_position_transfer(req: CreateMarginFCMPositionTransferR
     w.field_str("price", req.price)
     w.field_str("client_transfer_id", req.client_transfer_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MARGIN_FCM_POSITION_TRANSFER, to, move call, move about)? {
@@ -310,7 +310,7 @@ pub fn create_margin_order(req: CreateMarginOrderRequest) -> CreateMarginOrderRe
     w.field_opt("order_group_id", req.order_group_id)
     w.field_opt("market_version", req.market_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MARGIN_ORDER, to, move call, move about)? {
@@ -1890,7 +1890,7 @@ pub fn transfer_intra_exchange_instance(req: TransferIntraExchangeInstanceReques
     w.field_opt("source_subaccount", req.source_subaccount)
     w.field_opt("destination_subaccount", req.destination_subaccount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_INTRA_EXCHANGE_INSTANCE, to, move call, move about)? {
@@ -1978,7 +1978,7 @@ pub fn trigger_set_cross_margin_exit(req: TriggerSetCrossMarginExitRequest) -> E
     w.field_opt("take_profit_slippage_amount", req.take_profit_slippage_amount)
     w.field_opt("take_profit_slippage_bps", req.take_profit_slippage_bps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TRIGGER_SET_CROSS_MARGIN_EXIT, to, move call, move about)? {
@@ -2023,7 +2023,7 @@ pub fn trigger_set_isolated_margin_exit(req: TriggerSetIsolatedMarginExitRequest
     w.field_opt("take_profit_slippage_amount", req.take_profit_slippage_amount)
     w.field_opt("take_profit_slippage_bps", req.take_profit_slippage_bps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TRIGGER_SET_ISOLATED_MARGIN_EXIT, to, move call, move about)? {
@@ -2172,7 +2172,7 @@ pub fn update_fcm_subtrader_risk_controls(req: UpdateFCMSubtraderRiskControlsReq
     w.field_opt("asset_class", req.asset_class)
     w.field_str("im_cap", req.im_cap)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FCM_SUBTRADER_RISK_CONTROLS, to, move call, move about)? {

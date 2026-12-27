@@ -54,7 +54,7 @@ pub fn resolve_by_workload(req: ResolveByWorkloadRequest) -> ResolveByWorkloadRe
     w.field_opt("workloadType", req.workload_type)
     w.field_opt("workloadId", req.workload_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESOLVE_BY_WORKLOAD, to, move call, move about)? {

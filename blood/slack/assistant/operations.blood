@@ -63,7 +63,7 @@ pub fn search_context(req: SearchContextRequest) -> SearchContextResponse
     w.field_opt("include_archived_channels", req.include_archived_channels)
     w.field_opt("disable_semantic_search", req.disable_semantic_search)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_CONTEXT, to, move call, move about)? {
@@ -204,7 +204,7 @@ pub fn set_suggested_prompts(req: SetSuggestedPromptsRequest) -> SetSuggestedPro
     w.field("prompts", req.prompts)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_SUGGESTED_PROMPTS, to, move call, move about)? {

@@ -64,7 +64,7 @@ pub fn associate_feed(req: AssociateFeedRequest) -> AssociateFeedResponse
     w.field("outputs", req.outputs)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_FEED, to, move call, move about)? {
@@ -122,7 +122,7 @@ pub fn create_dictionary(req: CreateDictionaryRequest) -> CreateDictionaryRespon
     w.field_opt("entries", req.entries)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DICTIONARY, to, move call, move about)? {
@@ -180,7 +180,7 @@ pub fn create_feed(req: CreateFeedRequest) -> CreateFeedResponse
     w.field("outputs", req.outputs)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FEED, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn create_function(req: CreateFunctionRequest) -> CreateFunctionResponse
     w.field_opt("eventBridgeDelivery", req.event_bridge_delivery)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FUNCTION, to, move call, move about)? {
@@ -442,7 +442,7 @@ pub fn create_schedule_action(req: CreateScheduleActionRequest) -> CreateSchedul
     w.field("startConfiguration", req.start_configuration)
     w.field("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCHEDULE_ACTION, to, move call, move about)? {
@@ -1883,7 +1883,7 @@ pub fn search_fixtures(req: SearchFixturesRequest) -> SearchFixturesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_FIXTURES, to, move call, move about)? {
@@ -2082,7 +2082,7 @@ pub fn update_dictionary(req: UpdateDictionaryRequest) -> UpdateDictionaryRespon
     w.field_opt("language", req.language)
     w.field_opt("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DICTIONARY, to, move call, move about)? {
@@ -2145,7 +2145,7 @@ pub fn update_feed(req: UpdateFeedRequest) -> UpdateFeedResponse
     w.field_opt("accessRoleArn", req.access_role_arn)
     w.field("outputs", req.outputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FEED, to, move call, move about)? {
@@ -2212,7 +2212,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResponse
     w.field_opt("description", req.description)
     w.field_opt("eventBridgeDelivery", req.event_bridge_delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FUNCTION, to, move call, move about)? {

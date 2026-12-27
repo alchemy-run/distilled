@@ -1537,7 +1537,7 @@ pub fn publish_skill(req: PublishSkillRequest) -> PublishResponse
     w.field_opt("forkOf", req.fork_of)
     w.field("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUBLISH_SKILL, to, move call, move about)? {

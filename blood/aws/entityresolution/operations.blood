@@ -53,7 +53,7 @@ pub fn add_policy_statement(req: AddPolicyStatementInput) -> AddPolicyStatementO
     w.field("principal", req.principal)
     w.field_opt("condition", req.condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_POLICY_STATEMENT, to, move call, move about)? {
@@ -160,7 +160,7 @@ pub fn create_id_mapping_workflow(req: CreateIdMappingWorkflowInput) -> CreateId
     w.field_opt("roleArn", req.role_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ID_MAPPING_WORKFLOW, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn create_id_namespace(req: CreateIdNamespaceInput) -> CreateIdNamespaceOutp
     w.field_opt("roleArn", req.role_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ID_NAMESPACE, to, move call, move about)? {
@@ -277,7 +277,7 @@ pub fn create_matching_workflow(req: CreateMatchingWorkflowInput) -> CreateMatch
     w.field_str("roleArn", req.role_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MATCHING_WORKFLOW, to, move call, move about)? {
@@ -331,7 +331,7 @@ pub fn create_schema_mapping(req: CreateSchemaMappingInput) -> CreateSchemaMappi
     w.field("mappedInputFields", req.mapped_input_fields)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCHEMA_MAPPING, to, move call, move about)? {
@@ -637,7 +637,7 @@ pub fn generate_match_id(req: GenerateMatchIdInput) -> GenerateMatchIdOutput
     w.field("records", req.records)
     w.field_opt("processingType", req.processing_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_MATCH_ID, to, move call, move about)? {
@@ -1812,7 +1812,7 @@ pub fn start_id_mapping_job(req: StartIdMappingJobInput) -> StartIdMappingJobOut
     w.field_opt("outputSourceConfig", req.output_source_config)
     w.field_opt("jobType", req.job_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ID_MAPPING_JOB, to, move call, move about)? {
@@ -2020,7 +2020,7 @@ pub fn update_id_mapping_workflow(req: UpdateIdMappingWorkflowInput) -> UpdateId
     w.field_opt("incrementalRunConfig", req.incremental_run_config)
     w.field_opt("roleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ID_MAPPING_WORKFLOW, to, move call, move about)? {
@@ -2075,7 +2075,7 @@ pub fn update_id_namespace(req: UpdateIdNamespaceInput) -> UpdateIdNamespaceOutp
     w.field_opt("idMappingWorkflowProperties", req.id_mapping_workflow_properties)
     w.field_opt("roleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ID_NAMESPACE, to, move call, move about)? {
@@ -2134,7 +2134,7 @@ pub fn update_matching_workflow(req: UpdateMatchingWorkflowInput) -> UpdateMatch
     w.field_opt("incrementalRunConfig", req.incremental_run_config)
     w.field_str("roleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MATCHING_WORKFLOW, to, move call, move about)? {
@@ -2189,7 +2189,7 @@ pub fn update_schema_mapping(req: UpdateSchemaMappingInput) -> UpdateSchemaMappi
     w.field_opt("description", req.description)
     w.field("mappedInputFields", req.mapped_input_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCHEMA_MAPPING, to, move call, move about)? {

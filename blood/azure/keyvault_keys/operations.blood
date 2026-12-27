@@ -99,7 +99,7 @@ pub fn create_key(req: CreateKeyRequest) -> KeyBundle
     w.field_opt("crv", req.crv)
     w.field_opt("release_policy", req.release_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KEY, to, move call, move about)? {
@@ -160,7 +160,7 @@ pub fn decrypt(req: DecryptRequest) -> KeyOperationResult
     w.field_opt("aad", req.aad)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DECRYPT, to, move call, move about)? {
@@ -263,7 +263,7 @@ pub fn encrypt(req: EncryptRequest) -> KeyOperationResult
     w.field_opt("aad", req.aad)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENCRYPT, to, move call, move about)? {
@@ -738,7 +738,7 @@ pub fn import_key(req: ImportKeyRequest) -> KeyBundle
     w.field_opt("tags", req.tags)
     w.field_opt("release_policy", req.release_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(IMPORT_KEY, to, move call, move about)? {
@@ -873,7 +873,7 @@ pub fn release(req: ReleaseRequest) -> KeyReleaseResult
     w.field_opt("nonce", req.nonce)
     w.field_opt("enc", req.enc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RELEASE, to, move call, move about)? {
@@ -1020,7 +1020,7 @@ pub fn secureunwrapkey(req: SecureunwrapkeyRequest) -> SecureKeyOperationResult
     w.field_str("value", req.value)
     w.field_str("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECUREUNWRAPKEY, to, move call, move about)? {
@@ -1078,7 +1078,7 @@ pub fn securewrapkey(req: SecurewrapkeyRequest) -> SecureKeyOperationResult
     w.begin_object()
     w.field("alg", req.alg)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECUREWRAPKEY, to, move call, move about)? {
@@ -1132,7 +1132,7 @@ pub fn sign(req: SignRequest) -> KeyOperationResult
     w.field("alg", req.alg)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN, to, move call, move about)? {
@@ -1191,7 +1191,7 @@ pub fn unwrap_key(req: UnwrapKeyRequest) -> KeyOperationResult
     w.field_opt("aad", req.aad)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNWRAP_KEY, to, move call, move about)? {
@@ -1247,7 +1247,7 @@ pub fn update_key(req: UpdateKeyRequest) -> KeyBundle
     w.field_opt("tags", req.tags)
     w.field_opt("release_policy", req.release_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KEY, to, move call, move about)? {
@@ -1293,7 +1293,7 @@ pub fn update_key_rotation_policy(req: UpdateKeyRotationPolicyRequest) -> KeyRot
     w.field_opt("lifetimeActions", req.lifetime_actions)
     w.field_opt("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_KEY_ROTATION_POLICY, to, move call, move about)? {
@@ -1350,7 +1350,7 @@ pub fn verify(req: VerifyRequest) -> KeyVerifyResult
     w.field_str("digest", req.digest)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERIFY, to, move call, move about)? {
@@ -1411,7 +1411,7 @@ pub fn wrap_key(req: WrapKeyRequest) -> KeyOperationResult
     w.field_opt("aad", req.aad)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WRAP_KEY, to, move call, move about)? {

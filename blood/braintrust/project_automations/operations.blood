@@ -39,7 +39,7 @@ pub fn create_project_automation(req: CreateProjectAutomationRequest) -> Project
     w.field_patch("description", req.description)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_AUTOMATION, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn put_project_automation(req: PutProjectAutomationRequest) -> ProjectAutoma
     w.field_patch("description", req.description)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_AUTOMATION, to, move call, move about)? {
@@ -286,7 +286,7 @@ pub fn update_project_automation(req: UpdateProjectAutomationRequest) -> Project
     w.field_patch("description", req.description)
     w.field_patch("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_AUTOMATION, to, move call, move about)? {

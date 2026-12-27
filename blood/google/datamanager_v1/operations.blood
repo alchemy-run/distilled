@@ -50,7 +50,7 @@ pub fn create_account_types_accounts_partner_links(req: CreateAccountTypesAccoun
     w.field_opt("name", req.name)
     w.field_opt("partnerAccount", req.partner_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_TYPES_ACCOUNTS_PARTNER_LINKS, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_account_types_accounts_user_list_direct_licenses(req: CreateAccoun
     w.field_opt("name", req.name)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_TYPES_ACCOUNTS_USER_LIST_DIRECT_LICENSES, to, move call, move about)? {
@@ -164,7 +164,7 @@ pub fn create_account_types_accounts_user_list_global_licenses(req: CreateAccoun
     w.field_opt("licenseType", req.license_type)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_TYPES_ACCOUNTS_USER_LIST_GLOBAL_LICENSES, to, move call, move about)? {
@@ -230,7 +230,7 @@ pub fn create_account_types_accounts_user_lists(req: CreateAccountTypesAccountsU
     w.field_opt("accountAccessStatus", req.account_access_status)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_TYPES_ACCOUNTS_USER_LISTS, to, move call, move about)? {
@@ -647,7 +647,7 @@ pub fn ingest_ad_events(req: IngestAdEventsRequest) -> ()
     w.field_opt("encryptionInfo", req.encryption_info)
     w.field_opt("adEvents", req.ad_events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INGEST_AD_EVENTS, to, move call, move about)? {
@@ -700,7 +700,7 @@ pub fn ingest_audience_members(req: IngestAudienceMembersRequest) -> IngestAudie
     w.field_opt("destinations", req.destinations)
     w.field_opt("termsOfService", req.terms_of_service)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INGEST_AUDIENCE_MEMBERS, to, move call, move about)? {
@@ -803,7 +803,7 @@ pub fn ingest_users(req: IngestUsersRequest) -> IngestUsersResponse
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("users", req.users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INGEST_USERS, to, move call, move about)? {
@@ -1120,7 +1120,7 @@ pub fn patch_account_types_accounts_user_list_direct_licenses(req: PatchAccountT
     w.field_opt("historicalPricings", req.historical_pricings)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNT_TYPES_ACCOUNTS_USER_LIST_DIRECT_LICENSES, to, move call, move about)? {
@@ -1177,7 +1177,7 @@ pub fn patch_account_types_accounts_user_list_global_licenses(req: PatchAccountT
     w.field_opt("userListDisplayName", req.user_list_display_name)
     w.field_opt("licenseType", req.license_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNT_TYPES_ACCOUNTS_USER_LIST_GLOBAL_LICENSES, to, move call, move about)? {
@@ -1244,7 +1244,7 @@ pub fn patch_account_types_accounts_user_lists(req: PatchAccountTypesAccountsUse
     w.field_opt("accountAccessStatus", req.account_access_status)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNT_TYPES_ACCOUNTS_USER_LISTS, to, move call, move about)? {
@@ -1293,7 +1293,7 @@ pub fn remove_all_audience_members(req: RemoveAllAudienceMembersRequest) -> Remo
     w.field_opt("destinations", req.destinations)
     w.field_opt("removeAsOfTime", req.remove_as_of_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_ALL_AUDIENCE_MEMBERS, to, move call, move about)? {
@@ -1344,7 +1344,7 @@ pub fn remove_audience_members(req: RemoveAudienceMembersRequest) -> RemoveAudie
     w.field_opt("audienceMembers", req.audience_members)
     w.field_opt("encoding", req.encoding)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_AUDIENCE_MEMBERS, to, move call, move about)? {
@@ -1395,7 +1395,7 @@ pub fn remove_users(req: RemoveUsersRequest) -> RemoveUsersResponse
     w.field_opt("userData", req.user_data)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_USERS, to, move call, move about)? {

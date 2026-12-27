@@ -189,7 +189,7 @@ pub fn create_channel_contract(req: CreateChannelContractRequest) -> CreateChann
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL_CONTRACT, to, move call, move about)? {
@@ -244,7 +244,7 @@ pub fn create_channel_handshake(req: CreateChannelHandshakeRequest) -> CreateCha
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL_HANDSHAKE, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn create_program_management_account(req: CreateProgramManagementAccountRequ
     w.field_opt("tags", req.tags)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROGRAM_MANAGEMENT_ACCOUNT, to, move call, move about)? {
@@ -359,7 +359,7 @@ pub fn create_relationship(req: CreateRelationshipRequest) -> CreateRelationship
     w.field_opt("accountScope", req.account_scope)
     w.field_opt("startDate", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RELATIONSHIP, to, move call, move about)? {
@@ -601,7 +601,7 @@ pub fn list_channel_contracts(req: ListChannelContractsRequest) -> ListChannelCo
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CHANNEL_CONTRACTS, to, move call, move about)? {
@@ -687,7 +687,7 @@ pub fn list_channel_handshakes(req: ListChannelHandshakesRequest) -> ListChannel
     w.field_opt("handshakeTypeSort", req.handshake_type_sort)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CHANNEL_HANDSHAKES, to, move call, move about)? {
@@ -773,7 +773,7 @@ pub fn list_program_management_accounts(req: ListProgramManagementAccountsReques
     w.field_opt("nextToken", req.next_token)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROGRAM_MANAGEMENT_ACCOUNTS, to, move call, move about)? {
@@ -858,7 +858,7 @@ pub fn list_relationships(req: ListRelationshipsRequest) -> ListRelationshipsRes
     w.field_opt("sort", req.sort)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RELATIONSHIPS, to, move call, move about)? {
@@ -1174,7 +1174,7 @@ pub fn update_relationship(req: UpdateRelationshipRequest) -> UpdateRelationship
     w.field_opt("displayName", req.display_name)
     w.field_opt("requestedSupportPlan", req.requested_support_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RELATIONSHIP, to, move call, move about)? {

@@ -93,7 +93,7 @@ pub fn create_audience(req: CreateAudienceRequest) -> CreateAudienceResponseBody
     w.field_opt("source_audience_id", req.source_audience_id)
     w.field_opt("source_type", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -293,7 +293,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> Audience
     w.field_opt("filters", req.filters)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUDIENCE, to, move call, move about)? {

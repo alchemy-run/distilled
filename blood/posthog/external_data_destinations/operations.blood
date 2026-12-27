@@ -42,7 +42,7 @@ pub fn create_external_data_destination(req: CreateExternalDataDestinationReques
     w.field_patch("integration", req.integration)
     w.field_opt("migration_item_id", req.migration_item_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_DATA_DESTINATION, to, move call, move about)? {
@@ -397,7 +397,7 @@ pub fn update_external_data_destination(req: UpdateExternalDataDestinationReques
     w.field_patch("integration", req.integration)
     w.field_opt("migration_item_id", req.migration_item_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_DATA_DESTINATION, to, move call, move about)? {
@@ -440,7 +440,7 @@ pub fn update_external_data_destinations_partial(req: UpdateExternalDataDestinat
     w.field_patch("integration", req.integration)
     w.field_opt("migration_item_id", req.migration_item_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_DATA_DESTINATIONS_PARTIAL, to, move call, move about)? {

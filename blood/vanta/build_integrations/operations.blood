@@ -385,7 +385,7 @@ pub fn put_api_endpoint_vulnerability_connectors(req: PutApiEndpointVulnerabilit
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_API_ENDPOINT_VULNERABILITY_CONNECTORS, to, move call, move about)? {
@@ -423,7 +423,7 @@ pub fn put_background_check_connector(req: PutBackgroundCheckConnectorRequest) -
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BACKGROUND_CHECK_CONNECTOR, to, move call, move about)? {
@@ -499,7 +499,7 @@ pub fn put_macos_user_computer(req: PutMacosUserComputerRequest) -> PutMacosUser
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_MACOS_USER_COMPUTER, to, move call, move about)? {
@@ -537,7 +537,7 @@ pub fn put_package_vulnerability_connectors(req: PutPackageVulnerabilityConnecto
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PACKAGE_VULNERABILITY_CONNECTORS, to, move call, move about)? {
@@ -611,7 +611,7 @@ pub fn put_security_task(req: PutSecurityTaskRequest) -> PutSecurityTaskResponse
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SECURITY_TASK, to, move call, move about)? {
@@ -650,7 +650,7 @@ pub fn put_static_analysis_code_vulnerability_connectors(req: PutStaticAnalysisC
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_STATIC_ANALYSIS_CODE_VULNERABILITY_CONNECTORS, to, move call, move about)? {
@@ -690,7 +690,7 @@ pub fn put_user_account(req: PutUserAccountRequest) -> PutUserAccountResponse
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_USER_ACCOUNT, to, move call, move about)? {
@@ -728,7 +728,7 @@ pub fn put_user_security_training_status(req: PutUserSecurityTrainingStatusReque
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_USER_SECURITY_TRAINING_STATUS, to, move call, move about)? {
@@ -765,7 +765,7 @@ pub fn put_vulnerable_component(req: PutVulnerableComponentRequest) -> PutVulner
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VULNERABLE_COMPONENT, to, move call, move about)? {
@@ -804,7 +804,7 @@ pub fn put_windows_user_computer(req: PutWindowsUserComputerRequest) -> PutWindo
     w.field_str("resourceId", req.resource_id)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_WINDOWS_USER_COMPUTER, to, move call, move about)? {

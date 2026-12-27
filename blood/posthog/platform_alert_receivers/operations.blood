@@ -50,7 +50,7 @@ pub fn create_platform_alert_receiver(req: CreatePlatformAlertReceiverRequest) -
     w.field_opt("incident_io_alert_source_config_id", req.incident_io_alert_source_config_id)
     w.field_opt("incident_io_secret", req.incident_io_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLATFORM_ALERT_RECEIVER, to, move call, move about)? {
@@ -171,7 +171,7 @@ pub fn update_platform_alert_receivers_partial(req: UpdatePlatformAlertReceivers
     w.field_opt("incident_io_alert_source_config_id", req.incident_io_alert_source_config_id)
     w.field_opt("incident_io_secret", req.incident_io_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLATFORM_ALERT_RECEIVERS_PARTIAL, to, move call, move about)? {

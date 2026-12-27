@@ -307,7 +307,7 @@ pub fn create_app_payment_registration(req: CreateAppPaymentRegistrationRequest)
     w.field_str("refreshUrl", req.refresh_url)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP_PAYMENT_REGISTRATION, to, move call, move about)? {
@@ -438,7 +438,7 @@ pub fn create_metric(req: CreateMetricRequest) -> CreateMetricResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_METRIC, to, move call, move about)? {
@@ -646,7 +646,7 @@ pub fn create_plan(req: CreatePlanRequest) -> CreatePlanResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PLAN, to, move call, move about)? {
@@ -1107,7 +1107,7 @@ pub fn get_app_revenue_summary(req: GetAppRevenueSummaryRequest) -> GetAppRevenu
     w.field_opt("groupBy", req.group_by)
     w.field_opt("filterBy", req.filter_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APP_REVENUE_SUMMARY, to, move call, move about)? {
@@ -1163,7 +1163,7 @@ pub fn get_app_subscription_summary(req: GetAppSubscriptionSummaryRequest) -> Ge
     w.field_opt("groupBy", req.group_by)
     w.field_opt("filterBy", req.filter_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APP_SUBSCRIPTION_SUMMARY, to, move call, move about)? {
@@ -1289,7 +1289,7 @@ pub fn get_entitlement_decision(req: GetEntitlementDecisionRequest) -> GetEntitl
     w.field_str("quantity", req.quantity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ENTITLEMENT_DECISION, to, move call, move about)? {
@@ -2706,7 +2706,7 @@ pub fn put_third_party_cost(req: PutThirdPartyCostRequest) -> PutThirdPartyCostR
     w.field_opt("effectiveTo", req.effective_to)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_THIRD_PARTY_COST, to, move call, move about)? {
@@ -2941,7 +2941,7 @@ pub fn update_app_payment_registration(req: UpdateAppPaymentRegistrationRequest)
     w.field_opt("invoiceLogo", req.invoice_logo)
     w.field_opt("taxRegistrations", req.tax_registrations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP_PAYMENT_REGISTRATION, to, move call, move about)? {
@@ -3008,7 +3008,7 @@ pub fn update_metric(req: UpdateMetricRequest) -> UpdateMetricResponse
     w.field_opt("unitName", req.unit_name)
     w.field_opt("definition", req.definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_METRIC, to, move call, move about)? {
@@ -3142,7 +3142,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> UpdatePlanResponse
     w.begin_object()
     w.field("definition", req.definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PLAN, to, move call, move about)? {

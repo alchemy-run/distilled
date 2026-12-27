@@ -828,7 +828,7 @@ pub fn upload_account_relyingparty(req: UploadAccountRelyingpartyRequest) -> Upl
     w.field_opt("hashAlgorithm", req.hash_algorithm)
     w.field_opt("delegatedProjectNumber", req.delegated_project_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_ACCOUNT_RELYINGPARTY, to, move call, move about)? {

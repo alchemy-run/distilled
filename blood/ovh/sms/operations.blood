@@ -76,7 +76,7 @@ pub fn create_sms_batch(req: CreateSmsBatchRequest) -> SmsBatch
     w.field_opt("tag", req.tag)
     w.field_opt("to", req.to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMS_BATCH, to, move call, move about)? {
@@ -107,7 +107,7 @@ pub fn create_sms_estimate(req: CreateSmsEstimateRequest) -> SmsJobEstimate
     w.field("noStopClause", req.no_stop_clause)
     w.field("senderType", req.sender_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMS_ESTIMATE, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn create_sms_job(req: CreateSmsJobRequest) -> SmsSmsSendingReport
     w.field_opt("tag", req.tag)
     w.field_opt("validityPeriod", req.validity_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMS_JOB, to, move call, move about)? {
@@ -492,7 +492,7 @@ pub fn create_sms_templates_control(req: CreateSmsTemplatesControlRequest) -> ()
     w.field_str("name", req.name)
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMS_TEMPLATES_CONTROL, to, move call, move about)? {
@@ -616,7 +616,7 @@ pub fn create_sms_user_job(req: CreateSmsUserJobRequest) -> SmsSmsSendingReport
     w.field_opt("tag", req.tag)
     w.field_opt("validityPeriod", req.validity_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMS_USER_JOB, to, move call, move about)? {
@@ -778,7 +778,7 @@ pub fn create_sms_virtual_number_job(req: CreateSmsVirtualNumberJobRequest) -> S
     w.field_opt("tag", req.tag)
     w.field_opt("validityPeriod", req.validity_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMS_VIRTUAL_NUMBER_JOB, to, move call, move about)? {
@@ -3700,7 +3700,7 @@ pub fn put_sms(req: PutSmsRequest) -> ()
     w.field_patch("stopCallBack", req.stop_call_back)
     w.field_opt("templates", req.templates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SMS, to, move call, move about)? {
@@ -3892,7 +3892,7 @@ pub fn put_sms_sender(req: PutSmsSenderRequest) -> ()
     w.field_opt("description", req.description)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SMS_SENDER, to, move call, move about)? {
@@ -4002,7 +4002,7 @@ pub fn put_sms_smpp_allowed_i_ps(req: PutSmsSmppAllowedIPsRequest) -> Vec<str>
     w.field("action", req.action)
     w.field("ips", req.ips)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SMS_SMPP_ALLOWED_I_PS, to, move call, move about)? {
@@ -4041,7 +4041,7 @@ pub fn put_sms_templates_control(req: PutSmsTemplatesControlRequest) -> ()
     w.field_opt("message", req.message)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SMS_TEMPLATES_CONTROL, to, move call, move about)? {
@@ -4082,7 +4082,7 @@ pub fn put_sms_user(req: PutSmsUserRequest) -> ()
     w.field_opt("quotaInformations", req.quota_informations)
     w.field_patch("stopCallBack", req.stop_call_back)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SMS_USER, to, move call, move about)? {
@@ -4193,7 +4193,7 @@ pub fn transfer_sms_credits(req: TransferSmsCreditsRequest) -> ()
     w.field("credits", req.credits)
     w.field_str("smsAccountTarget", req.sms_account_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_SMS_CREDITS, to, move call, move about)? {

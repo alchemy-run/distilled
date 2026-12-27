@@ -41,7 +41,7 @@ pub fn create_data_color_theme(req: CreateDataColorThemeRequest) -> DataColorThe
     w.field_opt("name", req.name)
     w.field_opt("colors", req.colors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_COLOR_THEME, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn update_data_color_theme(req: UpdateDataColorThemeRequest) -> DataColorThe
     w.field_opt("name", req.name)
     w.field_opt("colors", req.colors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATA_COLOR_THEME, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn update_data_color_themes_partial(req: UpdateDataColorThemesPartialRequest
     w.field_opt("name", req.name)
     w.field_opt("colors", req.colors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_COLOR_THEMES_PARTIAL, to, move call, move about)? {

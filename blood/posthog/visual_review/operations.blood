@@ -1353,7 +1353,7 @@ pub fn update_visual_review_repos_partial(req: UpdateVisualReviewReposPartialReq
     w.field_patch("debt_digest_enabled", req.debt_digest_enabled)
     w.field_patch("auto_quarantine_mode", req.auto_quarantine_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VISUAL_REVIEW_REPOS_PARTIAL, to, move call, move about)? {

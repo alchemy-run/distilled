@@ -61,7 +61,7 @@ pub fn create_voice(req: CreateVoiceInput) -> CreateVoiceOutput
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOICE, to, move call, move about)? {
@@ -730,7 +730,7 @@ pub fn start_speech_synthesis_task(req: StartSpeechSynthesisTaskInput) -> StartS
     w.field_opt("TextType", req.text_type)
     w.field("VoiceId", req.voice_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SPEECH_SYNTHESIS_TASK, to, move call, move about)? {
@@ -814,7 +814,7 @@ pub fn synthesize_speech(req: SynthesizeSpeechInput, f: ([u8]) -> () fails E) ->
     w.field_opt("TextType", req.text_type)
     w.field("VoiceId", req.voice_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.download(SYNTHESIZE_SPEECH, to, move call, move about, { chunk => f(chunk)? })? {

@@ -2110,7 +2110,7 @@ pub fn describe_video_record_stream(req: DescribeVideoRecordStreamRequest) -> De
     w.field_opt("Stream", req.stream)
     w.field_opt("Env", req.env)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

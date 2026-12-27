@@ -228,7 +228,7 @@ pub fn set_dns_settings(req: SetDnsSettingsRequest) -> SetDnsSettingsResponse
     w.field_opt("enableInMemoryStats", req.enable_in_memory_stats)
     w.field_opt("maxStatFileDays", req.max_stat_file_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_DNS_SETTINGS, to, move call, move about)? {

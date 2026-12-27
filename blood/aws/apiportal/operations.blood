@@ -94,7 +94,7 @@ pub fn create_managed_api(req: CreateManagedApiRequest) -> CreateManagedApiRespo
     w.field("apiSignature", req.api_signature)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MANAGED_API, to, move call, move about)? {
@@ -144,7 +144,7 @@ pub fn create_portal(req: CreatePortalRequest) -> CreatePortalResponse
     w.field_opt("rumAppMonitorName", req.rum_app_monitor_name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PORTAL, to, move call, move about)? {
@@ -238,7 +238,7 @@ pub fn create_product(req: CreateProductRequest) -> CreateProductResponse
     w.field_opt("tags", req.tags)
     w.field_opt("apiSelectionConfiguration", req.api_selection_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRODUCT, to, move call, move about)? {
@@ -291,7 +291,7 @@ pub fn create_product_api_page(req: CreateProductApiPageRequest) -> CreateProduc
     w.field_opt("tryItState", req.try_it_state)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRODUCT_API_PAGE, to, move call, move about)? {
@@ -1183,7 +1183,7 @@ pub fn list_api_inventory_items(req: ListApiInventoryItemsRequest) -> ListApiInv
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_API_INVENTORY_ITEMS, to, move call, move about)? {
@@ -1907,7 +1907,7 @@ pub fn put_discovery_configuration(req: PutDiscoveryConfigurationRequest) -> Put
     w.field_opt("features", req.features)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_DISCOVERY_CONFIGURATION, to, move call, move about)? {
@@ -1960,7 +1960,7 @@ pub fn put_organization_discovery_configuration(req: PutOrganizationDiscoveryCon
     w.field_opt("features", req.features)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ORGANIZATION_DISCOVERY_CONFIGURATION, to, move call, move about)? {
@@ -2258,7 +2258,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> UpdatePortalResponse
     w.field_opt("includedProductArns", req.included_product_arns)
     w.field_opt("logoUri", req.logo_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PORTAL, to, move call, move about)? {
@@ -2313,7 +2313,7 @@ pub fn update_portal_publish_status(req: UpdatePortalPublishStatusRequest) -> ()
     w.field("status", req.status)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PORTAL_PUBLISH_STATUS, to, move call, move about)? {
@@ -2366,7 +2366,7 @@ pub fn update_product(req: UpdateProductRequest) -> UpdateProductResponse
     w.field_opt("displayOrder", req.display_order)
     w.field_opt("apiSelectionConfiguration", req.api_selection_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PRODUCT, to, move call, move about)? {
@@ -2418,7 +2418,7 @@ pub fn update_product_api_page(req: UpdateProductApiPageRequest) -> UpdateProduc
     w.field_opt("displayContent", req.display_content)
     w.field_opt("tryItState", req.try_it_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PRODUCT_API_PAGE, to, move call, move about)? {

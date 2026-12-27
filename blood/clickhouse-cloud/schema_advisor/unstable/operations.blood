@@ -609,7 +609,7 @@ pub fn schema_advisor_update_benchmark_status(req: SchemaAdvisorUpdateBenchmarkS
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SCHEMA_ADVISOR_UPDATE_BENCHMARK_STATUS, to, move call, move about)? {
@@ -657,7 +657,7 @@ pub fn update_schema_advisor_finalization_status(req: UpdateSchemaAdvisorFinaliz
     w.field("command", req.command)
     w.field_str("expectedSql", req.expected_sql)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_ADVISOR_FINALIZATION_STATUS, to, move call, move about)? {
@@ -699,7 +699,7 @@ pub fn update_schema_advisor_plan_status(req: UpdateSchemaAdvisorPlanStatusReque
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_ADVISOR_PLAN_STATUS, to, move call, move about)? {
@@ -742,7 +742,7 @@ pub fn update_schema_advisor_promotion_status(req: UpdateSchemaAdvisorPromotionS
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_ADVISOR_PROMOTION_STATUS, to, move call, move about)? {
@@ -784,7 +784,7 @@ pub fn update_schema_advisor_recommendation_status(req: UpdateSchemaAdvisorRecom
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_ADVISOR_RECOMMENDATION_STATUS, to, move call, move about)? {

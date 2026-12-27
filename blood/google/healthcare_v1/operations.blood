@@ -103,7 +103,7 @@ pub fn analyze_entities_projects_locations_services_nlp(req: AnalyzeEntitiesProj
     w.field_opt("licensedVocabularies", req.licensed_vocabularies)
     w.field_opt("alternativeOutputFormat", req.alternative_output_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_ENTITIES_PROJECTS_LOCATIONS_SERVICES_NLP, to, move call, move about)? {
@@ -380,7 +380,7 @@ pub fn bulk_delete_projects_locations_datasets_fhir_stores(req: BulkDeleteProjec
     w.field_opt("gcsDestination", req.gcs_destination)
     w.field_opt("versionConfig", req.version_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_DELETE_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -683,7 +683,7 @@ pub fn check_data_access_projects_locations_datasets_consent_stores(req: CheckDa
     w.field_opt("dataId", req.data_id)
     w.field_opt("responseView", req.response_view)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_DATA_ACCESS_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES, to, move call, move about)? {
@@ -1170,7 +1170,7 @@ pub fn create_projects_locations_datasets_consent_stores_attribute_definitions(r
     w.field_opt("consentDefaultValues", req.consent_default_values)
     w.field_opt("dataMappingDefaultValue", req.data_mapping_default_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES_ATTRIBUTE_DEFINITIONS, to, move call, move about)? {
@@ -1286,7 +1286,7 @@ pub fn create_projects_locations_datasets_consent_stores_consents(req: CreatePro
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES_CONSENTS, to, move call, move about)? {
@@ -1398,7 +1398,7 @@ pub fn create_projects_locations_datasets_dicom_stores(req: CreateProjectsLocati
     w.field_opt("name", req.name)
     w.field_opt("notificationConfig", req.notification_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -1464,7 +1464,7 @@ pub fn create_projects_locations_datasets_fhir_stores(req: CreateProjectsLocatio
     w.field_opt("enableUpdateCreate", req.enable_update_create)
     w.field_opt("validationConfig", req.validation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -1594,7 +1594,7 @@ pub fn create_projects_locations_datasets_hl7_v2_stores(req: CreateProjectsLocat
     w.field_opt("notificationConfigs", req.notification_configs)
     w.field_opt("rejectDuplicateMessage", req.reject_duplicate_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATASETS_HL7_V2_STORES, to, move call, move about)? {
@@ -1705,7 +1705,7 @@ pub fn deidentify_projects_locations_datasets(req: DeidentifyProjectsLocationsDa
     w.field_opt("config", req.config)
     w.field_opt("destinationDataset", req.destination_dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEIDENTIFY_PROJECTS_LOCATIONS_DATASETS, to, move call, move about)? {
@@ -1764,7 +1764,7 @@ pub fn deidentify_projects_locations_datasets_dicom_stores(req: DeidentifyProjec
     w.field_opt("filterConfig", req.filter_config)
     w.field_opt("gcsConfigUri", req.gcs_config_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEIDENTIFY_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -1822,7 +1822,7 @@ pub fn deidentify_projects_locations_datasets_fhir_stores(req: DeidentifyProject
     w.field_opt("gcsConfigUri", req.gcs_config_uri)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEIDENTIFY_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -2608,7 +2608,7 @@ pub fn evaluate_user_consents_projects_locations_datasets_consent_stores(req: Ev
     w.field_opt("consentList", req.consent_list)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EVALUATE_USER_CONSENTS_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES, to, move call, move about)? {
@@ -2787,7 +2787,7 @@ pub fn export_projects_locations_datasets_dicom_stores(req: ExportProjectsLocati
     w.field_opt("gcsDestination", req.gcs_destination)
     w.field_opt("bigqueryDestination", req.bigquery_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -2850,7 +2850,7 @@ pub fn export_projects_locations_datasets_fhir_stores(req: ExportProjectsLocatio
     w.field_opt("bigqueryDestination", req.bigquery_destination)
     w.field_opt("gcsDestination", req.gcs_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -2909,7 +2909,7 @@ pub fn export_projects_locations_datasets_hl7_v2_stores(req: ExportProjectsLocat
     w.field_opt("endTime", req.end_time)
     w.field_opt("startTime", req.start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_PROJECTS_LOCATIONS_DATASETS_HL7_V2_STORES, to, move call, move about)? {
@@ -4536,7 +4536,7 @@ pub fn import_projects_locations_datasets_dicom_stores(req: ImportProjectsLocati
     w.field_opt("blobStorageSettings", req.blob_storage_settings)
     w.field_opt("gcsSource", req.gcs_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -4629,7 +4629,7 @@ pub fn import_projects_locations_datasets_fhir_stores(req: ImportProjectsLocatio
     w.field_opt("gcsSource", req.gcs_source)
     w.field_opt("contentStructure", req.content_structure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -5783,7 +5783,7 @@ pub fn patch_projects_locations_datasets_consent_stores_attribute_definitions(re
     w.field_opt("consentDefaultValues", req.consent_default_values)
     w.field_opt("dataMappingDefaultValue", req.data_mapping_default_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES_ATTRIBUTE_DEFINITIONS, to, move call, move about)? {
@@ -5845,7 +5845,7 @@ pub fn patch_projects_locations_datasets_consent_stores_consents(req: PatchProje
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES_CONSENTS, to, move call, move about)? {
@@ -5956,7 +5956,7 @@ pub fn patch_projects_locations_datasets_dicom_stores(req: PatchProjectsLocation
     w.field_opt("labels", req.labels)
     w.field_opt("notificationConfig", req.notification_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -6020,7 +6020,7 @@ pub fn patch_projects_locations_datasets_fhir_stores(req: PatchProjectsLocations
     w.field_opt("enableUpdateCreate", req.enable_update_create)
     w.field_opt("validationConfig", req.validation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -6138,7 +6138,7 @@ pub fn patch_projects_locations_datasets_hl7_v2_stores(req: PatchProjectsLocatio
     w.field_opt("notificationConfigs", req.notification_configs)
     w.field_opt("rejectDuplicateMessage", req.reject_duplicate_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATASETS_HL7_V2_STORES, to, move call, move about)? {
@@ -6713,7 +6713,7 @@ pub fn rollback_projects_locations_datasets_fhir_stores(req: RollbackProjectsLoc
     w.field_opt("force", req.force)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ROLLBACK_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -6774,7 +6774,7 @@ pub fn rollback_projects_locations_datasets_hl7_v2_stores(req: RollbackProjectsL
     w.field_opt("force", req.force)
     w.field_opt("rollbackTime", req.rollback_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ROLLBACK_PROJECTS_LOCATIONS_DATASETS_HL7_V2_STORES, to, move call, move about)? {
@@ -7312,7 +7312,7 @@ pub fn set_blob_storage_settings_projects_locations_datasets_dicom_stores(req: S
     w.field_opt("blobStorageSettings", req.blob_storage_settings)
     w.field_opt("filterConfig", req.filter_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_BLOB_STORAGE_SETTINGS_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -7363,7 +7363,7 @@ pub fn set_blob_storage_settings_projects_locations_datasets_dicom_stores_dicom_
     w.field_opt("blobStorageSettings", req.blob_storage_settings)
     w.field_opt("filterConfig", req.filter_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_BLOB_STORAGE_SETTINGS_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES_DICOM_WEB_STUDIES, to, move call, move about)? {
@@ -7415,7 +7415,7 @@ pub fn set_iam_policy_projects_locations_datasets(req: SetIamPolicyProjectsLocat
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATASETS, to, move call, move about)? {
@@ -7467,7 +7467,7 @@ pub fn set_iam_policy_projects_locations_datasets_consent_stores(req: SetIamPoli
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATASETS_CONSENT_STORES, to, move call, move about)? {
@@ -7519,7 +7519,7 @@ pub fn set_iam_policy_projects_locations_datasets_data_mapper_workspaces(req: Se
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATASETS_DATA_MAPPER_WORKSPACES, to, move call, move about)? {
@@ -7571,7 +7571,7 @@ pub fn set_iam_policy_projects_locations_datasets_dicom_stores(req: SetIamPolicy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATASETS_DICOM_STORES, to, move call, move about)? {
@@ -7623,7 +7623,7 @@ pub fn set_iam_policy_projects_locations_datasets_fhir_stores(req: SetIamPolicyP
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATASETS_FHIR_STORES, to, move call, move about)? {
@@ -7675,7 +7675,7 @@ pub fn set_iam_policy_projects_locations_datasets_hl7_v2_stores(req: SetIamPolic
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATASETS_HL7_V2_STORES, to, move call, move about)? {

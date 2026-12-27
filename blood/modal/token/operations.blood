@@ -177,7 +177,7 @@ pub fn wait_token_flow(req: WaitTokenFlowRequest) -> WaitTokenFlowResponse
     w.field_opt("tokenFlowId", req.token_flow_id)
     w.field_opt("waitSecret", req.wait_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, WaitTokenFlowResponse>(WAIT_TOKEN_FLOW, to, target, data, 689, 690, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

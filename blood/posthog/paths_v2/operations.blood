@@ -44,7 +44,7 @@ pub fn create_paths_v2_segment_to_funnel(req: CreatePathsV2SegmentToFunnelReques
     w.field("query", req.query)
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PATHS_V2_SEGMENT_TO_FUNNEL, to, move call, move about)? {

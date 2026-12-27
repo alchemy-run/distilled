@@ -222,7 +222,7 @@ pub fn create_zone(req: CreateZoneRequest) -> CreateZoneResponse
     w.field_str("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ZONE, to, move call, move about)? {
@@ -1248,7 +1248,7 @@ pub fn edit_zone(req: EditZoneRequest) -> EditZoneResponse
     w.field_opt("type", req.r#type)
     w.field_opt("vanity_name_servers", req.vanity_name_servers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ZONE, to, move call, move about)? {
@@ -2310,7 +2310,7 @@ pub fn update_custom_nameserver(req: UpdateCustomNameserverRequest) -> Option<Ve
     w.field_opt("enabled", req.enabled)
     w.field_opt("ns_set", req.ns_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_NAMESERVER, to, move call, move about)? {

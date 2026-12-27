@@ -361,7 +361,7 @@ pub fn create_channels(req: CreateChannelsRequest) -> CreateChannelsResponse
     w.field_patch("tenantId", req.tenant_id)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHANNELS, to, move call, move about)? {
@@ -564,7 +564,7 @@ pub fn create_messages(req: CreateMessagesRequest) -> CreateMessagesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGES, to, move call, move about)? {
@@ -626,7 +626,7 @@ pub fn create_replies(req: CreateRepliesRequest) -> CreateRepliesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPLIES, to, move call, move about)? {
@@ -790,7 +790,7 @@ pub fn create_workforce_integrations(req: CreateWorkforceIntegrationsRequest) ->
     w.field_patch("supportedEntities", req.supported_entities)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKFORCE_INTEGRATIONS, to, move call, move about)? {
@@ -5086,7 +5086,7 @@ pub fn replies_reply_with_quote(req: RepliesReplyWithQuoteRequest) -> Option<Cha
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLIES_REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -5125,7 +5125,7 @@ pub fn reply_with_quote(req: ReplyWithQuoteRequest) -> Option<ChatMessage>
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -5450,7 +5450,7 @@ pub fn update_channels(req: UpdateChannelsRequest) -> UpdateChannelsResponse
     w.field_patch("tenantId", req.tenant_id)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHANNELS, to, move call, move about)? {
@@ -5734,7 +5734,7 @@ pub fn update_messages(req: UpdateMessagesRequest) -> UpdateMessagesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MESSAGES, to, move call, move about)? {
@@ -5797,7 +5797,7 @@ pub fn update_replies(req: UpdateRepliesRequest) -> UpdateRepliesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLIES, to, move call, move about)? {
@@ -6072,7 +6072,7 @@ pub fn update_workforce_integrations(req: UpdateWorkforceIntegrationsRequest) ->
     w.field_patch("supportedEntities", req.supported_entities)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFORCE_INTEGRATIONS, to, move call, move about)? {

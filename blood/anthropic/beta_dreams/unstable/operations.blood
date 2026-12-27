@@ -134,7 +134,7 @@ pub fn create_dream(req: CreateDreamRequest) -> BetaDream
     w.field_patch("instructions", req.instructions)
     w.field_opt("output_behavior", req.output_behavior)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {

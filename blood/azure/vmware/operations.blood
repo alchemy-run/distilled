@@ -49,7 +49,7 @@ pub fn addons_create_or_update(req: AddonsCreateOrUpdateRequest) -> AddonsCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADDONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -171,7 +171,7 @@ pub fn check_location_trial_availability(req: CheckLocationTrialAvailabilityRequ
     w.field_opt("family", req.family)
     w.field_opt("capacity", req.capacity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_LOCATION_TRIAL_AVAILABILITY, to, move call, move about)? {
@@ -310,7 +310,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     w.field_opt("properties", req.properties)
     w.field("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -358,7 +358,7 @@ pub fn create_workload_network_dhcp(req: CreateWorkloadNetworkDhcpRequest) -> Cr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WORKLOAD_NETWORK_DHCP, to, move call, move about)? {
@@ -406,7 +406,7 @@ pub fn create_workload_network_dns_service(req: CreateWorkloadNetworkDnsServiceR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WORKLOAD_NETWORK_DNS_SERVICE, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn create_workload_network_port_mirroring(req: CreateWorkloadNetworkPortMirr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WORKLOAD_NETWORK_PORT_MIRRORING, to, move call, move about)? {
@@ -696,7 +696,7 @@ pub fn datastores_create_or_update(req: DatastoresCreateOrUpdateRequest) -> Data
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATASTORES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2870,7 +2870,7 @@ pub fn licenses_create_or_update(req: LicensesCreateOrUpdateRequest) -> Licenses
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LICENSES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5325,7 +5325,7 @@ pub fn placement_policies_create_or_update(req: PlacementPoliciesCreateOrUpdateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PLACEMENT_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5376,7 +5376,7 @@ pub fn private_clouds_create_or_update(req: PrivateCloudsCreateOrUpdateRequest) 
     w.field_opt("identity", req.identity)
     w.field_opt("zones", req.zones)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_CLOUDS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5607,7 +5607,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -5650,7 +5650,7 @@ pub fn update_host(req: UpdateHostRequest) -> UpdateHostResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HOST, to, move call, move about)? {
@@ -5701,7 +5701,7 @@ pub fn update_placement_policy(req: UpdatePlacementPolicyRequest) -> UpdatePlace
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLACEMENT_POLICY, to, move call, move about)? {
@@ -5751,7 +5751,7 @@ pub fn update_private_cloud(req: UpdatePrivateCloudRequest) -> UpdatePrivateClou
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_CLOUD, to, move call, move about)? {
@@ -5800,7 +5800,7 @@ pub fn update_workload_network_dhcp(req: UpdateWorkloadNetworkDhcpRequest) -> Up
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKLOAD_NETWORK_DHCP, to, move call, move about)? {
@@ -5849,7 +5849,7 @@ pub fn update_workload_network_dns_service(req: UpdateWorkloadNetworkDnsServiceR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKLOAD_NETWORK_DNS_SERVICE, to, move call, move about)? {
@@ -5947,7 +5947,7 @@ pub fn update_workload_network_port_mirroring(req: UpdateWorkloadNetworkPortMirr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKLOAD_NETWORK_PORT_MIRRORING, to, move call, move about)? {
@@ -6097,7 +6097,7 @@ pub fn virtual_machines_restrict_movement(req: VirtualMachinesRestrictMovementRe
     w.begin_object()
     w.field_opt("restrictMovement", req.restrict_movement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIRTUAL_MACHINES_RESTRICT_MOVEMENT, to, move call, move about)? {

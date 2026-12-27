@@ -628,7 +628,7 @@ pub fn describe_budget_actions_for_account(req: DescribeBudgetActionsForAccountR
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Metrics", req.metrics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BUDGET_ACTIONS_FOR_ACCOUNT, to, move call, move about)? {
@@ -792,7 +792,7 @@ pub fn describe_budget_notifications_for_account(req: DescribeBudgetNotification
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Metrics", req.metrics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BUDGET_NOTIFICATIONS_FOR_ACCOUNT, to, move call, move about)? {
@@ -952,7 +952,7 @@ pub fn describe_budgets(req: DescribeBudgetsRequest) -> DescribeBudgetsResponse
     w.field_opt("ShowFilterExpression", req.show_filter_expression)
     w.field_opt("Metrics", req.metrics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BUDGETS, to, move call, move about)? {
@@ -1131,7 +1131,7 @@ pub fn describe_budget_spend_for_principal(req: DescribeBudgetSpendForPrincipalR
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BUDGET_SPEND_FOR_PRINCIPAL, to, move call, move about)? {
@@ -1382,7 +1382,7 @@ pub fn execute_budget_action(req: ExecuteBudgetActionRequest) -> ExecuteBudgetAc
     w.field_str("ActionId", req.action_id)
     w.field("ExecutionType", req.execution_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXECUTE_BUDGET_ACTION, to, move call, move about)? {

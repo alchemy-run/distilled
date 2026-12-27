@@ -72,7 +72,7 @@ pub fn commit_runner_api_key_rotation(req: CommitRunnerApiKeyRotationRequest) ->
     w.begin_object()
     w.field_opt("gracePeriodSeconds", req.grace_period_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_daytona_organization_id is .Some(v) {
@@ -112,7 +112,7 @@ pub fn create_runner(req: CreateRunnerRequest) -> CreateRunnerResponse
     w.field_patch("sandboxClass", req.sandbox_class)
     w.field_patch("ipAddress", req.ip_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_daytona_organization_id is .Some(v) {

@@ -42,7 +42,7 @@ pub fn create_platform_alert_route(req: CreatePlatformAlertRouteRequest) -> Aler
     w.field_opt("event_kinds", req.event_kinds)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLATFORM_ALERT_ROUTE, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn update_platform_alert_routes_partial(req: UpdatePlatformAlertRoutesPartia
     w.field_opt("event_kinds", req.event_kinds)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLATFORM_ALERT_ROUTES_PARTIAL, to, move call, move about)? {

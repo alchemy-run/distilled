@@ -54,7 +54,7 @@ pub fn create_node_v1_runtime_class(req: CreateNodeV1RuntimeClassRequest) -> IoK
     w.field_opt("overhead", req.overhead)
     w.field_opt("scheduling", req.scheduling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NODE_V1_RUNTIME_CLASS, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn patch_node_v1_runtime_class(req: PatchNodeV1RuntimeClassRequest) -> IoK8s
     w.field_opt("overhead", req.overhead)
     w.field_opt("scheduling", req.scheduling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -469,7 +469,7 @@ pub fn replace_node_v1_runtime_class(req: ReplaceNodeV1RuntimeClassRequest) -> I
     w.field_opt("overhead", req.overhead)
     w.field_opt("scheduling", req.scheduling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NODE_V1_RUNTIME_CLASS, to, move call, move about)? {

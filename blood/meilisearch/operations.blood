@@ -345,7 +345,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> KeyView
     w.field("indexes", req.indexes)
     w.field("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_API_KEY, to, move call, move about)? {
@@ -888,7 +888,7 @@ pub fn delete_documents_by_filter(req: DeleteDocumentsByFilterRequest) -> ()
     w.begin_object()
     w.field("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_DOCUMENTS_BY_FILTER, to, move call, move about)? {
@@ -1710,7 +1710,7 @@ pub fn edit_documents_by_function(req: EditDocumentsByFunctionRequest) -> ()
     w.field_opt("context", req.context)
     w.field_str("function", req.function)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_DOCUMENTS_BY_FUNCTION, to, move call, move about)? {
@@ -2591,7 +2591,7 @@ pub fn get_logs(req: GetLogsRequest) -> str
     w.field_opt("mode", req.mode)
     w.field_opt("profileMemory", req.profile_memory)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(GET_LOGS, to, move call, move about)? {
@@ -3698,7 +3698,7 @@ pub fn mcp(req: McpRequest) -> McpResponse
     w.field_str("method", req.method)
     w.field("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MCP, to, move call, move about)? {
@@ -3818,7 +3818,7 @@ pub fn patchchat(req: PatchchatRequest) -> ()
     w.field_patch("documentTemplateMaxBytes", req.document_template_max_bytes)
     w.field_patch("searchParameters", req.search_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCHCHAT, to, move call, move about)? {
@@ -4037,7 +4037,7 @@ pub fn patch_settings(req: PatchSettingsRequest) -> ()
     w.field_patch("apiKey", req.api_key)
     w.field_patch("prompts", req.prompts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SETTINGS, to, move call, move about)? {
@@ -4173,7 +4173,7 @@ pub fn post_documents_by_query(req: PostDocumentsByQueryRequest) -> PaginationVi
     w.field_patch("sort", req.sort)
     w.field_patch("useNetwork", req.use_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_DOCUMENTS_BY_QUERY, to, move call, move about)? {
@@ -4211,7 +4211,7 @@ pub fn post_network_change(req: PostNetworkChangeRequest) -> ()
     w.field("origin", req.origin)
     w.field("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NETWORK_CHANGE, to, move call, move about)? {
@@ -4249,7 +4249,7 @@ pub fn post_render(req: PostRenderRequest) -> RenderResult
     w.field("template", req.template)
     w.field_patch("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_RENDER, to, move call, move about)? {
@@ -4302,7 +4302,7 @@ pub fn post_similar(req: PostSimilarRequest) -> PostSimilarResponse
     w.field_opt("showPerformanceDetails", req.show_performance_details)
     w.field_opt("rankingScoreThreshold", req.ranking_score_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_SIMILAR, to, move call, move about)? {

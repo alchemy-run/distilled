@@ -119,7 +119,7 @@ pub fn create_courses(req: CreateCoursesRequest) -> Course
     w.field_opt("courseState", req.course_state)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES, to, move call, move about)? {
@@ -238,7 +238,7 @@ pub fn create_courses_announcements(req: CreateCoursesAnnouncementsRequest) -> A
     w.field_opt("updateTime", req.update_time)
     w.field_opt("assigneeMode", req.assignee_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_ANNOUNCEMENTS, to, move call, move about)? {
@@ -308,7 +308,7 @@ pub fn create_courses_announcements_add_on_attachments(req: CreateCoursesAnnounc
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_ANNOUNCEMENTS_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -388,7 +388,7 @@ pub fn create_courses_course_work(req: CreateCoursesCourseWorkRequest) -> Course
     w.field_opt("submissionModificationMode", req.submission_modification_mode)
     w.field_opt("topicId", req.topic_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_COURSE_WORK, to, move call, move about)? {
@@ -458,7 +458,7 @@ pub fn create_courses_course_work_add_on_attachments(req: CreateCoursesCourseWor
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_COURSE_WORK_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -525,7 +525,7 @@ pub fn create_courses_course_work_materials(req: CreateCoursesCourseWorkMaterial
     w.field_opt("updateTime", req.update_time)
     w.field_opt("alternateLink", req.alternate_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_COURSE_WORK_MATERIALS, to, move call, move about)? {
@@ -595,7 +595,7 @@ pub fn create_courses_course_work_materials_add_on_attachments(req: CreateCourse
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_COURSE_WORK_MATERIALS_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn create_courses_course_work_rubrics(req: CreateCoursesCourseWorkRubricsReq
     w.field_opt("sourceSpreadsheetId", req.source_spreadsheet_id)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_COURSE_WORK_RUBRICS, to, move call, move about)? {
@@ -733,7 +733,7 @@ pub fn create_courses_posts_add_on_attachments(req: CreateCoursesPostsAddOnAttac
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_POSTS_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn create_courses_students(req: CreateCoursesStudentsRequest) -> Student
     w.field_opt("studentWorkFolder", req.student_work_folder)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_STUDENTS, to, move call, move about)? {
@@ -968,7 +968,7 @@ pub fn create_courses_teachers(req: CreateCoursesTeachersRequest) -> Teacher
     w.field_opt("profile", req.profile)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COURSES_TEACHERS, to, move call, move about)? {
@@ -1082,7 +1082,7 @@ pub fn create_invitations(req: CreateInvitationsRequest) -> Invitation
     w.field_opt("role", req.role)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVITATIONS, to, move call, move about)? {
@@ -1148,7 +1148,7 @@ pub fn create_registrations(req: CreateRegistrationsRequest) -> Registration
     w.field_opt("registrationId", req.registration_id)
     w.field_opt("feed", req.feed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRATIONS, to, move call, move about)? {
@@ -1218,7 +1218,7 @@ pub fn create_user_profiles_guardian_invitations(req: CreateUserProfilesGuardian
     w.field_opt("invitedEmailAddress", req.invited_email_address)
     w.field_opt("invitationId", req.invitation_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_PROFILES_GUARDIAN_INVITATIONS, to, move call, move about)? {
@@ -4716,7 +4716,7 @@ pub fn modify_assignees_courses_announcements(req: ModifyAssigneesCoursesAnnounc
     w.field_opt("assigneeMode", req.assignee_mode)
     w.field_opt("modifyIndividualStudentsOptions", req.modify_individual_students_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODIFY_ASSIGNEES_COURSES_ANNOUNCEMENTS, to, move call, move about)? {
@@ -4774,7 +4774,7 @@ pub fn modify_assignees_courses_course_work(req: ModifyAssigneesCoursesCourseWor
     w.field_opt("assigneeMode", req.assignee_mode)
     w.field_opt("modifyIndividualStudentsOptions", req.modify_individual_students_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODIFY_ASSIGNEES_COURSES_COURSE_WORK, to, move call, move about)? {
@@ -4913,7 +4913,7 @@ pub fn patch_courses(req: PatchCoursesRequest) -> Course
     w.field_opt("courseState", req.course_state)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES, to, move call, move about)? {
@@ -4980,7 +4980,7 @@ pub fn patch_courses_announcements(req: PatchCoursesAnnouncementsRequest) -> Ann
     w.field_opt("updateTime", req.update_time)
     w.field_opt("assigneeMode", req.assignee_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_ANNOUNCEMENTS, to, move call, move about)? {
@@ -5051,7 +5051,7 @@ pub fn patch_courses_announcements_add_on_attachments(req: PatchCoursesAnnouncem
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_ANNOUNCEMENTS_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -5135,7 +5135,7 @@ pub fn patch_courses_course_work(req: PatchCoursesCourseWorkRequest) -> CourseWo
     w.field_opt("submissionModificationMode", req.submission_modification_mode)
     w.field_opt("topicId", req.topic_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK, to, move call, move about)? {
@@ -5206,7 +5206,7 @@ pub fn patch_courses_course_work_add_on_attachments(req: PatchCoursesCourseWorkA
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -5275,7 +5275,7 @@ pub fn patch_courses_course_work_add_on_attachments_student_submissions(req: Pat
     w.field_opt("courseWorkSubmissionId", req.course_work_submission_id)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK_ADD_ON_ATTACHMENTS_STUDENT_SUBMISSIONS, to, move call, move about)? {
@@ -5344,7 +5344,7 @@ pub fn patch_courses_course_work_materials(req: PatchCoursesCourseWorkMaterialsR
     w.field_opt("updateTime", req.update_time)
     w.field_opt("alternateLink", req.alternate_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK_MATERIALS, to, move call, move about)? {
@@ -5415,7 +5415,7 @@ pub fn patch_courses_course_work_materials_add_on_attachments(req: PatchCoursesC
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK_MATERIALS_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -5487,7 +5487,7 @@ pub fn patch_courses_course_work_rubrics(req: PatchCoursesCourseWorkRubricsReque
     w.field_opt("sourceSpreadsheetId", req.source_spreadsheet_id)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK_RUBRICS, to, move call, move about)? {
@@ -5568,7 +5568,7 @@ pub fn patch_courses_course_work_student_submissions(req: PatchCoursesCourseWork
     w.field_opt("draftRubricGrades", req.draft_rubric_grades)
     w.field_opt("courseWorkType", req.course_work_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_COURSE_WORK_STUDENT_SUBMISSIONS, to, move call, move about)? {
@@ -5639,7 +5639,7 @@ pub fn patch_courses_posts_add_on_attachments(req: PatchCoursesPostsAddOnAttachm
     w.field_opt("studentWorkReviewUri", req.student_work_review_uri)
     w.field_opt("maxPoints", req.max_points)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_POSTS_ADD_ON_ATTACHMENTS, to, move call, move about)? {
@@ -5708,7 +5708,7 @@ pub fn patch_courses_posts_add_on_attachments_student_submissions(req: PatchCour
     w.field_opt("courseWorkSubmissionId", req.course_work_submission_id)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_COURSES_POSTS_ADD_ON_ATTACHMENTS_STUDENT_SUBMISSIONS, to, move call, move about)? {
@@ -5891,7 +5891,7 @@ pub fn patch_user_profiles_guardian_invitations(req: PatchUserProfilesGuardianIn
     w.field_opt("creationTime", req.creation_time)
     w.field_opt("invitedEmailAddress", req.invited_email_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USER_PROFILES_GUARDIAN_INVITATIONS, to, move call, move about)? {
@@ -6154,7 +6154,7 @@ pub fn update_courses(req: UpdateCoursesRequest) -> Course
     w.field_opt("courseState", req.course_state)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COURSES, to, move call, move about)? {
@@ -6289,7 +6289,7 @@ pub fn update_rubric_courses_course_work(req: UpdateRubricCoursesCourseWorkReque
     w.field_opt("sourceSpreadsheetId", req.source_spreadsheet_id)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RUBRIC_COURSES_COURSE_WORK, to, move call, move about)? {

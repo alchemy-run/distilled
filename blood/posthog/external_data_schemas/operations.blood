@@ -514,7 +514,7 @@ pub fn update_external_data_schema(req: UpdateExternalDataSchemaRequest) -> Exte
     w.field_opt("drop_history_table", req.drop_history_table)
     w.field_patch("api_version", req.api_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_DATA_SCHEMA, to, move call, move about)? {
@@ -615,7 +615,7 @@ pub fn update_external_data_schemas_partial(req: UpdateExternalDataSchemasPartia
     w.field_opt("drop_history_table", req.drop_history_table)
     w.field_patch("api_version", req.api_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_DATA_SCHEMAS_PARTIAL, to, move call, move about)? {

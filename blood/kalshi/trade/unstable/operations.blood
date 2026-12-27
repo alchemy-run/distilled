@@ -44,7 +44,7 @@ pub fn accept_rfq_batch(req: AcceptRFQBatchRequest) -> AcceptRFQBatchResponse
     w.field("min_bids", req.min_bids)
     w.field_opt("client_order_id", req.client_order_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCEPT_RFQ_BATCH, to, move call, move about)? {
@@ -132,7 +132,7 @@ pub fn create_flight_disruption_market(req: CreateFlightDisruptionMarketRequest)
     w.field_opt("delay_basis", req.delay_basis)
     w.field_opt("delay_minutes", req.delay_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLIGHT_DISRUPTION_MARKET, to, move call, move about)? {
@@ -176,7 +176,7 @@ pub fn create_order_with_exit_trigger(req: CreateOrderWithExitTriggerRequest) ->
     w.field_opt("exchange_index", req.exchange_index)
     w.field("exit_trigger", req.exit_trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORDER_WITH_EXIT_TRIGGER, to, move call, move about)? {
@@ -228,7 +228,7 @@ pub fn create_rfq_batch(req: CreateRFQBatchRequest) -> CreateRFQBatchResponse
     w.field_opt("subtrader_id", req.subtrader_id)
     w.field_opt("subaccount", req.subaccount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RFQ_BATCH, to, move call, move about)? {
@@ -684,7 +684,7 @@ pub fn trigger_set_event_contract_exit(req: TriggerSetEventContractExitRequest) 
     w.field_opt("stop_loss_price", req.stop_loss_price)
     w.field_opt("take_profit_price", req.take_profit_price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TRIGGER_SET_EVENT_CONTRACT_EXIT, to, move call, move about)? {

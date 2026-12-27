@@ -175,7 +175,7 @@ pub fn update_forum(req: UpdateForumRequest) -> Forum
     w.field_patch("who_can_comment", req.who_can_comment)
     w.field_patch("who_can_post", req.who_can_post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FORUM, to, move call, move about)? {

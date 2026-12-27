@@ -155,7 +155,7 @@ pub fn put_project_packages_ml_model_file_authorize(req: PutProjectPackagesMlMod
     w.begin_object()
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_PACKAGES_ML_MODEL_FILE_AUTHORIZE, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn put_project_packages_ml_model_file_authorize2(req: PutProjectPackagesMlMo
     w.begin_object()
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_PACKAGES_ML_MODEL_FILE_AUTHORIZE2, to, move call, move about)? {

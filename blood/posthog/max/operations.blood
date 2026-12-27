@@ -233,7 +233,7 @@ pub fn create_conversations_open(req: CreateConversationsOpenRequest) -> Sandbox
     w.field_opt("initial_permission_mode", req.initial_permission_mode)
     w.field_opt("task_id", req.task_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATIONS_OPEN, to, move call, move about)? {

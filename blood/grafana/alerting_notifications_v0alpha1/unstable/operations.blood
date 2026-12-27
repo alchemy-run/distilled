@@ -52,7 +52,7 @@ pub fn create_config(req: CreateConfigRequest) -> ConfigShape
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIG, to, move call, move about)? {
@@ -102,7 +102,7 @@ pub fn create_inhibition_rule(req: CreateInhibitionRuleRequest) -> InhibitionRul
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INHIBITION_RULE, to, move call, move about)? {
@@ -233,7 +233,7 @@ pub fn create_routing_tree(req: CreateRoutingTreeRequest) -> RoutingTree
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROUTING_TREE, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn create_template_group(req: CreateTemplateGroupRequest) -> TemplateGroup
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATE_GROUP, to, move call, move about)? {
@@ -333,7 +333,7 @@ pub fn create_time_interval(req: CreateTimeIntervalRequest) -> TimeInterval
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIME_INTERVAL, to, move call, move about)? {
@@ -1445,7 +1445,7 @@ pub fn list_config_search_v0alpha1(req: ListConfigSearchV0alpha1Request) -> Sear
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_CONFIG_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1542,7 +1542,7 @@ pub fn list_inhibition_rule_search_v0alpha1(req: ListInhibitionRuleSearchV0alpha
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INHIBITION_RULE_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1639,7 +1639,7 @@ pub fn list_receiver_search_v0alpha1(req: ListReceiverSearchV0alpha1Request) -> 
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_RECEIVER_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1736,7 +1736,7 @@ pub fn list_routing_tree_search_v0alpha1(req: ListRoutingTreeSearchV0alpha1Reque
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ROUTING_TREE_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1833,7 +1833,7 @@ pub fn list_template_group_search_v0alpha1(req: ListTemplateGroupSearchV0alpha1R
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TEMPLATE_GROUP_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1930,7 +1930,7 @@ pub fn list_time_interval_search_v0alpha1(req: ListTimeIntervalSearchV0alpha1Req
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TIME_INTERVAL_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1982,7 +1982,7 @@ pub fn replace_config(req: ReplaceConfigRequest) -> ConfigShape
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CONFIG, to, move call, move about)? {
@@ -2035,7 +2035,7 @@ pub fn replace_config_status(req: ReplaceConfigStatusRequest) -> ConfigShape
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CONFIG_STATUS, to, move call, move about)? {
@@ -2086,7 +2086,7 @@ pub fn replace_inhibition_rule(req: ReplaceInhibitionRuleRequest) -> InhibitionR
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_INHIBITION_RULE, to, move call, move about)? {
@@ -2188,7 +2188,7 @@ pub fn replace_routing_tree(req: ReplaceRoutingTreeRequest) -> RoutingTree
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ROUTING_TREE, to, move call, move about)? {
@@ -2239,7 +2239,7 @@ pub fn replace_template_group(req: ReplaceTemplateGroupRequest) -> TemplateGroup
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_TEMPLATE_GROUP, to, move call, move about)? {
@@ -2290,7 +2290,7 @@ pub fn replace_time_interval(req: ReplaceTimeIntervalRequest) -> TimeInterval
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_TIME_INTERVAL, to, move call, move about)? {
@@ -2345,7 +2345,7 @@ pub fn update_config(req: UpdateConfigRequest) -> ConfigShape
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2450,7 +2450,7 @@ pub fn update_inhibition_rule(req: UpdateInhibitionRuleRequest) -> InhibitionRul
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2568,7 +2568,7 @@ pub fn update_routing_tree(req: UpdateRoutingTreeRequest) -> RoutingTree
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2627,7 +2627,7 @@ pub fn update_template_group(req: UpdateTemplateGroupRequest) -> TemplateGroup
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2686,7 +2686,7 @@ pub fn update_time_interval(req: UpdateTimeIntervalRequest) -> TimeInterval
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }

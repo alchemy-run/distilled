@@ -55,7 +55,7 @@ pub fn create_projects_locations_nfs_shares(req: CreateProjectsLocationsNfsShare
     w.field_opt("id", req.id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_NFS_SHARES, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_projects_locations_provisioning_configs(req: CreateProjectsLocatio
     w.field_opt("instances", req.instances)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PROVISIONING_CONFIGS, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn create_projects_locations_volumes_snapshots(req: CreateProjectsLocationsV
     w.field_opt("id", req.id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VOLUMES_SNAPSHOTS, to, move call, move about)? {
@@ -1968,7 +1968,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     w.field_opt("networks", req.networks)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -2037,7 +2037,7 @@ pub fn patch_projects_locations_networks(req: PatchProjectsLocationsNetworksRequ
     w.field_opt("vrf", req.vrf)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_NETWORKS, to, move call, move about)? {
@@ -2099,7 +2099,7 @@ pub fn patch_projects_locations_nfs_shares(req: PatchProjectsLocationsNfsSharesR
     w.field_opt("state", req.state)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_NFS_SHARES, to, move call, move about)? {
@@ -2168,7 +2168,7 @@ pub fn patch_projects_locations_provisioning_configs(req: PatchProjectsLocations
     w.field_opt("statusMessage", req.status_message)
     w.field_opt("instances", req.instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PROVISIONING_CONFIGS, to, move call, move about)? {
@@ -2244,7 +2244,7 @@ pub fn patch_projects_locations_volumes(req: PatchProjectsLocationsVolumesReques
     w.field_opt("snapshotEnabled", req.snapshot_enabled)
     w.field_opt("maxSizeGib", req.max_size_gib)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VOLUMES, to, move call, move about)? {
@@ -2821,7 +2821,7 @@ pub fn submit_projects_locations_provisioning_configs(req: SubmitProjectsLocatio
     w.field_opt("email", req.email)
     w.field_opt("provisioningConfig", req.provisioning_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_PROJECTS_LOCATIONS_PROVISIONING_CONFIGS, to, move call, move about)? {

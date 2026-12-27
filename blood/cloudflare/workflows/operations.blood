@@ -82,7 +82,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_opt("location_hint", req.location_hint)
     w.field_opt("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -325,7 +325,7 @@ pub fn edit_instance_status(req: EditInstanceStatusRequest) -> EditInstanceStatu
     w.field_opt("rollback", req.rollback)
     w.field_opt("from", req.r#from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_INSTANCE_STATUS, to, move call, move about)? {
@@ -1183,7 +1183,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> UpdateWorkflowResponse
     w.field_opt("schedules", req.schedules)
     w.field_str("script_name", req.script_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW, to, move call, move about)? {

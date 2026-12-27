@@ -34,7 +34,7 @@ pub fn put_elasticsearch_indexed_namespaces_rollback(req: PutElasticsearchIndexe
     w.field("percentage", req.percentage)
     w.field("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ELASTICSEARCH_INDEXED_NAMESPACES_ROLLBACK, to, move call, move about)? {
@@ -67,7 +67,7 @@ pub fn put_elasticsearch_indexed_namespaces_rollout(req: PutElasticsearchIndexed
     w.field("percentage", req.percentage)
     w.field("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ELASTICSEARCH_INDEXED_NAMESPACES_ROLLOUT, to, move call, move about)? {

@@ -48,7 +48,7 @@ pub fn approve_folders_approval_requests(req: ApproveFoldersApprovalRequestsRequ
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("permissionRules", req.permission_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_FOLDERS_APPROVAL_REQUESTS, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn approve_organizations_approval_requests(req: ApproveOrganizationsApproval
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("permissionRules", req.permission_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_ORGANIZATIONS_APPROVAL_REQUESTS, to, move call, move about)? {
@@ -154,7 +154,7 @@ pub fn approve_projects_approval_requests(req: ApproveProjectsApprovalRequestsRe
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("permissionRules", req.permission_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_PROJECTS_APPROVAL_REQUESTS, to, move call, move about)? {
@@ -1234,7 +1234,7 @@ pub fn update_access_approval_settings_folders(req: UpdateAccessApprovalSettings
     w.field_opt("ancestorsEnrolledServices", req.ancestors_enrolled_services)
     w.field_opt("agentApprovalPolicy", req.agent_approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPROVAL_SETTINGS_FOLDERS, to, move call, move about)? {
@@ -1303,7 +1303,7 @@ pub fn update_access_approval_settings_organizations(req: UpdateAccessApprovalSe
     w.field_opt("ancestorsEnrolledServices", req.ancestors_enrolled_services)
     w.field_opt("agentApprovalPolicy", req.agent_approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPROVAL_SETTINGS_ORGANIZATIONS, to, move call, move about)? {
@@ -1372,7 +1372,7 @@ pub fn update_access_approval_settings_projects(req: UpdateAccessApprovalSetting
     w.field_opt("ancestorsEnrolledServices", req.ancestors_enrolled_services)
     w.field_opt("agentApprovalPolicy", req.agent_approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPROVAL_SETTINGS_PROJECTS, to, move call, move about)? {

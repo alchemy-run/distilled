@@ -200,7 +200,7 @@ pub fn create_external_data_sources_check_cdc_prerequisites_for_source(req: Crea
     w.field_opt("job_inputs", req.job_inputs)
     w.field_opt("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_DATA_SOURCES_CHECK_CDC_PREREQUISITES_FOR_SOURCE, to, move call, move about)? {
@@ -461,7 +461,7 @@ pub fn create_external_data_sources_reload(req: CreateExternalDataSourcesReloadR
     w.field_opt("job_inputs", req.job_inputs)
     w.field_opt("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_DATA_SOURCES_RELOAD, to, move call, move about)? {
@@ -613,7 +613,7 @@ pub fn create_external_data_sources_source_prefix(req: CreateExternalDataSources
     w.field_opt("job_inputs", req.job_inputs)
     w.field_opt("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_DATA_SOURCES_SOURCE_PREFIX, to, move call, move about)? {
@@ -704,7 +704,7 @@ pub fn external_data_sources_add_table_create(req: ExternalDataSourcesAddTableCr
     w.field_opt("file_format", req.file_format)
     w.field_opt("csv_allow_double_quotes", req.csv_allow_double_quotes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTERNAL_DATA_SOURCES_ADD_TABLE_CREATE, to, move call, move about)? {
@@ -744,7 +744,7 @@ pub fn external_data_sources_apply_migration_item_create(req: ExternalDataSource
     w.field_opt("table_overrides", req.table_overrides)
     w.field_opt("created_via", req.created_via)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTERNAL_DATA_SOURCES_APPLY_MIGRATION_ITEM_CREATE, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn external_data_sources_bulk_update_schemas_partial_update(req: ExternalDat
     w.begin_object()
     w.field("schemas", req.schemas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EXTERNAL_DATA_SOURCES_BULK_UPDATE_SCHEMAS_PARTIAL_UPDATE, to, move call, move about)? {
@@ -1047,7 +1047,7 @@ pub fn external_data_sources_enable_cdc_create(req: ExternalDataSourcesEnableCdc
     w.field_opt("cdc_lag_warning_threshold_mb", req.cdc_lag_warning_threshold_mb)
     w.field_opt("cdc_lag_critical_threshold_mb", req.cdc_lag_critical_threshold_mb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTERNAL_DATA_SOURCES_ENABLE_CDC_CREATE, to, move call, move about)? {
@@ -1103,7 +1103,7 @@ pub fn external_data_sources_refresh_schemas_create(req: ExternalDataSourcesRefr
     w.field_opt("job_inputs", req.job_inputs)
     w.field_opt("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTERNAL_DATA_SOURCES_REFRESH_SCHEMAS_CREATE, to, move call, move about)? {
@@ -1834,7 +1834,7 @@ pub fn update_external_data_source(req: UpdateExternalDataSourceRequest) -> Exte
     w.field_opt("job_inputs", req.job_inputs)
     w.field_opt("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_DATA_SOURCE, to, move call, move about)? {
@@ -1928,7 +1928,7 @@ pub fn update_external_data_sources_partial(req: UpdateExternalDataSourcesPartia
     w.field_opt("job_inputs", req.job_inputs)
     w.field_opt("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_DATA_SOURCES_PARTIAL, to, move call, move about)? {

@@ -104,7 +104,7 @@ pub fn put_application_plan_limits(req: PutApplicationPlanLimitsRequest) -> APIE
     w.field_patch("integration_executions_datadog", req.integration_executions_datadog)
     w.field_patch("max_pipelines_per_merge_train", req.max_pipelines_per_merge_train)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_APPLICATION_PLAN_LIMITS, to, move call, move about)? {

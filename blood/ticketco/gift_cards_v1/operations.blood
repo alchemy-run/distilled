@@ -48,7 +48,7 @@ pub fn create_gift_card_lock(req: CreateGiftCardLockRequest) -> GiftCardLock
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GIFT_CARD_LOCK, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn create_lock(req: CreateLockRequest) -> GiftCardLock
     w.field_str("ref_number", req.ref_number)
     w.field_patch("amount", req.amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCK, to, move call, move about)? {
@@ -336,7 +336,7 @@ pub fn update_lock(req: UpdateLockRequest) -> GiftCardLock
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOCK, to, move call, move about)? {

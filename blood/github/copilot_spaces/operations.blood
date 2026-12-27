@@ -48,7 +48,7 @@ pub fn add_collaborator_for_org(req: AddCollaboratorForOrgRequest) -> CopilotSpa
     w.field_str("actor_identifier", req.actor_identifier)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_COLLABORATOR_FOR_ORG, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn add_collaborator_for_user(req: AddCollaboratorForUserRequest) -> CopilotS
     w.field_str("actor_identifier", req.actor_identifier)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_COLLABORATOR_FOR_USER, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn create_for_org(req: CreateForOrgRequest) -> CopilotSpace
     w.field_opt("base_role", req.base_role)
     w.field_opt("resources_attributes", req.resources_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_ORG, to, move call, move about)? {
@@ -178,7 +178,7 @@ pub fn create_for_user(req: CreateForUserRequest) -> CopilotSpace
     w.field_opt("base_role", req.base_role)
     w.field_opt("resources_attributes", req.resources_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_USER, to, move call, move about)? {
@@ -932,7 +932,7 @@ pub fn update_collaborator_for_org(req: UpdateCollaboratorForOrgRequest) -> Copi
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COLLABORATOR_FOR_ORG, to, move call, move about)? {
@@ -977,7 +977,7 @@ pub fn update_collaborator_for_user(req: UpdateCollaboratorForUserRequest) -> Co
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COLLABORATOR_FOR_USER, to, move call, move about)? {
@@ -1024,7 +1024,7 @@ pub fn update_for_org(req: UpdateForOrgRequest) -> CopilotSpace
     w.field_opt("base_role", req.base_role)
     w.field_opt("resources_attributes", req.resources_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FOR_ORG, to, move call, move about)? {
@@ -1068,7 +1068,7 @@ pub fn update_for_user(req: UpdateForUserRequest) -> CopilotSpace
     w.field_opt("base_role", req.base_role)
     w.field_opt("resources_attributes", req.resources_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FOR_USER, to, move call, move about)? {

@@ -59,7 +59,7 @@ pub fn add_or_update_membership_for_user_in_org(req: AddOrUpdateMembershipForUse
     w.begin_object()
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADD_OR_UPDATE_MEMBERSHIP_FOR_USER_IN_ORG, to, move call, move about)? {
@@ -203,7 +203,7 @@ pub fn create(req: CreateRequest) -> TeamFull
     w.field_opt("parent_team_id", req.parent_team_id)
     w.field_opt("parent_team_slug", req.parent_team_slug)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE, to, move call, move about)? {
@@ -935,7 +935,7 @@ pub fn update_in_org(req: UpdateInOrgRequest) -> TeamFull
     w.field_patch("parent_team_id", req.parent_team_id)
     w.field_patch("parent_team_slug", req.parent_team_slug)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IN_ORG, to, move call, move about)? {

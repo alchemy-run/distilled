@@ -318,7 +318,7 @@ pub fn create_flag_release_plan(req: CreateFlagReleasePlanRequest) -> FlagReleas
     w.field("environments", req.environments)
     w.field_str("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLAG_RELEASE_PLAN, to, move call, move about)? {
@@ -562,7 +562,7 @@ pub fn create_metric_group(req: CreateMetricGroupRequest) -> MetricGroupRep
     w.field("tags", req.tags)
     w.field("metrics", req.metrics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRIC_GROUP, to, move call, move about)? {
@@ -5035,7 +5035,7 @@ pub fn patch_agent_graph(req: PatchAgentGraphRequest) -> AgentGraph
     w.field_opt("rootConfigKey", req.root_config_key)
     w.field_opt("edges", req.edges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_AGENT_GRAPH, to, move call, move about)? {
@@ -5581,7 +5581,7 @@ pub fn post_agent_graph(req: PostAgentGraphRequest) -> AgentGraph
     w.field_opt("rootConfigKey", req.root_config_key)
     w.field_opt("edges", req.edges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_AGENT_GRAPH, to, move call, move about)? {
@@ -5692,7 +5692,7 @@ pub fn post_sdk_key(req: PostSdkKeyRequest) -> SdkKey
     w.field_opt("expiry", req.expiry)
     w.field_opt("viewKeys", req.view_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_SDK_KEY, to, move call, move about)? {
@@ -6027,7 +6027,7 @@ pub fn stop_environment_release(req: StopEnvironmentReleaseRequest) -> Environme
     w.field("resolution", req.resolution)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STOP_ENVIRONMENT_RELEASE, to, move call, move about)? {
@@ -6381,7 +6381,7 @@ pub fn update_flag_release_plan(req: UpdateFlagReleasePlanRequest) -> FlagReleas
     w.field("environments", req.environments)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FLAG_RELEASE_PLAN, to, move call, move about)? {

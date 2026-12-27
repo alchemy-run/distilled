@@ -260,7 +260,7 @@ pub fn create_customer_client_customers(req: CreateCustomerClientCustomersReques
     w.field_opt("emailAddress", req.email_address)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER_CLIENT_CUSTOMERS, to, move call, move about)? {
@@ -924,7 +924,7 @@ pub fn mutate_customers(req: MutateCustomersRequest) -> GoogleAdsSearchads360V23
     w.field_opt("operation", req.operation)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS, to, move call, move about)? {
@@ -1043,7 +1043,7 @@ pub fn mutate_customers_ad_group_ads(req: MutateCustomersAdGroupAdsRequest) -> G
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_GROUP_ADS, to, move call, move about)? {
@@ -1099,7 +1099,7 @@ pub fn mutate_customers_ad_group_assets(req: MutateCustomersAdGroupAssetsRequest
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_GROUP_ASSETS, to, move call, move about)? {
@@ -1152,7 +1152,7 @@ pub fn mutate_customers_ad_group_asset_sets(req: MutateCustomersAdGroupAssetSets
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_GROUP_ASSET_SETS, to, move call, move about)? {
@@ -1211,7 +1211,7 @@ pub fn mutate_customers_ad_group_bid_modifiers(req: MutateCustomersAdGroupBidMod
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_GROUP_BID_MODIFIERS, to, move call, move about)? {
@@ -1272,7 +1272,7 @@ pub fn mutate_customers_ad_group_criteria(req: MutateCustomersAdGroupCriteriaReq
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_GROUP_CRITERIA, to, move call, move about)? {
@@ -1547,7 +1547,7 @@ pub fn mutate_customers_ad_groups(req: MutateCustomersAdGroupsRequest) -> Google
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_GROUPS, to, move call, move about)? {
@@ -1603,7 +1603,7 @@ pub fn mutate_customers_ad_parameters(req: MutateCustomersAdParametersRequest) -
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AD_PARAMETERS, to, move call, move about)? {
@@ -1665,7 +1665,7 @@ pub fn mutate_customers_ads(req: MutateCustomersAdsRequest) -> GoogleAdsSearchad
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ADS, to, move call, move about)? {
@@ -1717,7 +1717,7 @@ pub fn mutate_customers_asset_group_assets(req: MutateCustomersAssetGroupAssetsR
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSET_GROUP_ASSETS, to, move call, move about)? {
@@ -1769,7 +1769,7 @@ pub fn mutate_customers_asset_group_listing_group_filters(req: MutateCustomersAs
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSET_GROUP_LISTING_GROUP_FILTERS, to, move call, move about)? {
@@ -1820,7 +1820,7 @@ pub fn mutate_customers_asset_groups(req: MutateCustomersAssetGroupsRequest) -> 
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSET_GROUPS, to, move call, move about)? {
@@ -1873,7 +1873,7 @@ pub fn mutate_customers_asset_group_signals(req: MutateCustomersAssetGroupSignal
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSET_GROUP_SIGNALS, to, move call, move about)? {
@@ -1932,7 +1932,7 @@ pub fn mutate_customers_assets(req: MutateCustomersAssetsRequest) -> GoogleAdsSe
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSETS, to, move call, move about)? {
@@ -1985,7 +1985,7 @@ pub fn mutate_customers_asset_set_assets(req: MutateCustomersAssetSetAssetsReque
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSET_SET_ASSETS, to, move call, move about)? {
@@ -2038,7 +2038,7 @@ pub fn mutate_customers_asset_sets(req: MutateCustomersAssetSetsRequest) -> Goog
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_ASSET_SETS, to, move call, move about)? {
@@ -2091,7 +2091,7 @@ pub fn mutate_customers_audiences(req: MutateCustomersAudiencesRequest) -> Googl
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_AUDIENCES, to, move call, move about)? {
@@ -2143,7 +2143,7 @@ pub fn mutate_customers_batch_jobs(req: MutateCustomersBatchJobsRequest) -> Goog
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_BATCH_JOBS, to, move call, move about)? {
@@ -2196,7 +2196,7 @@ pub fn mutate_customers_bidding_data_exclusions(req: MutateCustomersBiddingDataE
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_BIDDING_DATA_EXCLUSIONS, to, move call, move about)? {
@@ -2249,7 +2249,7 @@ pub fn mutate_customers_bidding_seasonality_adjustments(req: MutateCustomersBidd
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_BIDDING_SEASONALITY_ADJUSTMENTS, to, move call, move about)? {
@@ -2364,7 +2364,7 @@ pub fn mutate_customers_campaign_assets(req: MutateCustomersCampaignAssetsReques
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_ASSETS, to, move call, move about)? {
@@ -2417,7 +2417,7 @@ pub fn mutate_customers_campaign_asset_sets(req: MutateCustomersCampaignAssetSet
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_ASSET_SETS, to, move call, move about)? {
@@ -2475,7 +2475,7 @@ pub fn mutate_customers_campaign_bid_modifiers(req: MutateCustomersCampaignBidMo
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_BID_MODIFIERS, to, move call, move about)? {
@@ -2532,7 +2532,7 @@ pub fn mutate_customers_campaign_budgets(req: MutateCustomersCampaignBudgetsRequ
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_BUDGETS, to, move call, move about)? {
@@ -2583,7 +2583,7 @@ pub fn mutate_customers_campaign_conversion_goals(req: MutateCustomersCampaignCo
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_CONVERSION_GOALS, to, move call, move about)? {
@@ -2643,7 +2643,7 @@ pub fn mutate_customers_campaign_criteria(req: MutateCustomersCampaignCriteriaRe
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_CRITERIA, to, move call, move about)? {
@@ -2751,7 +2751,7 @@ pub fn mutate_customers_campaign_drafts(req: MutateCustomersCampaignDraftsReques
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_DRAFTS, to, move call, move about)? {
@@ -2858,7 +2858,7 @@ pub fn mutate_customers_campaign_groups(req: MutateCustomersCampaignGroupsReques
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_GROUPS, to, move call, move about)? {
@@ -3032,7 +3032,7 @@ pub fn mutate_customers_campaign_shared_sets(req: MutateCustomersCampaignSharedS
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CAMPAIGN_SHARED_SETS, to, move call, move about)? {
@@ -3144,7 +3144,7 @@ pub fn mutate_customers_conversion_custom_variables(req: MutateCustomersConversi
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CONVERSION_CUSTOM_VARIABLES, to, move call, move about)? {
@@ -3196,7 +3196,7 @@ pub fn mutate_customers_conversion_goal_campaign_configs(req: MutateCustomersCon
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CONVERSION_GOAL_CAMPAIGN_CONFIGS, to, move call, move about)? {
@@ -3356,7 +3356,7 @@ pub fn mutate_customers_custom_audiences(req: MutateCustomersCustomAudiencesRequ
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOM_AUDIENCES, to, move call, move about)? {
@@ -3408,7 +3408,7 @@ pub fn mutate_customers_custom_conversion_goals(req: MutateCustomersCustomConver
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOM_CONVERSION_GOALS, to, move call, move about)? {
@@ -3463,7 +3463,7 @@ pub fn mutate_customers_customer_assets(req: MutateCustomersCustomerAssetsReques
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMER_ASSETS, to, move call, move about)? {
@@ -3516,7 +3516,7 @@ pub fn mutate_customers_customer_asset_sets(req: MutateCustomersCustomerAssetSet
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMER_ASSET_SETS, to, move call, move about)? {
@@ -3570,7 +3570,7 @@ pub fn mutate_customers_customer_client_links(req: MutateCustomersCustomerClient
     w.field_opt("operation", req.operation)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMER_CLIENT_LINKS, to, move call, move about)? {
@@ -3621,7 +3621,7 @@ pub fn mutate_customers_customer_conversion_goals(req: MutateCustomersCustomerCo
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMER_CONVERSION_GOALS, to, move call, move about)? {
@@ -3782,7 +3782,7 @@ pub fn mutate_customers_customer_manager_links(req: MutateCustomersCustomerManag
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMER_MANAGER_LINKS, to, move call, move about)? {
@@ -3837,7 +3837,7 @@ pub fn mutate_customers_customer_negative_criteria(req: MutateCustomersCustomerN
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMER_NEGATIVE_CRITERIA, to, move call, move about)? {
@@ -3944,7 +3944,7 @@ pub fn mutate_customers_custom_interests(req: MutateCustomersCustomInterestsRequ
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOM_INTERESTS, to, move call, move about)? {
@@ -3997,7 +3997,7 @@ pub fn mutate_customers_customizer_attributes(req: MutateCustomersCustomizerAttr
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_CUSTOMIZER_ATTRIBUTES, to, move call, move about)? {
@@ -4052,7 +4052,7 @@ pub fn mutate_customers_experiment_arms(req: MutateCustomersExperimentArmsReques
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_EXPERIMENT_ARMS, to, move call, move about)? {
@@ -4106,7 +4106,7 @@ pub fn mutate_customers_experiments(req: MutateCustomersExperimentsRequest) -> G
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_EXPERIMENTS, to, move call, move about)? {
@@ -4218,7 +4218,7 @@ pub fn mutate_customers_labels(req: MutateCustomersLabelsRequest) -> GoogleAdsSe
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_LABELS, to, move call, move about)? {
@@ -4272,7 +4272,7 @@ pub fn mutate_customers_remarketing_actions(req: MutateCustomersRemarketingActio
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_REMARKETING_ACTIONS, to, move call, move about)? {
@@ -4413,7 +4413,7 @@ pub fn mutate_customers_search_ads360_campaigns(req: MutateCustomersSearchAds360
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_SEARCH_ADS360_CAMPAIGNS, to, move call, move about)? {
@@ -4471,7 +4471,7 @@ pub fn mutate_customers_shared_criteria(req: MutateCustomersSharedCriteriaReques
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_SHARED_CRITERIA, to, move call, move about)? {
@@ -4530,7 +4530,7 @@ pub fn mutate_customers_shared_sets(req: MutateCustomersSharedSetsRequest) -> Go
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_SHARED_SETS, to, move call, move about)? {
@@ -4584,7 +4584,7 @@ pub fn mutate_customers_user_list_customer_types(req: MutateCustomersUserListCus
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_USER_LIST_CUSTOMER_TYPES, to, move call, move about)? {
@@ -4641,7 +4641,7 @@ pub fn mutate_customers_user_lists(req: MutateCustomersUserListsRequest) -> Goog
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_CUSTOMERS_USER_LISTS, to, move call, move about)? {
@@ -4697,7 +4697,7 @@ pub fn mutate_recommendation_subscription_customers_recommendation_subscriptions
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_RECOMMENDATION_SUBSCRIPTION_CUSTOMERS_RECOMMENDATION_SUBSCRIPTIONS, to, move call, move about)? {
@@ -4861,7 +4861,7 @@ pub fn provide_lead_feedback_customers_local_services_leads(req: ProvideLeadFeed
     w.field_opt("surveyAnswer", req.survey_answer)
     w.field_opt("surveyDissatisfied", req.survey_dissatisfied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVIDE_LEAD_FEEDBACK_CUSTOMERS_LOCAL_SERVICES_LEADS, to, move call, move about)? {
@@ -4913,7 +4913,7 @@ pub fn remove_automatically_created_assets_customers_ad_group_ads(req: RemoveAut
     w.begin_object()
     w.field_opt("assetsWithFieldType", req.assets_with_field_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_AUTOMATICALLY_CREATED_ASSETS_CUSTOMERS_AD_GROUP_ADS, to, move call, move about)? {
@@ -4966,7 +4966,7 @@ pub fn remove_campaign_automatically_created_asset_customers(req: RemoveCampaign
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_CAMPAIGN_AUTOMATICALLY_CREATED_ASSET_CUSTOMERS, to, move call, move about)? {
@@ -5343,7 +5343,7 @@ pub fn upload_call_conversions_customers(req: UploadCallConversionsCustomersRequ
     w.field_opt("conversions", req.conversions)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_CALL_CONVERSIONS_CUSTOMERS, to, move call, move about)? {

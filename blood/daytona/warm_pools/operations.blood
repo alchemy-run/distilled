@@ -39,7 +39,7 @@ pub fn create_warm_pool(req: CreateWarmPoolRequest) -> WarmPool
     w.field("pool", req.pool)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_daytona_organization_id is .Some(v) {
@@ -161,7 +161,7 @@ pub fn update_warm_pool(req: UpdateWarmPoolRequest) -> WarmPool
     w.begin_object()
     w.field("pool", req.pool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_daytona_organization_id is .Some(v) {

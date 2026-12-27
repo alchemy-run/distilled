@@ -202,7 +202,7 @@ pub fn create_benefit_application(req: CreateBenefitApplicationInput) -> CreateB
     w.field_opt("PartnerContacts", req.partner_contacts)
     w.field_opt("FileDetails", req.file_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BENEFIT_APPLICATION, to, move call, move about)? {
@@ -439,7 +439,7 @@ pub fn list_benefit_allocations(req: ListBenefitAllocationsInput) -> ListBenefit
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BENEFIT_ALLOCATIONS, to, move call, move about)? {
@@ -526,7 +526,7 @@ pub fn list_benefit_applications(req: ListBenefitApplicationsInput) -> ListBenef
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BENEFIT_APPLICATIONS, to, move call, move about)? {
@@ -609,7 +609,7 @@ pub fn list_benefits(req: ListBenefitsInput) -> ListBenefitsOutput
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BENEFITS, to, move call, move about)? {
@@ -936,7 +936,7 @@ pub fn update_benefit_application(req: UpdateBenefitApplicationInput) -> UpdateB
     w.field_opt("PartnerContacts", req.partner_contacts)
     w.field_opt("FileDetails", req.file_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BENEFIT_APPLICATION, to, move call, move about)? {

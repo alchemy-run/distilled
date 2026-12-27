@@ -243,7 +243,7 @@ pub fn post_nodes_by_node_firewall_rules(req: PostNodesByNodeFirewallRulesReques
     w.field_opt("sport", req.sport)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_FIREWALL_RULES, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn put_nodes_by_node_firewall_options(req: PutNodesByNodeFirewallOptionsRequ
         w.field("tcpflags", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_FIREWALL_OPTIONS, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn put_nodes_by_node_firewall_rules_by_pos(req: PutNodesByNodeFirewallRulesB
     w.field_opt("sport", req.sport)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_FIREWALL_RULES_BY_POS, to, move call, move about)? {

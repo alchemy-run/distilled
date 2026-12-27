@@ -197,7 +197,7 @@ pub fn open_session(req: OpenSessionRequest) -> OpenSessionResponse
     w.field_opt("agentId", req.agent_id)
     w.field_opt("sessionType", req.session_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OPEN_SESSION, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn report_session_progress(req: ReportSessionProgressRequest) -> ReportSessi
     w.begin_object()
     w.field_opt("progressEntries", req.progress_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_SESSION_PROGRESS, to, move call, move about)? {

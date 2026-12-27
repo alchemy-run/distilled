@@ -190,7 +190,7 @@ pub fn disputes_adjudicate(req: DisputesAdjudicateRequest) -> SubsequentAction
     w.begin_object()
     w.field("adjudication_outcome", req.adjudication_outcome)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISPUTES_ADJUDICATE, to, move call, move about)? {
@@ -330,7 +330,7 @@ pub fn disputes_escalate(req: DisputesEscalateRequest) -> EscalateResponse
     w.field_opt("note", req.note)
     w.field_opt("buyer_escalation_reason", req.buyer_escalation_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISPUTES_ESCALATE, to, move call, move about)? {
@@ -382,7 +382,7 @@ pub fn disputes_make_offer(req: DisputesMakeOfferRequest) -> SubsequentAction
     w.field_opt("invoice_id", req.invoice_id)
     w.field("offer_type", req.offer_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISPUTES_MAKE_OFFER, to, move call, move about)? {
@@ -557,7 +557,7 @@ pub fn disputes_require_evidence(req: DisputesRequireEvidenceRequest) -> Subsequ
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISPUTES_REQUIRE_EVIDENCE, to, move call, move about)? {

@@ -40,7 +40,7 @@ pub fn create_account_link(req: CreateAccountLinkRequest) -> AccountLink
     w.field_str("return_url", req.return_url)
     w.field("use_case", req.use_case)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_LINK, to, move call, move about)? {

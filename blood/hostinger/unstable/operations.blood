@@ -90,7 +90,7 @@ pub fn add_managed_app_firewall_rule_v1(req: AddManagedAppFirewallRuleV1Request)
     w.field("source", req.source)
     w.field_patch("source_detail", req.source_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_MANAGED_APP_FIREWALL_RULE_V1, to, move call, move about)? {
@@ -496,7 +496,7 @@ pub fn edit_managed_app_firewall_rule_v1(req: EditManagedAppFirewallRuleV1Reques
     w.field("source", req.source)
     w.field_patch("source_detail", req.source_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_MANAGED_APP_FIREWALL_RULE_V1, to, move call, move about)? {

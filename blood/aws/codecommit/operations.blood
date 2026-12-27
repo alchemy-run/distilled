@@ -182,7 +182,7 @@ pub fn batch_describe_merge_conflicts(req: BatchDescribeMergeConflictsInput) -> 
     w.field_opt("conflictResolutionStrategy", req.conflict_resolution_strategy)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DESCRIBE_MERGE_CONFLICTS, to, move call, move about)? {
@@ -563,7 +563,7 @@ pub fn create_commit(req: CreateCommitInput) -> CreateCommitOutput
     w.field_opt("deleteFiles", req.delete_files)
     w.field_opt("setFileModes", req.set_file_modes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COMMIT, to, move call, move about)? {
@@ -907,7 +907,7 @@ pub fn create_unreferenced_merge_commit(req: CreateUnreferencedMergeCommitInput)
     w.field_opt("keepEmptyFolders", req.keep_empty_folders)
     w.field_opt("conflictResolution", req.conflict_resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_UNREFERENCED_MERGE_COMMIT, to, move call, move about)? {
@@ -1345,7 +1345,7 @@ pub fn describe_merge_conflicts(req: DescribeMergeConflictsInput) -> DescribeMer
     w.field_opt("conflictResolutionStrategy", req.conflict_resolution_strategy)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MERGE_CONFLICTS, to, move call, move about)? {
@@ -1434,7 +1434,7 @@ pub fn describe_pull_request_events(req: DescribePullRequestEventsInput) -> Desc
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PULL_REQUEST_EVENTS, to, move call, move about)? {
@@ -2453,7 +2453,7 @@ pub fn get_merge_commit(req: GetMergeCommitInput) -> GetMergeCommitOutput
     w.field_opt("conflictDetailLevel", req.conflict_detail_level)
     w.field_opt("conflictResolutionStrategy", req.conflict_resolution_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MERGE_COMMIT, to, move call, move about)? {
@@ -2529,7 +2529,7 @@ pub fn get_merge_conflicts(req: GetMergeConflictsInput) -> GetMergeConflictsOutp
     w.field_opt("conflictResolutionStrategy", req.conflict_resolution_strategy)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MERGE_CONFLICTS, to, move call, move about)? {
@@ -2622,7 +2622,7 @@ pub fn get_merge_options(req: GetMergeOptionsInput) -> GetMergeOptionsOutput
     w.field_opt("conflictDetailLevel", req.conflict_detail_level)
     w.field_opt("conflictResolutionStrategy", req.conflict_resolution_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MERGE_OPTIONS, to, move call, move about)? {
@@ -3245,7 +3245,7 @@ pub fn list_pull_requests(req: ListPullRequestsInput) -> ListPullRequestsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PULL_REQUESTS, to, move call, move about)? {
@@ -3312,7 +3312,7 @@ pub fn list_repositories(req: ListRepositoriesInput) -> ListRepositoriesOutput
     w.field_opt("sortBy", req.sort_by)
     w.field_opt("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPOSITORIES, to, move call, move about)? {
@@ -3621,7 +3621,7 @@ pub fn merge_branches_by_squash(req: MergeBranchesBySquashInput) -> MergeBranche
     w.field_opt("keepEmptyFolders", req.keep_empty_folders)
     w.field_opt("conflictResolution", req.conflict_resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MERGE_BRANCHES_BY_SQUASH, to, move call, move about)? {
@@ -3742,7 +3742,7 @@ pub fn merge_branches_by_three_way(req: MergeBranchesByThreeWayInput) -> MergeBr
     w.field_opt("keepEmptyFolders", req.keep_empty_folders)
     w.field_opt("conflictResolution", req.conflict_resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MERGE_BRANCHES_BY_THREE_WAY, to, move call, move about)? {
@@ -3938,7 +3938,7 @@ pub fn merge_pull_request_by_squash(req: MergePullRequestBySquashInput) -> Merge
     w.field_opt("keepEmptyFolders", req.keep_empty_folders)
     w.field_opt("conflictResolution", req.conflict_resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MERGE_PULL_REQUEST_BY_SQUASH, to, move call, move about)? {
@@ -4058,7 +4058,7 @@ pub fn merge_pull_request_by_three_way(req: MergePullRequestByThreeWayInput) -> 
     w.field_opt("keepEmptyFolders", req.keep_empty_folders)
     w.field_opt("conflictResolution", req.conflict_resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MERGE_PULL_REQUEST_BY_THREE_WAY, to, move call, move about)? {
@@ -4146,7 +4146,7 @@ pub fn override_pull_request_approval_rules(req: OverridePullRequestApprovalRule
     w.field_str("revisionId", req.revision_id)
     w.field("overrideStatus", req.override_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(OVERRIDE_PULL_REQUEST_APPROVAL_RULES, to, move call, move about)? {
@@ -4223,7 +4223,7 @@ pub fn post_comment_for_compared_commit(req: PostCommentForComparedCommitInput) 
     w.field_str("content", req.content)
     w.field_str("clientRequestToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(POST_COMMENT_FOR_COMPARED_COMMIT, to, move call, move about)? {
@@ -4313,7 +4313,7 @@ pub fn post_comment_for_pull_request(req: PostCommentForPullRequestInput) -> Pos
     w.field_str("content", req.content)
     w.field_str("clientRequestToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(POST_COMMENT_FOR_PULL_REQUEST, to, move call, move about)? {
@@ -4515,7 +4515,7 @@ pub fn put_file(req: PutFileInput) -> PutFileOutput
     w.field_opt("name", req.name)
     w.field_opt("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_FILE, to, move call, move about)? {
@@ -4600,7 +4600,7 @@ pub fn put_repository_triggers(req: PutRepositoryTriggersInput) -> PutRepository
     w.field_str("repositoryName", req.repository_name)
     w.field("triggers", req.triggers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_REPOSITORY_TRIGGERS, to, move call, move about)? {
@@ -4733,7 +4733,7 @@ pub fn test_repository_triggers(req: TestRepositoryTriggersInput) -> TestReposit
     w.field_str("repositoryName", req.repository_name)
     w.field("triggers", req.triggers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_REPOSITORY_TRIGGERS, to, move call, move about)? {
@@ -5169,7 +5169,7 @@ pub fn update_pull_request_approval_state(req: UpdatePullRequestApprovalStateInp
     w.field_str("revisionId", req.revision_id)
     w.field("approvalState", req.approval_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PULL_REQUEST_APPROVAL_STATE, to, move call, move about)? {
@@ -5274,7 +5274,7 @@ pub fn update_pull_request_status(req: UpdatePullRequestStatusInput) -> UpdatePu
     w.field_str("pullRequestId", req.pull_request_id)
     w.field("pullRequestStatus", req.pull_request_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PULL_REQUEST_STATUS, to, move call, move about)? {

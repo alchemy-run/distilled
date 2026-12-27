@@ -735,7 +735,7 @@ pub fn search_sk_us(req: SearchSKUsRequest) -> SearchSKUsResponse
     w.field_opt("validFrom", req.valid_from)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_SK_US, to, move call, move about)? {

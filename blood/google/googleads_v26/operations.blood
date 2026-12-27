@@ -110,7 +110,7 @@ pub fn add_operations_customers_offline_user_data_jobs(req: AddOperationsCustome
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("enablePartialFailure", req.enable_partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -228,7 +228,7 @@ pub fn apply_customers_recommendations(req: ApplyCustomersRecommendationsRequest
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -344,7 +344,7 @@ pub fn book_campaigns_customers_reservations(req: BookCampaignsCustomersReservat
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -527,7 +527,7 @@ pub fn create_customer_client_customers(req: CreateCustomerClientCustomersReques
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("emailAddress", req.email_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -586,7 +586,7 @@ pub fn create_customers_account_links(req: CreateCustomersAccountLinksRequest) -
     w.begin_object()
     w.field_opt("accountLink", req.account_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -647,7 +647,7 @@ pub fn create_customers_data_links(req: CreateCustomersDataLinksRequest) -> Goog
     w.begin_object()
     w.field_opt("dataLink", req.data_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -708,7 +708,7 @@ pub fn create_customers_offline_user_data_jobs(req: CreateCustomersOfflineUserDa
     w.field_opt("enableMatchRateRangePreview", req.enable_match_rate_range_preview)
     w.field_opt("job", req.job)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -765,7 +765,7 @@ pub fn create_customers_product_link_invitations(req: CreateCustomersProductLink
     w.begin_object()
     w.field_opt("productLinkInvitation", req.product_link_invitation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -824,7 +824,7 @@ pub fn create_customers_product_links(req: CreateCustomersProductLinksRequest) -
     w.begin_object()
     w.field_opt("productLink", req.product_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1237,7 +1237,7 @@ pub fn generate_audience_composition_insights_customers(req: GenerateAudienceCom
     w.field_opt("baselineAudience", req.baseline_audience)
     w.field_opt("audience", req.audience)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1299,7 +1299,7 @@ pub fn generate_audience_definition_customers(req: GenerateAudienceDefinitionCus
     w.field_opt("insightsApplicationInfo", req.insights_application_info)
     w.field_opt("audienceDescription", req.audience_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1363,7 +1363,7 @@ pub fn generate_audience_overlap_insights_customers(req: GenerateAudienceOverlap
     w.field_opt("countryLocation", req.country_location)
     w.field_opt("insightsApplicationInfo", req.insights_application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1431,7 +1431,7 @@ pub fn generate_benchmarks_metrics_customers(req: GenerateBenchmarksMetricsCusto
     w.field_opt("supplementalData", req.supplemental_data)
     w.field_opt("dateRange", req.date_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1489,7 +1489,7 @@ pub fn generate_conversion_rates_v26(req: GenerateConversionRatesV26Request) -> 
     w.field_opt("customerId", req.customer_id)
     w.field_opt("customerReachGroup", req.customer_reach_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1555,7 +1555,7 @@ pub fn generate_creator_insights_customers(req: GenerateCreatorInsightsCustomers
     w.field_opt("countryLocations", req.country_locations)
     w.field_opt("searchChannels", req.search_channels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1632,7 +1632,7 @@ pub fn generate_customers_recommendations(req: GenerateCustomersRecommendationsR
     w.field_opt("campaignSitelinkCount", req.campaign_sitelink_count)
     w.field_opt("targetContentNetwork", req.target_content_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1695,7 +1695,7 @@ pub fn generate_images_customers_asset_generations(req: GenerateImagesCustomersA
     w.field_opt("advertisingChannelType", req.advertising_channel_type)
     w.field_opt("assetFieldTypes", req.asset_field_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1757,7 +1757,7 @@ pub fn generate_insights_finder_report_customers(req: GenerateInsightsFinderRepo
     w.field_opt("customerInsightsGroup", req.customer_insights_group)
     w.field_opt("specificAudience", req.specific_audience)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1818,7 +1818,7 @@ pub fn generate_keyword_forecast_metrics_customers(req: GenerateKeywordForecastM
     w.field_opt("campaign", req.campaign)
     w.field_opt("currencyCode", req.currency_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1883,7 +1883,7 @@ pub fn generate_keyword_historical_metrics_customers(req: GenerateKeywordHistori
     w.field_opt("language", req.language)
     w.field_opt("historicalMetricsOptions", req.historical_metrics_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -1954,7 +1954,7 @@ pub fn generate_keyword_ideas_customers(req: GenerateKeywordIdeasCustomersReques
     w.field_opt("historicalMetricsOptions", req.historical_metrics_options)
     w.field_opt("keywordSeed", req.keyword_seed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2089,7 +2089,7 @@ pub fn generate_reach_forecast_customers(req: GenerateReachForecastCustomersRequ
     w.field_opt("effectiveFrequencyLimit", req.effective_frequency_limit)
     w.field_opt("forecastMetricOptions", req.forecast_metric_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2146,7 +2146,7 @@ pub fn generate_shareable_previews_customers(req: GenerateShareablePreviewsCusto
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2209,7 +2209,7 @@ pub fn generate_suggested_targeting_insights_customers(req: GenerateSuggestedTar
     w.field_opt("insightsApplicationInfo", req.insights_application_info)
     w.field_opt("audienceDescription", req.audience_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2271,7 +2271,7 @@ pub fn generate_targeting_suggestion_metrics_customers(req: GenerateTargetingSug
     w.field_opt("customerInsightsGroup", req.customer_insights_group)
     w.field_opt("audiences", req.audiences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2335,7 +2335,7 @@ pub fn generate_text_customers_asset_generations(req: GenerateTextCustomersAsset
     w.field_opt("keywords", req.keywords)
     w.field_opt("assetFieldTypes", req.asset_field_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2400,7 +2400,7 @@ pub fn generate_trending_insights_customers(req: GenerateTrendingInsightsCustome
     w.field_opt("customerInsightsGroup", req.customer_insights_group)
     w.field_opt("searchTopics", req.search_topics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2823,7 +2823,7 @@ pub fn list_benchmarks_available_dates_v26(req: ListBenchmarksAvailableDatesV26R
     w.begin_object()
     w.field_opt("applicationInfo", req.application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2879,7 +2879,7 @@ pub fn list_benchmarks_locations_v26(req: ListBenchmarksLocationsV26Request) -> 
     w.begin_object()
     w.field_opt("applicationInfo", req.application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2935,7 +2935,7 @@ pub fn list_benchmarks_products_v26(req: ListBenchmarksProductsV26Request) -> Go
     w.begin_object()
     w.field_opt("applicationInfo", req.application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -2992,7 +2992,7 @@ pub fn list_benchmarks_sources_v26(req: ListBenchmarksSourcesV26Request) -> Goog
     w.field_opt("applicationInfo", req.application_info)
     w.field_opt("benchmarksSources", req.benchmarks_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3305,7 +3305,7 @@ pub fn list_insights_eligible_dates_audience_insights(req: ListInsightsEligibleD
     w.begin_object()
     w.field_opt("insightsApplicationInfo", req.insights_application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3361,7 +3361,7 @@ pub fn list_plannable_locations_v26(req: ListPlannableLocationsV26Request) -> Go
     w.begin_object()
     w.field_opt("reachApplicationInfo", req.reach_application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3418,7 +3418,7 @@ pub fn list_plannable_products_v26(req: ListPlannableProductsV26Request) -> Goog
     w.field_opt("plannableLocationId", req.plannable_location_id)
     w.field_opt("reachApplicationInfo", req.reach_application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3479,7 +3479,7 @@ pub fn list_plannable_user_interests_v26(req: ListPlannableUserInterestsV26Reque
     w.field_opt("nameQuery", req.name_query)
     w.field_opt("reachApplicationInfo", req.reach_application_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3540,7 +3540,7 @@ pub fn list_plannable_user_lists_v26(req: ListPlannableUserListsV26Request) -> G
     w.field_opt("customerReachGroup", req.customer_reach_group)
     w.field_opt("customerId", req.customer_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3739,7 +3739,7 @@ pub fn mutate_customers(req: MutateCustomersRequest) -> GoogleAdsGoogleadsV26Ser
     w.field_opt("operation", req.operation)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3800,7 +3800,7 @@ pub fn mutate_customers_account_budget_proposals(req: MutateCustomersAccountBudg
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3863,7 +3863,7 @@ pub fn mutate_customers_account_links(req: MutateCustomersAccountLinksRequest) -
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -3996,7 +3996,7 @@ pub fn mutate_customers_ad_group_ads(req: MutateCustomersAdGroupAdsRequest) -> G
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4059,7 +4059,7 @@ pub fn mutate_customers_ad_group_assets(req: MutateCustomersAdGroupAssetsRequest
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4119,7 +4119,7 @@ pub fn mutate_customers_ad_group_asset_sets(req: MutateCustomersAdGroupAssetSets
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4185,7 +4185,7 @@ pub fn mutate_customers_ad_group_bid_modifiers(req: MutateCustomersAdGroupBidMod
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4253,7 +4253,7 @@ pub fn mutate_customers_ad_group_criteria(req: MutateCustomersAdGroupCriteriaReq
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4563,7 +4563,7 @@ pub fn mutate_customers_ad_groups(req: MutateCustomersAdGroupsRequest) -> Google
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4626,7 +4626,7 @@ pub fn mutate_customers_ad_parameters(req: MutateCustomersAdParametersRequest) -
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4695,7 +4695,7 @@ pub fn mutate_customers_ads(req: MutateCustomersAdsRequest) -> GoogleAdsGooglead
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4754,7 +4754,7 @@ pub fn mutate_customers_asset_group_assets(req: MutateCustomersAssetGroupAssetsR
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4813,7 +4813,7 @@ pub fn mutate_customers_asset_group_listing_group_filters(req: MutateCustomersAs
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4871,7 +4871,7 @@ pub fn mutate_customers_asset_groups(req: MutateCustomersAssetGroupsRequest) -> 
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4931,7 +4931,7 @@ pub fn mutate_customers_asset_group_signals(req: MutateCustomersAssetGroupSignal
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -4997,7 +4997,7 @@ pub fn mutate_customers_assets(req: MutateCustomersAssetsRequest) -> GoogleAdsGo
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5057,7 +5057,7 @@ pub fn mutate_customers_asset_set_assets(req: MutateCustomersAssetSetAssetsReque
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5117,7 +5117,7 @@ pub fn mutate_customers_asset_sets(req: MutateCustomersAssetSetsRequest) -> Goog
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5177,7 +5177,7 @@ pub fn mutate_customers_audiences(req: MutateCustomersAudiencesRequest) -> Googl
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5236,7 +5236,7 @@ pub fn mutate_customers_batch_jobs(req: MutateCustomersBatchJobsRequest) -> Goog
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5296,7 +5296,7 @@ pub fn mutate_customers_bidding_data_exclusions(req: MutateCustomersBiddingDataE
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5356,7 +5356,7 @@ pub fn mutate_customers_bidding_seasonality_adjustments(req: MutateCustomersBidd
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5481,7 +5481,7 @@ pub fn mutate_customers_billing_setups(req: MutateCustomersBillingSetupsRequest)
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5544,7 +5544,7 @@ pub fn mutate_customers_campaign_assets(req: MutateCustomersCampaignAssetsReques
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5604,7 +5604,7 @@ pub fn mutate_customers_campaign_asset_sets(req: MutateCustomersCampaignAssetSet
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5669,7 +5669,7 @@ pub fn mutate_customers_campaign_bid_modifiers(req: MutateCustomersCampaignBidMo
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5733,7 +5733,7 @@ pub fn mutate_customers_campaign_budgets(req: MutateCustomersCampaignBudgetsRequ
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5791,7 +5791,7 @@ pub fn mutate_customers_campaign_conversion_goals(req: MutateCustomersCampaignCo
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5858,7 +5858,7 @@ pub fn mutate_customers_campaign_criteria(req: MutateCustomersCampaignCriteriaRe
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -5980,7 +5980,7 @@ pub fn mutate_customers_campaign_drafts(req: MutateCustomersCampaignDraftsReques
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6101,7 +6101,7 @@ pub fn mutate_customers_campaign_groups(req: MutateCustomersCampaignGroupsReques
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6296,7 +6296,7 @@ pub fn mutate_customers_campaign_shared_sets(req: MutateCustomersCampaignSharedS
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6422,7 +6422,7 @@ pub fn mutate_customers_conversion_custom_variables(req: MutateCustomersConversi
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6481,7 +6481,7 @@ pub fn mutate_customers_conversion_goal_campaign_configs(req: MutateCustomersCon
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6662,7 +6662,7 @@ pub fn mutate_customers_custom_audiences(req: MutateCustomersCustomAudiencesRequ
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6721,7 +6721,7 @@ pub fn mutate_customers_custom_conversion_goals(req: MutateCustomersCustomConver
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6783,7 +6783,7 @@ pub fn mutate_customers_customer_assets(req: MutateCustomersCustomerAssetsReques
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6843,7 +6843,7 @@ pub fn mutate_customers_customer_asset_sets(req: MutateCustomersCustomerAssetSet
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6906,7 +6906,7 @@ pub fn mutate_customers_customer_budget_network_settings(req: MutateCustomersCus
     w.field_opt("operation", req.operation)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -6967,7 +6967,7 @@ pub fn mutate_customers_customer_client_links(req: MutateCustomersCustomerClient
     w.field_opt("operation", req.operation)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7025,7 +7025,7 @@ pub fn mutate_customers_customer_conversion_goals(req: MutateCustomersCustomerCo
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7207,7 +7207,7 @@ pub fn mutate_customers_customer_manager_links(req: MutateCustomersCustomerManag
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7269,7 +7269,7 @@ pub fn mutate_customers_customer_negative_criteria(req: MutateCustomersCustomerN
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7389,7 +7389,7 @@ pub fn mutate_customers_customer_user_accesses(req: MutateCustomersCustomerUserA
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7448,7 +7448,7 @@ pub fn mutate_customers_customer_user_access_invitations(req: MutateCustomersCus
     w.begin_object()
     w.field_opt("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7509,7 +7509,7 @@ pub fn mutate_customers_custom_interests(req: MutateCustomersCustomInterestsRequ
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7569,7 +7569,7 @@ pub fn mutate_customers_customizer_attributes(req: MutateCustomersCustomizerAttr
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7631,7 +7631,7 @@ pub fn mutate_customers_experiment_arms(req: MutateCustomersExperimentArmsReques
     w.field_opt("operations", req.operations)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7692,7 +7692,7 @@ pub fn mutate_customers_experiments(req: MutateCustomersExperimentsRequest) -> G
     w.field_opt("operations", req.operations)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -7914,7 +7914,7 @@ pub fn mutate_customers_keyword_plan_ad_group_keywords(req: MutateCustomersKeywo
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8040,7 +8040,7 @@ pub fn mutate_customers_keyword_plan_campaign_keywords(req: MutateCustomersKeywo
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8103,7 +8103,7 @@ pub fn mutate_customers_keyword_plan_campaigns(req: MutateCustomersKeywordPlanCa
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8166,7 +8166,7 @@ pub fn mutate_customers_keyword_plans(req: MutateCustomersKeywordPlansRequest) -
     w.field_opt("operations", req.operations)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8231,7 +8231,7 @@ pub fn mutate_customers_labels(req: MutateCustomersLabelsRequest) -> GoogleAdsGo
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8292,7 +8292,7 @@ pub fn mutate_customers_remarketing_actions(req: MutateCustomersRemarketingActio
     w.field_opt("validateOnly", req.validate_only)
     w.field_opt("partialFailure", req.partial_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8357,7 +8357,7 @@ pub fn mutate_customers_shared_criteria(req: MutateCustomersSharedCriteriaReques
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("responseContentType", req.response_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8423,7 +8423,7 @@ pub fn mutate_customers_shared_sets(req: MutateCustomersSharedSetsRequest) -> Go
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8483,7 +8483,7 @@ pub fn mutate_customers_smart_campaign_settings(req: MutateCustomersSmartCampaig
     w.field_opt("responseContentType", req.response_content_type)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8544,7 +8544,7 @@ pub fn mutate_customers_user_list_customer_types(req: MutateCustomersUserListCus
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8608,7 +8608,7 @@ pub fn mutate_customers_user_lists(req: MutateCustomersUserListsRequest) -> Goog
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8671,7 +8671,7 @@ pub fn mutate_recommendation_subscription_customers_recommendation_subscriptions
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -8856,7 +8856,7 @@ pub fn provide_lead_feedback_customers_local_services_leads(req: ProvideLeadFeed
     w.field_opt("surveyAnswer", req.survey_answer)
     w.field_opt("surveyDissatisfied", req.survey_dissatisfied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -9031,7 +9031,7 @@ pub fn remove_automatically_created_assets_customers_ad_group_ads(req: RemoveAut
     w.begin_object()
     w.field_opt("assetsWithFieldType", req.assets_with_field_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -9091,7 +9091,7 @@ pub fn remove_campaign_automatically_created_asset_customers(req: RemoveCampaign
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -9384,7 +9384,7 @@ pub fn resolve_customers_multi_party_auth_review(req: ResolveCustomersMultiParty
     w.begin_object()
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -9634,7 +9634,7 @@ pub fn search_audience_insights_attributes_customers(req: SearchAudienceInsights
     w.field_opt("insightsApplicationInfo", req.insights_application_info)
     w.field_opt("knowledgeGraphEntitySearchOptions", req.knowledge_graph_entity_search_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -9823,7 +9823,7 @@ pub fn search_stream_customers_google_ads(req: SearchStreamCustomersGoogleAdsReq
     w.field_opt("query", req.query)
     w.field_opt("summaryRowSetting", req.summary_row_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -9882,7 +9882,7 @@ pub fn start_identity_verification_customers(req: StartIdentityVerificationCusto
     w.begin_object()
     w.field_opt("verificationProgram", req.verification_program)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10114,7 +10114,7 @@ pub fn suggest_keyword_themes_customers(req: SuggestKeywordThemesCustomersReques
     w.begin_object()
     w.field_opt("suggestionInfo", req.suggestion_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10172,7 +10172,7 @@ pub fn suggest_smart_campaign_ad_customers(req: SuggestSmartCampaignAdCustomersR
     w.begin_object()
     w.field_opt("suggestionInfo", req.suggestion_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10230,7 +10230,7 @@ pub fn suggest_smart_campaign_budget_options_customers(req: SuggestSmartCampaign
     w.field_opt("campaign", req.campaign)
     w.field_opt("suggestionInfo", req.suggestion_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10349,7 +10349,7 @@ pub fn update_customers_data_links(req: UpdateCustomersDataLinksRequest) -> Goog
     w.field_opt("dataLinkStatus", req.data_link_status)
     w.field_opt("resourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10407,7 +10407,7 @@ pub fn update_customers_product_link_invitations(req: UpdateCustomersProductLink
     w.field_opt("productLinkInvitationStatus", req.product_link_invitation_status)
     w.field_opt("resourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10465,7 +10465,7 @@ pub fn update_customers_you_tube_video_uploads(req: UpdateCustomersYouTubeVideoU
     w.field_opt("youTubeVideoUpload", req.you_tube_video_upload)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10526,7 +10526,7 @@ pub fn upload_call_conversions_customers(req: UploadCallConversionsCustomersRequ
     w.field_opt("partialFailure", req.partial_failure)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10707,7 +10707,7 @@ pub fn upload_media(req: UploadMediaRequest) -> GoogleAdsGoogleadsV26ServicesCre
     w.begin_object()
     w.field_opt("youTubeVideoUpload", req.you_tube_video_upload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10756,7 +10756,7 @@ pub fn upload_media_open(req: UploadMediaRequest, file: distilled.SessionFile) -
     w.begin_object()
     w.field_opt("youTubeVideoUpload", req.you_tube_video_upload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {
@@ -10841,7 +10841,7 @@ pub fn upload_user_data_customers(req: UploadUserDataCustomersRequest) -> Google
     w.field_opt("customerMatchUserListMetadata", req.customer_match_user_list_metadata)
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.login_customer_id is .Some(v) {

@@ -417,7 +417,7 @@ pub fn update_group_members(req: UpdateGroupMembersRequest) -> ListMembersRespon
     w.begin_object()
     w.field("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GROUP_MEMBERS, to, move call, move about)? {

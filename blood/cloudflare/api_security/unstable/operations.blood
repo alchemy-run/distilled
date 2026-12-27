@@ -80,7 +80,7 @@ pub fn create_vulnerability_scanner_credential_set_credentials(req: CreateVulner
     w.field_str("name", req.name)
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VULNERABILITY_SCANNER_CREDENTIAL_SET_CREDENTIALS, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_vulnerability_scanner_scan(req: CreateVulnerabilityScannerScanRequ
     w.field_opt("scan_type", req.scan_type)
     w.field_opt("target_environment_id", req.target_environment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VULNERABILITY_SCANNER_SCAN, to, move call, move about)? {
@@ -164,7 +164,7 @@ pub fn create_vulnerability_scanner_target_environment(req: CreateVulnerabilityS
     w.field_str("name", req.name)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VULNERABILITY_SCANNER_TARGET_ENVIRONMENT, to, move call, move about)? {
@@ -410,7 +410,7 @@ pub fn edit_vulnerability_scanner_credential_set_credentials(req: EditVulnerabil
     w.field_opt("name", req.name)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_VULNERABILITY_SCANNER_CREDENTIAL_SET_CREDENTIALS, to, move call, move about)? {
@@ -459,7 +459,7 @@ pub fn edit_vulnerability_scanner_target_environment(req: EditVulnerabilityScann
     w.field_opt("name", req.name)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_VULNERABILITY_SCANNER_TARGET_ENVIRONMENT, to, move call, move about)? {
@@ -1024,7 +1024,7 @@ pub fn update_vulnerability_scanner_credential_set_credentials(req: UpdateVulner
     w.field_str("name", req.name)
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VULNERABILITY_SCANNER_CREDENTIAL_SET_CREDENTIALS, to, move call, move about)? {
@@ -1072,7 +1072,7 @@ pub fn update_vulnerability_scanner_target_environment(req: UpdateVulnerabilityS
     w.field_str("name", req.name)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VULNERABILITY_SCANNER_TARGET_ENVIRONMENT, to, move call, move about)? {

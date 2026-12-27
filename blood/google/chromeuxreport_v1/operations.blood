@@ -48,7 +48,7 @@ pub fn query_history_record_records(req: QueryHistoryRecordRecordsRequest) -> Qu
     w.field_opt("metrics", req.metrics)
     w.field_opt("origin", req.origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_HISTORY_RECORD_RECORDS, to, move call, move about)? {
@@ -100,7 +100,7 @@ pub fn query_record_records(req: QueryRecordRecordsRequest) -> QueryResponse
     w.field_opt("formFactor", req.form_factor)
     w.field_opt("effectiveConnectionType", req.effective_connection_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_RECORD_RECORDS, to, move call, move about)? {

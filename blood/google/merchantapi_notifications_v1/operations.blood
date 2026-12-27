@@ -59,7 +59,7 @@ pub fn create_accounts_notificationsubscriptions(req: CreateAccountsNotification
     w.field_opt("registeredEvent", req.registered_event)
     w.field_opt("allManagedAccounts", req.all_managed_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_NOTIFICATIONSUBSCRIPTIONS, to, move call, move about)? {
@@ -258,7 +258,7 @@ pub fn patch_accounts_notificationsubscriptions(req: PatchAccountsNotificationsu
     w.field_opt("registeredEvent", req.registered_event)
     w.field_opt("allManagedAccounts", req.all_managed_accounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_NOTIFICATIONSUBSCRIPTIONS, to, move call, move about)? {

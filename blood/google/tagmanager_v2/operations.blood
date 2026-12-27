@@ -170,7 +170,7 @@ pub fn create_accounts_containers(req: CreateAccountsContainersRequest) -> Conta
     w.field_opt("name", req.name)
     w.field_opt("containerId", req.container_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS, to, move call, move about)? {
@@ -236,7 +236,7 @@ pub fn create_accounts_containers_environments(req: CreateAccountsContainersEnvi
     w.field_opt("tagManagerUrl", req.tag_manager_url)
     w.field_opt("containerVersionId", req.container_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_ENVIRONMENTS, to, move call, move about)? {
@@ -408,7 +408,7 @@ pub fn create_accounts_containers_workspaces_clients(req: CreateAccountsContaine
     w.field_opt("parameter", req.parameter)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_WORKSPACES_CLIENTS, to, move call, move about)? {
@@ -528,7 +528,7 @@ pub fn create_accounts_containers_workspaces_gtag_config(req: CreateAccountsCont
     w.field_opt("gtagConfigId", req.gtag_config_id)
     w.field_opt("path", req.path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_WORKSPACES_GTAG_CONFIG, to, move call, move about)? {
@@ -604,7 +604,7 @@ pub fn create_accounts_containers_workspaces_tags(req: CreateAccountsContainersW
     w.field_opt("firingTriggerId", req.firing_trigger_id)
     w.field_opt("setupTag", req.setup_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_WORKSPACES_TAGS, to, move call, move about)? {
@@ -728,7 +728,7 @@ pub fn create_accounts_containers_workspaces_transformations(req: CreateAccounts
     w.field_opt("notes", req.notes)
     w.field_opt("parameter", req.parameter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_WORKSPACES_TRANSFORMATIONS, to, move call, move about)? {
@@ -811,7 +811,7 @@ pub fn create_accounts_containers_workspaces_triggers(req: CreateAccountsContain
     w.field_opt("maxTimerLengthSeconds", req.max_timer_length_seconds)
     w.field_opt("accountId", req.account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_WORKSPACES_TRIGGERS, to, move call, move about)? {
@@ -942,7 +942,7 @@ pub fn create_accounts_containers_workspaces_zones(req: CreateAccountsContainers
     w.field_opt("accountId", req.account_id)
     w.field_opt("childContainer", req.child_container)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONTAINERS_WORKSPACES_ZONES, to, move call, move about)? {
@@ -998,7 +998,7 @@ pub fn create_accounts_user_permissions(req: CreateAccountsUserPermissionsReques
     w.field_opt("accountId", req.account_id)
     w.field_opt("emailAddress", req.email_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_USER_PERMISSIONS, to, move call, move about)? {
@@ -4052,7 +4052,7 @@ pub fn reauthorize_accounts_containers_environments(req: ReauthorizeAccountsCont
     w.field_opt("tagManagerUrl", req.tag_manager_url)
     w.field_opt("containerVersionId", req.container_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REAUTHORIZE_ACCOUNTS_CONTAINERS_ENVIRONMENTS, to, move call, move about)? {
@@ -4863,7 +4863,7 @@ pub fn update_accounts_containers(req: UpdateAccountsContainersRequest) -> Conta
     w.field_opt("name", req.name)
     w.field_opt("containerId", req.container_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS, to, move call, move about)? {
@@ -4929,7 +4929,7 @@ pub fn update_accounts_containers_environments(req: UpdateAccountsContainersEnvi
     w.field_opt("tagManagerUrl", req.tag_manager_url)
     w.field_opt("containerVersionId", req.container_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_ENVIRONMENTS, to, move call, move about)? {
@@ -5123,7 +5123,7 @@ pub fn update_accounts_containers_workspaces_clients(req: UpdateAccountsContaine
     w.field_opt("parameter", req.parameter)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_WORKSPACES_CLIENTS, to, move call, move about)? {
@@ -5243,7 +5243,7 @@ pub fn update_accounts_containers_workspaces_gtag_config(req: UpdateAccountsCont
     w.field_opt("tagManagerUrl", req.tag_manager_url)
     w.field_opt("gtagConfigId", req.gtag_config_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_WORKSPACES_GTAG_CONFIG, to, move call, move about)? {
@@ -5319,7 +5319,7 @@ pub fn update_accounts_containers_workspaces_tags(req: UpdateAccountsContainersW
     w.field_opt("firingTriggerId", req.firing_trigger_id)
     w.field_opt("setupTag", req.setup_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_WORKSPACES_TAGS, to, move call, move about)? {
@@ -5443,7 +5443,7 @@ pub fn update_accounts_containers_workspaces_transformations(req: UpdateAccounts
     w.field_opt("notes", req.notes)
     w.field_opt("parameter", req.parameter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_WORKSPACES_TRANSFORMATIONS, to, move call, move about)? {
@@ -5526,7 +5526,7 @@ pub fn update_accounts_containers_workspaces_triggers(req: UpdateAccountsContain
     w.field_opt("maxTimerLengthSeconds", req.max_timer_length_seconds)
     w.field_opt("accountId", req.account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_WORKSPACES_TRIGGERS, to, move call, move about)? {
@@ -5657,7 +5657,7 @@ pub fn update_accounts_containers_workspaces_zones(req: UpdateAccountsContainers
     w.field_opt("accountId", req.account_id)
     w.field_opt("childContainer", req.child_container)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CONTAINERS_WORKSPACES_ZONES, to, move call, move about)? {
@@ -5711,7 +5711,7 @@ pub fn update_accounts_user_permissions(req: UpdateAccountsUserPermissionsReques
     w.field_opt("accountId", req.account_id)
     w.field_opt("emailAddress", req.email_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_USER_PERMISSIONS, to, move call, move about)? {

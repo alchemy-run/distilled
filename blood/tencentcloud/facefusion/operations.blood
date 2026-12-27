@@ -122,7 +122,7 @@ pub fn fuse_face_ultra(req: FuseFaceUltraRequest) -> FuseFaceUltraResponse
     w.field_opt("LogoParam", req.logo_param)
     w.field_opt("SwapModelType", req.swap_model_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

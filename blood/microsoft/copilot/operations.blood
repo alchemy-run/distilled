@@ -45,7 +45,7 @@ pub fn create_agent_registrations(req: CreateAgentRegistrationsRequest) -> Creat
     w.field_opt("sourceCreatedDateTime", req.source_created_date_time)
     w.field_opt("sourceLastModifiedDateTime", req.source_last_modified_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_REGISTRATIONS, to, move call, move about)? {
@@ -1921,7 +1921,7 @@ pub fn update_agent_registrations(req: UpdateAgentRegistrationsRequest) -> Updat
     w.field_opt("sourceCreatedDateTime", req.source_created_date_time)
     w.field_opt("sourceLastModifiedDateTime", req.source_last_modified_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AGENT_REGISTRATIONS, to, move call, move about)? {

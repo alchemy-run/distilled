@@ -42,7 +42,7 @@ pub fn attached_networks_create_or_update(req: AttachedNetworksCreateOrUpdateReq
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ATTACHED_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn catalogs_create_or_update(req: CatalogsCreateOrUpdateRequest) -> Catalogs
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CATALOGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -791,7 +791,7 @@ pub fn dev_box_definitions_create_or_update(req: DevBoxDefinitionsCreateOrUpdate
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEV_BOX_DEFINITIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -833,7 +833,7 @@ pub fn dev_centers_create_or_update(req: DevCentersCreateOrUpdateRequest) -> Dev
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEV_CENTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4751,7 +4751,7 @@ pub fn network_connections_create_or_update(req: NetworkConnectionsCreateOrUpdat
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NETWORK_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4799,7 +4799,7 @@ pub fn patch_project_catalog(req: PatchProjectCatalogRequest) -> PatchProjectCat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECT_CATALOG, to, move call, move about)? {
@@ -4842,7 +4842,7 @@ pub fn pools_create_or_update(req: PoolsCreateOrUpdateRequest) -> PoolsCreateOrU
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4929,7 +4929,7 @@ pub fn project_catalogs_create_or_update(req: ProjectCatalogsCreateOrUpdateReque
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROJECT_CATALOGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4973,7 +4973,7 @@ pub fn project_environment_types_create_or_update(req: ProjectEnvironmentTypesCr
     w.field_opt("identity", req.identity)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROJECT_ENVIRONMENT_TYPES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5014,7 +5014,7 @@ pub fn project_policies_create_or_update(req: ProjectPoliciesCreateOrUpdateReque
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROJECT_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5056,7 +5056,7 @@ pub fn projects_create_or_update(req: ProjectsCreateOrUpdateRequest) -> Projects
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROJECTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5187,7 +5187,7 @@ pub fn schedules_create_or_update(req: SchedulesCreateOrUpdateRequest) -> Schedu
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5321,7 +5321,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> UpdateCatalogResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CATALOG, to, move call, move about)? {
@@ -5371,7 +5371,7 @@ pub fn update_dev_box_definition(req: UpdateDevBoxDefinitionRequest) -> UpdateDe
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEV_BOX_DEFINITION, to, move call, move about)? {
@@ -5420,7 +5420,7 @@ pub fn update_dev_center(req: UpdateDevCenterRequest) -> UpdateDevCenterResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEV_CENTER, to, move call, move about)? {
@@ -5560,7 +5560,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResponse
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POOL, to, move call, move about)? {
@@ -5609,7 +5609,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -5652,7 +5652,7 @@ pub fn update_project_environment_type(req: UpdateProjectEnvironmentTypeRequest)
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_ENVIRONMENT_TYPE, to, move call, move about)? {
@@ -5700,7 +5700,7 @@ pub fn update_project_policy(req: UpdateProjectPolicyRequest) -> UpdateProjectPo
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_POLICY, to, move call, move about)? {
@@ -5753,7 +5753,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> UpdateScheduleResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULE, to, move call, move about)? {

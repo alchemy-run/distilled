@@ -44,7 +44,7 @@ pub fn add_chat_thread_chat_participants(req: AddChatThreadChatParticipantsReque
     w.begin_object()
     w.field("participants", req.participants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_CHAT_THREAD_CHAT_PARTICIPANTS, to, move call, move about)? {
@@ -221,7 +221,7 @@ pub fn create_chat_chat_thread(req: CreateChatChatThreadRequest) -> CreateChatTh
     w.field_opt("metadata", req.metadata)
     w.field_opt("retentionPolicy", req.retention_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -687,7 +687,7 @@ pub fn remove_chat_thread_chat_participant(req: RemoveChatThreadChatParticipantR
     w.field_opt("microsoftTeamsApp", req.microsoft_teams_app)
     w.field_opt("teamsExtensionUser", req.teams_extension_user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_CHAT_THREAD_CHAT_PARTICIPANT, to, move call, move about)? {
@@ -738,7 +738,7 @@ pub fn send_chat_thread_chat_message(req: SendChatThreadChatMessageRequest) -> S
     w.field_opt("type", req.r#type)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_CHAT_THREAD_CHAT_MESSAGE, to, move call, move about)? {
@@ -887,7 +887,7 @@ pub fn update_chat_thread_chat_thread_properties(req: UpdateChatThreadChatThread
     w.field_opt("metadata", req.metadata)
     w.field_opt("retentionPolicy", req.retention_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHAT_THREAD_CHAT_THREAD_PROPERTIES, to, move call, move about)? {

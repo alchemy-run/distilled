@@ -306,7 +306,7 @@ pub fn create_long_running_projects_locations_repositories_compilation_results(r
     w.field_opt("workspace", req.workspace)
     w.field_opt("codeCompilationConfig", req.code_compilation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LONG_RUNNING_PROJECTS_LOCATIONS_REPOSITORIES_COMPILATION_RESULTS, to, move call, move about)? {
@@ -488,7 +488,7 @@ pub fn create_projects_locations_repositories(req: CreateProjectsLocationsReposi
     w.field_opt("labels", req.labels)
     w.field_opt("internalMetadata", req.internal_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPOSITORIES, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_projects_locations_repositories_compilation_results(req: CreatePro
     w.field_opt("workspace", req.workspace)
     w.field_opt("codeCompilationConfig", req.code_compilation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPOSITORIES_COMPILATION_RESULTS, to, move call, move about)? {
@@ -733,7 +733,7 @@ pub fn create_projects_locations_repositories_workflow_invocations(req: CreatePr
     w.field_opt("pipelineConfig", req.pipeline_config)
     w.field_opt("invocationTiming", req.invocation_timing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPOSITORIES_WORKFLOW_INVOCATIONS, to, move call, move about)? {
@@ -2182,7 +2182,7 @@ pub fn install_npm_packages_projects_locations_repositories_workspaces(req: Inst
     w.begin_object()
     w.field_opt("pipelineConfig", req.pipeline_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_NPM_PACKAGES_PROJECTS_LOCATIONS_REPOSITORIES_WORKSPACES, to, move call, move about)? {
@@ -3103,7 +3103,7 @@ pub fn patch_projects_locations_repositories(req: PatchProjectsLocationsReposito
     w.field_opt("labels", req.labels)
     w.field_opt("internalMetadata", req.internal_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REPOSITORIES, to, move call, move about)? {

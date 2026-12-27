@@ -72,7 +72,7 @@ pub fn create_investigation_group(req: CreateInvestigationGroupInput) -> CreateI
     w.field_opt("isCloudTrailEventHistoryEnabled", req.is_cloud_trail_event_history_enabled)
     w.field_opt("crossAccountConfigurations", req.cross_account_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INVESTIGATION_GROUP, to, move call, move about)? {
@@ -668,7 +668,7 @@ pub fn update_investigation_group(req: UpdateInvestigationGroupRequest) -> ()
     w.field_opt("isCloudTrailEventHistoryEnabled", req.is_cloud_trail_event_history_enabled)
     w.field_opt("crossAccountConfigurations", req.cross_account_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INVESTIGATION_GROUP, to, move call, move about)? {

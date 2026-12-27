@@ -45,7 +45,7 @@ pub fn batch_create_projects_locations_notes(req: BatchCreateProjectsLocationsNo
     w.begin_object()
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_LOCATIONS_NOTES, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn batch_create_projects_notes(req: BatchCreateProjectsNotesRequest) -> Batc
     w.begin_object()
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_NOTES, to, move call, move about)? {
@@ -272,7 +272,7 @@ pub fn create_projects_locations_notes(req: CreateProjectsLocationsNotesRequest)
     w.field_opt("vulnerabilityAssessment", req.vulnerability_assessment)
     w.field_opt("spdxFile", req.spdx_file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_NOTES, to, move call, move about)? {
@@ -421,7 +421,7 @@ pub fn create_projects_notes(req: CreateProjectsNotesRequest) -> Note
     w.field_opt("vulnerabilityAssessment", req.vulnerability_assessment)
     w.field_opt("spdxFile", req.spdx_file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_NOTES, to, move call, move about)? {
@@ -1892,7 +1892,7 @@ pub fn patch_projects_locations_notes(req: PatchProjectsLocationsNotesRequest) -
     w.field_opt("vulnerabilityAssessment", req.vulnerability_assessment)
     w.field_opt("spdxFile", req.spdx_file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_NOTES, to, move call, move about)? {
@@ -2040,7 +2040,7 @@ pub fn patch_projects_notes(req: PatchProjectsNotesRequest) -> Note
     w.field_opt("vulnerabilityAssessment", req.vulnerability_assessment)
     w.field_opt("spdxFile", req.spdx_file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_NOTES, to, move call, move about)? {

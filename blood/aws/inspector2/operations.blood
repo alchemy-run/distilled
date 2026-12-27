@@ -578,7 +578,7 @@ pub fn create_cis_scan_configuration(req: CreateCisScanConfigurationRequest) -> 
     w.field("targets", req.targets)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CIS_SCAN_CONFIGURATION, to, move call, move about)? {
@@ -634,7 +634,7 @@ pub fn create_code_security_integration(req: CreateCodeSecurityIntegrationReques
     w.field_opt("details", req.details)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_SECURITY_INTEGRATION, to, move call, move about)? {
@@ -689,7 +689,7 @@ pub fn create_code_security_scan_configuration(req: CreateCodeSecurityScanConfig
     w.field_opt("scopeSettings", req.scope_settings)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_SECURITY_SCAN_CONFIGURATION, to, move call, move about)? {
@@ -747,7 +747,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.field("providerDetail", req.provider_detail)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -802,7 +802,7 @@ pub fn create_filter(req: CreateFilterRequest) -> CreateFilterResponse
     w.field_opt("tags", req.tags)
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FILTER, to, move call, move about)? {
@@ -855,7 +855,7 @@ pub fn create_findings_report(req: CreateFindingsReportRequest) -> CreateFinding
     w.field_str("reportFormat", req.report_format)
     w.field("s3Destination", req.s3_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FINDINGS_REPORT, to, move call, move about)? {
@@ -1487,7 +1487,7 @@ pub fn get_cis_scan_report(req: GetCisScanReportRequest) -> GetCisScanReportResp
     w.field_opt("targetAccounts", req.target_accounts)
     w.field_opt("reportFormat", req.report_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CIS_SCAN_REPORT, to, move call, move about)? {
@@ -1540,7 +1540,7 @@ pub fn get_cis_scan_result_details(req: GetCisScanResultDetailsRequest) -> GetCi
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CIS_SCAN_RESULT_DETAILS, to, move call, move about)? {
@@ -2130,7 +2130,7 @@ pub fn get_on_demand_scan_status(req: GetOnDemandScanStatusRequest) -> GetOnDema
     w.field_str("scanId", req.scan_id)
     w.field("resourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ON_DEMAND_SCAN_STATUS, to, move call, move about)? {
@@ -2311,7 +2311,7 @@ pub fn list_cis_scan_configurations(req: ListCisScanConfigurationsRequest) -> Li
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CIS_SCAN_CONFIGURATIONS, to, move call, move about)? {
@@ -2395,7 +2395,7 @@ pub fn list_cis_scan_results_aggregated_by_checks(req: ListCisScanResultsAggrega
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CIS_SCAN_RESULTS_AGGREGATED_BY_CHECKS, to, move call, move about)? {
@@ -2479,7 +2479,7 @@ pub fn list_cis_scan_results_aggregated_by_target_resource(req: ListCisScanResul
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CIS_SCAN_RESULTS_AGGREGATED_BY_TARGET_RESOURCE, to, move call, move about)? {
@@ -2563,7 +2563,7 @@ pub fn list_cis_scans(req: ListCisScansRequest) -> ListCisScansResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CIS_SCANS, to, move call, move about)? {
@@ -2802,7 +2802,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filterCriteria", req.filter_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONNECTORS, to, move call, move about)? {
@@ -3284,7 +3284,7 @@ pub fn list_finding_aggregations(req: ListFindingAggregationsRequest) -> ListFin
     w.field_opt("accountIds", req.account_ids)
     w.field_opt("aggregationRequest", req.aggregation_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FINDING_AGGREGATIONS, to, move call, move about)? {
@@ -3363,7 +3363,7 @@ pub fn list_findings(req: ListFindingsRequest) -> ListFindingsResponse
     w.field_opt("filterCriteria", req.filter_criteria)
     w.field_opt("sortCriteria", req.sort_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FINDINGS, to, move call, move about)? {
@@ -3526,7 +3526,7 @@ pub fn list_on_demand_scans(req: ListOnDemandScansRequest) -> ListOnDemandScansR
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ON_DEMAND_SCANS, to, move call, move about)? {
@@ -3916,7 +3916,7 @@ pub fn send_cis_session_telemetry(req: SendCisSessionTelemetryRequest) -> ()
     w.field_str("sessionToken", req.session_token)
     w.field("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(SEND_CIS_SESSION_TELEMETRY, to, move call, move about)? {
@@ -4072,7 +4072,7 @@ pub fn start_on_demand_scan(req: StartOnDemandScanRequest) -> StartOnDemandScanR
     w.field("resourceType", req.resource_type)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ON_DEMAND_SCAN, to, move call, move about)? {
@@ -4124,7 +4124,7 @@ pub fn stop_cis_session(req: StopCisSessionRequest) -> ()
     w.field_str("sessionToken", req.session_token)
     w.field("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(STOP_CIS_SESSION, to, move call, move about)? {
@@ -4270,7 +4270,7 @@ pub fn update_cis_scan_configuration(req: UpdateCisScanConfigurationRequest) -> 
     w.field_opt("schedule", req.schedule)
     w.field_opt("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CIS_SCAN_CONFIGURATION, to, move call, move about)? {
@@ -4376,7 +4376,7 @@ pub fn update_code_security_scan_configuration(req: UpdateCodeSecurityScanConfig
     w.field_str("scanConfigurationArn", req.scan_configuration_arn)
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CODE_SECURITY_SCAN_CONFIGURATION, to, move call, move about)? {
@@ -4487,7 +4487,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     w.field_opt("description", req.description)
     w.field_opt("providerDetail", req.provider_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTOR, to, move call, move about)? {
@@ -4692,7 +4692,7 @@ pub fn update_filter(req: UpdateFilterRequest) -> UpdateFilterResponse
     w.field_str("filterArn", req.filter_arn)
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FILTER, to, move call, move about)? {

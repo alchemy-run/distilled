@@ -63,7 +63,7 @@ pub fn create_index(req: CreateIndexInput) -> CreateIndexOutput
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INDEX, to, move call, move about)? {
@@ -127,7 +127,7 @@ pub fn create_vector_bucket(req: CreateVectorBucketInput) -> CreateVectorBucketO
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VECTOR_BUCKET, to, move call, move about)? {
@@ -1080,7 +1080,7 @@ pub fn put_vector_bucket_default_index_mode(req: PutVectorBucketDefaultIndexMode
     w.field_opt("vectorBucketArn", req.vector_bucket_arn)
     w.field("defaultIndexMode", req.default_index_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_VECTOR_BUCKET_DEFAULT_INDEX_MODE, to, move call, move about)? {
@@ -1162,7 +1162,7 @@ pub fn put_vector_bucket_logging(req: PutVectorBucketLoggingInput) -> ()
     w.field_opt("vectorBucketArn", req.vector_bucket_arn)
     w.field("vectorBucketLoggingStatus", req.vector_bucket_logging_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_VECTOR_BUCKET_LOGGING, to, move call, move about)? {
@@ -1617,7 +1617,7 @@ pub fn update_index_mode(req: UpdateIndexModeInput) -> ()
     w.field_opt("indexArn", req.index_arn)
     w.field("indexMode", req.index_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INDEX_MODE, to, move call, move about)? {
@@ -1680,7 +1680,7 @@ pub fn update_metadata_configuration(req: UpdateMetadataConfigurationInput) -> U
     w.field_opt("add", req.add)
     w.field_opt("delete", req.delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_METADATA_CONFIGURATION, to, move call, move about)? {

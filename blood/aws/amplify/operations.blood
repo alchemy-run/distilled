@@ -65,7 +65,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResult
     w.field_opt("jobConfig", req.job_config)
     w.field_opt("cacheConfig", req.cache_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP, to, move call, move about)? {
@@ -202,7 +202,7 @@ pub fn create_branch(req: CreateBranchRequest) -> CreateBranchResult
     w.field_opt("backend", req.backend)
     w.field_opt("computeRoleArn", req.compute_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BRANCH, to, move call, move about)? {
@@ -324,7 +324,7 @@ pub fn create_domain_association(req: CreateDomainAssociationRequest) -> CreateD
     w.field_opt("autoSubDomainIAMRole", req.auto_sub_domain_iam_role)
     w.field_opt("certificateSettings", req.certificate_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DOMAIN_ASSOCIATION, to, move call, move about)? {
@@ -1687,7 +1687,7 @@ pub fn start_deployment(req: StartDeploymentRequest) -> StartDeploymentResult
     w.field_opt("sourceUrl", req.source_url)
     w.field_opt("sourceUrlType", req.source_url_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DEPLOYMENT, to, move call, move about)? {
@@ -1965,7 +1965,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResult
     w.field_opt("jobConfig", req.job_config)
     w.field_opt("cacheConfig", req.cache_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP, to, move call, move about)? {
@@ -2037,7 +2037,7 @@ pub fn update_branch(req: UpdateBranchRequest) -> UpdateBranchResult
     w.field_opt("backend", req.backend)
     w.field_opt("computeRoleArn", req.compute_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BRANCH, to, move call, move about)? {
@@ -2097,7 +2097,7 @@ pub fn update_domain_association(req: UpdateDomainAssociationRequest) -> UpdateD
     w.field_opt("autoSubDomainIAMRole", req.auto_sub_domain_iam_role)
     w.field_opt("certificateSettings", req.certificate_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DOMAIN_ASSOCIATION, to, move call, move about)? {

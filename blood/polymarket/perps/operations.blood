@@ -63,7 +63,7 @@ pub fn approve_builder(req: ApproveBuilderRequest) -> BuilderApproval
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_BUILDER, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn cancel_all_orders(req: CancelAllOrdersRequest) -> GenericAccepted
     w.field("ts", req.ts)
     w.field_opt("exp", req.exp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(CANCEL_ALL_ORDERS, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn cancel_orders(req: CancelOrdersRequest) -> Vec<CancelResponse>
     w.field("ts", req.ts)
     w.field_opt("exp", req.exp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(CANCEL_ORDERS, to, move call, move about)? {
@@ -165,7 +165,7 @@ pub fn cancel_orders_by_coid(req: CancelOrdersByCoidRequest) -> Vec<CancelRespon
     w.field("ts", req.ts)
     w.field_opt("exp", req.exp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(CANCEL_ORDERS_BY_COID, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn cancel_set_auto(req: CancelSetAutoRequest) -> AutoCancelResponse
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CANCEL_SET_AUTO, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn create_orders(req: CreateOrdersRequest) -> Vec<OrderResponse>
     w.field("ts", req.ts)
     w.field_opt("exp", req.exp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORDERS, to, move call, move about)? {
@@ -373,7 +373,7 @@ pub fn create_proxy(req: CreateProxyRequest) -> ProxyResponse
     w.field_opt("label", req.label)
     w.field_opt("code", req.code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROXY, to, move call, move about)? {
@@ -406,7 +406,7 @@ pub fn delete_proxy(req: DeleteProxyRequest) -> GenericAccepted
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_PROXY, to, move call, move about)? {
@@ -2373,7 +2373,7 @@ pub fn modify_orders(req: ModifyOrdersRequest) -> Vec<ModifyResponse>
     w.field("ts", req.ts)
     w.field_opt("exp", req.exp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MODIFY_ORDERS, to, move call, move about)? {
@@ -2407,7 +2407,7 @@ pub fn modify_orders_by_coid(req: ModifyOrdersByCoidRequest) -> Vec<ModifyRespon
     w.field("ts", req.ts)
     w.field_opt("exp", req.exp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MODIFY_ORDERS_BY_COID, to, move call, move about)? {
@@ -2477,7 +2477,7 @@ pub fn transfer_internal(req: TransferInternalRequest) -> InternalTransferAccept
     w.field("ts", req.ts)
     w.field_opt("label", req.label)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_INTERNAL, to, move call, move about)? {
@@ -2515,7 +2515,7 @@ pub fn update_builder(req: UpdateBuilderRequest) -> UpdateBuilderResponse
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUILDER, to, move call, move about)? {
@@ -2564,7 +2564,7 @@ pub fn update_leverage(req: UpdateLeverageRequest) -> LeverageResponse
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LEVERAGE, to, move call, move about)? {
@@ -2618,7 +2618,7 @@ pub fn update_leverages(req: UpdateLeveragesRequest) -> Vec<LeverageBatchRespons
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LEVERAGES, to, move call, move about)? {
@@ -2661,7 +2661,7 @@ pub fn update_margin(req: UpdateMarginRequest) -> GenericResponse
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MARGIN, to, move call, move about)? {
@@ -2698,7 +2698,7 @@ pub fn withdraw(req: WithdrawRequest) -> WithdrawAccepted
     w.field("salt", req.salt)
     w.field("ts", req.ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WITHDRAW, to, move call, move about)? {

@@ -106,7 +106,7 @@ pub fn create_broker(req: CreateBrokerRequest) -> CreateBrokerResponse
     w.field_opt("password", req.password)
     w.field_opt("logOptions", req.log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BROKER, to, move call, move about)? {
@@ -459,7 +459,7 @@ pub fn update_broker(req: UpdateBrokerRequest) -> UpdateBrokerResponse
     w.field_opt("labels", req.labels)
     w.field_opt("logOptions", req.log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BROKER, to, move call, move about)? {

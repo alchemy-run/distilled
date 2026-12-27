@@ -44,7 +44,7 @@ pub fn create_d1(req: CreateD1Request) -> CreateD1Response
     w.field_opt("primary_location_hint", req.primary_location_hint)
     w.field_opt("read_replication", req.read_replication)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_D1, to, move call, move about)? {
@@ -170,7 +170,7 @@ pub fn edit_d1(req: EditD1Request) -> EditD1Response
     w.begin_object()
     w.field_opt("read_replication", req.read_replication)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_D1, to, move call, move about)? {
@@ -222,7 +222,7 @@ pub fn export_d1(req: ExportD1Request) -> ExportD1Response
     w.field_opt("dump_options", req.dump_options)
     w.field("output_format", req.output_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_D1, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn import_d1(req: ImportD1Request) -> ImportD1Response
     w.field_opt("filename", req.filename)
     w.field_opt("current_bookmark", req.current_bookmark)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_D1, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn update_d1(req: UpdateD1Request) -> UpdateD1Response
     w.begin_object()
     w.field("read_replication", req.read_replication)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_D1, to, move call, move about)? {

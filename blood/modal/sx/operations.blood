@@ -36,7 +36,7 @@ pub fn create_sx_sandbox(req: CreateSxSandboxRequest) -> CreateSxSandboxResponse
     w.field_opt("definition", req.definition)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateSxSandboxResponse>(CREATE_SX_SANDBOX, to, target, data, 643, 644, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

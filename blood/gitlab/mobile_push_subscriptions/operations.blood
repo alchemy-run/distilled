@@ -51,7 +51,7 @@ pub fn create_user_push_subscription(req: CreateUserPushSubscriptionRequest) -> 
     w.field_patch("payload_mode", req.payload_mode)
     w.field_patch("content_key", req.content_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_PUSH_SUBSCRIPTION, to, move call, move about)? {

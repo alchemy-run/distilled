@@ -37,7 +37,7 @@ pub fn create_mesh(req: CreateMeshRequest) -> CreateMeshResponse
     w.field_opt("ClusterList", req.cluster_list)
     w.field_opt("TagList", req.tag_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -345,7 +345,7 @@ pub fn modify_mesh(req: ModifyMeshRequest) -> ModifyMeshResponse
     w.field_opt("Config", req.config)
     w.field_opt("ClusterList", req.cluster_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -385,7 +385,7 @@ pub fn modify_tracing_config(req: ModifyTracingConfigRequest) -> ModifyTracingCo
     w.field_opt("Sampling", req.sampling)
     w.field_opt("Zipkin", req.zipkin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

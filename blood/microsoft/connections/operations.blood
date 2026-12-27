@@ -39,7 +39,7 @@ pub fn add_activities(req: AddActivitiesRequest) -> AddActivitiesResponse
     w.begin_object()
     w.field_opt("activities", req.activities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -114,7 +114,7 @@ pub fn create_activities(req: CreateActivitiesRequest) -> CreateActivitiesRespon
     w.field_opt("startDateTime", req.start_date_time)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTIVITIES, to, move call, move about)? {
@@ -151,7 +151,7 @@ pub fn create_external_connection(req: CreateExternalConnectionRequest) -> Creat
     w.field_patch("name", req.name)
     w.field_patch("searchSettings", req.search_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_CONNECTION, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn create_items(req: CreateItemsRequest) -> CreateItemsResponse
     w.field_patch("informationProtectionLabel", req.information_protection_label)
     w.field_patch("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ITEMS, to, move call, move about)? {
@@ -268,7 +268,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEMBERS, to, move call, move about)? {
@@ -306,7 +306,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     w.field_patch("error", req.error)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATIONS, to, move call, move about)? {
@@ -1656,7 +1656,7 @@ pub fn set_items(req: SetItemsRequest) -> SetItemsResponse
     w.field_patch("informationProtectionLabel", req.information_protection_label)
     w.field_patch("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ITEMS, to, move call, move about)? {
@@ -1697,7 +1697,7 @@ pub fn update_activities(req: UpdateActivitiesRequest) -> UpdateActivitiesRespon
     w.field_opt("startDateTime", req.start_date_time)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACTIVITIES, to, move call, move about)? {
@@ -1739,7 +1739,7 @@ pub fn update_external_connection(req: UpdateExternalConnectionRequest) -> Updat
     w.field_patch("name", req.name)
     w.field_patch("searchSettings", req.search_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_CONNECTION, to, move call, move about)? {
@@ -1818,7 +1818,7 @@ pub fn update_members(req: UpdateMembersRequest) -> UpdateMembersResponse
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMBERS, to, move call, move about)? {
@@ -1857,7 +1857,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     w.field_patch("error", req.error)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPERATIONS, to, move call, move about)? {
@@ -1895,7 +1895,7 @@ pub fn update_schema(req: UpdateSchemaRequest) -> UpdateSchemaResponse
     w.field_opt("baseType", req.base_type)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEMA, to, move call, move about)? {

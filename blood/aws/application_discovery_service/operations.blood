@@ -786,7 +786,7 @@ pub fn describe_import_tasks(req: DescribeImportTasksRequest) -> DescribeImportT
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMPORT_TASKS, to, move call, move about)? {
@@ -1084,7 +1084,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> ListConfigurations
     w.field_opt("nextToken", req.next_token)
     w.field_opt("orderBy", req.order_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONFIGURATIONS, to, move call, move about)? {
@@ -1213,7 +1213,7 @@ pub fn start_batch_delete_configuration_task(req: StartBatchDeleteConfigurationT
     w.field("configurationType", req.configuration_type)
     w.field("configurationIds", req.configuration_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_BATCH_DELETE_CONFIGURATION_TASK, to, move call, move about)? {

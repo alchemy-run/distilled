@@ -278,7 +278,7 @@ pub fn create_projects_locations_processes_runs_lineage_events(req: CreateProjec
     w.field_opt("links", req.links)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PROCESSES_RUNS_LINEAGE_EVENTS, to, move call, move about)? {
@@ -1040,7 +1040,7 @@ pub fn patch_folders_locations_config(req: PatchFoldersLocationsConfigRequest) -
     w.field_opt("etag", req.etag)
     w.field_opt("ingestion", req.ingestion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_LOCATIONS_CONFIG, to, move call, move about)? {
@@ -1090,7 +1090,7 @@ pub fn patch_organizations_locations_config(req: PatchOrganizationsLocationsConf
     w.field_opt("etag", req.etag)
     w.field_opt("ingestion", req.ingestion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_LOCATIONS_CONFIG, to, move call, move about)? {
@@ -1140,7 +1140,7 @@ pub fn patch_projects_locations_config(req: PatchProjectsLocationsConfigRequest)
     w.field_opt("etag", req.etag)
     w.field_opt("ingestion", req.ingestion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONFIG, to, move call, move about)? {
@@ -1376,7 +1376,7 @@ pub fn search_lineage_streaming_projects_locations(req: SearchLineageStreamingPr
     w.field_opt("filters", req.filters)
     w.field_opt("direction", req.direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_LINEAGE_STREAMING_PROJECTS_LOCATIONS, to, move call, move about)? {

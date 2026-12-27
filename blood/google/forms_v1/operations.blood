@@ -47,7 +47,7 @@ pub fn batch_update_forms(req: BatchUpdateFormsRequest) -> BatchUpdateFormRespon
     w.field_opt("includeFormInResponse", req.include_form_in_response)
     w.field_opt("writeControl", req.write_control)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_FORMS, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_forms(req: CreateFormsRequest) -> Form
     w.field_opt("items", req.items)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FORMS, to, move call, move about)? {
@@ -161,7 +161,7 @@ pub fn create_forms_watches(req: CreateFormsWatchesRequest) -> Watch
     w.field_opt("watchId", req.watch_id)
     w.field_opt("watch", req.watch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FORMS_WATCHES, to, move call, move about)? {

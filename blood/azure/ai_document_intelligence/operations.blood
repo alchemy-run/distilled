@@ -332,7 +332,7 @@ pub fn document_classifiers_build_classifier(req: DocumentClassifiersBuildClassi
     w.field("docTypes", req.doc_types)
     w.field_opt("allowOverwrite", req.allow_overwrite)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOCUMENT_CLASSIFIERS_BUILD_CLASSIFIER, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn document_models_build_model(req: DocumentModelsBuildModelRequest) -> Docu
     w.field_opt("maxTrainingHours", req.max_training_hours)
     w.field_opt("allowOverwrite", req.allow_overwrite)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOCUMENT_MODELS_BUILD_MODEL, to, move call, move about)? {

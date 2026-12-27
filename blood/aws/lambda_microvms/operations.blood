@@ -52,7 +52,7 @@ pub fn create_microvm_auth_token(req: CreateMicrovmAuthTokenRequest) -> CreateMi
     w.field("expirationInMinutes", req.expiration_in_minutes)
     w.field("allowedPorts", req.allowed_ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MICROVM_AUTH_TOKEN, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_microvm_image(req: CreateMicrovmImageRequest) -> CreateMicrovmImag
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MICROVM_IMAGE, to, move call, move about)? {
@@ -1468,7 +1468,7 @@ pub fn update_microvm_image(req: UpdateMicrovmImageRequest) -> UpdateMicrovmImag
     w.field_opt("kmsKeyIdentifier", req.kms_key_identifier)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MICROVM_IMAGE, to, move call, move about)? {
@@ -1526,7 +1526,7 @@ pub fn update_microvm_image_version(req: UpdateMicrovmImageVersionRequest) -> Up
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MICROVM_IMAGE_VERSION, to, move call, move about)? {

@@ -44,7 +44,7 @@ pub fn create_function(req: CreateFunctionRequest) -> Function
     w.field_opt("updated_at", req.updated_at)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FUNCTION, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn create_revision(req: CreateRevisionRequest) -> Revision
     w.field_opt("variables", req.variables)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REVISION, to, move call, move about)? {

@@ -146,7 +146,7 @@ pub fn create_alertgroups(req: CreateAlertgroupsRequest) -> AlertGroupsResponse
     w.field_str("name", req.name)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTGROUPS, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn create_alert_record(req: CreateAlertRecordRequest) -> AlertRecordsRespons
     w.field_opt("labels", req.labels)
     w.field_str("record", req.record)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERT_RECORD, to, move call, move about)? {
@@ -246,7 +246,7 @@ pub fn create_alertrules(req: CreateAlertrulesRequest) -> AlertRulesResponse
     w.field_opt("for", req.r#for)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTRULES, to, move call, move about)? {
@@ -568,7 +568,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_opt("parameter", req.parameter)
     w.field_str("planId", req.plan_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -615,7 +615,7 @@ pub fn create_logs_alertgroups(req: CreateLogsAlertgroupsRequest) -> AlertGroups
     w.field_str("name", req.name)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_ALERTGROUPS, to, move call, move about)? {
@@ -994,7 +994,7 @@ pub fn create_scrape_config(req: CreateScrapeConfigRequest) -> ScrapeConfigsResp
     w.field("staticConfigs", req.static_configs)
     w.field_opt("tlsConfig", req.tls_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCRAPE_CONFIG, to, move call, move about)? {
@@ -3973,7 +3973,7 @@ pub fn update_alertgroup(req: UpdateAlertgroupRequest) -> AlertGroupsResponse
     w.field_opt("interval", req.interval)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ALERTGROUP, to, move call, move about)? {
@@ -4066,7 +4066,7 @@ pub fn update_alert_record(req: UpdateAlertRecordRequest) -> AlertRecordsRespons
     w.field_str("expr", req.expr)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ALERT_RECORD, to, move call, move about)? {
@@ -4119,7 +4119,7 @@ pub fn update_alertrule(req: UpdateAlertruleRequest) -> AlertRulesResponse
     w.field_opt("for", req.r#for)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ALERTRULE, to, move call, move about)? {
@@ -4168,7 +4168,7 @@ pub fn update_credentials_remote_write_config(req: UpdateCredentialsRemoteWriteC
     w.begin_object()
     w.field_opt("maxLimit", req.max_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CREDENTIALS_REMOTE_WRITE_CONFIG, to, move call, move about)? {
@@ -4263,7 +4263,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> InstanceResponse
     w.field_opt("parameter", req.parameter)
     w.field_opt("planId", req.plan_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {
@@ -4311,7 +4311,7 @@ pub fn update_logs_alertgroup(req: UpdateLogsAlertgroupRequest) -> AlertGroupsRe
     w.field_opt("interval", req.interval)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOGS_ALERTGROUP, to, move call, move about)? {
@@ -4463,7 +4463,7 @@ pub fn update_scrape_config(req: UpdateScrapeConfigRequest) -> ScrapeConfigsResp
     w.field("staticConfigs", req.static_configs)
     w.field_opt("tlsConfig", req.tls_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SCRAPE_CONFIG, to, move call, move about)? {

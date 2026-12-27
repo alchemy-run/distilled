@@ -214,7 +214,7 @@ pub fn cancel_steps(req: CancelStepsInput) -> CancelStepsOutput
     w.field("StepIds", req.step_ids)
     w.field_opt("StepCancellationOption", req.step_cancellation_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CANCEL_STEPS, to, move call, move about)? {
@@ -255,7 +255,7 @@ pub fn create_persistent_app_ui(req: CreatePersistentAppUIInput) -> CreatePersis
     w.field_opt("XReferer", req.x_referer)
     w.field_opt("ProfilerType", req.profiler_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PERSISTENT_APP_UI, to, move call, move about)? {
@@ -351,7 +351,7 @@ pub fn create_studio(req: CreateStudioInput) -> CreateStudioOutput
     w.field_opt("IdcInstanceArn", req.idc_instance_arn)
     w.field_opt("EncryptionKeyArn", req.encryption_key_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STUDIO, to, move call, move about)? {
@@ -401,7 +401,7 @@ pub fn create_studio_session_mapping(req: CreateStudioSessionMappingInput) -> ()
     w.field("IdentityType", req.identity_type)
     w.field_str("SessionPolicyArn", req.session_policy_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STUDIO_SESSION_MAPPING, to, move call, move about)? {
@@ -520,7 +520,7 @@ pub fn delete_studio_session_mapping(req: DeleteStudioSessionMappingInput) -> ()
     w.field_opt("IdentityName", req.identity_name)
     w.field("IdentityType", req.identity_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_STUDIO_SESSION_MAPPING, to, move call, move about)? {
@@ -1018,7 +1018,7 @@ pub fn get_on_cluster_app_ui_presigned_url(req: GetOnClusterAppUIPresignedURLInp
     w.field_opt("DryRun", req.dry_run)
     w.field_opt("ExecutionRoleArn", req.execution_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ON_CLUSTER_APP_UI_PRESIGNED_URL, to, move call, move about)? {
@@ -1060,7 +1060,7 @@ pub fn get_persistent_app_ui_presigned_url(req: GetPersistentAppUIPresignedURLIn
     w.field_opt("AuthProxyCall", req.auth_proxy_call)
     w.field_opt("ExecutionRoleArn", req.execution_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PERSISTENT_APP_UI_PRESIGNED_URL, to, move call, move about)? {
@@ -1179,7 +1179,7 @@ pub fn get_studio_session_mapping(req: GetStudioSessionMappingInput) -> GetStudi
     w.field_opt("IdentityName", req.identity_name)
     w.field("IdentityType", req.identity_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_STUDIO_SESSION_MAPPING, to, move call, move about)? {
@@ -1220,7 +1220,7 @@ pub fn get_system_tables_configuration(req: GetSystemTablesConfigurationInput) -
     w.begin_object()
     w.field_opt("Platform", req.platform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SYSTEM_TABLES_CONFIGURATION, to, move call, move about)? {
@@ -1563,7 +1563,7 @@ pub fn list_instances(req: ListInstancesInput) -> ListInstancesOutput
     w.field_opt("InstanceStates", req.instance_states)
     w.field_opt("Marker", req.marker)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INSTANCES, to, move call, move about)? {
@@ -1847,7 +1847,7 @@ pub fn list_sessions(req: ListSessionsInput) -> ListSessionsOutput
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SESSIONS, to, move call, move about)? {
@@ -1926,7 +1926,7 @@ pub fn list_steps(req: ListStepsInput) -> ListStepsOutput
     w.field_opt("StepIds", req.step_ids)
     w.field_opt("Marker", req.marker)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_STEPS, to, move call, move about)? {
@@ -2073,7 +2073,7 @@ pub fn list_studio_session_mappings(req: ListStudioSessionMappingsInput) -> List
     w.field_opt("IdentityType", req.identity_type)
     w.field_opt("Marker", req.marker)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_STUDIO_SESSION_MAPPINGS, to, move call, move about)? {
@@ -2284,7 +2284,7 @@ pub fn modify_instance_groups(req: ModifyInstanceGroupsInput) -> ()
     w.field_opt("ClusterId", req.cluster_id)
     w.field_opt("InstanceGroups", req.instance_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_INSTANCE_GROUPS, to, move call, move about)? {
@@ -2432,7 +2432,7 @@ pub fn put_managed_scaling_policy(req: PutManagedScalingPolicyInput) -> ()
     w.field_str("ClusterId", req.cluster_id)
     w.field("ManagedScalingPolicy", req.managed_scaling_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_MANAGED_SCALING_POLICY, to, move call, move about)? {
@@ -2478,7 +2478,7 @@ pub fn put_system_tables_configuration(req: PutSystemTablesConfigurationInput) -
     w.begin_object()
     w.field("Platforms", req.platforms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_SYSTEM_TABLES_CONFIGURATION, to, move call, move about)? {
@@ -2942,7 +2942,7 @@ pub fn start_notebook_execution(req: StartNotebookExecutionInput) -> StartNotebo
     w.field_opt("OutputNotebookFormat", req.output_notebook_format)
     w.field_opt("EnvironmentVariables", req.environment_variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_NOTEBOOK_EXECUTION, to, move call, move about)? {
@@ -3197,7 +3197,7 @@ pub fn update_studio_session_mapping(req: UpdateStudioSessionMappingInput) -> ()
     w.field("IdentityType", req.identity_type)
     w.field_str("SessionPolicyArn", req.session_policy_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STUDIO_SESSION_MAPPING, to, move call, move about)? {

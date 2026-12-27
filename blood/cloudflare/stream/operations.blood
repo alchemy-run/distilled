@@ -49,7 +49,7 @@ pub fn clip_videos(req: ClipVideosRequest) -> ClipVideosResponse
     w.field_opt("url", req.url)
     w.field_opt("watermark", req.watermark)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLIP_VIDEOS, to, move call, move about)? {
@@ -94,7 +94,7 @@ pub fn copy_videos(req: CopyVideosRequest) -> CopyVideosResponse
     w.field_opt("url", req.url)
     w.field_opt("watermark", req.watermark)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.upload_creator is .Some(v) {
@@ -209,7 +209,7 @@ pub fn create_live_input(req: CreateLiveInputRequest) -> CreateLiveInputResponse
     w.field_opt("preferLowLatency", req.prefer_low_latency)
     w.field_opt("recording", req.recording)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -349,7 +349,7 @@ pub fn create_videos_direct_upload(req: CreateVideosDirectUploadRequest) -> Crea
     w.field_opt("thumbnailTimestampPct", req.thumbnail_timestamp_pct)
     w.field_opt("watermark", req.watermark)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.upload_creator is .Some(v) {
@@ -464,7 +464,7 @@ pub fn create_videos_token(req: CreateVideosTokenRequest) -> CreateVideosTokenRe
     w.field_opt("nbf", req.nbf)
     w.field_opt("pem", req.pem)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VIDEOS_TOKEN, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn create_watermark(req: CreateWatermarkRequest) -> CreateWatermarkResponse
     w.field_opt("scale", req.scale)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WATERMARK, to, move call, move about)? {
@@ -950,7 +950,7 @@ pub fn edit_videos(req: EditVideosRequest) -> EditVideosResponse
     w.field_opt("uid", req.uid)
     w.field_opt("uploadExpiry", req.upload_expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_VIDEOS, to, move call, move about)? {
@@ -1850,7 +1850,7 @@ pub fn update_live_input(req: UpdateLiveInputRequest) -> UpdateLiveInputResponse
     w.field_opt("preferLowLatency", req.prefer_low_latency)
     w.field_opt("recording", req.recording)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_INPUT, to, move call, move about)? {

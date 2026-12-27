@@ -42,7 +42,7 @@ pub fn app_attach_package_create_or_update(req: AppAttachPackageCreateOrUpdateRe
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_ATTACH_PACKAGE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -88,7 +88,7 @@ pub fn application_groups_create_or_update(req: ApplicationGroupsCreateOrUpdateR
     w.field_opt("plan", req.plan)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATION_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -129,7 +129,7 @@ pub fn applications_create_or_update(req: ApplicationsCreateOrUpdateRequest) -> 
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPLICATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -175,7 +175,7 @@ pub fn create_scaling_plan(req: CreateScalingPlanRequest) -> CreateScalingPlanRe
     w.field_opt("plan", req.plan)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SCALING_PLAN, to, move call, move about)? {
@@ -216,7 +216,7 @@ pub fn create_scaling_plan_personal_schedule(req: CreateScalingPlanPersonalSched
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SCALING_PLAN_PERSONAL_SCHEDULE, to, move call, move about)? {
@@ -257,7 +257,7 @@ pub fn create_scaling_plan_pooled_schedule(req: CreateScalingPlanPooledScheduleR
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SCALING_PLAN_POOLED_SCHEDULE, to, move call, move about)? {
@@ -1313,7 +1313,7 @@ pub fn host_pools_create_or_update(req: HostPoolsCreateOrUpdateRequest) -> HostP
     w.field_opt("plan", req.plan)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(HOST_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1354,7 +1354,7 @@ pub fn import_app_attach_package_info(req: ImportAppAttachPackageInfoRequest) ->
     w.field_opt("path", req.path)
     w.field_opt("packageArchitecture", req.package_architecture)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
@@ -3536,7 +3536,7 @@ pub fn update_app_attach_package(req: UpdateAppAttachPackageRequest) -> UpdateAp
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_ATTACH_PACKAGE, to, move call, move about)? {
@@ -3577,7 +3577,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -3699,7 +3699,7 @@ pub fn update_host_pool(req: UpdateHostPoolRequest) -> UpdateHostPoolResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HOST_POOL, to, move call, move about)? {
@@ -3781,7 +3781,7 @@ pub fn update_private_endpoint_connection_by_host_pool(req: UpdatePrivateEndpoin
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION_BY_HOST_POOL, to, move call, move about)? {
@@ -3822,7 +3822,7 @@ pub fn update_private_endpoint_connection_by_workspace(req: UpdatePrivateEndpoin
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION_BY_WORKSPACE, to, move call, move about)? {
@@ -3862,7 +3862,7 @@ pub fn update_scaling_plan(req: UpdateScalingPlanRequest) -> UpdateScalingPlanRe
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCALING_PLAN, to, move call, move about)? {
@@ -3903,7 +3903,7 @@ pub fn update_scaling_plan_personal_schedule(req: UpdateScalingPlanPersonalSched
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCALING_PLAN_PERSONAL_SCHEDULE, to, move call, move about)? {
@@ -3944,7 +3944,7 @@ pub fn update_scaling_plan_pooled_schedule(req: UpdateScalingPlanPooledScheduleR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCALING_PLAN_POOLED_SCHEDULE, to, move call, move about)? {
@@ -4028,7 +4028,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE, to, move call, move about)? {
@@ -4074,7 +4074,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     w.field_opt("plan", req.plan)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACES_CREATE_OR_UPDATE, to, move call, move about)? {

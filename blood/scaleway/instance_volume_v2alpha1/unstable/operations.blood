@@ -86,7 +86,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     w.field_patch("base_snapshot_id", req.base_snapshot_id)
     w.field_opt("volume_type", req.volume_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -310,7 +310,7 @@ pub fn import_snapshot_from_object_storage(req: ImportSnapshotFromObjectStorageR
     w.field_patch("size", req.size)
     w.field_opt("volume_type", req.volume_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_SNAPSHOT_FROM_OBJECT_STORAGE, to, move call, move about)? {

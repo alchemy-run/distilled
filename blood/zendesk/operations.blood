@@ -415,7 +415,7 @@ pub fn batch_operate_trigger_categories(req: BatchOperateTriggerCategoriesReques
     w.begin_object()
     w.field_opt("job", req.job)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_OPERATE_TRIGGER_CATEGORIES, to, move call, move about)? {
@@ -1004,7 +1004,7 @@ pub fn clone_user(req: CloneUserRequest) -> AdHocUserMigrationResponse
     w.begin_object()
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLONE_USER, to, move call, move about)? {
@@ -2136,7 +2136,7 @@ pub fn create_brand(req: CreateBrandRequest) -> BrandResponse
     w.begin_object()
     w.field_opt("brand", req.brand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRAND, to, move call, move about)? {
@@ -2209,7 +2209,7 @@ pub fn create_brand_user_migration(req: CreateBrandUserMigrationRequest) -> Bran
     w.begin_object()
     w.field("user_migration", req.user_migration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRAND_USER_MIGRATION, to, move call, move about)? {
@@ -2434,7 +2434,7 @@ pub fn create_custom_status(req: CreateCustomStatusRequest) -> CustomStatusRespo
     w.begin_object()
     w.field("custom_status", req.custom_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_STATUS, to, move call, move about)? {
@@ -2666,7 +2666,7 @@ pub fn create_end_user_identity(req: CreateEndUserIdentityRequest) -> UserIdenti
     w.begin_object()
     w.field("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_END_USER_IDENTITY, to, move call, move about)? {
@@ -2924,7 +2924,7 @@ pub fn create_itam_status(req: CreateItamStatusRequest) -> ItamAssetStatusRespon
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ITAM_STATUS, to, move call, move about)? {
@@ -3774,7 +3774,7 @@ pub fn create_saved_search(req: CreateSavedSearchRequest) -> SavedSearchResponse
     w.field_str("query", req.query)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SAVED_SEARCH, to, move call, move about)? {
@@ -3877,7 +3877,7 @@ pub fn create_subticket(req: CreateSubticketRequest) -> SubticketCreateResponse
     w.begin_object()
     w.field("subticket", req.subticket)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBTICKET, to, move call, move about)? {
@@ -4134,7 +4134,7 @@ pub fn create_ticket_field(req: CreateTicketFieldRequest) -> TicketFieldResponse
     w.begin_object()
     w.field("ticket_field", req.ticket_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TICKET_FIELD, to, move call, move about)? {
@@ -4349,7 +4349,7 @@ pub fn create_ticket_satisfaction_rating(req: CreateTicketSatisfactionRatingRequ
     w.begin_object()
     w.field("satisfaction_rating", req.satisfaction_rating)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TICKET_SATISFACTION_RATING, to, move call, move about)? {
@@ -4665,7 +4665,7 @@ pub fn create_user_identity(req: CreateUserIdentityRequest) -> UserIdentityRespo
     w.begin_object()
     w.field("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_IDENTITY, to, move call, move about)? {
@@ -4748,7 +4748,7 @@ pub fn create_user_suspension(req: CreateUserSuspensionRequest) -> SuspensionRes
     w.begin_object()
     w.field("suspension", req.suspension)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_SUSPENSION, to, move call, move about)? {
@@ -12719,7 +12719,7 @@ pub fn link_existing_ticket(req: LinkExistingTicketRequest) -> TaskObjectLinkRes
     w.begin_object()
     w.field("link", req.link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_EXISTING_TICKET, to, move call, move about)? {
@@ -20329,7 +20329,7 @@ pub fn post_autocomplete_user(req: PostAutocompleteUserRequest) -> UsersResponse
     w.field_opt("source", req.source)
     w.field_opt("ticket_id", req.ticket_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_AUTOCOMPLETE_USER, to, move call, move about)? {
@@ -22949,7 +22949,7 @@ pub fn update_account_email_settings(req: UpdateAccountEmailSettingsRequest) -> 
     w.begin_object()
     w.field("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT_EMAIL_SETTINGS, to, move call, move about)? {
@@ -22985,7 +22985,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsRequest) -> AccountSett
     w.begin_object()
     w.field("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT_SETTINGS, to, move call, move about)? {
@@ -23257,7 +23257,7 @@ pub fn update_brand(req: UpdateBrandRequest) -> BrandResponse
     w.begin_object()
     w.field_opt("brand", req.brand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BRAND, to, move call, move about)? {
@@ -23361,7 +23361,7 @@ pub fn update_current_user_settings(req: UpdateCurrentUserSettingsRequest) -> Us
     w.begin_object()
     w.field("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CURRENT_USER_SETTINGS, to, move call, move about)? {
@@ -23877,7 +23877,7 @@ pub fn update_dynamic_content_variant(req: UpdateDynamicContentVariantRequest) -
     w.begin_object()
     w.field("variant", req.variant)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DYNAMIC_CONTENT_VARIANT, to, move call, move about)? {
@@ -24898,7 +24898,7 @@ pub fn update_saved_search(req: UpdateSavedSearchRequest) -> SavedSearchResponse
     w.field_str("query", req.query)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SAVED_SEARCH, to, move call, move about)? {
@@ -24938,7 +24938,7 @@ pub fn update_sharing_agreement(req: UpdateSharingAgreementRequest) -> SharingAg
     w.begin_object()
     w.field("sharing_agreement", req.sharing_agreement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SHARING_AGREEMENT, to, move call, move about)? {
@@ -25532,7 +25532,7 @@ pub fn update_user_identity(req: UpdateUserIdentityRequest) -> UserIdentityRespo
     w.begin_object()
     w.field_patch("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER_IDENTITY, to, move call, move about)? {
@@ -25578,7 +25578,7 @@ pub fn update_user_suspension(req: UpdateUserSuspensionRequest) -> SuspensionRes
     w.begin_object()
     w.field("suspension", req.suspension)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER_SUSPENSION, to, move call, move about)? {
@@ -25960,7 +25960,7 @@ pub fn verify_support_address_forwarding(req: VerifySupportAddressForwardingRequ
     w.begin_object()
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     match move distilled.call(VERIFY_SUPPORT_ADDRESS_FORWARDING, to, move call, move about)? {

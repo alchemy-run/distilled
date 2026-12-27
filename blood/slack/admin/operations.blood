@@ -1168,7 +1168,7 @@ pub fn assign_entities(req: AssignEntitiesRequest) -> AssignEntitiesResponse
     w.field("entity_type", req.entity_type)
     w.field("entity_ids", req.entity_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ASSIGN_ENTITIES, to, move call, move about)? {
@@ -1715,7 +1715,7 @@ pub fn create_barrier(req: CreateBarrierRequest) -> CreateBarrierResponse
     w.field("barriered_from_usergroup_ids", req.barriered_from_usergroup_ids)
     w.field("restricted_subjects", req.restricted_subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BARRIER, to, move call, move about)? {
@@ -2258,7 +2258,7 @@ pub fn get_entities(req: GetEntitiesRequest) -> GetEntitiesResponse
     w.field_opt("limit", req.limit)
     w.field_opt("cursor", req.cursor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ENTITIES, to, move call, move about)? {
@@ -2763,7 +2763,7 @@ pub fn list_apps_activities(req: ListAppsActivitiesRequest) -> ListAppsActivitie
     w.field_opt("max_date_created", req.max_date_created)
     w.field_opt("sort_direction", req.sort_direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_APPS_ACTIVITIES, to, move call, move about)? {
@@ -3876,7 +3876,7 @@ pub fn list_slackbot_skills(req: ListSlackbotSkillsRequest) -> ListSlackbotSkill
     w.field_opt("sort_dir", req.sort_dir)
     w.field_opt("custom_category_id", req.custom_category_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_SLACKBOT_SKILLS, to, move call, move about)? {
@@ -4311,7 +4311,7 @@ pub fn lookup_apps_config(req: LookupAppsConfigRequest) -> LookupAppsConfigRespo
     w.field_opt("app_ids", req.app_ids)
     w.field_opt("rich_link_preview_types", req.rich_link_preview_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_APPS_CONFIG, to, move call, move about)? {
@@ -4817,7 +4817,7 @@ pub fn remove_entities(req: RemoveEntitiesRequest) -> RemoveEntitiesResponse
     w.field("entity_type", req.entity_type)
     w.field("entity_ids", req.entity_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_ENTITIES, to, move call, move about)? {
@@ -5367,7 +5367,7 @@ pub fn search_workflow(req: SearchWorkflowRequest) -> SearchWorkflowResponse
     w.field_opt("publish_status", req.publish_status)
     w.field_opt("step_function_ids", req.step_function_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_WORKFLOW, to, move call, move about)? {
@@ -5482,7 +5482,7 @@ pub fn set_apps_config(req: SetAppsConfigRequest) -> SetAppsConfigResponse
     w.field_opt("rich_link_preview_type", req.rich_link_preview_type)
     w.field_opt("domain_restrictions", req.domain_restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_APPS_CONFIG, to, move call, move about)? {
@@ -5530,7 +5530,7 @@ pub fn set_apps_mcp_servers_permissions(req: SetAppsMcpServersPermissionsRequest
     w.field_opt("user_ids", req.user_ids)
     w.field_opt("usergroup_ids", req.usergroup_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_APPS_MCP_SERVERS_PERMISSIONS, to, move call, move about)? {
@@ -5586,7 +5586,7 @@ pub fn set_apps_permissions(req: SetAppsPermissionsRequest) -> SetAppsPermission
     w.field_opt("channel_restriction_mode", req.channel_restriction_mode)
     w.field_opt("channel_ids", req.channel_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_APPS_PERMISSIONS, to, move call, move about)? {
@@ -5632,7 +5632,7 @@ pub fn set_auto_enabled(req: SetAutoEnabledRequest) -> SetAutoEnabledResponse
     w.field("permission_type", req.permission_type)
     w.field_opt("usergroup_ids", req.usergroup_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_AUTO_ENABLED, to, move call, move about)? {
@@ -5916,7 +5916,7 @@ pub fn set_functions_permissions(req: SetFunctionsPermissionsRequest) -> SetFunc
     w.field_opt("user_ids", req.user_ids)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_FUNCTIONS_PERMISSIONS, to, move call, move about)? {
@@ -6484,7 +6484,7 @@ pub fn update_barrier(req: UpdateBarrierRequest) -> UpdateBarrierResponse
     w.field("barriered_from_usergroup_ids", req.barriered_from_usergroup_ids)
     w.field("restricted_subjects", req.restricted_subjects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BARRIER, to, move call, move about)? {
@@ -6634,7 +6634,7 @@ pub fn upload_users(req: UploadUsersRequest) -> UploadUsersResponse
     w.field_str("id", req.id)
     w.field_opt("file", req.file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_USERS, to, move call, move about)? {

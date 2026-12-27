@@ -55,7 +55,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResult
     w.field_opt("AccessType", req.access_type)
     w.field_opt("CustomerOwnedIpv4Pool", req.customer_owned_ipv4_pool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENDPOINT, to, move call, move about)? {

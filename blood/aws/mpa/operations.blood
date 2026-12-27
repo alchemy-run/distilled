@@ -452,7 +452,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     w.field_str("PolicyName", req.policy_name)
     w.field("PolicyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_POLICY, to, move call, move about)? {
@@ -986,7 +986,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SESSIONS, to, move call, move about)? {
@@ -1346,7 +1346,7 @@ pub fn update_approval_team(req: UpdateApprovalTeamRequest) -> UpdateApprovalTea
     w.field_opt("Description", req.description)
     w.field_opt("UpdateActions", req.update_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPROVAL_TEAM, to, move call, move about)? {

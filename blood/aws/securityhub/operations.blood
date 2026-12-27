@@ -767,7 +767,7 @@ pub fn batch_update_standards_control_associations(req: BatchUpdateStandardsCont
     w.begin_object()
     w.field("StandardsControlAssociationUpdates", req.standards_control_association_updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_STANDARDS_CONTROL_ASSOCIATIONS, to, move call, move about)? {
@@ -1167,7 +1167,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -1230,7 +1230,7 @@ pub fn create_connector_v2(req: CreateConnectorV2Request) -> CreateConnectorV2Re
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTOR_V2, to, move call, move about)? {
@@ -1478,7 +1478,7 @@ pub fn create_provider_deployment(req: CreateProviderDeploymentRequest) -> Creat
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROVIDER_DEPLOYMENT, to, move call, move about)? {
@@ -1539,7 +1539,7 @@ pub fn create_provider_tenant(req: CreateProviderTenantRequest) -> CreateProvide
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROVIDER_TENANT, to, move call, move about)? {
@@ -1594,7 +1594,7 @@ pub fn create_ticket_v2(req: CreateTicketV2Request) -> CreateTicketV2Response
     w.field_str("ClientToken", token)
     w.field_opt("Mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TICKET_V2, to, move call, move about)? {
@@ -2917,7 +2917,7 @@ pub fn disable_organization_admin_account(req: DisableOrganizationAdminAccountRe
     w.field_str("AdminAccountId", req.admin_account_id)
     w.field_opt("Feature", req.feature)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_ORGANIZATION_ADMIN_ACCOUNT, to, move call, move about)? {
@@ -3305,7 +3305,7 @@ pub fn enable_organization_admin_account(req: EnableOrganizationAdminAccountRequ
     w.field_str("AdminAccountId", req.admin_account_id)
     w.field_opt("Feature", req.feature)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_ORGANIZATION_ADMIN_ACCOUNT, to, move call, move about)? {
@@ -3367,7 +3367,7 @@ pub fn enable_security_hub(req: EnableSecurityHubRequest) -> ()
     w.field_opt("EnableDefaultStandards", req.enable_default_standards)
     w.field_opt("ControlFindingGenerator", req.control_finding_generator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_SECURITY_HUB, to, move call, move about)? {
@@ -3466,7 +3466,7 @@ pub fn enable_security_hub_v2(req: EnableSecurityHubV2Request) -> EnableSecurity
     w.field_opt("Tags", req.tags)
     w.field_opt("SecurityHubPlan", req.security_hub_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_SECURITY_HUB_V2, to, move call, move about)? {
@@ -3911,7 +3911,7 @@ pub fn get_enabled_standards(req: GetEnabledStandardsRequest) -> GetEnabledStand
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Providers", req.providers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ENABLED_STANDARDS, to, move call, move about)? {
@@ -4339,7 +4339,7 @@ pub fn get_findings_trends_v2(req: GetFindingsTrendsV2Request) -> GetFindingsTre
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_FINDINGS_TRENDS_V2, to, move call, move about)? {
@@ -5008,7 +5008,7 @@ pub fn get_remediations_v2(req: GetRemediationsV2Request) -> GetRemediationsV2Re
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_REMEDIATIONS_V2, to, move call, move about)? {
@@ -5163,7 +5163,7 @@ pub fn get_resources_trends_v2(req: GetResourcesTrendsV2Request) -> GetResources
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCES_TRENDS_V2, to, move call, move about)? {
@@ -5422,7 +5422,7 @@ pub fn get_software_resources_v2(req: GetSoftwareResourcesV2Request) -> GetSoftw
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SOFTWARE_RESOURCES_V2, to, move call, move about)? {
@@ -5524,7 +5524,7 @@ pub fn get_software_statistics_v2(req: GetSoftwareStatisticsV2Request) -> GetSof
     w.field_opt("SortOrder", req.sort_order)
     w.field_opt("MaxStatisticResults", req.max_statistic_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SOFTWARE_STATISTICS_V2, to, move call, move about)? {
@@ -5597,7 +5597,7 @@ pub fn get_software_v2(req: GetSoftwareV2Request) -> GetSoftwareV2Response
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SOFTWARE_V2, to, move call, move about)? {
@@ -6022,7 +6022,7 @@ pub fn list_configuration_policy_associations(req: ListConfigurationPolicyAssoci
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONFIGURATION_POLICY_ASSOCIATIONS, to, move call, move about)? {
@@ -7331,7 +7331,7 @@ pub fn put_provider_parameters(req: PutProviderParametersRequest) -> PutProvider
     w.field_opt("ProviderParameters", req.provider_parameters)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PROVIDER_PARAMETERS, to, move call, move about)? {
@@ -8016,7 +8016,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     w.field_opt("Description", req.description)
     w.field_opt("Provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTOR, to, move call, move about)? {
@@ -8075,7 +8075,7 @@ pub fn update_connector_v2(req: UpdateConnectorV2Request) -> UpdateConnectorV2Re
     w.field_opt("Description", req.description)
     w.field_opt("Provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTOR_V2, to, move call, move about)? {
@@ -8300,7 +8300,7 @@ pub fn update_organization_configuration(req: UpdateOrganizationConfigurationReq
     w.field_opt("AutoEnableStandards", req.auto_enable_standards)
     w.field_opt("OrganizationConfiguration", req.organization_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ORGANIZATION_CONFIGURATION, to, move call, move about)? {
@@ -8371,7 +8371,7 @@ pub fn update_provider_deployment(req: UpdateProviderDeploymentRequest) -> Updat
     w.field_opt("CrossAccountRoleArns", req.cross_account_role_arns)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROVIDER_DEPLOYMENT, to, move call, move about)? {
@@ -8441,7 +8441,7 @@ pub fn update_provider_tenant(req: UpdateProviderTenantRequest) -> UpdateProvide
     w.field_opt("EncryptionKeyType", req.encryption_key_type)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROVIDER_TENANT, to, move call, move about)? {
@@ -8547,7 +8547,7 @@ pub fn update_security_hub_configuration(req: UpdateSecurityHubConfigurationRequ
     w.field_opt("AutoEnableControls", req.auto_enable_controls)
     w.field_opt("ControlFindingGenerator", req.control_finding_generator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SECURITY_HUB_CONFIGURATION, to, move call, move about)? {
@@ -8611,7 +8611,7 @@ pub fn update_security_hub_v2(req: UpdateSecurityHubV2Request) -> UpdateSecurity
     w.begin_object()
     w.field("SecurityHubPlan", req.security_hub_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SECURITY_HUB_V2, to, move call, move about)? {
@@ -8668,7 +8668,7 @@ pub fn update_standards_control(req: UpdateStandardsControlRequest) -> ()
     w.field_opt("ControlStatus", req.control_status)
     w.field_opt("DisabledReason", req.disabled_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STANDARDS_CONTROL, to, move call, move about)? {

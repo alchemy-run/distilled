@@ -54,7 +54,7 @@ pub fn add_organization_team(req: AddOrganizationTeamRequest) -> OrganizationTea
     w.field_opt("name", req.name)
     w.field_opt("billingPlan", req.billing_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ORGANIZATION_TEAM, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn put_organization_team_dsync(req: PutOrganizationTeamDsyncRequest) -> PutO
     w.field("dsyncMode", req.dsync_mode)
     w.field_opt("overrideLockout", req.override_lockout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ORGANIZATION_TEAM_DSYNC, to, move call, move about)? {

@@ -33,7 +33,7 @@ pub fn create_class(req: CreateClassRequest) -> CreateClassResponse
     w.field_opt("methods", req.methods)
     w.field_opt("onlyClassFunction", req.only_class_function)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateClassResponse>(CREATE_CLASS, to, target, data, 110, 111, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

@@ -197,7 +197,7 @@ pub fn list_control_mappings(req: ListControlMappingsRequest) -> ListControlMapp
     w.begin_object()
     w.field_opt("Filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTROL_MAPPINGS, to, move call, move about)? {

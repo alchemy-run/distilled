@@ -842,7 +842,7 @@ pub fn list_indicators(req: ListIndicatorsRequest) -> ListIndicatorsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INDICATORS, to, move call, move about)? {
@@ -898,7 +898,7 @@ pub fn list_investigations(req: ListInvestigationsRequest) -> ListInvestigations
     w.field_opt("FilterCriteria", req.filter_criteria)
     w.field_opt("SortCriteria", req.sort_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INVESTIGATIONS, to, move call, move about)? {
@@ -1439,7 +1439,7 @@ pub fn update_datasource_packages(req: UpdateDatasourcePackagesRequest) -> ()
     w.field_str("GraphArn", req.graph_arn)
     w.field("DatasourcePackages", req.datasource_packages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATASOURCE_PACKAGES, to, move call, move about)? {
@@ -1489,7 +1489,7 @@ pub fn update_investigation_state(req: UpdateInvestigationStateRequest) -> ()
     w.field_str("InvestigationId", req.investigation_id)
     w.field("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INVESTIGATION_STATE, to, move call, move about)? {

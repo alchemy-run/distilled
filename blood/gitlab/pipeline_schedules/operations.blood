@@ -148,7 +148,7 @@ pub fn create_project_pipeline_schedule_variable(req: CreateProjectPipelineSched
     w.field("value", req.value)
     w.field_patch("variable_type", req.variable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_PIPELINE_SCHEDULE_VARIABLE, to, move call, move about)? {
@@ -547,7 +547,7 @@ pub fn put_project_pipeline_schedule_variable(req: PutProjectPipelineScheduleVar
     w.field_patch("value", req.value)
     w.field_patch("variable_type", req.variable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_PIPELINE_SCHEDULE_VARIABLE, to, move call, move about)? {

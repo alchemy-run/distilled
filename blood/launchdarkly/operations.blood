@@ -56,7 +56,7 @@ pub fn copy_feature_flag(req: CopyFeatureFlagRequest) -> FeatureFlag
     w.field_opt("includedActions", req.included_actions)
     w.field_opt("excludedActions", req.excluded_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_FEATURE_FLAG, to, move call, move about)? {
@@ -100,7 +100,7 @@ pub fn create_announcement_public(req: CreateAnnouncementPublicRequest) -> Annou
     w.field_opt("endTime", req.end_time)
     w.field("severity", req.severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANNOUNCEMENT_PUBLIC, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_approval_request_review(req: CreateApprovalRequestReviewRequest) -
     w.field_opt("kind", req.kind)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPROVAL_REQUEST_REVIEW, to, move call, move about)? {
@@ -418,7 +418,7 @@ pub fn create_experiment(req: CreateExperimentRequest) -> Experiment
     w.field_opt("dataSource", req.data_source)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT, to, move call, move about)? {
@@ -661,7 +661,7 @@ pub fn create_project(req: CreateProjectRequest) -> ProjectRep
     w.field_opt("environments", req.environments)
     w.field_opt("namingConvention", req.naming_convention)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -831,7 +831,7 @@ pub fn create_team(req: CreateTeamRequest) -> Team
     w.field_opt("permissionGrants", req.permission_grants)
     w.field_opt("roleAttributes", req.role_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEAM, to, move call, move about)? {
@@ -949,7 +949,7 @@ pub fn create_token(req: CreateTokenRequest) -> Token
     w.field_opt("expiry", req.expiry)
     w.field_opt("neverExpires", req.never_expires)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN, to, move call, move about)? {
@@ -1093,7 +1093,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     w.field("on", req.on)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -8224,7 +8224,7 @@ pub fn patch_adaptive_trigger(req: PatchAdaptiveTriggerRequest) -> AdaptiveTrigg
     w.field_opt("name", req.name)
     w.field_opt("task", req.task)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADAPTIVE_TRIGGER, to, move call, move about)? {
@@ -8456,7 +8456,7 @@ pub fn patch_ai_config(req: PatchAIConfigRequest) -> AIConfig
     w.field_opt("defaultThreshold", req.default_threshold)
     w.field_opt("clearDefaultThreshold", req.clear_default_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_AI_CONFIG, to, move call, move about)? {
@@ -8783,7 +8783,7 @@ pub fn patch_ai_tool(req: PatchAIToolRequest) -> AITool
     w.field_opt("customParameters", req.custom_parameters)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_AI_TOOL, to, move call, move about)? {
@@ -9182,7 +9182,7 @@ pub fn patch_expiring_targets_for_segment(req: PatchExpiringTargetsForSegmentReq
     w.field_opt("comment", req.comment)
     w.field("instructions", req.instructions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_EXPIRING_TARGETS_FOR_SEGMENT, to, move call, move about)? {
@@ -9335,7 +9335,7 @@ pub fn patch_expiring_user_targets_for_segment(req: PatchExpiringUserTargetsForS
     w.field_opt("comment", req.comment)
     w.field("instructions", req.instructions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_EXPIRING_USER_TARGETS_FOR_SEGMENT, to, move call, move about)? {
@@ -10018,7 +10018,7 @@ pub fn patch_model_config(req: PatchModelConfigRequest) -> ModelConfig
     w.field_opt("maintainerId", req.maintainer_id)
     w.field_opt("maintainerTeamKey", req.maintainer_team_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_MODEL_CONFIG, to, move call, move about)? {
@@ -10332,7 +10332,7 @@ pub fn post_adaptive_trigger(req: PostAdaptiveTriggerRequest) -> AdaptiveTrigger
     w.field("triggerSource", req.trigger_source)
     w.field("task", req.task)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ADAPTIVE_TRIGGER, to, move call, move about)? {
@@ -10667,7 +10667,7 @@ pub fn post_ai_tool(req: PostAIToolRequest) -> AITool
     w.field_opt("customParameters", req.custom_parameters)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_AI_TOOL, to, move call, move about)? {
@@ -10826,7 +10826,7 @@ pub fn post_approval_request_review_for_flag(req: PostApprovalRequestReviewForFl
     w.field_opt("kind", req.kind)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_APPROVAL_REQUEST_REVIEW_FOR_FLAG, to, move call, move about)? {
@@ -11037,7 +11037,7 @@ pub fn post_custom_role(req: PostCustomRoleRequest) -> CustomRole
     w.field_opt("basePermissions", req.base_permissions)
     w.field_opt("resourceCategory", req.resource_category)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CUSTOM_ROLE, to, move call, move about)? {
@@ -11299,7 +11299,7 @@ pub fn post_feature_flag(req: PostFeatureFlagRequest) -> FeatureFlag
     w.field_opt("initialPrerequisites", req.initial_prerequisites)
     w.field_opt("isFlagOn", req.is_flag_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FEATURE_FLAG, to, move call, move about)? {
@@ -11415,7 +11415,7 @@ pub fn post_flag_copy_config_approval_request(req: PostFlagCopyConfigApprovalReq
     w.field_opt("includedActions", req.included_actions)
     w.field_opt("excludedActions", req.excluded_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_FLAG_COPY_CONFIG_APPROVAL_REQUEST, to, move call, move about)? {
@@ -11837,7 +11837,7 @@ pub fn post_model_config(req: PostModelConfigRequest) -> ModelConfig
     w.field_opt("costPerOutputToken", req.cost_per_output_token)
     w.field_opt("costPerCachedInputToken", req.cost_per_cached_input_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_MODEL_CONFIG, to, move call, move about)? {
@@ -11928,7 +11928,7 @@ pub fn post_relay_auto_config(req: PostRelayAutoConfigRequest) -> RelayAutoConfi
     w.field_str("name", req.name)
     w.field("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_RELAY_AUTO_CONFIG, to, move call, move about)? {
@@ -11970,7 +11970,7 @@ pub fn post_repository(req: PostRepositoryRequest) -> RepositoryRep
     w.field_opt("type", req.r#type)
     w.field_opt("defaultBranch", req.default_branch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_REPOSITORY, to, move call, move about)? {
@@ -12288,7 +12288,7 @@ pub fn put_context_flag_setting(req: PutContextFlagSettingRequest) -> ()
     w.field_opt("setting", req.setting)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CONTEXT_FLAG_SETTING, to, move call, move about)? {
@@ -12938,7 +12938,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> Destination
     w.field_opt("config", req.config)
     w.field_opt("on", req.on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DESTINATION, to, move call, move about)? {

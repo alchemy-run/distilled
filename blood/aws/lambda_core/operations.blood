@@ -58,7 +58,7 @@ pub fn create_network_connector(req: CreateNetworkConnectorRequest) -> CreateNet
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NETWORK_CONNECTOR, to, move call, move about)? {
@@ -113,7 +113,7 @@ pub fn create_runtime(req: CreateRuntimeRequest) -> CreateRuntimeResponse
     w.field_opt("LicenseInfo", req.license_info)
     w.field_opt("ReleaseLifecycle", req.release_lifecycle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RUNTIME, to, move call, move about)? {
@@ -172,7 +172,7 @@ pub fn create_runtime_alias(req: CreateRuntimeAliasRequest) -> CreateRuntimeAlia
     w.field_opt("Description", req.description)
     w.field_opt("ReleaseLifecycle", req.release_lifecycle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RUNTIME_ALIAS, to, move call, move about)? {
@@ -1189,7 +1189,7 @@ pub fn update_network_connector(req: UpdateNetworkConnectorRequest) -> UpdateNet
     w.field_opt("OperatorRole", req.operator_role)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NETWORK_CONNECTOR, to, move call, move about)? {
@@ -1246,7 +1246,7 @@ pub fn update_runtime(req: UpdateRuntimeRequest) -> UpdateRuntimeResponse
     w.field_opt("LicenseInfo", req.license_info)
     w.field_opt("ReleaseLifecycle", req.release_lifecycle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RUNTIME, to, move call, move about)? {
@@ -1303,7 +1303,7 @@ pub fn update_runtime_alias(req: UpdateRuntimeAliasRequest) -> UpdateRuntimeAlia
     w.field_opt("Description", req.description)
     w.field_opt("ReleaseLifecycle", req.release_lifecycle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RUNTIME_ALIAS, to, move call, move about)? {

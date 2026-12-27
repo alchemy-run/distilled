@@ -35,7 +35,7 @@ pub fn create_basin(req: CreateBasinRequest) -> BasinInfo
     w.field_patch("config", req.config)
     w.field_patch("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("s2-request-token", distilled.idempotency_key(req.s2_request_token)?))
@@ -234,7 +234,7 @@ pub fn reconfigure_basin(req: ReconfigureBasinRequest) -> BasinConfig
     w.field_patch("default_stream_config", req.default_stream_config)
     w.field_patch("stream_cipher", req.stream_cipher)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(RECONFIGURE_BASIN, to, move call, move about)? {

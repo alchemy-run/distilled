@@ -46,7 +46,7 @@ pub fn batch_create_notes_permissions(req: BatchCreateNotesPermissionsRequest) -
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_NOTES_PERMISSIONS, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn create_notes(req: CreateNotesRequest) -> Note
     w.field_opt("updateTime", req.update_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTES, to, move call, move about)? {

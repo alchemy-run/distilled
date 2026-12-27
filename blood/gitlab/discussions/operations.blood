@@ -206,7 +206,7 @@ pub fn create_project_merge_request_discussion(req: CreateProjectMergeRequestDis
     w.field_patch("created_at", req.created_at)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_MERGE_REQUEST_DISCUSSION, to, move call, move about)? {
@@ -289,7 +289,7 @@ pub fn create_project_repository_commit_discussion(req: CreateProjectRepositoryC
     w.field_patch("created_at", req.created_at)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_REPOSITORY_COMMIT_DISCUSSION, to, move call, move about)? {

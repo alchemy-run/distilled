@@ -72,7 +72,7 @@ pub fn connect_source(req: ConnectSourceRequest) -> ConnectSourceResponse
     w.field("config", req.config)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONNECT_SOURCE, to, move call, move about)? {

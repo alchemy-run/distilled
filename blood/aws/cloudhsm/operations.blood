@@ -156,7 +156,7 @@ pub fn create_hsm(req: CreateHsmRequest) -> CreateHsmResponse
     w.field_opt("ClientToken", req.client_token)
     w.field_opt("SyslogIp", req.syslog_ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_HSM, to, move call, move about)? {
@@ -540,7 +540,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     w.field("ClientVersion", req.client_version)
     w.field("HapgList", req.hapg_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CONFIG, to, move call, move about)? {

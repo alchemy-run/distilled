@@ -32,7 +32,7 @@ pub fn create_admin_active_context_dead_queue_replay(req: CreateAdminActiveConte
     w.field("source_queue", req.source_queue)
     w.field("target_queue", req.target_queue)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMIN_ACTIVE_CONTEXT_DEAD_QUEUE_REPLAY, to, move call, move about)? {
@@ -112,7 +112,7 @@ pub fn put_admin_active_context_code_enabled_namespaces(req: PutAdminActiveConte
     w.field("state", req.state)
     w.field_patch("connection_id", req.connection_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_ACTIVE_CONTEXT_CODE_ENABLED_NAMESPACES, to, move call, move about)? {

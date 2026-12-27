@@ -849,7 +849,7 @@ pub fn list_activity_types(req: ListActivityTypesInput) -> ActivityTypeInfos
     w.field_opt("maximumPageSize", req.maximum_page_size)
     w.field_opt("reverseOrder", req.reverse_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACTIVITY_TYPES, to, move call, move about)? {
@@ -1036,7 +1036,7 @@ pub fn list_domains(req: ListDomainsInput) -> DomainInfos
     w.field_opt("maximumPageSize", req.maximum_page_size)
     w.field_opt("reverseOrder", req.reverse_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DOMAINS, to, move call, move about)? {
@@ -1258,7 +1258,7 @@ pub fn list_workflow_types(req: ListWorkflowTypesInput) -> WorkflowTypeInfos
     w.field_opt("maximumPageSize", req.maximum_page_size)
     w.field_opt("reverseOrder", req.reverse_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKFLOW_TYPES, to, move call, move about)? {
@@ -1713,7 +1713,7 @@ pub fn register_workflow_type(req: RegisterWorkflowTypeInput) -> ()
     w.field_opt("defaultChildPolicy", req.default_child_policy)
     w.field_opt("defaultLambdaRole", req.default_lambda_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_WORKFLOW_TYPE, to, move call, move about)? {
@@ -2003,7 +2003,7 @@ pub fn respond_decision_task_completed(req: RespondDecisionTaskCompletedInput) -
     w.field_opt("taskList", req.task_list)
     w.field_opt("taskListScheduleToStartTimeout", req.task_list_schedule_to_start_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESPOND_DECISION_TASK_COMPLETED, to, move call, move about)? {
@@ -2133,7 +2133,7 @@ pub fn start_workflow_execution(req: StartWorkflowExecutionInput) -> Run
     w.field_opt("childPolicy", req.child_policy)
     w.field_opt("lambdaRole", req.lambda_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_WORKFLOW_EXECUTION, to, move call, move about)? {
@@ -2241,7 +2241,7 @@ pub fn terminate_workflow_execution(req: TerminateWorkflowExecutionInput) -> ()
     w.field_opt("details", req.details)
     w.field_opt("childPolicy", req.child_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TERMINATE_WORKFLOW_EXECUTION, to, move call, move about)? {

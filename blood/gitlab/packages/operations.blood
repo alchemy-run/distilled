@@ -942,7 +942,7 @@ pub fn put_project_packages_generic_package_name_package_version_authorize(req: 
     w.begin_object()
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_PACKAGES_GENERIC_PACKAGE_NAME_PACKAGE_VERSION_AUTHORIZE, to, move call, move about)? {
@@ -985,7 +985,7 @@ pub fn put_project_packages_generic_package_name_package_version_authorize2(req:
     w.begin_object()
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_PACKAGES_GENERIC_PACKAGE_NAME_PACKAGE_VERSION_AUTHORIZE2, to, move call, move about)? {

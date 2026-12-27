@@ -4409,7 +4409,7 @@ pub fn list_read_set_activation_jobs(req: ListReadSetActivationJobsRequest) -> L
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_READ_SET_ACTIVATION_JOBS, to, move call, move about)? {
@@ -4509,7 +4509,7 @@ pub fn list_read_set_export_jobs(req: ListReadSetExportJobsRequest) -> ListReadS
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_READ_SET_EXPORT_JOBS, to, move call, move about)? {
@@ -4607,7 +4607,7 @@ pub fn list_read_set_import_jobs(req: ListReadSetImportJobsRequest) -> ListReadS
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_READ_SET_IMPORT_JOBS, to, move call, move about)? {
@@ -4706,7 +4706,7 @@ pub fn list_read_sets(req: ListReadSetsRequest) -> ListReadSetsResponse
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_READ_SETS, to, move call, move about)? {
@@ -4812,7 +4812,7 @@ pub fn list_read_set_upload_parts(req: ListReadSetUploadPartsRequest) -> ListRea
     w.field_str("partSource", req.part_source)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_READ_SET_UPLOAD_PARTS, to, move call, move about)? {
@@ -4912,7 +4912,7 @@ pub fn list_reference_import_jobs(req: ListReferenceImportJobsRequest) -> ListRe
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REFERENCE_IMPORT_JOBS, to, move call, move about)? {
@@ -5013,7 +5013,7 @@ pub fn list_references(req: ListReferencesRequest) -> ListReferencesResponse
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REFERENCES, to, move call, move about)? {
@@ -5110,7 +5110,7 @@ pub fn list_reference_stores(req: ListReferenceStoresRequest) -> ListReferenceSt
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REFERENCE_STORES, to, move call, move about)? {
@@ -5726,7 +5726,7 @@ pub fn list_sequence_stores(req: ListSequenceStoresRequest) -> ListSequenceStore
     w.begin_object()
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SEQUENCE_STORES, to, move call, move about)? {

@@ -65,7 +65,7 @@ pub fn mount_get_or_create(req: MountGetOrCreateRequest) -> MountGetOrCreateResp
     w.field_opt("appId", req.app_id)
     w.field_opt("earliestCheckedAt", req.earliest_checked_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, MountGetOrCreateResponse>(MOUNT_GET_OR_CREATE, to, target, data, 405, 406, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

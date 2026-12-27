@@ -216,7 +216,7 @@ pub fn update_snapshot_configuration(req: UpdateSnapshotConfigurationRequest) ->
     w.field_opt("gap", req.gap)
     w.field_opt("timeFrame", req.time_frame)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SNAPSHOT_CONFIGURATION, to, move call, move about)? {

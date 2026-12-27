@@ -52,7 +52,7 @@ pub fn add_custom_attributes(req: AddCustomAttributesRequest) -> ()
     w.field_str("UserPoolId", req.user_pool_id)
     w.field("CustomAttributes", req.custom_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_CUSTOM_ATTRIBUTES, to, move call, move about)? {
@@ -330,7 +330,7 @@ pub fn admin_create_user(req: AdminCreateUserRequest) -> AdminCreateUserResponse
     w.field_opt("DesiredDeliveryMediums", req.desired_delivery_mediums)
     w.field_opt("ClientMetadata", req.client_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADMIN_CREATE_USER, to, move call, move about)? {
@@ -1032,7 +1032,7 @@ pub fn admin_initiate_auth(req: AdminInitiateAuthRequest) -> AdminInitiateAuthRe
     w.field_opt("ContextData", req.context_data)
     w.field_opt("Session", req.session)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADMIN_INITIATE_AUTH, to, move call, move about)? {
@@ -1668,7 +1668,7 @@ pub fn admin_respond_to_auth_challenge(req: AdminRespondToAuthChallengeRequest) 
     w.field_opt("ContextData", req.context_data)
     w.field_opt("ClientMetadata", req.client_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADMIN_RESPOND_TO_AUTH_CHALLENGE, to, move call, move about)? {
@@ -1737,7 +1737,7 @@ pub fn admin_revoke_user_session(req: AdminRevokeUserSessionRequest) -> ()
     w.field_str("SessionId", req.session_id)
     w.field_opt("RevokeAssociatedSessions", req.revoke_associated_sessions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADMIN_REVOKE_USER_SESSION, to, move call, move about)? {
@@ -1942,7 +1942,7 @@ pub fn admin_set_user_settings(req: AdminSetUserSettingsRequest) -> ()
     w.field("Username", req.username)
     w.field("MFAOptions", req.mfa_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADMIN_SET_USER_SETTINGS, to, move call, move about)? {
@@ -2074,7 +2074,7 @@ pub fn admin_update_device_status(req: AdminUpdateDeviceStatusRequest) -> ()
     w.field_str("DeviceKey", req.device_key)
     w.field_opt("DeviceRememberedStatus", req.device_remembered_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADMIN_UPDATE_DEVICE_STATUS, to, move call, move about)? {
@@ -2938,7 +2938,7 @@ pub fn create_identity_provider(req: CreateIdentityProviderRequest) -> CreateIde
     w.field_opt("IdpIdentifiers", req.idp_identifiers)
     w.field_opt("AcrMapping", req.acr_mapping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IDENTITY_PROVIDER, to, move call, move about)? {
@@ -3146,7 +3146,7 @@ pub fn create_terms(req: CreateTermsRequest) -> CreateTermsResponse
     w.field("Enforcement", req.enforcement)
     w.field_opt("Links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TERMS, to, move call, move about)? {
@@ -3208,7 +3208,7 @@ pub fn create_user_import_job(req: CreateUserImportJobRequest) -> CreateUserImpo
     w.field_str("CloudWatchLogsRoleArn", req.cloud_watch_logs_role_arn)
     w.field_opt("PasswordHashingAlgorithm", req.password_hashing_algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER_IMPORT_JOB, to, move call, move about)? {
@@ -3310,7 +3310,7 @@ pub fn create_user_pool(req: CreateUserPoolRequest) -> CreateUserPoolResponse
     w.field_opt("IssuerConfiguration", req.issuer_configuration)
     w.field_opt("AcrConfiguration", req.acr_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER_POOL, to, move call, move about)? {
@@ -3400,7 +3400,7 @@ pub fn create_user_pool_client(req: CreateUserPoolClientRequest) -> CreateUserPo
     w.field_opt("RefreshTokenRotation", req.refresh_token_rotation)
     w.field_opt("PublishSecretsInAWSSecretsManager", req.publish_secrets_in_aws_secrets_manager)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER_POOL_CLIENT, to, move call, move about)? {
@@ -3472,7 +3472,7 @@ pub fn create_user_pool_domain(req: CreateUserPoolDomainRequest) -> CreateUserPo
     w.field_opt("CustomDomainConfig", req.custom_domain_config)
     w.field_opt("Routing", req.routing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER_POOL_DOMAIN, to, move call, move about)? {
@@ -5357,7 +5357,7 @@ pub fn get_derived_token(req: GetDerivedTokenRequest) -> GetDerivedTokenResponse
     w.field_opt("Resources", req.resources)
     w.field_opt("RequestedTokenType", req.requested_token_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DERIVED_TOKEN, to, move call, move about)? {
@@ -5638,7 +5638,7 @@ pub fn get_provisioned_limit(req: GetProvisionedLimitRequest) -> GetProvisionedL
     w.begin_object()
     w.field("LimitDefinition", req.limit_definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PROVISIONED_LIMIT, to, move call, move about)? {
@@ -6344,7 +6344,7 @@ pub fn initiate_auth(req: InitiateAuthRequest) -> InitiateAuthResponse
     w.field_opt("UserContextData", req.user_context_data)
     w.field_opt("Session", req.session)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INITIATE_AUTH, to, move call, move about)? {
@@ -7260,7 +7260,7 @@ pub fn list_user_pool_clients(req: ListUserPoolClientsRequest) -> ListUserPoolCl
     w.field_opt("NextToken", req.next_token)
     w.field_opt("ClientType", req.client_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_USER_POOL_CLIENTS, to, move call, move about)? {
@@ -7973,7 +7973,7 @@ pub fn respond_to_auth_challenge(req: RespondToAuthChallengeRequest) -> RespondT
     w.field_opt("UserContextData", req.user_context_data)
     w.field_opt("ClientMetadata", req.client_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESPOND_TO_AUTH_CHALLENGE, to, move call, move about)? {
@@ -8049,7 +8049,7 @@ pub fn revoke_token(req: RevokeTokenRequest) -> ()
     w.field_opt("ClientSecret", req.client_secret)
     w.field_opt("RevokeAssociatedSessions", req.revoke_associated_sessions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_TOKEN, to, move call, move about)? {
@@ -8105,7 +8105,7 @@ pub fn revoke_user_session(req: RevokeUserSessionRequest) -> ()
     w.field_str("SessionId", req.session_id)
     w.field_opt("RevokeAssociatedSessions", req.revoke_associated_sessions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_USER_SESSION, to, move call, move about)? {
@@ -8159,7 +8159,7 @@ pub fn set_log_delivery_configuration(req: SetLogDeliveryConfigurationRequest) -
     w.field_str("UserPoolId", req.user_pool_id)
     w.field("LogConfigurations", req.log_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_LOG_DELIVERY_CONFIGURATION, to, move call, move about)? {
@@ -8225,7 +8225,7 @@ pub fn set_risk_configuration(req: SetRiskConfigurationRequest) -> SetRiskConfig
     w.field_opt("AccountTakeoverRiskConfiguration", req.account_takeover_risk_configuration)
     w.field_opt("RiskExceptionConfiguration", req.risk_exception_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_RISK_CONFIGURATION, to, move call, move about)? {
@@ -8487,7 +8487,7 @@ pub fn set_user_pool_mfa_config(req: SetUserPoolMfaConfigRequest) -> SetUserPool
     w.field_opt("MfaConfiguration", req.mfa_configuration)
     w.field_opt("WebAuthnConfiguration", req.web_authn_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_USER_POOL_MFA_CONFIG, to, move call, move about)? {
@@ -8544,7 +8544,7 @@ pub fn set_user_pool_session_configuration(req: SetUserPoolSessionConfigurationR
     w.field("UserSessionTracking", req.user_session_tracking)
     w.field("TokenSession", req.token_session)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_USER_POOL_SESSION_CONFIGURATION, to, move call, move about)? {
@@ -8604,7 +8604,7 @@ pub fn set_user_settings(req: SetUserSettingsRequest) -> ()
     w.field("AccessToken", req.access_token)
     w.field("MFAOptions", req.mfa_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_USER_SETTINGS, to, move call, move about)? {
@@ -9225,7 +9225,7 @@ pub fn update_client_metadata_url_state(req: UpdateClientMetadataURLStateRequest
     w.field_str("URL", req.url)
     w.field("Action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLIENT_METADATA_URL_STATE, to, move call, move about)? {
@@ -9293,7 +9293,7 @@ pub fn update_device_status(req: UpdateDeviceStatusRequest) -> ()
     w.field_str("DeviceKey", req.device_key)
     w.field_opt("DeviceRememberedStatus", req.device_remembered_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DEVICE_STATUS, to, move call, move about)? {
@@ -9543,7 +9543,7 @@ pub fn update_provisioned_limit(req: UpdateProvisionedLimitRequest) -> UpdatePro
     w.field("LimitDefinition", req.limit_definition)
     w.field("RequestedLimitValue", req.requested_limit_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROVISIONED_LIMIT, to, move call, move about)? {
@@ -9674,7 +9674,7 @@ pub fn update_terms(req: UpdateTermsRequest) -> UpdateTermsResponse
     w.field_opt("Enforcement", req.enforcement)
     w.field_opt("Links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TERMS, to, move call, move about)? {
@@ -9880,7 +9880,7 @@ pub fn update_user_pool(req: UpdateUserPoolRequest) -> ()
     w.field_opt("IssuerConfiguration", req.issuer_configuration)
     w.field_opt("AcrConfiguration", req.acr_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER_POOL, to, move call, move about)? {
@@ -9974,7 +9974,7 @@ pub fn update_user_pool_client(req: UpdateUserPoolClientRequest) -> UpdateUserPo
     w.field_opt("RefreshTokenRotation", req.refresh_token_rotation)
     w.field_opt("PublishSecretsInAWSSecretsManager", req.publish_secrets_in_aws_secrets_manager)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER_POOL_CLIENT, to, move call, move about)? {
@@ -10052,7 +10052,7 @@ pub fn update_user_pool_domain(req: UpdateUserPoolDomainRequest) -> UpdateUserPo
     w.field_opt("CustomDomainConfig", req.custom_domain_config)
     w.field_opt("Routing", req.routing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER_POOL_DOMAIN, to, move call, move about)? {
@@ -10110,7 +10110,7 @@ pub fn update_user_pool_replica(req: UpdateUserPoolReplicaRequest) -> UpdateUser
     w.field_str("RegionName", req.region_name)
     w.field("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER_POOL_REPLICA, to, move call, move about)? {

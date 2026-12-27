@@ -103,7 +103,7 @@ pub fn create_platforms_accounts(req: CreatePlatformsAccountsRequest) -> Account
     w.field_opt("name", req.name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLATFORMS_ACCOUNTS, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn create_platforms_accounts_events(req: CreatePlatformsAccountsEventsReques
     w.field_opt("eventType", req.event_type)
     w.field_opt("eventInfo", req.event_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLATFORMS_ACCOUNTS_EVENTS, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn create_platforms_accounts_sites(req: CreatePlatformsAccountsSitesRequest)
     w.field_opt("domain", req.domain)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLATFORMS_ACCOUNTS_SITES, to, move call, move about)? {

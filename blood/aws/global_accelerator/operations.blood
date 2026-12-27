@@ -265,7 +265,7 @@ pub fn create_accelerator(req: CreateAcceleratorRequest) -> CreateAcceleratorRes
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCELERATOR, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn create_custom_routing_accelerator(req: CreateCustomRoutingAcceleratorRequ
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_ROUTING_ACCELERATOR, to, move call, move about)? {
@@ -435,7 +435,7 @@ pub fn create_custom_routing_endpoint_group(req: CreateCustomRoutingEndpointGrou
     w.field("DestinationConfigurations", req.destination_configurations)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_ROUTING_ENDPOINT_GROUP, to, move call, move about)? {
@@ -596,7 +596,7 @@ pub fn create_listener(req: CreateListenerRequest) -> CreateListenerResponse
     w.field_opt("ClientAffinity", req.client_affinity)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LISTENER, to, move call, move about)? {
@@ -2612,7 +2612,7 @@ pub fn update_accelerator(req: UpdateAcceleratorRequest) -> UpdateAcceleratorRes
     w.field_opt("IpAddresses", req.ip_addresses)
     w.field_opt("Enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCELERATOR, to, move call, move about)? {
@@ -2761,7 +2761,7 @@ pub fn update_custom_routing_accelerator(req: UpdateCustomRoutingAcceleratorRequ
     w.field_opt("IpAddresses", req.ip_addresses)
     w.field_opt("Enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CUSTOM_ROUTING_ACCELERATOR, to, move call, move about)? {
@@ -2949,7 +2949,7 @@ pub fn update_listener(req: UpdateListenerRequest) -> UpdateListenerResponse
     w.field_opt("Protocol", req.protocol)
     w.field_opt("ClientAffinity", req.client_affinity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LISTENER, to, move call, move about)? {

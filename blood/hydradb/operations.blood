@@ -310,7 +310,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> TenantsTenantCreateAccepte
     w.field_opt("tenant_metadata_schema", req.tenant_metadata_schema)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -519,7 +519,7 @@ pub fn delete_context(req: DeleteContextRequest) -> SourcesMemoryDeleteResponse
     w.field_opt("tenant_id", req.tenant_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.x_hydra_db_delete_status is .Some(v) {
@@ -1773,7 +1773,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> FeedbackSubmitResponse
     w.field_opt("sub_tenant_id", req.sub_tenant_id)
     w.field_opt("tenant_id", req.tenant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_FEEDBACK, to, move call, move about)? {
@@ -1990,7 +1990,7 @@ pub fn update_metadata_schema(req: UpdateMetadataSchemaRequest) -> HandlerMetada
     w.begin_object()
     w.field_opt("add_fields", req.add_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_METADATA_SCHEMA, to, move call, move about)? {

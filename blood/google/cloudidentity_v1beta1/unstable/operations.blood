@@ -505,7 +505,7 @@ pub fn create_groups(req: CreateGroupsRequest) -> Operation
     w.field_opt("dynamicGroupMetadata", req.dynamic_group_metadata)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS, to, move call, move about)? {
@@ -562,7 +562,7 @@ pub fn create_groups_memberships(req: CreateGroupsMembershipsRequest) -> Operati
     w.field_opt("roles", req.roles)
     w.field_opt("memberKey", req.member_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS_MEMBERSHIPS, to, move call, move about)? {
@@ -726,7 +726,7 @@ pub fn create_inbound_sso_assignments(req: CreateInboundSsoAssignmentsRequest) -
     w.field_opt("signInBehavior", req.sign_in_behavior)
     w.field_opt("customer", req.customer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INBOUND_SSO_ASSIGNMENTS, to, move call, move about)? {
@@ -2910,7 +2910,7 @@ pub fn modify_membership_roles_groups_memberships(req: ModifyMembershipRolesGrou
     w.field_opt("updateRolesParams", req.update_roles_params)
     w.field_opt("removeRoles", req.remove_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODIFY_MEMBERSHIP_ROLES_GROUPS_MEMBERSHIPS, to, move call, move about)? {
@@ -3092,7 +3092,7 @@ pub fn patch_groups(req: PatchGroupsRequest) -> Operation
     w.field_opt("dynamicGroupMetadata", req.dynamic_group_metadata)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_GROUPS, to, move call, move about)? {
@@ -3271,7 +3271,7 @@ pub fn patch_inbound_sso_assignments(req: PatchInboundSsoAssignmentsRequest) -> 
     w.field_opt("signInBehavior", req.sign_in_behavior)
     w.field_opt("customer", req.customer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INBOUND_SSO_ASSIGNMENTS, to, move call, move about)? {
@@ -3698,7 +3698,7 @@ pub fn update_security_settings_groups(req: UpdateSecuritySettingsGroupsRequest)
     w.begin_object()
     w.field_opt("memberRestriction", req.member_restriction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_SETTINGS_GROUPS, to, move call, move about)? {

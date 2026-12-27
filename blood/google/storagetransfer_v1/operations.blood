@@ -117,7 +117,7 @@ pub fn create_projects_agent_pools(req: CreateProjectsAgentPoolsRequest) -> Agen
     w.field_opt("state", req.state)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_AGENT_POOLS, to, move call, move about)? {
@@ -181,7 +181,7 @@ pub fn create_transfer_jobs(req: CreateTransferJobsRequest) -> TransferJob
     w.field_opt("eventStream", req.event_stream)
     w.field_opt("replicationSpec", req.replication_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSFER_JOBS, to, move call, move about)? {
@@ -703,7 +703,7 @@ pub fn patch_projects_agent_pools(req: PatchProjectsAgentPoolsRequest) -> AgentP
     w.field_opt("state", req.state)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_AGENT_POOLS, to, move call, move about)? {
@@ -759,7 +759,7 @@ pub fn patch_transfer_jobs(req: PatchTransferJobsRequest) -> TransferJob
     w.field_opt("updateTransferJobFieldMask", req.update_transfer_job_field_mask)
     w.field_opt("transferJob", req.transfer_job)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TRANSFER_JOBS, to, move call, move about)? {

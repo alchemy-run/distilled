@@ -63,7 +63,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> SubscriptionOutput
     w.field_opt("summary_prompt_guide", req.summary_prompt_guide)
     w.field_opt("delivery_config", req.delivery_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBSCRIPTION, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> SubscriptionOutput
     w.field_opt("summary_prompt_guide", req.summary_prompt_guide)
     w.field_opt("delivery_config", req.delivery_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIPTION, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn update_subscriptions_partial(req: UpdateSubscriptionsPartialRequest) -> S
     w.field_opt("summary_prompt_guide", req.summary_prompt_guide)
     w.field_opt("delivery_config", req.delivery_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIPTIONS_PARTIAL, to, move call, move about)? {

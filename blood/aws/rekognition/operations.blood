@@ -356,7 +356,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_str("ProjectArn", req.project_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -420,7 +420,7 @@ pub fn create_face_liveness_session(req: CreateFaceLivenessSessionRequest) -> Cr
     w.field_opt("Settings", req.settings)
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FACE_LIVENESS_SESSION, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("AutoUpdate", req.auto_update)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -1266,7 +1266,7 @@ pub fn describe_projects(req: DescribeProjectsRequest) -> DescribeProjectsRespon
     w.field_opt("ProjectNames", req.project_names)
     w.field_opt("Features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PROJECTS, to, move call, move about)? {
@@ -1583,7 +1583,7 @@ pub fn detect_faces(req: DetectFacesRequest) -> DetectFacesResponse
     w.field("Image", req.image)
     w.field_opt("Attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETECT_FACES, to, move call, move about)? {
@@ -2150,7 +2150,7 @@ pub fn get_celebrity_recognition(req: GetCelebrityRecognitionRequest) -> GetCele
     w.field_opt("NextToken", req.next_token)
     w.field_opt("SortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CELEBRITY_RECOGNITION, to, move call, move about)? {
@@ -2244,7 +2244,7 @@ pub fn get_content_moderation(req: GetContentModerationRequest) -> GetContentMod
     w.field_opt("SortBy", req.sort_by)
     w.field_opt("AggregateBy", req.aggregate_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CONTENT_MODERATION, to, move call, move about)? {
@@ -2468,7 +2468,7 @@ pub fn get_face_search(req: GetFaceSearchRequest) -> GetFaceSearchResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("SortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_FACE_SEARCH, to, move call, move about)? {
@@ -2580,7 +2580,7 @@ pub fn get_label_detection(req: GetLabelDetectionRequest) -> GetLabelDetectionRe
     w.field_opt("SortBy", req.sort_by)
     w.field_opt("AggregateBy", req.aggregate_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_LABEL_DETECTION, to, move call, move about)? {
@@ -2723,7 +2723,7 @@ pub fn get_person_tracking(req: GetPersonTrackingRequest) -> GetPersonTrackingRe
     w.field_opt("NextToken", req.next_token)
     w.field_opt("SortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PERSON_TRACKING, to, move call, move about)? {
@@ -3019,7 +3019,7 @@ pub fn index_faces(req: IndexFacesRequest) -> IndexFacesResponse
     w.field_opt("MaxFaces", req.max_faces)
     w.field_opt("QualityFilter", req.quality_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INDEX_FACES, to, move call, move about)? {
@@ -4336,7 +4336,7 @@ pub fn start_face_detection(req: StartFaceDetectionRequest) -> StartFaceDetectio
     w.field_opt("FaceAttributes", req.face_attributes)
     w.field_opt("JobTag", req.job_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_FACE_DETECTION, to, move call, move about)? {

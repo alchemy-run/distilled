@@ -51,7 +51,7 @@ pub fn create_card(req: CreateCardRequest) -> CreateCardResponse
     w.field_opt("transaction_limit", req.transaction_limit)
     w.field_opt("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -354,7 +354,7 @@ pub fn update_card(req: UpdateCardRequest) -> UpdateCardResponse
     w.field_opt("transaction_limit", req.transaction_limit)
     w.field_opt("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CARD, to, move call, move about)? {

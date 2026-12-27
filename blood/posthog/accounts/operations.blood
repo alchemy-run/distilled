@@ -71,7 +71,7 @@ pub fn create_account(req: CreateAccountRequest) -> Account
     w.field_patch("churned_at", req.churned_at)
     w.field_patch("ignored_at", req.ignored_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT, to, move call, move about)? {
@@ -675,7 +675,7 @@ pub fn update_account(req: UpdateAccountRequest) -> Account
     w.field_patch("churned_at", req.churned_at)
     w.field_patch("ignored_at", req.ignored_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {
@@ -717,7 +717,7 @@ pub fn update_accounts_partial(req: UpdateAccountsPartialRequest) -> Account
     w.field_patch("churned_at", req.churned_at)
     w.field_patch("ignored_at", req.ignored_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_PARTIAL, to, move call, move about)? {

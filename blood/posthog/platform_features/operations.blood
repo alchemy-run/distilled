@@ -177,7 +177,7 @@ pub fn create_approval_policy(req: CreateApprovalPolicyRequest) -> ApprovalPolic
     w.field_opt("expires_after", req.expires_after)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPROVAL_POLICY, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn update_approval_policies_partial(req: UpdateApprovalPoliciesPartialReques
     w.field_opt("expires_after", req.expires_after)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPROVAL_POLICIES_PARTIAL, to, move call, move about)? {
@@ -408,7 +408,7 @@ pub fn update_approval_policy(req: UpdateApprovalPolicyRequest) -> ApprovalPolic
     w.field_opt("expires_after", req.expires_after)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_APPROVAL_POLICY, to, move call, move about)? {

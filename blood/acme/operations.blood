@@ -47,7 +47,7 @@ pub fn deactivate_authorization(req: DeactivateAuthorizationRequest) -> Authoriz
     let data = std.json.Writer.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
-    match move distilled.call(DEACTIVATE_AUTHORIZATION, to, move call, move about)? {
+    match move acme.send(DEACTIVATE_AUTHORIZATION, to, move call, move about)? {
         .Got(got) => got.json<Authorization>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -91,7 +91,7 @@ pub fn download_certificate(req: DownloadCertificateRequest) -> CertificateChain
     let target: str = "/cert/"
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
-    match move distilled.call(DOWNLOAD_CERTIFICATE, to, move call, move about)? {
+    match move acme.send(DOWNLOAD_CERTIFICATE, to, move call, move about)? {
         .Got(got) => got.json<CertificateChain>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -143,7 +143,7 @@ pub fn finalize_order(req: FinalizeOrderRequest) -> OrderResponse
     let data = std.json.Writer.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
-    match move distilled.call(FINALIZE_ORDER, to, move call, move about)? {
+    match move acme.send(FINALIZE_ORDER, to, move call, move about)? {
         .Got(got) => got.json<OrderResponse>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -189,7 +189,7 @@ pub fn get_authorization(req: GetAuthorizationRequest) -> Authorization
     let target: str = "/authz/"
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
-    match move distilled.call(GET_AUTHORIZATION, to, move call, move about)? {
+    match move acme.send(GET_AUTHORIZATION, to, move call, move about)? {
         .Got(got) => got.json<Authorization>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -220,7 +220,7 @@ pub fn get_directory(req: GetDirectoryRequest) -> Directory
     let to = acme.endpoint()?
     let target: str = "/directory"
     let call = distilled.Call { method: http.Method.Get, target }
-    match move distilled.call(GET_DIRECTORY, to, move call, move about)? {
+    match move acme.send(GET_DIRECTORY, to, move call, move about)? {
         .Got(got) => got.json<Directory>()?
         .Failed { failure, found } => fail acme.api_error(found.id, failure)
     }
@@ -256,7 +256,7 @@ pub fn get_order(req: GetOrderRequest) -> OrderResponse
     let target: str = "/order/"
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
-    match move distilled.call(GET_ORDER, to, move call, move about)? {
+    match move acme.send(GET_ORDER, to, move call, move about)? {
         .Got(got) => got.json<OrderResponse>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -310,7 +310,7 @@ pub fn new_account(req: NewAccountRequest) -> AccountResponse
     let data = std.json.Writer.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
-    match move distilled.call(NEW_ACCOUNT, to, move call, move about)? {
+    match move acme.send(NEW_ACCOUNT, to, move call, move about)? {
         .Got(got) => got.json<AccountResponse>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -347,7 +347,7 @@ pub fn new_nonce(req: NewNonceRequest) -> NonceResponse
     let to = acme.endpoint()?
     let target: str = "/newNonce"
     let call = distilled.Call { method: http.Method.Get, target }
-    match move distilled.call(NEW_NONCE, to, move call, move about)? {
+    match move acme.send(NEW_NONCE, to, move call, move about)? {
         .Got(got) => got.json<NonceResponse>()?
         .Failed { failure, found } => fail acme.api_error(found.id, failure)
     }
@@ -389,7 +389,7 @@ pub fn new_order(req: NewOrderRequest) -> OrderResponse
     let data = std.json.Writer.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
-    match move distilled.call(NEW_ORDER, to, move call, move about)? {
+    match move acme.send(NEW_ORDER, to, move call, move about)? {
         .Got(got) => got.json<OrderResponse>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -441,7 +441,7 @@ pub fn respond_challenge(req: RespondChallengeRequest) -> Challenge
     let target: str = "/challenge/"
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
-    match move distilled.call(RESPOND_CHALLENGE, to, move call, move about)? {
+    match move acme.send(RESPOND_CHALLENGE, to, move call, move about)? {
         .Got(got) => got.json<Challenge>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -494,7 +494,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> ()
     let data = std.json.Writer.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
-    match move distilled.call(REVOKE_CERTIFICATE, to, move call, move about)? {
+    match move acme.send(REVOKE_CERTIFICATE, to, move call, move about)? {
         .Got(got) => got.nothing()
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)
@@ -549,7 +549,7 @@ pub fn update_account(req: UpdateAccountRequest) -> AccountResponse
     let data = std.json.Writer.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
-    match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {
+    match move acme.send(UPDATE_ACCOUNT, to, move call, move about)? {
         .Got(got) => got.json<AccountResponse>()?
         .Failed { failure, found } => match found.id {
             1000 => fail AcmeAccountDoesNotExist.of(failure)

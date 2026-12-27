@@ -110,7 +110,7 @@ pub fn create_projects_locations_document_schemas(req: CreateProjectsLocationsDo
     w.field_opt("displayName", req.display_name)
     w.field_opt("documentIsFolder", req.document_is_folder)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DOCUMENT_SCHEMAS, to, move call, move about)? {
@@ -164,7 +164,7 @@ pub fn create_projects_locations_documents_document_links(req: CreateProjectsLoc
     w.field_opt("documentLink", req.document_link)
     w.field_opt("requestMetadata", req.request_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DOCUMENTS_DOCUMENT_LINKS, to, move call, move about)? {
@@ -220,7 +220,7 @@ pub fn create_projects_locations_rule_sets(req: CreateProjectsLocationsRuleSetsR
     w.field_opt("rules", req.rules)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_RULE_SETS, to, move call, move about)? {
@@ -1051,7 +1051,7 @@ pub fn initialize_projects_locations(req: InitializeProjectsLocationsRequest) ->
     w.field_opt("accessControlMode", req.access_control_mode)
     w.field_opt("kmsKey", req.kms_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INITIALIZE_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -1515,7 +1515,7 @@ pub fn patch_projects_locations_document_schemas(req: PatchProjectsLocationsDocu
     w.begin_object()
     w.field_opt("documentSchema", req.document_schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DOCUMENT_SCHEMAS, to, move call, move about)? {
@@ -1624,7 +1624,7 @@ pub fn patch_projects_locations_rule_sets(req: PatchProjectsLocationsRuleSetsReq
     w.begin_object()
     w.field_opt("ruleSet", req.rule_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_RULE_SETS, to, move call, move about)? {
@@ -1734,7 +1734,7 @@ pub fn run_pipeline_projects_locations(req: RunPipelineProjectsLocationsRequest)
     w.field_opt("requestMetadata", req.request_metadata)
     w.field_opt("exportCdwPipeline", req.export_cdw_pipeline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_PIPELINE_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -1797,7 +1797,7 @@ pub fn search_projects_locations_documents(req: SearchProjectsLocationsDocuments
     w.field_opt("requireTotalSize", req.require_total_size)
     w.field_opt("offset", req.offset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_PROJECTS_LOCATIONS_DOCUMENTS, to, move call, move about)? {
@@ -1852,7 +1852,7 @@ pub fn set_acl_projects(req: SetAclProjectsRequest) -> GoogleCloudContentwarehou
     w.field_opt("projectOwner", req.project_owner)
     w.field_opt("requestMetadata", req.request_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_ACL_PROJECTS, to, move call, move about)? {
@@ -1907,7 +1907,7 @@ pub fn set_acl_projects_locations_documents(req: SetAclProjectsLocationsDocument
     w.field_opt("projectOwner", req.project_owner)
     w.field_opt("requestMetadata", req.request_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_ACL_PROJECTS_LOCATIONS_DOCUMENTS, to, move call, move about)? {

@@ -119,7 +119,7 @@ pub fn batch_put_gateway_rate_limits(req: BatchPutGatewayRateLimitsRequest) -> B
     w.field_str("clientToken", token)
     w.field("rateLimits", req.rate_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(BATCH_PUT_GATEWAY_RATE_LIMITS, to, move call, move about)? {
@@ -316,7 +316,7 @@ pub fn create_api_key_credential_provider(req: CreateApiKeyCredentialProviderReq
     w.field_opt("apiKeySecretSource", req.api_key_secret_source)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_API_KEY_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn create_browser(req: CreateBrowserRequest) -> CreateBrowserResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_BROWSER, to, move call, move about)? {
@@ -504,7 +504,7 @@ pub fn create_capacity_provider(req: CreateCapacityProviderInput) -> CreateCapac
     w.field_opt("tags", req.tags)
     w.field("computeConfiguration", req.compute_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_CAPACITY_PROVIDER, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn create_code_interpreter(req: CreateCodeInterpreterRequest) -> CreateCodeI
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_INTERPRETER, to, move call, move about)? {
@@ -626,7 +626,7 @@ pub fn create_configuration_bundle(req: CreateConfigurationBundleRequest) -> Cre
     w.field_opt("kmsKeyArn", req.kms_key_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURATION_BUNDLE, to, move call, move about)? {
@@ -686,7 +686,7 @@ pub fn create_consent_portal(req: CreateConsentPortalRequest) -> CreateConsentPo
     w.field_opt("description", req.description)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONSENT_PORTAL, to, move call, move about)? {
@@ -1003,7 +1003,7 @@ pub fn create_gateway_rate_limit(req: CreateGatewayRateLimitRequest) -> CreateGa
     w.field("dimensionKeys", req.dimension_keys)
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GATEWAY_RATE_LIMIT, to, move call, move about)? {
@@ -1069,7 +1069,7 @@ pub fn create_gateway_rule(req: CreateGatewayRuleRequest) -> CreateGatewayRuleRe
     w.field("actions", req.actions)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GATEWAY_RULE, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn create_gateway_target(req: CreateGatewayTargetRequest) -> CreateGatewayTa
     w.field_opt("privateEndpoint", req.private_endpoint)
     w.field_opt("certificateConfigurations", req.certificate_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GATEWAY_TARGET, to, move call, move about)? {
@@ -1397,7 +1397,7 @@ pub fn create_oauth2_credential_provider(req: CreateOauth2CredentialProviderRequ
     w.field("oauth2ProviderConfigInput", req.oauth2_provider_config_input)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_OAUTH2_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -1532,7 +1532,7 @@ pub fn create_payment_connector(req: CreatePaymentConnectorRequest) -> CreatePay
     w.field_opt("provisionMode", req.provision_mode)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PAYMENT_CONNECTOR, to, move call, move about)? {
@@ -1595,7 +1595,7 @@ pub fn create_payment_credential_provider(req: CreatePaymentCredentialProviderRe
     w.field("providerConfigurationInput", req.provider_configuration_input)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PAYMENT_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -1740,7 +1740,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.field_opt("enforcementMode", req.enforcement_mode)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -1938,7 +1938,7 @@ pub fn create_registry_record(req: CreateRegistryRecordRequest) -> CreateRegistr
     w.field_opt("synchronizationConfiguration", req.synchronization_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REGISTRY_RECORD, to, move call, move about)? {
@@ -6513,7 +6513,7 @@ pub fn list_dataset_examples(req: ListDatasetExamplesRequest) -> ListDatasetExam
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATASET_EXAMPLES, to, move call, move about)? {
@@ -6596,7 +6596,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATASETS, to, move call, move about)? {
@@ -6685,7 +6685,7 @@ pub fn list_dataset_versions(req: ListDatasetVersionsRequest) -> ListDatasetVers
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATASET_VERSIONS, to, move call, move about)? {
@@ -9050,7 +9050,7 @@ pub fn rotate_payment_connector_credentials(req: RotatePaymentConnectorCredentia
     w.field("credentialsToRotate", req.credentials_to_rotate)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ROTATE_PAYMENT_CONNECTOR_CREDENTIALS, to, move call, move about)? {
@@ -9104,7 +9104,7 @@ pub fn set_token_vault_cmk(req: SetTokenVaultCMKRequest) -> SetTokenVaultCMKResp
     w.field_opt("tokenVaultId", req.token_vault_id)
     w.field("kmsConfiguration", req.kms_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_TOKEN_VAULT_CMK, to, move call, move about)? {
@@ -9466,7 +9466,7 @@ pub fn update_agent_insight_store(req: UpdateAgentInsightStoreRequest) -> Update
     w.field_opt("enablementStatus", req.enablement_status)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_INSIGHT_STORE, to, move call, move about)? {
@@ -9668,7 +9668,7 @@ pub fn update_api_key_credential_provider(req: UpdateApiKeyCredentialProviderReq
     w.field_opt("apiKeySecretConfig", req.api_key_secret_config)
     w.field_opt("apiKeySecretSource", req.api_key_secret_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_API_KEY_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -9797,7 +9797,7 @@ pub fn update_configuration_bundle(req: UpdateConfigurationBundleRequest) -> Upd
     w.field_opt("createdBy", req.created_by)
     w.field_opt("kmsKeyArn", req.kms_key_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIGURATION_BUNDLE, to, move call, move about)? {
@@ -10175,7 +10175,7 @@ pub fn update_gateway_rate_limit(req: UpdateGatewayRateLimitRequest) -> UpdateGa
     w.field_opt("description", req.description)
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GATEWAY_RATE_LIMIT, to, move call, move about)? {
@@ -10235,7 +10235,7 @@ pub fn update_gateway_rule(req: UpdateGatewayRuleRequest) -> UpdateGatewayRuleRe
     w.field_opt("actions", req.actions)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GATEWAY_RULE, to, move call, move about)? {
@@ -10304,7 +10304,7 @@ pub fn update_gateway_target(req: UpdateGatewayTargetRequest) -> UpdateGatewayTa
     w.field_opt("privateEndpoint", req.private_endpoint)
     w.field_opt("certificateConfigurations", req.certificate_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GATEWAY_TARGET, to, move call, move about)? {
@@ -10568,7 +10568,7 @@ pub fn update_oauth2_credential_provider(req: UpdateOauth2CredentialProviderRequ
     w.field("credentialProviderVendor", req.credential_provider_vendor)
     w.field("oauth2ProviderConfigInput", req.oauth2_provider_config_input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_OAUTH2_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -10705,7 +10705,7 @@ pub fn update_payment_connector(req: UpdatePaymentConnectorRequest) -> UpdatePay
     w.field_opt("credentialProviderConfigurations", req.credential_provider_configurations)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PAYMENT_CONNECTOR, to, move call, move about)? {
@@ -10765,7 +10765,7 @@ pub fn update_payment_credential_provider(req: UpdatePaymentCredentialProviderRe
     w.field("credentialProviderVendor", req.credential_provider_vendor)
     w.field("providerConfigurationInput", req.provider_configuration_input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PAYMENT_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -10906,7 +10906,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     w.field_opt("validationMode", req.validation_mode)
     w.field_opt("enforcementMode", req.enforcement_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_POLICY, to, move call, move about)? {
@@ -11097,7 +11097,7 @@ pub fn update_registry_record(req: UpdateRegistryRecordRequest) -> UpdateRegistr
     w.field_opt("synchronizationConfiguration", req.synchronization_configuration)
     w.field_opt("triggerSynchronization", req.trigger_synchronization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGISTRY_RECORD, to, move call, move about)? {
@@ -11157,7 +11157,7 @@ pub fn update_registry_record_status(req: UpdateRegistryRecordStatusRequest) -> 
     w.field("status", req.status)
     w.field_str("statusReason", req.status_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGISTRY_RECORD_STATUS, to, move call, move about)? {

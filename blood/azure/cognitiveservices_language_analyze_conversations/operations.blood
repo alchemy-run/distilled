@@ -158,7 +158,7 @@ pub fn analyze_conversations_submit_job(req: AnalyzeConversationsSubmitJobReques
     w.field("analysisInput", req.analysis_input)
     w.field("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_CONVERSATIONS_SUBMIT_JOB, to, move call, move about)? {

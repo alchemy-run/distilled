@@ -351,7 +351,7 @@ pub fn respond_to_review_case(req: RespondToReviewCaseRequest) -> BetaCompliance
     w.field_opt("policy_categories", req.policy_categories)
     w.field_opt("verdicts", req.verdicts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {

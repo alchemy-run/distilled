@@ -1670,7 +1670,7 @@ pub fn load_test_administration_create_or_update_test(req: LoadTestAdministratio
     w.field_opt("engineBuiltInIdentityIds", req.engine_built_in_identity_ids)
     w.field_opt("preferences", req.preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(LOAD_TEST_ADMINISTRATION_CREATE_OR_UPDATE_TEST, to, move call, move about)? {
@@ -1831,7 +1831,7 @@ pub fn load_test_run_create_or_update_test_run(req: LoadTestRunCreateOrUpdateTes
     w.field_opt("debugLogsEnabled", req.debug_logs_enabled)
     w.field_opt("createdByType", req.created_by_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(LOAD_TEST_RUN_CREATE_OR_UPDATE_TEST_RUN, to, move call, move about)? {

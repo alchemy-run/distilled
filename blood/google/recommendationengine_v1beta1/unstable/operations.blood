@@ -952,7 +952,7 @@ pub fn patch_projects_locations_catalogs(req: PatchProjectsLocationsCatalogsRequ
     w.field_opt("catalogItemLevelConfig", req.catalog_item_level_config)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CATALOGS, to, move call, move about)? {
@@ -1185,7 +1185,7 @@ pub fn rejoin_projects_locations_catalogs_event_stores_user_events(req: RejoinPr
     w.begin_object()
     w.field_opt("userEventRejoinScope", req.user_event_rejoin_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REJOIN_PROJECTS_LOCATIONS_CATALOGS_EVENT_STORES_USER_EVENTS, to, move call, move about)? {

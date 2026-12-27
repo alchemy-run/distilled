@@ -389,7 +389,7 @@ pub fn set_diff_view(req: SetDiffViewRequest) -> DiffViewResponse
     w.field("viewMode", req.view_mode)
     w.field("wrapLines", req.wrap_lines)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DIFF_VIEW, to, move call, move about)? {

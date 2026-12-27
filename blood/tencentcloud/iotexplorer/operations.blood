@@ -1353,7 +1353,7 @@ pub fn create_lo_ra_gateway(req: CreateLoRaGatewayRequest) -> CreateLoRaGatewayR
     w.field_opt("IsPublic", req.is_public)
     w.field_opt("FrequencyId", req.frequency_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2097,7 +2097,7 @@ pub fn create_t_we_talk_agent(req: CreateTWeTalkAgentRequest) -> CreateTWeTalkAg
     w.field_opt("Metadata", req.metadata)
     w.field_opt("EventCallbackConfig", req.event_callback_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7247,7 +7247,7 @@ pub fn invoke_ai_search_service(req: InvokeAISearchServiceRequest) -> InvokeAISe
     w.field_opt("VectorSearchRadius", req.vector_search_radius)
     w.field_opt("VectorSearchTopK", req.vector_search_top_k)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8088,7 +8088,7 @@ pub fn modify_lo_ra_gateway(req: ModifyLoRaGatewayRequest) -> ModifyLoRaGatewayR
     w.field_opt("PositionDetails", req.position_details)
     w.field_opt("FrequencyId", req.frequency_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8762,7 +8762,7 @@ pub fn modify_t_we_talk_agent(req: ModifyTWeTalkAgentRequest) -> ModifyTWeTalkAg
     w.field_opt("Metadata", req.metadata)
     w.field_opt("EventCallbackConfig", req.event_callback_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

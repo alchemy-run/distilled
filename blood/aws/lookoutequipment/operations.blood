@@ -105,7 +105,7 @@ pub fn create_inference_scheduler(req: CreateInferenceSchedulerRequest) -> Creat
     w.field_str("ClientToken", req.client_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INFERENCE_SCHEDULER, to, move call, move about)? {
@@ -1150,7 +1150,7 @@ pub fn import_model_version(req: ImportModelVersionRequest) -> ImportModelVersio
     w.field_opt("Tags", req.tags)
     w.field_opt("InferenceDataImportStrategy", req.inference_data_import_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_MODEL_VERSION, to, move call, move about)? {
@@ -1198,7 +1198,7 @@ pub fn list_data_ingestion_jobs(req: ListDataIngestionJobsRequest) -> ListDataIn
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATA_INGESTION_JOBS, to, move call, move about)? {
@@ -1446,7 +1446,7 @@ pub fn list_inference_schedulers(req: ListInferenceSchedulersRequest) -> ListInf
     w.field_opt("ModelName", req.model_name)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INFERENCE_SCHEDULERS, to, move call, move about)? {
@@ -1630,7 +1630,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     w.field_opt("ModelNameBeginsWith", req.model_name_begins_with)
     w.field_opt("DatasetNameBeginsWith", req.dataset_name_begins_with)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MODELS, to, move call, move about)? {
@@ -1760,7 +1760,7 @@ pub fn list_retraining_schedulers(req: ListRetrainingSchedulersRequest) -> ListR
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RETRAINING_SCHEDULERS, to, move call, move about)? {
@@ -2351,7 +2351,7 @@ pub fn update_inference_scheduler(req: UpdateInferenceSchedulerRequest) -> ()
     w.field_opt("DataOutputConfiguration", req.data_output_configuration)
     w.field_opt("RoleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INFERENCE_SCHEDULER, to, move call, move about)? {

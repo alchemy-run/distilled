@@ -47,7 +47,7 @@ pub fn add_ip_override_projects_keys(req: AddIpOverrideProjectsKeysRequest) -> (
     w.begin_object()
     w.field_opt("ipOverrideData", req.ip_override_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_IP_OVERRIDE_PROJECTS_KEYS, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn annotate_projects_assessments(req: AnnotateProjectsAssessmentsRequest) ->
     w.field_opt("transactionEvent", req.transaction_event)
     w.field_opt("reasons", req.reasons)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANNOTATE_PROJECTS_ASSESSMENTS, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_projects_keys(req: CreateProjectsKeysRequest) -> GoogleCloudRecapt
     w.field_opt("universalSettings", req.universal_settings)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_KEYS, to, move call, move about)? {
@@ -1053,7 +1053,7 @@ pub fn patch_projects_keys(req: PatchProjectsKeysRequest) -> GoogleCloudRecaptch
     w.field_opt("universalSettings", req.universal_settings)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_KEYS, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn remove_ip_override_projects_keys(req: RemoveIpOverrideProjectsKeysRequest
     w.begin_object()
     w.field_opt("ipOverrideData", req.ip_override_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_IP_OVERRIDE_PROJECTS_KEYS, to, move call, move about)? {
@@ -1263,7 +1263,7 @@ pub fn update_policy_projects_keys(req: UpdatePolicyProjectsKeysRequest) -> Goog
     w.field_opt("challengeRuleGroups", req.challenge_rule_groups)
     w.field_opt("clientSettings", req.client_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POLICY_PROJECTS_KEYS, to, move call, move about)? {

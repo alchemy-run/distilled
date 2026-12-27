@@ -53,7 +53,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> Connection
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTION, to, move call, move about)? {
@@ -94,7 +94,7 @@ pub fn create_connection_authorize(req: CreateConnectionAuthorizeRequest) -> Con
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTION_AUTHORIZE, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn create_job(req: CreateJobRequest) -> Job
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOB, to, move call, move about)? {
@@ -293,7 +293,7 @@ pub fn create_repository_jobs(req: CreateRepositoryJobsRequest) -> Job
     w.field_opt("repository", req.repository)
     w.field_opt("test", req.r#test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY_JOBS, to, move call, move about)? {
@@ -1443,7 +1443,7 @@ pub fn list_connection_search_v0alpha1(req: ListConnectionSearchV0alpha1Request)
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_CONNECTION_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1540,7 +1540,7 @@ pub fn list_job_search_v0alpha1(req: ListJobSearchV0alpha1Request) -> SearchResu
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_JOB_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1637,7 +1637,7 @@ pub fn list_repository_search_v0alpha1(req: ListRepositorySearchV0alpha1Request)
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_REPOSITORY_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1690,7 +1690,7 @@ pub fn replace_connection(req: ReplaceConnectionRequest) -> Connection
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CONNECTION, to, move call, move about)? {
@@ -1744,7 +1744,7 @@ pub fn replace_connection_status(req: ReplaceConnectionStatusRequest) -> Connect
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CONNECTION_STATUS, to, move call, move about)? {
@@ -1796,7 +1796,7 @@ pub fn replace_job(req: ReplaceJobRequest) -> Job
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_JOB, to, move call, move about)? {
@@ -2008,7 +2008,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> Connection
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2070,7 +2070,7 @@ pub fn update_connection_status(req: UpdateConnectionStatusRequest) -> Connectio
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2130,7 +2130,7 @@ pub fn update_job(req: UpdateJobRequest) -> Job
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }

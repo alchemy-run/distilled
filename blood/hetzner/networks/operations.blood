@@ -39,7 +39,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     w.field_opt("routes", req.routes)
     w.field_opt("expose_routes_to_vswitch", req.expose_routes_to_vswitch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK, to, move call, move about)? {

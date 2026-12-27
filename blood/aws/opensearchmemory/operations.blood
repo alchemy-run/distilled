@@ -109,7 +109,7 @@ pub fn create_event(req: CreateEventInput) -> CreateEventOutput
     w.field_str("clientToken", token)
     w.field_opt("infer", req.infer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -230,7 +230,7 @@ pub fn create_space(req: CreateSpaceRequest) -> CreateSpaceResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SPACE, to, move call, move about)? {
@@ -598,7 +598,7 @@ pub fn list_events(req: ListEventsInput) -> ListEventsOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EVENTS, to, move call, move about)? {
@@ -695,7 +695,7 @@ pub fn list_memories(req: ListMemoriesInput) -> ListMemoriesOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MEMORIES, to, move call, move about)? {
@@ -1197,7 +1197,7 @@ pub fn update_memory(req: UpdateMemoryInput) -> UpdateMemoryOutput
     w.field_opt("actorId", req.actor_id)
     w.field_opt("strategyName", req.strategy_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEMORY, to, move call, move about)? {
@@ -1258,7 +1258,7 @@ pub fn update_space(req: UpdateSpaceRequest) -> UpdateSpaceResponse
     w.field_opt("memoryExpiryDays", req.memory_expiry_days)
     w.field_opt("extractionModelId", req.extraction_model_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SPACE, to, move call, move about)? {

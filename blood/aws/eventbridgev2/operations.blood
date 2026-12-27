@@ -110,7 +110,7 @@ pub fn create_event_source(req: CreateEventSourceRequest) -> CreateEventSourceRe
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_EVENT_SOURCE, to, move call, move about)? {
@@ -1026,7 +1026,7 @@ pub fn put_raw_events(req: PutRawEventsRequest) -> PutRawEventsResponse
     w.field_opt("SchemaRegistryConfiguration", req.schema_registry_configuration)
     w.field_opt("DeduplicationConfiguration", req.deduplication_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: ["Entries/*/Data"] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(PUT_RAW_EVENTS, to, move call, move about)? {
@@ -1415,7 +1415,7 @@ pub fn update_event_source(req: UpdateEventSourceRequest) -> UpdateEventSourceRe
     w.field_opt("Configuration", req.configuration)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_EVENT_SOURCE, to, move call, move about)? {

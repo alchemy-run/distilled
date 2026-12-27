@@ -57,7 +57,7 @@ pub fn create_abuse_report(req: CreateAbuseReportRequest) -> CreateAbuseReportRe
     w.field_opt("correlationId", req.correlation_id)
     w.field_opt("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ABUSE_REPORT, to, move call, move about)? {

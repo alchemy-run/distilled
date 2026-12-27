@@ -39,7 +39,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> std.json.Value
     w.field("imagePrefix", req.image_prefix)
     w.field_opt("serverId", req.server_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRY, to, move call, move about)? {
@@ -185,7 +185,7 @@ pub fn test_registry(req: TestRegistryRequest) -> std.json.Value
     w.field_patch("imagePrefix", req.image_prefix)
     w.field_opt("serverId", req.server_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_REGISTRY, to, move call, move about)? {
@@ -265,7 +265,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> std.json.Value
     w.field_opt("registryType", req.registry_type)
     w.field_opt("serverId", req.server_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_REGISTRY, to, move call, move about)? {

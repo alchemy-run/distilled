@@ -179,7 +179,7 @@ pub fn create_warehouse_saved_queries_materialize(req: CreateWarehouseSavedQueri
     w.begin_object()
     w.field_opt("sync_frequency", req.sync_frequency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_SAVED_QUERIES_MATERIALIZE, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn create_warehouse_saved_queries_revert_materialization(req: CreateWarehous
     w.field_opt("acknowledge_breaking_changes", req.acknowledge_breaking_changes)
     w.field_opt("is_test", req.is_test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_SAVED_QUERIES_REVERT_MATERIALIZATION, to, move call, move about)? {
@@ -332,7 +332,7 @@ pub fn create_warehouse_saved_queries_run(req: CreateWarehouseSavedQueriesRunReq
     w.field_opt("direction", req.direction)
     w.field_opt("engine", req.engine)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_SAVED_QUERIES_RUN, to, move call, move about)? {
@@ -386,7 +386,7 @@ pub fn create_warehouse_saved_query(req: CreateWarehouseSavedQueryRequest) -> Da
     w.field_opt("acknowledge_breaking_changes", req.acknowledge_breaking_changes)
     w.field_opt("is_test", req.is_test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_SAVED_QUERY, to, move call, move about)? {
@@ -722,7 +722,7 @@ pub fn update_warehouse_saved_queries_partial(req: UpdateWarehouseSavedQueriesPa
     w.field_opt("acknowledge_breaking_changes", req.acknowledge_breaking_changes)
     w.field_opt("is_test", req.is_test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WAREHOUSE_SAVED_QUERIES_PARTIAL, to, move call, move about)? {
@@ -778,7 +778,7 @@ pub fn update_warehouse_saved_query(req: UpdateWarehouseSavedQueryRequest) -> Da
     w.field_opt("acknowledge_breaking_changes", req.acknowledge_breaking_changes)
     w.field_opt("is_test", req.is_test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WAREHOUSE_SAVED_QUERY, to, move call, move about)? {
@@ -828,7 +828,7 @@ pub fn warehouse_saved_queries_bulk_update_tags_create(req: WarehouseSavedQuerie
     w.field("action", req.action)
     w.field("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAREHOUSE_SAVED_QUERIES_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {
@@ -879,7 +879,7 @@ pub fn warehouse_saved_queries_cancel_create(req: WarehouseSavedQueriesCancelCre
     w.field_opt("acknowledge_breaking_changes", req.acknowledge_breaking_changes)
     w.field_opt("is_test", req.is_test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAREHOUSE_SAVED_QUERIES_CANCEL_CREATE, to, move call, move about)? {
@@ -1054,7 +1054,7 @@ pub fn warehouse_saved_queries_resume_create(req: WarehouseSavedQueriesResumeCre
     w.begin_object()
     w.field_opt("engine", req.engine)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAREHOUSE_SAVED_QUERIES_RESUME_CREATE, to, move call, move about)? {

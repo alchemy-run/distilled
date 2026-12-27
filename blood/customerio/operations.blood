@@ -1416,7 +1416,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field_opt("full_resolution", req.full_resolution)
     w.field_opt("with_content", req.with_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -2005,7 +2005,7 @@ pub fn exchange_service_account_token(req: ExchangeServiceAccountTokenRequest) -
     w.field("grant_type", req.grant_type)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXCHANGE_SERVICE_ACCOUNT_TOKEN, to, move call, move about)? {
@@ -2086,7 +2086,7 @@ pub fn export_people_data(req: ExportPeopleDataRequest) -> ExportPeopleDataRespo
     w.field("filters", req.filters)
     w.field_opt("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_PEOPLE_DATA, to, move call, move about)? {
@@ -3547,7 +3547,7 @@ pub fn get_objects_filter(req: GetObjectsFilterRequest) -> GetObjectsFilterRespo
     w.field("filter", req.filter)
     w.field_str("object_type_id", req.object_type_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_OBJECTS_FILTER, to, move call, move about)? {
@@ -3737,7 +3737,7 @@ pub fn get_people_filter(req: GetPeopleFilterRequest) -> GetPeopleFilterResponse
     w.begin_object()
     w.field("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_PEOPLE_FILTER, to, move call, move about)? {
@@ -4788,7 +4788,7 @@ pub fn import(req: ImportRequest) -> ImportResponse
     w.begin_object()
     w.field("import", req.import)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT, to, move call, move about)? {
@@ -5833,7 +5833,7 @@ pub fn schedule_newsletter(req: ScheduleNewsletterRequest) -> ScheduleNewsletter
     w.field_opt("timezone", req.timezone)
     w.field_opt("tz_match_enabled", req.tz_match_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULE_NEWSLETTER, to, move call, move about)? {
@@ -6068,7 +6068,7 @@ pub fn send_newsletter(req: SendNewsletterRequest) -> SendNewsletterResponse
     w.field_opt("rate_limit_spread", req.rate_limit_spread)
     w.field_opt("rate_limit_time_period", req.rate_limit_time_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_NEWSLETTER, to, move call, move about)? {
@@ -6869,7 +6869,7 @@ pub fn update_attribute_metadata(req: UpdateAttributeMetadataRequest) -> ()
     w.begin_object()
     w.field("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ATTRIBUTE_METADATA, to, move call, move about)? {
@@ -7531,7 +7531,7 @@ pub fn update_person_optouts(req: UpdatePersonOptoutsRequest) -> ()
     w.begin_object()
     w.field("optouts", req.optouts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PERSON_OPTOUTS, to, move call, move about)? {
@@ -7747,7 +7747,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.field_opt("full_resolution", req.full_resolution)
     w.field_opt("with_content", req.with_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

@@ -109,7 +109,7 @@ pub fn create_projects_configs_variables(req: CreateProjectsConfigsVariablesRequ
     w.field_opt("name", req.name)
     w.field_opt("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_CONFIGS_VARIABLES, to, move call, move about)? {
@@ -1064,7 +1064,7 @@ pub fn update_projects_configs_variables(req: UpdateProjectsConfigsVariablesRequ
     w.field_opt("value", req.value)
     w.field_opt("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_CONFIGS_VARIABLES, to, move call, move about)? {

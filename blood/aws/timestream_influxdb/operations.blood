@@ -111,7 +111,7 @@ pub fn create_db_cluster(req: CreateDbClusterInput) -> CreateDbClusterOutput
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DB_CLUSTER, to, move call, move about)? {
@@ -177,7 +177,7 @@ pub fn create_db_instance(req: CreateDbInstanceInput) -> CreateDbInstanceOutput
     w.field_opt("dbBackupConfigurations", req.db_backup_configurations)
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DB_INSTANCE, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn create_db_parameter_group(req: CreateDbParameterGroupInput) -> CreateDbPa
     w.field_opt("parameters", req.parameters)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DB_PARAMETER_GROUP, to, move call, move about)? {
@@ -1117,7 +1117,7 @@ pub fn restore_from_db_backup(req: RestoreFromDbBackupInput) -> RestoreFromDbBac
     w.field_opt("dbBackupConfigurations", req.db_backup_configurations)
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESTORE_FROM_DB_BACKUP, to, move call, move about)? {
@@ -1246,7 +1246,7 @@ pub fn update_db_cluster(req: UpdateDbClusterInput) -> UpdateDbClusterOutput
     w.field_opt("maintenanceSchedule", req.maintenance_schedule)
     w.field_opt("dbBackupConfigurations", req.db_backup_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DB_CLUSTER, to, move call, move about)? {
@@ -1300,7 +1300,7 @@ pub fn update_db_instance(req: UpdateDbInstanceInput) -> UpdateDbInstanceOutput
     w.field_opt("maintenanceSchedule", req.maintenance_schedule)
     w.field_opt("dbBackupConfigurations", req.db_backup_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DB_INSTANCE, to, move call, move about)? {

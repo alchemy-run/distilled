@@ -472,7 +472,7 @@ pub fn guest_configuration_assignments_create_or_update(req: GuestConfigurationA
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GUEST_CONFIGURATION_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -514,7 +514,7 @@ pub fn guest_configuration_assignments_vmss_create_or_update(req: GuestConfigura
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GUEST_CONFIGURATION_ASSIGNMENTS_VMSS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -557,7 +557,7 @@ pub fn guest_configuration_connected_v_mwarev_sphere_assignments_create_or_updat
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GUEST_CONFIGURATION_CONNECTED_V_MWAREV_SPHERE_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -600,7 +600,7 @@ pub fn guest_configuration_hcrp_assignments_create_or_update(req: GuestConfigura
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GUEST_CONFIGURATION_HCRP_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {

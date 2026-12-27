@@ -168,7 +168,7 @@ pub fn create_projects_locations_jobs(req: CreateProjectsLocationsJobsRequest) -
     w.field_opt("createTime", req.create_time)
     w.field_opt("logsPolicy", req.logs_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_JOBS, to, move call, move about)? {
@@ -750,7 +750,7 @@ pub fn report_projects_locations_state(req: ReportProjectsLocationsStateRequest)
     w.field_opt("metadata", req.metadata)
     w.field_opt("agentTimingInfo", req.agent_timing_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_PROJECTS_LOCATIONS_STATE, to, move call, move about)? {

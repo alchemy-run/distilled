@@ -46,7 +46,7 @@ pub fn approval_create_or_update(req: ApprovalCreateOrUpdateRequest) -> Approval
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPROVAL_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -137,7 +137,7 @@ pub fn community_create_or_update(req: CommunityCreateOrUpdateRequest) -> Commun
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMMUNITY_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -188,7 +188,7 @@ pub fn community_endpoints_create_or_update(req: CommunityEndpointsCreateOrUpdat
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMMUNITY_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn community_endpoints_handle_approval_creation(req: CommunityEndpointsHandl
     w.field("approvalStatus", req.approval_status)
     w.field_opt("approvalCallbackPayload", req.approval_callback_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMUNITY_ENDPOINTS_HANDLE_APPROVAL_CREATION, to, move call, move about)? {
@@ -290,7 +290,7 @@ pub fn community_endpoints_handle_approval_deletion(req: CommunityEndpointsHandl
     w.begin_object()
     w.field("resourceRequestAction", req.resource_request_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMUNITY_ENDPOINTS_HANDLE_APPROVAL_DELETION, to, move call, move about)? {
@@ -341,7 +341,7 @@ pub fn dedicated_hub_create_or_update(req: DedicatedHubCreateOrUpdateRequest) ->
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEDICATED_HUB_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -817,7 +817,7 @@ pub fn enclave_connection_handle_approval_creation(req: EnclaveConnectionHandleA
     w.field("approvalStatus", req.approval_status)
     w.field_opt("approvalCallbackPayload", req.approval_callback_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENCLAVE_CONNECTION_HANDLE_APPROVAL_CREATION, to, move call, move about)? {
@@ -865,7 +865,7 @@ pub fn enclave_connection_handle_approval_deletion(req: EnclaveConnectionHandleA
     w.begin_object()
     w.field("resourceRequestAction", req.resource_request_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENCLAVE_CONNECTION_HANDLE_APPROVAL_DELETION, to, move call, move about)? {
@@ -916,7 +916,7 @@ pub fn enclave_endpoints_create_or_update(req: EnclaveEndpointsCreateOrUpdateReq
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENCLAVE_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -968,7 +968,7 @@ pub fn enclave_endpoints_handle_approval_creation(req: EnclaveEndpointsHandleApp
     w.field("approvalStatus", req.approval_status)
     w.field_opt("approvalCallbackPayload", req.approval_callback_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENCLAVE_ENDPOINTS_HANDLE_APPROVAL_CREATION, to, move call, move about)? {
@@ -1018,7 +1018,7 @@ pub fn enclave_endpoints_handle_approval_deletion(req: EnclaveEndpointsHandleApp
     w.begin_object()
     w.field("resourceRequestAction", req.resource_request_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENCLAVE_ENDPOINTS_HANDLE_APPROVAL_DELETION, to, move call, move about)? {
@@ -2573,7 +2573,7 @@ pub fn notify_approval_initiator(req: NotifyApprovalInitiatorRequest) -> Approva
     w.begin_object()
     w.field("approvalStatus", req.approval_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTIFY_APPROVAL_INITIATOR, to, move call, move about)? {
@@ -2624,7 +2624,7 @@ pub fn transit_hub_create_or_update(req: TransitHubCreateOrUpdateRequest) -> Tra
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TRANSIT_HUB_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2669,7 +2669,7 @@ pub fn update_approval(req: UpdateApprovalRequest) -> UpdateApprovalResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPROVAL, to, move call, move about)? {
@@ -2768,7 +2768,7 @@ pub fn update_community_endpoint(req: UpdateCommunityEndpointRequest) -> UpdateC
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMMUNITY_ENDPOINT, to, move call, move about)? {
@@ -2818,7 +2818,7 @@ pub fn update_dedicated_hub(req: UpdateDedicatedHubRequest) -> UpdateDedicatedHu
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEDICATED_HUB, to, move call, move about)? {
@@ -2916,7 +2916,7 @@ pub fn update_enclave_endpoint(req: UpdateEnclaveEndpointRequest) -> UpdateEncla
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENCLAVE_ENDPOINT, to, move call, move about)? {
@@ -2966,7 +2966,7 @@ pub fn update_transit_hub(req: UpdateTransitHubRequest) -> UpdateTransitHubRespo
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRANSIT_HUB, to, move call, move about)? {
@@ -3115,7 +3115,7 @@ pub fn virtual_enclave_create_or_update(req: VirtualEnclaveCreateOrUpdateRequest
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_ENCLAVE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3165,7 +3165,7 @@ pub fn virtual_enclave_handle_approval_creation(req: VirtualEnclaveHandleApprova
     w.field("approvalStatus", req.approval_status)
     w.field_opt("approvalCallbackPayload", req.approval_callback_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIRTUAL_ENCLAVE_HANDLE_APPROVAL_CREATION, to, move call, move about)? {
@@ -3213,7 +3213,7 @@ pub fn virtual_enclave_handle_approval_deletion(req: VirtualEnclaveHandleApprova
     w.begin_object()
     w.field("resourceRequestAction", req.resource_request_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIRTUAL_ENCLAVE_HANDLE_APPROVAL_DELETION, to, move call, move about)? {

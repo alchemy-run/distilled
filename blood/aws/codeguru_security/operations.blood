@@ -96,7 +96,7 @@ pub fn create_scan(req: CreateScanRequest) -> CreateScanResponse
     w.field_opt("analysisType", req.analysis_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCAN, to, move call, move about)? {

@@ -50,7 +50,7 @@ pub fn create_elastic_san(req: CreateElasticSanRequest) -> CreateElasticSanRespo
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ELASTIC_SAN, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -150,7 +150,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> CreateVolumeResponse
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -200,7 +200,7 @@ pub fn create_volume_group(req: CreateVolumeGroupRequest) -> CreateVolumeGroupRe
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VOLUME_GROUP, to, move call, move about)? {
@@ -1330,7 +1330,7 @@ pub fn update_elastic_san(req: UpdateElasticSanRequest) -> UpdateElasticSanRespo
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ELASTIC_SAN, to, move call, move about)? {
@@ -1431,7 +1431,7 @@ pub fn update_volume_group(req: UpdateVolumeGroupRequest) -> UpdateVolumeGroupRe
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VOLUME_GROUP, to, move call, move about)? {

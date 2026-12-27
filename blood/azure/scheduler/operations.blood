@@ -247,7 +247,7 @@ pub fn job_collections_create_or_update(req: JobCollectionsCreateOrUpdateRequest
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(JOB_COLLECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -288,7 +288,7 @@ pub fn jobs_create_or_update(req: JobsCreateOrUpdateRequest) -> JobDefinition
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(JOBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -619,7 +619,7 @@ pub fn patch_job(req: PatchJobRequest) -> JobDefinition
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_JOB, to, move call, move about)? {
@@ -661,7 +661,7 @@ pub fn patch_job_collection(req: PatchJobCollectionRequest) -> JobCollectionDefi
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_JOB_COLLECTION, to, move call, move about)? {

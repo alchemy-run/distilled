@@ -140,7 +140,7 @@ pub fn create_image(req: CreateImageRequest) -> AsyncOperation
     w.field_patch("region_id", req.region_id)
     w.field_patch("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE, to, move call, move about)? {

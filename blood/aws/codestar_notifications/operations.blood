@@ -52,7 +52,7 @@ pub fn create_notification_rule(req: CreateNotificationRuleRequest) -> CreateNot
     w.field_opt("Tags", req.tags)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NOTIFICATION_RULE, to, move call, move about)? {
@@ -210,7 +210,7 @@ pub fn list_event_types(req: ListEventTypesRequest) -> ListEventTypesResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EVENT_TYPES, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn list_notification_rules(req: ListNotificationRulesRequest) -> ListNotific
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_NOTIFICATION_RULES, to, move call, move about)? {
@@ -395,7 +395,7 @@ pub fn list_targets(req: ListTargetsRequest) -> ListTargetsResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TARGETS, to, move call, move about)? {
@@ -643,7 +643,7 @@ pub fn update_notification_rule(req: UpdateNotificationRuleRequest) -> ()
     w.field_opt("Targets", req.targets)
     w.field_opt("DetailType", req.detail_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NOTIFICATION_RULE, to, move call, move about)? {

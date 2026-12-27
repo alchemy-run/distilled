@@ -123,7 +123,7 @@ pub fn create_address(req: CreateAddressRequest) -> CreateAddressResult
     w.begin_object()
     w.field("Address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ADDRESS, to, move call, move about)? {
@@ -312,7 +312,7 @@ pub fn create_long_term_pricing(req: CreateLongTermPricingRequest) -> CreateLong
     w.field_opt("IsLongTermPricingAutoRenew", req.is_long_term_pricing_auto_renew)
     w.field("SnowballType", req.snowball_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LONG_TERM_PRICING, to, move call, move about)? {
@@ -353,7 +353,7 @@ pub fn create_return_shipping_label(req: CreateReturnShippingLabelRequest) -> Cr
     w.field_str("JobId", req.job_id)
     w.field_opt("ShippingOption", req.shipping_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RETURN_SHIPPING_LABEL, to, move call, move about)? {
@@ -1205,7 +1205,7 @@ pub fn list_service_versions(req: ListServiceVersionsRequest) -> ListServiceVers
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SERVICE_VERSIONS, to, move call, move about)? {
@@ -1354,7 +1354,7 @@ pub fn update_job_shipment_state(req: UpdateJobShipmentStateRequest) -> ()
     w.field_str("JobId", req.job_id)
     w.field("ShipmentState", req.shipment_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_JOB_SHIPMENT_STATE, to, move call, move about)? {

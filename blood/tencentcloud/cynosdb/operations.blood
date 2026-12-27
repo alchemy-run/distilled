@@ -303,7 +303,7 @@ pub fn add_serverless_ro_instances(req: AddServerlessRoInstancesRequest) -> AddS
     w.field_opt("ParamTemplateId", req.param_template_id)
     w.field_opt("RoCount", req.ro_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1146,7 +1146,7 @@ pub fn create_cluster_period_scale_policy(req: CreateClusterPeriodScalePolicyReq
     w.field_opt("MaxCpu", req.max_cpu)
     w.field_opt("PeriodConfig", req.period_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1232,7 +1232,7 @@ pub fn create_clusters(req: CreateClustersRequest) -> CreateClustersResponse
     w.field_opt("SemiSyncTimeout", req.semi_sync_timeout)
     w.field_opt("ServerlessQuotaConfigs", req.serverless_quota_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1615,7 +1615,7 @@ pub fn create_resource_package(req: CreateResourcePackageRequest) -> CreateResou
     w.field("PackageCount", req.package_count)
     w.field_opt("PackageName", req.package_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5935,7 +5935,7 @@ pub fn inquire_price_create(req: InquirePriceCreateRequest) -> InquirePriceCreat
     w.field_opt("StorageVersion", req.storage_version)
     w.field_opt("IsMultiAz", req.is_multi_az)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5977,7 +5977,7 @@ pub fn inquire_price_modify(req: InquirePriceModifyRequest) -> InquirePriceModif
     w.field_opt("DeviceType", req.device_type)
     w.field_opt("Ccu", req.ccu)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -6016,7 +6016,7 @@ pub fn inquire_price_multi_spec(req: InquirePriceMultiSpecRequest) -> InquirePri
     w.field_str("StoragePayMode", req.storage_pay_mode)
     w.field("GoodsSpecs", req.goods_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7004,7 +7004,7 @@ pub fn modify_cluster_period_scale_policy(req: ModifyClusterPeriodScalePolicyReq
     w.field_opt("MinCpu", req.min_cpu)
     w.field_opt("MaxCpu", req.max_cpu)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7917,7 +7917,7 @@ pub fn modify_serverless_strategy(req: ModifyServerlessStrategyRequest) -> Modif
     w.field_opt("UpgradeType", req.upgrade_type)
     w.field_opt("SecurityGroupIdsForNewRo", req.security_group_ids_for_new_ro)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8727,7 +8727,7 @@ pub fn renew_clusters(req: RenewClustersRequest) -> RenewClustersResponse
     w.field_str("TimeUnit", req.time_unit)
     w.field_opt("DealMode", req.deal_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -9146,7 +9146,7 @@ pub fn rollback_to_new_cluster(req: RollbackToNewClusterRequest) -> RollbackToNe
     w.field_opt("SemiSyncTimeout", req.semi_sync_timeout)
     w.field_opt("SlaveZone", req.slave_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -9260,7 +9260,7 @@ pub fn set_instance_serverless_quota(req: SetInstanceServerlessQuotaRequest) -> 
     w.field_str("ClusterId", req.cluster_id)
     w.field_opt("ServerlessQuotaConfigs", req.serverless_quota_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -40,7 +40,7 @@ pub fn create_service_configuration_orupdate(req: CreateServiceConfigurationOrup
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SERVICE_CONFIGURATION_ORUPDATE, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn endpoints_create_or_update(req: EndpointsCreateOrUpdateRequest) -> Endpoi
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -440,7 +440,7 @@ pub fn list_endpoint_credentials(req: ListEndpointCredentialsRequest) -> Endpoin
     w.begin_object()
     w.field_opt("serviceName", req.service_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ENDPOINT_CREDENTIALS, to, move call, move about)? {
@@ -481,7 +481,7 @@ pub fn list_endpoint_ingress_gateway_credentials(req: ListEndpointIngressGateway
     w.begin_object()
     w.field_opt("serviceName", req.service_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ENDPOINT_INGRESS_GATEWAY_CREDENTIALS, to, move call, move about)? {
@@ -521,7 +521,7 @@ pub fn list_endpoint_managed_proxy_details(req: ListEndpointManagedProxyDetailsR
     w.field_opt("hostname", req.hostname)
     w.field_opt("serviceName", req.service_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ENDPOINT_MANAGED_PROXY_DETAILS, to, move call, move about)? {
@@ -1188,7 +1188,7 @@ pub fn post_generate_gcp_template(req: PostGenerateGcpTemplateRequest) -> std.js
     w.field_opt("gcpCloudProfile", req.gcp_cloud_profile)
     w.field_opt("gcpTemplateFormat", req.gcp_template_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_GENERATE_GCP_TEMPLATE, to, move call, move about)? {
@@ -1237,7 +1237,7 @@ pub fn public_cloud_connectors_create_or_update(req: PublicCloudConnectorsCreate
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUBLIC_CLOUD_CONNECTORS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1393,7 +1393,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENDPOINT, to, move call, move about)? {

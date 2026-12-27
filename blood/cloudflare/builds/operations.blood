@@ -71,7 +71,7 @@ pub fn create_build(req: CreateBuildRequest) -> CreateBuildResponse
     w.field_opt("commit_hash", req.commit_hash)
     w.field_opt("seed_repo", req.seed_repo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUILD, to, move call, move about)? {
@@ -150,7 +150,7 @@ pub fn create_preview_build(req: CreatePreviewBuildRequest) -> CreatePreviewBuil
     w.field_opt("commit_hash", req.commit_hash)
     w.field_opt("seed_repo", req.seed_repo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PREVIEW_BUILD, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_trigger_build(req: CreateTriggerBuildRequest) -> CreateTriggerBuil
     w.field_opt("commit_hash", req.commit_hash)
     w.field_opt("seed_repo", req.seed_repo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRIGGER_BUILD, to, move call, move about)? {
@@ -1558,7 +1558,7 @@ pub fn replace_repo_connection(req: ReplaceRepoConnectionRequest) -> ReplaceRepo
     w.field_str("repo_id", req.repo_id)
     w.field_str("repo_name", req.repo_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_REPO_CONNECTION, to, move call, move about)? {

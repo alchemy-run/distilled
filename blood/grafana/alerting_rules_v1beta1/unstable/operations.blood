@@ -1364,7 +1364,7 @@ pub fn search_alert_rules(req: SearchAlertRulesRequest) -> SearchResults
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_ALERT_RULES, to, move call, move about)? {
@@ -1408,7 +1408,7 @@ pub fn search_recording_rules(req: SearchRecordingRulesRequest) -> SearchResults
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_RECORDING_RULES, to, move call, move about)? {
@@ -1452,7 +1452,7 @@ pub fn search_rule_sequences(req: SearchRuleSequencesRequest) -> SearchResults
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_RULE_SEQUENCES, to, move call, move about)? {

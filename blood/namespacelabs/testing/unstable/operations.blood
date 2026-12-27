@@ -42,7 +42,7 @@ pub fn complete_test_run(req: CompleteTestRunRequest) -> ()
     w.field_opt("summary", req.summary)
     w.field_opt("completedAt", req.completed_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_TEST_RUN, to, move call, move about)? {

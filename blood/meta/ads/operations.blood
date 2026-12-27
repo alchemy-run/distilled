@@ -269,7 +269,7 @@ pub fn create_ad_account_ad_place_page_sets(req: CreateAdAccountAdPlacePageSetsR
     w.field_str("parent_page", req.parent_page)
     w.field_opt("targeted_area_type", req.targeted_area_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_AD_PLACE_PAGE_SETS, to, move call, move about)? {
@@ -306,7 +306,7 @@ pub fn create_ad_account_ad_place_page_sets_async(req: CreateAdAccountAdPlacePag
     w.field_str("parent_page", req.parent_page)
     w.field_opt("targeted_area_type", req.targeted_area_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_AD_PLACE_PAGE_SETS_ASYNC, to, move call, move about)? {
@@ -905,7 +905,7 @@ pub fn create_ad_account_agencies(req: CreateAdAccountAgenciesRequest) -> AdAcco
     w.field_str("business", req.business)
     w.field_opt("permitted_tasks", req.permitted_tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_AGENCIES, to, move call, move about)? {
@@ -940,7 +940,7 @@ pub fn create_ad_account_assigned_users(req: CreateAdAccountAssignedUsersRequest
     w.field_opt("tasks", req.tasks)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_ASSIGNED_USERS, to, move call, move about)? {
@@ -1118,7 +1118,7 @@ pub fn create_ad_account_brand_safety_content_filter_levels(req: CreateAdAccount
     w.field("brand_safety_content_filter_levels", req.brand_safety_content_filter_levels)
     w.field_opt("business_id", req.business_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_BRAND_SAFETY_CONTENT_FILTER_LEVELS, to, move call, move about)? {
@@ -1360,7 +1360,7 @@ pub fn create_ad_account_customconversions(req: CreateAdAccountCustomconversions
     w.field_str("name", req.name)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_CUSTOMCONVERSIONS, to, move call, move about)? {
@@ -1936,7 +1936,7 @@ pub fn create_ad_account_video_ads(req: CreateAdAccountVideoAdsRequest) -> AdVid
     w.field_opt("video_id", req.video_id)
     w.field_opt("video_state", req.video_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT_VIDEO_ADS, to, move call, move about)? {
@@ -2729,7 +2729,7 @@ pub fn create_ads_pixel_agencies(req: CreateAdsPixelAgenciesRequest) -> AdsPixel
     w.field_str("business", req.business)
     w.field("permitted_tasks", req.permitted_tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADS_PIXEL_AGENCIES, to, move call, move about)? {
@@ -2798,7 +2798,7 @@ pub fn create_ads_pixel_assigned_users(req: CreateAdsPixelAssignedUsersRequest) 
     w.field("tasks", req.tasks)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADS_PIXEL_ASSIGNED_USERS, to, move call, move about)? {
@@ -3011,7 +3011,7 @@ pub fn create_ads_value_adjustment_rule_collection_deleteruleset(req: CreateAdsV
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADS_VALUE_ADJUSTMENT_RULE_COLLECTION_DELETERULESET, to, move call, move about)? {
@@ -3631,7 +3631,7 @@ pub fn create_business_asset_group_assigned_users(req: CreateBusinessAssetGroupA
     w.field_opt("pixel_tasks", req.pixel_tasks)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_ASSET_GROUP_ASSIGNED_USERS, to, move call, move about)? {
@@ -3974,7 +3974,7 @@ pub fn create_business_business_users(req: CreateBusinessBusinessUsersRequest) -
     w.field_opt("role", req.role)
     w.field_opt("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_BUSINESS_USERS, to, move call, move about)? {
@@ -4077,7 +4077,7 @@ pub fn create_business_client_pages(req: CreateBusinessClientPagesRequest) -> Bu
     w.field("page_id", req.page_id)
     w.field_opt("permitted_tasks", req.permitted_tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_CLIENT_PAGES, to, move call, move about)? {
@@ -4191,7 +4191,7 @@ pub fn create_business_customconversions(req: CreateBusinessCustomconversionsReq
     w.field_str("name", req.name)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_CUSTOMCONVERSIONS, to, move call, move about)? {
@@ -4264,7 +4264,7 @@ pub fn create_business_images(req: CreateBusinessImagesRequest) -> BusinessImage
     w.field_opt("name", req.name)
     w.field_opt("validation_ad_placements", req.validation_ad_placements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_IMAGES, to, move call, move about)? {
@@ -4306,7 +4306,7 @@ pub fn create_business_managed_businesses(req: CreateBusinessManagedBusinessesRe
     w.field_opt("timezone_id", req.timezone_id)
     w.field_opt("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_MANAGED_BUSINESSES, to, move call, move about)? {
@@ -4360,7 +4360,7 @@ pub fn create_business_managed_partner_businesses(req: CreateBusinessManagedPart
     w.field_opt("timezone_id", req.timezone_id)
     w.field("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_MANAGED_PARTNER_BUSINESSES, to, move call, move about)? {
@@ -4490,7 +4490,7 @@ pub fn create_business_openbridge_configurations(req: CreateBusinessOpenbridgeCo
     w.field_opt("sgw_instance_url", req.sgw_instance_url)
     w.field_opt("sgw_pixel_id", req.sgw_pixel_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_OPENBRIDGE_CONFIGURATIONS, to, move call, move about)? {
@@ -4602,7 +4602,7 @@ pub fn create_business_owned_businesses(req: CreateBusinessOwnedBusinessesReques
     w.field_opt("timezone_id", req.timezone_id)
     w.field("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_OWNED_BUSINESSES, to, move call, move about)? {
@@ -4951,7 +4951,7 @@ pub fn create_business_system_users(req: CreateBusinessSystemUsersRequest) -> Sy
     w.field_opt("role", req.role)
     w.field_opt("system_user_id", req.system_user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUSINESS_SYSTEM_USERS, to, move call, move about)? {
@@ -6100,7 +6100,7 @@ pub fn create_product_catalog_assigned_users(req: CreateProductCatalogAssignedUs
     w.field("tasks", req.tasks)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_CATALOG_ASSIGNED_USERS, to, move call, move about)? {
@@ -6567,7 +6567,7 @@ pub fn create_product_catalog_items_batch_items_batch(req: CreateProductCatalogI
     w.field_opt("requests", req.requests)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_CATALOG_ITEMS_BATCH_ITEMS_BATCH, to, move call, move about)? {
@@ -6642,7 +6642,7 @@ pub fn create_product_catalog_localized_items_batch_localized_items_batch(req: C
     w.field_opt("requests", req.requests)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_CATALOG_LOCALIZED_ITEMS_BATCH_LOCALIZED_ITEMS_BATCH, to, move call, move about)? {
@@ -6882,7 +6882,7 @@ pub fn create_product_catalog_product_feeds(req: CreateProductCatalogProductFeed
     w.field_opt("update_schedule", req.update_schedule)
     w.field_opt("use_case", req.use_case)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_CATALOG_PRODUCT_FEEDS, to, move call, move about)? {
@@ -7434,7 +7434,7 @@ pub fn create_product_catalog_version_items_batch_version_items_batch(req: Creat
     w.field_opt("requests", req.requests)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_CATALOG_VERSION_ITEMS_BATCH_VERSION_ITEMS_BATCH, to, move call, move about)? {
@@ -7890,7 +7890,7 @@ pub fn create_whats_app_business_account_assigned_users(req: CreateWhatsAppBusin
     w.field("tasks", req.tasks)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHATS_APP_BUSINESS_ACCOUNT_ASSIGNED_USERS, to, move call, move about)? {
@@ -7997,7 +7997,7 @@ pub fn create_whats_app_business_account_flows(req: CreateWhatsAppBusinessAccoun
     w.field_str("name", req.name)
     w.field_opt("publish", req.publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHATS_APP_BUSINESS_ACCOUNT_FLOWS, to, move call, move about)? {
@@ -8235,7 +8235,7 @@ pub fn create_whats_app_business_account_payment_configuration(req: CreateWhatsA
     w.field_opt("purpose_code", req.purpose_code)
     w.field_opt("redirect_url", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHATS_APP_BUSINESS_ACCOUNT_PAYMENT_CONFIGURATION, to, move call, move about)? {
@@ -8522,7 +8522,7 @@ pub fn create_whats_app_business_pre_verified_phone_number_request_code(req: Cre
     w.field("code_method", req.code_method)
     w.field_str("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHATS_APP_BUSINESS_PRE_VERIFIED_PHONE_NUMBER_REQUEST_CODE, to, move call, move about)? {
@@ -52853,7 +52853,7 @@ pub fn update_ad_async_request_set(req: UpdateAdAsyncRequestSetRequest) -> Graph
     w.field_opt("notification_mode", req.notification_mode)
     w.field_opt("notification_uri", req.notification_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_AD_ASYNC_REQUEST_SET, to, move call, move about)? {
@@ -53097,7 +53097,7 @@ pub fn update_ads_pixel(req: UpdateAdsPixelRequest) -> GraphSuccess
     w.field_opt("server_events_business_ids_add", req.server_events_business_ids_add)
     w.field_opt("server_events_business_ids_remove", req.server_events_business_ids_remove)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ADS_PIXEL, to, move call, move about)? {
@@ -53181,7 +53181,7 @@ pub fn update_ad_study_cell(req: UpdateAdStudyCellRequest) -> GraphSuccess
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_AD_STUDY_CELL, to, move call, move about)? {
@@ -53357,7 +53357,7 @@ pub fn update_business(req: UpdateBusinessRequest) -> GraphSuccess
     w.field_opt("two_factor_type", req.two_factor_type)
     w.field_opt("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BUSINESS, to, move call, move about)? {
@@ -53391,7 +53391,7 @@ pub fn update_business_agreement(req: UpdateBusinessAgreementRequest) -> GraphSu
     w.field_opt("asset_id", req.asset_id)
     w.field_opt("request_status", req.request_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_AGREEMENT, to, move call, move about)? {
@@ -53491,7 +53491,7 @@ pub fn update_business_role_request(req: UpdateBusinessRoleRequestRequest) -> Gr
     w.field_opt("role", req.role)
     w.field_opt("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_ROLE_REQUEST, to, move call, move about)? {
@@ -53532,7 +53532,7 @@ pub fn update_business_user(req: UpdateBusinessUserRequest) -> GraphSuccess
     w.field_opt("tasks", req.tasks)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_USER, to, move call, move about)? {
@@ -53766,7 +53766,7 @@ pub fn update_custom_conversion(req: UpdateCustomConversionRequest) -> GraphSucc
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_CONVERSION, to, move call, move about)? {
@@ -54067,7 +54067,7 @@ pub fn update_leadgen_form(req: UpdateLeadgenFormRequest) -> GraphSuccess
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LEADGEN_FORM, to, move call, move about)? {
@@ -54121,7 +54121,7 @@ pub fn update_open_bridge_configuration(req: UpdateOpenBridgeConfigurationReques
     w.field_opt("sgw_instance_url", req.sgw_instance_url)
     w.field_opt("sgw_pixel_id", req.sgw_pixel_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_OPEN_BRIDGE_CONFIGURATION, to, move call, move about)? {
@@ -54155,7 +54155,7 @@ pub fn update_private_lift_study_instance(req: UpdatePrivateLiftStudyInstanceReq
     w.field_opt("operation", req.operation)
     w.field_opt("run_id", req.run_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LIFT_STUDY_INSTANCE, to, move call, move about)? {
@@ -54239,7 +54239,7 @@ pub fn update_product_feed(req: UpdateProductFeedRequest) -> GraphSuccess
     w.field_opt("schedule", req.schedule)
     w.field_opt("update_schedule", req.update_schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PRODUCT_FEED, to, move call, move about)? {

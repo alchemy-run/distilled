@@ -93,7 +93,7 @@ pub fn authentication_settings_create_or_update(req: AuthenticationSettingsCreat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTHENTICATION_SETTINGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -143,7 +143,7 @@ pub fn create_health_model(req: CreateHealthModelRequest) -> CreateHealthModelRe
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_HEALTH_MODEL, to, move call, move about)? {
@@ -448,7 +448,7 @@ pub fn discovery_rules_create_or_update(req: DiscoveryRulesCreateOrUpdateRequest
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DISCOVERY_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -497,7 +497,7 @@ pub fn entities_create_or_update(req: EntitiesCreateOrUpdateRequest) -> Entities
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENTITIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -544,7 +544,7 @@ pub fn entities_ingest_health_report(req: EntitiesIngestHealthReportRequest) -> 
     w.field_opt("expiresInMinutes", req.expires_in_minutes)
     w.field_opt("additionalContext", req.additional_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENTITIES_INGEST_HEALTH_REPORT, to, move call, move about)? {
@@ -1574,7 +1574,7 @@ pub fn signal_definitions_create_or_update(req: SignalDefinitionsCreateOrUpdateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SIGNAL_DEFINITIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1622,7 +1622,7 @@ pub fn update_health_model(req: UpdateHealthModelRequest) -> UpdateHealthModelRe
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HEALTH_MODEL, to, move call, move about)? {

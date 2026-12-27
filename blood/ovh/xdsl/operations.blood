@@ -83,7 +83,7 @@ pub fn add_monitoring_notification(req: AddMonitoringNotificationRequest) -> Xds
     w.field_opt("smsAccount", req.sms_account)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_MONITORING_NOTIFICATION, to, move call, move about)? {
@@ -126,7 +126,7 @@ pub fn add_port_mapping(req: AddPortMappingRequest) -> XdslPortMapping
     w.field_str("name", req.name)
     w.field("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PORT_MAPPING, to, move call, move about)? {
@@ -3144,7 +3144,7 @@ pub fn put_xdsl_modem(req: PutXdslModemRequest) -> ()
     w.field_opt("managedByOvh", req.managed_by_ovh)
     w.field_patch("mtuSize", req.mtu_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_XDSL_MODEM, to, move call, move about)? {
@@ -3182,7 +3182,7 @@ pub fn put_xdsl_modem_lan(req: PutXdslModemLanRequest) -> ()
     w.field_opt("addressingType", req.addressing_type)
     w.field_opt("subnetMask", req.subnet_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_XDSL_MODEM_LAN, to, move call, move about)? {
@@ -3270,7 +3270,7 @@ pub fn put_xdsl_modem_wifi(req: PutXdslModemWifiRequest) -> ()
     w.field_opt("securityKey", req.security_key)
     w.field_opt("securityType", req.security_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_XDSL_MODEM_WIFI, to, move call, move about)? {
@@ -3307,7 +3307,7 @@ pub fn put_xdsl_modem_wifi_radio(req: PutXdslModemWifiRadioRequest) -> XdslTask
     w.field_opt("channel", req.channel)
     w.field_opt("channelMode", req.channel_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_XDSL_MODEM_WIFI_RADIO, to, move call, move about)? {
@@ -3344,7 +3344,7 @@ pub fn put_xdsl_rma(req: PutXdslRmaRequest) -> ()
     w.field_opt("process", req.process)
     w.field_opt("shippingContact", req.shipping_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_XDSL_RMA, to, move call, move about)? {
@@ -3903,7 +3903,7 @@ pub fn set_wifi_mesh_status(req: SetWifiMeshStatusRequest) -> XdslTask
     w.begin_object()
     w.field("wifiMesh", req.wifi_mesh)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_WIFI_MESH_STATUS, to, move call, move about)? {
@@ -3938,7 +3938,7 @@ pub fn set_wifi_one_ssid_status(req: SetWifiOneSsidStatusRequest) -> XdslTask
     w.begin_object()
     w.field("wifiOneSsid", req.wifi_one_ssid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_WIFI_ONE_SSID_STATUS, to, move call, move about)? {
@@ -3973,7 +3973,7 @@ pub fn update_bloc_ip_status(req: UpdateBlocIPStatusRequest) -> XdslTask
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BLOC_IP_STATUS, to, move call, move about)? {
@@ -4008,7 +4008,7 @@ pub fn update_content_sharing_status(req: UpdateContentSharingStatusRequest) -> 
     w.begin_object()
     w.field("contentSharing", req.content_sharing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CONTENT_SHARING_STATUS, to, move call, move about)? {
@@ -4084,7 +4084,7 @@ pub fn update_ftp_status(req: UpdateFTPStatusRequest) -> XdslTask
     w.begin_object()
     w.field("ftp", req.ftp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_FTP_STATUS, to, move call, move about)? {
@@ -4154,7 +4154,7 @@ pub fn update_ipsec_alg_status(req: UpdateIpsecAlgStatusRequest) -> XdslTask
     w.begin_object()
     w.field("ipsecAlg", req.ipsec_alg)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_IPSEC_ALG_STATUS, to, move call, move about)? {
@@ -4193,7 +4193,7 @@ pub fn update_line_diagnostic(req: UpdateLineDiagnosticRequest) -> XdslLineDiagn
     w.field_opt("answers", req.answers)
     w.field("faultType", req.fault_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LINE_DIAGNOSTIC, to, move call, move about)? {
@@ -4228,7 +4228,7 @@ pub fn update_mail_sending(req: UpdateMailSendingRequest) -> XdslTask
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MAIL_SENDING, to, move call, move about)? {
@@ -4263,7 +4263,7 @@ pub fn update_modem_call_waiting(req: UpdateModemCallWaitingRequest) -> XdslTask
     w.begin_object()
     w.field("callWaiting", req.call_waiting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MODEM_CALL_WAITING, to, move call, move about)? {
@@ -4339,7 +4339,7 @@ pub fn update_monitoring_notification(req: UpdateMonitoringNotificationRequest) 
     w.field_opt("frequency", req.frequency)
     w.field_patch("phone", req.phone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONITORING_NOTIFICATION, to, move call, move about)? {
@@ -4382,7 +4382,7 @@ pub fn update_port_mapping(req: UpdatePortMappingRequest) -> ()
     w.field_patch("internalPortEnd", req.internal_port_end)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PORT_MAPPING, to, move call, move about)? {
@@ -4455,7 +4455,7 @@ pub fn update_rma_type(req: UpdateRMATypeRequest) -> ()
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RMA_TYPE, to, move call, move about)? {
@@ -4490,7 +4490,7 @@ pub fn update_sip_alg_status(req: UpdateSipAlgStatusRequest) -> XdslTask
     w.begin_object()
     w.field("sipAlg", req.sip_alg)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SIP_ALG_STATUS, to, move call, move about)? {
@@ -4525,7 +4525,7 @@ pub fn update_upnp_status(req: UpdateUpnpStatusRequest) -> XdslTask
     w.begin_object()
     w.field("upnp", req.upnp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_UPNP_STATUS, to, move call, move about)? {

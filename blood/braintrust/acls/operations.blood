@@ -112,7 +112,7 @@ pub fn create_acl(req: CreateAclRequest) -> Acl
     w.field_patch("restrict_object_type", req.restrict_object_type)
     w.field_patch("role_id", req.role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACL, to, move call, move about)? {
@@ -155,7 +155,7 @@ pub fn delete_acl(req: DeleteAclRequest) -> Acl
     w.field_patch("restrict_object_type", req.restrict_object_type)
     w.field_patch("role_id", req.role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_ACL, to, move call, move about)? {
@@ -364,7 +364,7 @@ pub fn update_acl_batch(req: UpdateAclBatchRequest) -> AclBatchUpdateResponse
     w.field_patch("add_acls", req.add_acls)
     w.field_patch("remove_acls", req.remove_acls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACL_BATCH, to, move call, move about)? {

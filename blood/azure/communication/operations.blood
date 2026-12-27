@@ -51,7 +51,7 @@ pub fn cancel_domain_verification(req: CancelDomainVerificationRequest) -> Cance
     w.begin_object()
     w.field("verificationType", req.verification_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CANCEL_DOMAIN_VERIFICATION, to, move call, move about)? {
@@ -139,7 +139,7 @@ pub fn communication_services_create_or_update(req: CommunicationServicesCreateO
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COMMUNICATION_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn domains_create_or_update(req: DomainsCreateOrUpdateRequest) -> DomainsCre
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DOMAINS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -555,7 +555,7 @@ pub fn domains_initiate_verification(req: DomainsInitiateVerificationRequest) ->
     w.begin_object()
     w.field("verificationType", req.verification_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOMAINS_INITIATE_VERIFICATION, to, move call, move about)? {
@@ -604,7 +604,7 @@ pub fn email_services_create_or_update(req: EmailServicesCreateOrUpdateRequest) 
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EMAIL_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1640,7 +1640,7 @@ pub fn regenerate_communication_service_key(req: RegenerateCommunicationServiceK
     w.begin_object()
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_COMMUNICATION_SERVICE_KEY, to, move call, move about)? {
@@ -1855,7 +1855,7 @@ pub fn update_communication_service(req: UpdateCommunicationServiceRequest) -> U
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMMUNICATION_SERVICE, to, move call, move about)? {
@@ -1905,7 +1905,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {

@@ -104,7 +104,7 @@ pub fn add_permissions_matters(req: AddPermissionsMattersRequest) -> MatterPermi
     w.field_opt("matterPermission", req.matter_permission)
     w.field_opt("sendEmails", req.send_emails)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PERMISSIONS_MATTERS, to, move call, move about)? {
@@ -263,7 +263,7 @@ pub fn count_matters(req: CountMattersRequest) -> Operation
     w.field_opt("view", req.r#view)
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COUNT_MATTERS, to, move call, move about)? {
@@ -318,7 +318,7 @@ pub fn create_matters(req: CreateMattersRequest) -> Matter
     w.field_opt("state", req.state)
     w.field_opt("matterPermissions", req.matter_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MATTERS, to, move call, move about)? {
@@ -379,7 +379,7 @@ pub fn create_matters_exports(req: CreateMattersExportsRequest) -> Export
     w.field_opt("exportOptions", req.export_options)
     w.field_opt("requester", req.requester)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MATTERS_EXPORTS, to, move call, move about)? {
@@ -437,7 +437,7 @@ pub fn create_matters_holds(req: CreateMattersHoldsRequest) -> Hold
     w.field_opt("corpus", req.corpus)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MATTERS_HOLDS, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn create_matters_saved_queries(req: CreateMattersSavedQueriesRequest) -> Sa
     w.field_opt("displayName", req.display_name)
     w.field_opt("savedQueryId", req.saved_query_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MATTERS_SAVED_QUERIES, to, move call, move about)? {
@@ -1692,7 +1692,7 @@ pub fn update_matters(req: UpdateMattersRequest) -> Matter
     w.field_opt("state", req.state)
     w.field_opt("matterPermissions", req.matter_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MATTERS, to, move call, move about)? {
@@ -1752,7 +1752,7 @@ pub fn update_matters_holds(req: UpdateMattersHoldsRequest) -> Hold
     w.field_opt("corpus", req.corpus)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MATTERS_HOLDS, to, move call, move about)? {

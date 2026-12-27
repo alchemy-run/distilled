@@ -603,7 +603,7 @@ pub fn create_as_building_check_ins(req: CreateAsBuildingCheckInsRequest) -> Che
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_BUILDING_CHECK_INS, to, move call, move about)? {
@@ -641,7 +641,7 @@ pub fn create_as_desk_check_ins(req: CreateAsDeskCheckInsRequest) -> CheckInClai
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_DESK_CHECK_INS, to, move call, move about)? {
@@ -679,7 +679,7 @@ pub fn create_as_floor_check_ins(req: CreateAsFloorCheckInsRequest) -> CheckInCl
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_FLOOR_CHECK_INS, to, move call, move about)? {
@@ -717,7 +717,7 @@ pub fn create_as_room_check_ins(req: CreateAsRoomCheckInsRequest) -> CheckInClai
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_ROOM_CHECK_INS, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn create_as_room_list_check_ins(req: CreateAsRoomListCheckInsRequest) -> Ch
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_ROOM_LIST_CHECK_INS, to, move call, move about)? {
@@ -793,7 +793,7 @@ pub fn create_as_section_check_ins(req: CreateAsSectionCheckInsRequest) -> Check
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_SECTION_CHECK_INS, to, move call, move about)? {
@@ -831,7 +831,7 @@ pub fn create_as_workspace_check_ins(req: CreateAsWorkspaceCheckInsRequest) -> C
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WORKSPACE_CHECK_INS, to, move call, move about)? {
@@ -872,7 +872,7 @@ pub fn create_check_ins(req: CreateCheckInsRequest) -> CheckInClaim
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHECK_INS, to, move call, move about)? {
@@ -1028,7 +1028,7 @@ pub fn create_place(req: CreatePlaceRequest) -> CreatePlaceResponse
     w.field_patch("placeId", req.place_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLACE, to, move call, move about)? {
@@ -1085,7 +1085,7 @@ pub fn create_rooms(req: CreateRoomsRequest) -> CreateRoomsResponse
     w.field_opt("teamsEnabledState", req.teams_enabled_state)
     w.field_patch("videoDeviceName", req.video_device_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROOMS, to, move call, move about)? {
@@ -1125,7 +1125,7 @@ pub fn create_rooms_check_ins(req: CreateRoomsCheckInsRequest) -> CheckInClaim
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROOMS_CHECK_INS, to, move call, move about)? {
@@ -1256,7 +1256,7 @@ pub fn create_workspaces(req: CreateWorkspacesRequest) -> CreateWorkspacesRespon
     w.field_patch("mode", req.mode)
     w.field_opt("nickname", req.nickname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKSPACES, to, move call, move about)? {
@@ -1296,7 +1296,7 @@ pub fn create_workspaces_check_ins(req: CreateWorkspacesCheckInsRequest) -> Chec
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKSPACES_CHECK_INS, to, move call, move about)? {
@@ -5692,7 +5692,7 @@ pub fn update_as_building_check_ins(req: UpdateAsBuildingCheckInsRequest) -> Che
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_BUILDING_CHECK_INS, to, move call, move about)? {
@@ -5731,7 +5731,7 @@ pub fn update_as_desk_check_ins(req: UpdateAsDeskCheckInsRequest) -> CheckInClai
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_DESK_CHECK_INS, to, move call, move about)? {
@@ -5770,7 +5770,7 @@ pub fn update_as_floor_check_ins(req: UpdateAsFloorCheckInsRequest) -> CheckInCl
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_FLOOR_CHECK_INS, to, move call, move about)? {
@@ -5809,7 +5809,7 @@ pub fn update_as_room_check_ins(req: UpdateAsRoomCheckInsRequest) -> CheckInClai
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_ROOM_CHECK_INS, to, move call, move about)? {
@@ -5848,7 +5848,7 @@ pub fn update_as_room_list_check_ins(req: UpdateAsRoomListCheckInsRequest) -> Ch
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_ROOM_LIST_CHECK_INS, to, move call, move about)? {
@@ -5887,7 +5887,7 @@ pub fn update_as_section_check_ins(req: UpdateAsSectionCheckInsRequest) -> Check
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_SECTION_CHECK_INS, to, move call, move about)? {
@@ -5926,7 +5926,7 @@ pub fn update_as_workspace_check_ins(req: UpdateAsWorkspaceCheckInsRequest) -> C
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WORKSPACE_CHECK_INS, to, move call, move about)? {
@@ -5965,7 +5965,7 @@ pub fn update_check_ins(req: UpdateCheckInsRequest) -> CheckInClaim
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHECK_INS, to, move call, move about)? {
@@ -6168,7 +6168,7 @@ pub fn update_place(req: UpdatePlaceRequest) -> UpdatePlaceResponse
     w.field_patch("placeId", req.place_id2)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLACE, to, move call, move about)? {
@@ -6226,7 +6226,7 @@ pub fn update_rooms(req: UpdateRoomsRequest) -> UpdateRoomsResponse
     w.field_opt("teamsEnabledState", req.teams_enabled_state)
     w.field_patch("videoDeviceName", req.video_device_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROOMS, to, move call, move about)? {
@@ -6267,7 +6267,7 @@ pub fn update_rooms_check_ins(req: UpdateRoomsCheckInsRequest) -> CheckInClaim
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROOMS_CHECK_INS, to, move call, move about)? {
@@ -6402,7 +6402,7 @@ pub fn update_workspaces(req: UpdateWorkspacesRequest) -> UpdateWorkspacesRespon
     w.field_patch("mode", req.mode)
     w.field_opt("nickname", req.nickname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACES, to, move call, move about)? {
@@ -6443,7 +6443,7 @@ pub fn update_workspaces_check_ins(req: UpdateWorkspacesCheckInsRequest) -> Chec
     w.field_patch("createdDateTime", req.created_date_time)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACES_CHECK_INS, to, move call, move about)? {

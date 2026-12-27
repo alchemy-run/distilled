@@ -40,7 +40,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     w.field_opt("jurisdiction", req.jurisdiction)
     w.field_str("namespace", req.r#namespace)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn create_namespace_token(req: CreateNamespaceTokenRequest) -> CreateNamespa
     w.field_opt("scope", req.r#scope)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE_TOKEN, to, move call, move about)? {

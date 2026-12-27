@@ -40,7 +40,7 @@ pub fn create_results(req: CreateResultsRequest) -> CreateResultsResponse
     w.field_patch("message", req.message)
     w.field_patch("resultType", req.result_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESULTS, to, move call, move about)? {
@@ -78,7 +78,7 @@ pub fn create_threat_assessment_requests(req: CreateThreatAssessmentRequestsRequ
     w.field_patch("requestSource", req.request_source)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_ASSESSMENT_REQUESTS, to, move call, move about)? {
@@ -791,7 +791,7 @@ pub fn update_results(req: UpdateResultsRequest) -> UpdateResultsResponse
     w.field_patch("message", req.message)
     w.field_patch("resultType", req.result_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESULTS, to, move call, move about)? {
@@ -833,7 +833,7 @@ pub fn update_threat_assessment_requests(req: UpdateThreatAssessmentRequestsRequ
     w.field_patch("requestSource", req.request_source)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_THREAT_ASSESSMENT_REQUESTS, to, move call, move about)? {

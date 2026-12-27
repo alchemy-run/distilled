@@ -70,7 +70,7 @@ pub fn update_workflow_sending_rules_partial(req: UpdateWorkflowSendingRulesPart
     w.field_opt("email_tracking_consent_mode", req.email_tracking_consent_mode)
     w.field_opt("capture_workflows_engagement_events", req.capture_workflows_engagement_events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW_SENDING_RULES_PARTIAL, to, move call, move about)? {

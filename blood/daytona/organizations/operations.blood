@@ -193,7 +193,7 @@ pub fn create_organization_invitation(req: CreateOrganizationInvitationRequest) 
     w.field("assignedRoleIds", req.assigned_role_ids)
     w.field_opt("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_INVITATION, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn create_organization_role(req: CreateOrganizationRoleRequest) -> Organizat
     w.field_str("description", req.description)
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_ROLE, to, move call, move about)? {
@@ -580,7 +580,7 @@ pub fn generate_workos_admin_portal_link(req: GenerateWorkosAdminPortalLinkReque
     w.begin_object()
     w.field("intent", req.intent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_WORKOS_ADMIN_PORTAL_LINK, to, move call, move about)? {
@@ -1467,7 +1467,7 @@ pub fn update_access_for_organization_member(req: UpdateAccessForOrganizationMem
     w.field("role", req.role)
     w.field("assignedRoleIds", req.assigned_role_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_FOR_ORGANIZATION_MEMBER, to, move call, move about)? {
@@ -1644,7 +1644,7 @@ pub fn update_organization_invitation(req: UpdateOrganizationInvitationRequest) 
     w.field("assignedRoleIds", req.assigned_role_ids)
     w.field_opt("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_INVITATION, to, move call, move about)? {
@@ -1733,7 +1733,7 @@ pub fn update_organization_role(req: UpdateOrganizationRoleRequest) -> Organizat
     w.field_str("description", req.description)
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_ROLE, to, move call, move about)? {

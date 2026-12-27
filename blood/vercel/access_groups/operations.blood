@@ -46,7 +46,7 @@ pub fn create_access_group(req: CreateAccessGroupRequest) -> CreateAccessGroupRe
     w.field_opt("projects", req.projects)
     w.field_opt("membersToAdd", req.members_to_add)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_GROUP, to, move call, move about)? {
@@ -98,7 +98,7 @@ pub fn create_access_group_project(req: CreateAccessGroupProjectRequest) -> Crea
     w.field_str("projectId", req.project_id)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_GROUP_PROJECT, to, move call, move about)? {
@@ -496,7 +496,7 @@ pub fn update_access_group(req: UpdateAccessGroupRequest) -> UpdateAccessGroupRe
     w.field_opt("membersToAdd", req.members_to_add)
     w.field_opt("membersToRemove", req.members_to_remove)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_GROUP, to, move call, move about)? {
@@ -548,7 +548,7 @@ pub fn update_access_group_project(req: UpdateAccessGroupProjectRequest) -> Upda
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_GROUP_PROJECT, to, move call, move about)? {

@@ -211,7 +211,7 @@ pub fn create_properties(req: CreatePropertiesRequest) -> GoogleAnalyticsAdminV1
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("parent", req.parent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTIES, to, move call, move about)? {
@@ -329,7 +329,7 @@ pub fn create_properties_custom_dimensions(req: CreatePropertiesCustomDimensions
     w.field_opt("scope", req.r#scope)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTIES_CUSTOM_DIMENSIONS, to, move call, move about)? {
@@ -387,7 +387,7 @@ pub fn create_properties_custom_metrics(req: CreatePropertiesCustomMetricsReques
     w.field_opt("description", req.description)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTIES_CUSTOM_METRICS, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn create_properties_data_streams(req: CreatePropertiesDataStreamsRequest) -
     w.field_opt("createTime", req.create_time)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTIES_DATA_STREAMS, to, move call, move about)? {
@@ -2283,7 +2283,7 @@ pub fn patch_properties(req: PatchPropertiesRequest) -> GoogleAnalyticsAdminV1be
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("parent", req.parent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROPERTIES, to, move call, move about)? {
@@ -2401,7 +2401,7 @@ pub fn patch_properties_custom_dimensions(req: PatchPropertiesCustomDimensionsRe
     w.field_opt("scope", req.r#scope)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROPERTIES_CUSTOM_DIMENSIONS, to, move call, move about)? {
@@ -2460,7 +2460,7 @@ pub fn patch_properties_custom_metrics(req: PatchPropertiesCustomMetricsRequest)
     w.field_opt("description", req.description)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROPERTIES_CUSTOM_METRICS, to, move call, move about)? {
@@ -2520,7 +2520,7 @@ pub fn patch_properties_data_streams(req: PatchPropertiesDataStreamsRequest) -> 
     w.field_opt("createTime", req.create_time)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROPERTIES_DATA_STREAMS, to, move call, move about)? {
@@ -2953,7 +2953,7 @@ pub fn search_change_history_events_accounts(req: SearchChangeHistoryEventsAccou
     w.field_opt("earliestChangeTime", req.earliest_change_time)
     w.field_opt("resourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_CHANGE_HISTORY_EVENTS_ACCOUNTS, to, move call, move about)? {
@@ -3009,7 +3009,7 @@ pub fn update_data_retention_settings_properties(req: UpdateDataRetentionSetting
     w.field_opt("eventDataRetention", req.event_data_retention)
     w.field_opt("resetUserDataOnNewActivity", req.reset_user_data_on_new_activity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_RETENTION_SETTINGS_PROPERTIES, to, move call, move about)? {

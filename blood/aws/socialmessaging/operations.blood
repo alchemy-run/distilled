@@ -157,7 +157,7 @@ pub fn create_whats_app_flow(req: CreateWhatsAppFlowInput) -> CreateWhatsAppFlow
     w.field_opt("cloneFlowId", req.clone_flow_id)
     w.field_opt("endpointUri", req.endpoint_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WHATS_APP_FLOW, to, move call, move about)? {
@@ -2182,7 +2182,7 @@ pub fn update_linked_whats_app_business_account_phone_number(req: UpdateLinkedWh
     w.begin_object()
     w.field("callSettings", req.call_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LINKED_WHATS_APP_BUSINESS_ACCOUNT_PHONE_NUMBER, to, move call, move about)? {
@@ -2243,7 +2243,7 @@ pub fn update_whats_app_flow(req: UpdateWhatsAppFlowInput) -> ()
     w.field_opt("endpointUri", req.endpoint_uri)
     w.field_opt("metaAppId", req.meta_app_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WHATS_APP_FLOW, to, move call, move about)? {

@@ -53,7 +53,7 @@ pub fn create_projects_locations_taxonomies(req: CreateProjectsLocationsTaxonomi
     w.field_opt("activatedPolicyTypes", req.activated_policy_types)
     w.field_opt("taxonomyTimestamps", req.taxonomy_timestamps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_TAXONOMIES, to, move call, move about)? {
@@ -610,7 +610,7 @@ pub fn import_projects_locations_taxonomies(req: ImportProjectsLocationsTaxonomi
     w.field_opt("crossRegionalSource", req.cross_regional_source)
     w.field_opt("inlineSource", req.inline_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_TAXONOMIES, to, move call, move about)? {
@@ -795,7 +795,7 @@ pub fn patch_projects_locations_taxonomies(req: PatchProjectsLocationsTaxonomies
     w.field_opt("activatedPolicyTypes", req.activated_policy_types)
     w.field_opt("taxonomyTimestamps", req.taxonomy_timestamps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_TAXONOMIES, to, move call, move about)? {
@@ -907,7 +907,7 @@ pub fn replace_projects_locations_taxonomies(req: ReplaceProjectsLocationsTaxono
     w.begin_object()
     w.field_opt("serializedTaxonomy", req.serialized_taxonomy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_PROJECTS_LOCATIONS_TAXONOMIES, to, move call, move about)? {
@@ -959,7 +959,7 @@ pub fn set_config_organizations_locations(req: SetConfigOrganizationsLocationsRe
     w.field_opt("tagTemplateMigration", req.tag_template_migration)
     w.field_opt("catalogUiExperience", req.catalog_ui_experience)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_CONFIG_ORGANIZATIONS_LOCATIONS, to, move call, move about)? {
@@ -1011,7 +1011,7 @@ pub fn set_config_projects_locations(req: SetConfigProjectsLocationsRequest) -> 
     w.field_opt("tagTemplateMigration", req.tag_template_migration)
     w.field_opt("catalogUiExperience", req.catalog_ui_experience)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_CONFIG_PROJECTS_LOCATIONS, to, move call, move about)? {

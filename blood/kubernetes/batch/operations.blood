@@ -56,7 +56,7 @@ pub fn create_batch_v1_namespaced_cron_job(req: CreateBatchV1NamespacedCronJobRe
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BATCH_V1_NAMESPACED_CRON_JOB, to, move call, move about)? {
@@ -115,7 +115,7 @@ pub fn create_batch_v1_namespaced_job(req: CreateBatchV1NamespacedJobRequest) ->
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BATCH_V1_NAMESPACED_JOB, to, move call, move about)? {
@@ -771,7 +771,7 @@ pub fn patch_batch_v1_namespaced_cron_job(req: PatchBatchV1NamespacedCronJobRequ
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -842,7 +842,7 @@ pub fn patch_batch_v1_namespaced_cron_job_status(req: PatchBatchV1NamespacedCron
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -912,7 +912,7 @@ pub fn patch_batch_v1_namespaced_job(req: PatchBatchV1NamespacedJobRequest) -> I
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -983,7 +983,7 @@ pub fn patch_batch_v1_namespaced_job_status(req: PatchBatchV1NamespacedJobStatus
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1208,7 +1208,7 @@ pub fn replace_batch_v1_namespaced_cron_job(req: ReplaceBatchV1NamespacedCronJob
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_BATCH_V1_NAMESPACED_CRON_JOB, to, move call, move about)? {
@@ -1271,7 +1271,7 @@ pub fn replace_batch_v1_namespaced_cron_job_status(req: ReplaceBatchV1Namespaced
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_BATCH_V1_NAMESPACED_CRON_JOB_STATUS, to, move call, move about)? {
@@ -1333,7 +1333,7 @@ pub fn replace_batch_v1_namespaced_job(req: ReplaceBatchV1NamespacedJobRequest) 
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_BATCH_V1_NAMESPACED_JOB, to, move call, move about)? {
@@ -1396,7 +1396,7 @@ pub fn replace_batch_v1_namespaced_job_status(req: ReplaceBatchV1NamespacedJobSt
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_BATCH_V1_NAMESPACED_JOB_STATUS, to, move call, move about)? {

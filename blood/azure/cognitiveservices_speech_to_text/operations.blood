@@ -141,7 +141,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_opt("properties", req.properties)
     w.field_opt("contentUrl", req.content_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -2931,7 +2931,7 @@ pub fn submit_transcription(req: SubmitTranscriptionRequest) -> SubmitTranscript
     w.field_opt("contentContainerUrl", req.content_container_url)
     w.field_opt("dataset", req.dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_TRANSCRIPTION, to, move call, move about)? {

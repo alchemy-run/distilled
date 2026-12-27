@@ -47,7 +47,7 @@ pub fn create_dremio_instance(req: CreateDremioInstanceRequest) -> DremioRespons
     w.field_opt("description", req.description)
     w.field_str("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DREMIO_INSTANCE, to, move call, move about)? {
@@ -430,7 +430,7 @@ pub fn update_dremio_instance(req: UpdateDremioInstanceRequest) -> DremioRespons
     w.field_opt("description", req.description)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DREMIO_INSTANCE, to, move call, move about)? {

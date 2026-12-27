@@ -48,7 +48,7 @@ pub fn create_direct_setup_intent(req: CreateDirectSetupIntentRequest) -> SetupI
     w.field("payment_method", req.payment_method)
     w.field_patch("return_url", req.return_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -105,7 +105,7 @@ pub fn create_setup_intent(req: CreateSetupIntentRequest) -> SetupIntent
     w.field_patch("return_url", req.return_url)
     w.field_patch("three_ds_level", req.three_ds_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

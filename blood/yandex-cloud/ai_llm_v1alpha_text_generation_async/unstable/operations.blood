@@ -34,7 +34,7 @@ pub fn instruct_text_generation_async(req: InstructTextGenerationAsyncRequest) -
     w.field_opt("instructionUri", req.instruction_uri)
     w.field_opt("requestText", req.request_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTRUCT_TEXT_GENERATION_ASYNC, to, move call, move about)? {

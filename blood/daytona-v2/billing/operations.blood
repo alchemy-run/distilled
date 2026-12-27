@@ -1584,7 +1584,7 @@ pub fn set_plan(req: SetPlanRequest) -> BillingPlan
     w.begin_object()
     w.field("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PLAN, to, move call, move about)? {

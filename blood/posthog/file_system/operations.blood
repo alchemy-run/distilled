@@ -45,7 +45,7 @@ pub fn create_file_system(req: CreateFileSystemRequest) -> FileSystem2
     w.field_opt("meta", req.meta)
     w.field_patch("shortcut", req.shortcut)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FILE_SYSTEM, to, move call, move about)? {
@@ -200,7 +200,7 @@ pub fn file_system_undo_delete_create(req: FileSystemUndoDeleteCreateRequest) ->
     w.field_opt("meta", req.meta)
     w.field_patch("shortcut", req.shortcut)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FILE_SYSTEM_UNDO_DELETE_CREATE, to, move call, move about)? {
@@ -436,7 +436,7 @@ pub fn update_file_system(req: UpdateFileSystemRequest) -> FileSystem2
     w.field_opt("meta", req.meta)
     w.field_patch("shortcut", req.shortcut)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FILE_SYSTEM, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn update_file_system_partial(req: UpdateFileSystemPartialRequest) -> FileSy
     w.field_opt("meta", req.meta)
     w.field_patch("shortcut", req.shortcut)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FILE_SYSTEM_PARTIAL, to, move call, move about)? {

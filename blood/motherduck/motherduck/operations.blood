@@ -135,7 +135,7 @@ pub fn create_short_lived_token(req: CreateShortLivedTokenRequest) -> CreateShor
     w.field("token_type", req.token_type)
     w.field_opt("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHORT_LIVED_TOKEN, to, move call, move about)? {
@@ -183,7 +183,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     w.field_opt("description", req.description)
     w.field_opt("token_type", req.token_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn set_duckling_config(req: SetDucklingConfigRequest) -> SetDucklingConfigRe
     w.begin_object()
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DUCKLING_CONFIG, to, move call, move about)? {

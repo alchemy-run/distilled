@@ -158,7 +158,7 @@ pub fn create_projects_instances(req: CreateProjectsInstancesRequest) -> Operati
     w.field_opt("instanceId", req.instance_id)
     w.field_opt("instance", req.instance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_INSTANCES, to, move call, move about)? {
@@ -222,7 +222,7 @@ pub fn create_projects_instances_app_profiles(req: CreateProjectsInstancesAppPro
     w.field_opt("description", req.description)
     w.field_opt("multiClusterRoutingUseAny", req.multi_cluster_routing_use_any)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_INSTANCES_APP_PROFILES, to, move call, move about)? {
@@ -286,7 +286,7 @@ pub fn create_projects_instances_clusters(req: CreateProjectsInstancesClustersRe
     w.field_opt("nodeScalingFactor", req.node_scaling_factor)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_INSTANCES_CLUSTERS, to, move call, move about)? {
@@ -470,7 +470,7 @@ pub fn create_projects_instances_materialized_views(req: CreateProjectsInstances
     w.field_opt("name", req.name)
     w.field_opt("clusterStates", req.cluster_states)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_INSTANCES_MATERIALIZED_VIEWS, to, move call, move about)? {
@@ -2877,7 +2877,7 @@ pub fn modify_column_families_projects_instances_tables(req: ModifyColumnFamilie
     w.field_opt("ignoreWarnings", req.ignore_warnings)
     w.field_opt("modifications", req.modifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODIFY_COLUMN_FAMILIES_PROJECTS_INSTANCES_TABLES, to, move call, move about)? {
@@ -2941,7 +2941,7 @@ pub fn partial_update_cluster_projects_instances_clusters(req: PartialUpdateClus
     w.field_opt("clusterConfig", req.cluster_config)
     w.field_opt("nodeScalingFactor", req.node_scaling_factor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_CLUSTER_PROJECTS_INSTANCES_CLUSTERS, to, move call, move about)? {
@@ -3004,7 +3004,7 @@ pub fn partial_update_instance_projects_instances(req: PartialUpdateInstanceProj
     w.field_opt("state", req.state)
     w.field_opt("satisfiesPzi", req.satisfies_pzi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_INSTANCE_PROJECTS_INSTANCES, to, move call, move about)? {
@@ -3066,7 +3066,7 @@ pub fn patch_projects_instances_app_profiles(req: PatchProjectsInstancesAppProfi
     w.field_opt("description", req.description)
     w.field_opt("multiClusterRoutingUseAny", req.multi_cluster_routing_use_any)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_INSTANCES_APP_PROFILES, to, move call, move about)? {
@@ -3237,7 +3237,7 @@ pub fn patch_projects_instances_materialized_views(req: PatchProjectsInstancesMa
     w.field_opt("etag", req.etag)
     w.field_opt("clusterStates", req.cluster_states)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_INSTANCES_MATERIALIZED_VIEWS, to, move call, move about)? {
@@ -3524,7 +3524,7 @@ pub fn set_iam_policy_projects_instances(req: SetIamPolicyProjectsInstancesReque
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES, to, move call, move about)? {
@@ -3576,7 +3576,7 @@ pub fn set_iam_policy_projects_instances_clusters_backups(req: SetIamPolicyProje
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES_CLUSTERS_BACKUPS, to, move call, move about)? {
@@ -3628,7 +3628,7 @@ pub fn set_iam_policy_projects_instances_logical_views(req: SetIamPolicyProjects
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES_LOGICAL_VIEWS, to, move call, move about)? {
@@ -3680,7 +3680,7 @@ pub fn set_iam_policy_projects_instances_materialized_views(req: SetIamPolicyPro
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES_MATERIALIZED_VIEWS, to, move call, move about)? {
@@ -3732,7 +3732,7 @@ pub fn set_iam_policy_projects_instances_tables(req: SetIamPolicyProjectsInstanc
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES_TABLES, to, move call, move about)? {
@@ -3784,7 +3784,7 @@ pub fn set_iam_policy_projects_instances_tables_authorized_views(req: SetIamPoli
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES_TABLES_AUTHORIZED_VIEWS, to, move call, move about)? {
@@ -3836,7 +3836,7 @@ pub fn set_iam_policy_projects_instances_tables_schema_bundles(req: SetIamPolicy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_INSTANCES_TABLES_SCHEMA_BUNDLES, to, move call, move about)? {
@@ -4300,7 +4300,7 @@ pub fn update_memory_layer_projects_instances_clusters(req: UpdateMemoryLayerPro
     w.field_opt("etag", req.etag)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMORY_LAYER_PROJECTS_INSTANCES_CLUSTERS, to, move call, move about)? {
@@ -4362,7 +4362,7 @@ pub fn update_node_scaling_factor_projects_instances_clusters(req: UpdateNodeSca
     w.begin_object()
     w.field_opt("nodeScalingFactor", req.node_scaling_factor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NODE_SCALING_FACTOR_PROJECTS_INSTANCES_CLUSTERS, to, move call, move about)? {
@@ -4422,7 +4422,7 @@ pub fn update_projects_instances(req: UpdateProjectsInstancesRequest) -> Instanc
     w.field_opt("state", req.state)
     w.field_opt("satisfiesPzi", req.satisfies_pzi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_INSTANCES, to, move call, move about)? {
@@ -4480,7 +4480,7 @@ pub fn update_projects_instances_clusters(req: UpdateProjectsInstancesClustersRe
     w.field_opt("clusterConfig", req.cluster_config)
     w.field_opt("nodeScalingFactor", req.node_scaling_factor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_INSTANCES_CLUSTERS, to, move call, move about)? {

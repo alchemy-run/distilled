@@ -64,7 +64,7 @@ pub fn associate_repository(req: AssociateRepositoryRequest) -> AssociateReposit
     w.field_opt("Tags", req.tags)
     w.field_opt("KMSKeyDetails", req.kms_key_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_REPOSITORY, to, move call, move about)? {
@@ -122,7 +122,7 @@ pub fn create_code_review(req: CreateCodeReviewRequest) -> CreateCodeReviewRespo
     w.field("Type", req.r#type)
     w.field_str("ClientRequestToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_REVIEW, to, move call, move about)? {
@@ -728,7 +728,7 @@ pub fn put_recommendation_feedback(req: PutRecommendationFeedbackRequest) -> ()
     w.field_str("RecommendationId", req.recommendation_id)
     w.field("Reactions", req.reactions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_RECOMMENDATION_FEEDBACK, to, move call, move about)? {

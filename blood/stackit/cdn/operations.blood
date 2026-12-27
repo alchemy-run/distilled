@@ -57,7 +57,7 @@ pub fn create_distribution(req: CreateDistributionRequest) -> CreateDistribution
     w.field_opt("tls", req.tls)
     w.field_opt("waf", req.waf)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DISTRIBUTION, to, move call, move about)? {
@@ -105,7 +105,7 @@ pub fn create_waf_custom_rule(req: CreateWafCustomRuleRequest) -> CreateWafCusto
     w.field_str("name", req.name)
     w.field_opt("transformations", req.transformations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAF_CUSTOM_RULE, to, move call, move about)? {
@@ -776,7 +776,7 @@ pub fn patch_distribution(req: PatchDistributionRequest) -> PatchDistributionRes
     w.field_opt("config", req.config)
     w.field_opt("intentId", req.intent_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DISTRIBUTION, to, move call, move about)? {
@@ -825,7 +825,7 @@ pub fn patch_waf_custom_rule(req: PatchWafCustomRuleRequest) -> PatchWafCustomRu
     w.field_opt("name", req.name)
     w.field_patch("transformations", req.transformations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_WAF_CUSTOM_RULE, to, move call, move about)? {

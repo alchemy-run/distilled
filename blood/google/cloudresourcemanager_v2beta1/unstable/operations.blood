@@ -64,7 +64,7 @@ pub fn create_folders(req: CreateFoldersRequest) -> Operation
     w.field_opt("lifecycleState", req.lifecycle_state)
     w.field_opt("configuredCapabilities", req.configured_capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS, to, move call, move about)? {
@@ -437,7 +437,7 @@ pub fn patch_folders(req: PatchFoldersRequest) -> Folder
     w.field_opt("lifecycleState", req.lifecycle_state)
     w.field_opt("configuredCapabilities", req.configured_capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS, to, move call, move about)? {
@@ -541,7 +541,7 @@ pub fn set_iam_policy_folders(req: SetIamPolicyFoldersRequest) -> Policy
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_FOLDERS, to, move call, move about)? {

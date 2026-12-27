@@ -401,7 +401,7 @@ pub fn create_projects_locations_ipam_admin_scopes(req: CreateProjectsLocationsI
     w.field_opt("state", req.state)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_IPAM_ADMIN_SCOPES, to, move call, move about)? {
@@ -469,7 +469,7 @@ pub fn create_projects_locations_realms(req: CreateProjectsLocationsRealmsReques
     w.field_opt("labels", req.labels)
     w.field_opt("ipVersion", req.ip_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REALMS, to, move call, move about)? {
@@ -2271,7 +2271,7 @@ pub fn patch_projects_locations_ipam_admin_scopes(req: PatchProjectsLocationsIpa
     w.field_opt("scopes", req.scopes)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_IPAM_ADMIN_SCOPES, to, move call, move about)? {
@@ -2337,7 +2337,7 @@ pub fn patch_projects_locations_realms(req: PatchProjectsLocationsRealmsRequest)
     w.field_opt("labels", req.labels)
     w.field_opt("ipVersion", req.ip_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REALMS, to, move call, move about)? {
@@ -2458,7 +2458,7 @@ pub fn search_ip_resources_projects_locations_registry_books(req: SearchIpResour
     w.field_opt("orderBy", req.order_by)
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_IP_RESOURCES_PROJECTS_LOCATIONS_REGISTRY_BOOKS, to, move call, move about)? {

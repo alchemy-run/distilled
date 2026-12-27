@@ -119,6 +119,15 @@ pub fn Xml.find(d: Xml, of: u64, name: str, after: u64 = 0) -> u64 {
     0
 }
 
+/// [[Xml.find]] for one of several names in turn: it looks after the piece `near`, where the last
+/// was, and then from the start. Elements usually come in the order they are asked for.
+pub fn Xml.next(d: Xml, of: u64, name: str, mut near: u64) -> u64 {
+    let found = d.find(of, name, near)
+    if found == 0 && near != 0 { found = d.find(of, name) }
+    if found != 0 { near = found }
+    found
+}
+
 /// The text in an element. `None` when it holds elements in its place, or attributes and nothing.
 pub fn Xml.words(d: Xml, of: u64) -> Option<str> {
     if d.nodes[of].kind == .Attribute { return .Some(d.piece(d.nodes[of], true)) }

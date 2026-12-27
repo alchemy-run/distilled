@@ -42,7 +42,7 @@ pub fn create_firmware(req: CreateFirmwareRequest) -> CreateFirmwareResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FIRMWARE, to, move call, move about)? {
@@ -84,7 +84,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WORKSPACE, to, move call, move about)? {
@@ -1172,7 +1172,7 @@ pub fn update_firmware(req: UpdateFirmwareRequest) -> UpdateFirmwareResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FIRMWARE, to, move call, move about)? {
@@ -1212,7 +1212,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE, to, move call, move about)? {

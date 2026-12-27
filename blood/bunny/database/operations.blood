@@ -39,7 +39,7 @@ pub fn create_database_v3(req: CreateDatabaseV3Request) -> CreateDatabaseV3Respo
     w.field("PrimaryRegions", req.primary_regions)
     w.field("ReplicasRegions", req.replicas_regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE_V3, to, move call, move about)? {
@@ -125,7 +125,7 @@ pub fn generate_database_token_v3(req: GenerateDatabaseTokenV3Request) -> Genera
     w.field_patch("ExpiresAt", req.expires_at)
     w.field("Authorization", req.authorization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GENERATE_DATABASE_TOKEN_V3, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn update_database_v3(req: UpdateDatabaseV3Request) -> UpdateDatabaseV3Respo
     w.field_patch("PrimaryRegions", req.primary_regions)
     w.field_patch("ReplicasRegions", req.replicas_regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATABASE_V3, to, move call, move about)? {

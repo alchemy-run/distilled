@@ -41,7 +41,7 @@ pub fn create_group_protected_environment(req: CreateGroupProtectedEnvironmentRe
     w.field("deploy_access_levels", req.deploy_access_levels)
     w.field_patch("approval_rules", req.approval_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_PROTECTED_ENVIRONMENT, to, move call, move about)? {
@@ -81,7 +81,7 @@ pub fn create_project_protected_environment(req: CreateProjectProtectedEnvironme
     w.field("deploy_access_levels", req.deploy_access_levels)
     w.field_patch("approval_rules", req.approval_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_PROTECTED_ENVIRONMENT, to, move call, move about)? {
@@ -405,7 +405,7 @@ pub fn put_group_protected_environment(req: PutGroupProtectedEnvironmentRequest)
     w.field_patch("deploy_access_levels", req.deploy_access_levels)
     w.field_patch("approval_rules", req.approval_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_PROTECTED_ENVIRONMENT, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn put_project_protected_environment(req: PutProjectProtectedEnvironmentRequ
     w.field_patch("deploy_access_levels", req.deploy_access_levels)
     w.field_patch("approval_rules", req.approval_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_PROTECTED_ENVIRONMENT, to, move call, move about)? {

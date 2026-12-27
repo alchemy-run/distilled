@@ -4241,7 +4241,7 @@ pub fn export_metadata_model_assessment(req: ExportMetadataModelAssessmentMessag
     w.field_opt("FileName", req.file_name)
     w.field_opt("AssessmentReportTypes", req.assessment_report_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_METADATA_MODEL_ASSESSMENT, to, move call, move about)? {

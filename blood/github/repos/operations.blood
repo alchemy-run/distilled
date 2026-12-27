@@ -816,7 +816,7 @@ pub fn create_commit_status(req: CreateCommitStatusRequest) -> Status
     w.field_patch("description", req.description)
     w.field_opt("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMIT_STATUS, to, move call, move about)? {
@@ -979,7 +979,7 @@ pub fn create_deployment_branch_policy(req: CreateDeploymentBranchPolicyRequest)
     w.field_str("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT_BRANCH_POLICY, to, move call, move about)? {
@@ -1074,7 +1074,7 @@ pub fn create_deployment_status(req: CreateDeploymentStatusRequest) -> Deploymen
     w.field_opt("environment_url", req.environment_url)
     w.field_opt("auto_inactive", req.auto_inactive)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT_STATUS, to, move call, move about)? {
@@ -1178,7 +1178,7 @@ pub fn create_for_authenticated_user(req: CreateForAuthenticatedUserRequest) -> 
     w.field_opt("is_template", req.is_template)
     w.field_opt("hash_algorithm", req.hash_algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -1332,7 +1332,7 @@ pub fn create_org_ruleset(req: CreateOrgRulesetRequest) -> RepositoryRuleset
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_RULESET, to, move call, move about)? {
@@ -1382,7 +1382,7 @@ pub fn create_or_update_environment(req: CreateOrUpdateEnvironmentRequest) -> En
     w.field_patch("reviewers", req.reviewers)
     w.field_patch("deployment_branch_policy", req.deployment_branch_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -1473,7 +1473,7 @@ pub fn create_pages_deployment(req: CreatePagesDeploymentRequest) -> PageDeploym
     w.field_str("pages_build_version", req.pages_build_version)
     w.field("oidc_token", req.oidc_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAGES_DEPLOYMENT, to, move call, move about)? {
@@ -1515,7 +1515,7 @@ pub fn create_pages_site(req: CreatePagesSiteRequest) -> Page
     w.field_opt("build_type", req.build_type)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAGES_SITE, to, move call, move about)? {
@@ -1577,7 +1577,7 @@ pub fn create_release(req: CreateReleaseRequest) -> Release
     w.field_opt("generate_release_notes", req.generate_release_notes)
     w.field_opt("make_latest", req.make_latest)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RELEASE, to, move call, move about)? {
@@ -1619,7 +1619,7 @@ pub fn create_repo_ruleset(req: CreateRepoRulesetRequest) -> RepositoryRuleset
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPO_RULESET, to, move call, move about)? {
@@ -1711,7 +1711,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Hook
     w.field_opt("events", req.events)
     w.field_opt("active", req.active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -9226,7 +9226,7 @@ pub fn update(req: UpdateRequest) -> FullRepository
     w.field_opt("web_commit_signoff_required", req.web_commit_signoff_required)
     w.field_opt("has_discussions", req.has_discussions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE, to, move call, move about)? {
@@ -9418,7 +9418,7 @@ pub fn update_information_about_pages_site(req: UpdateInformationAboutPagesSiteR
     w.field_opt("build_type", req.build_type)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INFORMATION_ABOUT_PAGES_SITE, to, move call, move about)? {
@@ -9457,7 +9457,7 @@ pub fn update_invitation(req: UpdateInvitationRequest) -> RepositoryInvitation
     w.begin_object()
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INVITATION, to, move call, move about)? {
@@ -9502,7 +9502,7 @@ pub fn update_org_ruleset(req: UpdateOrgRulesetRequest) -> RepositoryRuleset
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORG_RULESET, to, move call, move about)? {
@@ -9612,7 +9612,7 @@ pub fn update_release(req: UpdateReleaseRequest) -> Release
     w.field_opt("make_latest", req.make_latest)
     w.field_opt("discussion_category_name", req.discussion_category_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RELEASE, to, move call, move about)? {
@@ -9697,7 +9697,7 @@ pub fn update_repo_ruleset(req: UpdateRepoRulesetRequest) -> RepositoryRuleset
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPO_RULESET, to, move call, move about)? {
@@ -9791,7 +9791,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Hook
     w.field_opt("remove_events", req.remove_events)
     w.field_opt("active", req.active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -9838,7 +9838,7 @@ pub fn update_webhook_config_for_repo(req: UpdateWebhookConfigForRepoRequest) ->
     w.field_opt("secret", req.secret)
     w.field_opt("insecure_ssl", req.insecure_ssl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK_CONFIG_FOR_REPO, to, move call, move about)? {

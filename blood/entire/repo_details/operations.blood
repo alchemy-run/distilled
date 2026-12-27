@@ -40,7 +40,7 @@ pub fn batch_repos(req: BatchReposRequest) -> ReposListOutputBody
     w.field("ids", req.ids)
     w.field_patch("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_REPOS, to, move call, move about)? {

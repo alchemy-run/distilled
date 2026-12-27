@@ -773,7 +773,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     w.field_patch("last_name", req.last_name)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

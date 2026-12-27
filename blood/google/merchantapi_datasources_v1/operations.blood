@@ -60,7 +60,7 @@ pub fn create_accounts_data_sources(req: CreateAccountsDataSourcesRequest) -> Da
     w.field_opt("name", req.name)
     w.field_opt("promotionDataSource", req.promotion_data_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_DATA_SOURCES, to, move call, move about)? {
@@ -359,7 +359,7 @@ pub fn patch_accounts_data_sources(req: PatchAccountsDataSourcesRequest) -> Data
     w.field_opt("regionalInventoryDataSource", req.regional_inventory_data_source)
     w.field_opt("promotionDataSource", req.promotion_data_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_DATA_SOURCES, to, move call, move about)? {

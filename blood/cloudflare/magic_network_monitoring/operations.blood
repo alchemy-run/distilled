@@ -44,7 +44,7 @@ pub fn create_config(req: CreateConfigRequest) -> CreateConfigResponse
     w.field_opt("router_ips", req.router_ips)
     w.field_opt("warp_devices", req.warp_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIG, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     w.field_patch("zscore_sensitivity", req.zscore_sensitivity)
     w.field_patch("zscore_target", req.zscore_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -281,7 +281,7 @@ pub fn edit_config(req: EditConfigRequest) -> EditConfigResponse
     w.field_opt("router_ips", req.router_ips)
     w.field_opt("warp_devices", req.warp_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_CONFIG, to, move call, move about)? {
@@ -330,7 +330,7 @@ pub fn edit_rule(req: EditRuleRequest) -> EditRuleResponse
     w.field_patch("zscore_sensitivity", req.zscore_sensitivity)
     w.field_patch("zscore_target", req.zscore_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_RULE, to, move call, move about)? {
@@ -546,7 +546,7 @@ pub fn update_config(req: UpdateConfigRequest) -> UpdateConfigResponse
     w.field_opt("router_ips", req.router_ips)
     w.field_opt("warp_devices", req.warp_devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONFIG, to, move call, move about)? {
@@ -594,7 +594,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.field_patch("zscore_sensitivity", req.zscore_sensitivity)
     w.field_patch("zscore_target", req.zscore_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {

@@ -70,7 +70,7 @@ pub fn confirm_ip_loadbalancing_termination(req: ConfirmIpLoadbalancingTerminati
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_IP_LOADBALANCING_TERMINATION, to, move call, move about)? {
@@ -183,7 +183,7 @@ pub fn create_ip_loadbalancing_http_farm(req: CreateIpLoadbalancingHttpFarmReque
     w.field_opt("vrackNetworkId", req.vrack_network_id)
     w.field_str("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_HTTP_FARM, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn create_ip_loadbalancing_http_farm_server(req: CreateIpLoadbalancingHttpFa
     w.field("status", req.status)
     w.field_opt("weight", req.weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_HTTP_FARM_SERVER, to, move call, move about)? {
@@ -442,7 +442,7 @@ pub fn create_ip_loadbalancing_http_route_rule(req: CreateIpLoadbalancingHttpRou
     w.field_opt("pattern", req.pattern)
     w.field_opt("subField", req.sub_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_HTTP_ROUTE_RULE, to, move call, move about)? {
@@ -592,7 +592,7 @@ pub fn create_ip_loadbalancing_tcp_farm(req: CreateIpLoadbalancingTcpFarmRequest
     w.field_opt("vrackNetworkId", req.vrack_network_id)
     w.field_str("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_TCP_FARM, to, move call, move about)? {
@@ -640,7 +640,7 @@ pub fn create_ip_loadbalancing_tcp_farm_server(req: CreateIpLoadbalancingTcpFarm
     w.field("status", req.status)
     w.field_opt("weight", req.weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_TCP_FARM_SERVER, to, move call, move about)? {
@@ -847,7 +847,7 @@ pub fn create_ip_loadbalancing_tcp_route_rule(req: CreateIpLoadbalancingTcpRoute
     w.field_opt("pattern", req.pattern)
     w.field_opt("subField", req.sub_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_TCP_ROUTE_RULE, to, move call, move about)? {
@@ -926,7 +926,7 @@ pub fn create_ip_loadbalancing_udp_farm_server(req: CreateIpLoadbalancingUdpFarm
     w.field_opt("port", req.port)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_LOADBALANCING_UDP_FARM_SERVER, to, move call, move about)? {
@@ -3742,7 +3742,7 @@ pub fn put_ip_loadbalancing(req: PutIpLoadbalancingRequest) -> ()
     w.field_patch("displayName", req.display_name)
     w.field_patch("sslConfiguration", req.ssl_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING, to, move call, move about)? {
@@ -3784,7 +3784,7 @@ pub fn put_ip_loadbalancing_http_farm(req: PutIpLoadbalancingHttpFarmRequest) ->
     w.field_patch("stickiness", req.stickiness)
     w.field_patch("vrackNetworkId", req.vrack_network_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_HTTP_FARM, to, move call, move about)? {
@@ -3834,7 +3834,7 @@ pub fn put_ip_loadbalancing_http_farm_server(req: PutIpLoadbalancingHttpFarmServ
     w.field_opt("status", req.status)
     w.field_patch("weight", req.weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_HTTP_FARM_SERVER, to, move call, move about)? {
@@ -3968,7 +3968,7 @@ pub fn put_ip_loadbalancing_http_route_rule(req: PutIpLoadbalancingHttpRouteRule
     w.field_patch("pattern", req.pattern)
     w.field_patch("subField", req.sub_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_HTTP_ROUTE_RULE, to, move call, move about)? {
@@ -4118,7 +4118,7 @@ pub fn put_ip_loadbalancing_tcp_farm(req: PutIpLoadbalancingTcpFarmRequest) -> (
     w.field_patch("stickiness", req.stickiness)
     w.field_patch("vrackNetworkId", req.vrack_network_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_TCP_FARM, to, move call, move about)? {
@@ -4167,7 +4167,7 @@ pub fn put_ip_loadbalancing_tcp_farm_server(req: PutIpLoadbalancingTcpFarmServer
     w.field_opt("status", req.status)
     w.field_patch("weight", req.weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_TCP_FARM_SERVER, to, move call, move about)? {
@@ -4298,7 +4298,7 @@ pub fn put_ip_loadbalancing_tcp_route_rule(req: PutIpLoadbalancingTcpRouteRuleRe
     w.field_patch("pattern", req.pattern)
     w.field_patch("subField", req.sub_field)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_TCP_ROUTE_RULE, to, move call, move about)? {
@@ -4379,7 +4379,7 @@ pub fn put_ip_loadbalancing_udp_farm_server(req: PutIpLoadbalancingUdpFarmServer
     w.field_patch("port", req.port)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_LOADBALANCING_UDP_FARM_SERVER, to, move call, move about)? {

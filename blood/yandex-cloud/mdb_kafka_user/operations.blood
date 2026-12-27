@@ -36,7 +36,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.begin_object()
     w.field_opt("userSpec", req.user_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn grant_permission(req: GrantPermissionRequest) -> GrantPermissionResponse
     w.begin_object()
     w.field_opt("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GRANT_PERMISSION, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn revoke_permission(req: RevokePermissionRequest) -> RevokePermissionRespon
     w.begin_object()
     w.field_opt("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_PERMISSION, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     w.field_opt("password", req.password)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

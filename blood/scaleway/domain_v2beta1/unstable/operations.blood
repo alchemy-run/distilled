@@ -451,7 +451,7 @@ pub fn import_raw_dns_zone(req: ImportRawDNSZoneRequest) -> ImportRawDNSZoneResp
     w.field_patch("bind_source", req.bind_source)
     w.field_patch("axfr_source", req.axfr_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_RAW_DNS_ZONE, to, move call, move about)? {
@@ -1051,7 +1051,7 @@ pub fn update_dns_zone_records(req: UpdateDNSZoneRecordsRequest) -> UpdateDNSZon
     w.field_opt("disallow_new_zone_creation", req.disallow_new_zone_creation)
     w.field_patch("serial", req.serial)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DNS_ZONE_RECORDS, to, move call, move about)? {

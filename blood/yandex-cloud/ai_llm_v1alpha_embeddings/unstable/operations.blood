@@ -32,7 +32,7 @@ pub fn embedding_embeddings(req: EmbeddingEmbeddingsRequest) -> EmbeddingEmbeddi
     w.field_opt("model", req.model)
     w.field_opt("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EMBEDDING_EMBEDDINGS, to, move call, move about)? {

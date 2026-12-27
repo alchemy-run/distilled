@@ -1460,7 +1460,7 @@ pub fn integration_account_agreements_create_or_update(req: IntegrationAccountAg
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_AGREEMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1503,7 +1503,7 @@ pub fn integration_account_assemblies_create_or_update(req: IntegrationAccountAs
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_ASSEMBLIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1546,7 +1546,7 @@ pub fn integration_account_batch_configurations_create_or_update(req: Integratio
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_BATCH_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1589,7 +1589,7 @@ pub fn integration_account_certificates_create_or_update(req: IntegrationAccount
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_CERTIFICATES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1634,7 +1634,7 @@ pub fn integration_account_maps_create_or_update(req: IntegrationAccountMapsCrea
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_MAPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1677,7 +1677,7 @@ pub fn integration_account_partners_create_or_update(req: IntegrationAccountPart
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_PARTNERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1720,7 +1720,7 @@ pub fn integration_account_schemas_create_or_update(req: IntegrationAccountSchem
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_SCHEMAS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1762,7 +1762,7 @@ pub fn integration_accounts_create_or_update(req: IntegrationAccountsCreateOrUpd
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1805,7 +1805,7 @@ pub fn integration_account_sessions_create_or_update(req: IntegrationAccountSess
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNT_SESSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1847,7 +1847,7 @@ pub fn integration_accounts_log_tracking_events(req: IntegrationAccountsLogTrack
     w.field_opt("trackEventsOptions", req.track_events_options)
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTEGRATION_ACCOUNTS_LOG_TRACKING_EVENTS, to, move call, move about)? {
@@ -1890,7 +1890,7 @@ pub fn integration_service_environments_create_or_update(req: IntegrationService
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTEGRATION_SERVICE_ENVIRONMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1933,7 +1933,7 @@ pub fn list_integration_account_agreement_content_callback_url(req: ListIntegrat
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INTEGRATION_ACCOUNT_AGREEMENT_CONTENT_CALLBACK_URL, to, move call, move about)? {
@@ -2291,7 +2291,7 @@ pub fn list_integration_account_callback_url(req: ListIntegrationAccountCallback
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INTEGRATION_ACCOUNT_CALLBACK_URL, to, move call, move about)? {
@@ -2447,7 +2447,7 @@ pub fn list_integration_account_map_content_callback_url(req: ListIntegrationAcc
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INTEGRATION_ACCOUNT_MAP_CONTENT_CALLBACK_URL, to, move call, move about)? {
@@ -2565,7 +2565,7 @@ pub fn list_integration_account_partner_content_callback_url(req: ListIntegratio
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INTEGRATION_ACCOUNT_PARTNER_CONTENT_CALLBACK_URL, to, move call, move about)? {
@@ -2683,7 +2683,7 @@ pub fn list_integration_account_schema_content_callback_url(req: ListIntegration
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INTEGRATION_ACCOUNT_SCHEMA_CONTENT_CALLBACK_URL, to, move call, move about)? {
@@ -3427,7 +3427,7 @@ pub fn list_workflow_callback_url(req: ListWorkflowCallbackUrlRequest) -> Workfl
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_WORKFLOW_CALLBACK_URL, to, move call, move about)? {
@@ -4220,7 +4220,7 @@ pub fn list_workflow_version_trigger_callback_url(req: ListWorkflowVersionTrigge
     w.field_opt("notAfter", req.not_after)
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_WORKFLOW_VERSION_TRIGGER_CALLBACK_URL, to, move call, move about)? {
@@ -4343,7 +4343,7 @@ pub fn regenerate_integration_account_access_key(req: RegenerateIntegrationAccou
     w.begin_object()
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_INTEGRATION_ACCOUNT_ACCESS_KEY, to, move call, move about)? {
@@ -4383,7 +4383,7 @@ pub fn regenerate_workflow_access_key(req: RegenerateWorkflowAccessKeyRequest) -
     w.begin_object()
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_WORKFLOW_ACCESS_KEY, to, move call, move about)? {
@@ -4573,7 +4573,7 @@ pub fn update_integration_account(req: UpdateIntegrationAccountRequest) -> Updat
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4616,7 +4616,7 @@ pub fn update_integration_service_environment(req: UpdateIntegrationServiceEnvir
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEGRATION_SERVICE_ENVIRONMENT, to, move call, move about)? {
@@ -4693,7 +4693,7 @@ pub fn validate_workflow_by_location(req: ValidateWorkflowByLocationRequest) -> 
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_WORKFLOW_BY_LOCATION, to, move call, move about)? {
@@ -4736,7 +4736,7 @@ pub fn validate_workflow_by_resource_group(req: ValidateWorkflowByResourceGroupR
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_WORKFLOW_BY_RESOURCE_GROUP, to, move call, move about)? {
@@ -4778,7 +4778,7 @@ pub fn workflows_create_or_update(req: WorkflowsCreateOrUpdateRequest) -> Workfl
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKFLOWS_CREATE_OR_UPDATE, to, move call, move about)? {

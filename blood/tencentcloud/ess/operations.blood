@@ -646,7 +646,7 @@ pub fn create_batch_quick_sign_url(req: CreateBatchQuickSignUrlRequest) -> Creat
     w.field_opt("ExpiredOn", req.expired_on)
     w.field_opt("JumpToDetail", req.jump_to_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1058,7 +1058,7 @@ pub fn create_dynamic_flow_approver(req: CreateDynamicFlowApproverRequest) -> Cr
     w.field_opt("Agent", req.agent)
     w.field_opt("AutoSignScene", req.auto_sign_scene)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1350,7 +1350,7 @@ pub fn create_flow(req: CreateFlowRequest) -> CreateFlowResponse
     w.field_opt("Workflow", req.workflow)
     w.field_opt("FlowOperateLimit", req.flow_operate_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1491,7 +1491,7 @@ pub fn create_flow_by_files(req: CreateFlowByFilesRequest) -> CreateFlowByFilesR
     w.field_opt("Workflow", req.workflow)
     w.field_opt("FlowOperateLimit", req.flow_operate_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1611,7 +1611,7 @@ pub fn create_flow_group_by_files(req: CreateFlowGroupByFilesRequest) -> CreateF
     w.field_opt("FlowGroupOptions", req.flow_group_options)
     w.field_opt("UserFlowType", req.user_flow_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1652,7 +1652,7 @@ pub fn create_flow_group_by_templates(req: CreateFlowGroupByTemplatesRequest) ->
     w.field_opt("FlowGroupOptions", req.flow_group_options)
     w.field_opt("UserFlowType", req.user_flow_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1856,7 +1856,7 @@ pub fn create_flow_sign_url(req: CreateFlowSignUrlRequest) -> CreateFlowSignUrlR
     w.field_opt("UrlType", req.url_type)
     w.field_opt("ExpiredOn", req.expired_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2761,7 +2761,7 @@ pub fn create_prepare_flow(req: CreatePrepareFlowRequest) -> CreatePrepareFlowRe
     w.field_opt("FlowDisplayType", req.flow_display_type)
     w.field_opt("Workflow", req.workflow)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2804,7 +2804,7 @@ pub fn create_prepare_flow_group(req: CreatePrepareFlowGroupRequest) -> CreatePr
     w.field_opt("FlowGroupType", req.flow_group_type)
     w.field_opt("FlowGroupDeadline", req.flow_group_deadline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -49,7 +49,7 @@ pub fn create_storage_stores_blob(req: CreateStorageStoresBlobRequest) -> Create
     w.field_opt("access", req.access)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_STORES_BLOB, to, move call, move about)? {

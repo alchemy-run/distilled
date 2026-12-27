@@ -120,7 +120,7 @@ pub fn associate_access_policy(req: AssociateAccessPolicyRequest) -> AssociateAc
     w.field_str("policyArn", req.policy_arn)
     w.field("accessScope", req.access_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_ACCESS_POLICY, to, move call, move about)? {
@@ -447,7 +447,7 @@ pub fn create_addon(req: CreateAddonRequest) -> CreateAddonResponse
     w.field_opt("podIdentityAssociations", req.pod_identity_associations)
     w.field_opt("namespaceConfig", req.namespace_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ADDON, to, move call, move about)? {
@@ -518,7 +518,7 @@ pub fn create_capability(req: CreateCapabilityRequest) -> CreateCapabilityRespon
     w.field_opt("tags", req.tags)
     w.field("deletePropagationPolicy", req.delete_propagation_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CAPABILITY, to, move call, move about)? {
@@ -698,7 +698,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_opt("kubeSchedulerConfig", req.kube_scheduler_config)
     w.field_opt("kubeControllerManagerConfig", req.kube_controller_manager_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn create_eks_anywhere_subscription(req: CreateEksAnywhereSubscriptionReques
     w.field_str("clientRequestToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EKS_ANYWHERE_SUBSCRIPTION, to, move call, move about)? {
@@ -924,7 +924,7 @@ pub fn create_nodegroup(req: CreateNodegroupRequest) -> CreateNodegroupResponse
     w.field_opt("releaseVersion", req.release_version)
     w.field_opt("warmPoolConfig", req.warm_pool_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NODEGROUP, to, move call, move about)? {
@@ -3736,7 +3736,7 @@ pub fn register_cluster(req: RegisterClusterRequest) -> RegisterClusterResponse
     w.field_str("clientRequestToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_CLUSTER, to, move call, move about)? {
@@ -3981,7 +3981,7 @@ pub fn update_addon(req: UpdateAddonRequest) -> UpdateAddonResponse
     w.field_opt("configurationValues", req.configuration_values)
     w.field_opt("podIdentityAssociations", req.pod_identity_associations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ADDON, to, move call, move about)? {
@@ -4044,7 +4044,7 @@ pub fn update_capability(req: UpdateCapabilityRequest) -> UpdateCapabilityRespon
     w.field_str("clientRequestToken", token)
     w.field_opt("deletePropagationPolicy", req.delete_propagation_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CAPABILITY, to, move call, move about)? {
@@ -4144,7 +4144,7 @@ pub fn update_cluster_config(req: UpdateClusterConfigRequest) -> UpdateClusterCo
     w.field_opt("kubeSchedulerConfig", req.kube_scheduler_config)
     w.field_opt("kubeControllerManagerConfig", req.kube_controller_manager_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLUSTER_CONFIG, to, move call, move about)? {
@@ -4336,7 +4336,7 @@ pub fn update_nodegroup_config(req: UpdateNodegroupConfigRequest) -> UpdateNodeg
     w.field_opt("warmPoolConfig", req.warm_pool_config)
     w.field_str("clientRequestToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NODEGROUP_CONFIG, to, move call, move about)? {

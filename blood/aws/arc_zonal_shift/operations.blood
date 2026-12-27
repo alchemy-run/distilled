@@ -162,7 +162,7 @@ pub fn create_practice_run_configuration(req: CreatePracticeRunConfigurationRequ
     w.field_opt("allowedWindows", req.allowed_windows)
     w.field("outcomeAlarms", req.outcome_alarms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRACTICE_RUN_CONFIGURATION, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn update_autoshift_observer_notification_status(req: UpdateAutoshiftObserve
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AUTOSHIFT_OBSERVER_NOTIFICATION_STATUS, to, move call, move about)? {
@@ -814,7 +814,7 @@ pub fn update_practice_run_configuration(req: UpdatePracticeRunConfigurationRequ
     w.field_opt("allowedWindows", req.allowed_windows)
     w.field_opt("outcomeAlarms", req.outcome_alarms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PRACTICE_RUN_CONFIGURATION, to, move call, move about)? {
@@ -877,7 +877,7 @@ pub fn update_zonal_autoshift_configuration(req: UpdateZonalAutoshiftConfigurati
     w.begin_object()
     w.field("zonalAutoshiftStatus", req.zonal_autoshift_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ZONAL_AUTOSHIFT_CONFIGURATION, to, move call, move about)? {

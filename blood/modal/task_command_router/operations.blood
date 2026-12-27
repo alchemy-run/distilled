@@ -41,7 +41,7 @@ pub fn create_task_container(req: CreateTaskContainerRequest) -> CreateTaskConta
     w.field_opt("memoryReserveConsumeMib", req.memory_reserve_consume_mib)
     w.field_opt("secretSources", req.secret_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateTaskContainerResponse>(CREATE_TASK_CONTAINER, to, target, data, 774, 775, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -156,7 +156,7 @@ pub fn sandbox_stdio_read_v2(req: SandboxStdioReadV2Request, f: (move SandboxStd
     w.field_opt("offset", req.offset)
     w.field_opt("fileDescriptor", req.file_descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_stream<modal.Schema, SandboxStdioReadV2Response>(SANDBOX_STDIO_READ_V2, to, target, data, 770, 771, modal.options(), move about, { move item => f(move item) })? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -183,7 +183,7 @@ pub fn sandbox_wait_until_ready(req: SandboxWaitUntilReadyRequest) -> SandboxWai
     w.field_opt("taskId", req.task_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxWaitUntilReadyResponse>(SANDBOX_WAIT_UNTIL_READY, to, target, data, 772, 773, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -251,7 +251,7 @@ pub fn task_exec_start(req: TaskExecStartRequest) -> ()
     w.field_opt("secretSources", req.secret_sources)
     w.field_opt("awaitReadiness", req.await_readiness)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(TASK_EXEC_START, to, target, data, 788, 789, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -343,7 +343,7 @@ pub fn task_exec_stdio_read(req: TaskExecStdioReadRequest, f: (move TaskExecStdi
     w.field_opt("offset", req.offset)
     w.field_opt("fileDescriptor", req.file_descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_stream<modal.Schema, TaskExecStdioReadResponse>(TASK_EXEC_STDIO_READ, to, target, data, 798, 799, modal.options(), move about, { move item => f(move item) })? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -487,7 +487,7 @@ pub fn task_set_network_access(req: TaskSetNetworkAccessRequest) -> ()
     w.field_opt("taskId", req.task_id)
     w.field_opt("networkAccess", req.network_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(TASK_SET_NETWORK_ACCESS, to, target, data, 809, 810, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -727,7 +727,7 @@ pub fn wait_task_container(req: WaitTaskContainerRequest) -> WaitTaskContainerRe
     w.field_opt("containerId", req.container_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, WaitTaskContainerResponse>(WAIT_TASK_CONTAINER, to, target, data, 783, 784, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

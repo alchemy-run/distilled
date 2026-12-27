@@ -197,7 +197,7 @@ pub fn create_ad(req: CreateAdRequest) -> CreateAdResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD, to, move call, move about)? {
@@ -354,7 +354,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CAMPAIGN, to, move call, move about)? {
@@ -435,7 +435,7 @@ pub fn create_catalog(req: CreateCatalogRequest) -> CreateCatalogResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CATALOG, to, move call, move about)? {
@@ -503,7 +503,7 @@ pub fn create_creative_asset_uploads(req: CreateCreativeAssetUploadsRequest) -> 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CREATIVE_ASSET_UPLOADS, to, move call, move about)? {
@@ -584,7 +584,7 @@ pub fn create_custom_audience(req: CreateCustomAudienceRequest) -> CreateCustomA
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_AUDIENCE, to, move call, move about)? {
@@ -649,7 +649,7 @@ pub fn create_data_deletion_job(req: CreateDataDeletionJobRequest) -> CreateData
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_DELETION_JOB, to, move call, move about)? {
@@ -774,7 +774,7 @@ pub fn create_pixel_data_deletion_job(req: CreatePixelDataDeletionJobRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PIXEL_DATA_DELETION_JOB, to, move call, move about)? {
@@ -854,7 +854,7 @@ pub fn create_product_feed(req: CreateProductFeedRequest) -> CreateProductFeedRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_FEED, to, move call, move about)? {
@@ -919,7 +919,7 @@ pub fn create_products(req: CreateProductsRequest) -> CreateProductsResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCTS, to, move call, move about)? {
@@ -1124,7 +1124,7 @@ pub fn create_structured_post_creation_job(req: CreateStructuredPostCreationJobR
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STRUCTURED_POST_CREATION_JOB, to, move call, move about)? {
@@ -1771,7 +1771,7 @@ pub fn get_ad_account_history(req: GetAdAccountHistoryRequest) -> GetAdAccountHi
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_AD_ACCOUNT_HISTORY, to, move call, move about)? {
@@ -3020,7 +3020,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_REPORT, to, move call, move about)? {
@@ -5747,7 +5747,7 @@ pub fn post_conversion_events(req: PostConversionEventsRequest) -> PostConversio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CONVERSION_EVENTS, to, move call, move about)? {
@@ -5816,7 +5816,7 @@ pub fn query_ad_accounts(req: QueryAdAccountsRequest) -> QueryAdAccountsResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_AD_ACCOUNTS, to, move call, move about)? {
@@ -5888,7 +5888,7 @@ pub fn query_business_funding_instruments(req: QueryBusinessFundingInstrumentsRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_BUSINESS_FUNDING_INSTRUMENTS, to, move call, move about)? {
@@ -6074,7 +6074,7 @@ pub fn update_ad(req: UpdateAdRequest) -> UpdateAdResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD, to, move call, move about)? {
@@ -6136,7 +6136,7 @@ pub fn update_ad_account(req: UpdateAdAccountRequest) -> UpdateAdAccountResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD_ACCOUNT, to, move call, move about)? {
@@ -6261,7 +6261,7 @@ pub fn update_business(req: UpdateBusinessRequest) -> UpdateBusinessResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUSINESS, to, move call, move about)? {
@@ -6323,7 +6323,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CAMPAIGN, to, move call, move about)? {
@@ -6545,7 +6545,7 @@ pub fn update_custom_audience_users(req: UpdateCustomAudienceUsersRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_AUDIENCE_USERS, to, move call, move about)? {
@@ -6623,7 +6623,7 @@ pub fn update_product_feed(req: UpdateProductFeedRequest) -> UpdateProductFeedRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRODUCT_FEED, to, move call, move about)? {

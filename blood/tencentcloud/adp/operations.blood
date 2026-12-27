@@ -4386,7 +4386,7 @@ pub fn modify_app(req: ModifyAppRequest) -> ModifyAppResponse
     w.field_opt("FileVolumeMountList", req.file_volume_mount_list)
     w.field_opt("UpdateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5575,7 +5575,7 @@ pub fn search_knowledge(req: SearchKnowledgeRequest) -> SearchKnowledgeResponse
     w.field_opt("Context", req.context)
     w.field_opt("SearchBilling", req.search_billing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

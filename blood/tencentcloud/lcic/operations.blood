@@ -3066,7 +3066,7 @@ pub fn set_marquee(req: SetMarqueeRequest) -> SetMarqueeResponse
     w.field_opt("Duration", req.duration)
     w.field_opt("MarqueeCount", req.marquee_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3115,7 +3115,7 @@ pub fn set_watermark(req: SetWatermarkRequest) -> SetWatermarkResponse
     w.field_opt("Text", req.text)
     w.field_opt("TextColor", req.text_color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

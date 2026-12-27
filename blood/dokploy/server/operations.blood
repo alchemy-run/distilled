@@ -140,7 +140,7 @@ pub fn create_server(req: CreateServerRequest) -> std.json.Value
     w.field("serverType", req.server_type)
     w.field_opt("enableDockerCleanup", req.enable_docker_cleanup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -216,7 +216,7 @@ pub fn generate_server_connect_command(req: GenerateServerConnectCommandRequest)
     w.field_opt("enableDockerCleanup", req.enable_docker_cleanup)
     w.field_opt("onboarding", req.onboarding)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_SERVER_CONNECT_COMMAND, to, move call, move about)? {
@@ -891,7 +891,7 @@ pub fn setup_server_monitoring(req: SetupServerMonitoringRequest) -> std.json.Va
     w.field_str("serverId", req.server_id)
     w.field_opt("agentConfig", req.agent_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SETUP_SERVER_MONITORING, to, move call, move about)? {
@@ -936,7 +936,7 @@ pub fn update_server(req: UpdateServerRequest) -> std.json.Value
     w.field_opt("enableDockerCleanup", req.enable_docker_cleanup)
     w.field_opt("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SERVER, to, move call, move about)? {

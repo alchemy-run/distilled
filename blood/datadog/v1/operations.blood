@@ -455,7 +455,7 @@ pub fn create_logs_index(req: CreateLogsIndexRequest) -> LogsIndex
     w.field_opt("num_retention_days", req.num_retention_days)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_INDEX, to, move call, move about)? {
@@ -699,7 +699,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> Monitor
     w.field_opt("tags", req.tags)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -863,7 +863,7 @@ pub fn create_public_dashboard(req: CreatePublicDashboardRequest) -> SharedDashb
     w.field_opt("title", req.title)
     w.field_opt("viewing_preferences", req.viewing_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PUBLIC_DASHBOARD, to, move call, move about)? {
@@ -958,7 +958,7 @@ pub fn create_slo(req: CreateSLORequest) -> SLOListResponse
     w.field("type", req.r#type)
     w.field_opt("warning_threshold", req.warning_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SLO, to, move call, move about)? {
@@ -998,7 +998,7 @@ pub fn create_slo_correction(req: CreateSLOCorrectionRequest) -> SLOCorrectionRe
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SLO_CORRECTION, to, move call, move about)? {
@@ -1183,7 +1183,7 @@ pub fn create_user(req: CreateUserRequest) -> UserResponse
     w.field_opt("handle", req.handle)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -1225,7 +1225,7 @@ pub fn create_webhooks_integration(req: CreateWebhooksIntegrationRequest) -> Web
     w.field_patch("payload", req.payload)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOKS_INTEGRATION, to, move call, move about)? {
@@ -1429,7 +1429,7 @@ pub fn delete_dashboards(req: DeleteDashboardsRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_DASHBOARDS, to, move call, move about)? {
@@ -1815,7 +1815,7 @@ pub fn delete_public_dashboard_invitation(req: DeletePublicDashboardInvitationRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_PUBLIC_DASHBOARD_INVITATION, to, move call, move about)? {
@@ -4436,7 +4436,7 @@ pub fn list_logs(req: ListLogsRequest) -> LogsListResponse
     w.field_opt("startAt", req.start_at)
     w.field("time", req.time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_LOGS, to, move call, move about)? {
@@ -4885,7 +4885,7 @@ pub fn patch_test(req: PatchTestRequest) -> SyntheticsTestDetails
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TEST, to, move call, move about)? {
@@ -5003,7 +5003,7 @@ pub fn restore_dashboards(req: RestoreDashboardsRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(RESTORE_DASHBOARDS, to, move call, move about)? {
@@ -5246,7 +5246,7 @@ pub fn send_public_dashboard_invitation(req: SendPublicDashboardInvitationReques
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_PUBLIC_DASHBOARD_INVITATION, to, move call, move about)? {
@@ -5390,7 +5390,7 @@ pub fn trigger_ci_tests(req: TriggerCITestsRequest) -> SyntheticsTriggerCITestsR
     w.begin_object()
     w.field_opt("tests", req.tests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_CI_TESTS, to, move call, move about)? {
@@ -5888,7 +5888,7 @@ pub fn update_logs_index(req: UpdateLogsIndexRequest) -> LogsIndex
     w.field_opt("num_retention_days", req.num_retention_days)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOGS_INDEX, to, move call, move about)? {
@@ -6175,7 +6175,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> Monitor
     w.field_opt("tags", req.tags)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONITOR, to, move call, move about)? {
@@ -6269,7 +6269,7 @@ pub fn update_org(req: UpdateOrgRequest) -> OrganizationResponse
     w.field_opt("subscription", req.subscription)
     w.field_opt("trial", req.trial)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORG, to, move call, move about)? {
@@ -6410,7 +6410,7 @@ pub fn update_public_dashboard(req: UpdatePublicDashboardRequest) -> SharedDashb
     w.field_opt("title", req.title)
     w.field_opt("viewing_preferences", req.viewing_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PUBLIC_DASHBOARD, to, move call, move about)? {
@@ -6513,7 +6513,7 @@ pub fn update_slo(req: UpdateSLORequest) -> SLOListResponse
     w.field("type", req.r#type)
     w.field_opt("warning_threshold", req.warning_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SLO, to, move call, move about)? {
@@ -6557,7 +6557,7 @@ pub fn update_slo_correction(req: UpdateSLOCorrectionRequest) -> SLOCorrectionRe
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SLO_CORRECTION, to, move call, move about)? {
@@ -6604,7 +6604,7 @@ pub fn update_test_pause_status(req: UpdateTestPauseStatusRequest) -> bool
     w.begin_object()
     w.field_opt("new_status", req.new_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TEST_PAUSE_STATUS, to, move call, move about)? {
@@ -6653,7 +6653,7 @@ pub fn update_user(req: UpdateUserRequest) -> UserResponse
     w.field_opt("handle", req.handle)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {
@@ -6701,7 +6701,7 @@ pub fn update_webhooks_integration(req: UpdateWebhooksIntegrationRequest) -> Web
     w.field_patch("payload", req.payload)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEBHOOKS_INTEGRATION, to, move call, move about)? {
@@ -6876,7 +6876,7 @@ pub fn validate_existing_monitor(req: ValidateExistingMonitorRequest) -> std.jso
     w.field_opt("tags", req.tags)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_EXISTING_MONITOR, to, move call, move about)? {
@@ -6924,7 +6924,7 @@ pub fn validate_monitor(req: ValidateMonitorRequest) -> std.json.Value
     w.field_opt("tags", req.tags)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_MONITOR, to, move call, move about)? {

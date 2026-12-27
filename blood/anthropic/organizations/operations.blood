@@ -175,7 +175,7 @@ pub fn add_workspace_to_service_account(req: AddWorkspaceToServiceAccountRequest
     w.field_str("workspace_id", req.workspace_id)
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -219,7 +219,7 @@ pub fn approve_spend_limit_increase_request(req: ApproveSpendLimitIncreaseReques
     w.field_patch("period", req.period)
     w.field_opt("suppress_notification", req.suppress_notification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -556,7 +556,7 @@ pub fn create_invite(req: CreateInviteRequest) -> InviteSchema
     w.field_opt("rbac_group_ids", req.rbac_group_ids)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -760,7 +760,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> ServiceAccoun
     w.field_str("name", req.name)
     w.field_opt("organization_role", req.organization_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -809,7 +809,7 @@ pub fn create_service_account_workspace_member(req: CreateServiceAccountWorkspac
     w.field_str("service_account_id", req.service_account_id)
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -853,7 +853,7 @@ pub fn create_telemetry_destination(req: CreateTelemetryDestinationRequest) -> T
     w.field_patch("traces", req.traces)
     w.field("workspaces", req.workspaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -894,7 +894,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> Workspace
     w.field_patch("tags", req.tags)
     w.field_patch("user_profile_id", req.user_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -934,7 +934,7 @@ pub fn create_workspace_member(req: CreateWorkspaceMemberRequest) -> WorkspaceMe
     w.field_str("user_id", req.user_id)
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5254,7 +5254,7 @@ pub fn set_plugin_installation_setting(req: SetPluginInstallationSettingRequest)
     w.begin_object()
     w.field("installation_preference", req.installation_preference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5332,7 +5332,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ApiKey
     w.field_patch("name", req.name)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5636,7 +5636,7 @@ pub fn update_plugin_marketplace(req: UpdatePluginMarketplaceRequest) -> PluginM
     w.begin_object()
     w.field("default_installation_preference", req.default_installation_preference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5721,7 +5721,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> ServiceAccoun
     w.field_patch("description", req.description)
     w.field_patch("organization_role", req.organization_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5768,7 +5768,7 @@ pub fn update_service_account_workspace_member(req: UpdateServiceAccountWorkspac
     w.begin_object()
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5819,7 +5819,7 @@ pub fn update_telemetry_destination(req: UpdateTelemetryDestinationRequest) -> T
     w.field_opt("state", req.state)
     w.field_opt("workspaces", req.workspaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5857,7 +5857,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5900,7 +5900,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> Workspace
     w.field_patch("tags", req.tags)
     w.field_opt("user_profile_id", req.user_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -5943,7 +5943,7 @@ pub fn update_workspace_member(req: UpdateWorkspaceMemberRequest) -> WorkspaceMe
     w.begin_object()
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {

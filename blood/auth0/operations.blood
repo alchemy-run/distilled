@@ -51,7 +51,7 @@ pub fn create_branding_theme(req: CreateBrandingThemeRequest) -> CreateBrandingT
     w.field("page_background", req.page_background)
     w.field("widget", req.widget)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRANDING_THEME, to, move call, move about)? {
@@ -220,7 +220,7 @@ pub fn create_client_grant(req: CreateClientGrantRequest) -> CreateClientGrantRe
     w.field_opt("authorization_details_types", req.authorization_details_types)
     w.field_opt("allow_all_scopes", req.allow_all_scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLIENT_GRANT, to, move call, move about)? {
@@ -460,7 +460,7 @@ pub fn create_custom_domain(req: CreateCustomDomainRequest) -> CreateCustomDomai
     w.field_opt("domain_metadata", req.domain_metadata)
     w.field_opt("relying_party_identifier", req.relying_party_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_DOMAIN, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn create_device_credentials(req: CreateDeviceCredentialsRequest) -> CreateP
     w.field_str("device_id", req.device_id)
     w.field_opt("client_id", req.client_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_CREDENTIALS, to, move call, move about)? {
@@ -557,7 +557,7 @@ pub fn create_email_template(req: CreateEmailTemplateRequest) -> CreateEmailTemp
     w.field_opt("includeEmailInRedirect", req.include_email_in_redirect)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMAIL_TEMPLATE, to, move call, move about)? {
@@ -674,7 +674,7 @@ pub fn create_flows_vault_connection(req: CreateFlowsVaultConnectionRequest) -> 
     w.field("app_id", req.app_id)
     w.field_opt("setup", req.setup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLOWS_VAULT_CONNECTION, to, move call, move about)? {
@@ -806,7 +806,7 @@ pub fn create_hook(req: CreateHookRequest) -> CreateHookResponseContent
     w.field_opt("dependencies", req.dependencies)
     w.field("triggerId", req.trigger_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOOK, to, move call, move about)? {
@@ -921,7 +921,7 @@ pub fn create_network_acl(req: CreateNetworkAclRequest) -> ()
     w.field_opt("priority", req.priority)
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_ACL, to, move call, move about)? {
@@ -970,7 +970,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CreateOrganization
     w.field_opt("third_party_client_access", req.third_party_client_access)
     w.field_opt("is_app_entitlement_active", req.is_app_entitlement_active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION, to, move call, move about)? {
@@ -1172,7 +1172,7 @@ pub fn create_phone_provider(req: CreatePhoneProviderRequest) -> CreateBrandingP
     w.field_opt("configuration", req.configuration)
     w.field("credentials", req.credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PHONE_PROVIDER, to, move call, move about)? {
@@ -1214,7 +1214,7 @@ pub fn create_phone_template(req: CreatePhoneTemplateRequest) -> CreatePhoneTemp
     w.field_opt("disabled", req.disabled)
     w.field_opt("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PHONE_TEMPLATE, to, move call, move about)? {
@@ -1323,7 +1323,7 @@ pub fn create_role(req: CreateRoleRequest) -> CreateRoleResponseContent
     w.field_opt("type", req.r#type)
     w.field_opt("owner_id", req.owner_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE, to, move call, move about)? {
@@ -1460,7 +1460,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponseContent
     w.field_opt("order", req.order)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -1504,7 +1504,7 @@ pub fn create_self_service_profile(req: CreateSelfServiceProfileRequest) -> Crea
     w.field_opt("user_attributes", req.user_attributes)
     w.field_opt("user_attribute_profile_id", req.user_attribute_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SELF_SERVICE_PROFILE, to, move call, move about)? {
@@ -1550,7 +1550,7 @@ pub fn create_token_exchange_profile(req: CreateTokenExchangeProfileRequest) -> 
     w.field_str("action_id", req.action_id)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN_EXCHANGE_PROFILE, to, move call, move about)? {
@@ -13790,7 +13790,7 @@ pub fn patch_action(req: PatchActionRequest) -> UpdateActionResponseContent
     w.field_opt("secrets", req.secrets)
     w.field_opt("modules", req.modules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACTION, to, move call, move about)? {
@@ -13883,7 +13883,7 @@ pub fn patch_authentication_methods_by_authentication_method_id(req: PatchAuthen
     w.field_opt("name", req.name)
     w.field_opt("preferred_authentication_method", req.preferred_authentication_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_AUTHENTICATION_METHODS_BY_AUTHENTICATION_METHOD_ID, to, move call, move about)? {
@@ -13932,7 +13932,7 @@ pub fn patch_bindings(req: PatchBindingsRequest) -> UpdateActionBindingsResponse
     w.begin_object()
     w.field_opt("bindings", req.bindings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BINDINGS, to, move call, move about)? {
@@ -13976,7 +13976,7 @@ pub fn patch_bot_detection(req: PatchBotDetectionRequest) -> UpdateBotDetectionS
     w.field_opt("allowlist", req.allowlist)
     w.field_opt("monitoring_mode_enabled", req.monitoring_mode_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BOT_DETECTION, to, move call, move about)? {
@@ -14019,7 +14019,7 @@ pub fn patch_breached_password_detection(req: PatchBreachedPasswordDetectionRequ
     w.field_opt("method", req.method)
     w.field_opt("stage", req.stage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BREACHED_PASSWORD_DETECTION, to, move call, move about)? {
@@ -14061,7 +14061,7 @@ pub fn patch_brute_force_protection(req: PatchBruteForceProtectionRequest) -> Up
     w.field_opt("form_submission_mode", req.form_submission_mode)
     w.field_opt("max_attempts", req.max_attempts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BRUTE_FORCE_PROTECTION, to, move call, move about)? {
@@ -14335,7 +14335,7 @@ pub fn patch_directory_provisioning(req: PatchDirectoryProvisioningRequest) -> U
     w.field_opt("synchronize_automatically", req.synchronize_automatically)
     w.field_opt("synchronize_groups", req.synchronize_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DIRECTORY_PROVISIONING, to, move call, move about)? {
@@ -14391,7 +14391,7 @@ pub fn patch_discovery_domains_by_discovery_domain_id(req: PatchDiscoveryDomains
     w.field_opt("status", req.status)
     w.field_opt("use_for_organization_discovery", req.use_for_organization_discovery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DISCOVERY_DOMAINS_BY_DISCOVERY_DOMAIN_ID, to, move call, move about)? {
@@ -14640,7 +14640,7 @@ pub fn patch_phone_provider_protection(req: PatchPhoneProviderProtectionRequest)
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PHONE_PROVIDER_PROTECTION, to, move call, move about)? {
@@ -14936,7 +14936,7 @@ pub fn patch_settings(req: PatchSettingsRequest) -> UpdateTenantSettingsResponse
     w.field_patch("country_codes", req.country_codes)
     w.field_patch("personal_agent_protocol_company_domains", req.personal_agent_protocol_company_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SETTINGS, to, move call, move about)? {
@@ -15020,7 +15020,7 @@ pub fn patch_suspicious_ip_throttling(req: PatchSuspiciousIpThrottlingRequest) -
     w.field_opt("allowlist", req.allowlist)
     w.field_opt("stage", req.stage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SUSPICIOUS_IP_THROTTLING, to, move call, move about)? {
@@ -15066,7 +15066,7 @@ pub fn post_action(req: PostActionRequest) -> CreateActionResponseContent
     w.field_opt("modules", req.modules)
     w.field_opt("deploy", req.deploy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ACTION, to, move call, move about)? {
@@ -15129,7 +15129,7 @@ pub fn post_authentication_methods(req: PostAuthenticationMethodsRequest) -> Cre
     w.field_opt("user_handle", req.user_handle)
     w.field_opt("transports", req.transports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_AUTHENTICATION_METHODS, to, move call, move about)? {
@@ -15176,7 +15176,7 @@ pub fn post_clear_assessors(req: PostClearAssessorsRequest) -> ()
     w.field_str("connection", req.connection)
     w.field("assessors", req.assessors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLEAR_ASSESSORS, to, move call, move about)? {
@@ -15251,7 +15251,7 @@ pub fn post_credentials(req: PostCredentialsRequest) -> PostClientCredentialResp
     w.field_opt("expires_at", req.expires_at)
     w.field_opt("kid", req.kid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CREDENTIALS, to, move call, move about)? {
@@ -15398,7 +15398,7 @@ pub fn post_directory_provisioning(req: PostDirectoryProvisioningRequest) -> Cre
     w.field_opt("synchronize_automatically", req.synchronize_automatically)
     w.field_opt("synchronize_groups", req.synchronize_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_DIRECTORY_PROVISIONING, to, move call, move about)? {
@@ -15453,7 +15453,7 @@ pub fn post_discovery_domains(req: PostDiscoveryDomainsRequest) -> CreateOrganiz
     w.field_opt("status", req.status)
     w.field_opt("use_for_organization_discovery", req.use_for_organization_discovery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_DISCOVERY_DOMAINS, to, move call, move about)? {
@@ -15503,7 +15503,7 @@ pub fn post_email_verification(req: PostEmailVerificationRequest) -> VerifyEmail
     w.field_opt("includeEmailInRedirect", req.include_email_in_redirect)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_EMAIL_VERIFICATION, to, move call, move about)? {
@@ -15601,7 +15601,7 @@ pub fn post_encryption(req: PostEncryptionRequest) -> CreateEncryptionKeyRespons
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ENCRYPTION, to, move call, move about)? {
@@ -15779,7 +15779,7 @@ pub fn post_identities(req: PostIdentitiesRequest) -> Vec<UserIdentity>
     w.field_opt("user_id", req.user_id)
     w.field_opt("link_with", req.link_with)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_IDENTITIES, to, move call, move about)? {
@@ -15933,7 +15933,7 @@ pub fn post_keys(req: PostKeysRequest) -> Vec<PostConnectionsKeysResponseContent
     w.field_opt("signing_alg", req.signing_alg)
     w.field_opt("encryption_alg", req.encryption_alg)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_KEYS, to, move call, move about)? {
@@ -16074,7 +16074,7 @@ pub fn post_password_change(req: PostPasswordChangeRequest) -> ChangePasswordTic
     w.field_opt("includeEmailInRedirect", req.include_email_in_redirect)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_PASSWORD_CHANGE, to, move call, move about)? {
@@ -16273,7 +16273,7 @@ pub fn post_redeliver(req: PostRedeliverRequest) -> CreateEventStreamRedeliveryR
     w.field_opt("statuses", req.statuses)
     w.field_opt("event_types", req.event_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_REDELIVER, to, move call, move about)? {
@@ -16470,7 +16470,7 @@ pub fn post_rotate(req: PostRotateRequest) -> RotateConnectionsKeysResponseConte
     w.field_opt("signing_alg", req.signing_alg)
     w.field_opt("encryption_alg", req.encryption_alg)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ROTATE, to, move call, move about)? {
@@ -16747,7 +16747,7 @@ pub fn post_sso_ticket(req: PostSsoTicketRequest) -> CreateSelfServiceProfileSso
     w.field_opt("universal_logout_config", req.universal_logout_config)
     w.field_opt("enabled_features", req.enabled_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_SSO_TICKET, to, move call, move about)? {
@@ -17022,7 +17022,7 @@ pub fn post_ticket(req: PostTicketRequest) -> CreateGuardianEnrollmentTicketResp
     w.field_opt("factor", req.factor)
     w.field_opt("allow_multiple_enrollments", req.allow_multiple_enrollments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_TICKET, to, move call, move about)? {
@@ -17063,7 +17063,7 @@ pub fn post_users_exports(req: PostUsersExportsRequest) -> CreateExportUsersResp
     w.field_opt("limit", req.limit)
     w.field_opt("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_USERS_EXPORTS, to, move call, move about)? {
@@ -17158,7 +17158,7 @@ pub fn post_verification_email(req: PostVerificationEmailRequest) -> CreateVerif
     w.field_opt("identity", req.identity)
     w.field_opt("organization_id", req.organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_VERIFICATION_EMAIL, to, move call, move about)? {
@@ -17339,7 +17339,7 @@ pub fn put_custom_signing_keys(req: PutCustomSigningKeysRequest) -> SetCustomSig
     w.begin_object()
     w.field("keys", req.keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CUSTOM_SIGNING_KEYS, to, move call, move about)? {
@@ -17436,7 +17436,7 @@ pub fn put_email_template(req: PutEmailTemplateRequest) -> SetEmailTemplateRespo
     w.field_opt("includeEmailInRedirect", req.include_email_in_redirect)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMAIL_TEMPLATE, to, move call, move about)? {
@@ -17723,7 +17723,7 @@ pub fn put_message_types(req: PutMessageTypesRequest) -> SetGuardianFactorPhoneM
     w.begin_object()
     w.field("message_types", req.message_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_MESSAGE_TYPES, to, move call, move about)? {
@@ -17773,7 +17773,7 @@ pub fn put_network_acl(req: PutNetworkAclRequest) -> SetNetworkAclsResponseConte
     w.field_opt("priority", req.priority)
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NETWORK_ACL, to, move call, move about)? {
@@ -17857,7 +17857,7 @@ pub fn put_phone_providers(req: PutPhoneProvidersRequest) -> SetGuardianFactorsP
     w.begin_object()
     w.field("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PHONE_PROVIDERS, to, move call, move about)? {
@@ -17897,7 +17897,7 @@ pub fn put_pn_providers(req: PutPnProvidersRequest) -> SetGuardianFactorsProvide
     w.begin_object()
     w.field("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PN_PROVIDERS, to, move call, move about)? {
@@ -18108,7 +18108,7 @@ pub fn put_sms_providers(req: PutSmsProvidersRequest) -> SetGuardianFactorsProvi
     w.begin_object()
     w.field("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SMS_PROVIDERS, to, move call, move about)? {
@@ -18712,7 +18712,7 @@ pub fn try_phone_provider(req: TryPhoneProviderRequest) -> CreatePhoneProviderSe
     w.field_str("to", req.to)
     w.field_opt("delivery_method", req.delivery_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRY_PHONE_PROVIDER, to, move call, move about)? {
@@ -18759,7 +18759,7 @@ pub fn try_phone_template(req: TryPhoneTemplateRequest) -> CreatePhoneTemplateTe
     w.field_str("to", req.to)
     w.field_opt("delivery_method", req.delivery_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRY_PHONE_TEMPLATE, to, move call, move about)? {
@@ -18850,7 +18850,7 @@ pub fn update_branding_theme(req: UpdateBrandingThemeRequest) -> UpdateBrandingT
     w.field("page_background", req.page_background)
     w.field("widget", req.widget)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BRANDING_THEME, to, move call, move about)? {
@@ -19021,7 +19021,7 @@ pub fn update_client_grant(req: UpdateClientGrantRequest) -> UpdateClientGrantRe
     w.field_opt("authorization_details_types", req.authorization_details_types)
     w.field_patch("allow_all_scopes", req.allow_all_scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLIENT_GRANT, to, move call, move about)? {
@@ -19197,7 +19197,7 @@ pub fn update_custom_domain(req: UpdateCustomDomainRequest) -> UpdateCustomDomai
     w.field_opt("domain_metadata", req.domain_metadata)
     w.field_patch("relying_party_identifier", req.relying_party_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_DOMAIN, to, move call, move about)? {
@@ -19251,7 +19251,7 @@ pub fn update_email_template(req: UpdateEmailTemplateRequest) -> UpdateEmailTemp
     w.field_opt("includeEmailInRedirect", req.include_email_in_redirect)
     w.field_patch("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EMAIL_TEMPLATE, to, move call, move about)? {
@@ -19300,7 +19300,7 @@ pub fn update_event_stream(req: UpdateEventStreamRequest) -> UpdateEventStreamRe
     w.field_opt("destination", req.destination)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EVENT_STREAM, to, move call, move about)? {
@@ -19393,7 +19393,7 @@ pub fn update_flows_vault_connection(req: UpdateFlowsVaultConnectionRequest) -> 
     w.field_opt("name", req.name)
     w.field_opt("setup", req.setup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLOWS_VAULT_CONNECTION, to, move call, move about)? {
@@ -19555,7 +19555,7 @@ pub fn update_log_stream(req: UpdateLogStreamRequest) -> UpdateLogStreamResponse
     w.field_opt("pii_config", req.pii_config)
     w.field_opt("sink", req.sink)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOG_STREAM, to, move call, move about)? {
@@ -19603,7 +19603,7 @@ pub fn update_network_acl(req: UpdateNetworkAclRequest) -> UpdateNetworkAclRespo
     w.field_opt("priority", req.priority)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_ACL, to, move call, move about)? {
@@ -19657,7 +19657,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> UpdateOrganization
     w.field_opt("third_party_client_access", req.third_party_client_access)
     w.field_opt("is_app_entitlement_active", req.is_app_entitlement_active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION, to, move call, move about)? {
@@ -19709,7 +19709,7 @@ pub fn update_phone_provider(req: UpdatePhoneProviderRequest) -> UpdateBrandingP
     w.field_opt("credentials", req.credentials)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PHONE_PROVIDER, to, move call, move about)? {
@@ -19803,7 +19803,7 @@ pub fn update_prompts(req: UpdatePromptsRequest) -> UpdateSettingsResponseConten
     w.field_patch("identifier_first", req.identifier_first)
     w.field_patch("webauthn_platform_first_factor", req.webauthn_platform_first_factor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROMPTS, to, move call, move about)? {
@@ -20050,7 +20050,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponseContent
     w.field_opt("order", req.order)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {
@@ -20101,7 +20101,7 @@ pub fn update_self_service_profile(req: UpdateSelfServiceProfileRequest) -> Upda
     w.field_patch("user_attributes", req.user_attributes)
     w.field_patch("user_attribute_profile_id", req.user_attribute_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SELF_SERVICE_PROFILE, to, move call, move about)? {

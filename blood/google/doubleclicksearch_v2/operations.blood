@@ -356,7 +356,7 @@ pub fn insert_conversion(req: InsertConversionRequest) -> ConversionList
     w.field_opt("kind", req.kind)
     w.field_opt("conversion", req.conversion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_CONVERSION, to, move call, move about)? {
@@ -553,7 +553,7 @@ pub fn update_conversion(req: UpdateConversionRequest) -> ConversionList
     w.field_opt("kind", req.kind)
     w.field_opt("conversion", req.conversion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONVERSION, to, move call, move about)? {

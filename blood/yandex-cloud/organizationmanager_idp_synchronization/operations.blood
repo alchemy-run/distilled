@@ -40,7 +40,7 @@ pub fn create_synchronization_settings(req: CreateSynchronizationSettingsRequest
     w.field_opt("enablePasswordWriteback", req.enable_password_writeback)
     w.field_opt("ldapSettings", req.ldap_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SYNCHRONIZATION_SETTINGS, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn set_replication_token(req: SetReplicationTokenRequest) -> SetReplicationT
     w.field_opt("replicationToken", req.replication_token)
     w.field_opt("sessionType", req.session_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_REPLICATION_TOKEN, to, move call, move about)? {
@@ -261,7 +261,7 @@ pub fn update_synchronization_settings(req: UpdateSynchronizationSettingsRequest
     w.field_opt("enablePasswordWriteback", req.enable_password_writeback)
     w.field_opt("ldapSettings", req.ldap_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SYNCHRONIZATION_SETTINGS, to, move call, move about)? {

@@ -119,7 +119,7 @@ pub fn add_project_domain(req: AddProjectDomainRequest) -> AddProjectDomainRespo
     w.field_patch("redirect", req.redirect)
     w.field_patch("redirectStatusCode", req.redirect_status_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PROJECT_DOMAIN, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("enableAffectedProjectsDeployments", req.enable_affected_projects_deployments)
     w.field_opt("resourceConfig", req.resource_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -580,7 +580,7 @@ pub fn edit_project_env(req: EditProjectEnvRequest) -> EditProjectEnvResponse
     w.field_opt("customEnvironmentIds", req.custom_environment_ids)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_PROJECT_ENV, to, move call, move about)? {
@@ -1216,7 +1216,7 @@ pub fn move_project_domain(req: MoveProjectDomainRequest) -> MoveProjectDomainRe
     w.field_patch("redirect", req.redirect)
     w.field_patch("redirectStatusCode", req.redirect_status_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_PROJECT_DOMAIN, to, move call, move about)? {
@@ -1748,7 +1748,7 @@ pub fn update_project_domain(req: UpdateProjectDomainRequest) -> UpdateProjectDo
     w.field_patch("redirect", req.redirect)
     w.field_patch("redirectStatusCode", req.redirect_status_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_DOMAIN, to, move call, move about)? {

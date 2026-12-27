@@ -496,7 +496,7 @@ pub fn get_billing_preferences(req: GetBillingPreferencesRequest) -> GetBillingP
     w.field("features", req.features)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_BILLING_PREFERENCES, to, move call, move about)? {
@@ -646,7 +646,7 @@ pub fn get_credit_allocation_history(req: GetCreditAllocationHistoryRequest) -> 
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CREDIT_ALLOCATION_HISTORY, to, move call, move about)? {
@@ -733,7 +733,7 @@ pub fn get_credits(req: GetCreditsRequest) -> GetCreditsResponse
     w.field_opt("endDate", req.end_date)
     w.field_opt("payerAccountFlag", req.payer_account_flag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CREDITS, to, move call, move about)? {
@@ -935,7 +935,7 @@ pub fn list_billing_views(req: ListBillingViewsRequest) -> ListBillingViewsRespo
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILLING_VIEWS, to, move call, move about)? {
@@ -1026,7 +1026,7 @@ pub fn list_billing_view_segments(req: ListBillingViewSegmentsRequest) -> ListBi
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILLING_VIEW_SEGMENTS, to, move call, move about)? {
@@ -1200,7 +1200,7 @@ pub fn list_business_support_subscription_history(req: ListBusinessSupportSubscr
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUSINESS_SUPPORT_SUBSCRIPTION_HISTORY, to, move call, move about)? {

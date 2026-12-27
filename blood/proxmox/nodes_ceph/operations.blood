@@ -1094,7 +1094,7 @@ pub fn post_nodes_by_node_ceph_osd(req: PostNodesByNodeCephOsdRequest) -> str
     w.field_opt("wal_dev", req.wal_dev)
     w.field_opt("wal_dev_size", req.wal_dev_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_CEPH_OSD, to, move call, move about)? {
@@ -1246,7 +1246,7 @@ pub fn post_nodes_by_node_ceph_pool(req: PostNodesByNodeCephPoolRequest) -> str
     w.field_opt("target_size", req.target_size)
     w.field_opt("target_size_ratio", req.target_size_ratio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_CEPH_POOL, to, move call, move about)? {
@@ -1332,7 +1332,7 @@ pub fn post_nodes_by_node_ceph_restart_bulk(req: PostNodesByNodeCephRestartBulkR
     }
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_CEPH_RESTART_BULK, to, move call, move about)? {
@@ -1446,7 +1446,7 @@ pub fn put_nodes_by_node_ceph_pool_by_name(req: PutNodesByNodeCephPoolByNameRequ
     w.field_opt("target_size", req.target_size)
     w.field_opt("target_size_ratio", req.target_size_ratio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     match move distilled.call(PUT_NODES_BY_NODE_CEPH_POOL_BY_NAME, to, move call, move about)? {

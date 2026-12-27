@@ -75,7 +75,7 @@ pub fn create_projects_notes(req: CreateProjectsNotesRequest) -> Note
     w.field_opt("compliance", req.compliance)
     w.field_opt("relatedUrl", req.related_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_NOTES, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn create_providers_notes(req: CreateProvidersNotesRequest) -> Note
     w.field_opt("compliance", req.compliance)
     w.field_opt("relatedUrl", req.related_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROVIDERS_NOTES, to, move call, move about)? {
@@ -1303,7 +1303,7 @@ pub fn patch_projects_notes(req: PatchProjectsNotesRequest) -> Note
     w.field_opt("compliance", req.compliance)
     w.field_opt("relatedUrl", req.related_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_NOTES, to, move call, move about)? {
@@ -1561,7 +1561,7 @@ pub fn patch_providers_notes(req: PatchProvidersNotesRequest) -> Note
     w.field_opt("compliance", req.compliance)
     w.field_opt("relatedUrl", req.related_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROVIDERS_NOTES, to, move call, move about)? {

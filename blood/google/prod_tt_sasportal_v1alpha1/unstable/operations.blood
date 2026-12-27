@@ -108,7 +108,7 @@ pub fn create_customers_deployments_devices(req: CreateCustomersDeploymentsDevic
     w.field_opt("fccId", req.fcc_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_DEPLOYMENTS_DEVICES, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn create_customers_devices(req: CreateCustomersDevicesRequest) -> SasPortal
     w.field_opt("fccId", req.fcc_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_DEVICES, to, move call, move about)? {
@@ -333,7 +333,7 @@ pub fn create_customers_nodes_devices(req: CreateCustomersNodesDevicesRequest) -
     w.field_opt("fccId", req.fcc_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMERS_NODES_DEVICES, to, move call, move about)? {
@@ -445,7 +445,7 @@ pub fn create_nodes_deployments_devices(req: CreateNodesDeploymentsDevicesReques
     w.field_opt("fccId", req.fcc_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NODES_DEPLOYMENTS_DEVICES, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn create_nodes_devices(req: CreateNodesDevicesRequest) -> SasPortalDevice
     w.field_opt("fccId", req.fcc_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NODES_DEVICES, to, move call, move about)? {
@@ -670,7 +670,7 @@ pub fn create_nodes_nodes_devices(req: CreateNodesNodesDevicesRequest) -> SasPor
     w.field_opt("fccId", req.fcc_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NODES_NODES_DEVICES, to, move call, move about)? {
@@ -3424,7 +3424,7 @@ pub fn patch_customers_devices(req: PatchCustomersDevicesRequest) -> SasPortalDe
     w.field_opt("state", req.state)
     w.field_opt("fccId", req.fcc_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOMERS_DEVICES, to, move call, move about)? {
@@ -3538,7 +3538,7 @@ pub fn patch_deployments_devices(req: PatchDeploymentsDevicesRequest) -> SasPort
     w.field_opt("state", req.state)
     w.field_opt("fccId", req.fcc_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DEPLOYMENTS_DEVICES, to, move call, move about)? {
@@ -3653,7 +3653,7 @@ pub fn patch_nodes_devices(req: PatchNodesDevicesRequest) -> SasPortalDevice
     w.field_opt("state", req.state)
     w.field_opt("fccId", req.fcc_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_NODES_DEVICES, to, move call, move about)? {
@@ -3904,7 +3904,7 @@ pub fn sign_device_customers_devices(req: SignDeviceCustomersDevicesRequest) -> 
     w.begin_object()
     w.field_opt("device", req.device)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_DEVICE_CUSTOMERS_DEVICES, to, move call, move about)? {
@@ -3954,7 +3954,7 @@ pub fn sign_device_deployments_devices(req: SignDeviceDeploymentsDevicesRequest)
     w.begin_object()
     w.field_opt("device", req.device)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_DEVICE_DEPLOYMENTS_DEVICES, to, move call, move about)? {
@@ -4004,7 +4004,7 @@ pub fn sign_device_nodes_devices(req: SignDeviceNodesDevicesRequest) -> ()
     w.begin_object()
     w.field_opt("device", req.device)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_DEVICE_NODES_DEVICES, to, move call, move about)? {

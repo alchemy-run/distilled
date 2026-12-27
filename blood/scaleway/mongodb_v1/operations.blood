@@ -76,7 +76,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> Endpoint
     w.field_str("instance_id", req.instance_id)
     w.field("endpoint", req.endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENDPOINT, to, move call, move about)? {
@@ -123,7 +123,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     w.field_opt("volume", req.volume)
     w.field_opt("endpoints", req.endpoints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -1150,7 +1150,7 @@ pub fn restore_snapshot(req: RestoreSnapshotRequest) -> Instance
     w.field("node_amount", req.node_amount)
     w.field("volume_type", req.volume_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_SNAPSHOT, to, move call, move about)? {
@@ -1192,7 +1192,7 @@ pub fn set_user_role(req: SetUserRoleRequest) -> User
     w.field_opt("user_name", req.user_name)
     w.field_opt("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_USER_ROLE, to, move call, move about)? {

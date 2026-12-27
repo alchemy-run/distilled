@@ -52,7 +52,7 @@ pub fn add_bridge_outputs(req: AddBridgeOutputsRequest) -> AddBridgeOutputsRespo
     w.begin_object()
     w.field("outputs", req.outputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_BRIDGE_OUTPUTS, to, move call, move about)? {
@@ -111,7 +111,7 @@ pub fn add_bridge_sources(req: AddBridgeSourcesRequest) -> AddBridgeSourcesRespo
     w.begin_object()
     w.field("sources", req.sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_BRIDGE_SOURCES, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn add_flow_media_streams(req: AddFlowMediaStreamsRequest) -> AddFlowMediaSt
     w.begin_object()
     w.field("mediaStreams", req.media_streams)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_FLOW_MEDIA_STREAMS, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn add_flow_outputs(req: AddFlowOutputsRequest) -> AddFlowOutputsResponse
     w.begin_object()
     w.field("outputs", req.outputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_FLOW_OUTPUTS, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn add_flow_sources(req: AddFlowSourcesRequest) -> AddFlowSourcesResponse
     w.begin_object()
     w.field("sources", req.sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_FLOW_SOURCES, to, move call, move about)? {
@@ -340,7 +340,7 @@ pub fn add_flow_vpc_interfaces(req: AddFlowVpcInterfacesRequest) -> AddFlowVpcIn
     w.begin_object()
     w.field("vpcInterfaces", req.vpc_interfaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_FLOW_VPC_INTERFACES, to, move call, move about)? {
@@ -688,7 +688,7 @@ pub fn create_bridge(req: CreateBridgeRequest) -> CreateBridgeResponse
     w.field_opt("sourceFailoverConfig", req.source_failover_config)
     w.field("sources", req.sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BRIDGE, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn create_flow(req: CreateFlowRequest) -> CreateFlowResponse
     w.field_opt("encodingConfig", req.encoding_config)
     w.field_opt("flowTags", req.flow_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FLOW, to, move call, move about)? {
@@ -876,7 +876,7 @@ pub fn create_router_input(req: CreateRouterInputRequest) -> CreateRouterInputRe
     w.field_str("clientToken", token)
     w.field_opt("contentQualityAnalysisConfiguration", req.content_quality_analysis_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ROUTER_INPUT, to, move call, move about)? {
@@ -1001,7 +1001,7 @@ pub fn create_router_output(req: CreateRouterOutputRequest) -> CreateRouterOutpu
     w.field_str("clientToken", token)
     w.field_opt("processors", req.processors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ROUTER_OUTPUT, to, move call, move about)? {
@@ -2352,7 +2352,7 @@ pub fn grant_flow_entitlements(req: GrantFlowEntitlementsRequest) -> GrantFlowEn
     w.begin_object()
     w.field("entitlements", req.entitlements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GRANT_FLOW_ENTITLEMENTS, to, move call, move about)? {
@@ -2501,7 +2501,7 @@ pub fn list_destination_endpoints(req: ListDestinationEndpointsRequest) -> ListD
     w.begin_object()
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DESTINATION_ENDPOINTS, to, move call, move about)? {
@@ -3103,7 +3103,7 @@ pub fn list_router_inputs(req: ListRouterInputsRequest) -> ListRouterInputsRespo
     w.begin_object()
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ROUTER_INPUTS, to, move call, move about)? {
@@ -3194,7 +3194,7 @@ pub fn list_router_network_interfaces(req: ListRouterNetworkInterfacesRequest) -
     w.begin_object()
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ROUTER_NETWORK_INTERFACES, to, move call, move about)? {
@@ -3285,7 +3285,7 @@ pub fn list_router_outputs(req: ListRouterOutputsRequest) -> ListRouterOutputsRe
     w.begin_object()
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ROUTER_OUTPUTS, to, move call, move about)? {
@@ -3377,7 +3377,7 @@ pub fn list_source_endpoints(req: ListSourceEndpointsRequest) -> ListSourceEndpo
     w.begin_object()
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SOURCE_ENDPOINTS, to, move call, move about)? {
@@ -3607,7 +3607,7 @@ pub fn register_destination_endpoint(req: RegisterDestinationEndpointRequest) ->
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_DESTINATION_ENDPOINT, to, move call, move about)? {
@@ -3666,7 +3666,7 @@ pub fn register_source_endpoint(req: RegisterSourceEndpointRequest) -> RegisterS
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_SOURCE_ENDPOINT, to, move call, move about)? {
@@ -4747,7 +4747,7 @@ pub fn update_bridge(req: UpdateBridgeRequest) -> UpdateBridgeResponse
     w.field_opt("ingressGatewayBridge", req.ingress_gateway_bridge)
     w.field_opt("sourceFailoverConfig", req.source_failover_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BRIDGE, to, move call, move about)? {
@@ -4807,7 +4807,7 @@ pub fn update_bridge_output(req: UpdateBridgeOutputRequest) -> UpdateBridgeOutpu
     w.begin_object()
     w.field_opt("networkOutput", req.network_output)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BRIDGE_OUTPUT, to, move call, move about)? {
@@ -4868,7 +4868,7 @@ pub fn update_bridge_source(req: UpdateBridgeSourceRequest) -> UpdateBridgeSourc
     w.field_opt("flowSource", req.flow_source)
     w.field_opt("networkSource", req.network_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BRIDGE_SOURCE, to, move call, move about)? {
@@ -4927,7 +4927,7 @@ pub fn update_bridge_state(req: UpdateBridgeStateRequest) -> UpdateBridgeStateRe
     w.begin_object()
     w.field("desiredState", req.desired_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BRIDGE_STATE, to, move call, move about)? {
@@ -4986,7 +4986,7 @@ pub fn update_destination_endpoint(req: UpdateDestinationEndpointRequest) -> Upd
     w.field_opt("description", req.description)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DESTINATION_ENDPOINT, to, move call, move about)? {
@@ -5057,7 +5057,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     w.field_opt("flowSize", req.flow_size)
     w.field_opt("encodingConfig", req.encoding_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW, to, move call, move about)? {
@@ -5119,7 +5119,7 @@ pub fn update_flow_entitlement(req: UpdateFlowEntitlementRequest) -> UpdateFlowE
     w.field_opt("entitlementStatus", req.entitlement_status)
     w.field_opt("subscribers", req.subscribers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW_ENTITLEMENT, to, move call, move about)? {
@@ -5180,7 +5180,7 @@ pub fn update_flow_media_stream(req: UpdateFlowMediaStreamRequest) -> UpdateFlow
     w.field_opt("mediaStreamType", req.media_stream_type)
     w.field_opt("videoFormat", req.video_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW_MEDIA_STREAM, to, move call, move about)? {
@@ -5259,7 +5259,7 @@ pub fn update_flow_output(req: UpdateFlowOutputRequest) -> UpdateFlowOutputRespo
     w.field_opt("ndiAudioReferenceLevel", req.ndi_audio_reference_level)
     w.field_opt("rtmpPushSettings", req.rtmp_push_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW_OUTPUT, to, move call, move about)? {
@@ -5347,7 +5347,7 @@ pub fn update_flow_source(req: UpdateFlowSourceRequest) -> UpdateFlowSourceRespo
     w.field_opt("routerIntegrationTransitDecryption", req.router_integration_transit_decryption)
     w.field_opt("rtmpPushSettings", req.rtmp_push_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW_SOURCE, to, move call, move about)? {
@@ -5404,7 +5404,7 @@ pub fn update_gateway_instance(req: UpdateGatewayInstanceRequest) -> UpdateGatew
     w.begin_object()
     w.field_opt("bridgePlacement", req.bridge_placement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GATEWAY_INSTANCE, to, move call, move about)? {
@@ -5469,7 +5469,7 @@ pub fn update_router_input(req: UpdateRouterInputRequest) -> UpdateRouterInputRe
     w.field_opt("maintenanceConfiguration", req.maintenance_configuration)
     w.field_opt("contentQualityAnalysisConfiguration", req.content_quality_analysis_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ROUTER_INPUT, to, move call, move about)? {
@@ -5591,7 +5591,7 @@ pub fn update_router_output(req: UpdateRouterOutputRequest) -> UpdateRouterOutpu
     w.field_opt("fabricConfiguration", req.fabric_configuration)
     w.field_opt("processors", req.processors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ROUTER_OUTPUT, to, move call, move about)? {
@@ -5650,7 +5650,7 @@ pub fn update_source_endpoint(req: UpdateSourceEndpointRequest) -> UpdateSourceE
     w.field_opt("description", req.description)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SOURCE_ENDPOINT, to, move call, move about)? {

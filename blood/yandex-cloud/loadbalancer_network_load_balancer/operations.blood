@@ -36,7 +36,7 @@ pub fn add_listener(req: AddListenerRequest) -> AddListenerResponse
     w.begin_object()
     w.field_opt("listenerSpec", req.listener_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_LISTENER, to, move call, move about)? {
@@ -109,7 +109,7 @@ pub fn create_network_load_balancer(req: CreateNetworkLoadBalancerRequest) -> Cr
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("allowZonalShift", req.allow_zonal_shift)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_LOAD_BALANCER, to, move call, move about)? {
@@ -581,7 +581,7 @@ pub fn update_network_load_balancer(req: UpdateNetworkLoadBalancerRequest) -> Up
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("allowZonalShift", req.allow_zonal_shift)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_LOAD_BALANCER, to, move call, move about)? {

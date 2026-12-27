@@ -43,7 +43,7 @@ pub fn create_project_remote_mirror(req: CreateProjectRemoteMirrorRequest) -> AP
     w.field_patch("mirror_branch_regex", req.mirror_branch_regex)
     w.field_patch("host_keys", req.host_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_REMOTE_MIRROR, to, move call, move about)? {

@@ -401,7 +401,7 @@ pub fn add_webhook(req: AddWebhookRequest) -> AddWebhookResponse
     w.field_opt("description", req.description)
     w.field_opt("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_WEBHOOK, to, move call, move about)? {
@@ -1189,7 +1189,7 @@ pub fn export_activity(req: ExportActivityRequest) -> ExportActivityResponse
     w.field_opt("states", req.states)
     w.field_opt("api_keys", req.api_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ACTIVITY, to, move call, move about)? {
@@ -2603,7 +2603,7 @@ pub fn render_mc_template(req: RenderMcTemplateRequest) -> RenderMcTemplateRespo
     w.field_opt("mc_template_version", req.mc_template_version)
     w.field_opt("merge_vars", req.merge_vars)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RENDER_MC_TEMPLATE, to, move call, move about)? {
@@ -2990,7 +2990,7 @@ pub fn send_sms(req: SendSmsRequest) -> Vec<SendSmsResponseBodyItem>
     w.field("message", req.message)
     w.field_opt("async", req.async)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SMS, to, move call, move about)? {
@@ -3341,7 +3341,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.field_opt("description", req.description)
     w.field_opt("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

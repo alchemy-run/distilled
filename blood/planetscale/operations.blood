@@ -1244,7 +1244,7 @@ pub fn create_backup(req: CreateBackupRequest) -> Backup
     w.field_opt("retention_value", req.retention_value)
     w.field_opt("emergency", req.emergency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKUP, to, move call, move about)? {
@@ -1299,7 +1299,7 @@ pub fn create_backup_policy(req: CreateBackupPolicyRequest) -> BackupPolicy
     w.field_opt("schedule_day", req.schedule_day)
     w.field_opt("schedule_week", req.schedule_week)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKUP_POLICY, to, move call, move about)? {
@@ -1468,7 +1468,7 @@ pub fn create_branch(req: CreateBranchRequest) -> DatabaseBranch
     w.field_opt("encryption_key_id", req.encryption_key_id)
     w.field_opt("security_group_ids", req.security_group_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRANCH, to, move call, move about)? {
@@ -1673,7 +1673,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> Database
     w.field_opt("cloudflare_timestamp", req.cloudflare_timestamp)
     w.field_opt("cloudflare_signature", req.cloudflare_signature)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -1929,7 +1929,7 @@ pub fn create_external_shard(req: CreateExternalShardRequest) -> NekiExternalSha
     w.field_opt("primary", req.primary)
     w.field_opt("replica", req.replica)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_SHARD, to, move call, move about)? {
@@ -1980,7 +1980,7 @@ pub fn create_insights_agent_run(req: CreateInsightsAgentRunRequest) -> Insights
     w.field_opt("schema_recommendations", req.schema_recommendations)
     w.field_opt("run_type", req.run_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSIGHTS_AGENT_RUN, to, move call, move about)? {
@@ -2184,7 +2184,7 @@ pub fn create_oauth_token(req: CreateOauthTokenRequest) -> ServiceToken
     w.field_opt("redirect_uri", req.redirect_uri)
     w.field_opt("refresh_token", req.refresh_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OAUTH_TOKEN, to, move call, move about)? {
@@ -2236,7 +2236,7 @@ pub fn create_oidc_trust(req: CreateOidcTrustRequest) -> OidcTrust
     w.field("accesses", req.accesses)
     w.field_opt("bulk_database_accesses", req.bulk_database_accesses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OIDC_TRUST, to, move call, move about)? {
@@ -2515,7 +2515,7 @@ pub fn create_password(req: CreatePasswordRequest) -> DatabaseBranchPasswordWith
     w.field_opt("cidrs", req.cidrs)
     w.field_opt("direct_vtgate", req.direct_vtgate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PASSWORD, to, move call, move about)? {
@@ -2612,7 +2612,7 @@ pub fn create_role(req: CreateRoleRequest) -> PostgresRole
     w.field_opt("require_where_on_delete", req.require_where_on_delete)
     w.field_opt("require_where_on_update", req.require_where_on_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE, to, move call, move about)? {
@@ -3024,7 +3024,7 @@ pub fn create_traffic_budget(req: CreateTrafficBudgetRequest) -> TrafficBudget
     w.field_opt("warning_threshold", req.warning_threshold)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRAFFIC_BUDGET, to, move call, move about)? {
@@ -3078,7 +3078,7 @@ pub fn create_traffic_rule(req: CreateTrafficRuleRequest) -> TrafficRule
     w.field_opt("fingerprint", req.fingerprint)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRAFFIC_RULE, to, move call, move about)? {
@@ -4565,7 +4565,7 @@ pub fn deploy_close_request(req: DeployCloseRequestRequest) -> DatabaseDeployReq
     w.begin_object()
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(DEPLOY_CLOSE_REQUEST, to, move call, move about)? {
@@ -4748,7 +4748,7 @@ pub fn deploy_queue_request(req: DeployQueueRequestRequest) -> DatabaseDeployReq
     w.field_opt("instant_ddl", req.instant_ddl)
     w.field_opt("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOY_QUEUE_REQUEST, to, move call, move about)? {
@@ -4800,7 +4800,7 @@ pub fn deploy_review_request(req: DeployReviewRequestRequest) -> DeployRequestRe
     w.field_opt("state", req.state)
     w.field_opt("body", req.body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOY_REVIEW_REQUEST, to, move call, move about)? {
@@ -18063,7 +18063,7 @@ pub fn update_backup_policy(req: UpdateBackupPolicyRequest) -> BackupPolicy
     w.field_opt("schedule_day", req.schedule_day)
     w.field_opt("schedule_week", req.schedule_week)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKUP_POLICY, to, move call, move about)? {
@@ -18217,7 +18217,7 @@ pub fn update_branch_auth(req: UpdateBranchAuthRequest) -> PostgresClusterAuth
     w.begin_object()
     w.field_patch("oidc_trust", req.oidc_trust)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BRANCH_AUTH, to, move call, move about)? {
@@ -18791,7 +18791,7 @@ pub fn update_external_shard(req: UpdateExternalShardRequest) -> NekiExternalSha
     w.field_opt("primary", req.primary)
     w.field_patch("replica", req.replica)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_SHARD, to, move call, move about)? {
@@ -18845,7 +18845,7 @@ pub fn update_insights_agent_run_feedback(req: UpdateInsightsAgentRunFeedbackReq
     w.field_opt("reason", req.reason)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSIGHTS_AGENT_RUN_FEEDBACK, to, move call, move about)? {
@@ -18901,7 +18901,7 @@ pub fn update_insights_agent_schedule(req: UpdateInsightsAgentScheduleRequest) -
     w.field_opt("day_of_week", req.day_of_week)
     w.field_opt("day_of_month", req.day_of_month)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSIGHTS_AGENT_SCHEDULE, to, move call, move about)? {
@@ -18955,7 +18955,7 @@ pub fn update_keyspace(req: UpdateKeyspaceRequest) -> DatabaseBranchKeyspace
     w.field_opt("throttler", req.throttler)
     w.field_opt("storage", req.storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KEYSPACE, to, move call, move about)? {
@@ -19209,7 +19209,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     w.field_opt("mcp_access_level", req.mcp_access_level)
     w.field_opt("multiple_admins_required_for_database_deletion", req.multiple_admins_required_for_database_deletion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION, to, move call, move about)? {
@@ -19856,7 +19856,7 @@ pub fn update_traffic_budget(req: UpdateTrafficBudgetRequest) -> TrafficBudget
     w.field_opt("warning_threshold", req.warning_threshold)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRAFFIC_BUDGET, to, move call, move about)? {

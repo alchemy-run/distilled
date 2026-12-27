@@ -108,7 +108,7 @@ pub fn dangerously_delete_by_tags(req: DangerouslyDeleteByTagsRequest) -> ()
     w.field("tags", req.tags)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DANGEROUSLY_DELETE_BY_TAGS, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn invalidate_by_tags(req: InvalidateByTagsRequest) -> ()
     w.field("tags", req.tags)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVALIDATE_BY_TAGS, to, move call, move about)? {

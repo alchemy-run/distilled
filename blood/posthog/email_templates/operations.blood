@@ -92,7 +92,7 @@ pub fn create_messaging_templates_make_transactional(req: CreateMessagingTemplat
     w.field_patch("from_integration_id", req.from_integration_id)
     w.field_opt("expected_type", req.expected_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGING_TEMPLATES_MAKE_TRANSACTIONAL, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn update_messaging_templates_design_partial(req: UpdateMessagingTemplatesDe
     w.begin_object()
     w.field_opt("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MESSAGING_TEMPLATES_DESIGN_PARTIAL, to, move call, move about)? {

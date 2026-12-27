@@ -108,7 +108,7 @@ pub fn create_history(req: CreateHistoryRequest) -> CreateHistoryResponse
     w.field_patch("initiatedBy", req.initiated_by)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HISTORY, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn create_risk_detections(req: CreateRiskDetectionsRequest) -> CreateRiskDet
     w.field_patch("userId", req.user_id)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RISK_DETECTIONS, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn create_risky_service_principals(req: CreateRiskyServicePrincipalsRequest)
     w.field_patch("riskState", req.risk_state)
     w.field_patch("servicePrincipalType", req.service_principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RISKY_SERVICE_PRINCIPALS, to, move call, move about)? {
@@ -243,7 +243,7 @@ pub fn create_risky_service_principals_history(req: CreateRiskyServicePrincipals
     w.field_patch("activity", req.activity)
     w.field_patch("initiatedBy", req.initiated_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RISKY_SERVICE_PRINCIPALS_HISTORY, to, move call, move about)? {
@@ -281,7 +281,7 @@ pub fn create_risky_users(req: CreateRiskyUsersRequest) -> CreateRiskyUsersRespo
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RISKY_USERS, to, move call, move about)? {
@@ -331,7 +331,7 @@ pub fn create_service_principal_risk_detections(req: CreateServicePrincipalRiskD
     w.field_patch("source", req.source)
     w.field_patch("tokenIssuerType", req.token_issuer_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_PRINCIPAL_RISK_DETECTIONS, to, move call, move about)? {
@@ -1690,7 +1690,7 @@ pub fn update_history(req: UpdateHistoryRequest) -> UpdateHistoryResponse
     w.field_patch("initiatedBy", req.initiated_by)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HISTORY, to, move call, move about)? {
@@ -1773,7 +1773,7 @@ pub fn update_risk_detections(req: UpdateRiskDetectionsRequest) -> UpdateRiskDet
     w.field_patch("userId", req.user_id)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RISK_DETECTIONS, to, move call, move about)? {
@@ -1817,7 +1817,7 @@ pub fn update_risky_service_principals(req: UpdateRiskyServicePrincipalsRequest)
     w.field_patch("riskState", req.risk_state)
     w.field_patch("servicePrincipalType", req.service_principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RISKY_SERVICE_PRINCIPALS, to, move call, move about)? {
@@ -1865,7 +1865,7 @@ pub fn update_risky_service_principals_history(req: UpdateRiskyServicePrincipals
     w.field_patch("activity", req.activity)
     w.field_patch("initiatedBy", req.initiated_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RISKY_SERVICE_PRINCIPALS_HISTORY, to, move call, move about)? {
@@ -1908,7 +1908,7 @@ pub fn update_risky_users(req: UpdateRiskyUsersRequest) -> UpdateRiskyUsersRespo
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RISKY_USERS, to, move call, move about)? {
@@ -1963,7 +1963,7 @@ pub fn update_service_principal_risk_detections(req: UpdateServicePrincipalRiskD
     w.field_patch("source", req.source)
     w.field_patch("tokenIssuerType", req.token_issuer_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_PRINCIPAL_RISK_DETECTIONS, to, move call, move about)? {

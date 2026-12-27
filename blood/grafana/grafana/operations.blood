@@ -50,7 +50,7 @@ pub fn add_data_source(req: AddDataSourceRequest) -> AddDataSourceResponse
     w.field_opt("user", req.user)
     w.field_opt("withCredentials", req.with_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DATA_SOURCE, to, move call, move about)? {
@@ -90,7 +90,7 @@ pub fn add_org_invite(req: AddOrgInviteRequest) -> SuccessResponseBody
     w.field_opt("role", req.role)
     w.field_opt("sendEmail", req.send_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ORG_INVITE, to, move call, move about)? {
@@ -135,7 +135,7 @@ pub fn add_org_user(req: AddOrgUserRequest) -> SuccessResponseBody
     w.field_opt("loginOrEmail", req.login_or_email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ORG_USER, to, move call, move about)? {
@@ -173,7 +173,7 @@ pub fn add_org_user_to_current_org(req: AddOrgUserToCurrentOrgRequest) -> Succes
     w.field_opt("loginOrEmail", req.login_or_email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ORG_USER_TO_CURRENT_ORG, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn create_annotation(req: CreateAnnotationRequest) -> CreateAnnotationRespon
     w.field_opt("time", req.time)
     w.field_opt("timeEnd", req.time_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANNOTATION, to, move call, move about)? {
@@ -1327,7 +1327,7 @@ pub fn create_library_element(req: CreateLibraryElementRequest) -> LibraryElemen
     w.field_opt("name", req.name)
     w.field_opt("uid", req.uid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIBRARY_ELEMENT, to, move call, move about)? {
@@ -1452,7 +1452,7 @@ pub fn create_query(req: CreateQueryRequest) -> QueryHistoryResponse
     w.field_opt("datasourceUid", req.datasource_uid)
     w.field("queries", req.queries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUERY, to, move call, move about)? {
@@ -1592,7 +1592,7 @@ pub fn create_report(req: CreateReportRequest) -> CreateReportResponse
     w.field_opt("subject", req.subject)
     w.field_opt("urls", req.urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPORT, to, move call, move about)? {
@@ -1685,7 +1685,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> ServiceAccoun
     w.field_opt("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -1766,7 +1766,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> CreateSnapshotResponseDTO
     w.begin_object()
     w.field_opt("resourceTypes", req.resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNAPSHOT, to, move call, move about)? {
@@ -5234,7 +5234,7 @@ pub fn import_dashboard(req: ImportDashboardRequest) -> ImportDashboardResponse
     w.field_opt("path", req.path)
     w.field_opt("pluginId", req.plugin_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_DASHBOARD, to, move call, move about)? {
@@ -5864,7 +5864,7 @@ pub fn post_graphite_annotation(req: PostGraphiteAnnotationRequest) -> PostGraph
     w.field_opt("what", req.what)
     w.field_opt("when", req.when)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_GRAPHITE_ANNOTATION, to, move call, move about)? {
@@ -8084,7 +8084,7 @@ pub fn send_test_email(req: SendTestEmailRequest) -> SuccessResponseBody
     w.field_opt("subject", req.subject)
     w.field_opt("urls", req.urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_TEST_EMAIL, to, move call, move about)? {
@@ -8691,7 +8691,7 @@ pub fn update_annotation(req: UpdateAnnotationRequest) -> SuccessResponseBody
     w.field_opt("time", req.time)
     w.field_opt("timeEnd", req.time_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ANNOTATION, to, move call, move about)? {
@@ -8740,7 +8740,7 @@ pub fn update_annotation_by_annotation_id(req: UpdateAnnotationByAnnotationIdReq
     w.field_opt("time", req.time)
     w.field_opt("timeEnd", req.time_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ANNOTATION_BY_ANNOTATION_ID, to, move call, move about)? {
@@ -8927,7 +8927,7 @@ pub fn update_data_source_by_uid(req: UpdateDataSourceByUIDRequest) -> UpdateDat
     w.field_opt("version", req.version)
     w.field_opt("withCredentials", req.with_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATA_SOURCE_BY_UID, to, move call, move about)? {
@@ -8971,7 +8971,7 @@ pub fn update_folder_permissions(req: UpdateFolderPermissionsRequest) -> Success
     w.begin_object()
     w.field_opt("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_FOLDER_PERMISSIONS, to, move call, move about)? {
@@ -9020,7 +9020,7 @@ pub fn update_library_element(req: UpdateLibraryElementRequest) -> LibraryElemen
     w.field_opt("uid", req.uid)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIBRARY_ELEMENT, to, move call, move about)? {
@@ -9206,7 +9206,7 @@ pub fn update_org_user(req: UpdateOrgUserRequest) -> SuccessResponseBody
     w.begin_object()
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_USER, to, move call, move about)? {
@@ -9250,7 +9250,7 @@ pub fn update_org_user_for_current_org(req: UpdateOrgUserForCurrentOrgRequest) -
     w.begin_object()
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_USER_FOR_CURRENT_ORG, to, move call, move about)? {
@@ -9490,7 +9490,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> UpdateService
     w.field_opt("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -9715,7 +9715,7 @@ pub fn update_team_preferences(req: UpdateTeamPreferencesRequest) -> SuccessResp
     w.field_opt("timezone", req.timezone)
     w.field_opt("weekStart", req.week_start)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TEAM_PREFERENCES, to, move call, move about)? {

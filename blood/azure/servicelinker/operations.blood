@@ -300,7 +300,7 @@ pub fn generate_connector_configurations(req: GenerateConnectorConfigurationsReq
     w.field_opt("additionalConnectionStringProperties", req.additional_connection_string_properties)
     w.field_patch("configurationStore", req.configuration_store)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_CONNECTOR_CONFIGURATIONS, to, move call, move about)? {
@@ -344,7 +344,7 @@ pub fn generate_linker_configurations(req: GenerateLinkerConfigurationsRequest) 
     w.field_opt("additionalConnectionStringProperties", req.additional_connection_string_properties)
     w.field_patch("configurationStore", req.configuration_store)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_LINKER_CONFIGURATIONS, to, move call, move about)? {

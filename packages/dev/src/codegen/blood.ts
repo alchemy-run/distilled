@@ -1506,7 +1506,18 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
   /** Whether a value of the shape can hold a number that is not whole, which JSON spells its way. */
   const fractional = (id: string): boolean =>
-    [...reachableFrom(shapes, [id])].some((x) => {
+    // Smithy's own types are not among the shapes, but the shapes name them.
+    [
+      id,
+      ...[...reachableFrom(shapes, [id])].flatMap((x) => [
+        x,
+        ...Object.values<any>({
+          ...shapes[x]?.members,
+          member: shapes[x]?.member,
+          value: shapes[x]?.value,
+        }).flatMap((m) => m?.target ?? []),
+      ]),
+    ].some((x) => {
       const type = shapes[x]?.type ?? local(x).toLowerCase();
       return (
         /^(float|double|bigdecimal|document|number|any)$/.test(type) || /f64|Value/.test(typeRef(x))
@@ -1570,13 +1581,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const s = spelling(f);
     if (s === undefined) {
       return f.kind === "plain"
-        ? `aws.read_need<${f.inner}>(d, at, ${w})?`
-        : `aws.read_opt<${f.inner}>(d, at, ${w})?`;
+        ? `aws.read_need<${f.inner}>(d, at, mut near, ${w})?`
+        : `aws.read_opt<${f.inner}>(d, at, mut near, ${w})?`;
     }
     const read =
       "item" in s
-        ? `aws.read_list<${s.element}>(d, at, ${w}, ${str(s.item)})?`
-        : `aws.read_map<${s.element}>(d, at, ${w}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)})?`;
+        ? `aws.read_list<${s.element}>(d, at, mut near, ${w}, ${str(s.item)})?`
+        : `aws.read_map<${s.element}>(d, at, mut near, ${w}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)})?`;
     return f.kind === "plain" ? `${read} ?? ${"item" in s ? "[]" : "Map.new()"}` : read;
   };
   /** Statements that write `value` with `each`. */
@@ -1646,6 +1657,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       out.push(
         `impl aws.FromXml for ${name} {`,
         "    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {",
+        ...(inBody.length ? ["        let near: u64 = 0"] : []),
         `        ${name} {`,
         ...inBody.map((f) => `            ${f.name}: ${readXml(f)},`),
         "        }",
@@ -1868,6 +1880,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         ? [
             `impl aws.FromXml for ${name} {`,
             "    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {",
+            "        let near: u64 = 0",
             ...cases.map(
               (c) => `        if ${readXml(c.field)} is .Some(x) { return .${c.variant}(x) }`,
             ),
@@ -3163,8 +3176,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       refuse("bytes inside a JSON response");
     const reader: string[] = [];
     let outType: string;
-    const readHeaders = (into: string): string[] =>
-      outHeaders.map((f) => {
+    const manyHeaders = outHeaders.filter((f) => f.binding === "header").length > 3;
+    const readHeaders = (into: string): string[] => [
+      ...(manyHeaders ? ["    let lengths = distilled.header_lengths(got.response)"] : []),
+      ...outHeaders.map((f) => {
         if (f.binding === "code")
           return `    ${into}.${f.name} = .Some(got.response.status.to_i64())`;
         if (f.binding === "prefix") {
@@ -3172,7 +3187,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           const all = `distilled.prefixed_headers(got.response, ${str(String(traitOf(f.traits, "httpPrefixHeaders")))})`;
           return `    ${into}.${f.name} = ${f.kind === "plain" ? all : `.Some(${all})`}`;
         }
-        const value = `got.response.header(${str(f.wire)})`;
+        const value = manyHeaders
+          ? `distilled.header_in(got.response, lengths, ${str(f.wire)})`
+          : `got.response.header(${str(f.wire)})`;
         if (f.inner === "str") return `    ${into}.${f.name} = ${value}`;
         if (f.inner === "i64") return `    ${into}.${f.name} = distilled.header_int(${value})`;
         if (f.inner === "bool")
@@ -3188,7 +3205,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         if (f.inner === "std.json.Value" || shapes[f.target]?.type === "structure")
           return `    ${into}.${f.name} = if ${value} is .Some(h) { (try std.json.decode<${f.inner}>(h)).ok() } else { .None }`;
         return refuse(`a response header of type ${f.inner}`);
-      });
+      }),
+    ];
     const steps = aws?.protocol === "awsQuery" ? [`${local(op.id)}Result`] : [];
     const response = "got.response";
     /** What reads the answer as a `type`, or fails. */

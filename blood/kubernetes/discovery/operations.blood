@@ -57,7 +57,7 @@ pub fn create_discovery_v1_namespaced_endpoint_slice(req: CreateDiscoveryV1Names
     w.field_opt("metadata", req.metadata)
     w.field_opt("ports", req.ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DISCOVERY_V1_NAMESPACED_ENDPOINT_SLICE, to, move call, move about)? {
@@ -441,7 +441,7 @@ pub fn patch_discovery_v1_namespaced_endpoint_slice(req: PatchDiscoveryV1Namespa
     w.field_opt("metadata", req.metadata)
     w.field_opt("ports", req.ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -548,7 +548,7 @@ pub fn replace_discovery_v1_namespaced_endpoint_slice(req: ReplaceDiscoveryV1Nam
     w.field_opt("metadata", req.metadata)
     w.field_opt("ports", req.ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_DISCOVERY_V1_NAMESPACED_ENDPOINT_SLICE, to, move call, move about)? {

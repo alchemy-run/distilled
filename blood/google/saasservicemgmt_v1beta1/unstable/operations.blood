@@ -353,7 +353,7 @@ pub fn create_projects_locations_releases(req: CreateProjectsLocationsReleasesRe
     w.field_opt("applicationTemplateComponent", req.application_template_component)
     w.field_opt("blueprint", req.blueprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_RELEASES, to, move call, move about)? {
@@ -426,7 +426,7 @@ pub fn create_projects_locations_rollout_kinds(req: CreateProjectsLocationsRollo
     w.field_opt("locationType", req.location_type)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ROLLOUT_KINDS, to, move call, move about)? {
@@ -508,7 +508,7 @@ pub fn create_projects_locations_rollouts(req: CreateProjectsLocationsRolloutsRe
     w.field_opt("labels", req.labels)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ROLLOUTS, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn create_projects_locations_unit_kinds(req: CreateProjectsLocationsUnitKind
     w.field_opt("inputVariableMappings", req.input_variable_mappings)
     w.field_opt("saas", req.saas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_UNIT_KINDS, to, move call, move about)? {
@@ -897,7 +897,7 @@ pub fn create_projects_locations_units(req: CreateProjectsLocationsUnitsRequest)
     w.field_opt("updateTime", req.update_time)
     w.field_opt("application", req.application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_UNITS, to, move call, move about)? {
@@ -3482,7 +3482,7 @@ pub fn patch_projects_locations_releases(req: PatchProjectsLocationsReleasesRequ
     w.field_opt("applicationTemplateComponent", req.application_template_component)
     w.field_opt("blueprint", req.blueprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_RELEASES, to, move call, move about)? {
@@ -3553,7 +3553,7 @@ pub fn patch_projects_locations_rollout_kinds(req: PatchProjectsLocationsRollout
     w.field_opt("unitFilter", req.unit_filter)
     w.field_opt("locationType", req.location_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ROLLOUT_KINDS, to, move call, move about)? {
@@ -3633,7 +3633,7 @@ pub fn patch_projects_locations_rollouts(req: PatchProjectsLocationsRolloutsRequ
     w.field_opt("labels", req.labels)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ROLLOUTS, to, move call, move about)? {
@@ -3844,7 +3844,7 @@ pub fn patch_projects_locations_unit_kinds(req: PatchProjectsLocationsUnitKindsR
     w.field_opt("inputVariableMappings", req.input_variable_mappings)
     w.field_opt("saas", req.saas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_UNIT_KINDS, to, move call, move about)? {
@@ -4012,7 +4012,7 @@ pub fn patch_projects_locations_units(req: PatchProjectsLocationsUnitsRequest) -
     w.field_opt("updateTime", req.update_time)
     w.field_opt("application", req.application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_UNITS, to, move call, move about)? {

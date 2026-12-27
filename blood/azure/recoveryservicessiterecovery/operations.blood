@@ -55,7 +55,7 @@ pub fn add_replication_protected_item_disks(req: AddReplicationProtectedItemDisk
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_REPLICATION_PROTECTED_ITEM_DISKS, to, move call, move about)? {
@@ -110,7 +110,7 @@ pub fn apply_replication_protected_item_recovery_point(req: ApplyReplicationProt
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_REPLICATION_PROTECTED_ITEM_RECOVERY_POINT, to, move call, move about)? {
@@ -166,7 +166,7 @@ pub fn apply_replication_protection_cluster_recovery_point(req: ApplyReplication
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_REPLICATION_PROTECTION_CLUSTER_RECOVERY_POINT, to, move call, move about)? {
@@ -583,7 +583,7 @@ pub fn create_replication_fabric(req: CreateReplicationFabricRequest) -> CreateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_FABRIC, to, move call, move about)? {
@@ -636,7 +636,7 @@ pub fn create_replication_migration_item(req: CreateReplicationMigrationItemRequ
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_MIGRATION_ITEM, to, move call, move about)? {
@@ -689,7 +689,7 @@ pub fn create_replication_network_mapping(req: CreateReplicationNetworkMappingRe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_NETWORK_MAPPING, to, move call, move about)? {
@@ -738,7 +738,7 @@ pub fn create_replication_policy(req: CreateReplicationPolicyRequest) -> CreateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_POLICY, to, move call, move about)? {
@@ -792,7 +792,7 @@ pub fn create_replication_protected_item(req: CreateReplicationProtectedItemRequ
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_PROTECTED_ITEM, to, move call, move about)? {
@@ -847,7 +847,7 @@ pub fn create_replication_protection_cluster(req: CreateReplicationProtectionClu
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_PROTECTION_CLUSTER, to, move call, move about)? {
@@ -898,7 +898,7 @@ pub fn create_replication_protection_container(req: CreateReplicationProtectionC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_PROTECTION_CONTAINER, to, move call, move about)? {
@@ -951,7 +951,7 @@ pub fn create_replication_protection_container_mapping(req: CreateReplicationPro
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_PROTECTION_CONTAINER_MAPPING, to, move call, move about)? {
@@ -993,7 +993,7 @@ pub fn create_replication_protection_intent(req: CreateReplicationProtectionInte
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_PROTECTION_INTENT, to, move call, move about)? {
@@ -1042,7 +1042,7 @@ pub fn create_replication_recovery_plan(req: CreateReplicationRecoveryPlanReques
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_RECOVERY_PLAN, to, move call, move about)? {
@@ -1196,7 +1196,7 @@ pub fn create_replication_vault_setting(req: CreateReplicationVaultSettingReques
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REPLICATION_VAULT_SETTING, to, move call, move about)? {
@@ -1486,7 +1486,7 @@ pub fn delete_replication_protected_item(req: DeleteReplicationProtectedItemRequ
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_REPLICATION_PROTECTED_ITEM, to, move call, move about)? {
@@ -1587,7 +1587,7 @@ pub fn delete_replication_protection_container_mapping(req: DeleteReplicationPro
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_REPLICATION_PROTECTION_CONTAINER_MAPPING, to, move call, move about)? {
@@ -1829,7 +1829,7 @@ pub fn export_replication_job(req: ExportReplicationJobRequest) -> ExportReplica
     w.field_opt("jobName", req.job_name)
     w.field_opt("timezoneOffset", req.timezone_offset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_REPLICATION_JOB, to, move call, move about)? {
@@ -5786,7 +5786,7 @@ pub fn migrate_replication_migration_item(req: MigrateReplicationMigrationItemRe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATE_REPLICATION_MIGRATION_ITEM, to, move call, move about)? {
@@ -5840,7 +5840,7 @@ pub fn migrate_replication_migration_items_test(req: MigrateReplicationMigration
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATE_REPLICATION_MIGRATION_ITEMS_TEST, to, move call, move about)? {
@@ -6319,7 +6319,7 @@ pub fn remove_replication_protected_item_disks(req: RemoveReplicationProtectedIt
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_REPLICATION_PROTECTED_ITEM_DISKS, to, move call, move about)? {
@@ -6475,7 +6475,7 @@ pub fn replication_migration_items_resync(req: ReplicationMigrationItemsResyncRe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_MIGRATION_ITEMS_RESYNC, to, move call, move about)? {
@@ -6584,7 +6584,7 @@ pub fn replication_protected_items_planned_failover(req: ReplicationProtectedIte
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTED_ITEMS_PLANNED_FAILOVER, to, move call, move about)? {
@@ -6743,7 +6743,7 @@ pub fn replication_protected_items_reprotect(req: ReplicationProtectedItemsRepro
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTED_ITEMS_REPROTECT, to, move call, move about)? {
@@ -6852,7 +6852,7 @@ pub fn replication_protected_items_switch_provider(req: ReplicationProtectedItem
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTED_ITEMS_SWITCH_PROVIDER, to, move call, move about)? {
@@ -6906,7 +6906,7 @@ pub fn replication_protected_items_unplanned_failover(req: ReplicationProtectedI
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTED_ITEMS_UNPLANNED_FAILOVER, to, move call, move about)? {
@@ -7012,7 +7012,7 @@ pub fn replication_protection_clusters_unplanned_failover(req: ReplicationProtec
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTION_CLUSTERS_UNPLANNED_FAILOVER, to, move call, move about)? {
@@ -7119,7 +7119,7 @@ pub fn replication_protection_containers_switch_cluster_protection(req: Replicat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTION_CONTAINERS_SWITCH_CLUSTER_PROTECTION, to, move call, move about)? {
@@ -7174,7 +7174,7 @@ pub fn replication_protection_containers_switch_protection(req: ReplicationProte
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_PROTECTION_CONTAINERS_SWITCH_PROTECTION, to, move call, move about)? {
@@ -7225,7 +7225,7 @@ pub fn replication_recovery_plans_planned_failover(req: ReplicationRecoveryPlans
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_RECOVERY_PLANS_PLANNED_FAILOVER, to, move call, move about)? {
@@ -7321,7 +7321,7 @@ pub fn replication_recovery_plans_unplanned_failover(req: ReplicationRecoveryPla
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLICATION_RECOVERY_PLANS_UNPLANNED_FAILOVER, to, move call, move about)? {
@@ -7469,7 +7469,7 @@ pub fn resume_replication_migration_item_replication(req: ResumeReplicationMigra
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESUME_REPLICATION_MIGRATION_ITEM_REPLICATION, to, move call, move about)? {
@@ -7523,7 +7523,7 @@ pub fn test_replication_protected_item_failover(req: TestReplicationProtectedIte
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_REPLICATION_PROTECTED_ITEM_FAILOVER, to, move call, move about)? {
@@ -7634,7 +7634,7 @@ pub fn test_replication_protection_cluster_failover(req: TestReplicationProtecti
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_REPLICATION_PROTECTION_CLUSTER_FAILOVER, to, move call, move about)? {
@@ -7741,7 +7741,7 @@ pub fn test_replication_recovery_plan_failover(req: TestReplicationRecoveryPlanF
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_REPLICATION_RECOVERY_PLAN_FAILOVER, to, move call, move about)? {
@@ -7845,7 +7845,7 @@ pub fn update_replication_migration_item(req: UpdateReplicationMigrationItemRequ
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_MIGRATION_ITEM, to, move call, move about)? {
@@ -7898,7 +7898,7 @@ pub fn update_replication_network_mapping(req: UpdateReplicationNetworkMappingRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_NETWORK_MAPPING, to, move call, move about)? {
@@ -7947,7 +7947,7 @@ pub fn update_replication_policy(req: UpdateReplicationPolicyRequest) -> UpdateR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_POLICY, to, move call, move about)? {
@@ -8001,7 +8001,7 @@ pub fn update_replication_protected_item(req: UpdateReplicationProtectedItemRequ
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_PROTECTED_ITEM, to, move call, move about)? {
@@ -8056,7 +8056,7 @@ pub fn update_replication_protected_item_appliance(req: UpdateReplicationProtect
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_PROTECTED_ITEM_APPLIANCE, to, move call, move about)? {
@@ -8165,7 +8165,7 @@ pub fn update_replication_protection_container_mapping(req: UpdateReplicationPro
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_PROTECTION_CONTAINER_MAPPING, to, move call, move about)? {
@@ -8214,7 +8214,7 @@ pub fn update_replication_recovery_plan(req: UpdateReplicationRecoveryPlanReques
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLICATION_RECOVERY_PLAN, to, move call, move about)? {

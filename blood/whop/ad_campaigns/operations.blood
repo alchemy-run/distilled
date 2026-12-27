@@ -100,7 +100,7 @@ pub fn create_ad_campaign(req: CreateAdCampaignRequest) -> AdCampaign
     w.field_opt("starts_at", req.starts_at)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -477,7 +477,7 @@ pub fn update_ad_campaign(req: UpdateAdCampaignRequest) -> AdCampaign
     w.field_opt("status", req.status)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD_CAMPAIGN, to, move call, move about)? {

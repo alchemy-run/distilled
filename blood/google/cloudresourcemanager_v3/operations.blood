@@ -66,7 +66,7 @@ pub fn create_folders(req: CreateFoldersRequest) -> Operation
     w.field_opt("updateTime", req.update_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS, to, move call, move about)? {
@@ -127,7 +127,7 @@ pub fn create_folders_boundaries(req: CreateFoldersBoundariesRequest) -> Operati
     w.field_opt("createTime", req.create_time)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_BOUNDARIES, to, move call, move about)? {
@@ -189,7 +189,7 @@ pub fn create_folders_capability_configs(req: CreateFoldersCapabilityConfigsRequ
     w.field_opt("types", req.types)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_CAPABILITY_CONFIGS, to, move call, move about)? {
@@ -305,7 +305,7 @@ pub fn create_organizations_boundaries(req: CreateOrganizationsBoundariesRequest
     w.field_opt("createTime", req.create_time)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_BOUNDARIES, to, move call, move about)? {
@@ -367,7 +367,7 @@ pub fn create_organizations_capability_configs(req: CreateOrganizationsCapabilit
     w.field_opt("types", req.types)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_CAPABILITY_CONFIGS, to, move call, move about)? {
@@ -431,7 +431,7 @@ pub fn create_projects(req: CreateProjectsRequest) -> Operation
     w.field_opt("managementType", req.management_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS, to, move call, move about)? {
@@ -493,7 +493,7 @@ pub fn create_projects_capability_configs(req: CreateProjectsCapabilityConfigsRe
     w.field_opt("types", req.types)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_CAPABILITY_CONFIGS, to, move call, move about)? {
@@ -610,7 +610,7 @@ pub fn create_tag_keys(req: CreateTagKeysRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG_KEYS, to, move call, move about)? {
@@ -3396,7 +3396,7 @@ pub fn patch_folders(req: PatchFoldersRequest) -> Operation
     w.field_opt("updateTime", req.update_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS, to, move call, move about)? {
@@ -3456,7 +3456,7 @@ pub fn patch_folders_boundaries(req: PatchFoldersBoundariesRequest) -> Operation
     w.field_opt("createTime", req.create_time)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_BOUNDARIES, to, move call, move about)? {
@@ -3568,7 +3568,7 @@ pub fn patch_folders_capability_configs(req: PatchFoldersCapabilityConfigsReques
     w.field_opt("boundaries", req.boundaries)
     w.field_opt("types", req.types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_CAPABILITY_CONFIGS, to, move call, move about)? {
@@ -3681,7 +3681,7 @@ pub fn patch_organizations_boundaries(req: PatchOrganizationsBoundariesRequest) 
     w.field_opt("createTime", req.create_time)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_BOUNDARIES, to, move call, move about)? {
@@ -3741,7 +3741,7 @@ pub fn patch_organizations_capability_configs(req: PatchOrganizationsCapabilityC
     w.field_opt("boundaries", req.boundaries)
     w.field_opt("types", req.types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_CAPABILITY_CONFIGS, to, move call, move about)? {
@@ -3809,7 +3809,7 @@ pub fn patch_projects(req: PatchProjectsRequest) -> Operation
     w.field_opt("managementType", req.management_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS, to, move call, move about)? {
@@ -3870,7 +3870,7 @@ pub fn patch_projects_capability_configs(req: PatchProjectsCapabilityConfigsRequ
     w.field_opt("boundaries", req.boundaries)
     w.field_opt("types", req.types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_CAPABILITY_CONFIGS, to, move call, move about)? {
@@ -3936,7 +3936,7 @@ pub fn patch_tag_keys(req: PatchTagKeysRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TAG_KEYS, to, move call, move about)? {
@@ -4252,7 +4252,7 @@ pub fn set_iam_policy_folders(req: SetIamPolicyFoldersRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_FOLDERS, to, move call, move about)? {
@@ -4307,7 +4307,7 @@ pub fn set_iam_policy_organizations(req: SetIamPolicyOrganizationsRequest) -> Po
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS, to, move call, move about)? {
@@ -4380,7 +4380,7 @@ pub fn set_iam_policy_projects(req: SetIamPolicyProjectsRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS, to, move call, move about)? {
@@ -4434,7 +4434,7 @@ pub fn set_iam_policy_tag_keys(req: SetIamPolicyTagKeysRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_TAG_KEYS, to, move call, move about)? {
@@ -4488,7 +4488,7 @@ pub fn set_iam_policy_tag_values(req: SetIamPolicyTagValuesRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_TAG_VALUES, to, move call, move about)? {

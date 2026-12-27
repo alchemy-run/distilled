@@ -49,7 +49,7 @@ pub fn create_aks_assessment_operation(req: CreateAksAssessmentOperationRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_AKS_ASSESSMENT_OPERATION, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn create_assessment_projects_operation(req: CreateAssessmentProjectsOperati
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ASSESSMENT_PROJECTS_OPERATION, to, move call, move about)? {
@@ -147,7 +147,7 @@ pub fn create_assessments_operation(req: CreateAssessmentsOperationRequest) -> C
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ASSESSMENTS_OPERATION, to, move call, move about)? {
@@ -197,7 +197,7 @@ pub fn create_avs_assessments_operation(req: CreateAvsAssessmentsOperationReques
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_AVS_ASSESSMENTS_OPERATION, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn create_groups_operation(req: CreateGroupsOperationRequest) -> CreateGroup
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_GROUPS_OPERATION, to, move call, move about)? {
@@ -293,7 +293,7 @@ pub fn create_hyperv_cluster_controller_cluster(req: CreateHypervClusterControll
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_HYPERV_CLUSTER_CONTROLLER_CLUSTER, to, move call, move about)? {
@@ -341,7 +341,7 @@ pub fn create_hyperv_collectors_operation(req: CreateHypervCollectorsOperationRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_HYPERV_COLLECTORS_OPERATION, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn create_hyperv_host_controller(req: CreateHypervHostControllerRequest) -> 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_HYPERV_HOST_CONTROLLER, to, move call, move about)? {
@@ -437,7 +437,7 @@ pub fn create_hyperv_sites_controller(req: CreateHypervSitesControllerRequest) -
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_HYPERV_SITES_CONTROLLER, to, move call, move about)? {
@@ -485,7 +485,7 @@ pub fn create_import_collectors_operation(req: CreateImportCollectorsOperationRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_IMPORT_COLLECTORS_OPERATION, to, move call, move about)? {
@@ -533,7 +533,7 @@ pub fn create_import_sites_controller(req: CreateImportSitesControllerRequest) -
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_IMPORT_SITES_CONTROLLER, to, move call, move about)? {
@@ -581,7 +581,7 @@ pub fn create_master_sites_controller(req: CreateMasterSitesControllerRequest) -
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MASTER_SITES_CONTROLLER, to, move call, move about)? {
@@ -629,7 +629,7 @@ pub fn create_private_endpoint_connection_controller(req: CreatePrivateEndpointC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PRIVATE_ENDPOINT_CONNECTION_CONTROLLER, to, move call, move about)? {
@@ -727,7 +727,7 @@ pub fn create_server_collectors_operation(req: CreateServerCollectorsOperationRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SERVER_COLLECTORS_OPERATION, to, move call, move about)? {
@@ -872,7 +872,7 @@ pub fn create_solutions_controller(req: CreateSolutionsControllerRequest) -> Cre
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SOLUTIONS_CONTROLLER, to, move call, move about)? {
@@ -922,7 +922,7 @@ pub fn create_sql_assessment_v2_operation(req: CreateSqlAssessmentV2OperationReq
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_ASSESSMENT_V2_OPERATION, to, move call, move about)? {
@@ -970,7 +970,7 @@ pub fn create_sql_collector_operation(req: CreateSqlCollectorOperationRequest) -
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_COLLECTOR_OPERATION, to, move call, move about)? {
@@ -1020,7 +1020,7 @@ pub fn create_sql_discovery_site_data_source_controller(req: CreateSqlDiscoveryS
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_DISCOVERY_SITE_DATA_SOURCE_CONTROLLER, to, move call, move about)? {
@@ -1068,7 +1068,7 @@ pub fn create_sql_sites_controller(req: CreateSqlSitesControllerRequest) -> Crea
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SQL_SITES_CONTROLLER, to, move call, move about)? {
@@ -1116,7 +1116,7 @@ pub fn create_vcenter_controller(req: CreateVcenterControllerRequest) -> CreateV
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VCENTER_CONTROLLER, to, move call, move about)? {
@@ -1164,7 +1164,7 @@ pub fn create_vmware_collectors_operation(req: CreateVmwareCollectorsOperationRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VMWARE_COLLECTORS_OPERATION, to, move call, move about)? {
@@ -1214,7 +1214,7 @@ pub fn create_web_app_assessment_v2_operation(req: CreateWebAppAssessmentV2Opera
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WEB_APP_ASSESSMENT_V2_OPERATION, to, move call, move about)? {
@@ -1312,7 +1312,7 @@ pub fn create_web_app_discovery_site_data_sources_controller(req: CreateWebAppDi
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WEB_APP_DISCOVERY_SITE_DATA_SOURCES_CONTROLLER, to, move call, move about)? {
@@ -1360,7 +1360,7 @@ pub fn create_web_app_sites_controller(req: CreateWebAppSitesControllerRequest) 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WEB_APP_SITES_CONTROLLER, to, move call, move about)? {
@@ -3054,7 +3054,7 @@ pub fn export_hyperv_sites_controller_machine_errors(req: ExportHypervSitesContr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_HYPERV_SITES_CONTROLLER_MACHINE_ERRORS, to, move call, move about)? {
@@ -3212,7 +3212,7 @@ pub fn export_server_sites_controller_machine_errors(req: ExportServerSitesContr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_SERVER_SITES_CONTROLLER_MACHINE_ERRORS, to, move call, move about)? {
@@ -3288,7 +3288,7 @@ pub fn export_sites_controller_machine_errors(req: ExportSitesControllerMachineE
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_SITES_CONTROLLER_MACHINE_ERRORS, to, move call, move about)? {
@@ -5392,7 +5392,7 @@ pub fn get_migrate_projects_controller_tool_registration_details(req: GetMigrate
     w.field_opt("tool", req.tool)
     w.field_opt("applicationDetails", req.application_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_MIGRATE_PROJECTS_CONTROLLER_TOOL_REGISTRATION_DETAILS, to, move call, move about)? {
@@ -15003,7 +15003,7 @@ pub fn migrate_projects_controller_patch_migrate_project(req: MigrateProjectsCon
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MIGRATE_PROJECTS_CONTROLLER_PATCH_MIGRATE_PROJECT, to, move call, move about)? {
@@ -15054,7 +15054,7 @@ pub fn migrate_projects_controller_put_migrate_project(req: MigrateProjectsContr
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MIGRATE_PROJECTS_CONTROLLER_PUT_MIGRATE_PROJECT, to, move call, move about)? {
@@ -15103,7 +15103,7 @@ pub fn put_private_endpoint_connection_controller_private_endpoint_connection(re
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_ENDPOINT_CONNECTION_CONTROLLER_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -15143,7 +15143,7 @@ pub fn refresh_migrate_projects_controller_summary(req: RefreshMigrateProjectsCo
     w.begin_object()
     w.field_opt("goal", req.goal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REFRESH_MIGRATE_PROJECTS_CONTROLLER_SUMMARY, to, move call, move about)? {
@@ -15301,7 +15301,7 @@ pub fn register_migrate_projects_controller_tool(req: RegisterMigrateProjectsCon
     w.begin_object()
     w.field_opt("tool", req.tool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_MIGRATE_PROJECTS_CONTROLLER_TOOL, to, move call, move about)? {
@@ -15827,7 +15827,7 @@ pub fn update_assessment_projects_operation(req: UpdateAssessmentProjectsOperati
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSESSMENT_PROJECTS_OPERATION, to, move call, move about)? {
@@ -15878,7 +15878,7 @@ pub fn update_groups_operation_machines(req: UpdateGroupsOperationMachinesReques
     w.field_opt("eTag", req.e_tag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_GROUPS_OPERATION_MACHINES, to, move call, move about)? {
@@ -15959,7 +15959,7 @@ pub fn update_hyperv_machines_controller(req: UpdateHypervMachinesControllerRequ
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HYPERV_MACHINES_CONTROLLER, to, move call, move about)? {
@@ -16039,7 +16039,7 @@ pub fn update_hyperv_sites_controller(req: UpdateHypervSitesControllerRequest) -
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HYPERV_SITES_CONTROLLER, to, move call, move about)? {
@@ -16122,7 +16122,7 @@ pub fn update_import_sites_controller(req: UpdateImportSitesControllerRequest) -
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IMPORT_SITES_CONTROLLER, to, move call, move about)? {
@@ -16163,7 +16163,7 @@ pub fn update_machines_controller(req: UpdateMachinesControllerRequest) -> Updat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MACHINES_CONTROLLER, to, move call, move about)? {
@@ -16211,7 +16211,7 @@ pub fn update_master_sites_controller(req: UpdateMasterSitesControllerRequest) -
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MASTER_SITES_CONTROLLER, to, move call, move about)? {
@@ -16259,7 +16259,7 @@ pub fn update_private_endpoint_connection_operation(req: UpdatePrivateEndpointCo
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION_OPERATION, to, move call, move about)? {
@@ -16460,7 +16460,7 @@ pub fn update_sites_controller(req: UpdateSitesControllerRequest) -> UpdateSites
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITES_CONTROLLER, to, move call, move about)? {
@@ -16503,7 +16503,7 @@ pub fn update_solutions_controller(req: UpdateSolutionsControllerRequest) -> Sol
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SOLUTIONS_CONTROLLER, to, move call, move about)? {
@@ -16595,7 +16595,7 @@ pub fn update_sql_sites_controller(req: UpdateSqlSitesControllerRequest) -> Upda
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SQL_SITES_CONTROLLER, to, move call, move about)? {
@@ -16883,7 +16883,7 @@ pub fn update_web_app_sites_controller(req: UpdateWebAppSitesControllerRequest) 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEB_APP_SITES_CONTROLLER, to, move call, move about)? {

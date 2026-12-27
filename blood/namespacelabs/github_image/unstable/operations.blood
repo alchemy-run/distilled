@@ -41,7 +41,7 @@ pub fn list_base_images(req: ListBaseImagesRequest) -> ListBaseImagesResponse
     w.field_opt("labels", req.labels)
     w.field_opt("releaseStages", req.release_stages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_BASE_IMAGES, to, move call, move about)? {

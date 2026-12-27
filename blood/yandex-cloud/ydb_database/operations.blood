@@ -30,7 +30,7 @@ pub fn backup_database(req: BackupDatabaseRequest) -> BackupDatabaseResponse
     w.field_opt("databaseId", req.database_id)
     w.field_opt("backupSettings", req.backup_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BACKUP_DATABASE, to, move call, move about)? {

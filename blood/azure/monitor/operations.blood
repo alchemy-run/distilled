@@ -42,7 +42,7 @@ pub fn action_groups_create_or_update(req: ActionGroupsCreateOrUpdateRequest) ->
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACTION_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -100,7 +100,7 @@ pub fn create_action_group_notifications_at_action_group_resource_level(req: Cre
     w.field_opt("armRoleReceivers", req.arm_role_receivers)
     w.field_opt("eventHubReceivers", req.event_hub_receivers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTION_GROUP_NOTIFICATIONS_AT_ACTION_GROUP_RESOURCE_LEVEL, to, move call, move about)? {
@@ -777,7 +777,7 @@ pub fn scheduled_query_rules_create_or_update(req: ScheduledQueryRulesCreateOrUp
     w.field_opt("kind", req.kind)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULED_QUERY_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -858,7 +858,7 @@ pub fn update_scheduled_query_rule(req: UpdateScheduledQueryRuleRequest) -> Sche
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULED_QUERY_RULE, to, move call, move about)? {

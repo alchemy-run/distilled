@@ -46,7 +46,7 @@ pub fn create_projects_locations_custom_classes(req: CreateProjectsLocationsCust
     w.field_opt("customClass", req.custom_class)
     w.field_opt("customClassId", req.custom_class_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CUSTOM_CLASSES, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn create_projects_locations_phrase_sets(req: CreateProjectsLocationsPhraseS
     w.field_opt("phraseSetId", req.phrase_set_id)
     w.field_opt("phraseSet", req.phrase_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PHRASE_SETS, to, move call, move about)? {
@@ -549,7 +549,7 @@ pub fn longrunningrecognize_speech(req: LongrunningrecognizeSpeechRequest) -> Op
     w.field_opt("config", req.config)
     w.field_opt("outputConfig", req.output_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LONGRUNNINGRECOGNIZE_SPEECH, to, move call, move about)? {
@@ -612,7 +612,7 @@ pub fn patch_projects_locations_custom_classes(req: PatchProjectsLocationsCustom
     w.field_opt("uid", req.uid)
     w.field_opt("annotations", req.annotations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CUSTOM_CLASSES, to, move call, move about)? {
@@ -675,7 +675,7 @@ pub fn patch_projects_locations_phrase_sets(req: PatchProjectsLocationsPhraseSet
     w.field_opt("boost", req.boost)
     w.field_opt("uid", req.uid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PHRASE_SETS, to, move call, move about)? {
@@ -724,7 +724,7 @@ pub fn recognize_speech(req: RecognizeSpeechRequest) -> RecognizeResponse
     w.field_opt("config", req.config)
     w.field_opt("audio", req.audio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RECOGNIZE_SPEECH, to, move call, move about)? {

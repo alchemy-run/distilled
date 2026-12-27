@@ -38,7 +38,7 @@ pub fn create_format_schema(req: CreateFormatSchemaRequest) -> CreateFormatSchem
     w.field_opt("type", req.r#type)
     w.field_opt("uri", req.uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FORMAT_SCHEMA, to, move call, move about)? {

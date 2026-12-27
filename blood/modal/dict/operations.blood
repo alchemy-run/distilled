@@ -202,7 +202,7 @@ pub fn dict_get_or_create(req: DictGetOrCreateRequest) -> DictGetOrCreateRespons
     w.field_opt("objectCreationType", req.object_creation_type)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, DictGetOrCreateResponse>(DICT_GET_OR_CREATE, to, target, data, 181, 182, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,7 +361,7 @@ pub fn list_dict(req: ListDictRequest) -> ListDictResponse
     w.field_opt("environmentName", req.environment_name)
     w.field_opt("pagination", req.pagination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ListDictResponse>(LIST_DICT, to, target, data, 188, 189, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -119,7 +119,7 @@ pub fn register_o_auth_app(req: RegisterOAuthAppRequest) -> RegisterOAuthAppResp
     w.field_opt("software_id", req.software_id)
     w.field_opt("software_version", req.software_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_O_AUTH_APP, to, move call, move about)? {

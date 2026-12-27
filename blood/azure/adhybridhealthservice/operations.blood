@@ -54,7 +54,7 @@ pub fn add_adds_service(req: AddAddsServiceRequest) -> ServiceProperties
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ADDS_SERVICE, to, move call, move about)? {
@@ -116,7 +116,7 @@ pub fn add_adds_services_service_member(req: AddAddsServicesServiceMemberRequest
     w.field_opt("serverReportedMonitoringLevel", req.server_reported_monitoring_level)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ADDS_SERVICES_SERVICE_MEMBER, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn add_service(req: AddServiceRequest) -> ServiceProperties
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SERVICE, to, move call, move about)? {
@@ -335,7 +335,7 @@ pub fn add_service_member(req: AddServiceMemberRequest) -> ServiceMember
     w.field_opt("serverReportedMonitoringLevel", req.server_reported_monitoring_level)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SERVICE_MEMBER, to, move call, move about)? {
@@ -3474,7 +3474,7 @@ pub fn update_adds_service(req: UpdateAddsServiceRequest) -> ServiceProperties
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADDS_SERVICE, to, move call, move about)? {
@@ -3524,7 +3524,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> Tenant
     w.field_opt("tenantInQuarantine", req.tenant_in_quarantine)
     w.field_opt("tenantName", req.tenant_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION, to, move call, move about)? {
@@ -3622,7 +3622,7 @@ pub fn update_service(req: UpdateServiceRequest) -> ServiceProperties
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {

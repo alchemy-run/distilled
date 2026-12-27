@@ -127,7 +127,7 @@ pub fn put_agent_merge_enrollment(req: PutAgentMergeEnrollmentRequest) -> PutAge
     w.begin_object()
     w.field("allowed_actions", req.allowed_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_MERGE_ENROLLMENT, to, move call, move about)? {

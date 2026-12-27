@@ -46,7 +46,7 @@ pub fn attestations_create_or_update_at_resource(req: AttestationsCreateOrUpdate
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ATTESTATIONS_CREATE_OR_UPDATE_AT_RESOURCE, to, move call, move about)? {
@@ -93,7 +93,7 @@ pub fn attestations_create_or_update_at_resource_group(req: AttestationsCreateOr
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ATTESTATIONS_CREATE_OR_UPDATE_AT_RESOURCE_GROUP, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn attestations_create_or_update_at_subscription(req: AttestationsCreateOrUp
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ATTESTATIONS_CREATE_OR_UPDATE_AT_SUBSCRIPTION, to, move call, move about)? {
@@ -311,7 +311,7 @@ pub fn check_policy_restriction_at_management_group_scope(req: CheckPolicyRestri
     w.field_opt("resourceDetails", req.resource_details)
     w.field_opt("pendingFields", req.pending_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_POLICY_RESTRICTION_AT_MANAGEMENT_GROUP_SCOPE, to, move call, move about)? {
@@ -352,7 +352,7 @@ pub fn check_policy_restriction_at_resource_group_scope(req: CheckPolicyRestrict
     w.field_opt("pendingFields", req.pending_fields)
     w.field_opt("includeAuditEffect", req.include_audit_effect)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_POLICY_RESTRICTION_AT_RESOURCE_GROUP_SCOPE, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn check_policy_restriction_at_subscription_scope(req: CheckPolicyRestrictio
     w.field_opt("pendingFields", req.pending_fields)
     w.field_opt("includeAuditEffect", req.include_audit_effect)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_POLICY_RESTRICTION_AT_SUBSCRIPTION_SCOPE, to, move call, move about)? {
@@ -4050,7 +4050,7 @@ pub fn remediations_create_or_update_at_management_group(req: RemediationsCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REMEDIATIONS_CREATE_OR_UPDATE_AT_MANAGEMENT_GROUP, to, move call, move about)? {
@@ -4087,7 +4087,7 @@ pub fn remediations_create_or_update_at_resource(req: RemediationsCreateOrUpdate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REMEDIATIONS_CREATE_OR_UPDATE_AT_RESOURCE, to, move call, move about)? {
@@ -4126,7 +4126,7 @@ pub fn remediations_create_or_update_at_resource_group(req: RemediationsCreateOr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REMEDIATIONS_CREATE_OR_UPDATE_AT_RESOURCE_GROUP, to, move call, move about)? {
@@ -4163,7 +4163,7 @@ pub fn remediations_create_or_update_at_subscription(req: RemediationsCreateOrUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REMEDIATIONS_CREATE_OR_UPDATE_AT_SUBSCRIPTION, to, move call, move about)? {

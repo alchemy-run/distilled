@@ -161,7 +161,7 @@ pub fn create_schema(req: CreateSchemaRequest) -> CreateSchemaResponse
     w.field_opt("tags", req.tags)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCHEMA, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn get_discovered_schema(req: GetDiscoveredSchemaRequest) -> GetDiscoveredSc
     w.field("Events", req.events)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DISCOVERED_SCHEMA, to, move call, move about)? {
@@ -1818,7 +1818,7 @@ pub fn update_schema(req: UpdateSchemaRequest) -> UpdateSchemaResponse
     w.field_opt("Description", req.description)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCHEMA, to, move call, move about)? {

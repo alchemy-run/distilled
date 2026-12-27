@@ -363,7 +363,7 @@ pub fn compact_session(req: CompactSessionRequest) -> CompactSessionResponse
     w.field_patch("id", req.id)
     w.field_patch("delivery", req.delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPACT_SESSION, to, move call, move about)? {
@@ -762,7 +762,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     w.field_patch("metadata", req.metadata)
     w.field_patch("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSION, to, move call, move about)? {
@@ -861,7 +861,7 @@ pub fn create_session_permission(req: CreateSessionPermissionRequest) -> CreateS
     w.field_opt("source", req.source)
     w.field_patch("agent", req.agent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSION_PERMISSION, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn create_shell(req: CreateShellRequest) -> CreateShellResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHELL, to, move call, move about)? {
@@ -1159,7 +1159,7 @@ pub fn generate_session(req: GenerateSessionRequest) -> SessionGenerateResponse
     w.field_opt("files", req.files)
     w.field_opt("skills", req.skills)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_SESSION, to, move call, move about)? {
@@ -2908,7 +2908,7 @@ pub fn move_session(req: MoveSessionRequest) -> ()
     w.field_str("directory", req.directory)
     w.field_patch("delivery", req.delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_SESSION, to, move call, move about)? {
@@ -3391,7 +3391,7 @@ pub fn reply_session_permission(req: ReplySessionPermissionRequest) -> ()
     w.field("decision", req.decision)
     w.field_patch("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_SESSION_PERMISSION, to, move call, move about)? {
@@ -3438,7 +3438,7 @@ pub fn rpc_call(req: RpcCallRequest) -> RpcOutput
     w.begin_object()
     w.field_opt("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RPC_CALL, to, move call, move about)? {
@@ -3616,7 +3616,7 @@ pub fn session_command(req: SessionCommandRequest) -> ()
     w.field_opt("skills", req.skills)
     w.field_patch("delivery", req.delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SESSION_COMMAND, to, move call, move about)? {
@@ -3845,7 +3845,7 @@ pub fn session_prompt(req: SessionPromptRequest) -> SessionPromptResponse
     w.field_patch("delivery", req.delivery)
     w.field_patch("resume", req.resume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SESSION_PROMPT, to, move call, move about)? {
@@ -4076,7 +4076,7 @@ pub fn session_synthetic(req: SessionSyntheticRequest) -> SessionSyntheticRespon
     w.field_patch("delivery", req.delivery)
     w.field_patch("resume", req.resume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SESSION_SYNTHETIC, to, move call, move about)? {
@@ -4120,7 +4120,7 @@ pub fn session_view(req: SessionViewRequest) -> ()
     w.begin_object()
     w.field("idle", req.idle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SESSION_VIEW, to, move call, move about)? {
@@ -4470,7 +4470,7 @@ pub fn update_session(req: UpdateSessionRequest) -> ()
     w.field_patch("permissions", req.permissions)
     w.field_patch("archived", req.archived)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SESSION, to, move call, move about)? {
@@ -4515,7 +4515,7 @@ pub fn update_session_inbox(req: UpdateSessionInboxRequest) -> ()
     w.begin_object()
     w.field("delivery", req.delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SESSION_INBOX, to, move call, move about)? {

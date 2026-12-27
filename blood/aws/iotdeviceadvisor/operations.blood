@@ -42,7 +42,7 @@ pub fn create_suite_definition(req: CreateSuiteDefinitionRequest) -> CreateSuite
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SUITE_DEFINITION, to, move call, move about)? {
@@ -673,7 +673,7 @@ pub fn update_suite_definition(req: UpdateSuiteDefinitionRequest) -> UpdateSuite
     w.begin_object()
     w.field("suiteDefinitionConfiguration", req.suite_definition_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUITE_DEFINITION, to, move call, move about)? {

@@ -89,7 +89,7 @@ pub fn create_custom_domain(req: CreateCustomDomainRequest) -> ()
     w.field("requestDestination", req.request_destination)
     w.field_str("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_DOMAIN, to, move call, move about)? {
@@ -139,7 +139,7 @@ pub fn create_custom_role(req: CreateCustomRoleRequest) -> CustomRoleResponse
     w.field_patch("description", req.description)
     w.field("statements", req.statements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_ROLE, to, move call, move about)? {
@@ -192,7 +192,7 @@ pub fn create_deploy_key(req: CreateDeployKeyRequest) -> PlatformCreateDeployKey
     w.field_opt("allowedActions", req.allowed_actions)
     w.field_patch("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOY_KEY, to, move call, move about)? {
@@ -248,7 +248,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> PlatformDeploymentResp
     w.field_patch("isDefault", req.is_default)
     w.field_patch("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT, to, move call, move about)? {
@@ -395,7 +395,7 @@ pub fn create_project(req: CreateProjectRequest) -> PlatformCreateProjectRespons
     w.field_patch("deploymentRegion", req.deployment_region)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn delete_custom_domain(req: DeleteCustomDomainRequest) -> ()
     w.field("requestDestination", req.request_destination)
     w.field_str("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_CUSTOM_DOMAIN, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn invite_team_member(req: InviteTeamMemberRequest) -> ()
     w.field("role", req.role)
     w.field_patch("customRoles", req.custom_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVITE_TEAM_MEMBER, to, move call, move about)? {
@@ -2528,7 +2528,7 @@ pub fn update_custom_role(req: UpdateCustomRoleRequest) -> CustomRoleResponse
     w.field_patch("description", req.description)
     w.field("statements", req.statements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_ROLE, to, move call, move about)? {
@@ -2735,7 +2735,7 @@ pub fn update_team_member_role(req: UpdateTeamMemberRoleRequest) -> ()
     w.field_patch("role", req.role)
     w.field_patch("customRoles", req.custom_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TEAM_MEMBER_ROLE, to, move call, move about)? {

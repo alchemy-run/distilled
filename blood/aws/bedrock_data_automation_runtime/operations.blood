@@ -86,7 +86,7 @@ pub fn invoke_data_automation(req: InvokeDataAutomationRequest) -> InvokeDataAut
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("outputConfiguration", req.output_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INVOKE_DATA_AUTOMATION, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn invoke_data_automation_async(req: InvokeDataAutomationAsyncRequest) -> In
     w.field_str("dataAutomationProfileArn", req.data_automation_profile_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INVOKE_DATA_AUTOMATION_ASYNC, to, move call, move about)? {

@@ -109,7 +109,7 @@ pub fn create_app_management_policies(req: CreateAppManagementPoliciesRequest) -
     w.field_opt("isEnabled", req.is_enabled)
     w.field_patch("restrictions", req.restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APP_MANAGEMENT_POLICIES, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn create_authentication_method_configurations(req: CreateAuthenticationMeth
     w.field_opt("excludeTargets", req.exclude_targets)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_METHOD_CONFIGURATIONS, to, move call, move about)? {
@@ -178,7 +178,7 @@ pub fn create_authentication_strength_policies(req: CreateAuthenticationStrength
     w.field_opt("policyType", req.policy_type)
     w.field_opt("requirementsSatisfied", req.requirements_satisfied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_STRENGTH_POLICIES, to, move call, move about)? {
@@ -250,7 +250,7 @@ pub fn create_combination_configurations(req: CreateCombinationConfigurationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_opt("appliesToCombinations", req.applies_to_combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMBINATION_CONFIGURATIONS, to, move call, move about)? {
@@ -290,7 +290,7 @@ pub fn create_conditional_access_policies(req: CreateConditionalAccessPoliciesRe
     w.field_opt("state", req.state)
     w.field_patch("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONDITIONAL_ACCESS_POLICIES, to, move call, move about)? {
@@ -327,7 +327,7 @@ pub fn create_effective_rules(req: CreateEffectiveRulesRequest) -> CreateEffecti
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EFFECTIVE_RULES, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn create_excludes(req: CreateExcludesRequest) -> CreateExcludesResponse
     w.field_patch("permissionType", req.permission_type)
     w.field_patch("resourceApplication", req.resource_application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXCLUDES, to, move call, move about)? {
@@ -409,7 +409,7 @@ pub fn create_feature_rollout_policies(req: CreateFeatureRolloutPoliciesRequest)
     w.field_opt("isAppliedToOrganization", req.is_applied_to_organization)
     w.field_opt("isEnabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEATURE_ROLLOUT_POLICIES, to, move call, move about)? {
@@ -491,7 +491,7 @@ pub fn create_includes(req: CreateIncludesRequest) -> CreateIncludesResponse
     w.field_patch("permissionType", req.permission_type)
     w.field_patch("resourceApplication", req.resource_application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCLUDES, to, move call, move about)? {
@@ -526,7 +526,7 @@ pub fn create_m365_capabilities(req: CreateM365CapabilitiesRequest) -> CreateM36
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_M365_CAPABILITIES, to, move call, move about)? {
@@ -569,7 +569,7 @@ pub fn create_partners(req: CreatePartnersRequest) -> CrossTenantAccessPolicyCon
     w.field_patch("tenantRestrictions", req.tenant_restrictions)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARTNERS, to, move call, move about)? {
@@ -610,7 +610,7 @@ pub fn create_partners_m365_capabilities(req: CreatePartnersM365CapabilitiesRequ
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARTNERS_M365_CAPABILITIES, to, move call, move about)? {
@@ -790,7 +790,7 @@ pub fn create_rules(req: CreateRulesRequest) -> CreateRulesResponse
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULES, to, move call, move about)? {
@@ -7650,7 +7650,7 @@ pub fn update_admin_consent_request_policy(req: UpdateAdminConsentRequestPolicyR
     w.field_opt("reviewers", req.reviewers)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADMIN_CONSENT_REQUEST_POLICY, to, move call, move about)? {
@@ -7687,7 +7687,7 @@ pub fn update_allowed_combinations(req: UpdateAllowedCombinationsRequest) -> Opt
     w.begin_object()
     w.field_opt("allowedCombinations", req.allowed_combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ALLOWED_COMBINATIONS, to, move call, move about)? {
@@ -7727,7 +7727,7 @@ pub fn update_app_management_policies(req: UpdateAppManagementPoliciesRequest) -
     w.field_opt("isEnabled", req.is_enabled)
     w.field_patch("restrictions", req.restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_MANAGEMENT_POLICIES, to, move call, move about)? {
@@ -7799,7 +7799,7 @@ pub fn update_authentication_method_configurations(req: UpdateAuthenticationMeth
     w.field_opt("excludeTargets", req.exclude_targets)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_METHOD_CONFIGURATIONS, to, move call, move about)? {
@@ -7837,7 +7837,7 @@ pub fn update_authentication_methods_policy(req: UpdateAuthenticationMethodsPoli
     w.field_patch("reconfirmationInDays", req.reconfirmation_in_days)
     w.field_patch("registrationEnforcement", req.registration_enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_METHODS_POLICY, to, move call, move about)? {
@@ -7881,7 +7881,7 @@ pub fn update_authentication_strength_policies(req: UpdateAuthenticationStrength
     w.field_opt("policyType", req.policy_type)
     w.field_opt("requirementsSatisfied", req.requirements_satisfied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_STRENGTH_POLICIES, to, move call, move about)? {
@@ -7922,7 +7922,7 @@ pub fn update_authorization_policy(req: UpdateAuthorizationPolicyRequest) -> Upd
     w.field_opt("defaultUserRolePermissions", req.default_user_role_permissions)
     w.field_patch("guestUserRoleId", req.guest_user_role_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHORIZATION_POLICY, to, move call, move about)? {
@@ -8000,7 +8000,7 @@ pub fn update_combination_configurations(req: UpdateCombinationConfigurationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_opt("appliesToCombinations", req.applies_to_combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMBINATION_CONFIGURATIONS, to, move call, move about)? {
@@ -8045,7 +8045,7 @@ pub fn update_conditional_access_policies(req: UpdateConditionalAccessPoliciesRe
     w.field_opt("state", req.state)
     w.field_patch("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONDITIONAL_ACCESS_POLICIES, to, move call, move about)? {
@@ -8122,7 +8122,7 @@ pub fn update_default(req: UpdateDefaultRequest) -> UpdateDefaultResponse
     w.field_patch("m365CollaborationOutbound", req.m365_collaboration_outbound)
     w.field_patch("tenantRestrictions", req.tenant_restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEFAULT, to, move call, move about)? {
@@ -8158,7 +8158,7 @@ pub fn update_default_app_management_policy(req: UpdateDefaultAppManagementPolic
     w.field_opt("isEnabled", req.is_enabled)
     w.field_patch("servicePrincipalRestrictions", req.service_principal_restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEFAULT_APP_MANAGEMENT_POLICY, to, move call, move about)? {
@@ -8196,7 +8196,7 @@ pub fn update_effective_rules(req: UpdateEffectiveRulesRequest) -> UpdateEffecti
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EFFECTIVE_RULES, to, move call, move about)? {
@@ -8241,7 +8241,7 @@ pub fn update_excludes(req: UpdateExcludesRequest) -> UpdateExcludesResponse
     w.field_patch("permissionType", req.permission_type)
     w.field_patch("resourceApplication", req.resource_application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXCLUDES, to, move call, move about)? {
@@ -8281,7 +8281,7 @@ pub fn update_feature_rollout_policies(req: UpdateFeatureRolloutPoliciesRequest)
     w.field_opt("isAppliedToOrganization", req.is_applied_to_organization)
     w.field_opt("isEnabled", req.is_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEATURE_ROLLOUT_POLICIES, to, move call, move about)? {
@@ -8314,7 +8314,7 @@ pub fn update_federated_token_validation_policy(req: UpdateFederatedTokenValidat
     w.field_patch("deletedDateTime", req.deleted_date_time)
     w.field_opt("validatingDomains", req.validating_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEDERATED_TOKEN_VALIDATION_POLICY, to, move call, move about)? {
@@ -8434,7 +8434,7 @@ pub fn update_includes(req: UpdateIncludesRequest) -> UpdateIncludesResponse
     w.field_patch("permissionType", req.permission_type)
     w.field_patch("resourceApplication", req.resource_application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCLUDES, to, move call, move about)? {
@@ -8473,7 +8473,7 @@ pub fn update_m365_capabilities(req: UpdateM365CapabilitiesRequest) -> UpdateM36
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_M365_CAPABILITIES, to, move call, move about)? {
@@ -8506,7 +8506,7 @@ pub fn update_multi_tenant_organization_identity_synchronization(req: UpdateMult
     w.field_opt("templateApplicationLevel", req.template_application_level)
     w.field_patch("userSyncInbound", req.user_sync_inbound)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MULTI_TENANT_ORGANIZATION_IDENTITY_SYNCHRONIZATION, to, move call, move about)? {
@@ -8545,7 +8545,7 @@ pub fn update_multi_tenant_organization_partner_configuration(req: UpdateMultiTe
     w.field_patch("inboundTrust", req.inbound_trust)
     w.field_opt("templateApplicationLevel", req.template_application_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MULTI_TENANT_ORGANIZATION_PARTNER_CONFIGURATION, to, move call, move about)? {
@@ -8585,7 +8585,7 @@ pub fn update_ownerless_group_policy(req: UpdateOwnerlessGroupPolicyRequest) -> 
     w.field_patch("policyWebUrl", req.policy_web_url)
     w.field_opt("targetOwners", req.target_owners)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OWNERLESS_GROUP_POLICY, to, move call, move about)? {
@@ -8633,7 +8633,7 @@ pub fn update_partners(req: UpdatePartnersRequest) -> CrossTenantAccessPolicyCon
     w.field_patch("tenantRestrictions", req.tenant_restrictions)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTNERS, to, move call, move about)? {
@@ -8674,7 +8674,7 @@ pub fn update_partners_m365_capabilities(req: UpdatePartnersM365CapabilitiesRequ
     w.field_opt("lastModifiedDateTime", req.last_modified_date_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTNERS_M365_CAPABILITIES, to, move call, move about)? {
@@ -8864,7 +8864,7 @@ pub fn update_rules(req: UpdateRulesRequest) -> UpdateRulesResponse
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RULES, to, move call, move about)? {

@@ -49,7 +49,7 @@ pub fn associate_firewall_rule_group(req: AssociateFirewallRuleGroupRequest) -> 
     w.field_opt("MutationProtection", req.mutation_protection)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_FIREWALL_RULE_GROUP, to, move call, move about)? {
@@ -263,7 +263,7 @@ pub fn batch_create_firewall_rule(req: BatchCreateFirewallRuleRequest) -> BatchC
     w.begin_object()
     w.field("CreateFirewallRuleEntries", req.create_firewall_rule_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_FIREWALL_RULE, to, move call, move about)? {
@@ -350,7 +350,7 @@ pub fn batch_update_firewall_rule(req: BatchUpdateFirewallRuleRequest) -> BatchU
     w.begin_object()
     w.field("UpdateFirewallRuleEntries", req.update_firewall_rule_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_FIREWALL_RULE, to, move call, move about)? {
@@ -474,7 +474,7 @@ pub fn create_firewall_rule(req: CreateFirewallRuleRequest) -> CreateFirewallRul
     w.field_opt("ConfidenceThreshold", req.confidence_threshold)
     w.field_opt("FirewallRuleType", req.firewall_rule_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FIREWALL_RULE, to, move call, move about)? {
@@ -637,7 +637,7 @@ pub fn create_resolver_endpoint(req: CreateResolverEndpointRequest) -> CreateRes
     w.field_opt("Dns64Enabled", req.dns64_enabled)
     w.field_opt("Ipv6InternetAccessEnabled", req.ipv6_internet_access_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOLVER_ENDPOINT, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn create_resolver_rule(req: CreateResolverRuleRequest) -> CreateResolverRul
     w.field_opt("Tags", req.tags)
     w.field_opt("DelegationRecord", req.delegation_record)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOLVER_RULE, to, move call, move about)? {
@@ -2020,7 +2020,7 @@ pub fn import_firewall_domains(req: ImportFirewallDomainsRequest) -> ImportFirew
     w.field("Operation", req.operation)
     w.field_str("DomainFileUrl", req.domain_file_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_FIREWALL_DOMAINS, to, move call, move about)? {
@@ -2317,7 +2317,7 @@ pub fn list_firewall_rule_domains(req: ListFirewallRuleDomainsRequest) -> ListFi
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FIREWALL_RULE_DOMAINS, to, move call, move about)? {
@@ -2400,7 +2400,7 @@ pub fn list_firewall_rule_group_associations(req: ListFirewallRuleGroupAssociati
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FIREWALL_RULE_GROUP_ASSOCIATIONS, to, move call, move about)? {
@@ -2563,7 +2563,7 @@ pub fn list_firewall_rules(req: ListFirewallRulesRequest) -> ListFirewallRulesRe
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FIREWALL_RULES, to, move call, move about)? {
@@ -3142,7 +3142,7 @@ pub fn list_resolver_query_log_config_associations(req: ListResolverQueryLogConf
     w.field_opt("SortBy", req.sort_by)
     w.field_opt("SortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOLVER_QUERY_LOG_CONFIG_ASSOCIATIONS, to, move call, move about)? {
@@ -3227,7 +3227,7 @@ pub fn list_resolver_query_log_configs(req: ListResolverQueryLogConfigsRequest) 
     w.field_opt("SortBy", req.sort_by)
     w.field_opt("SortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOLVER_QUERY_LOG_CONFIGS, to, move call, move about)? {
@@ -3789,7 +3789,7 @@ pub fn update_firewall_config(req: UpdateFirewallConfigRequest) -> UpdateFirewal
     w.field_str("ResourceId", req.resource_id)
     w.field("FirewallFailOpen", req.firewall_fail_open)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FIREWALL_CONFIG, to, move call, move about)? {
@@ -3847,7 +3847,7 @@ pub fn update_firewall_domains(req: UpdateFirewallDomainsRequest) -> UpdateFirew
     w.field("Operation", req.operation)
     w.field("Domains", req.domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FIREWALL_DOMAINS, to, move call, move about)? {
@@ -3911,7 +3911,7 @@ pub fn update_firewall_rule(req: UpdateFirewallRuleRequest) -> UpdateFirewallRul
     w.field_opt("ConfidenceThreshold", req.confidence_threshold)
     w.field_opt("FirewallRuleType", req.firewall_rule_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FIREWALL_RULE, to, move call, move about)? {
@@ -3960,7 +3960,7 @@ pub fn update_firewall_rule_group_association(req: UpdateFirewallRuleGroupAssoci
     w.field_opt("MutationProtection", req.mutation_protection)
     w.field_opt("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FIREWALL_RULE_GROUP_ASSOCIATION, to, move call, move about)? {
@@ -4063,7 +4063,7 @@ pub fn update_resolver_config(req: UpdateResolverConfigRequest) -> UpdateResolve
     w.field_str("ResourceId", req.resource_id)
     w.field("AutodefinedReverseFlag", req.autodefined_reverse_flag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOLVER_CONFIG, to, move call, move about)? {
@@ -4113,7 +4113,7 @@ pub fn update_resolver_dnssec_config(req: UpdateResolverDnssecConfigRequest) -> 
     w.field_str("ResourceId", req.resource_id)
     w.field("Validation", req.validation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOLVER_DNSSEC_CONFIG, to, move call, move about)? {
@@ -4167,7 +4167,7 @@ pub fn update_resolver_endpoint(req: UpdateResolverEndpointRequest) -> UpdateRes
     w.field_opt("Dns64Enabled", req.dns64_enabled)
     w.field_opt("Ipv6InternetAccessEnabled", req.ipv6_internet_access_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOLVER_ENDPOINT, to, move call, move about)? {
@@ -4217,7 +4217,7 @@ pub fn update_resolver_rule(req: UpdateResolverRuleRequest) -> UpdateResolverRul
     w.field_str("ResolverRuleId", req.resolver_rule_id)
     w.field("Config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOLVER_RULE, to, move call, move about)? {

@@ -304,7 +304,7 @@ pub fn create_backend_storage(req: CreateBackendStorageRequest) -> CreateBackend
     w.field("resourceConfig", req.resource_config)
     w.field_str("resourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BACKEND_STORAGE, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn delete_backend_storage(req: DeleteBackendStorageRequest) -> DeleteBackend
     w.field_str("resourceName", req.resource_name)
     w.field("serviceName", req.service_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_BACKEND_STORAGE, to, move call, move about)? {
@@ -1109,7 +1109,7 @@ pub fn import_backend_storage(req: ImportBackendStorageRequest) -> ImportBackend
     w.field_opt("bucketName", req.bucket_name)
     w.field("serviceName", req.service_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_BACKEND_STORAGE, to, move call, move about)? {
@@ -1563,7 +1563,7 @@ pub fn update_backend_storage(req: UpdateBackendStorageRequest) -> UpdateBackend
     w.field("resourceConfig", req.resource_config)
     w.field_str("resourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BACKEND_STORAGE, to, move call, move about)? {

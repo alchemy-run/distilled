@@ -185,7 +185,7 @@ pub fn create_custom_detection_rule_association(req: CreateCustomDetectionRuleAs
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_DETECTION_RULE_ASSOCIATION, to, move call, move about)? {
@@ -239,7 +239,7 @@ pub fn create_custom_detection_rule_org_configuration(req: CreateCustomDetection
     w.field_opt("excludeAccountIds", req.exclude_account_ids)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_DETECTION_RULE_ORG_CONFIGURATION, to, move call, move about)? {
@@ -303,7 +303,7 @@ pub fn create_detector(req: CreateDetectorRequest) -> CreateDetectorResponse
     w.field_opt("tags", req.tags)
     w.field_opt("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DETECTOR, to, move call, move about)? {
@@ -357,7 +357,7 @@ pub fn create_filter(req: CreateFilterRequest) -> CreateFilterResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FILTER, to, move call, move about)? {
@@ -481,7 +481,7 @@ pub fn create_ip_set(req: CreateIPSetRequest) -> CreateIPSetResponse
     w.field_opt("tags", req.tags)
     w.field_opt("expectedBucketOwner", req.expected_bucket_owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IP_SET, to, move call, move about)? {
@@ -534,7 +534,7 @@ pub fn create_malware_protection_plan(req: CreateMalwareProtectionPlanRequest) -
     w.field_opt("actions", req.actions)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MALWARE_PROTECTION_PLAN, to, move call, move about)? {
@@ -649,7 +649,7 @@ pub fn create_publishing_destination(req: CreatePublishingDestinationRequest) ->
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PUBLISHING_DESTINATION, to, move call, move about)? {
@@ -749,7 +749,7 @@ pub fn create_threat_entity_set(req: CreateThreatEntitySetRequest) -> CreateThre
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_THREAT_ENTITY_SET, to, move call, move about)? {
@@ -804,7 +804,7 @@ pub fn create_threat_intel_set(req: CreateThreatIntelSetRequest) -> CreateThreat
     w.field_opt("tags", req.tags)
     w.field_opt("expectedBucketOwner", req.expected_bucket_owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_THREAT_INTEL_SET, to, move call, move about)? {
@@ -861,7 +861,7 @@ pub fn create_trusted_entity_set(req: CreateTrustedEntitySetRequest) -> CreateTr
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRUSTED_ENTITY_SET, to, move call, move about)? {
@@ -1453,7 +1453,7 @@ pub fn describe_malware_scans(req: DescribeMalwareScansRequest) -> DescribeMalwa
     w.field_opt("filterCriteria", req.filter_criteria)
     w.field_opt("sortCriteria", req.sort_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MALWARE_SCANS, to, move call, move about)? {
@@ -1929,7 +1929,7 @@ pub fn get_coverage_statistics(req: GetCoverageStatisticsRequest) -> GetCoverage
     w.field_opt("filterCriteria", req.filter_criteria)
     w.field("statisticsType", req.statistics_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_COVERAGE_STATISTICS, to, move call, move about)? {
@@ -2186,7 +2186,7 @@ pub fn get_findings(req: GetFindingsRequest) -> GetFindingsResponse
     w.field("findingIds", req.finding_ids)
     w.field_opt("sortCriteria", req.sort_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_FINDINGS, to, move call, move about)? {
@@ -2240,7 +2240,7 @@ pub fn get_findings_statistics(req: GetFindingsStatisticsRequest) -> GetFindings
     w.field_opt("orderBy", req.order_by)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_FINDINGS_STATISTICS, to, move call, move about)? {
@@ -2886,7 +2886,7 @@ pub fn get_usage_statistics(req: GetUsageStatisticsRequest) -> GetUsageStatistic
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_USAGE_STATISTICS, to, move call, move about)? {
@@ -3029,7 +3029,7 @@ pub fn list_coverage(req: ListCoverageRequest) -> ListCoverageResponse
     w.field_opt("filterCriteria", req.filter_criteria)
     w.field_opt("sortCriteria", req.sort_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COVERAGE, to, move call, move about)? {
@@ -3276,7 +3276,7 @@ pub fn list_custom_detection_rules(req: ListCustomDetectionRulesRequest) -> List
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CUSTOM_DETECTION_RULES, to, move call, move about)? {
@@ -3516,7 +3516,7 @@ pub fn list_findings(req: ListFindingsRequest) -> ListFindingsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FINDINGS, to, move call, move about)? {
@@ -3608,7 +3608,7 @@ pub fn list_investigation_records(req: ListInvestigationRecordsRequest) -> ListI
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INVESTIGATION_RECORDS, to, move call, move about)? {
@@ -3700,7 +3700,7 @@ pub fn list_investigations(req: ListInvestigationsRequest) -> ListInvestigations
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INVESTIGATIONS, to, move call, move about)? {
@@ -3985,7 +3985,7 @@ pub fn list_malware_scans(req: ListMalwareScansRequest) -> ListMalwareScansRespo
     w.field_opt("filterCriteria", req.filter_criteria)
     w.field_opt("sortCriteria", req.sort_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MALWARE_SCANS, to, move call, move about)? {
@@ -4900,7 +4900,7 @@ pub fn update_custom_detection_rule_association(req: UpdateCustomDetectionRuleAs
     w.begin_object()
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CUSTOM_DETECTION_RULE_ASSOCIATION, to, move call, move about)? {
@@ -4955,7 +4955,7 @@ pub fn update_custom_detection_rule_org_configuration(req: UpdateCustomDetection
     w.field_opt("includeAccountIds", req.include_account_ids)
     w.field_opt("excludeAccountIds", req.exclude_account_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CUSTOM_DETECTION_RULE_ORG_CONFIGURATION, to, move call, move about)? {
@@ -5014,7 +5014,7 @@ pub fn update_detector(req: UpdateDetectorRequest) -> ()
     w.field_opt("dataSources", req.data_sources)
     w.field_opt("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DETECTOR, to, move call, move about)? {
@@ -5062,7 +5062,7 @@ pub fn update_filter(req: UpdateFilterRequest) -> UpdateFilterResponse
     w.field_opt("rank", req.rank)
     w.field_opt("findingCriteria", req.finding_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FILTER, to, move call, move about)? {
@@ -5108,7 +5108,7 @@ pub fn update_findings_feedback(req: UpdateFindingsFeedbackRequest) -> ()
     w.field("feedback", req.feedback)
     w.field_opt("comments", req.comments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FINDINGS_FEEDBACK, to, move call, move about)? {
@@ -5208,7 +5208,7 @@ pub fn update_malware_protection_plan(req: UpdateMalwareProtectionPlanRequest) -
     w.field_opt("actions", req.actions)
     w.field_opt("protectedResource", req.protected_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MALWARE_PROTECTION_PLAN, to, move call, move about)? {
@@ -5259,7 +5259,7 @@ pub fn update_malware_scan_settings(req: UpdateMalwareScanSettingsRequest) -> ()
     w.field_opt("scanResourceCriteria", req.scan_resource_criteria)
     w.field_opt("ebsSnapshotPreservation", req.ebs_snapshot_preservation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MALWARE_SCAN_SETTINGS, to, move call, move about)? {
@@ -5315,7 +5315,7 @@ pub fn update_member_detectors(req: UpdateMemberDetectorsRequest) -> UpdateMembe
     w.field_opt("dataSources", req.data_sources)
     w.field_opt("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEMBER_DETECTORS, to, move call, move about)? {
@@ -5373,7 +5373,7 @@ pub fn update_organization_configuration(req: UpdateOrganizationConfigurationReq
     w.field_opt("features", req.features)
     w.field_opt("autoEnableOrganizationMembers", req.auto_enable_organization_members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ORGANIZATION_CONFIGURATION, to, move call, move about)? {

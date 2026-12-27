@@ -42,7 +42,7 @@ pub fn ensure_cluster(req: EnsureClusterRequest) -> EnsureClusterResponse
     w.field_opt("authMode", req.auth_mode)
     w.field_opt("enableRemoteAssetApi", req.enable_remote_asset_api)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENSURE_CLUSTER, to, move call, move about)? {
@@ -93,7 +93,7 @@ pub fn ensure_storage_cluster(req: EnsureStorageClusterRequest) -> EnsureStorage
     w.field_opt("enableRemoteAssetApi", req.enable_remote_asset_api)
     w.field_opt("accessMode", req.access_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENSURE_STORAGE_CLUSTER, to, move call, move about)? {

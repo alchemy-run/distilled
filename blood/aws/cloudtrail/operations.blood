@@ -190,7 +190,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     w.field("Destinations", req.destinations)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> CreateDashboardResponse
     w.field_opt("TerminationProtectionEnabled", req.termination_protection_enabled)
     w.field_opt("Widgets", req.widgets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DASHBOARD, to, move call, move about)? {
@@ -347,7 +347,7 @@ pub fn create_event_data_store(req: CreateEventDataStoreRequest) -> CreateEventD
     w.field_opt("StartIngestion", req.start_ingestion)
     w.field_opt("BillingMode", req.billing_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EVENT_DATA_STORE, to, move call, move about)? {
@@ -1828,7 +1828,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> ListDashboardsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DASHBOARDS, to, move call, move about)? {
@@ -2022,7 +2022,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     w.field_opt("ImportStatus", req.import_status)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IMPORTS, to, move call, move about)? {
@@ -2733,7 +2733,7 @@ pub fn put_event_configuration(req: PutEventConfigurationRequest) -> PutEventCon
     w.field_opt("ContextKeySelectors", req.context_key_selectors)
     w.field_opt("AggregationConfigurations", req.aggregation_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_EVENT_CONFIGURATION, to, move call, move about)? {
@@ -2838,7 +2838,7 @@ pub fn put_event_selectors(req: PutEventSelectorsRequest) -> PutEventSelectorsRe
     w.field_opt("EventSelectors", req.event_selectors)
     w.field_opt("AdvancedEventSelectors", req.advanced_event_selectors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_EVENT_SELECTORS, to, move call, move about)? {
@@ -2932,7 +2932,7 @@ pub fn put_insight_selectors(req: PutInsightSelectorsRequest) -> PutInsightSelec
     w.field_opt("EventDataStore", req.event_data_store)
     w.field_opt("InsightsDestination", req.insights_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_INSIGHT_SELECTORS, to, move call, move about)? {
@@ -3792,7 +3792,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     w.field_opt("Destinations", req.destinations)
     w.field_opt("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHANNEL, to, move call, move about)? {
@@ -3863,7 +3863,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> UpdateDashboardResponse
     w.field_opt("RefreshSchedule", req.refresh_schedule)
     w.field_opt("TerminationProtectionEnabled", req.termination_protection_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DASHBOARD, to, move call, move about)? {
@@ -3951,7 +3951,7 @@ pub fn update_event_data_store(req: UpdateEventDataStoreRequest) -> UpdateEventD
     w.field_opt("KmsKeyId", req.kms_key_id)
     w.field_opt("BillingMode", req.billing_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_DATA_STORE, to, move call, move about)? {

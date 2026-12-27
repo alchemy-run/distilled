@@ -33,7 +33,7 @@ pub fn download_impact_report(req: DownloadImpactReportRequest) -> ScalewayStdFi
     w.field_patch("date", req.date)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOWNLOAD_IMPACT_REPORT, to, move call, move about)? {
@@ -67,7 +67,7 @@ pub fn download_impact_report_raw(req: DownloadImpactReportRawRequest, f: ([u8])
     w.field_patch("date", req.date)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.download(DOWNLOAD_IMPACT_REPORT_RAW, to, move call, move about, { chunk => f(chunk)? })? {

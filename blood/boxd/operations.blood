@@ -2271,7 +2271,7 @@ pub fn list_billing_activity(req: ListBillingActivityRequest) -> ListBillingActi
     w.field_opt("pageSize", req.page_size)
     w.field_opt("granularity", req.granularity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<boxd.Schema, ListBillingActivityResponse>(LIST_BILLING_ACTIVITY, to, target, data, 288, 290, boxd.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail boxd.api_error(found.id, failure)
@@ -3287,7 +3287,7 @@ pub fn send_to_agent(req: SendToAgentRequest) -> SendToAgentResponse
     w.field_opt("maxSteps", req.max_steps)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<boxd.Schema, SendToAgentResponse>(SEND_TO_AGENT, to, target, data, 177, 178, boxd.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail boxd.api_error(found.id, failure)

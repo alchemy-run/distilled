@@ -1558,7 +1558,7 @@ pub fn engineering_analytics_quarantine_request2(req: EngineeringAnalyticsQuaran
     w.field_patch("expires", req.expires)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENGINEERING_ANALYTICS_QUARANTINE_REQUEST2, to, move call, move about)? {

@@ -503,7 +503,7 @@ pub fn set_iam_policy_projects_locations_certificate_authorities(req: SetIamPoli
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_CERTIFICATE_AUTHORITIES, to, move call, move about)? {
@@ -555,7 +555,7 @@ pub fn set_iam_policy_projects_locations_certificate_authorities_certificate_rev
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_CERTIFICATE_AUTHORITIES_CERTIFICATE_REVOCATION_LISTS, to, move call, move about)? {
@@ -607,7 +607,7 @@ pub fn set_iam_policy_projects_locations_reusable_configs(req: SetIamPolicyProje
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_REUSABLE_CONFIGS, to, move call, move about)? {

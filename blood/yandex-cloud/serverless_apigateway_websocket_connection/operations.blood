@@ -93,7 +93,7 @@ pub fn send_to_connection(req: SendToConnectionRequest) -> ()
     w.field_opt("data", req.data)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_TO_CONNECTION, to, move call, move about)? {

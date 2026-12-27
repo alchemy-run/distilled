@@ -226,7 +226,7 @@ pub fn commit_network_fabric_configuration(req: CommitNetworkFabricConfiguration
     w.field_opt("commitPolicy", req.commit_policy)
     w.field_opt("devices", req.devices)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_NETWORK_FABRIC_CONFIGURATION, to, move call, move about)? {
@@ -317,7 +317,7 @@ pub fn create_access_control_list(req: CreateAccessControlListRequest) -> Create
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ACCESS_CONTROL_LIST, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn create_external_network(req: CreateExternalNetworkRequest) -> CreateExter
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_NETWORK, to, move call, move about)? {
@@ -415,7 +415,7 @@ pub fn create_internal_network(req: CreateInternalNetworkRequest) -> CreateInter
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_INTERNAL_NETWORK, to, move call, move about)? {
@@ -464,7 +464,7 @@ pub fn create_internet_gateway(req: CreateInternetGatewayRequest) -> CreateInter
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_INTERNET_GATEWAY, to, move call, move about)? {
@@ -513,7 +513,7 @@ pub fn create_internet_gateway_rule(req: CreateInternetGatewayRuleRequest) -> Cr
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_INTERNET_GATEWAY_RULE, to, move call, move about)? {
@@ -562,7 +562,7 @@ pub fn create_ip_community(req: CreateIpCommunityRequest) -> CreateIpCommunityRe
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_IP_COMMUNITY, to, move call, move about)? {
@@ -611,7 +611,7 @@ pub fn create_ip_extended_community(req: CreateIpExtendedCommunityRequest) -> Cr
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_IP_EXTENDED_COMMUNITY, to, move call, move about)? {
@@ -660,7 +660,7 @@ pub fn create_ip_prefix(req: CreateIpPrefixRequest) -> CreateIpPrefixResponse
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_IP_PREFIX, to, move call, move about)? {
@@ -711,7 +711,7 @@ pub fn create_l2_isolation_domain(req: CreateL2IsolationDomainRequest) -> Create
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_L2_ISOLATION_DOMAIN, to, move call, move about)? {
@@ -763,7 +763,7 @@ pub fn create_l3_isolation_domain(req: CreateL3IsolationDomainRequest) -> Create
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_L3_ISOLATION_DOMAIN, to, move call, move about)? {
@@ -813,7 +813,7 @@ pub fn create_neighbor_group(req: CreateNeighborGroupRequest) -> CreateNeighborG
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NEIGHBOR_GROUP, to, move call, move about)? {
@@ -863,7 +863,7 @@ pub fn create_network_bootstrap_device(req: CreateNetworkBootstrapDeviceRequest)
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_BOOTSTRAP_DEVICE, to, move call, move about)? {
@@ -962,7 +962,7 @@ pub fn create_network_device(req: CreateNetworkDeviceRequest) -> CreateNetworkDe
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_DEVICE, to, move call, move about)? {
@@ -1012,7 +1012,7 @@ pub fn create_network_fabric(req: CreateNetworkFabricRequest) -> CreateNetworkFa
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_FABRIC, to, move call, move about)? {
@@ -1062,7 +1062,7 @@ pub fn create_network_fabric_controller(req: CreateNetworkFabricControllerReques
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_FABRIC_CONTROLLER, to, move call, move about)? {
@@ -1112,7 +1112,7 @@ pub fn create_network_interface(req: CreateNetworkInterfaceRequest) -> CreateNet
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_INTERFACE, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn create_network_monitor(req: CreateNetworkMonitorRequest) -> CreateNetwork
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_MONITOR, to, move call, move about)? {
@@ -1211,7 +1211,7 @@ pub fn create_network_packet_broker(req: CreateNetworkPacketBrokerRequest) -> Cr
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_PACKET_BROKER, to, move call, move about)? {
@@ -1260,7 +1260,7 @@ pub fn create_network_rack(req: CreateNetworkRackRequest) -> CreateNetworkRackRe
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_RACK, to, move call, move about)? {
@@ -1310,7 +1310,7 @@ pub fn create_network_tap(req: CreateNetworkTapRequest) -> CreateNetworkTapRespo
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_TAP, to, move call, move about)? {
@@ -1360,7 +1360,7 @@ pub fn create_network_tap_rule(req: CreateNetworkTapRuleRequest) -> CreateNetwor
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_TAP_RULE, to, move call, move about)? {
@@ -1409,7 +1409,7 @@ pub fn create_network_to_network_interconnect(req: CreateNetworkToNetworkInterco
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_NETWORK_TO_NETWORK_INTERCONNECT, to, move call, move about)? {
@@ -1458,7 +1458,7 @@ pub fn create_route_policy(req: CreateRoutePolicyRequest) -> CreateRoutePolicyRe
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ROUTE_POLICY, to, move call, move about)? {
@@ -6452,7 +6452,7 @@ pub fn lock_network_fabric_fabric(req: LockNetworkFabricFabricRequest) -> LockNe
     w.field_opt("lockType", req.lock_type)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOCK_NETWORK_FABRIC_FABRIC, to, move call, move about)? {
@@ -6992,7 +6992,7 @@ pub fn network_fabrics_upgrade(req: NetworkFabricsUpgradeRequest) -> NetworkFabr
     w.field_opt("version", req.version)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NETWORK_FABRICS_UPGRADE, to, move call, move about)? {
@@ -7250,7 +7250,7 @@ pub fn reboot_network_device(req: RebootNetworkDeviceRequest) -> RebootNetworkDe
     w.begin_object()
     w.field_opt("rebootType", req.reboot_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REBOOT_NETWORK_DEVICE, to, move call, move about)? {
@@ -7611,7 +7611,7 @@ pub fn update_access_control_list(req: UpdateAccessControlListRequest) -> Update
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_CONTROL_LIST, to, move call, move about)? {
@@ -7660,7 +7660,7 @@ pub fn update_access_control_list_administrative_state(req: UpdateAccessControlL
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_CONTROL_LIST_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -7709,7 +7709,7 @@ pub fn update_external_network(req: UpdateExternalNetworkRequest) -> UpdateExter
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_NETWORK, to, move call, move about)? {
@@ -7760,7 +7760,7 @@ pub fn update_external_network_administrative_state(req: UpdateExternalNetworkAd
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_NETWORK_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -7811,7 +7811,7 @@ pub fn update_external_network_bfd_administrative_state(req: UpdateExternalNetwo
     w.field_opt("routeType", req.route_type)
     w.field_opt("administrativeState", req.administrative_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_NETWORK_BFD_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -7862,7 +7862,7 @@ pub fn update_external_network_static_route_bfd_administrative_state(req: Update
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_NETWORK_STATIC_ROUTE_BFD_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -7911,7 +7911,7 @@ pub fn update_internal_network(req: UpdateInternalNetworkRequest) -> UpdateInter
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTERNAL_NETWORK, to, move call, move about)? {
@@ -7962,7 +7962,7 @@ pub fn update_internal_network_administrative_state(req: UpdateInternalNetworkAd
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INTERNAL_NETWORK_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8014,7 +8014,7 @@ pub fn update_internal_network_bfd_administrative_state(req: UpdateInternalNetwo
     w.field_opt("neighborAddress", req.neighbor_address)
     w.field_opt("administrativeState", req.administrative_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INTERNAL_NETWORK_BFD_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8065,7 +8065,7 @@ pub fn update_internal_network_bgp_administrative_state(req: UpdateInternalNetwo
     w.field_opt("neighborAddress", req.neighbor_address)
     w.field_opt("administrativeState", req.administrative_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INTERNAL_NETWORK_BGP_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8116,7 +8116,7 @@ pub fn update_internal_network_static_route_bfd_administrative_state(req: Update
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INTERNAL_NETWORK_STATIC_ROUTE_BFD_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8259,7 +8259,7 @@ pub fn update_ip_community(req: UpdateIpCommunityRequest) -> UpdateIpCommunityRe
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IP_COMMUNITY, to, move call, move about)? {
@@ -8307,7 +8307,7 @@ pub fn update_ip_extended_community(req: UpdateIpExtendedCommunityRequest) -> Up
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IP_EXTENDED_COMMUNITY, to, move call, move about)? {
@@ -8355,7 +8355,7 @@ pub fn update_ip_prefix(req: UpdateIpPrefixRequest) -> UpdateIpPrefixResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IP_PREFIX, to, move call, move about)? {
@@ -8453,7 +8453,7 @@ pub fn update_l2_isolation_domain_administrative_state(req: UpdateL2IsolationDom
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_L2_ISOLATION_DOMAIN_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8551,7 +8551,7 @@ pub fn update_l3_isolation_domain_administrative_state(req: UpdateL3IsolationDom
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_L3_ISOLATION_DOMAIN_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8698,7 +8698,7 @@ pub fn update_network_bootstrap_device_administrative_state(req: UpdateNetworkBo
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_BOOTSTRAP_DEVICE_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8798,7 +8798,7 @@ pub fn update_network_bootstrap_interface_administrative_state(req: UpdateNetwor
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_BOOTSTRAP_INTERFACE_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -8896,7 +8896,7 @@ pub fn update_network_device_administrative_state(req: UpdateNetworkDeviceAdmini
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_DEVICE_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9044,7 +9044,7 @@ pub fn update_network_fabric_infra_management_bfd_configuration(req: UpdateNetwo
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_FABRIC_INFRA_MANAGEMENT_BFD_CONFIGURATION, to, move call, move about)? {
@@ -9094,7 +9094,7 @@ pub fn update_network_fabric_workload_management_bfd_configuration(req: UpdateNe
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_FABRIC_WORKLOAD_MANAGEMENT_BFD_CONFIGURATION, to, move call, move about)? {
@@ -9195,7 +9195,7 @@ pub fn update_network_interface_administrative_state(req: UpdateNetworkInterface
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_INTERFACE_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9243,7 +9243,7 @@ pub fn update_network_monitor(req: UpdateNetworkMonitorRequest) -> UpdateNetwork
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_MONITOR, to, move call, move about)? {
@@ -9292,7 +9292,7 @@ pub fn update_network_monitor_administrative_state(req: UpdateNetworkMonitorAdmi
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_MONITOR_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9485,7 +9485,7 @@ pub fn update_network_tap_administrative_state(req: UpdateNetworkTapAdministrati
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_TAP_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9583,7 +9583,7 @@ pub fn update_network_tap_rule_administrative_state(req: UpdateNetworkTapRuleAdm
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_TAP_RULE_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9632,7 +9632,7 @@ pub fn update_network_to_network_interconnect(req: UpdateNetworkToNetworkInterco
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_TO_NETWORK_INTERCONNECT, to, move call, move about)? {
@@ -9683,7 +9683,7 @@ pub fn update_network_to_network_interconnect_administrative_state(req: UpdateNe
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_TO_NETWORK_INTERCONNECT_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9734,7 +9734,7 @@ pub fn update_network_to_network_interconnect_bfd_administrative_state(req: Upda
     w.field_opt("routeType", req.route_type)
     w.field_opt("administrativeState", req.administrative_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_TO_NETWORK_INTERCONNECT_BFD_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9785,7 +9785,7 @@ pub fn update_network_to_network_interconnect_npb_static_route_bfd_administrativ
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_TO_NETWORK_INTERCONNECT_NPB_STATIC_ROUTE_BFD_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -9833,7 +9833,7 @@ pub fn update_route_policy(req: UpdateRoutePolicyRequest) -> UpdateRoutePolicyRe
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROUTE_POLICY, to, move call, move about)? {
@@ -9882,7 +9882,7 @@ pub fn update_route_policy_administrative_state(req: UpdateRoutePolicyAdministra
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ROUTE_POLICY_ADMINISTRATIVE_STATE, to, move call, move about)? {
@@ -10056,7 +10056,7 @@ pub fn validate_network_fabric_configuration(req: ValidateNetworkFabricConfigura
     w.begin_object()
     w.field_opt("validateAction", req.validate_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_NETWORK_FABRIC_CONFIGURATION, to, move call, move about)? {

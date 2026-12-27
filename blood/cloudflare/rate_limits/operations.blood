@@ -40,7 +40,7 @@ pub fn create_rate_limit(req: CreateRateLimitRequest) -> ()
     w.field("period", req.period)
     w.field("threshold", req.threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RATE_LIMIT, to, move call, move about)? {
@@ -111,7 +111,7 @@ pub fn edit_rate_limit(req: EditRateLimitRequest) -> ()
     w.field("period", req.period)
     w.field("threshold", req.threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_RATE_LIMIT, to, move call, move about)? {

@@ -52,7 +52,7 @@ pub fn create_healthcheck(req: CreateHealthcheckRequest) -> CreateHealthcheckRes
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HEALTHCHECK, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn create_preview(req: CreatePreviewRequest) -> CreatePreviewResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PREVIEW, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn edit_healthcheck(req: EditHealthcheckRequest) -> EditHealthcheckResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_HEALTHCHECK, to, move call, move about)? {
@@ -423,7 +423,7 @@ pub fn update_healthcheck(req: UpdateHealthcheckRequest) -> UpdateHealthcheckRes
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HEALTHCHECK, to, move call, move about)? {

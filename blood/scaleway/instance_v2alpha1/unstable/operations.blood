@@ -40,7 +40,7 @@ pub fn add_security_group_rules(req: AddSecurityGroupRulesRequest) -> AddSecurit
     w.field_opt("security_group_id", req.security_group_id)
     w.field_opt("security_group_rules", req.security_group_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SECURITY_GROUP_RULES, to, move call, move about)? {
@@ -208,7 +208,7 @@ pub fn attach_server_volume(req: AttachServerVolumeRequest) -> Server
     w.field_opt("volume_type", req.volume_type)
     w.field_opt("boot_volume", req.boot_volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_SERVER_VOLUME, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_placement_group(req: CreatePlacementGroupRequest) -> PlacementGrou
     w.field_opt("policy_type", req.policy_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLACEMENT_GROUP, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn create_security_group(req: CreateSecurityGroupRequest) -> SecurityGroup
     w.field_opt("outbound_default_action", req.outbound_default_action)
     w.field_opt("stateless", req.stateless)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_GROUP, to, move call, move about)? {
@@ -420,7 +420,7 @@ pub fn create_server(req: CreateServerRequest) -> Server
     w.field_patch("windows_rdp_ssh_key_id", req.windows_rdp_ssh_key_id)
     w.field_opt("public_network_interface", req.public_network_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -511,7 +511,7 @@ pub fn create_template(req: CreateTemplateRequest) -> Template
     w.field_opt("public_ip_v6_count", req.public_ip_v6_count)
     w.field_patch("windows_rdp_ssh_key_id", req.windows_rdp_ssh_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATE, to, move call, move about)? {
@@ -2408,7 +2408,7 @@ pub fn set_security_group_rules(req: SetSecurityGroupRulesRequest) -> SecurityGr
     w.field_opt("security_group_id", req.security_group_id)
     w.field_opt("security_group_rules", req.security_group_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SECURITY_GROUP_RULES, to, move call, move about)? {
@@ -2950,7 +2950,7 @@ pub fn update_security_group_rule(req: UpdateSecurityGroupRuleRequest) -> Securi
     w.field_opt("destination_ports", req.destination_ports)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_GROUP_RULE, to, move call, move about)? {

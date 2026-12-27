@@ -46,7 +46,7 @@ pub fn generate_accounts_mediation_report(req: GenerateAccountsMediationReportRe
     w.begin_object()
     w.field_opt("reportSpec", req.report_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCOUNTS_MEDIATION_REPORT, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn generate_accounts_network_report(req: GenerateAccountsNetworkReportReques
     w.begin_object()
     w.field_opt("reportSpec", req.report_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCOUNTS_NETWORK_REPORT, to, move call, move about)? {

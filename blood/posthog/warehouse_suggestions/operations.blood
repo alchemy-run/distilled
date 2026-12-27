@@ -44,7 +44,7 @@ pub fn create_warehouse_suggestions_dismiss(req: CreateWarehouseSuggestionsDismi
     w.field("reason", req.reason)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_SUGGESTIONS_DISMISS, to, move call, move about)? {
@@ -78,7 +78,7 @@ pub fn create_warehouse_suggestions_surface_more(req: CreateWarehouseSuggestions
     w.begin_object()
     w.field_opt("surface", req.surface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_SUGGESTIONS_SURFACE_MORE, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn warehouse_suggestions_accept_create(req: WarehouseSuggestionsAcceptCreate
     w.field_opt("delete_view", req.delete_view)
     w.field_opt("mark_deprecated", req.mark_deprecated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAREHOUSE_SUGGESTIONS_ACCEPT_CREATE, to, move call, move about)? {

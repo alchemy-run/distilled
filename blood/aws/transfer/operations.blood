@@ -49,7 +49,7 @@ pub fn create_access(req: CreateAccessRequest) -> CreateAccessResponse
     w.field_str("ServerId", req.server_id)
     w.field_str("ExternalId", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESS, to, move call, move about)? {
@@ -110,7 +110,7 @@ pub fn create_agreement(req: CreateAgreementRequest) -> CreateAgreementResponse
     w.field_opt("EnforceMessageSigning", req.enforce_message_signing)
     w.field_opt("CustomDirectories", req.custom_directories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGREEMENT, to, move call, move about)? {
@@ -171,7 +171,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.field_opt("EgressConfig", req.egress_config)
     w.field_opt("IpAddressType", req.ip_address_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -218,7 +218,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     w.field_opt("CertificateIds", req.certificate_ids)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROFILE, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     w.field_opt("IpAddressType", req.ip_address_type)
     w.field_opt("HostKeyStorageType", req.host_key_storage_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -344,7 +344,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_opt("Tags", req.tags)
     w.field_str("UserName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -397,7 +397,7 @@ pub fn create_web_app(req: CreateWebAppRequest) -> CreateWebAppResponse
     w.field_opt("WebAppEndpointPolicy", req.web_app_endpoint_policy)
     w.field_opt("EndpointDetails", req.endpoint_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_APP, to, move call, move about)? {
@@ -448,7 +448,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("StructuredLogDestinations", req.structured_log_destinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKFLOW, to, move call, move about)? {
@@ -1651,7 +1651,7 @@ pub fn import_host_key(req: ImportHostKeyRequest) -> ImportHostKeyResponse
     w.field_opt("StorageType", req.storage_type)
     w.field_opt("KmsKey", req.kms_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_HOST_KEY, to, move call, move about)? {
@@ -2281,7 +2281,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("ProfileType", req.profile_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROFILES, to, move call, move about)? {
@@ -2840,7 +2840,7 @@ pub fn send_workflow_step_state(req: SendWorkflowStepStateRequest) -> ()
     w.field_str("Token", req.token)
     w.field("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_WORKFLOW_STEP_STATE, to, move call, move about)? {
@@ -3312,7 +3312,7 @@ pub fn test_identity_provider(req: TestIdentityProviderRequest) -> TestIdentityP
     w.field_str("UserName", req.user_name)
     w.field_opt("UserPassword", req.user_password)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_IDENTITY_PROVIDER, to, move call, move about)? {
@@ -3407,7 +3407,7 @@ pub fn update_access(req: UpdateAccessRequest) -> UpdateAccessResponse
     w.field_str("ServerId", req.server_id)
     w.field_str("ExternalId", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCESS, to, move call, move about)? {
@@ -3469,7 +3469,7 @@ pub fn update_agreement(req: UpdateAgreementRequest) -> UpdateAgreementResponse
     w.field_opt("EnforceMessageSigning", req.enforce_message_signing)
     w.field_opt("CustomDirectories", req.custom_directories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGREEMENT, to, move call, move about)? {
@@ -3570,7 +3570,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     w.field_opt("EgressConfig", req.egress_config)
     w.field_opt("IpAddressType", req.ip_address_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTOR, to, move call, move about)? {
@@ -3624,7 +3624,7 @@ pub fn update_host_key(req: UpdateHostKeyRequest) -> UpdateHostKeyResponse
     w.field_opt("StorageType", req.storage_type)
     w.field_opt("KmsKey", req.kms_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_HOST_KEY, to, move call, move about)? {
@@ -3734,7 +3734,7 @@ pub fn update_server(req: UpdateServerRequest) -> UpdateServerResponse
     w.field_opt("IpAddressType", req.ip_address_type)
     w.field_opt("IdentityProviderType", req.identity_provider_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVER, to, move call, move about)? {
@@ -3800,7 +3800,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     w.field_str("ServerId", req.server_id)
     w.field_str("UserName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {
@@ -3853,7 +3853,7 @@ pub fn update_web_app(req: UpdateWebAppRequest) -> UpdateWebAppResponse
     w.field_opt("WebAppUnits", req.web_app_units)
     w.field_opt("EndpointDetails", req.endpoint_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WEB_APP, to, move call, move about)? {

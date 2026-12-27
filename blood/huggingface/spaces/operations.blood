@@ -84,7 +84,7 @@ pub fn check_upload_method(req: CheckUploadMethodRequest) -> CheckUploadMethodRe
     w.field_opt("gitIgnore", req.git_ignore)
     w.field_opt("supportsXetUploadMode", req.supports_xet_upload_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_UPLOAD_METHOD, to, move call, move about)? {
@@ -508,7 +508,7 @@ pub fn duplicate_xet_files(req: DuplicateXetFilesRequest) -> DuplicateXetFilesRe
     w.field("target", req.target)
     w.field("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_XET_FILES, to, move call, move about)? {
@@ -1335,7 +1335,7 @@ pub fn set_sleep_time(req: SetSleepTimeRequest) -> ()
     w.begin_object()
     w.field("seconds", req.seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_SLEEP_TIME, to, move call, move about)? {
@@ -1372,7 +1372,7 @@ pub fn set_space_volumes(req: SetSpaceVolumesRequest) -> ()
     w.begin_object()
     w.field("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SPACE_VOLUMES, to, move call, move about)? {
@@ -1588,7 +1588,7 @@ pub fn update_hardware_flavor(req: UpdateHardwareFlavorRequest) -> ()
     w.field("flavor", req.flavor)
     w.field_opt("sleepTimeSeconds", req.sleep_time_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_HARDWARE_FLAVOR, to, move call, move about)? {
@@ -1633,7 +1633,7 @@ pub fn update_repo_settings(req: UpdateRepoSettingsRequest) -> UpdateRepoSetting
     w.field_opt("gatedNotificationsEmail", req.gated_notifications_email)
     w.field_opt("gatedNotificationsMode", req.gated_notifications_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPO_SETTINGS, to, move call, move about)? {

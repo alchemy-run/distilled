@@ -38,7 +38,7 @@ pub fn create_role_assignment(req: CreateRoleAssignmentRequest) -> CreateRoleAss
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ROLE_ASSIGNMENT, to, move call, move about)? {
@@ -73,7 +73,7 @@ pub fn create_role_assignment_by_id(req: CreateRoleAssignmentByIdRequest) -> Cre
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ROLE_ASSIGNMENT_BY_ID, to, move call, move about)? {

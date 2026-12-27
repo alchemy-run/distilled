@@ -441,7 +441,7 @@ pub fn create_authentication_method_modes(req: CreateAuthenticationMethodModesRe
     w.field_opt("authenticationMethod", req.authentication_method)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_METHOD_MODES, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_authentication_strength_policies(req: CreateAuthenticationStrength
     w.field_opt("policyType", req.policy_type)
     w.field_opt("requirementsSatisfied", req.requirements_satisfied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_STRENGTH_POLICIES, to, move call, move about)? {
@@ -511,7 +511,7 @@ pub fn create_b2x_user_flows(req: CreateB2xUserFlowsRequest) -> CreateB2xUserFlo
     w.field_opt("userFlowTypeVersion", req.user_flow_type_version)
     w.field_patch("apiConnectorConfiguration", req.api_connector_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_B2X_USER_FLOWS, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_combination_configurations(req: CreateCombinationConfigurationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_opt("appliesToCombinations", req.applies_to_combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMBINATION_CONFIGURATIONS, to, move call, move about)? {
@@ -587,7 +587,7 @@ pub fn create_custom_authentication_extensions(req: CreateCustomAuthenticationEx
     w.field_patch("endpointConfiguration", req.endpoint_configuration)
     w.field_patch("behaviorOnError", req.behavior_on_error)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_AUTHENTICATION_EXTENSIONS, to, move call, move about)? {
@@ -699,7 +699,7 @@ pub fn create_deleted_items_policies(req: CreateDeletedItemsPoliciesRequest) -> 
     w.field_opt("state", req.state)
     w.field_patch("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DELETED_ITEMS_POLICIES, to, move call, move about)? {
@@ -955,7 +955,7 @@ pub fn create_policies(req: CreatePoliciesRequest) -> CreatePoliciesResponse
     w.field_opt("state", req.state)
     w.field_patch("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICIES, to, move call, move about)? {
@@ -994,7 +994,7 @@ pub fn create_profiles(req: CreateProfilesRequest) -> CreateProfilesResponse
     w.field_opt("verifiedIdUsageConfigurations", req.verified_id_usage_configurations)
     w.field_opt("verifierDid", req.verifier_did)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROFILES, to, move call, move about)? {
@@ -1183,7 +1183,7 @@ pub fn create_user_flow_attributes(req: CreateUserFlowAttributesRequest) -> Crea
     w.field_patch("displayName", req.display_name)
     w.field_opt("userFlowAttributeType", req.user_flow_attribute_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_FLOW_ATTRIBUTES, to, move call, move about)? {
@@ -1249,7 +1249,7 @@ pub fn create_web_application_firewall_verifications(req: CreateWebApplicationFi
     w.field_patch("verifiedDetails", req.verified_details)
     w.field_patch("verifiedHost", req.verified_host)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEB_APPLICATION_FIREWALL_VERIFICATIONS, to, move call, move about)? {
@@ -2686,7 +2686,7 @@ pub fn evaluate(req: EvaluateRequest) -> EvaluateResponse
     w.field_patch("signInConditions", req.sign_in_conditions)
     w.field_patch("appliedPoliciesOnly", req.applied_policies_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -8760,7 +8760,7 @@ pub fn update_allowed_combinations(req: UpdateAllowedCombinationsRequest) -> Opt
     w.begin_object()
     w.field_opt("allowedCombinations", req.allowed_combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ALLOWED_COMBINATIONS, to, move call, move about)? {
@@ -8994,7 +8994,7 @@ pub fn update_authentication_method_modes(req: UpdateAuthenticationMethodModesRe
     w.field_opt("authenticationMethod", req.authentication_method)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_METHOD_MODES, to, move call, move about)? {
@@ -9025,7 +9025,7 @@ pub fn update_authentication_strength(req: UpdateAuthenticationStrengthRequest) 
     w.field_opt("@odata.type", req.odata_type)
     w.field_opt("combinations", req.combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_STRENGTH, to, move call, move about)? {
@@ -9067,7 +9067,7 @@ pub fn update_authentication_strength_policies(req: UpdateAuthenticationStrength
     w.field_opt("policyType", req.policy_type)
     w.field_opt("requirementsSatisfied", req.requirements_satisfied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_STRENGTH_POLICIES, to, move call, move about)? {
@@ -9105,7 +9105,7 @@ pub fn update_b2x_user_flows(req: UpdateB2xUserFlowsRequest) -> UpdateB2xUserFlo
     w.field_opt("userFlowTypeVersion", req.user_flow_type_version)
     w.field_patch("apiConnectorConfiguration", req.api_connector_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_B2X_USER_FLOWS, to, move call, move about)? {
@@ -9145,7 +9145,7 @@ pub fn update_combination_configurations(req: UpdateCombinationConfigurationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_opt("appliesToCombinations", req.applies_to_combinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMBINATION_CONFIGURATIONS, to, move call, move about)? {
@@ -9187,7 +9187,7 @@ pub fn update_custom_authentication_extensions(req: UpdateCustomAuthenticationEx
     w.field_patch("endpointConfiguration", req.endpoint_configuration)
     w.field_patch("behaviorOnError", req.behavior_on_error)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_AUTHENTICATION_EXTENSIONS, to, move call, move about)? {
@@ -9374,7 +9374,7 @@ pub fn update_deleted_items_policies(req: UpdateDeletedItemsPoliciesRequest) -> 
     w.field_opt("state", req.state)
     w.field_patch("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DELETED_ITEMS_POLICIES, to, move call, move about)? {
@@ -9717,7 +9717,7 @@ pub fn update_policies(req: UpdatePoliciesRequest) -> UpdatePoliciesResponse
     w.field_opt("state", req.state)
     w.field_patch("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POLICIES, to, move call, move about)? {
@@ -9839,7 +9839,7 @@ pub fn update_profiles(req: UpdateProfilesRequest) -> UpdateProfilesResponse
     w.field_opt("verifiedIdUsageConfigurations", req.verified_id_usage_configurations)
     w.field_opt("verifierDid", req.verifier_did)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROFILES, to, move call, move about)? {
@@ -10023,7 +10023,7 @@ pub fn update_user_flow_attributes(req: UpdateUserFlowAttributesRequest) -> Upda
     w.field_patch("displayName", req.display_name)
     w.field_opt("userFlowAttributeType", req.user_flow_attribute_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_FLOW_ATTRIBUTES, to, move call, move about)? {
@@ -10129,7 +10129,7 @@ pub fn update_web_application_firewall_verifications(req: UpdateWebApplicationFi
     w.field_patch("verifiedDetails", req.verified_details)
     w.field_patch("verifiedHost", req.verified_host)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEB_APPLICATION_FIREWALL_VERIFICATIONS, to, move call, move about)? {

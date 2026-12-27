@@ -44,7 +44,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -87,7 +87,7 @@ pub fn create_provider_instance(req: CreateProviderInstanceRequest) -> CreatePro
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PROVIDER_INSTANCE, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn create_sap_landscape_monitor(req: CreateSapLandscapeMonitorRequest) -> Cr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SAP_LANDSCAPE_MONITOR, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn create_sap_virtual_instance2(req: CreateSAPVirtualInstanceRequest) -> Cre
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SAP_VIRTUAL_INSTANCE2, to, move call, move about)? {
@@ -1359,7 +1359,7 @@ pub fn invoke_sap_virtual_instance_availability_zone_details(req: InvokeSapVirtu
     w.field("sapProduct", req.sap_product)
     w.field("databaseType", req.database_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOKE_SAP_VIRTUAL_INSTANCE_AVAILABILITY_ZONE_DETAILS, to, move call, move about)? {
@@ -1402,7 +1402,7 @@ pub fn invoke_sap_virtual_instance_disk_configurations(req: InvokeSapVirtualInst
     w.field("deploymentType", req.deployment_type)
     w.field_str("dbVmSku", req.db_vm_sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOKE_SAP_VIRTUAL_INSTANCE_DISK_CONFIGURATIONS, to, move call, move about)? {
@@ -1445,7 +1445,7 @@ pub fn invoke_sap_virtual_instance_sap_supported_sku(req: InvokeSapVirtualInstan
     w.field("databaseType", req.database_type)
     w.field_opt("highAvailabilityType", req.high_availability_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOKE_SAP_VIRTUAL_INSTANCE_SAP_SUPPORTED_SKU, to, move call, move about)? {
@@ -1491,7 +1491,7 @@ pub fn invoke_sap_virtual_instance_sizing_recommendations(req: InvokeSapVirtualI
     w.field_opt("dbScaleMethod", req.db_scale_method)
     w.field_opt("highAvailabilityType", req.high_availability_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOKE_SAP_VIRTUAL_INSTANCE_SIZING_RECOMMENDATIONS, to, move call, move about)? {
@@ -2515,7 +2515,7 @@ pub fn sap_availability_zone_details(req: SAPAvailabilityZoneDetailsRequest) -> 
     w.field("sapProduct", req.sap_product)
     w.field("databaseType", req.database_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAP_AVAILABILITY_ZONE_DETAILS, to, move call, move about)? {
@@ -2558,7 +2558,7 @@ pub fn sap_disk_configurations(req: SAPDiskConfigurationsRequest) -> SAPDiskConf
     w.field("deploymentType", req.deployment_type)
     w.field_str("dbVmSku", req.db_vm_sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAP_DISK_CONFIGURATIONS, to, move call, move about)? {
@@ -2605,7 +2605,7 @@ pub fn sap_sizing_recommendations(req: SAPSizingRecommendationsRequest) -> SAPSi
     w.field_opt("dbScaleMethod", req.db_scale_method)
     w.field_opt("highAvailabilityType", req.high_availability_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAP_SIZING_RECOMMENDATIONS, to, move call, move about)? {
@@ -2648,7 +2648,7 @@ pub fn sap_supported_sku2(req: SAPSupportedSkuRequest) -> SAPSupportedResourceSk
     w.field("databaseType", req.database_type)
     w.field_opt("highAvailabilityType", req.high_availability_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAP_SUPPORTED_SKU2, to, move call, move about)? {
@@ -3401,7 +3401,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MONITOR, to, move call, move about)? {
@@ -3690,7 +3690,7 @@ pub fn update_sap_landscape_monitor(req: UpdateSapLandscapeMonitorRequest) -> Up
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SAP_LANDSCAPE_MONITOR, to, move call, move about)? {
@@ -3779,7 +3779,7 @@ pub fn update_sap_virtual_instance2(req: UpdateSAPVirtualInstanceRequest) -> Upd
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SAP_VIRTUAL_INSTANCE2, to, move call, move about)? {

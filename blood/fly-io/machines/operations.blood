@@ -70,7 +70,7 @@ pub fn authorize_token(req: AuthorizeTokenRequest) -> AuthorizeResponse
     w.field_opt("access", req.access)
     w.field_opt("header", req.header)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AUTHORIZE_TOKEN, to, move call, move about)? {
@@ -256,7 +256,7 @@ pub fn create_app_acme_certificate(req: CreateAppAcmeCertificateRequest) -> Cert
     w.field_opt("hostname", req.hostname)
     w.field_opt("key_types", req.key_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APP_ACME_CERTIFICATE, to, move call, move about)? {
@@ -405,7 +405,7 @@ pub fn create_app_ip_assignment(req: CreateAppIPAssignmentRequest) -> AssignIPRe
     w.field_opt("service_name", req.service_name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APP_IP_ASSIGNMENT, to, move call, move about)? {
@@ -575,7 +575,7 @@ pub fn create_postgres(req: CreatePostgresRequest) -> ShowPostgresClusterRespons
     w.field_opt("postgis_enabled", req.postgis_enabled)
     w.field_str("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTGRES, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn create_postgres_backup(req: CreatePostgresBackupRequest) -> ()
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTGRES_BACKUP, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn create_postgres_user(req: CreatePostgresUserRequest) -> CreatePostgresUse
     w.field("role", req.role)
     w.field_str("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTGRES_USER, to, move call, move about)? {
@@ -910,7 +910,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     w.field_opt("source_volume_id", req.source_volume_id)
     w.field_opt("unique_zone_app_wide", req.unique_zone_app_wide)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -1883,7 +1883,7 @@ pub fn fork_postgres(req: ForkPostgresRequest) -> ShowPostgresClusterResponse
     w.field_opt("name", req.name)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FORK_POSTGRES, to, move call, move about)? {
@@ -2284,7 +2284,7 @@ pub fn get_placements(req: GetPlacementsRequest) -> MainGetPlacementsResponse
     w.field_opt("volume_size_bytes", req.volume_size_bytes)
     w.field_opt("weights", req.weights)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_PLACEMENTS, to, move call, move about)? {
@@ -4132,7 +4132,7 @@ pub fn signal_machine(req: SignalMachineRequest) -> OkResponse
     w.begin_object()
     w.field_opt("signal", req.signal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNAL_MACHINE, to, move call, move about)? {
@@ -4284,7 +4284,7 @@ pub fn stop_machine(req: StopMachineRequest) -> OkResponse
     w.field_opt("signal", req.signal)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.lease_nonce is .Some(v) {
@@ -4433,7 +4433,7 @@ pub fn update_app_certificate(req: UpdateAppCertificateRequest) -> CertificateDe
     w.begin_object()
     w.field_opt("key_types", req.key_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_CERTIFICATE, to, move call, move about)? {
@@ -4545,7 +4545,7 @@ pub fn update_postgres_maintenance_window(req: UpdatePostgresMaintenanceWindowRe
     w.field_opt("duration_hours", req.duration_hours)
     w.field_opt("start_hour", req.start_hour)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_MAINTENANCE_WINDOW, to, move call, move about)? {
@@ -4591,7 +4591,7 @@ pub fn update_postgres_user_role(req: UpdatePostgresUserRoleRequest) -> ()
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES_USER_ROLE, to, move call, move about)? {

@@ -225,7 +225,7 @@ pub fn create_turn(req: CreateTurnRequest) -> CreateTurnResponse
     w.field_opt("refusal_fallback", req.refusal_fallback)
     w.field_opt("executor", req.executor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TURN, to, move call, move about)? {
@@ -634,7 +634,7 @@ pub fn send_subagent_message(req: SendSubagentMessageRequest) -> SendSubagentMes
     w.field_str("message", req.message)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SUBAGENT_MESSAGE, to, move call, move about)? {
@@ -672,7 +672,7 @@ pub fn set_subagent_budget(req: SetSubagentBudgetRequest) -> SetSubagentBudgetRe
     w.begin_object()
     w.field("budget_usd", req.budget_usd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_SUBAGENT_BUDGET, to, move call, move about)? {
@@ -767,7 +767,7 @@ pub fn stream_turn(req: StreamTurnRequest, f: (move EventFrame) -> () fails E)
     w.field_opt("refusal_fallback", req.refusal_fallback)
     w.field_opt("executor", req.executor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Accept", req.accept.to_str()))
@@ -850,7 +850,7 @@ pub fn warm_session(req: WarmSessionRequest) -> ()
     w.field_opt("payer", req.payer)
     w.field_opt("hand", req.hand)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WARM_SESSION, to, move call, move about)? {

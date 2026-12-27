@@ -164,7 +164,7 @@ pub fn create_brand_profile_attributes(req: CreateBrandProfileAttributesInput) -
     w.field("attributes", req.attributes)
     w.field_opt("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BRAND_PROFILE_ATTRIBUTES, to, move call, move about)? {
@@ -280,7 +280,7 @@ pub fn create_notify_code_configuration(req: CreateNotifyCodeConfigurationInput)
     w.field_opt("clientToken", req.client_token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NOTIFY_CODE_CONFIGURATION, to, move call, move about)? {
@@ -1515,7 +1515,7 @@ pub fn send_notify_code_verification(req: SendNotifyCodeVerificationInput) -> Se
     w.field_opt("context", req.context)
     w.field_opt("referenceId", req.reference_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_NOTIFY_CODE_VERIFICATION, to, move call, move about)? {
@@ -1673,7 +1673,7 @@ pub fn update_agreement_acceptance(req: UpdateAgreementAcceptanceInput) -> Updat
     w.field_opt("acceptanceStatus", req.acceptance_status)
     w.field_opt("acceptedAgreementVersion", req.accepted_agreement_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGREEMENT_ACCEPTANCE, to, move call, move about)? {
@@ -1848,7 +1848,7 @@ pub fn update_brand_profile_from_registration(req: UpdateBrandProfileFromRegistr
     w.field_opt("onAttributeConflict", req.on_attribute_conflict)
     w.field_opt("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BRAND_PROFILE_FROM_REGISTRATION, to, move call, move about)? {
@@ -1907,7 +1907,7 @@ pub fn update_notify_code_configuration(req: UpdateNotifyCodeConfigurationInput)
     w.field_opt("channelParameters", req.channel_parameters)
     w.field_opt("deletionProtectionEnabled", req.deletion_protection_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NOTIFY_CODE_CONFIGURATION, to, move call, move about)? {
@@ -1966,7 +1966,7 @@ pub fn update_registrations_from_brand_profile(req: UpdateRegistrationsFromBrand
     w.field_opt("onAttributeConflict", req.on_attribute_conflict)
     w.field_opt("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGISTRATIONS_FROM_BRAND_PROFILE, to, move call, move about)? {

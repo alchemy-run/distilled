@@ -103,7 +103,7 @@ pub fn add_draft_app_version_resource_mappings(req: AddDraftAppVersionResourceMa
     w.field_str("appArn", req.app_arn)
     w.field("resourceMappings", req.resource_mappings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_DRAFT_APP_VERSION_RESOURCE_MAPPINGS, to, move call, move about)? {
@@ -154,7 +154,7 @@ pub fn batch_update_recommendation_status(req: BatchUpdateRecommendationStatusRe
     w.field_str("appArn", req.app_arn)
     w.field("requestEntries", req.request_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_RECOMMENDATION_STATUS, to, move call, move about)? {
@@ -228,7 +228,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     w.field_opt("eventSubscriptions", req.event_subscriptions)
     w.field_opt("awsApplicationArn", req.aws_application_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP, to, move call, move about)? {
@@ -424,7 +424,7 @@ pub fn create_recommendation_template(req: CreateRecommendationTemplateRequest) 
     w.field_opt("tags", req.tags)
     w.field_opt("bucketName", req.bucket_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RECOMMENDATION_TEMPLATE, to, move call, move about)? {
@@ -488,7 +488,7 @@ pub fn create_resiliency_policy(req: CreateResiliencyPolicyRequest) -> CreateRes
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESILIENCY_POLICY, to, move call, move about)? {
@@ -1494,7 +1494,7 @@ pub fn import_resources_to_draft_app_version(req: ImportResourcesToDraftAppVersi
     w.field_opt("importStrategy", req.import_strategy)
     w.field_opt("eksSources", req.eks_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_RESOURCES_TO_DRAFT_APP_VERSION, to, move call, move about)? {
@@ -2406,7 +2406,7 @@ pub fn list_metrics(req: ListMetricsRequest) -> ListMetricsResponse
     w.field_opt("conditions", req.conditions)
     w.field_opt("sorts", req.sorts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_METRICS, to, move call, move about)? {
@@ -3155,7 +3155,7 @@ pub fn reject_resource_grouping_recommendations(req: RejectResourceGroupingRecom
     w.field_str("appArn", req.app_arn)
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REJECT_RESOURCE_GROUPING_RECOMMENDATIONS, to, move call, move about)? {
@@ -3582,7 +3582,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     w.field_opt("permissionModel", req.permission_model)
     w.field_opt("eventSubscriptions", req.event_subscriptions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP, to, move call, move about)? {
@@ -3824,7 +3824,7 @@ pub fn update_resiliency_policy(req: UpdateResiliencyPolicyRequest) -> UpdateRes
     w.field_opt("tier", req.tier)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESILIENCY_POLICY, to, move call, move about)? {

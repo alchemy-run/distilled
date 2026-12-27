@@ -238,7 +238,7 @@ pub fn delete_organization_enrollment_configuration(req: DeleteOrganizationEnrol
     w.field("configurationTypes", req.configuration_types)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ORGANIZATION_ENROLLMENT_CONFIGURATION, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn list_automation_events(req: ListAutomationEventsRequest) -> ListAutomatio
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AUTOMATION_EVENTS, to, move call, move about)? {
@@ -1183,7 +1183,7 @@ pub fn list_organization_enrollment_configurations(req: ListOrganizationEnrollme
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ORGANIZATION_ENROLLMENT_CONFIGURATIONS, to, move call, move about)? {
@@ -1504,7 +1504,7 @@ pub fn put_organization_enrollment_configuration(req: PutOrganizationEnrollmentC
     w.field_opt("organizationRuleMode", req.organization_rule_mode)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ORGANIZATION_ENROLLMENT_CONFIGURATION, to, move call, move about)? {
@@ -1859,7 +1859,7 @@ pub fn update_enrollment_configuration(req: UpdateEnrollmentConfigurationRequest
     w.field("status", req.status)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENROLLMENT_CONFIGURATION, to, move call, move about)? {

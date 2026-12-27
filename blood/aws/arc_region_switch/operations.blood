@@ -43,7 +43,7 @@ pub fn approve_plan_execution_step(req: ApprovePlanExecutionStepRequest) -> ()
     w.field("approval", req.approval)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(APPROVE_PLAN_EXECUTION_STEP, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn create_plan(req: CreatePlanRequest) -> CreatePlanResponse
     w.field_opt("primaryRegion", req.primary_region)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PLAN, to, move call, move about)? {
@@ -508,7 +508,7 @@ pub fn list_plan_executions(req: ListPlanExecutionsRequest) -> ListPlanExecution
     w.field_opt("nextToken", req.next_token)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PLAN_EXECUTIONS, to, move call, move about)? {
@@ -1002,7 +1002,7 @@ pub fn start_plan_execution(req: StartPlanExecutionRequest) -> StartPlanExecutio
     w.field_opt("recoveryExecutionId", req.recovery_execution_id)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PLAN_EXECUTION, to, move call, move about)? {
@@ -1128,7 +1128,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> UpdatePlanResponse
     w.field_opt("reportConfiguration", req.report_configuration)
     w.field_opt("serviceQuotaChecksEnabled", req.service_quota_checks_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PLAN, to, move call, move about)? {
@@ -1170,7 +1170,7 @@ pub fn update_plan_execution(req: UpdatePlanExecutionRequest) -> ()
     w.field("action", req.action)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PLAN_EXECUTION, to, move call, move about)? {
@@ -1213,7 +1213,7 @@ pub fn update_plan_execution_step(req: UpdatePlanExecutionStepRequest) -> ()
     w.field_str("stepName", req.step_name)
     w.field("actionToTake", req.action_to_take)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PLAN_EXECUTION_STEP, to, move call, move about)? {

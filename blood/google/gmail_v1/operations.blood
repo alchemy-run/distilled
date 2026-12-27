@@ -286,7 +286,7 @@ pub fn create_users_labels(req: CreateUsersLabelsRequest) -> Label
     w.field_opt("messagesUnread", req.messages_unread)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_LABELS, to, move call, move about)? {
@@ -415,7 +415,7 @@ pub fn create_users_settings_cse_keypairs(req: CreateUsersSettingsCseKeypairsReq
     w.field_opt("pkcs7", req.pkcs7)
     w.field_opt("privateKeyMetadata", req.private_key_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SETTINGS_CSE_KEYPAIRS, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn create_users_settings_delegates(req: CreateUsersSettingsDelegatesRequest)
     w.field_opt("verificationStatus", req.verification_status)
     w.field_opt("delegateEmail", req.delegate_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SETTINGS_DELEGATES, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn create_users_settings_filters(req: CreateUsersSettingsFiltersRequest) -> 
     w.field_opt("action", req.action)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SETTINGS_FILTERS, to, move call, move about)? {
@@ -586,7 +586,7 @@ pub fn create_users_settings_forwarding_addresses(req: CreateUsersSettingsForwar
     w.field_opt("forwardingEmail", req.forwarding_email)
     w.field_opt("verificationStatus", req.verification_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SETTINGS_FORWARDING_ADDRESSES, to, move call, move about)? {
@@ -653,7 +653,7 @@ pub fn create_users_settings_send_as(req: CreateUsersSettingsSendAsRequest) -> S
     w.field_opt("displayName", req.display_name)
     w.field_opt("isDefault", req.is_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SETTINGS_SEND_AS, to, move call, move about)? {
@@ -3328,7 +3328,7 @@ pub fn patch_users_labels(req: PatchUsersLabelsRequest) -> Label
     w.field_opt("messagesUnread", req.messages_unread)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS_LABELS, to, move call, move about)? {
@@ -3449,7 +3449,7 @@ pub fn patch_users_settings_send_as(req: PatchUsersSettingsSendAsRequest) -> Sen
     w.field_opt("displayName", req.display_name)
     w.field_opt("isDefault", req.is_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS_SETTINGS_SEND_AS, to, move call, move about)? {
@@ -4047,7 +4047,7 @@ pub fn update_auto_forwarding_users_settings(req: UpdateAutoForwardingUsersSetti
     w.field_opt("emailAddress", req.email_address)
     w.field_opt("disposition", req.disposition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AUTO_FORWARDING_USERS_SETTINGS, to, move call, move about)? {
@@ -4101,7 +4101,7 @@ pub fn update_imap_users_settings(req: UpdateImapUsersSettingsRequest) -> ImapSe
     w.field_opt("enabled", req.enabled)
     w.field_opt("expungeBehavior", req.expunge_behavior)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_IMAP_USERS_SETTINGS, to, move call, move about)? {
@@ -4208,7 +4208,7 @@ pub fn update_pop_users_settings(req: UpdatePopUsersSettingsRequest) -> PopSetti
     w.field_opt("accessWindow", req.access_window)
     w.field_opt("disposition", req.disposition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POP_USERS_SETTINGS, to, move call, move about)? {
@@ -4390,7 +4390,7 @@ pub fn update_users_labels(req: UpdateUsersLabelsRequest) -> Label
     w.field_opt("messagesUnread", req.messages_unread)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USERS_LABELS, to, move call, move about)? {
@@ -4452,7 +4452,7 @@ pub fn update_users_settings_send_as(req: UpdateUsersSettingsSendAsRequest) -> S
     w.field_opt("displayName", req.display_name)
     w.field_opt("isDefault", req.is_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USERS_SETTINGS_SEND_AS, to, move call, move about)? {
@@ -4615,7 +4615,7 @@ pub fn watch_users(req: WatchUsersRequest) -> WatchResponse
     w.field_opt("topicName", req.topic_name)
     w.field_opt("labelFilterAction", req.label_filter_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WATCH_USERS, to, move call, move about)? {

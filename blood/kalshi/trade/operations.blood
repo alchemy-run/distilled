@@ -81,7 +81,7 @@ pub fn accept_rfq_quote(req: AcceptRFQQuoteRequest) -> ()
     w.begin_object()
     w.field("accepted_side", req.accepted_side)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCEPT_RFQ_QUOTE, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn amend_order_v2(req: AmendOrderV2Request) -> AmendOrderV2Response
     w.field_opt("expiration_time", req.expiration_time)
     w.field_opt("exchange_index", req.exchange_index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AMEND_ORDER_V2, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn batch_create_orders_v2(req: BatchCreateOrdersV2Request) -> BatchCreateOrd
     w.begin_object()
     w.field("orders", req.orders)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_ORDERS_V2, to, move call, move about)? {
@@ -455,7 +455,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> CreateApiKeyResponse
     w.field_opt("subaccount", req.subaccount)
     w.field_opt("fcm_subtrader_id", req.fcm_subtrader_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_API_KEY, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn create_concert_cancellation_market(req: CreateConcertCancellationMarketRe
     w.field_str("scheduled_date", req.scheduled_date)
     w.field("cover", req.cover)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONCERT_CANCELLATION_MARKET, to, move call, move about)? {
@@ -641,7 +641,7 @@ pub fn create_market_in_multivariate_event_collection(req: CreateMarketInMultiva
     w.field("selected_markets", req.selected_markets)
     w.field_opt("with_market_payload", req.with_market_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MARKET_IN_MULTIVARIATE_EVENT_COLLECTION, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn create_order_v2(req: CreateOrderV2Request) -> CreateOrderV2Response
     w.field_opt("order_group_id", req.order_group_id)
     w.field_opt("exchange_index", req.exchange_index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORDER_V2, to, move call, move about)? {
@@ -910,7 +910,7 @@ pub fn create_weather_point_market(req: CreateWeatherPointMarketRequest) -> Crea
     w.field("end_hour", req.end_hour)
     w.field_str("timezone", req.timezone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEATHER_POINT_MARKET, to, move call, move about)? {
@@ -1146,7 +1146,7 @@ pub fn generate_api_key(req: GenerateApiKeyRequest) -> GenerateApiKeyResponse
     w.field_opt("subaccount", req.subaccount)
     w.field_opt("fcm_subtrader_id", req.fcm_subtrader_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_API_KEY, to, move call, move about)? {
@@ -5453,7 +5453,7 @@ pub fn propose_block_trade(req: ProposeBlockTradeRequest) -> ProposeBlockTradeRe
     w.field("maker_side", req.maker_side)
     w.field_str("expiration_ts", req.expiration_ts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROPOSE_BLOCK_TRADE, to, move call, move about)? {
@@ -5583,7 +5583,7 @@ pub fn set_target_balance_allocation(req: SetTargetBalanceAllocationRequest) -> 
     w.field("allocations", req.allocations)
     w.field_opt("resting_margin_reservation", req.resting_margin_reservation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_TARGET_BALANCE_ALLOCATION, to, move call, move about)? {
@@ -5632,7 +5632,7 @@ pub fn transfer_intra_exchange_instance(req: TransferIntraExchangeInstanceReques
     w.field_opt("source_subaccount", req.source_subaccount)
     w.field_opt("destination_subaccount", req.destination_subaccount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_INTRA_EXCHANGE_INSTANCE, to, move call, move about)? {

@@ -34,7 +34,7 @@ pub fn map_await(req: MapAwaitRequest) -> MapAwaitResponse
     w.field_opt("requestedAt", req.requested_at)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, MapAwaitResponse>(MAP_AWAIT, to, target, data, 390, 391, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -62,7 +62,7 @@ pub fn map_check_inputs(req: MapCheckInputsRequest) -> MapCheckInputsResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("attemptTokens", req.attempt_tokens)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, MapCheckInputsResponse>(MAP_CHECK_INPUTS, to, target, data, 392, 393, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -93,7 +93,7 @@ pub fn map_start_or_continue(req: MapStartOrContinueRequest) -> MapStartOrContin
     w.field_opt("items", req.items)
     w.field_opt("proxied", req.proxied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, MapStartOrContinueResponse>(MAP_START_OR_CONTINUE, to, target, data, 395, 396, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

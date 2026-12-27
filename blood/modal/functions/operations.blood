@@ -70,7 +70,7 @@ pub fn create_function(req: CreateFunctionRequest) -> CreateFunctionResponse
     w.field_opt("existingFunctionId", req.existing_function_id)
     w.field_opt("functionData", req.function_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateFunctionResponse>(CREATE_FUNCTION, to, target, data, 293, 294, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,7 +164,7 @@ pub fn function_bind_params(req: FunctionBindParamsRequest) -> FunctionBindParam
     w.field_opt("environmentName", req.environment_name)
     w.field_opt("authSecret", req.auth_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionBindParamsResponse>(FUNCTION_BIND_PARAMS, to, target, data, 271, 272, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,7 +348,7 @@ pub fn function_call_put_data_out(req: FunctionCallPutDataOutRequest) -> ()
     w.field_opt("attemptToken", req.attempt_token)
     w.field_opt("dataChunks", req.data_chunks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(FUNCTION_CALL_PUT_DATA_OUT, to, target, data, 292, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -674,7 +674,7 @@ pub fn function_list_variants(req: FunctionListVariantsRequest) -> FunctionListV
     w.field_opt("cursor", req.cursor)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionListVariantsResponse>(FUNCTION_LIST_VARIANTS, to, target, data, 326, 327, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -709,7 +709,7 @@ pub fn function_map(req: FunctionMapRequest) -> FunctionMapResponse
     w.field_opt("functionCallInvocationType", req.function_call_invocation_type)
     w.field_opt("fromSpawnMap", req.from_spawn_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionMapResponse>(FUNCTION_MAP, to, target, data, 329, 330, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,7 +749,7 @@ pub fn function_precreate(req: FunctionPrecreateRequest) -> FunctionPrecreateRes
     w.field_opt("supportedInputFormats", req.supported_input_formats)
     w.field_opt("supportedOutputFormats", req.supported_output_formats)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionPrecreateResponse>(FUNCTION_PRECREATE, to, target, data, 334, 335, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,7 +780,7 @@ pub fn function_put_inputs(req: FunctionPutInputsRequest) -> FunctionPutInputsRe
     w.field_opt("functionCallId", req.function_call_id)
     w.field_opt("inputs", req.inputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionPutInputsResponse>(FUNCTION_PUT_INPUTS, to, target, data, 337, 338, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -808,7 +808,7 @@ pub fn function_put_outputs(req: FunctionPutOutputsRequest) -> ()
     w.field_opt("outputs", req.outputs)
     w.field_opt("requestedAt", req.requested_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(FUNCTION_PUT_OUTPUTS, to, target, data, 341, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -835,7 +835,7 @@ pub fn function_retry_inputs(req: FunctionRetryInputsRequest) -> FunctionRetryIn
     w.field_opt("functionCallJwt", req.function_call_jwt)
     w.field_opt("inputs", req.inputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionRetryInputsResponse>(FUNCTION_RETRY_INPUTS, to, target, data, 343, 344, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -887,7 +887,7 @@ pub fn function_update_scheduling_params(req: FunctionUpdateSchedulingParamsRequ
     w.field_opt("warmPoolSizeOverride", req.warm_pool_size_override)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, FunctionUpdateSchedulingParamsResponse>(FUNCTION_UPDATE_SCHEDULING_PARAMS, to, target, data, 348, 349, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,7 +1020,7 @@ pub fn get_function_outputs(req: GetFunctionOutputsRequest) -> GetFunctionOutput
     w.field_opt("startIdx", req.start_idx)
     w.field_opt("endIdx", req.end_idx)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, GetFunctionOutputsResponse>(GET_FUNCTION_OUTPUTS, to, target, data, 314, 315, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,7 +1055,7 @@ pub fn invoke_function_async(req: InvokeFunctionAsyncRequest) -> InvokeFunctionA
     w.field_opt("parentInputId", req.parent_input_id)
     w.field_opt("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, InvokeFunctionAsyncResponse>(INVOKE_FUNCTION_ASYNC, to, target, data, 269, 270, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

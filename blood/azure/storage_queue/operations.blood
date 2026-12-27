@@ -410,11 +410,12 @@ priv const GET_QUEUE_PROPERTIES: Vec<distilled.Spec> = [.{
 
 priv fn get_queue_properties_read(got: distilled.Got) -> GetQueuePropertiesResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetQueuePropertiesResponse {}
+    let lengths = distilled.header_lengths(got.response)
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-ms-meta-"))
-    value.x_ms_approximate_messages_count = distilled.header_int(got.response.header("x-ms-approximate-messages-count"))
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    value.x_ms_approximate_messages_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-ms-approximate-messages-count"))
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -636,10 +637,11 @@ priv const GET_SERVICE_USER_DELEGATION_KEY: Vec<distilled.Spec> = [.{
 
 priv fn get_service_user_delegation_key_read(got: distilled.Got) -> GetServiceUserDelegationKeyResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = distilled.Got.of(azure.from_xml(got.response, "GetServiceUserDelegationKeyResponse", XML)).read<GetServiceUserDelegationKeyResponse>()?
-    value.x_ms_client_request_id = got.response.header("x-ms-client-request-id")
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_client_request_id = distilled.header_in(got.response, lengths, "x-ms-client-request-id")
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
     value
 }
 
@@ -1311,11 +1313,12 @@ priv const UPDATE_MESSAGE_ID: Vec<distilled.Spec> = [.{
 
 priv fn update_message_id_read(got: distilled.Got) -> UpdateMessageIdResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = UpdateMessageIdResponse {}
-    value.x_ms_request_id = got.response.header("x-ms-request-id")
-    value.x_ms_version = got.response.header("x-ms-version")
-    value.date = got.response.header("Date")
-    value.x_ms_popreceipt = got.response.header("x-ms-popreceipt")
-    value.x_ms_time_next_visible = got.response.header("x-ms-time-next-visible")
+    let lengths = distilled.header_lengths(got.response)
+    value.x_ms_request_id = distilled.header_in(got.response, lengths, "x-ms-request-id")
+    value.x_ms_version = distilled.header_in(got.response, lengths, "x-ms-version")
+    value.date = distilled.header_in(got.response, lengths, "Date")
+    value.x_ms_popreceipt = distilled.header_in(got.response, lengths, "x-ms-popreceipt")
+    value.x_ms_time_next_visible = distilled.header_in(got.response, lengths, "x-ms-time-next-visible")
     value
 }
 

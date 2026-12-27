@@ -41,7 +41,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     w.field_opt("disabledStatickeyAuth", req.disabled_statickey_auth)
     w.field_opt("lifecycleRules", req.lifecycle_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUCKET, to, move call, move about)? {
@@ -78,7 +78,7 @@ pub fn create_inventory_configuration(req: CreateInventoryConfigurationRequest) 
     w.begin_object()
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVENTORY_CONFIGURATION, to, move call, move about)? {
@@ -601,7 +601,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -651,7 +651,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> UpdateBucketResponse
     w.field_opt("allowedPrivateEndpoints", req.allowed_private_endpoints)
     w.field_opt("disabledStatickeyAuth", req.disabled_statickey_auth)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUCKET, to, move call, move about)? {

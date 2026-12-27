@@ -48,7 +48,7 @@ pub fn batch_update_spaces_members(req: BatchUpdateSpacesMembersRequest) -> Batc
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_SPACES_MEMBERS, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn create_spaces(req: CreateSpacesRequest) -> Space
     w.field_opt("meetingCode", req.meeting_code)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACES, to, move call, move about)? {
@@ -160,7 +160,7 @@ pub fn create_spaces_members(req: CreateSpacesMembersRequest) -> Member
     w.field_opt("email", req.email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACES_MEMBERS, to, move call, move about)? {
@@ -1211,7 +1211,7 @@ pub fn patch_spaces(req: PatchSpacesRequest) -> Space
     w.field_opt("meetingCode", req.meeting_code)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SPACES, to, move call, move about)? {
@@ -1266,7 +1266,7 @@ pub fn patch_spaces_members(req: PatchSpacesMembersRequest) -> Member
     w.field_opt("email", req.email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SPACES_MEMBERS, to, move call, move about)? {

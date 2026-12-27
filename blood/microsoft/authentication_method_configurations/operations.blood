@@ -33,7 +33,7 @@ pub fn create_authentication_method_configuration(req: CreateAuthenticationMetho
     w.field_opt("excludeTargets", req.exclude_targets)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_METHOD_CONFIGURATION, to, move call, move about)? {
@@ -263,7 +263,7 @@ pub fn update_authentication_method_configuration(req: UpdateAuthenticationMetho
     w.field_opt("excludeTargets", req.exclude_targets)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_METHOD_CONFIGURATION, to, move call, move about)? {

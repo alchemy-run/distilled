@@ -48,7 +48,7 @@ pub fn create_automation_step(req: CreateAutomationStepRequest) -> AutomationSte
     w.field_patch("previous_step_id", req.previous_step_id)
     w.field_patch("source_code", req.source_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -315,7 +315,7 @@ pub fn update_automation_step(req: UpdateAutomationStepRequest) -> AutomationSte
     w.field_opt("config", req.config)
     w.field_patch("source_code", req.source_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTOMATION_STEP, to, move call, move about)? {

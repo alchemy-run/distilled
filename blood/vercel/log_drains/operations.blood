@@ -53,7 +53,7 @@ pub fn create_log_drain(req: CreateLogDrainRequest) -> CreateLogDrainResponse
     w.field_opt("headers", req.headers)
     w.field_opt("environments", req.environments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOG_DRAIN, to, move call, move about)? {

@@ -40,7 +40,7 @@ pub fn create_auth_token(req: CreateAuthTokenRequest) -> AuthTokenCreateResponse
     w.field_patch("subject", req.subject)
     w.field("grants", req.grants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTH_TOKEN, to, move call, move about)? {

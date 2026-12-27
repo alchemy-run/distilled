@@ -1421,7 +1421,7 @@ pub fn set_acl(req: SetAclRequest) -> SetAclResponse
     w.field("is_ipv6", req.is_ipv6)
     w.field("default_policy", req.default_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ACL, to, move call, move about)? {

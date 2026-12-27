@@ -43,7 +43,7 @@ pub fn create_hostname(req: CreateHostnameRequest) -> CreateHostnameResponse
     w.field_str("name", req.name)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTNAME, to, move call, move about)? {
@@ -87,7 +87,7 @@ pub fn create_hostname_ipfs_universal_path_content_list_entry(req: CreateHostnam
     w.field_opt("description", req.description)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTNAME_IPFS_UNIVERSAL_PATH_CONTENT_LIST_ENTRY, to, move call, move about)? {
@@ -438,7 +438,7 @@ pub fn update_hostname_ipfs_universal_path_content_list(req: UpdateHostnameIpfsU
     w.field("action", req.action)
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HOSTNAME_IPFS_UNIVERSAL_PATH_CONTENT_LIST, to, move call, move about)? {
@@ -484,7 +484,7 @@ pub fn update_hostname_ipfs_universal_path_content_list_entry(req: UpdateHostnam
     w.field_opt("description", req.description)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HOSTNAME_IPFS_UNIVERSAL_PATH_CONTENT_LIST_ENTRY, to, move call, move about)? {

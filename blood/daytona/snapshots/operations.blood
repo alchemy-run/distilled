@@ -85,7 +85,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> SnapshotDto
     w.field_opt("regionId", req.region_id)
     w.field_opt("sandboxClass", req.sandbox_class)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_daytona_organization_id is .Some(v) {

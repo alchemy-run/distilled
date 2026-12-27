@@ -114,7 +114,7 @@ pub fn create_dashboards_reorder_tile(req: CreateDashboardsReorderTileRequest) -
     w.field_opt("tile_order", req.tile_order)
     w.field_opt("layout", req.layout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARDS_REORDER_TILE, to, move call, move about)? {
@@ -165,7 +165,7 @@ pub fn create_dashboards_sharing_password(req: CreateDashboardsSharingPasswordRe
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARDS_SHARING_PASSWORD, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn dashboards_create_text_tile_create(req: DashboardsCreateTextTileCreateReq
     w.field_opt("layouts", req.layouts)
     w.field_patch("color", req.color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DASHBOARDS_CREATE_TEXT_TILE_CREATE, to, move call, move about)? {
@@ -606,7 +606,7 @@ pub fn dashboards_sharing_refresh_create(req: DashboardsSharingRefreshCreateRequ
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DASHBOARDS_SHARING_REFRESH_CREATE, to, move call, move about)? {

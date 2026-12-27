@@ -48,7 +48,7 @@ pub fn bulk_apply_records(req: BulkApplyRecordsRequest) -> BulkApplyRecordsRespo
     w.field_opt("posts", req.posts)
     w.field_opt("puts", req.puts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_APPLY_RECORDS, to, move call, move about)? {
@@ -107,7 +107,7 @@ pub fn create_record(req: CreateRecordRequest) -> Option<DnsRecordResponse>
     w.field_opt("priority", req.priority)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RECORD, to, move call, move about)? {
@@ -228,7 +228,7 @@ pub fn create_zone_transfer_incoming(req: CreateZoneTransferIncomingRequest) -> 
     w.field_str("name", req.name)
     w.field("peers", req.peers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ZONE_TRANSFER_INCOMING, to, move call, move about)? {
@@ -708,7 +708,7 @@ pub fn edit_dnssec(req: EditDnssecRequest) -> EditDnssecResponse
     w.field_opt("dnssec_use_nsec3", req.dnssec_use_nsec3)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_DNSSEC, to, move call, move about)? {
@@ -763,7 +763,7 @@ pub fn edit_record(req: EditRecordRequest) -> Option<DnsRecordResponse>
     w.field_opt("priority", req.priority)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_RECORD, to, move call, move about)? {
@@ -802,7 +802,7 @@ pub fn edit_settings_for_account(req: EditSettingsForAccountRequest) -> EditSett
     w.field_opt("enforce_dns_only", req.enforce_dns_only)
     w.field_opt("zone_defaults", req.zone_defaults)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SETTINGS_FOR_ACCOUNT, to, move call, move about)? {
@@ -850,7 +850,7 @@ pub fn edit_settings_for_zone(req: EditSettingsForZoneRequest) -> EditSettingsFo
     w.field_opt("zone_mode", req.zone_mode)
     w.field_opt("nameservers", req.nameservers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SETTINGS_FOR_ZONE, to, move call, move about)? {
@@ -2185,7 +2185,7 @@ pub fn scan_record_review(req: ScanRecordReviewRequest) -> ScanRecordReviewRespo
     w.field_opt("accepts", req.accepts)
     w.field_opt("rejects", req.rejects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCAN_RECORD_REVIEW, to, move call, move about)? {
@@ -2269,7 +2269,7 @@ pub fn update_record(req: UpdateRecordRequest) -> Option<DnsRecordResponse>
     w.field_opt("priority", req.priority)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RECORD, to, move call, move about)? {
@@ -2353,7 +2353,7 @@ pub fn update_zone_transfer_incoming(req: UpdateZoneTransferIncomingRequest) -> 
     w.field_str("name", req.name)
     w.field("peers", req.peers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ZONE_TRANSFER_INCOMING, to, move call, move about)? {
@@ -2443,7 +2443,7 @@ pub fn update_zone_transfer_peer(req: UpdateZoneTransferPeerRequest) -> UpdateZo
     w.field_opt("port", req.port)
     w.field_opt("tsig_id", req.tsig_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ZONE_TRANSFER_PEER, to, move call, move about)? {

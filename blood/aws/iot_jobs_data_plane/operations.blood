@@ -274,7 +274,7 @@ pub fn update_job_execution(req: UpdateJobExecutionRequest) -> UpdateJobExecutio
     w.field_opt("includeJobDocument", req.include_job_document)
     w.field_opt("executionNumber", req.execution_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_JOB_EXECUTION, to, move call, move about)? {

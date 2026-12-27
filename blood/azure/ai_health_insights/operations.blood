@@ -50,7 +50,7 @@ pub fn create_radiology_insight_job(req: CreateRadiologyInsightJobRequest) -> Ra
     w.begin_object()
     w.field_opt("jobData", req.job_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_RADIOLOGY_INSIGHT_JOB, to, move call, move about)? {

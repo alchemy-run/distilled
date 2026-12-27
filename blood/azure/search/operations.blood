@@ -40,7 +40,7 @@ pub fn check_service_name_availability(req: CheckServiceNameAvailabilityRequest)
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_SERVICE_NAME_AVAILABILITY, to, move call, move about)? {
@@ -1241,7 +1241,7 @@ pub fn shared_private_link_resources_create_or_update(req: SharedPrivateLinkReso
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SHARED_PRIVATE_LINK_RESOURCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1282,7 +1282,7 @@ pub fn update_private_endpoint_connection(req: UpdatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {

@@ -456,7 +456,7 @@ pub fn add_org_user_role(req: AddOrgUserRoleRequest) -> OrgUserResponse
     w.begin_object()
     w.field("orgRole", req.org_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-02-19+json" }
     match move distilled.call(ADD_ORG_USER_ROLE, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn authorize_group_cloud_provider_access_role(req: AuthorizeGroupCloudProvid
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("iamAssumedRoleArn", req.iam_assumed_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(AUTHORIZE_GROUP_CLOUD_PROVIDER_ACCESS_ROLE, to, move call, move about)? {
@@ -684,7 +684,7 @@ pub fn create_federation_setting_identity_provider(req: CreateFederationSettingI
     w.field_opt("clientId", req.client_id)
     w.field_opt("requestedScopes", req.requested_scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-11-15+json" }
     match move distilled.call(CREATE_FEDERATION_SETTING_IDENTITY_PROVIDER, to, move call, move about)? {
@@ -743,7 +743,7 @@ pub fn create_group(req: CreateGroupRequest) -> Group
     w.field_opt("tags", req.tags)
     w.field_opt("withDefaultAlertsSettings", req.with_default_alerts_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -864,7 +864,7 @@ pub fn create_group_ai_model_api_key(req: CreateGroupAiModelApiKeyRequest) -> Ai
     w.field("geography", req.geography)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_GROUP_AI_MODEL_API_KEY, to, move call, move about)? {
@@ -1084,7 +1084,7 @@ pub fn create_group_backup_private_endpoint(req: CreateGroupBackupPrivateEndpoin
     w.field_opt("vpcRegionName", req.vpc_region_name)
     w.field_opt("regionName", req.region_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2024-11-13+json" }
     match move distilled.call(CREATE_GROUP_BACKUP_PRIVATE_ENDPOINT, to, move call, move about)? {
@@ -1144,7 +1144,7 @@ pub fn create_group_cloud_provider_access(req: CreateGroupCloudProviderAccessReq
     w.field_opt("servicePrincipalId", req.service_principal_id)
     w.field_opt("tenantId", req.tenant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_CLOUD_PROVIDER_ACCESS, to, move call, move about)? {
@@ -1229,7 +1229,7 @@ pub fn create_group_cluster(req: CreateGroupClusterRequest) -> ClusterDescriptio
     w.field_opt("useAwsTimeBasedSnapshotCopyForFastInitialSync", req.use_aws_time_based_snapshot_copy_for_fast_initial_sync)
     w.field_opt("versionReleaseSystem", req.version_release_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2024-10-23+json" }
     match move distilled.call(CREATE_GROUP_CLUSTER, to, move call, move about)? {
@@ -1352,7 +1352,7 @@ pub fn create_group_cluster_backup_restore_job(req: CreateGroupClusterBackupRest
     w.field_opt("targetClusterName", req.target_cluster_name)
     w.field_opt("targetGroupId", req.target_group_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_CLUSTER_BACKUP_RESTORE_JOB, to, move call, move about)? {
@@ -1421,7 +1421,7 @@ pub fn create_group_cluster_collection_restore_job(req: CreateGroupClusterCollec
     w.field_str("targetGroupId", req.target_group_id)
     w.field("writeStrategy", req.write_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_GROUP_CLUSTER_COLLECTION_RESTORE_JOB, to, move call, move about)? {
@@ -1669,7 +1669,7 @@ pub fn create_group_cluster_online_archive(req: CreateGroupClusterOnlineArchiveR
     w.field_opt("paused", req.paused)
     w.field_opt("schedule", req.schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_CLUSTER_ONLINE_ARCHIVE, to, move call, move about)? {
@@ -1845,7 +1845,7 @@ pub fn create_group_cluster_search_deployment(req: CreateGroupClusterSearchDeplo
     w.field_patch("defaultNodeCount", req.default_node_count)
     w.field("specs", req.specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2026-12-09+json" }
     match move distilled.call(CREATE_GROUP_CLUSTER_SEARCH_DEPLOYMENT, to, move call, move about)? {
@@ -2029,7 +2029,7 @@ pub fn create_group_container(req: CreateGroupContainerRequest) -> CloudProvider
     w.field_opt("regionName", req.region_name)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_CONTAINER, to, move call, move about)? {
@@ -2085,7 +2085,7 @@ pub fn create_group_custom_db_role_role(req: CreateGroupCustomDbRoleRoleRequest)
     w.field_opt("inheritedRoles", req.inherited_roles)
     w.field_str("roleName", req.role_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_CUSTOM_DB_ROLE_ROLE, to, move call, move about)? {
@@ -2152,7 +2152,7 @@ pub fn create_group_database_user(req: CreateGroupDatabaseUserRequest) -> CloudD
     w.field_str("username", req.username)
     w.field_opt("x509Type", req.x509_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_DATABASE_USER, to, move call, move about)? {
@@ -2273,7 +2273,7 @@ pub fn create_group_data_federation(req: CreateGroupDataFederationRequest) -> Da
     w.field_opt("name", req.name)
     w.field_opt("storage", req.storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_DATA_FEDERATION, to, move call, move about)? {
@@ -2329,7 +2329,7 @@ pub fn create_group_encryption_at_rest_private_endpoint(req: CreateGroupEncrypti
     w.begin_object()
     w.field_opt("regionName", req.region_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_ENCRYPTION_AT_REST_PRIVATE_ENDPOINT, to, move call, move about)? {
@@ -2386,7 +2386,7 @@ pub fn create_group_flex_cluster(req: CreateGroupFlexClusterRequest) -> FlexClus
     w.field_opt("tags", req.tags)
     w.field_opt("terminationProtectionEnabled", req.termination_protection_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2024-11-13+json" }
     match move distilled.call(CREATE_GROUP_FLEX_CLUSTER, to, move call, move about)? {
@@ -2540,7 +2540,7 @@ pub fn create_group_integration(req: CreateGroupIntegrationRequest) -> Paginated
     w.field_opt("username", req.username)
     w.field_opt("microsoftTeamsWebhookUrl", req.microsoft_teams_webhook_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_INTEGRATION, to, move call, move about)? {
@@ -2672,7 +2672,7 @@ pub fn create_group_log_integration(req: CreateGroupLogIntegrationRequest) -> Lo
     w.field_patch("kmsKey", req.kms_key)
     w.field_opt("useLegacyPathStructure", req.use_legacy_path_structure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_GROUP_LOG_INTEGRATION, to, move call, move about)? {
@@ -2833,7 +2833,7 @@ pub fn create_group_metric_integration(req: CreateGroupMetricIntegrationRequest)
     w.field_opt("oauth", req.oauth)
     w.field("providerType", req.provider_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_GROUP_METRIC_INTEGRATION, to, move call, move about)? {
@@ -2900,7 +2900,7 @@ pub fn create_group_peer(req: CreateGroupPeerRequest) -> BaseNetworkPeeringConne
     w.field_opt("gcpProjectId", req.gcp_project_id)
     w.field_opt("networkName", req.network_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_PEER, to, move call, move about)? {
@@ -2961,7 +2961,7 @@ pub fn create_group_private_endpoint_endpoint_service(req: CreateGroupPrivateEnd
     w.field_str("region", req.r#region)
     w.field_patch("supportedRemoteRegions", req.supported_remote_regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_PRIVATE_ENDPOINT_ENDPOINT_SERVICE, to, move call, move about)? {
@@ -3099,7 +3099,7 @@ pub fn create_group_private_network_setting_endpoint_id(req: CreateGroupPrivateN
     w.field_opt("status", req.status)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_GROUP_PRIVATE_NETWORK_SETTING_ENDPOINT_ID, to, move call, move about)? {
@@ -3355,7 +3355,7 @@ pub fn create_group_stream_connection(req: CreateGroupStreamConnectionRequest) -
     w.field_opt("databricks", req.databricks)
     w.field_opt("snowflake", req.snowflake)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-02-01+json" }
     match move distilled.call(CREATE_GROUP_STREAM_CONNECTION, to, move call, move about)? {
@@ -3424,7 +3424,7 @@ pub fn create_group_stream_connection_failover_connection(req: CreateGroupStream
     w.field_opt("clusterName", req.cluster_name)
     w.field_opt("dbRoleToExecute", req.db_role_to_execute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_GROUP_STREAM_CONNECTION_FAILOVER_CONNECTION, to, move call, move about)? {
@@ -3488,7 +3488,7 @@ pub fn create_group_stream_private_link_connection(req: CreateGroupStreamPrivate
     w.field_opt("serviceEndpointId", req.service_endpoint_id)
     w.field_opt("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-02-01+json" }
     match move distilled.call(CREATE_GROUP_STREAM_PRIVATE_LINK_CONNECTION, to, move call, move about)? {
@@ -3662,7 +3662,7 @@ pub fn create_group_stream_workspace(req: CreateGroupStreamWorkspaceRequest) -> 
     w.field_opt("sampleConnections", req.sample_connections)
     w.field_patch("streamConfig", req.stream_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-02-01+json" }
     match move distilled.call(CREATE_GROUP_STREAM_WORKSPACE, to, move call, move about)? {
@@ -3767,7 +3767,7 @@ pub fn create_org(req: CreateOrgRequest) -> CreateOrganizationResponse
     w.field_opt("serviceAccount", req.service_account)
     w.field_opt("skipDefaultAlertsSettings", req.skip_default_alerts_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_ORG, to, move call, move about)? {
@@ -3822,7 +3822,7 @@ pub fn create_org_api_key(req: CreateOrgApiKeyRequest) -> ApiKeyUserDetails
     w.field_str("desc", req.desc)
     w.field("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_ORG_API_KEY, to, move call, move about)? {
@@ -3943,7 +3943,7 @@ pub fn create_org_billing_cost_explorer_usage_process(req: CreateOrgBillingCostE
     w.field_opt("services", req.services)
     w.field_str("startDate", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(CREATE_ORG_BILLING_COST_EXPLORER_USAGE_PROCESS, to, move call, move about)? {
@@ -3994,7 +3994,7 @@ pub fn create_org_invoice_report(req: CreateOrgInvoiceReportRequest) -> InvoiceR
     w.field("reportFormat", req.report_format)
     w.field("reportType", req.report_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_ORG_INVOICE_REPORT, to, move call, move about)? {
@@ -4106,7 +4106,7 @@ pub fn create_org_log_integration(req: CreateOrgLogIntegrationRequest) -> Create
     w.field_opt("otelEndpoint", req.otel_endpoint)
     w.field_opt("otelSuppliedHeaders", req.otel_supplied_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_ORG_LOG_INTEGRATION, to, move call, move about)? {
@@ -4155,7 +4155,7 @@ pub fn create_org_mcp_config(req: CreateOrgMcpConfigRequest) -> OrgMcpConfigResp
     w.field_str("mcpConfigName", req.mcp_config_name)
     w.field("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(CREATE_ORG_MCP_CONFIG, to, move call, move about)? {
@@ -4318,7 +4318,7 @@ pub fn create_org_service_account(req: CreateOrgServiceAccountRequest) -> OrgSer
     w.field_patch("secretExpiresAfterHours", req.secret_expires_after_hours)
     w.field_opt("withoutInitialSecret", req.without_initial_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2024-08-05+json" }
     match move distilled.call(CREATE_ORG_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -4555,7 +4555,7 @@ pub fn create_org_user(req: CreateOrgUserRequest) -> OrgUserResponse
     w.field_opt("teamIds", req.team_ids)
     w.field_str("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-02-19+json" }
     match move distilled.call(CREATE_ORG_USER, to, move call, move about)? {
@@ -15095,7 +15095,7 @@ pub fn grant_group_cluster_mongo_db_employee_access(req: GrantGroupClusterMongoD
     w.field_str("expirationTime", req.expiration_time)
     w.field("grantType", req.grant_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2024-08-05+json" }
     match move distilled.call(GRANT_GROUP_CLUSTER_MONGO_DB_EMPLOYEE_ACCESS, to, move call, move about)? {
@@ -21697,7 +21697,7 @@ pub fn remove_org_user_role(req: RemoveOrgUserRoleRequest) -> OrgUserResponse
     w.begin_object()
     w.field("orgRole", req.org_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-02-19+json" }
     match move distilled.call(REMOVE_ORG_USER_ROLE, to, move call, move about)? {
@@ -22261,7 +22261,7 @@ pub fn search_org_invoice_line_items(req: SearchOrgInvoiceLineItemsRequest) -> P
     w.field_opt("sortField", req.sort_field)
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content, accept: "application/vnd.atlas.2024-08-05+json" }
     match move distilled.call(SEARCH_ORG_INVOICE_LINE_ITEMS, to, move call, move about)? {
@@ -22316,7 +22316,7 @@ pub fn set_group_data_federation_limit(req: SetGroupDataFederationLimitRequest) 
     w.field_opt("overrunPolicy", req.overrun_policy)
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(SET_GROUP_DATA_FEDERATION_LIMIT, to, move call, move about)? {
@@ -22431,7 +22431,7 @@ pub fn start_group_cluster_outage_simulation(req: StartGroupClusterOutageSimulat
     w.begin_object()
     w.field_opt("outageFilters", req.outage_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(START_GROUP_CLUSTER_OUTAGE_SIMULATION, to, move call, move about)? {
@@ -22541,7 +22541,7 @@ pub fn start_group_stream_processor_with(req: StartGroupStreamProcessorWithReque
     w.field_opt("startAtOperationTime", req.start_at_operation_time)
     w.field_opt("tier", req.tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(START_GROUP_STREAM_PROCESSOR_WITH, to, move call, move about)? {
@@ -22727,7 +22727,7 @@ pub fn tenant_group_flex_cluster_upgrade(req: TenantGroupFlexClusterUpgradeReque
     w.field_opt("useAwsTimeBasedSnapshotCopyForFastInitialSync", req.use_aws_time_based_snapshot_copy_for_fast_initial_sync)
     w.field_opt("versionReleaseSystem", req.version_release_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2024-11-13+json" }
     match move distilled.call(TENANT_GROUP_FLEX_CLUSTER_UPGRADE, to, move call, move about)? {
@@ -23114,7 +23114,7 @@ pub fn update_federation_setting_connected_org_config(req: UpdateFederationSetti
     w.field_opt("roleMappings", req.role_mappings)
     w.field_opt("userConflicts", req.user_conflicts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_FEDERATION_SETTING_CONNECTED_ORG_CONFIG, to, move call, move about)? {
@@ -23244,7 +23244,7 @@ pub fn update_federation_setting_identity_provider(req: UpdateFederationSettingI
     w.field_opt("requestedScopes", req.requested_scopes)
     w.field_opt("userClaim", req.user_claim)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-11-15+json" }
     match move distilled.call(UPDATE_FEDERATION_SETTING_IDENTITY_PROVIDER, to, move call, move about)? {
@@ -23653,7 +23653,7 @@ pub fn update_group_backup_compliance_policy(req: UpdateGroupBackupCompliancePol
     w.field_opt("restoreWindowDays", req.restore_window_days)
     w.field_opt("scheduledPolicyItems", req.scheduled_policy_items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "application/vnd.atlas.2023-10-01+json" }
     match move distilled.call(UPDATE_GROUP_BACKUP_COMPLIANCE_POLICY, to, move call, move about)? {
@@ -23797,7 +23797,7 @@ pub fn update_group_cluster(req: UpdateGroupClusterRequest) -> ClusterDescriptio
     w.field_opt("useAwsTimeBasedSnapshotCopyForFastInitialSync", req.use_aws_time_based_snapshot_copy_for_fast_initial_sync)
     w.field_opt("versionReleaseSystem", req.version_release_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2024-10-23+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER, to, move call, move about)? {
@@ -23928,7 +23928,7 @@ pub fn update_group_cluster_backup_schedule(req: UpdateGroupClusterBackupSchedul
     w.field_opt("updateSnapshots", req.update_snapshots)
     w.field_opt("useOrgAndGroupNamesInExportPrefix", req.use_org_and_group_names_in_export_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2024-08-05+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER_BACKUP_SCHEDULE, to, move call, move about)? {
@@ -23986,7 +23986,7 @@ pub fn update_group_cluster_backup_snapshot(req: UpdateGroupClusterBackupSnapsho
     w.field("retentionUnit", req.retention_unit)
     w.field("retentionValue", req.retention_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER_BACKUP_SNAPSHOT, to, move call, move about)? {
@@ -24098,7 +24098,7 @@ pub fn update_group_cluster_online_archive(req: UpdateGroupClusterOnlineArchiveR
     w.field_opt("paused", req.paused)
     w.field_opt("schedule", req.schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER_ONLINE_ARCHIVE, to, move call, move about)? {
@@ -24173,7 +24173,7 @@ pub fn update_group_cluster_process_args(req: UpdateGroupClusterProcessArgsReque
     w.field_opt("tlsCipherConfigMode", req.tls_cipher_config_mode)
     w.field_opt("transactionLifetimeLimitSeconds", req.transaction_lifetime_limit_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2024-08-05+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER_PROCESS_ARGS, to, move call, move about)? {
@@ -24232,7 +24232,7 @@ pub fn update_group_cluster_query_shape(req: UpdateGroupClusterQueryShapeRequest
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER_QUERY_SHAPE, to, move call, move about)? {
@@ -24290,7 +24290,7 @@ pub fn update_group_cluster_search_deployment(req: UpdateGroupClusterSearchDeplo
     w.field_patch("defaultNodeCount", req.default_node_count)
     w.field("specs", req.specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2026-12-09+json" }
     match move distilled.call(UPDATE_GROUP_CLUSTER_SEARCH_DEPLOYMENT, to, move call, move about)? {
@@ -24472,7 +24472,7 @@ pub fn update_group_container(req: UpdateGroupContainerRequest) -> CloudProvider
     w.field_opt("regionName", req.region_name)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_CONTAINER, to, move call, move about)? {
@@ -24528,7 +24528,7 @@ pub fn update_group_custom_db_role_role(req: UpdateGroupCustomDbRoleRoleRequest)
     w.field_opt("actions", req.actions)
     w.field_opt("inheritedRoles", req.inherited_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_CUSTOM_DB_ROLE_ROLE, to, move call, move about)? {
@@ -24595,7 +24595,7 @@ pub fn update_group_database_user(req: UpdateGroupDatabaseUserRequest) -> CloudD
     w.field_opt("scopes", req.scopes)
     w.field_opt("x509Type", req.x509_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_DATABASE_USER, to, move call, move about)? {
@@ -24654,7 +24654,7 @@ pub fn update_group_data_federation(req: UpdateGroupDataFederationRequest) -> Da
     w.field_opt("name", req.name)
     w.field_opt("storage", req.storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_DATA_FEDERATION, to, move call, move about)? {
@@ -24722,7 +24722,7 @@ pub fn update_group_encryption_at_rest(req: UpdateGroupEncryptionAtRestRequest) 
     w.field_opt("enabledForSearchNodes", req.enabled_for_search_nodes)
     w.field_opt("googleCloudKms", req.google_cloud_kms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_ENCRYPTION_AT_REST, to, move call, move about)? {
@@ -24780,7 +24780,7 @@ pub fn update_group_flex_cluster(req: UpdateGroupFlexClusterRequest) -> FlexClus
     w.field_opt("tags", req.tags)
     w.field_opt("terminationProtectionEnabled", req.termination_protection_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2024-11-13+json" }
     match move distilled.call(UPDATE_GROUP_FLEX_CLUSTER, to, move call, move about)? {
@@ -24874,7 +24874,7 @@ pub fn update_group_integration(req: UpdateGroupIntegrationRequest) -> Paginated
     w.field_opt("username", req.username)
     w.field_opt("microsoftTeamsWebhookUrl", req.microsoft_teams_webhook_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_INTEGRATION, to, move call, move about)? {
@@ -24944,7 +24944,7 @@ pub fn update_group_log_integration(req: UpdateGroupLogIntegrationRequest) -> Lo
     w.field_patch("kmsKey", req.kms_key)
     w.field_opt("useLegacyPathStructure", req.use_legacy_path_structure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_GROUP_LOG_INTEGRATION, to, move call, move about)? {
@@ -25122,7 +25122,7 @@ pub fn update_group_metric_integration(req: UpdateGroupMetricIntegrationRequest)
     w.field_opt("oauth", req.oauth)
     w.field("providerType", req.provider_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_GROUP_METRIC_INTEGRATION, to, move call, move about)? {
@@ -25188,7 +25188,7 @@ pub fn update_group_peer(req: UpdateGroupPeerRequest) -> BaseNetworkPeeringConne
     w.field_opt("gcpProjectId", req.gcp_project_id)
     w.field_opt("networkName", req.network_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_PEER, to, move call, move about)? {
@@ -25245,7 +25245,7 @@ pub fn update_group_private_endpoint_endpoint_service(req: UpdateGroupPrivateEnd
     w.field("cloudProvider", req.cloud_provider)
     w.field_patch("supportedRemoteRegions", req.supported_remote_regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_GROUP_PRIVATE_ENDPOINT_ENDPOINT_SERVICE, to, move call, move about)? {
@@ -25448,7 +25448,7 @@ pub fn update_group_stream_connection(req: UpdateGroupStreamConnectionRequest) -
     w.field_opt("databricks", req.databricks)
     w.field_opt("snowflake", req.snowflake)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-02-01+json" }
     match move distilled.call(UPDATE_GROUP_STREAM_CONNECTION, to, move call, move about)? {
@@ -25516,7 +25516,7 @@ pub fn update_group_stream_connection_failover_connection(req: UpdateGroupStream
     w.field_opt("clusterName", req.cluster_name)
     w.field_opt("dbRoleToExecute", req.db_role_to_execute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_GROUP_STREAM_CONNECTION_FAILOVER_CONNECTION, to, move call, move about)? {
@@ -25687,7 +25687,7 @@ pub fn update_group_stream_workspace(req: UpdateGroupStreamWorkspaceRequest) -> 
     w.field_opt("region", req.r#region)
     w.field_patch("streamConfig", req.stream_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-02-01+json" }
     match move distilled.call(UPDATE_GROUP_STREAM_WORKSPACE, to, move call, move about)? {
@@ -25905,7 +25905,7 @@ pub fn update_org_api_key(req: UpdateOrgApiKeyRequest) -> ApiKeyUserDetails
     w.field_opt("desc", req.desc)
     w.field_opt("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPDATE_ORG_API_KEY, to, move call, move about)? {
@@ -25962,7 +25962,7 @@ pub fn update_org_delegation_settings(req: UpdateOrgDelegationSettingsRequest) -
     w.field_patch("idleRefreshTokenLifetime", req.idle_refresh_token_lifetime)
     w.field_patch("maximumRefreshTokenLifetime", req.maximum_refresh_token_lifetime)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_ORG_DELEGATION_SETTINGS, to, move call, move about)? {
@@ -26022,7 +26022,7 @@ pub fn update_org_log_integration(req: UpdateOrgLogIntegrationRequest) -> Update
     w.field_opt("otelEndpoint", req.otel_endpoint)
     w.field_opt("otelSuppliedHeaders", req.otel_supplied_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_ORG_LOG_INTEGRATION, to, move call, move about)? {
@@ -26076,7 +26076,7 @@ pub fn update_org_maintenance_settings(req: UpdateOrgMaintenanceSettingsRequest)
     w.begin_object()
     w.field_opt("waveAssignmentMode", req.wave_assignment_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_ORG_MAINTENANCE_SETTINGS, to, move call, move about)? {
@@ -26130,7 +26130,7 @@ pub fn update_org_mcp_config(req: UpdateOrgMcpConfigRequest) -> OrgMcpConfigResp
     w.field_patch("mcpConfigName", req.mcp_config_name)
     w.field_opt("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(UPDATE_ORG_MCP_CONFIG, to, move call, move about)? {
@@ -26242,7 +26242,7 @@ pub fn update_org_service_account(req: UpdateOrgServiceAccountRequest) -> OrgSer
     w.field_patch("name", req.name)
     w.field_opt("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2024-08-05+json" }
     match move distilled.call(UPDATE_ORG_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -26363,7 +26363,7 @@ pub fn update_org_user(req: UpdateOrgUserRequest) -> OrgUserResponse
     w.field_opt("roles", req.roles)
     w.field_opt("teamIds", req.team_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "application/vnd.atlas.2025-02-19+json" }
     match move distilled.call(UPDATE_ORG_USER, to, move call, move about)? {
@@ -26453,7 +26453,7 @@ pub fn upgrade_group_cluster_tenant_upgrade(req: UpgradeGroupClusterTenantUpgrad
     w.field_opt("terminationProtectionEnabled", req.termination_protection_enabled)
     w.field_opt("versionReleaseSystem", req.version_release_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2023-01-01+json" }
     match move distilled.call(UPGRADE_GROUP_CLUSTER_TENANT_UPGRADE, to, move call, move about)? {
@@ -26513,7 +26513,7 @@ pub fn validate_group_cluster_configurations(req: ValidateGroupClusterConfigurat
     w.field_opt("searchDeploymentSpec", req.search_deployment_spec)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/vnd.atlas.2025-03-12+json" }
     match move distilled.call(VALIDATE_GROUP_CLUSTER_CONFIGURATIONS, to, move call, move about)? {

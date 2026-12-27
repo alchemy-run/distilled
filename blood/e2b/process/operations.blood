@@ -133,7 +133,7 @@ pub fn send_process_signal(req: SendSignalRequest) -> ()
     w.field_opt("process", req.process)
     w.field_opt("signal", req.signal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_PROCESS_SIGNAL, to, move call, move about)? {

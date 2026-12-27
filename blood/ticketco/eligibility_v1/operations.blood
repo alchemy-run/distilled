@@ -44,7 +44,7 @@ pub fn create_event_rule(req: CreateEventRuleRequest) -> EligibilityRuleDocument
     w.begin_object()
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT_RULE, to, move call, move about)? {
@@ -93,7 +93,7 @@ pub fn create_product_rule(req: CreateProductRuleRequest) -> EligibilityRuleDocu
     w.begin_object()
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_RULE, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn create_sales_window(req: CreateSalesWindowRequest) -> EligibilitySalesWin
     w.begin_object()
     w.field("sales_window", req.sales_window)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SALES_WINDOW, to, move call, move about)? {
@@ -576,7 +576,7 @@ pub fn update_event_rule(req: UpdateEventRuleRequest) -> EligibilityRuleDocument
     w.begin_object()
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EVENT_RULE, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn update_product_rule(req: UpdateProductRuleRequest) -> EligibilityRuleDocu
     w.begin_object()
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRODUCT_RULE, to, move call, move about)? {
@@ -675,7 +675,7 @@ pub fn update_sales_window(req: UpdateSalesWindowRequest) -> EligibilitySalesWin
     w.begin_object()
     w.field("sales_window", req.sales_window)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SALES_WINDOW, to, move call, move about)? {

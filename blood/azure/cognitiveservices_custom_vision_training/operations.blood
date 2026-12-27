@@ -86,7 +86,7 @@ pub fn create_image_from_files(req: CreateImageFromFilesRequest) -> ImageCreateS
     w.field_opt("tagIds", req.tag_ids)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE_FROM_FILES, to, move call, move about)? {
@@ -129,7 +129,7 @@ pub fn create_image_from_predictions(req: CreateImageFromPredictionsRequest) -> 
     w.field_opt("tagIds", req.tag_ids)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE_FROM_PREDICTIONS, to, move call, move about)? {
@@ -173,7 +173,7 @@ pub fn create_image_from_urls(req: CreateImageFromUrlsRequest) -> ImageCreateSum
     w.field_opt("tagIds", req.tag_ids)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE_FROM_URLS, to, move call, move about)? {
@@ -214,7 +214,7 @@ pub fn create_image_regions(req: CreateImageRegionsRequest) -> ImageRegionCreate
     w.begin_object()
     w.field_opt("regions", req.regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE_REGIONS, to, move call, move about)? {
@@ -813,7 +813,7 @@ pub fn get_image_suggested_count(req: GetImageSuggestedCountRequest) -> Map<str,
     w.field_opt("tagIds", req.tag_ids)
     w.field_opt("threshold", req.threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_IMAGE_SUGGESTED_COUNT, to, move call, move about)? {
@@ -1313,7 +1313,7 @@ pub fn list_image_suggested(req: ListImageSuggestedRequest) -> SuggestedTagAndRe
     w.field_opt("maxCount", req.max_count)
     w.field_opt("sortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_IMAGE_SUGGESTED, to, move call, move about)? {
@@ -1640,7 +1640,7 @@ pub fn predictions_query(req: PredictionsQueryRequest) -> PredictionQueryResult
     w.field_patch("endTime", req.end_time)
     w.field_opt("application", req.application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREDICTIONS_QUERY, to, move call, move about)? {
@@ -2005,7 +2005,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     w.field("settings", req.settings)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -2046,7 +2046,7 @@ pub fn update_project_tag(req: UpdateProjectTagRequest) -> Tag
     w.field("description", req.description)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_TAG, to, move call, move about)? {

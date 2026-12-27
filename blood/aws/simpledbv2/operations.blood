@@ -159,7 +159,7 @@ pub fn start_domain_export(req: StartDomainExportRequest) -> StartDomainExportRe
     w.field_opt("s3SseKmsKeyId", req.s3_sse_kms_key_id)
     w.field_opt("s3BucketOwner", req.s3_bucket_owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DOMAIN_EXPORT, to, move call, move about)? {

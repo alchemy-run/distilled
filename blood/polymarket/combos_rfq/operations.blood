@@ -36,7 +36,7 @@ pub fn cancel_maker_quote(req: CancelMakerQuoteRequest) -> RFQSnapshot
     w.field_str("maker_address", req.maker_address)
     w.field("signature_type", req.signature_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CANCEL_MAKER_QUOTE, to, move call, move about)? {
@@ -110,7 +110,7 @@ pub fn submit_maker_confirmation(req: SubmitMakerConfirmationRequest) -> MakerCo
     w.field("signature_type", req.signature_type)
     w.field("decision", req.decision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_MAKER_CONFIRMATION, to, move call, move about)? {
@@ -148,7 +148,7 @@ pub fn submit_maker_quote(req: SubmitMakerQuoteRequest) -> RFQSnapshot
     w.field_opt("valid_until", req.valid_until)
     w.field("signed_order", req.signed_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_MAKER_QUOTE, to, move call, move about)? {

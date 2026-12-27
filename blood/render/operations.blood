@@ -277,7 +277,7 @@ pub fn add_route(req: AddRouteRequest) -> Route
     w.field_str("destination", req.destination)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ROUTE, to, move call, move about)? {
@@ -680,7 +680,7 @@ pub fn create_build_source(req: CreateBuildSourceRequest) -> CreateBuildSourceRe
     w.field_opt("secretFiles", req.secret_files)
     w.field_opt("envGroupIds", req.env_group_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUILD_SOURCE, to, move call, move about)? {
@@ -774,7 +774,7 @@ pub fn create_dedicated_ip(req: CreateDedicatedIpRequest) -> DedicatedIP
     w.field("region", req.r#region)
     w.field_opt("environmentIds", req.environment_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_IP, to, move call, move about)? {
@@ -824,7 +824,7 @@ pub fn create_deploy(req: CreateDeployRequest) -> Deploy
     w.field_opt("imageUrl", req.image_url)
     w.field_opt("deployMode", req.deploy_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOY, to, move call, move about)? {
@@ -914,7 +914,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> Environment
     w.field_opt("networkIsolationEnabled", req.network_isolation_enabled)
     w.field_opt("ipAllowList", req.ip_allow_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -1016,7 +1016,7 @@ pub fn create_postgres(req: CreatePostgresRequest) -> PostgresDetail
     w.field_opt("readReplicas", req.read_replicas)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTGRES, to, move call, move about)? {
@@ -1144,7 +1144,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     w.field_str("ownerId", req.owner_id)
     w.field("environments", req.environments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -1186,7 +1186,7 @@ pub fn create_registry_credential(req: CreateRegistryCredentialRequest) -> Regis
     w.field("authToken", req.auth_token)
     w.field_str("ownerId", req.owner_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRY_CREDENTIAL, to, move call, move about)? {
@@ -1239,7 +1239,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> CreateSandboxResponse
     w.field_opt("buildId", req.build_id)
     w.field_opt("buildName", req.build_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX, to, move call, move about)? {
@@ -1399,7 +1399,7 @@ pub fn create_sandbox_group_credential(req: CreateSandboxGroupCredentialRequest)
     w.field_opt("paths", req.paths)
     w.field("injection", req.injection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX_GROUP_CREDENTIAL, to, move call, move about)? {
@@ -1454,7 +1454,7 @@ pub fn create_sandbox_snapshot(req: CreateSandboxSnapshotRequest) -> CreateSandb
     w.field_opt("ttlSeconds", req.ttl_seconds)
     w.field_opt("expiresAt", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX_SNAPSHOT, to, move call, move about)? {
@@ -1510,7 +1510,7 @@ pub fn create_service(req: CreateServiceRequest) -> ServiceAndDeploy
     w.field_opt("environmentId", req.environment_id)
     w.field_opt("serviceDetails", req.service_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE, to, move call, move about)? {
@@ -1596,7 +1596,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field("enabled", req.enabled)
     w.field("eventFilter", req.event_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -1640,7 +1640,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     w.field_opt("autoDeployTrigger", req.auto_deploy_trigger)
     w.field_opt("envVars", req.env_vars)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKFLOW, to, move call, move about)? {
@@ -6539,7 +6539,7 @@ pub fn link_services_to_build_source(req: LinkServicesToBuildSourceRequest) -> L
     w.field("serviceIds", req.service_ids)
     w.field_opt("deploy", req.deploy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_SERVICES_TO_BUILD_SOURCE, to, move call, move about)? {
@@ -9812,7 +9812,7 @@ pub fn patch_owner_notification_settings(req: PatchOwnerNotificationSettingsRequ
     w.field_opt("previewNotificationsEnabled", req.preview_notifications_enabled)
     w.field_opt("notificationsToSend", req.notifications_to_send)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_OWNER_NOTIFICATION_SETTINGS, to, move call, move about)? {
@@ -9904,7 +9904,7 @@ pub fn patch_service_notification_overrides(req: PatchServiceNotificationOverrid
     w.field_opt("previewNotificationsEnabled", req.preview_notifications_enabled)
     w.field_opt("notificationsToSend", req.notifications_to_send)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SERVICE_NOTIFICATION_OVERRIDES, to, move call, move about)? {
@@ -10000,7 +10000,7 @@ pub fn preview_service(req: PreviewServiceRequest) -> ServiceAndDeploy
     w.field_opt("name", req.name)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_SERVICE, to, move call, move about)? {
@@ -10691,7 +10691,7 @@ pub fn signal_deliver_flow_run(req: SignalDeliverFlowRunRequest) -> SignalDelive
     w.begin_object()
     w.field_patch("payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGNAL_DELIVER_FLOW_RUN, to, move call, move about)? {
@@ -11183,7 +11183,7 @@ pub fn trigger_build_source_build(req: TriggerBuildSourceBuildRequest) -> Trigge
     w.field_opt("commitId", req.commit_id)
     w.field_opt("deploy", req.deploy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_BUILD_SOURCE_BUILD, to, move call, move about)? {
@@ -11401,7 +11401,7 @@ pub fn update_build_source(req: UpdateBuildSourceRequest) -> Schema13
     w.field_opt("git", req.git)
     w.field_opt("image", req.image)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUILD_SOURCE, to, move call, move about)? {
@@ -11730,7 +11730,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> Environment
     w.field_opt("protectedStatus", req.protected_status)
     w.field_opt("ipAllowList", req.ip_allow_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -12049,7 +12049,7 @@ pub fn update_owner_log_stream(req: UpdateOwnerLogStreamRequest) -> UpdateOwnerL
     w.field_opt("token", req.token)
     w.field("preview", req.preview)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OWNER_LOG_STREAM, to, move call, move about)? {
@@ -12104,7 +12104,7 @@ pub fn update_postgres(req: UpdatePostgresRequest) -> PostgresDetail
     w.field_opt("ipAllowList", req.ip_allow_list)
     w.field_opt("readReplicas", req.read_replicas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTGRES, to, move call, move about)? {
@@ -12200,7 +12200,7 @@ pub fn update_registry_credential(req: UpdateRegistryCredentialRequest) -> Regis
     w.field_str("username", req.username)
     w.field("authToken", req.auth_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRY_CREDENTIAL, to, move call, move about)? {
@@ -12248,7 +12248,7 @@ pub fn update_resource_log_stream(req: UpdateResourceLogStreamRequest) -> Update
     w.field_opt("token", req.token)
     w.field("setting", req.setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RESOURCE_LOG_STREAM, to, move call, move about)? {
@@ -12354,7 +12354,7 @@ pub fn update_sandbox_group_credential(req: UpdateSandboxGroupCredentialRequest)
     w.field_opt("paths", req.paths)
     w.field_opt("injection", req.injection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SANDBOX_GROUP_CREDENTIAL, to, move call, move about)? {
@@ -12501,7 +12501,7 @@ pub fn update_service(req: UpdateServiceRequest) -> Service
     w.field_opt("rootDir", req.root_dir)
     w.field_opt("serviceDetails", req.service_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {
@@ -12549,7 +12549,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Schema15
     w.field_opt("enabled", req.enabled)
     w.field_opt("eventFilter", req.event_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -12595,7 +12595,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> Schema16
     w.field_opt("runCommand", req.run_command)
     w.field_opt("autoDeployTrigger", req.auto_deploy_trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW, to, move call, move about)? {
@@ -12641,7 +12641,7 @@ pub fn update_workspace_member(req: UpdateWorkspaceMemberRequest) -> TeamMember
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE_MEMBER, to, move call, move about)? {
@@ -12688,7 +12688,7 @@ pub fn upsert_owner_metrics_stream(req: UpsertOwnerMetricsStreamRequest) -> Upse
     w.field_opt("url", req.url)
     w.field_opt("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_OWNER_METRICS_STREAM, to, move call, move about)? {

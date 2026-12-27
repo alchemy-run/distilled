@@ -75,7 +75,7 @@ pub fn approve_time_off(req: ApproveTimeOffRequest) -> ()
     w.field_opt("Description", req.description)
     w.field_opt("RuleFailureAction", req.rule_failure_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(APPROVE_TIME_OFF, to, move call, move about)? {
@@ -238,7 +238,7 @@ pub fn create_time_off(req: CreateTimeOffRequest) -> CreateTimeOffResponse
     w.field_opt("RuleFailureAction", req.rule_failure_action)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TIME_OFF, to, move call, move about)? {
@@ -353,7 +353,7 @@ pub fn put_time_off_balance(req: PutTimeOffBalanceRequest) -> ()
     w.begin_object()
     w.field("Balance", req.balance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TIME_OFF_BALANCE, to, move call, move about)? {

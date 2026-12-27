@@ -133,7 +133,7 @@ pub fn create_project_environment(req: CreateProjectEnvironmentRequest) -> Envir
     w.field_str("name", req.name)
     w.field_opt("runs_on", req.runs_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
@@ -447,7 +447,7 @@ pub fn replace_project_environment(req: ReplaceProjectEnvironmentRequest) -> Env
     w.field_str("name", req.name)
     w.field_opt("runs_on", req.runs_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {

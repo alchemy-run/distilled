@@ -225,7 +225,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SERVICE, to, move call, move about)? {
@@ -444,7 +444,7 @@ pub fn discover_instances(req: DiscoverInstancesRequest) -> DiscoverInstancesRes
     w.field_opt("HealthStatus", req.health_status)
     w.field_opt("OwnerAccount", req.owner_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISCOVER_INSTANCES, to, move call, move about)? {
@@ -840,7 +840,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> ListNamespacesResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_NAMESPACES, to, move call, move about)? {
@@ -893,7 +893,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPERATIONS, to, move call, move about)? {
@@ -947,7 +947,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SERVICES, to, move call, move about)? {
@@ -1232,7 +1232,7 @@ pub fn update_instance_custom_health_status(req: UpdateInstanceCustomHealthStatu
     w.field_str("InstanceId", req.instance_id)
     w.field("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INSTANCE_CUSTOM_HEALTH_STATUS, to, move call, move about)? {
@@ -1376,7 +1376,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     w.field_str("Id", req.id)
     w.field("Service", req.r#service)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {

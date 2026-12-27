@@ -178,7 +178,7 @@ pub fn batch_create_room_membership(req: BatchCreateRoomMembershipRequest) -> Ba
     w.begin_object()
     w.field("MembershipItemList", req.membership_item_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_ROOM_MEMBERSHIP, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn batch_update_phone_number(req: BatchUpdatePhoneNumberRequest) -> BatchUpd
     w.begin_object()
     w.field("UpdatePhoneNumberRequestItems", req.update_phone_number_request_items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_PHONE_NUMBER, to, move call, move about)? {
@@ -494,7 +494,7 @@ pub fn batch_update_user(req: BatchUpdateUserRequest) -> BatchUpdateUserResponse
     w.begin_object()
     w.field("UpdateUserRequestItems", req.update_user_request_items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_USER, to, move call, move about)? {
@@ -734,7 +734,7 @@ pub fn create_phone_number_order(req: CreatePhoneNumberOrderRequest) -> CreatePh
     w.field("ProductType", req.product_type)
     w.field("E164PhoneNumbers", req.e164_phone_numbers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PHONE_NUMBER_ORDER, to, move call, move about)? {
@@ -862,7 +862,7 @@ pub fn create_room_membership(req: CreateRoomMembershipRequest) -> CreateRoomMem
     w.field_str("MemberId", req.member_id)
     w.field_opt("Role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ROOM_MEMBERSHIP, to, move call, move about)? {
@@ -928,7 +928,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_opt("Email", req.email)
     w.field_opt("UserType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -2023,7 +2023,7 @@ pub fn invite_users(req: InviteUsersRequest) -> InviteUsersResponse
     w.field("UserEmailList", req.user_email_list)
     w.field_opt("UserType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INVITE_USERS, to, move call, move about)? {
@@ -3246,7 +3246,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     w.field_opt("Name", req.name)
     w.field_opt("DefaultLicense", req.default_license)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {
@@ -3492,7 +3492,7 @@ pub fn update_phone_number(req: UpdatePhoneNumberRequest) -> UpdatePhoneNumberRe
     w.field_opt("ProductType", req.product_type)
     w.field_opt("CallingName", req.calling_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PHONE_NUMBER, to, move call, move about)? {
@@ -3671,7 +3671,7 @@ pub fn update_room_membership(req: UpdateRoomMembershipRequest) -> UpdateRoomMem
     w.begin_object()
     w.field_opt("Role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ROOM_MEMBERSHIP, to, move call, move about)? {
@@ -3734,7 +3734,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     w.field_opt("UserType", req.user_type)
     w.field_opt("AlexaForBusinessMetadata", req.alexa_for_business_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

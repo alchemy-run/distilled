@@ -215,7 +215,7 @@ pub fn create_sandboxes_sessions_by_session_id_snapshot_v2(req: CreateSandboxesS
     w.begin_object()
     w.field_opt("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOXES_SESSIONS_BY_SESSION_ID_SNAPSHOT_V2, to, move call, move about)? {
@@ -275,7 +275,7 @@ pub fn create_sandboxes_sessions_by_session_id_snapshot_v3(req: CreateSandboxesS
     w.begin_object()
     w.field_opt("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOXES_SESSIONS_BY_SESSION_ID_SNAPSHOT_V3, to, move call, move about)? {
@@ -712,7 +712,7 @@ pub fn extend_session_timeout(req: ExtendSessionTimeoutRequest) -> ExtendSession
     w.begin_object()
     w.field("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTEND_SESSION_TIMEOUT, to, move call, move about)? {
@@ -1030,7 +1030,7 @@ pub fn kill_session_command(req: KillSessionCommandRequest) -> KillSessionComman
     w.begin_object()
     w.field("signal", req.signal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(KILL_SESSION_COMMAND, to, move call, move about)? {

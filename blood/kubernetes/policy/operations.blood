@@ -56,7 +56,7 @@ pub fn create_policy_v1_namespaced_pod_disruption_budget(req: CreatePolicyV1Name
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICY_V1_NAMESPACED_POD_DISRUPTION_BUDGET, to, move call, move about)? {
@@ -439,7 +439,7 @@ pub fn patch_policy_v1_namespaced_pod_disruption_budget(req: PatchPolicyV1Namesp
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -510,7 +510,7 @@ pub fn patch_policy_v1_namespaced_pod_disruption_budget_status(req: PatchPolicyV
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -656,7 +656,7 @@ pub fn replace_policy_v1_namespaced_pod_disruption_budget(req: ReplacePolicyV1Na
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_POLICY_V1_NAMESPACED_POD_DISRUPTION_BUDGET, to, move call, move about)? {
@@ -719,7 +719,7 @@ pub fn replace_policy_v1_namespaced_pod_disruption_budget_status(req: ReplacePol
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_POLICY_V1_NAMESPACED_POD_DISRUPTION_BUDGET_STATUS, to, move call, move about)? {

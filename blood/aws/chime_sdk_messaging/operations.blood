@@ -124,7 +124,7 @@ pub fn batch_create_channel_membership(req: BatchCreateChannelMembershipRequest)
     w.field("MemberArns", req.member_arns)
     w.field_opt("SubChannelId", req.sub_channel_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
@@ -262,7 +262,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     w.field_opt("ElasticChannelConfiguration", req.elastic_channel_configuration)
     w.field_opt("ExpirationSettings", req.expiration_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
@@ -400,7 +400,7 @@ pub fn create_channel_flow(req: CreateChannelFlowRequest) -> CreateChannelFlowRe
     w.field_opt("Tags", req.tags)
     w.field("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL_FLOW, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn create_channel_membership(req: CreateChannelMembershipRequest) -> CreateC
     w.field("Type", req.r#type)
     w.field_opt("SubChannelId", req.sub_channel_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
@@ -2602,7 +2602,7 @@ pub fn put_channel_expiration_settings(req: PutChannelExpirationSettingsRequest)
     w.begin_object()
     w.field_opt("ExpirationSettings", req.expiration_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.chime_bearer is .Some(v) {
@@ -2674,7 +2674,7 @@ pub fn put_channel_membership_preferences(req: PutChannelMembershipPreferencesRe
     w.begin_object()
     w.field("Preferences", req.preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
@@ -2739,7 +2739,7 @@ pub fn put_messaging_streaming_configurations(req: PutMessagingStreamingConfigur
     w.begin_object()
     w.field("StreamingConfigurations", req.streaming_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_MESSAGING_STREAMING_CONFIGURATIONS, to, move call, move about)? {
@@ -2874,7 +2874,7 @@ pub fn search_channels(req: SearchChannelsRequest) -> SearchChannelsResponse
     w.begin_object()
     w.field("Fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.chime_bearer is .Some(v) {
@@ -3139,7 +3139,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     w.field_opt("Mode", req.mode)
     w.field_opt("Metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
@@ -3200,7 +3200,7 @@ pub fn update_channel_flow(req: UpdateChannelFlowRequest) -> UpdateChannelFlowRe
     w.field("Processors", req.processors)
     w.field("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHANNEL_FLOW, to, move call, move about)? {

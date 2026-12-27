@@ -37,7 +37,7 @@ pub fn accept_recipient_transfer(req: AcceptRecipientTransferRequest) -> AcceptR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACCEPT_RECIPIENT_TRANSFER, to, move call, move about)? {
@@ -127,7 +127,7 @@ pub fn associated_tenants_create_or_update(req: AssociatedTenantsCreateOrUpdateR
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ASSOCIATED_TENANTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -323,7 +323,7 @@ pub fn billing_requests_create_or_update(req: BillingRequestsCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BILLING_REQUESTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -709,7 +709,7 @@ pub fn billing_subscriptions_aliases_create_or_update(req: BillingSubscriptionsA
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BILLING_SUBSCRIPTIONS_ALIASES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -891,7 +891,7 @@ pub fn cancel_billing_subscription(req: CancelBillingSubscriptionRequest) -> Can
     w.field("cancellationReason", req.cancellation_reason)
     w.field_opt("customerId", req.customer_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CANCEL_BILLING_SUBSCRIPTION, to, move call, move about)? {
@@ -3786,7 +3786,7 @@ pub fn invoice_sections_create_or_update(req: InvoiceSectionsCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INVOICE_SECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9289,7 +9289,7 @@ pub fn policies_create_or_update_by_billing_account(req: PoliciesCreateOrUpdateB
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POLICIES_CREATE_OR_UPDATE_BY_BILLING_ACCOUNT, to, move call, move about)? {
@@ -9337,7 +9337,7 @@ pub fn policies_create_or_update_by_billing_profile(req: PoliciesCreateOrUpdateB
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POLICIES_CREATE_OR_UPDATE_BY_BILLING_PROFILE, to, move call, move about)? {
@@ -9387,7 +9387,7 @@ pub fn policies_create_or_update_by_customer(req: PoliciesCreateOrUpdateByCustom
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POLICIES_CREATE_OR_UPDATE_BY_CUSTOMER, to, move call, move about)? {
@@ -9435,7 +9435,7 @@ pub fn policies_create_or_update_by_customer_at_billing_account(req: PoliciesCre
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POLICIES_CREATE_OR_UPDATE_BY_CUSTOMER_AT_BILLING_ACCOUNT, to, move call, move about)? {
@@ -9545,7 +9545,7 @@ pub fn savings_plans_validate_update_by_billing_account(req: SavingsPlansValidat
     w.begin_object()
     w.field_opt("benefits", req.benefits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVINGS_PLANS_VALIDATE_UPDATE_BY_BILLING_ACCOUNT, to, move call, move about)? {
@@ -9677,7 +9677,7 @@ pub fn update_billing_account(req: UpdateBillingAccountRequest) -> UpdateBilling
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BILLING_ACCOUNT, to, move call, move about)? {
@@ -9763,7 +9763,7 @@ pub fn update_billing_subscription(req: UpdateBillingSubscriptionRequest) -> Upd
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BILLING_SUBSCRIPTION, to, move call, move about)? {
@@ -9802,7 +9802,7 @@ pub fn update_product(req: UpdateProductRequest) -> UpdateProductResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRODUCT, to, move call, move about)? {
@@ -9852,7 +9852,7 @@ pub fn update_reservation_by_billing_account(req: UpdateReservationByBillingAcco
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESERVATION_BY_BILLING_ACCOUNT, to, move call, move about)? {
@@ -9902,7 +9902,7 @@ pub fn update_savings_plan_by_billing_account(req: UpdateSavingsPlanByBillingAcc
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SAVINGS_PLAN_BY_BILLING_ACCOUNT, to, move call, move about)? {
@@ -10020,7 +10020,7 @@ pub fn validate_recipient_transfer(req: ValidateRecipientTransferRequest) -> Val
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RECIPIENT_TRANSFER, to, move call, move about)? {

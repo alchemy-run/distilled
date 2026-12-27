@@ -179,7 +179,7 @@ pub fn create_table(req: CreateTableRequest) -> CreateTableResponse
     w.field_opt("MagneticStoreWriteProperties", req.magnetic_store_write_properties)
     w.field_opt("Schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TABLE, to, move call, move about)? {
@@ -528,7 +528,7 @@ pub fn list_batch_load_tasks(req: ListBatchLoadTasksRequest) -> ListBatchLoadTas
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("TaskStatus", req.task_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BATCH_LOAD_TASKS, to, move call, move about)? {
@@ -957,7 +957,7 @@ pub fn update_table(req: UpdateTableRequest) -> UpdateTableResponse
     w.field_opt("MagneticStoreWriteProperties", req.magnetic_store_write_properties)
     w.field_opt("Schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TABLE, to, move call, move about)? {

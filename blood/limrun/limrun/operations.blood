@@ -77,7 +77,7 @@ pub fn create_android_instance(req: CreateAndroidInstanceRequest) -> AndroidInst
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANDROID_INSTANCE, to, move call, move about)? {
@@ -115,7 +115,7 @@ pub fn create_gradle_instance(req: CreateGradleInstanceRequest) -> GradleInstanc
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRADLE_INSTANCE, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn create_ios_instance(req: CreateIosInstanceRequest) -> IOSInstance
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IOS_INSTANCE, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn create_macos_instance(req: CreateMacosInstanceRequest) -> MacOSInstance
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MACOS_INSTANCE, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn create_secret_access_token(req: CreateSecretAccessTokenRequest) -> Secret
     w.field_str("target", req.target)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECRET_ACCESS_TOKEN, to, move call, move about)? {
@@ -355,7 +355,7 @@ pub fn create_xcode_instance(req: CreateXcodeInstanceRequest) -> XcodeInstance
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_XCODE_INSTANCE, to, move call, move about)? {
@@ -2256,7 +2256,7 @@ pub fn put_asset(req: PutAssetRequest) -> AssetPutResult
     w.field_opt("buildVersion", req.build_version)
     w.field_opt("deeplink", req.deeplink)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ASSET, to, move call, move about)? {

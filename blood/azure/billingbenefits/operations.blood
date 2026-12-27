@@ -227,7 +227,7 @@ pub fn conditional_credits_create_or_update(req: ConditionalCreditsCreateOrUpdat
     w.field_opt("sku", req.sku)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONDITIONAL_CREDITS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_credit(req: CreateCreditRequest) -> CreateCreditResponse
     w.field_opt("sku", req.sku)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CREDIT, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_free_service(req: CreateFreeServiceRequest) -> CreateFreeServiceRe
     w.field_opt("sku", req.sku)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FREE_SERVICE, to, move call, move about)? {
@@ -444,7 +444,7 @@ pub fn create_macc(req: CreateMaccRequest) -> CreateMaccResponse
     w.field_opt("sku", req.sku)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MACC, to, move call, move about)? {
@@ -489,7 +489,7 @@ pub fn create_reservation_order_alias(req: CreateReservationOrderAliasRequest) -
     w.field_opt("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_RESERVATION_ORDER_ALIAS, to, move call, move about)? {
@@ -535,7 +535,7 @@ pub fn create_savings_plan_order_alias(req: CreateSavingsPlanOrderAliasRequest) 
     w.field("sku", req.sku)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SAVINGS_PLAN_ORDER_ALIAS, to, move call, move about)? {
@@ -583,7 +583,7 @@ pub fn create_source(req: CreateSourceRequest) -> CreateSourceResponse
     w.field_opt("sku", req.sku)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SOURCE, to, move call, move about)? {
@@ -3497,7 +3497,7 @@ pub fn maccs_charge_shortfall(req: MaccsChargeShortfallRequest) -> MaccsChargeSh
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MACCS_CHARGE_SHORTFALL, to, move call, move about)? {
@@ -3609,7 +3609,7 @@ pub fn savings_plan_validate_update(req: SavingsPlanValidateUpdateRequest) -> Sa
     w.begin_object()
     w.field_opt("benefits", req.benefits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVINGS_PLAN_VALIDATE_UPDATE, to, move call, move about)? {
@@ -3658,7 +3658,7 @@ pub fn update_conditional_credit(req: UpdateConditionalCreditRequest) -> UpdateC
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONDITIONAL_CREDIT, to, move call, move about)? {
@@ -3707,7 +3707,7 @@ pub fn update_credit(req: UpdateCreditRequest) -> UpdateCreditResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CREDIT, to, move call, move about)? {
@@ -3854,7 +3854,7 @@ pub fn update_macc(req: UpdateMaccRequest) -> UpdateMaccResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MACC, to, move call, move about)? {
@@ -3898,7 +3898,7 @@ pub fn update_savings_plan(req: UpdateSavingsPlanRequest) -> UpdateSavingsPlanRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SAVINGS_PLAN, to, move call, move about)? {
@@ -3969,7 +3969,7 @@ pub fn validate_benefit(req: ValidateBenefitRequest) -> BenefitValidateResponse
     w.begin_object()
     w.field_opt("benefits", req.benefits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_BENEFIT, to, move call, move about)? {

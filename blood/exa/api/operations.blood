@@ -89,7 +89,7 @@ pub fn batch_monitors(req: BatchMonitorsRequest) -> BatchMonitorsResponse
     w.field_opt("dry_run", req.dry_run)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_MONITORS, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     w.field_str("url", req.url)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -430,7 +430,7 @@ pub fn create_webset(req: CreateWebsetRequest) -> Webset
     w.field_opt("externalId", req.external_id)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBSET, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn create_webset_monitor(req: CreateWebsetMonitorRequest) -> Monitor
     w.field("behavior", req.behavior)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBSET_MONITOR, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn create_websets_enrichment(req: CreateWebsetsEnrichmentRequest) -> WebsetE
     w.field_opt("options", req.options)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBSETS_ENRICHMENT, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_websets_search(req: CreateWebsetsSearchRequest) -> WebsetSearch
     w.field_opt("behavior", req.behavior)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBSETS_SEARCH, to, move call, move about)? {
@@ -2465,7 +2465,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     w.field_opt("url", req.url)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -2547,7 +2547,7 @@ pub fn update_webset_monitor(req: UpdateWebsetMonitorRequest) -> Monitor
     w.field_opt("cadence", req.cadence)
     w.field_opt("behavior", req.behavior)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBSET_MONITOR, to, move call, move about)? {
@@ -2586,7 +2586,7 @@ pub fn update_websets_enrichment(req: UpdateWebsetsEnrichmentRequest) -> ()
     w.field_opt("options", req.options)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBSETS_ENRICHMENT, to, move call, move about)? {

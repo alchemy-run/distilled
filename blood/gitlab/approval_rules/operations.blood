@@ -100,7 +100,7 @@ pub fn create_project_approval_rule(req: CreateProjectApprovalRuleRequest) -> AP
     w.field_patch("severity_levels", req.severity_levels)
     w.field_patch("vulnerability_states", req.vulnerability_states)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_APPROVAL_RULE, to, move call, move about)? {
@@ -150,7 +150,7 @@ pub fn create_project_approval_settings_rule(req: CreateProjectApprovalSettingsR
     w.field_patch("severity_levels", req.severity_levels)
     w.field_patch("vulnerability_states", req.vulnerability_states)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_APPROVAL_SETTINGS_RULE, to, move call, move about)? {
@@ -540,7 +540,7 @@ pub fn put_project_approval_rule(req: PutProjectApprovalRuleRequest) -> APIEntit
     w.field_patch("severity_levels", req.severity_levels)
     w.field_patch("vulnerability_states", req.vulnerability_states)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_APPROVAL_RULE, to, move call, move about)? {
@@ -591,7 +591,7 @@ pub fn put_project_approval_settings_rule(req: PutProjectApprovalSettingsRuleReq
     w.field_patch("severity_levels", req.severity_levels)
     w.field_patch("vulnerability_states", req.vulnerability_states)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_APPROVAL_SETTINGS_RULE, to, move call, move about)? {

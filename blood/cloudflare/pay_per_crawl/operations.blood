@@ -110,7 +110,7 @@ pub fn create_config(req: CreateConfigRequest) -> CreateConfigResponse
     w.field("enabled", req.enabled)
     w.field("price_usd_microcents", req.price_usd_microcents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIG, to, move call, move about)? {
@@ -263,7 +263,7 @@ pub fn edit_config(req: EditConfigRequest) -> EditConfigResponse
     w.field_opt("enabled", req.enabled)
     w.field_opt("price_usd_microcents", req.price_usd_microcents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_CONFIG, to, move call, move about)? {

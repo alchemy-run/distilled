@@ -308,7 +308,7 @@ pub fn update_recommended_action(req: UpdateRecommendedActionRequest) -> Recomme
     w.begin_object()
     w.field("workflow", req.workflow)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RECOMMENDED_ACTION, to, move call, move about)? {

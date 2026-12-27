@@ -174,7 +174,7 @@ pub fn create_assessment(req: CreateAssessmentRequest) -> CreateAssessmentRespon
     w.field("assessmentType", req.assessment_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ASSESSMENT, to, move call, move about)? {
@@ -310,7 +310,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_opt("tags", req.tags)
     w.field_opt("storageMode", req.storage_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -367,7 +367,7 @@ pub fn create_cluster_v2(req: CreateClusterV2Request) -> CreateClusterV2Response
     w.field_opt("provisioned", req.provisioned)
     w.field_opt("serverless", req.serverless)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER_V2, to, move call, move about)? {
@@ -486,7 +486,7 @@ pub fn create_replicator(req: CreateReplicatorRequest) -> CreateReplicatorRespon
     w.field_opt("tags", req.tags)
     w.field_opt("logDelivery", req.log_delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REPLICATOR, to, move call, move about)? {
@@ -3959,7 +3959,7 @@ pub fn update_broker_type(req: UpdateBrokerTypeRequest) -> UpdateBrokerTypeRespo
     w.field_str("targetInstanceType", req.target_instance_type)
     w.field_opt("topicReassignment", req.topic_reassignment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BROKER_TYPE, to, move call, move about)? {
@@ -4254,7 +4254,7 @@ pub fn update_connectivity(req: UpdateConnectivityRequest) -> UpdateConnectivity
     w.field_str("currentVersion", req.current_version)
     w.field_opt("zookeeperAccess", req.zookeeper_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTIVITY, to, move call, move about)? {
@@ -4313,7 +4313,7 @@ pub fn update_monitoring(req: UpdateMonitoringRequest) -> UpdateMonitoringRespon
     w.field_opt("openMonitoring", req.open_monitoring)
     w.field_opt("loggingInfo", req.logging_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MONITORING, to, move call, move about)? {
@@ -4372,7 +4372,7 @@ pub fn update_rebalancing(req: UpdateRebalancingRequest) -> UpdateRebalancingRes
     w.field_str("currentVersion", req.current_version)
     w.field("rebalancing", req.rebalancing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REBALANCING, to, move call, move about)? {
@@ -4500,7 +4500,7 @@ pub fn update_security(req: UpdateSecurityRequest) -> UpdateSecurityResponse
     w.field_str("currentVersion", req.current_version)
     w.field_opt("encryptionInfo", req.encryption_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SECURITY, to, move call, move about)? {
@@ -4562,7 +4562,7 @@ pub fn update_storage(req: UpdateStorageRequest) -> UpdateStorageResponse
     w.field_opt("storageMode", req.storage_mode)
     w.field_opt("volumeSizeGB", req.volume_size_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STORAGE, to, move call, move about)? {

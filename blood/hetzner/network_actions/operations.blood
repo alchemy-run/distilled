@@ -80,7 +80,7 @@ pub fn add_network_subnet(req: AddNetworkSubnetRequest) -> AddNetworkSubnetRespo
     w.field_str("network_zone", req.network_zone)
     w.field_opt("vswitch_id", req.vswitch_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_NETWORK_SUBNET, to, move call, move about)? {

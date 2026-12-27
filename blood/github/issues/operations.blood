@@ -42,7 +42,7 @@ pub fn add_assignees(req: AddAssigneesRequest) -> Issue
     w.begin_object()
     w.field_opt("assignees", req.assignees)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ASSIGNEES, to, move call, move about)? {
@@ -578,7 +578,7 @@ pub fn create_issue_artifact(req: CreateIssueArtifactRequest) -> IssueArtifact
     w.field_str("name", req.name)
     w.field_str("body", req.body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ISSUE_ARTIFACT, to, move call, move about)? {
@@ -659,7 +659,7 @@ pub fn create_milestone(req: CreateMilestoneRequest) -> Milestone
     w.field_opt("description", req.description)
     w.field_opt("due_on", req.due_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MILESTONE, to, move call, move about)? {
@@ -3185,7 +3185,7 @@ pub fn lock(req: LockRequest) -> ()
     w.begin_object()
     w.field_opt("lock_reason", req.lock_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOCK, to, move call, move about)? {
@@ -3934,7 +3934,7 @@ pub fn update_milestone(req: UpdateMilestoneRequest) -> Milestone
     w.field_opt("description", req.description)
     w.field_patch("due_on", req.due_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MILESTONE, to, move call, move about)? {

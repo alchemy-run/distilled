@@ -47,7 +47,7 @@ pub fn add_issue_investigation_result(req: AddIssueInvestigationResultRequest) -
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.field_str("result", req.result)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ISSUE_INVESTIGATION_RESULT, to, move call, move about)? {
@@ -89,7 +89,7 @@ pub fn azure_monitor_workspaces_create_or_update(req: AzureMonitorWorkspacesCrea
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AZURE_MONITOR_WORKSPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -133,7 +133,7 @@ pub fn create_issue(req: CreateIssueRequest) -> CreateIssueResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ISSUE, to, move call, move about)? {
@@ -506,7 +506,7 @@ pub fn issue_add_or_update_alerts(req: IssueAddOrUpdateAlertsRequest) -> Related
     w.begin_object()
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ISSUE_ADD_OR_UPDATE_ALERTS, to, move call, move about)? {
@@ -548,7 +548,7 @@ pub fn issue_add_or_update_resources(req: IssueAddOrUpdateResourcesRequest) -> R
     w.begin_object()
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ISSUE_ADD_OR_UPDATE_RESOURCES, to, move call, move about)? {
@@ -1187,7 +1187,7 @@ pub fn pipeline_groups_create_or_update(req: PipelineGroupsCreateOrUpdateRequest
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PIPELINE_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1270,7 +1270,7 @@ pub fn update_azure_monitor_workspace(req: UpdateAzureMonitorWorkspaceRequest) -
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AZURE_MONITOR_WORKSPACE, to, move call, move about)? {
@@ -1311,7 +1311,7 @@ pub fn update_issue(req: UpdateIssueRequest) -> UpdateIssueResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ISSUE, to, move call, move about)? {
@@ -1359,7 +1359,7 @@ pub fn update_pipeline_group(req: UpdatePipelineGroupRequest) -> UpdatePipelineG
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PIPELINE_GROUP, to, move call, move about)? {

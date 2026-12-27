@@ -171,7 +171,7 @@ pub fn create_alert(req: CreateAlertRequest) -> Alert
     w.field_opt("investigation_gates_notifications", req.investigation_gates_notifications)
     w.field_opt("investigation_inconclusive_action", req.investigation_inconclusive_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERT, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn create_alerts_destination(req: CreateAlertsDestinationRequest) -> AlertCr
     w.field_str("slack_channel_id", req.slack_channel_id)
     w.field_opt("slack_channel_name", req.slack_channel_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTS_DESTINATION, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn create_alerts_destinations_pagerduty(req: CreateAlertsDestinationsPagerdu
     w.field_opt("pagerduty_severity", req.pagerduty_severity)
     w.field_opt("pagerduty_region", req.pagerduty_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTS_DESTINATIONS_PAGERDUTY, to, move call, move about)? {
@@ -337,7 +337,7 @@ pub fn create_alerts_destinations_webhook(req: CreateAlertsDestinationsWebhookRe
     w.field("type", req.r#type)
     w.field_str("webhook_url", req.webhook_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTS_DESTINATIONS_WEBHOOK, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn create_alerts_simulate(req: CreateAlertsSimulateRequest) -> AlertSimulate
     w.field_patch("config", req.config)
     w.field_patch("alert", req.alert)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTS_SIMULATE, to, move call, move about)? {
@@ -694,7 +694,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> Alert
     w.field_opt("investigation_gates_notifications", req.investigation_gates_notifications)
     w.field_opt("investigation_inconclusive_action", req.investigation_inconclusive_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ALERT, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn update_alerts_partial(req: UpdateAlertsPartialRequest) -> Alert
     w.field_opt("investigation_gates_notifications", req.investigation_gates_notifications)
     w.field_opt("investigation_inconclusive_action", req.investigation_inconclusive_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ALERTS_PARTIAL, to, move call, move about)? {

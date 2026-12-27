@@ -57,7 +57,7 @@ pub fn answer_projects_locations_collections_data_stores_serving_configs(req: An
     w.field_opt("endUserSpec", req.end_user_spec)
     w.field_opt("groundingSpec", req.grounding_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANSWER_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -119,7 +119,7 @@ pub fn answer_projects_locations_collections_engines_serving_configs(req: Answer
     w.field_opt("endUserSpec", req.end_user_spec)
     w.field_opt("groundingSpec", req.grounding_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANSWER_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_SERVING_CONFIGS, to, move call, move about)? {
@@ -181,7 +181,7 @@ pub fn answer_projects_locations_data_stores_serving_configs(req: AnswerProjects
     w.field_opt("endUserSpec", req.end_user_spec)
     w.field_opt("groundingSpec", req.grounding_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANSWER_PROJECTS_LOCATIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn batch_create_projects_locations_collections_data_stores_site_search_engin
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SITE_SEARCH_ENGINE_TARGET_SITES, to, move call, move about)? {
@@ -281,7 +281,7 @@ pub fn batch_create_projects_locations_data_stores_site_search_engine_target_sit
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_LOCATIONS_DATA_STORES_SITE_SEARCH_ENGINE_TARGET_SITES, to, move call, move about)? {
@@ -424,7 +424,7 @@ pub fn batch_update_user_licenses_projects_locations_user_stores(req: BatchUpdat
     w.field_opt("inlineSource", req.inline_source)
     w.field_opt("deleteUnassignedUserLicenses", req.delete_unassigned_user_licenses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_USER_LICENSES_PROJECTS_LOCATIONS_USER_STORES, to, move call, move about)? {
@@ -638,7 +638,7 @@ pub fn check_projects_locations_grounding_configs(req: CheckProjectsLocationsGro
     w.field_opt("groundingSpec", req.grounding_spec)
     w.field_opt("answerCandidate", req.answer_candidate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_PROJECTS_LOCATIONS_GROUNDING_CONFIGS, to, move call, move about)? {
@@ -903,7 +903,7 @@ pub fn complete_query_projects_locations_collections_data_stores_completion_conf
     w.field_opt("suggestionTypeSpecs", req.suggestion_type_specs)
     w.field_opt("experimentIds", req.experiment_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_QUERY_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_COMPLETION_CONFIG, to, move call, move about)? {
@@ -962,7 +962,7 @@ pub fn complete_query_projects_locations_collections_engines_completion_config(r
     w.field_opt("suggestionTypeSpecs", req.suggestion_type_specs)
     w.field_opt("experimentIds", req.experiment_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_QUERY_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_COMPLETION_CONFIG, to, move call, move about)? {
@@ -1074,7 +1074,7 @@ pub fn complete_query_projects_locations_data_stores_completion_config(req: Comp
     w.field_opt("suggestionTypeSpecs", req.suggestion_type_specs)
     w.field_opt("experimentIds", req.experiment_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_QUERY_PROJECTS_LOCATIONS_DATA_STORES_COMPLETION_CONFIG, to, move call, move about)? {
@@ -1464,7 +1464,7 @@ pub fn create_projects_locations_collections_data_stores_controls(req: CreatePro
     w.field_opt("boostAction", req.boost_action)
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_CONTROLS, to, move call, move about)? {
@@ -1651,7 +1651,7 @@ pub fn create_projects_locations_collections_data_stores_serving_configs(req: Cr
     w.field_opt("createTime", req.create_time)
     w.field_opt("mediaConfig", req.media_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -1824,7 +1824,7 @@ pub fn create_projects_locations_collections_data_stores_site_search_engine_targ
     w.field_opt("updateTime", req.update_time)
     w.field_opt("failureReason", req.failure_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SITE_SEARCH_ENGINE_TARGET_SITES, to, move call, move about)? {
@@ -1969,7 +1969,7 @@ pub fn create_projects_locations_collections_engines_assistants(req: CreateProje
     w.field_opt("displayName", req.display_name)
     w.field_opt("defaultWebGroundingToggleOff", req.default_web_grounding_toggle_off)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_ASSISTANTS, to, move call, move about)? {
@@ -2035,7 +2035,7 @@ pub fn create_projects_locations_collections_engines_controls(req: CreateProject
     w.field_opt("boostAction", req.boost_action)
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_CONTROLS, to, move call, move about)? {
@@ -2167,7 +2167,7 @@ pub fn create_projects_locations_collections_engines_serving_configs(req: Create
     w.field_opt("createTime", req.create_time)
     w.field_opt("mediaConfig", req.media_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_SERVING_CONFIGS, to, move call, move about)? {
@@ -2448,7 +2448,7 @@ pub fn create_projects_locations_data_stores_controls(req: CreateProjectsLocatio
     w.field_opt("boostAction", req.boost_action)
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATA_STORES_CONTROLS, to, move call, move about)? {
@@ -2635,7 +2635,7 @@ pub fn create_projects_locations_data_stores_serving_configs(req: CreateProjects
     w.field_opt("createTime", req.create_time)
     w.field_opt("mediaConfig", req.media_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -2808,7 +2808,7 @@ pub fn create_projects_locations_data_stores_site_search_engine_target_sites(req
     w.field_opt("updateTime", req.update_time)
     w.field_opt("failureReason", req.failure_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATA_STORES_SITE_SEARCH_ENGINE_TARGET_SITES, to, move call, move about)? {
@@ -2928,7 +2928,7 @@ pub fn create_projects_locations_identity_mapping_stores(req: CreateProjectsLoca
     w.field_opt("cmekConfig", req.cmek_config)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_IDENTITY_MAPPING_STORES, to, move call, move about)? {
@@ -2994,7 +2994,7 @@ pub fn create_projects_locations_license_configs(req: CreateProjectsLocationsLic
     w.field_opt("autoRenew", req.auto_renew)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_LICENSE_CONFIGS, to, move call, move about)? {
@@ -3105,7 +3105,7 @@ pub fn create_projects_locations_sample_query_sets_sample_queries(req: CreatePro
     w.field_opt("name", req.name)
     w.field_opt("queryEntry", req.query_entry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SAMPLE_QUERY_SETS_SAMPLE_QUERIES, to, move call, move about)? {
@@ -7189,7 +7189,7 @@ pub fn import_projects_locations_collections_data_stores_completion_suggestions(
     w.field_opt("gcsSource", req.gcs_source)
     w.field_opt("errorConfig", req.error_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_COMPLETION_SUGGESTIONS, to, move call, move about)? {
@@ -7241,7 +7241,7 @@ pub fn import_projects_locations_collections_data_stores_suggestion_deny_list_en
     w.field_opt("inlineSource", req.inline_source)
     w.field_opt("gcsSource", req.gcs_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SUGGESTION_DENY_LIST_ENTRIES, to, move call, move about)? {
@@ -7418,7 +7418,7 @@ pub fn import_projects_locations_data_stores_completion_suggestions(req: ImportP
     w.field_opt("gcsSource", req.gcs_source)
     w.field_opt("errorConfig", req.error_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_DATA_STORES_COMPLETION_SUGGESTIONS, to, move call, move about)? {
@@ -7470,7 +7470,7 @@ pub fn import_projects_locations_data_stores_suggestion_deny_list_entries(req: I
     w.field_opt("inlineSource", req.inline_source)
     w.field_opt("gcsSource", req.gcs_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_DATA_STORES_SUGGESTION_DENY_LIST_ENTRIES, to, move call, move about)? {
@@ -7581,7 +7581,7 @@ pub fn import_projects_locations_sample_query_sets_sample_queries(req: ImportPro
     w.field_opt("errorConfig", req.error_config)
     w.field_opt("bigquerySource", req.bigquery_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_SAMPLE_QUERY_SETS_SAMPLE_QUERIES, to, move call, move about)? {
@@ -10829,7 +10829,7 @@ pub fn patch_projects_locations_cmek_configs(req: PatchProjectsLocationsCmekConf
     w.field_opt("state", req.state)
     w.field_opt("kmsKey", req.kms_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CMEK_CONFIGS, to, move call, move about)? {
@@ -11031,7 +11031,7 @@ pub fn patch_projects_locations_collections_data_stores_controls(req: PatchProje
     w.field_opt("boostAction", req.boost_action)
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_CONTROLS, to, move call, move about)? {
@@ -11213,7 +11213,7 @@ pub fn patch_projects_locations_collections_data_stores_serving_configs(req: Pat
     w.field_opt("createTime", req.create_time)
     w.field_opt("mediaConfig", req.media_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -11331,7 +11331,7 @@ pub fn patch_projects_locations_collections_data_stores_site_search_engine_targe
     w.field_opt("updateTime", req.update_time)
     w.field_opt("failureReason", req.failure_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SITE_SEARCH_ENGINE_TARGET_SITES, to, move call, move about)? {
@@ -11472,7 +11472,7 @@ pub fn patch_projects_locations_collections_engines_assistants(req: PatchProject
     w.field_opt("displayName", req.display_name)
     w.field_opt("defaultWebGroundingToggleOff", req.default_web_grounding_toggle_off)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_ASSISTANTS, to, move call, move about)? {
@@ -11535,7 +11535,7 @@ pub fn patch_projects_locations_collections_engines_controls(req: PatchProjectsL
     w.field_opt("boostAction", req.boost_action)
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_CONTROLS, to, move call, move about)? {
@@ -11664,7 +11664,7 @@ pub fn patch_projects_locations_collections_engines_serving_configs(req: PatchPr
     w.field_opt("createTime", req.create_time)
     w.field_opt("mediaConfig", req.media_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_SERVING_CONFIGS, to, move call, move about)? {
@@ -11927,7 +11927,7 @@ pub fn patch_projects_locations_data_stores_controls(req: PatchProjectsLocations
     w.field_opt("boostAction", req.boost_action)
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATA_STORES_CONTROLS, to, move call, move about)? {
@@ -12109,7 +12109,7 @@ pub fn patch_projects_locations_data_stores_serving_configs(req: PatchProjectsLo
     w.field_opt("createTime", req.create_time)
     w.field_opt("mediaConfig", req.media_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -12227,7 +12227,7 @@ pub fn patch_projects_locations_data_stores_site_search_engine_target_sites(req:
     w.field_opt("updateTime", req.update_time)
     w.field_opt("failureReason", req.failure_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATA_STORES_SITE_SEARCH_ENGINE_TARGET_SITES, to, move call, move about)? {
@@ -12290,7 +12290,7 @@ pub fn patch_projects_locations_license_configs(req: PatchProjectsLocationsLicen
     w.field_opt("autoRenew", req.auto_renew)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_LICENSE_CONFIGS, to, move call, move about)? {
@@ -12397,7 +12397,7 @@ pub fn patch_projects_locations_sample_query_sets_sample_queries(req: PatchProje
     w.field_opt("createTime", req.create_time)
     w.field_opt("queryEntry", req.query_entry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_SAMPLE_QUERY_SETS_SAMPLE_QUERIES, to, move call, move about)? {
@@ -12560,7 +12560,7 @@ pub fn provision_projects(req: ProvisionProjectsRequest) -> GoogleLongrunningOpe
     w.field_opt("preProvisionMode", req.pre_provision_mode)
     w.field_opt("acceptDataUseTerms", req.accept_data_use_terms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_PROJECTS, to, move call, move about)? {
@@ -12618,7 +12618,7 @@ pub fn provision_projects_locations(req: ProvisionProjectsLocationsRequest) -> G
     w.field_opt("preProvisionMode", req.pre_provision_mode)
     w.field_opt("acceptDataUseTerms", req.accept_data_use_terms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -13147,7 +13147,7 @@ pub fn rank_projects_locations_ranking_configs(req: RankProjectsLocationsRanking
     w.field_opt("userLabels", req.user_labels)
     w.field_opt("records", req.records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RANK_PROJECTS_LOCATIONS_RANKING_CONFIGS, to, move call, move about)? {
@@ -13527,7 +13527,7 @@ pub fn remove_suggestion_projects_locations_collections_engines_completion_confi
     w.field_opt("removeAllSearchHistorySuggestions", req.remove_all_search_history_suggestions)
     w.field_opt("userInfo", req.user_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_SUGGESTION_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_COMPLETION_CONFIG, to, move call, move about)? {
@@ -14251,7 +14251,7 @@ pub fn set_dedicated_crawl_rate_projects_locations(req: SetDedicatedCrawlRatePro
     w.field_opt("crawlRateScope", req.crawl_rate_scope)
     w.field_opt("crawlType", req.crawl_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_DEDICATED_CRAWL_RATE_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -14482,7 +14482,7 @@ pub fn stream_answer_projects_locations_collections_data_stores_serving_configs(
     w.field_opt("endUserSpec", req.end_user_spec)
     w.field_opt("groundingSpec", req.grounding_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STREAM_ANSWER_PROJECTS_LOCATIONS_COLLECTIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -14545,7 +14545,7 @@ pub fn stream_answer_projects_locations_collections_engines_serving_configs(req:
     w.field_opt("endUserSpec", req.end_user_spec)
     w.field_opt("groundingSpec", req.grounding_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STREAM_ANSWER_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_SERVING_CONFIGS, to, move call, move about)? {
@@ -14608,7 +14608,7 @@ pub fn stream_answer_projects_locations_data_stores_serving_configs(req: StreamA
     w.field_opt("endUserSpec", req.end_user_spec)
     w.field_opt("groundingSpec", req.grounding_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STREAM_ANSWER_PROJECTS_LOCATIONS_DATA_STORES_SERVING_CONFIGS, to, move call, move about)? {
@@ -14664,7 +14664,7 @@ pub fn stream_assist_projects_locations_collections_engines_assistants(req: Stre
     w.field_opt("toolsSpec", req.tools_spec)
     w.field_opt("userMetadata", req.user_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STREAM_ASSIST_PROJECTS_LOCATIONS_COLLECTIONS_ENGINES_ASSISTANTS, to, move call, move about)? {
@@ -14816,7 +14816,7 @@ pub fn update_acl_config_projects_locations(req: UpdateAclConfigProjectsLocation
     w.begin_object()
     w.field_opt("idpConfig", req.idp_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACL_CONFIG_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -14876,7 +14876,7 @@ pub fn update_cmek_config_projects_locations(req: UpdateCmekConfigProjectsLocati
     w.field_opt("state", req.state)
     w.field_opt("kmsKey", req.kms_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CMEK_CONFIG_PROJECTS_LOCATIONS, to, move call, move about)? {

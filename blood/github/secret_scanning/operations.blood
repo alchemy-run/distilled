@@ -115,7 +115,7 @@ pub fn bulk_delete_org_custom_patterns(req: BulkDeleteOrgCustomPatternsRequest) 
     w.field("patterns", req.patterns)
     w.field_opt("post_delete_action", req.post_delete_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(BULK_DELETE_ORG_CUSTOM_PATTERNS, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn bulk_delete_repo_custom_patterns(req: BulkDeleteRepoCustomPatternsRequest
     w.field("patterns", req.patterns)
     w.field_opt("post_delete_action", req.post_delete_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(BULK_DELETE_REPO_CUSTOM_PATTERNS, to, move call, move about)? {
@@ -354,7 +354,7 @@ pub fn create_push_protection_bypass(req: CreatePushProtectionBypassRequest) -> 
     w.field("reason", req.reason)
     w.field_str("placeholder_id", req.placeholder_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PUSH_PROTECTION_BYPASS, to, move call, move about)? {
@@ -1061,7 +1061,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> SecretScanningAlertWithMetadata
     w.field_patch("assignee", req.assignee)
     w.field_patch("validity", req.validity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ALERT, to, move call, move about)? {
@@ -1145,7 +1145,7 @@ pub fn update_org_pattern_configs(req: UpdateOrgPatternConfigsRequest) -> Update
     w.field_opt("provider_pattern_settings", req.provider_pattern_settings)
     w.field_opt("custom_pattern_settings", req.custom_pattern_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_PATTERN_CONFIGS, to, move call, move about)? {

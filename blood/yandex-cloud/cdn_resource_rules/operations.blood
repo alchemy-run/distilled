@@ -36,7 +36,7 @@ pub fn create_resource_rule(req: CreateResourceRuleRequest) -> CreateResourceRul
     w.field_opt("originsGroupId", req.origins_group_id)
     w.field_opt("originProtocol", req.origin_protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_RULE, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn update_resource_rule(req: UpdateResourceRuleRequest) -> UpdateResourceRul
     w.field_opt("originProtocol", req.origin_protocol)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESOURCE_RULE, to, move call, move about)? {

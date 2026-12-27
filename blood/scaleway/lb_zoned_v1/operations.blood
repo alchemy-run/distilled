@@ -178,7 +178,7 @@ pub fn create_acl(req: CreateAclRequest) -> Acl
     w.field("index", req.index)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACL, to, move call, move about)? {
@@ -241,7 +241,7 @@ pub fn create_backend(req: CreateBackendRequest) -> Backend
     w.field_patch("timeout_queue", req.timeout_queue)
     w.field_patch("host", req.host)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKEND, to, move call, move about)? {
@@ -429,7 +429,7 @@ pub fn create_lb(req: CreateLbRequest) -> Lb
     w.field_opt("type", req.r#type)
     w.field_opt("ssl_compatibility_level", req.ssl_compatibility_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LB, to, move call, move about)? {
@@ -2290,7 +2290,7 @@ pub fn set_acls(req: SetAclsRequest) -> SetAclsResponse
     w.begin_object()
     w.field("acls", req.acls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ACLS, to, move call, move about)? {
@@ -2457,7 +2457,7 @@ pub fn update_acl(req: UpdateAclRequest) -> Acl
     w.field("index", req.index)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACL, to, move call, move about)? {
@@ -2517,7 +2517,7 @@ pub fn update_backend(req: UpdateBackendRequest) -> Backend
     w.field_patch("timeout_queue", req.timeout_queue)
     w.field_patch("host", req.host)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BACKEND, to, move call, move about)? {
@@ -2663,7 +2663,7 @@ pub fn update_health_check(req: UpdateHealthCheckRequest) -> HealthCheck
     w.field_patch("https_config", req.https_config)
     w.field_patch("transient_check_delay", req.transient_check_delay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HEALTH_CHECK, to, move call, move about)? {
@@ -2749,7 +2749,7 @@ pub fn update_lb(req: UpdateLbRequest) -> Lb
     w.field_opt("tags", req.tags)
     w.field_opt("ssl_compatibility_level", req.ssl_compatibility_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LB, to, move call, move about)? {

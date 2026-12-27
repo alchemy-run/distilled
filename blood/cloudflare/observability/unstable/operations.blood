@@ -1239,7 +1239,7 @@ pub fn update_config_dataset(req: UpdateConfigDatasetRequest) -> UpdateConfigDat
     w.field_opt("overrides", req.overrides)
     w.field("send_to", req.send_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONFIG_DATASET, to, move call, move about)? {
@@ -1276,7 +1276,7 @@ pub fn update_issue(req: UpdateIssueRequest) -> UpdateIssueResponse
     w.field_opt("status", req.status)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ISSUE, to, move call, move about)? {
@@ -1363,7 +1363,7 @@ pub fn update_tracing_rule(req: UpdateTracingRuleRequest) -> UpdateTracingRuleRe
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TRACING_RULE, to, move call, move about)? {
@@ -1403,7 +1403,7 @@ pub fn update_tracing_settings(req: UpdateTracingSettingsRequest) -> UpdateTraci
     w.field_opt("propagation_policy", req.propagation_policy)
     w.field_opt("sampling_ratio", req.sampling_ratio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRACING_SETTINGS, to, move call, move about)? {

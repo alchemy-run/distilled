@@ -127,7 +127,7 @@ pub fn add_endpoints(req: AddEndpointsRequest) -> AddEndpointsResponse
     w.begin_object()
     w.field("endpoints", req.endpoints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ENDPOINTS, to, move call, move about)? {
@@ -179,7 +179,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> Cluster
     w.field_opt("tls_enabled", req.tls_enabled)
     w.field_opt("cluster_settings", req.cluster_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -1013,7 +1013,7 @@ pub fn set_endpoints(req: SetEndpointsRequest) -> SetEndpointsResponse
     w.begin_object()
     w.field("endpoints", req.endpoints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ENDPOINTS, to, move call, move about)? {
@@ -1100,7 +1100,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> Endpoint
     w.field_patch("private_network", req.private_network)
     w.field_patch("public_network", req.public_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENDPOINT, to, move call, move about)? {

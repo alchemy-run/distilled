@@ -186,7 +186,7 @@ pub fn create_policy(req: CreatePolicyInput) -> CreatePolicyOutput
     w.field_opt("isPublished", req.is_published)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -440,7 +440,7 @@ pub fn create_scope(req: CreateScopeInput) -> CreateScopeOutput
     w.field_opt("isPublished", req.is_published)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCOPE, to, move call, move about)? {
@@ -567,7 +567,7 @@ pub fn create_template(req: CreateTemplateInput) -> CreateTemplateOutput
     w.field_opt("isPublished", req.is_published)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TEMPLATE, to, move call, move about)? {
@@ -960,7 +960,7 @@ pub fn generate_rule_configuration(req: GenerateRuleConfigurationRequest) -> Gen
     w.field_opt("currentConfiguration", req.current_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_RULE_CONFIGURATION, to, move call, move about)? {
@@ -2726,7 +2726,7 @@ pub fn put_admin_account(req: PutAdminAccountRequest) -> PutAdminAccountResponse
     w.field("priority", req.priority)
     w.field_opt("adminScope", req.admin_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ADMIN_ACCOUNT, to, move call, move about)? {
@@ -2961,7 +2961,7 @@ pub fn update_policy(req: UpdatePolicyInput) -> UpdatePolicyOutput
     w.field("isPublished", req.is_published)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_POLICY, to, move call, move about)? {
@@ -3092,7 +3092,7 @@ pub fn update_scope(req: UpdateScopeInput) -> UpdateScopeOutput
     w.field("isPublished", req.is_published)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCOPE, to, move call, move about)? {

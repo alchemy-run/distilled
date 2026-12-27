@@ -147,7 +147,7 @@ pub fn insert_accounts_products_local_inventories(req: InsertAccountsProductsLoc
     w.field_opt("localInventoryAttributes", req.local_inventory_attributes)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ACCOUNTS_PRODUCTS_LOCAL_INVENTORIES, to, move call, move about)? {
@@ -207,7 +207,7 @@ pub fn insert_accounts_products_regional_inventories(req: InsertAccountsProducts
     w.field_opt("region", req.r#region)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ACCOUNTS_PRODUCTS_REGIONAL_INVENTORIES, to, move call, move about)? {

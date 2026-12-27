@@ -52,7 +52,7 @@ pub fn cassandra_clusters_create_update(req: CassandraClustersCreateUpdateReques
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CASSANDRA_CLUSTERS_CREATE_UPDATE, to, move call, move about)? {
@@ -180,7 +180,7 @@ pub fn cassandra_data_centers_create_update(req: CassandraDataCentersCreateUpdat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CASSANDRA_DATA_CENTERS_CREATE_UPDATE, to, move call, move about)? {
@@ -233,7 +233,7 @@ pub fn cassandra_resources_create_update_cassandra_keyspace(req: CassandraResour
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CASSANDRA_RESOURCES_CREATE_UPDATE_CASSANDRA_KEYSPACE, to, move call, move about)? {
@@ -333,7 +333,7 @@ pub fn cassandra_resources_create_update_cassandra_role_definition(req: Cassandr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CASSANDRA_RESOURCES_CREATE_UPDATE_CASSANDRA_ROLE_DEFINITION, to, move call, move about)? {
@@ -388,7 +388,7 @@ pub fn cassandra_resources_create_update_cassandra_table(req: CassandraResources
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CASSANDRA_RESOURCES_CREATE_UPDATE_CASSANDRA_TABLE, to, move call, move about)? {
@@ -429,7 +429,7 @@ pub fn create_fleet(req: CreateFleetRequest) -> CreateFleetResponse
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FLEET, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_fleetspace(req: CreateFleetspaceRequest) -> CreateFleetspaceRespon
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FLEETSPACE, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn create_fleetspace_account(req: CreateFleetspaceAccountRequest) -> CreateF
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FLEETSPACE_ACCOUNT, to, move call, move about)? {
@@ -578,7 +578,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SERVICE, to, move call, move about)? {
@@ -629,7 +629,7 @@ pub fn database_accounts_create_or_update(req: DatabaseAccountsCreateOrUpdateReq
     w.field_opt("kind", req.kind)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATABASE_ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4117,7 +4117,7 @@ pub fn gremlin_resources_create_update_gremlin_database(req: GremlinResourcesCre
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GREMLIN_RESOURCES_CREATE_UPDATE_GREMLIN_DATABASE, to, move call, move about)? {
@@ -4172,7 +4172,7 @@ pub fn gremlin_resources_create_update_gremlin_graph(req: GremlinResourcesCreate
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GREMLIN_RESOURCES_CREATE_UPDATE_GREMLIN_GRAPH, to, move call, move about)? {
@@ -4272,7 +4272,7 @@ pub fn gremlin_resources_create_update_gremlin_role_definition(req: GremlinResou
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GREMLIN_RESOURCES_CREATE_UPDATE_GREMLIN_ROLE_DEFINITION, to, move call, move about)? {
@@ -10446,7 +10446,7 @@ pub fn mongo_db_resources_create_update_mongo_db_collection(req: MongoDBResource
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MONGO_DB_RESOURCES_CREATE_UPDATE_MONGO_DB_COLLECTION, to, move call, move about)? {
@@ -10499,7 +10499,7 @@ pub fn mongo_db_resources_create_update_mongo_db_database(req: MongoDBResourcesC
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MONGO_DB_RESOURCES_CREATE_UPDATE_MONGO_DB_DATABASE, to, move call, move about)? {
@@ -10548,7 +10548,7 @@ pub fn mongo_db_resources_create_update_mongo_role_definition(req: MongoDBResour
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MONGO_DB_RESOURCES_CREATE_UPDATE_MONGO_ROLE_DEFINITION, to, move call, move about)? {
@@ -10697,7 +10697,7 @@ pub fn mongo_mi_resources_create_update_mongo_mi_role_definition(req: MongoMIRes
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MONGO_MI_RESOURCES_CREATE_UPDATE_MONGO_MI_ROLE_DEFINITION, to, move call, move about)? {
@@ -10838,7 +10838,7 @@ pub fn regenerate_database_account_key(req: RegenerateDatabaseAccountKeyRequest)
     w.begin_object()
     w.field("keyKind", req.key_kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_DATABASE_ACCOUNT_KEY, to, move call, move about)? {
@@ -10991,7 +10991,7 @@ pub fn sql_resources_create_update_sql_container(req: SqlResourcesCreateUpdateSq
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_RESOURCES_CREATE_UPDATE_SQL_CONTAINER, to, move call, move about)? {
@@ -11044,7 +11044,7 @@ pub fn sql_resources_create_update_sql_database(req: SqlResourcesCreateUpdateSql
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_RESOURCES_CREATE_UPDATE_SQL_DATABASE, to, move call, move about)? {
@@ -11142,7 +11142,7 @@ pub fn sql_resources_create_update_sql_role_definition(req: SqlResourcesCreateUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_RESOURCES_CREATE_UPDATE_SQL_ROLE_DEFINITION, to, move call, move about)? {
@@ -11199,7 +11199,7 @@ pub fn sql_resources_create_update_sql_stored_procedure(req: SqlResourcesCreateU
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_RESOURCES_CREATE_UPDATE_SQL_STORED_PROCEDURE, to, move call, move about)? {
@@ -11256,7 +11256,7 @@ pub fn sql_resources_create_update_sql_trigger(req: SqlResourcesCreateUpdateSqlT
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_RESOURCES_CREATE_UPDATE_SQL_TRIGGER, to, move call, move about)? {
@@ -11313,7 +11313,7 @@ pub fn sql_resources_create_update_sql_user_defined_function(req: SqlResourcesCr
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SQL_RESOURCES_CREATE_UPDATE_SQL_USER_DEFINED_FUNCTION, to, move call, move about)? {
@@ -11541,7 +11541,7 @@ pub fn table_resources_create_update_table(req: TableResourcesCreateUpdateTableR
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TABLE_RESOURCES_CREATE_UPDATE_TABLE, to, move call, move about)? {
@@ -11640,7 +11640,7 @@ pub fn table_resources_create_update_table_role_definition(req: TableResourcesCr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TABLE_RESOURCES_CREATE_UPDATE_TABLE_ROLE_DEFINITION, to, move call, move about)? {
@@ -11690,7 +11690,7 @@ pub fn update_cassandra_cluster(req: UpdateCassandraClusterRequest) -> UpdateCas
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CASSANDRA_CLUSTER, to, move call, move about)? {
@@ -11739,7 +11739,7 @@ pub fn update_cassandra_data_center(req: UpdateCassandraDataCenterRequest) -> Up
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CASSANDRA_DATA_CENTER, to, move call, move about)? {
@@ -11793,7 +11793,7 @@ pub fn update_cassandra_resource_cassandra_keyspace_throughput(req: UpdateCassan
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CASSANDRA_RESOURCE_CASSANDRA_KEYSPACE_THROUGHPUT, to, move call, move about)? {
@@ -11849,7 +11849,7 @@ pub fn update_cassandra_resource_cassandra_table_throughput(req: UpdateCassandra
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CASSANDRA_RESOURCE_CASSANDRA_TABLE_THROUGHPUT, to, move call, move about)? {
@@ -11898,7 +11898,7 @@ pub fn update_database_account(req: UpdateDatabaseAccountRequest) -> UpdateDatab
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATABASE_ACCOUNT, to, move call, move about)? {
@@ -11938,7 +11938,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> UpdateFleetResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLEET, to, move call, move about)? {
@@ -11988,7 +11988,7 @@ pub fn update_fleetspace(req: UpdateFleetspaceRequest) -> UpdateFleetspaceRespon
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLEETSPACE, to, move call, move about)? {
@@ -12042,7 +12042,7 @@ pub fn update_gremlin_resource_gremlin_database_throughput(req: UpdateGremlinRes
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GREMLIN_RESOURCE_GREMLIN_DATABASE_THROUGHPUT, to, move call, move about)? {
@@ -12098,7 +12098,7 @@ pub fn update_gremlin_resource_gremlin_graph_throughput(req: UpdateGremlinResour
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GREMLIN_RESOURCE_GREMLIN_GRAPH_THROUGHPUT, to, move call, move about)? {
@@ -12154,7 +12154,7 @@ pub fn update_mongo_db_resource_mongo_db_collection_throughput(req: UpdateMongoD
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONGO_DB_RESOURCE_MONGO_DB_COLLECTION_THROUGHPUT, to, move call, move about)? {
@@ -12208,7 +12208,7 @@ pub fn update_mongo_db_resource_mongo_db_database_throughput(req: UpdateMongoDBR
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONGO_DB_RESOURCE_MONGO_DB_DATABASE_THROUGHPUT, to, move call, move about)? {
@@ -12264,7 +12264,7 @@ pub fn update_sql_resource_sql_container_throughput(req: UpdateSqlResourceSqlCon
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SQL_RESOURCE_SQL_CONTAINER_THROUGHPUT, to, move call, move about)? {
@@ -12318,7 +12318,7 @@ pub fn update_sql_resource_sql_database_throughput(req: UpdateSqlResourceSqlData
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SQL_RESOURCE_SQL_DATABASE_THROUGHPUT, to, move call, move about)? {
@@ -12372,7 +12372,7 @@ pub fn update_table_resource_table_throughput(req: UpdateTableResourceTableThrou
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TABLE_RESOURCE_TABLE_THROUGHPUT, to, move call, move about)? {

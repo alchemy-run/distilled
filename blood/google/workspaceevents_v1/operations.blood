@@ -80,7 +80,7 @@ pub fn create_subscriptions(req: CreateSubscriptionsRequest) -> Operation
     w.field_opt("ttl", req.ttl)
     w.field_opt("suspensionReason", req.suspension_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBSCRIPTIONS, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn patch_subscriptions(req: PatchSubscriptionsRequest) -> Operation
     w.field_opt("ttl", req.ttl)
     w.field_opt("suspensionReason", req.suspension_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SUBSCRIPTIONS, to, move call, move about)? {

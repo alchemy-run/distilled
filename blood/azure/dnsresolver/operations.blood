@@ -49,7 +49,7 @@ pub fn bulk_dns_resolver_domain_list(req: BulkDnsResolverDomainListRequest) -> B
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_DNS_RESOLVER_DOMAIN_LIST, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn dns_resolver_policy_virtual_network_links_create_or_update(req: DnsResolv
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DNS_RESOLVER_POLICY_VIRTUAL_NETWORK_LINKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -763,7 +763,7 @@ pub fn dns_security_rules_create_or_update(req: DnsSecurityRulesCreateOrUpdateRe
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DNS_SECURITY_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -804,7 +804,7 @@ pub fn forwarding_rules_create_or_update(req: ForwardingRulesCreateOrUpdateReque
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FORWARDING_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1197,7 +1197,7 @@ pub fn inbound_endpoints_create_or_update(req: InboundEndpointsCreateOrUpdateReq
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INBOUND_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2734,7 +2734,7 @@ pub fn update_dns_security_rule(req: UpdateDnsSecurityRuleRequest) -> UpdateDnsS
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DNS_SECURITY_RULE, to, move call, move about)? {
@@ -2775,7 +2775,7 @@ pub fn update_forwarding_rule(req: UpdateForwardingRuleRequest) -> UpdateForward
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FORWARDING_RULE, to, move call, move about)? {
@@ -2971,7 +2971,7 @@ pub fn virtual_network_links_create_or_update(req: VirtualNetworkLinksCreateOrUp
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_NETWORK_LINKS_CREATE_OR_UPDATE, to, move call, move about)? {

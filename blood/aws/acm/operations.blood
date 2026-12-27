@@ -114,7 +114,7 @@ pub fn create_acme_domain_validation(req: CreateAcmeDomainValidationRequest) -> 
     w.field("PrevalidationOptions", req.prevalidation_options)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACME_DOMAIN_VALIDATION, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn create_acme_endpoint(req: CreateAcmeEndpointRequest) -> CreateAcmeEndpoin
     w.field_opt("Tags", req.tags)
     w.field_opt("CertificateTags", req.certificate_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACME_ENDPOINT, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn create_acme_external_account_binding(req: CreateAcmeExternalAccountBindin
     w.field_opt("Expiration", req.expiration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACME_EXTERNAL_ACCOUNT_BINDING, to, move call, move about)? {
@@ -1037,7 +1037,7 @@ pub fn get_inventory_insights(req: GetInventoryInsightsInput) -> GetInventoryIns
     w.begin_object()
     w.field("RequestedAggregates", req.requested_aggregates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_INVENTORY_INSIGHTS, to, move call, move about)? {
@@ -1581,7 +1581,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     w.field_opt("SortBy", req.sort_by)
     w.field_opt("SortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CERTIFICATES, to, move call, move about)? {
@@ -1681,7 +1681,7 @@ pub fn list_inventory_findings(req: ListInventoryFindingsInput) -> ListInventory
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INVENTORY_FINDINGS, to, move call, move about)? {
@@ -2132,7 +2132,7 @@ pub fn put_inventory_configuration(req: PutInventoryConfigurationInput) -> PutIn
     w.field_opt("ExpiryNotification", req.expiry_notification)
     w.field_opt("InventoryTier", req.inventory_tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_INVENTORY_CONFIGURATION, to, move call, move about)? {
@@ -2382,7 +2382,7 @@ pub fn request_certificate(req: RequestCertificateRequest) -> RequestCertificate
     w.field_opt("CertificateUsage", req.certificate_usage)
     w.field_opt("RootHierarchyType", req.root_hierarchy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REQUEST_CERTIFICATE, to, move call, move about)? {
@@ -2637,7 +2637,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> RevokeCertificateRes
     w.field_str("CertificateArn", req.certificate_arn)
     w.field("RevocationReason", req.revocation_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_CERTIFICATE, to, move call, move about)? {
@@ -2691,7 +2691,7 @@ pub fn revoke_member_certificate(req: RevokeMemberCertificateInput) -> RevokeMem
     w.field_str("CertificateArn", req.certificate_arn)
     w.field("RevocationReason", req.revocation_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_MEMBER_CERTIFICATE, to, move call, move about)? {
@@ -2745,7 +2745,7 @@ pub fn revoke_member_issued_certificate(req: RevokeMemberIssuedCertificateInput)
     w.field_str("CertificateSerial", req.certificate_serial)
     w.field("RevocationReason", req.revocation_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_MEMBER_ISSUED_CERTIFICATE, to, move call, move about)? {
@@ -2890,7 +2890,7 @@ pub fn search_inventory(req: SearchInventoryInput) -> SearchInventoryOutput
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_INVENTORY, to, move call, move about)? {
@@ -3060,7 +3060,7 @@ pub fn update_acme_domain_validation(req: UpdateAcmeDomainValidationRequest) -> 
     w.field_str("AcmeDomainValidationArn", req.acme_domain_validation_arn)
     w.field_opt("PrevalidationOptions", req.prevalidation_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACME_DOMAIN_VALIDATION, to, move call, move about)? {
@@ -3110,7 +3110,7 @@ pub fn update_acme_endpoint(req: UpdateAcmeEndpointRequest) -> ()
     w.field_opt("Contact", req.contact)
     w.field_opt("CertificateAuthority", req.certificate_authority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACME_ENDPOINT, to, move call, move about)? {
@@ -3162,7 +3162,7 @@ pub fn update_certificate_options(req: UpdateCertificateOptionsRequest) -> ()
     w.field_str("CertificateArn", req.certificate_arn)
     w.field("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CERTIFICATE_OPTIONS, to, move call, move about)? {
@@ -3245,7 +3245,7 @@ pub fn update_member_certificate_authority(req: UpdateMemberCertificateAuthority
     w.field_opt("Status", req.status)
     w.field_opt("RevocationConfiguration", req.revocation_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEMBER_CERTIFICATE_AUTHORITY, to, move call, move about)? {
@@ -3299,7 +3299,7 @@ pub fn update_member_certificate_options(req: UpdateMemberCertificateOptionsInpu
     w.field_str("CertificateArn", req.certificate_arn)
     w.field("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEMBER_CERTIFICATE_OPTIONS, to, move call, move about)? {

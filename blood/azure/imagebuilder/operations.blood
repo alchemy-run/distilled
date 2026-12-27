@@ -655,7 +655,7 @@ pub fn triggers_create_or_update(req: TriggersCreateOrUpdateRequest) -> Triggers
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TRIGGERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -705,7 +705,7 @@ pub fn update_virtual_machine_image_template(req: UpdateVirtualMachineImageTempl
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_IMAGE_TEMPLATE, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn virtual_machine_image_templates_create_or_update(req: VirtualMachineImage
     w.field_opt("properties", req.properties)
     w.field("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_IMAGE_TEMPLATES_CREATE_OR_UPDATE, to, move call, move about)? {

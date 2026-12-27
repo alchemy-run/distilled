@@ -431,7 +431,7 @@ pub fn create_presigned_url(req: CreatePresignedUrlInput) -> CreatePresignedUrlO
     w.field("scope", req.r#scope)
     w.field_opt("sessionId", req.session_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("instance-id", req.instance_id.clone()))
@@ -1132,7 +1132,7 @@ pub fn import_document(req: ImportDocumentInput) -> ImportDocumentOutput
     w.field("scope", req.r#scope)
     w.field_opt("sessionId", req.session_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("instance-id", req.instance_id.clone()))
@@ -1526,7 +1526,7 @@ pub fn predict_q_app(req: PredictQAppInput) -> PredictQAppOutput
     w.begin_object()
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("instance-id", req.instance_id.clone()))
@@ -1813,7 +1813,7 @@ pub fn update_library_item(req: UpdateLibraryItemInput) -> UpdateLibraryItemOutp
     w.field_opt("status", req.status)
     w.field_opt("categories", req.categories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("instance-id", req.instance_id.clone()))
@@ -1996,7 +1996,7 @@ pub fn update_q_app_permissions(req: UpdateQAppPermissionsInput) -> UpdateQAppPe
     w.field_opt("grantPermissions", req.grant_permissions)
     w.field_opt("revokePermissions", req.revoke_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("instance-id", req.instance_id.clone()))

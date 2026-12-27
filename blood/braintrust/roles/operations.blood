@@ -39,7 +39,7 @@ pub fn create_role(req: CreateRoleRequest) -> Role
     w.field_patch("member_roles", req.member_roles)
     w.field_patch("org_name", req.org_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn put_role(req: PutRoleRequest) -> Role
     w.field_patch("member_roles", req.member_roles)
     w.field_patch("org_name", req.org_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ROLE, to, move call, move about)? {
@@ -289,7 +289,7 @@ pub fn update_role(req: UpdateRoleRequest) -> Role
     w.field_patch("add_member_roles", req.add_member_roles)
     w.field_patch("remove_member_roles", req.remove_member_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROLE, to, move call, move about)? {

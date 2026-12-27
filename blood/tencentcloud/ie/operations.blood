@@ -114,7 +114,7 @@ pub fn create_media_quality_restoration_task(req: CreateMediaQualityRestorationT
     w.field_opt("CallbackInfo", req.callback_info)
     w.field_opt("TopSpeedCodecChannel", req.top_speed_codec_channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

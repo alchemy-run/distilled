@@ -39,7 +39,7 @@ pub fn confirm_vrack_termination(req: ConfirmVrackTerminationRequest) -> str
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_VRACK_TERMINATION, to, move call, move about)? {
@@ -2262,7 +2262,7 @@ pub fn put_vrack_ipv6_bridged_subrange(req: PutVrackIpv6BridgedSubrangeRequest) 
     w.begin_object()
     w.field_opt("slaac", req.slaac)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VRACK_IPV6_BRIDGED_SUBRANGE, to, move call, move about)? {

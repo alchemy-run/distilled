@@ -1053,7 +1053,7 @@ pub fn rotate_relay_token(req: RotateRelayTokenRequest) -> RotateRelayTokenRespo
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ROTATE_RELAY_TOKEN, to, move call, move about)? {

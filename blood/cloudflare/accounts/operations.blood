@@ -122,7 +122,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     w.field_opt("type", req.r#type)
     w.field_opt("unit", req.unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -226,7 +226,7 @@ pub fn create_billing_payment_method(req: CreateBillingPaymentMethodRequest) -> 
     w.field_opt("type", req.r#type)
     w.field_opt("zipcode", req.zipcode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_PAYMENT_METHOD, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn create_member(req: CreateMemberRequest) -> CreateMemberResponse
     w.field_opt("status", req.status)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEMBER, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     w.field_opt("not_before", req.not_before)
     w.field("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN, to, move call, move about)? {
@@ -2739,7 +2739,7 @@ pub fn update_billing_payment_method(req: UpdateBillingPaymentMethodRequest) -> 
     w.field_opt("type", req.r#type)
     w.field_opt("zipcode", req.zipcode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BILLING_PAYMENT_METHOD, to, move call, move about)? {
@@ -2784,7 +2784,7 @@ pub fn update_member(req: UpdateMemberRequest) -> UpdateMemberResponse
     w.field_opt("roles", req.roles)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MEMBER, to, move call, move about)? {
@@ -2932,7 +2932,7 @@ pub fn update_token(req: UpdateTokenRequest) -> UpdateTokenResponse
     w.field("policies", req.policies)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TOKEN, to, move call, move about)? {

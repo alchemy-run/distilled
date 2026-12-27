@@ -295,7 +295,7 @@ pub fn create_projects_notification_channels(req: CreateProjectsNotificationChan
     w.field_opt("displayName", req.display_name)
     w.field_opt("mutationRecords", req.mutation_records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_NOTIFICATION_CHANNELS, to, move call, move about)? {
@@ -472,7 +472,7 @@ pub fn create_projects_uptime_check_configs(req: CreateProjectsUptimeCheckConfig
     w.field_opt("internalCheckers", req.internal_checkers)
     w.field_opt("monitoredResource", req.monitored_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_UPTIME_CHECK_CONFIGS, to, move call, move about)? {
@@ -654,7 +654,7 @@ pub fn create_services_service_level_objectives(req: CreateServicesServiceLevelO
     w.field_opt("displayName", req.display_name)
     w.field_opt("goal", req.goal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICES_SERVICE_LEVEL_OBJECTIVES, to, move call, move about)? {
@@ -2804,7 +2804,7 @@ pub fn patch_projects_notification_channels(req: PatchProjectsNotificationChanne
     w.field_opt("displayName", req.display_name)
     w.field_opt("mutationRecords", req.mutation_records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_NOTIFICATION_CHANNELS, to, move call, move about)? {
@@ -2929,7 +2929,7 @@ pub fn patch_projects_uptime_check_configs(req: PatchProjectsUptimeCheckConfigsR
     w.field_opt("internalCheckers", req.internal_checkers)
     w.field_opt("monitoredResource", req.monitored_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_UPTIME_CHECK_CONFIGS, to, move call, move about)? {
@@ -3053,7 +3053,7 @@ pub fn patch_services_service_level_objectives(req: PatchServicesServiceLevelObj
     w.field_opt("displayName", req.display_name)
     w.field_opt("goal", req.goal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SERVICES_SERVICE_LEVEL_OBJECTIVES, to, move call, move about)? {

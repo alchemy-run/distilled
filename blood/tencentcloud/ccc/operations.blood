@@ -427,7 +427,7 @@ pub fn create_ai_call(req: CreateAICallRequest) -> CreateAICallResponse
     w.field_opt("AcquireTimeoutSecond", req.acquire_timeout_second)
     w.field_opt("CustomSTTConfig", req.custom_stt_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

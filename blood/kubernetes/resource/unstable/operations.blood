@@ -53,7 +53,7 @@ pub fn create_resource_v1alpha3_device_taint_rule(req: CreateResourceV1alpha3Dev
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_V1ALPHA3_DEVICE_TAINT_RULE, to, move call, move about)? {
@@ -105,7 +105,7 @@ pub fn create_resource_v1alpha3_resource_pool_status_request(req: CreateResource
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_V1ALPHA3_RESOURCE_POOL_STATUS_REQUEST, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn create_resource_v1beta2_device_class(req: CreateResourceV1beta2DeviceClas
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_V1BETA2_DEVICE_CLASS, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn create_resource_v1beta2_device_taint_rule(req: CreateResourceV1beta2Devic
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_V1BETA2_DEVICE_TAINT_RULE, to, move call, move about)? {
@@ -271,7 +271,7 @@ pub fn create_resource_v1beta2_namespaced_resource_claim(req: CreateResourceV1be
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_V1BETA2_NAMESPACED_RESOURCE_CLAIM, to, move call, move about)? {
@@ -329,7 +329,7 @@ pub fn create_resource_v1beta2_namespaced_resource_claim_template(req: CreateRes
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_V1BETA2_NAMESPACED_RESOURCE_CLAIM_TEMPLATE, to, move call, move about)? {
@@ -2045,7 +2045,7 @@ pub fn patch_resource_v1alpha3_device_taint_rule(req: PatchResourceV1alpha3Devic
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2114,7 +2114,7 @@ pub fn patch_resource_v1alpha3_device_taint_rule_status(req: PatchResourceV1alph
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2177,7 +2177,7 @@ pub fn patch_resource_v1alpha3_resource_pool_status_request(req: PatchResourceV1
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2236,7 +2236,7 @@ pub fn patch_resource_v1alpha3_resource_pool_status_request_status(req: PatchRes
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2298,7 +2298,7 @@ pub fn patch_resource_v1beta2_device_class(req: PatchResourceV1beta2DeviceClassR
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2366,7 +2366,7 @@ pub fn patch_resource_v1beta2_device_taint_rule(req: PatchResourceV1beta2DeviceT
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2435,7 +2435,7 @@ pub fn patch_resource_v1beta2_device_taint_rule_status(req: PatchResourceV1beta2
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2505,7 +2505,7 @@ pub fn patch_resource_v1beta2_namespaced_resource_claim(req: PatchResourceV1beta
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2576,7 +2576,7 @@ pub fn patch_resource_v1beta2_namespaced_resource_claim_status(req: PatchResourc
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2645,7 +2645,7 @@ pub fn patch_resource_v1beta2_namespaced_resource_claim_template(req: PatchResou
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -3182,7 +3182,7 @@ pub fn replace_resource_v1alpha3_device_taint_rule(req: ReplaceResourceV1alpha3D
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1ALPHA3_DEVICE_TAINT_RULE, to, move call, move about)? {
@@ -3243,7 +3243,7 @@ pub fn replace_resource_v1alpha3_device_taint_rule_status(req: ReplaceResourceV1
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1ALPHA3_DEVICE_TAINT_RULE_STATUS, to, move call, move about)? {
@@ -3298,7 +3298,7 @@ pub fn replace_resource_v1alpha3_resource_pool_status_request(req: ReplaceResour
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1ALPHA3_RESOURCE_POOL_STATUS_REQUEST, to, move call, move about)? {
@@ -3349,7 +3349,7 @@ pub fn replace_resource_v1alpha3_resource_pool_status_request_status(req: Replac
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1ALPHA3_RESOURCE_POOL_STATUS_REQUEST_STATUS, to, move call, move about)? {
@@ -3403,7 +3403,7 @@ pub fn replace_resource_v1beta2_device_class(req: ReplaceResourceV1beta2DeviceCl
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1BETA2_DEVICE_CLASS, to, move call, move about)? {
@@ -3463,7 +3463,7 @@ pub fn replace_resource_v1beta2_device_taint_rule(req: ReplaceResourceV1beta2Dev
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1BETA2_DEVICE_TAINT_RULE, to, move call, move about)? {
@@ -3524,7 +3524,7 @@ pub fn replace_resource_v1beta2_device_taint_rule_status(req: ReplaceResourceV1b
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1BETA2_DEVICE_TAINT_RULE_STATUS, to, move call, move about)? {
@@ -3586,7 +3586,7 @@ pub fn replace_resource_v1beta2_namespaced_resource_claim(req: ReplaceResourceV1
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1BETA2_NAMESPACED_RESOURCE_CLAIM, to, move call, move about)? {
@@ -3649,7 +3649,7 @@ pub fn replace_resource_v1beta2_namespaced_resource_claim_status(req: ReplaceRes
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1BETA2_NAMESPACED_RESOURCE_CLAIM_STATUS, to, move call, move about)? {
@@ -3710,7 +3710,7 @@ pub fn replace_resource_v1beta2_namespaced_resource_claim_template(req: ReplaceR
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESOURCE_V1BETA2_NAMESPACED_RESOURCE_CLAIM_TEMPLATE, to, move call, move about)? {

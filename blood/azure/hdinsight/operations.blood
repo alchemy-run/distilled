@@ -83,7 +83,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -126,7 +126,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -1804,7 +1804,7 @@ pub fn locations_validate_cluster_create_request(req: LocationsValidateClusterCr
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("fetchAaddsResource", req.fetch_aadds_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOCATIONS_VALIDATE_CLUSTER_CREATE_REQUEST, to, move call, move about)? {
@@ -1845,7 +1845,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2085,7 +2085,7 @@ pub fn update_cluster_auto_scale_configuration(req: UpdateClusterAutoScaleConfig
     w.begin_object()
     w.field_opt("autoscale", req.autoscale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CLUSTER_AUTO_SCALE_CONFIGURATION, to, move call, move about)? {

@@ -369,7 +369,7 @@ pub fn update_device_network(req: UpdateDeviceNetworkRequest) -> ()
     w.field_patch("dhcp_range_stop", req.dhcp_range_stop)
     w.field_patch("dhcp_lease_time", req.dhcp_lease_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEVICE_NETWORK, to, move call, move about)? {

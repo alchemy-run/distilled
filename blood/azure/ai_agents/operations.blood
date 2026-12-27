@@ -116,7 +116,7 @@ pub fn create_agent(req: CreateAgentRequest) -> Agent
     w.field_patch("response_format", req.response_format)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT, to, move call, move about)? {
@@ -343,7 +343,7 @@ pub fn create_vector_store_file_batch_vector_store_file_batch(req: CreateVectorS
     w.field_opt("data_sources", req.data_sources)
     w.field_opt("chunking_strategy", req.chunking_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VECTOR_STORE_FILE_BATCH_VECTOR_STORE_FILE_BATCH, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn create_vector_store_file_vector_store_file(req: CreateVectorStoreFileVect
     w.field_opt("data_source", req.data_source)
     w.field_opt("chunking_strategy", req.chunking_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VECTOR_STORE_FILE_VECTOR_STORE_FILE, to, move call, move about)? {
@@ -423,7 +423,7 @@ pub fn create_vector_store_vector_store(req: CreateVectorStoreVectorStoreRequest
     w.field_opt("chunking_strategy", req.chunking_strategy)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VECTOR_STORE_VECTOR_STORE, to, move call, move about)? {
@@ -1341,7 +1341,7 @@ pub fn modify_vector_store_vector_store(req: ModifyVectorStoreVectorStoreRequest
     w.field_patch("expires_after", req.expires_after)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODIFY_VECTOR_STORE_VECTOR_STORE, to, move call, move about)? {
@@ -1382,7 +1382,7 @@ pub fn submit_run_tool_outputs_to_run(req: SubmitRunToolOutputsToRunRequest) -> 
     w.field("tool_outputs", req.tool_outputs)
     w.field_patch("stream", req.stream)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_RUN_TOOL_OUTPUTS_TO_RUN, to, move call, move about)? {
@@ -1428,7 +1428,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> Agent
     w.field_patch("response_format", req.response_format)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_AGENT, to, move call, move about)? {
@@ -1544,7 +1544,7 @@ pub fn update_thread_thread(req: UpdateThreadThreadRequest) -> AgentThread
     w.field_patch("tool_resources", req.tool_resources)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_THREAD_THREAD, to, move call, move about)? {

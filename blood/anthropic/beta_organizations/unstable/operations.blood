@@ -274,7 +274,7 @@ pub fn add_workspace_to_service_account(req: AddWorkspaceToServiceAccountRequest
     w.field_str("workspace_id", req.workspace_id)
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -388,7 +388,7 @@ pub fn approve_spend_limit_increase_request(req: ApproveSpendLimitIncreaseReques
     w.field_patch("period", req.period)
     w.field_opt("suppress_notification", req.suppress_notification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -751,7 +751,7 @@ pub fn create_bundle_domain(req: CreateBundleDomainRequest) -> BetaClaudeTagBund
     w.field("match", req.r#match)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -1045,7 +1045,7 @@ pub fn create_invite(req: CreateInviteRequest) -> BetaInviteSchema
     w.field_opt("rbac_group_ids", req.rbac_group_ids)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -1092,7 +1092,7 @@ pub fn create_organization_webhook_endpoint(req: CreateOrganizationWebhookEndpoi
     w.field_opt("name", req.name)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     let parts: Vec<str> = []
@@ -1309,7 +1309,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> BetaServiceAc
     w.field_str("name", req.name)
     w.field_opt("organization_role", req.organization_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -1363,7 +1363,7 @@ pub fn create_service_account_workspace_member(req: CreateServiceAccountWorkspac
     w.field_str("service_account_id", req.service_account_id)
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -1462,7 +1462,7 @@ pub fn create_telemetry_destination(req: CreateTelemetryDestinationRequest) -> B
     w.field_patch("traces", req.traces)
     w.field("workspaces", req.workspaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -1509,7 +1509,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> BetaWorkspace
     w.field_patch("tags", req.tags)
     w.field_patch("user_profile_id", req.user_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -1554,7 +1554,7 @@ pub fn create_workspace_member(req: CreateWorkspaceMemberRequest) -> BetaWorkspa
     w.field_str("user_id", req.user_id)
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -10094,7 +10094,7 @@ pub fn set_plugin_installation_setting(req: SetPluginInstallationSettingRequest)
     w.begin_object()
     w.field("installation_preference", req.installation_preference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -10142,7 +10142,7 @@ pub fn set_spend_limit(req: SetSpendLimitRequest) -> BetaSpendLimit
     w.field_opt("period", req.period)
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -10282,7 +10282,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> BetaApiKey
     w.field_patch("name", req.name)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -10425,7 +10425,7 @@ pub fn update_bundle_domain(req: UpdateBundleDomainRequest) -> BetaClaudeTagBund
     w.field_opt("match", req.r#match)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -10979,7 +10979,7 @@ pub fn update_organization_webhook_endpoint(req: UpdateOrganizationWebhookEndpoi
     w.field_opt("state", req.state)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     let parts: Vec<str> = []
@@ -11096,7 +11096,7 @@ pub fn update_plugin_marketplace(req: UpdatePluginMarketplaceRequest) -> BetaPlu
     w.begin_object()
     w.field("default_installation_preference", req.default_installation_preference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -11240,7 +11240,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> BetaServiceAc
     w.field_patch("description", req.description)
     w.field_patch("organization_role", req.organization_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -11292,7 +11292,7 @@ pub fn update_service_account_workspace_member(req: UpdateServiceAccountWorkspac
     w.begin_object()
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_beta is .Some(v) {
@@ -11439,7 +11439,7 @@ pub fn update_telemetry_destination(req: UpdateTelemetryDestinationRequest) -> B
     w.field_opt("state", req.state)
     w.field_opt("workspaces", req.workspaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -11482,7 +11482,7 @@ pub fn update_user(req: UpdateUserRequest) -> BetaUser
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -11526,7 +11526,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> BetaWorkspace
     w.field_patch("tags", req.tags)
     w.field_opt("user_profile_id", req.user_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -11574,7 +11574,7 @@ pub fn update_workspace_member(req: UpdateWorkspaceMemberRequest) -> BetaWorkspa
     w.begin_object()
     w.field("workspace_role", req.workspace_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {

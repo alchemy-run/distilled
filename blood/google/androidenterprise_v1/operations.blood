@@ -97,7 +97,7 @@ pub fn approve_products(req: ApproveProductsRequest) -> ()
     w.field_opt("approvedPermissions", req.approved_permissions)
     w.field_opt("approvalUrlInfo", req.approval_url_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_PRODUCTS, to, move call, move about)? {
@@ -201,7 +201,7 @@ pub fn create_enrollment_tokens(req: CreateEnrollmentTokensRequest) -> Enrollmen
     w.field_opt("googleAuthenticationOptions", req.google_authentication_options)
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENROLLMENT_TOKENS, to, move call, move about)? {
@@ -260,7 +260,7 @@ pub fn create_web_token_enterprises(req: CreateWebTokenEnterprisesRequest) -> Ad
     w.field_opt("playSearch", req.play_search)
     w.field_opt("storeBuilder", req.store_builder)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEB_TOKEN_ENTERPRISES, to, move call, move about)? {
@@ -746,7 +746,7 @@ pub fn enroll_enterprises(req: EnrollEnterprisesRequest) -> Enterprise
     w.field_opt("managedGoogleDomainType", req.managed_google_domain_type)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENROLL_ENTERPRISES, to, move call, move about)? {
@@ -1900,7 +1900,7 @@ pub fn insert_serviceaccountkeys(req: InsertServiceaccountkeysRequest) -> Servic
     w.field_opt("type", req.r#type)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SERVICEACCOUNTKEYS, to, move call, move about)? {
@@ -2069,7 +2069,7 @@ pub fn insert_users(req: InsertUsersRequest) -> User
     w.field_opt("id", req.id)
     w.field_opt("managementType", req.management_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_USERS, to, move call, move about)? {
@@ -2126,7 +2126,7 @@ pub fn insert_webapps(req: InsertWebappsRequest) -> WebApp
     w.field_opt("isPublished", req.is_published)
     w.field_opt("displayMode", req.display_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_WEBAPPS, to, move call, move about)? {
@@ -3038,7 +3038,7 @@ pub fn set_available_product_set_users(req: SetAvailableProductSetUsersRequest) 
     w.field_opt("productId", req.product_id)
     w.field_opt("productVisibility", req.product_visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_AVAILABLE_PRODUCT_SET_USERS, to, move call, move about)? {
@@ -3098,7 +3098,7 @@ pub fn set_state_devices(req: SetStateDevicesRequest) -> DeviceState
     w.begin_object()
     w.field_opt("accountState", req.account_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_STATE_DEVICES, to, move call, move about)? {
@@ -3154,7 +3154,7 @@ pub fn set_store_layout_enterprises(req: SetStoreLayoutEnterprisesRequest) -> St
     w.field_opt("homepageId", req.homepage_id)
     w.field_opt("storeLayoutType", req.store_layout_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_STORE_LAYOUT_ENTERPRISES, to, move call, move about)? {
@@ -3317,7 +3317,7 @@ pub fn update_devices(req: UpdateDevicesRequest) -> Device
     w.field_opt("latestBuildFingerprint", req.latest_build_fingerprint)
     w.field_opt("report", req.report)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEVICES, to, move call, move about)? {
@@ -3375,7 +3375,7 @@ pub fn update_entitlements(req: UpdateEntitlementsRequest) -> Entitlement
     w.field_opt("reason", req.reason)
     w.field_opt("productId", req.product_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ENTITLEMENTS, to, move call, move about)? {
@@ -3433,7 +3433,7 @@ pub fn update_installs(req: UpdateInstallsRequest) -> Install
     w.field_opt("installState", req.install_state)
     w.field_opt("versionCode", req.version_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSTALLS, to, move call, move about)? {
@@ -3723,7 +3723,7 @@ pub fn update_users(req: UpdateUsersRequest) -> User
     w.field_opt("id", req.id)
     w.field_opt("managementType", req.management_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USERS, to, move call, move about)? {
@@ -3780,7 +3780,7 @@ pub fn update_webapps(req: UpdateWebappsRequest) -> WebApp
     w.field_opt("isPublished", req.is_published)
     w.field_opt("displayMode", req.display_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEBAPPS, to, move call, move about)? {

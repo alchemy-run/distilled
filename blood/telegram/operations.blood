@@ -639,7 +639,7 @@ pub fn copy_message(req: CopyMessageRequest) -> MessageId
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_MESSAGE, to, move call, move about)? {
@@ -1331,7 +1331,7 @@ pub fn delete_my_commands(req: DeleteMyCommandsRequest) -> bool
     w.field_opt("scope", req.r#scope)
     w.field_opt("language_code", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_MY_COMMANDS, to, move call, move about)? {
@@ -1564,7 +1564,7 @@ pub fn edit_ephemeral_message_caption(req: EditEphemeralMessageCaptionRequest) -
     w.field_opt("show_caption_above_media", req.show_caption_above_media)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_EPHEMERAL_MESSAGE_CAPTION, to, move call, move about)? {
@@ -1635,7 +1635,7 @@ pub fn edit_ephemeral_message_reply_markup(req: EditEphemeralMessageReplyMarkupR
     w.field("ephemeral_message_id", req.ephemeral_message_id)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_EPHEMERAL_MESSAGE_REPLY_MARKUP, to, move call, move about)? {
@@ -1796,7 +1796,7 @@ pub fn edit_message_caption(req: EditMessageCaptionRequest) -> EditMessageCaptio
     w.field_opt("show_caption_above_media", req.show_caption_above_media)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_MESSAGE_CAPTION, to, move call, move about)? {
@@ -1831,7 +1831,7 @@ pub fn edit_message_checklist(req: EditMessageChecklistRequest) -> Message
     w.field("checklist", req.checklist)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_MESSAGE_CHECKLIST, to, move call, move about)? {
@@ -1875,7 +1875,7 @@ pub fn edit_message_live_location(req: EditMessageLiveLocationRequest) -> EditMe
     w.field_opt("proximity_alert_radius", req.proximity_alert_radius)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_MESSAGE_LIVE_LOCATION, to, move call, move about)? {
@@ -1965,7 +1965,7 @@ pub fn edit_message_reply_markup(req: EditMessageReplyMarkupRequest) -> EditMess
     w.field_opt("inline_message_id", req.inline_message_id)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_MESSAGE_REPLY_MARKUP, to, move call, move about)? {
@@ -2892,7 +2892,7 @@ pub fn get_my_commands(req: GetMyCommandsRequest) -> Vec<BotCommand>
     w.field_opt("scope", req.r#scope)
     w.field_opt("language_code", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_MY_COMMANDS, to, move call, move about)? {
@@ -4432,7 +4432,7 @@ pub fn send_checklist(req: SendChecklistRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_CHECKLIST, to, move call, move about)? {
@@ -4477,7 +4477,7 @@ pub fn send_contact(req: SendContactRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_CONTACT, to, move call, move about)? {
@@ -4519,7 +4519,7 @@ pub fn send_dice(req: SendDiceRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_DICE, to, move call, move about)? {
@@ -4640,7 +4640,7 @@ pub fn send_game(req: SendGameRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_GAME, to, move call, move about)? {
@@ -4736,7 +4736,7 @@ pub fn send_invoice(req: SendInvoiceRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_INVOICE, to, move call, move about)? {
@@ -4865,7 +4865,7 @@ pub fn send_location(req: SendLocationRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_LOCATION, to, move call, move about)? {
@@ -4968,7 +4968,7 @@ pub fn send_message(req: SendMessageRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_MESSAGE, to, move call, move about)? {
@@ -5446,7 +5446,7 @@ pub fn send_shared_widget(req: SendSharedWidgetRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SHARED_WIDGET, to, move call, move about)? {
@@ -5567,7 +5567,7 @@ pub fn send_venue(req: SendVenueRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_VENUE, to, move call, move about)? {
@@ -5884,7 +5884,7 @@ pub fn send_widget(req: SendWidgetRequest) -> Message
     w.field_opt("reply_parameters", req.reply_parameters)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_WIDGET, to, move call, move about)? {
@@ -6179,7 +6179,7 @@ pub fn set_chat_menu_button(req: SetChatMenuButtonRequest) -> bool
     w.field_opt("chat_id", req.chat_id)
     w.field_opt("menu_button", req.menu_button)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_CHAT_MENU_BUTTON, to, move call, move about)? {
@@ -6449,7 +6449,7 @@ pub fn set_message_reaction(req: SetMessageReactionRequest) -> bool
     w.field_opt("reaction", req.reaction)
     w.field_opt("is_big", req.is_big)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MESSAGE_REACTION, to, move call, move about)? {
@@ -6482,7 +6482,7 @@ pub fn set_my_commands(req: SetMyCommandsRequest) -> bool
     w.field_opt("scope", req.r#scope)
     w.field_opt("language_code", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MY_COMMANDS, to, move call, move about)? {
@@ -6723,7 +6723,7 @@ pub fn set_passport_data_errors(req: SetPassportDataErrorsRequest) -> bool
     w.field("user_id", req.user_id)
     w.field("errors", req.errors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PASSPORT_DATA_ERRORS, to, move call, move about)? {
@@ -6820,7 +6820,7 @@ pub fn set_sticker_mask_position(req: SetStickerMaskPositionRequest) -> bool
     w.field_str("sticker", req.sticker)
     w.field_opt("mask_position", req.mask_position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_STICKER_MASK_POSITION, to, move call, move about)? {
@@ -7049,7 +7049,7 @@ pub fn stop_message_live_location(req: StopMessageLiveLocationRequest) -> StopMe
     w.field_opt("inline_message_id", req.inline_message_id)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STOP_MESSAGE_LIVE_LOCATION, to, move call, move about)? {
@@ -7083,7 +7083,7 @@ pub fn stop_poll(req: StopPollRequest) -> Poll
     w.field("message_id", req.message_id)
     w.field_opt("reply_markup", req.reply_markup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STOP_POLL, to, move call, move about)? {

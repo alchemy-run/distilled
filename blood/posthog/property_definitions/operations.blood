@@ -38,7 +38,7 @@ pub fn create_property_definitions_usage_metrics(req: CreatePropertyDefinitionsU
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTY_DEFINITIONS_USAGE_METRICS, to, move call, move about)? {
@@ -260,7 +260,7 @@ pub fn property_definitions_bulk_update_tags_create(req: PropertyDefinitionsBulk
     w.field_opt("action", req.action)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROPERTY_DEFINITIONS_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {

@@ -40,7 +40,7 @@ pub fn create_group_wikis(req: CreateGroupWikisRequest) -> APIEntitiesWikiPage
     w.field("content", req.content)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_WIKIS, to, move call, move about)? {
@@ -120,7 +120,7 @@ pub fn create_project_wikis(req: CreateProjectWikisRequest) -> APIEntitiesWikiPa
     w.field("content", req.content)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_WIKIS, to, move call, move about)? {
@@ -397,7 +397,7 @@ pub fn put_group_wikis(req: PutGroupWikisRequest) -> APIEntitiesWikiPage
     w.field_patch("content", req.content)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_WIKIS, to, move call, move about)? {
@@ -437,7 +437,7 @@ pub fn put_project_wikis(req: PutProjectWikisRequest) -> APIEntitiesWikiPage
     w.field_patch("content", req.content)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_WIKIS, to, move call, move about)? {

@@ -133,7 +133,7 @@ pub fn edit_total_tls(req: EditTotalTlsRequest) -> EditTotalTlsResponse
     w.field_opt("certificate_authority", req.certificate_authority)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_TOTAL_TLS, to, move call, move about)? {

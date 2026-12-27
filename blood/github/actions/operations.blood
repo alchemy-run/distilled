@@ -397,7 +397,7 @@ pub fn create_hosted_runner_for_org(req: CreateHostedRunnerForOrgRequest) -> Act
     w.field_opt("enable_static_ip", req.enable_static_ip)
     w.field_opt("image_gen", req.image_gen)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTED_RUNNER_FOR_ORG, to, move call, move about)? {
@@ -436,7 +436,7 @@ pub fn create_org_actions_policy(req: CreateOrgActionsPolicyRequest) -> ActionsP
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_ACTIONS_POLICY, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_org_variable(req: CreateOrgVariableRequest) -> std.json.Value
     w.field("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_VARIABLE, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn create_or_update_org_secret(req: CreateOrUpdateOrgSecretRequest) -> std.j
     w.field("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_ORG_SECRET, to, move call, move about)? {
@@ -803,7 +803,7 @@ pub fn create_repo_actions_policy(req: CreateRepoActionsPolicyRequest) -> Action
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPO_ACTIONS_POLICY, to, move call, move about)? {
@@ -888,7 +888,7 @@ pub fn create_self_hosted_runner_group_for_org(req: CreateSelfHostedRunnerGroupF
     w.field_opt("selected_workflows", req.selected_workflows)
     w.field_opt("network_configuration_id", req.network_configuration_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SELF_HOSTED_RUNNER_GROUP_FOR_ORG, to, move call, move about)? {
@@ -7445,7 +7445,7 @@ pub fn review_pending_deployments_for_run(req: ReviewPendingDeploymentsForRunReq
     w.field("state", req.state)
     w.field_str("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVIEW_PENDING_DEPLOYMENTS_FOR_RUN, to, move call, move about)? {
@@ -8051,7 +8051,7 @@ pub fn set_fork_pr_contributor_approval_permissions_organization(req: SetForkPrC
     w.begin_object()
     w.field("approval_policy", req.approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_FORK_PR_CONTRIBUTOR_APPROVAL_PERMISSIONS_ORGANIZATION, to, move call, move about)? {
@@ -8090,7 +8090,7 @@ pub fn set_fork_pr_contributor_approval_permissions_repository(req: SetForkPrCon
     w.begin_object()
     w.field("approval_policy", req.approval_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_FORK_PR_CONTRIBUTOR_APPROVAL_PERMISSIONS_REPOSITORY, to, move call, move about)? {
@@ -8132,7 +8132,7 @@ pub fn set_github_actions_default_workflow_permissions_organization(req: SetGith
     w.field_opt("default_workflow_permissions", req.default_workflow_permissions)
     w.field_opt("can_approve_pull_request_reviews", req.can_approve_pull_request_reviews)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_GITHUB_ACTIONS_DEFAULT_WORKFLOW_PERMISSIONS_ORGANIZATION, to, move call, move about)? {
@@ -8179,7 +8179,7 @@ pub fn set_github_actions_default_workflow_permissions_repository(req: SetGithub
     w.field_opt("default_workflow_permissions", req.default_workflow_permissions)
     w.field_opt("can_approve_pull_request_reviews", req.can_approve_pull_request_reviews)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_GITHUB_ACTIONS_DEFAULT_WORKFLOW_PERMISSIONS_REPOSITORY, to, move call, move about)? {
@@ -8221,7 +8221,7 @@ pub fn set_github_actions_permissions_organization(req: SetGithubActionsPermissi
     w.field_opt("allowed_actions", req.allowed_actions)
     w.field_opt("sha_pinning_required", req.sha_pinning_required)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_GITHUB_ACTIONS_PERMISSIONS_ORGANIZATION, to, move call, move about)? {
@@ -8262,7 +8262,7 @@ pub fn set_github_actions_permissions_repository(req: SetGithubActionsPermission
     w.field_opt("allowed_actions", req.allowed_actions)
     w.field_opt("sha_pinning_required", req.sha_pinning_required)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_GITHUB_ACTIONS_PERMISSIONS_REPOSITORY, to, move call, move about)? {
@@ -8623,7 +8623,7 @@ pub fn set_self_hosted_runners_permissions_organization(req: SetSelfHostedRunner
     w.begin_object()
     w.field("enabled_repositories", req.enabled_repositories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SELF_HOSTED_RUNNERS_PERMISSIONS_ORGANIZATION, to, move call, move about)? {
@@ -8666,7 +8666,7 @@ pub fn set_workflow_access_to_repository(req: SetWorkflowAccessToRepositoryReque
     w.begin_object()
     w.field("access_level", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_WORKFLOW_ACCESS_TO_REPOSITORY, to, move call, move about)? {
@@ -8756,7 +8756,7 @@ pub fn update_hosted_runner_for_org(req: UpdateHostedRunnerForOrgRequest) -> Act
     w.field_patch("image_version", req.image_version)
     w.field_opt("image_gen", req.image_gen)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HOSTED_RUNNER_FOR_ORG, to, move call, move about)? {
@@ -8797,7 +8797,7 @@ pub fn update_org_actions_policy(req: UpdateOrgActionsPolicyRequest) -> ActionsP
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORG_ACTIONS_POLICY, to, move call, move about)? {
@@ -8839,7 +8839,7 @@ pub fn update_org_variable(req: UpdateOrgVariableRequest) -> ()
     w.field_opt("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_VARIABLE, to, move call, move about)? {
@@ -8882,7 +8882,7 @@ pub fn update_repo_actions_policy(req: UpdateRepoActionsPolicyRequest) -> Action
     w.field_opt("conditions", req.conditions)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPO_ACTIONS_POLICY, to, move call, move about)? {
@@ -8967,7 +8967,7 @@ pub fn update_self_hosted_runner_group_for_org(req: UpdateSelfHostedRunnerGroupF
     w.field_opt("selected_workflows", req.selected_workflows)
     w.field_patch("network_configuration_id", req.network_configuration_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SELF_HOSTED_RUNNER_GROUP_FOR_ORG, to, move call, move about)? {

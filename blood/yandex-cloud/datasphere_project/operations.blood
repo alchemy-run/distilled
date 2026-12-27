@@ -100,7 +100,7 @@ pub fn execute_project(req: ExecuteProjectRequest) -> ExecuteProjectResponse
     w.field_opt("inputVariables", req.input_variables)
     w.field_opt("outputVariableNames", req.output_variable_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_PROJECT, to, move call, move about)? {

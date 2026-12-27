@@ -100,7 +100,7 @@ pub fn list_volume(req: ListVolumeRequest) -> ListVolumeResponse
     w.field_opt("environmentName", req.environment_name)
     w.field_opt("pagination", req.pagination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ListVolumeResponse>(LIST_VOLUME, to, target, data, 724, 725, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,7 +335,7 @@ pub fn volume_get_or_create(req: VolumeGetOrCreateRequest) -> VolumeGetOrCreateR
     w.field_opt("version", req.version)
     w.field_opt("createOptions", req.create_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, VolumeGetOrCreateResponse>(VOLUME_GET_OR_CREATE, to, target, data, 716, 717, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

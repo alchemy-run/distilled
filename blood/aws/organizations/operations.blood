@@ -437,7 +437,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     w.field_opt("IamUserAccessToBilling", req.iam_user_access_to_billing)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCOUNT, to, move call, move about)? {
@@ -581,7 +581,7 @@ pub fn create_gov_cloud_account(req: CreateGovCloudAccountRequest) -> CreateGovC
     w.field_opt("IamUserAccessToBilling", req.iam_user_access_to_billing)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GOV_CLOUD_ACCOUNT, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CreateOrganization
     w.begin_object()
     w.field_opt("FeatureSet", req.feature_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ORGANIZATION, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.field("Type", req.r#type)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -1241,7 +1241,7 @@ pub fn describe_effective_policy(req: DescribeEffectivePolicyRequest) -> Describ
     w.field("PolicyType", req.policy_type)
     w.field_opt("TargetId", req.target_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EFFECTIVE_POLICY, to, move call, move about)? {
@@ -1743,7 +1743,7 @@ pub fn disable_policy_type(req: DisablePolicyTypeRequest) -> DisablePolicyTypeRe
     w.field_str("RootId", req.root_id)
     w.field("PolicyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_POLICY_TYPE, to, move call, move about)? {
@@ -1937,7 +1937,7 @@ pub fn enable_policy_type(req: EnablePolicyTypeRequest) -> EnablePolicyTypeRespo
     w.field_str("RootId", req.root_id)
     w.field("PolicyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_POLICY_TYPE, to, move call, move about)? {
@@ -2004,7 +2004,7 @@ pub fn invite_account_to_organization(req: InviteAccountToOrganizationRequest) -
     w.field_opt("Notes", req.notes)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INVITE_ACCOUNT_TO_ORGANIZATION, to, move call, move about)? {
@@ -2343,7 +2343,7 @@ pub fn list_accounts_with_invalid_effective_policy(req: ListAccountsWithInvalidE
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCOUNTS_WITH_INVALID_EFFECTIVE_POLICY, to, move call, move about)? {
@@ -2507,7 +2507,7 @@ pub fn list_children(req: ListChildrenRequest) -> ListChildrenResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CHILDREN, to, move call, move about)? {
@@ -2577,7 +2577,7 @@ pub fn list_create_account_status(req: ListCreateAccountStatusRequest) -> ListCr
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CREATE_ACCOUNT_STATUS, to, move call, move about)? {
@@ -2821,7 +2821,7 @@ pub fn list_effective_policy_validation_errors(req: ListEffectivePolicyValidatio
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EFFECTIVE_POLICY_VALIDATION_ERRORS, to, move call, move about)? {
@@ -2912,7 +2912,7 @@ pub fn list_handshakes_for_account(req: ListHandshakesForAccountRequest) -> List
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_HANDSHAKES_FOR_ACCOUNT, to, move call, move about)? {
@@ -2982,7 +2982,7 @@ pub fn list_handshakes_for_organization(req: ListHandshakesForOrganizationReques
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_HANDSHAKES_FOR_ORGANIZATION, to, move call, move about)? {
@@ -3054,7 +3054,7 @@ pub fn list_inbound_responsibility_transfers(req: ListInboundResponsibilityTrans
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INBOUND_RESPONSIBILITY_TRANSFERS, to, move call, move about)? {
@@ -3179,7 +3179,7 @@ pub fn list_outbound_responsibility_transfers(req: ListOutboundResponsibilityTra
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OUTBOUND_RESPONSIBILITY_TRANSFERS, to, move call, move about)? {
@@ -3305,7 +3305,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_POLICIES, to, move call, move about)? {
@@ -3377,7 +3377,7 @@ pub fn list_policies_for_target(req: ListPoliciesForTargetRequest) -> ListPolici
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_POLICIES_FOR_TARGET, to, move call, move about)? {

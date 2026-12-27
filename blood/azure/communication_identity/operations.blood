@@ -38,7 +38,7 @@ pub fn create_identity_operation(req: CreateIdentityOperationRequest) -> Communi
     w.field_opt("createTokenWithScopes", req.create_token_with_scopes)
     w.field_opt("expiresInMinutes", req.expires_in_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IDENTITY_OPERATION, to, move call, move about)? {
@@ -193,7 +193,7 @@ pub fn identity_operations_issue_access_token(req: IdentityOperationsIssueAccess
     w.field("scopes", req.scopes)
     w.field_opt("expiresInMinutes", req.expires_in_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IDENTITY_OPERATIONS_ISSUE_ACCESS_TOKEN, to, move call, move about)? {
@@ -364,7 +364,7 @@ pub fn upsert_teams_extension_operation_assignment(req: UpsertTeamsExtensionOper
     w.field("principalType", req.principal_type)
     w.field_opt("clientIds", req.client_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_TEAMS_EXTENSION_OPERATION_ASSIGNMENT, to, move call, move about)? {

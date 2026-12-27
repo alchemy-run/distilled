@@ -161,7 +161,7 @@ pub fn add_note_accounts_proposals(req: AddNoteAccountsProposalsRequest) -> Note
     w.begin_object()
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_NOTE_ACCOUNTS_PROPOSALS, to, move call, move about)? {
@@ -335,7 +335,7 @@ pub fn create_accounts_clients(req: CreateAccountsClientsRequest) -> Client
     w.field_opt("status", req.status)
     w.field_opt("partnerClientId", req.partner_client_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CLIENTS, to, move call, move about)? {
@@ -469,7 +469,7 @@ pub fn create_accounts_creatives(req: CreateAccountsCreativesRequest) -> Creativ
     w.field_opt("servingRestrictions", req.serving_restrictions)
     w.field_opt("creativeId", req.creative_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CREATIVES, to, move call, move about)? {
@@ -608,7 +608,7 @@ pub fn create_bidders_accounts_filter_sets(req: CreateBiddersAccountsFilterSetsR
     w.field_opt("publisherIdentifiers", req.publisher_identifiers)
     w.field_opt("realtimeTimeRange", req.realtime_time_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BIDDERS_ACCOUNTS_FILTER_SETS, to, move call, move about)? {
@@ -676,7 +676,7 @@ pub fn create_bidders_filter_sets(req: CreateBiddersFilterSetsRequest) -> Filter
     w.field_opt("publisherIdentifiers", req.publisher_identifiers)
     w.field_opt("realtimeTimeRange", req.realtime_time_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BIDDERS_FILTER_SETS, to, move call, move about)? {
@@ -744,7 +744,7 @@ pub fn create_buyers_filter_sets(req: CreateBuyersFilterSetsRequest) -> FilterSe
     w.field_opt("publisherIdentifiers", req.publisher_identifiers)
     w.field_opt("realtimeTimeRange", req.realtime_time_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUYERS_FILTER_SETS, to, move call, move about)? {
@@ -4470,7 +4470,7 @@ pub fn update_accounts_clients(req: UpdateAccountsClientsRequest) -> Client
     w.field_opt("status", req.status)
     w.field_opt("partnerClientId", req.partner_client_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CLIENTS, to, move call, move about)? {
@@ -4526,7 +4526,7 @@ pub fn update_accounts_clients_users(req: UpdateAccountsClientsUsersRequest) -> 
     w.field_opt("status", req.status)
     w.field_opt("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CLIENTS_USERS, to, move call, move about)? {
@@ -4602,7 +4602,7 @@ pub fn update_accounts_creatives(req: UpdateAccountsCreativesRequest) -> Creativ
     w.field_opt("advertiserName", req.advertiser_name)
     w.field_opt("servingRestrictions", req.serving_restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_CREATIVES, to, move call, move about)? {

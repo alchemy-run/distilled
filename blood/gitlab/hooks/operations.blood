@@ -72,7 +72,7 @@ pub fn create_group_hook(req: CreateGroupHookRequest) -> APIEntitiesGroupHook
     w.field_patch("url_variables", req.url_variables)
     w.field_patch("custom_headers", req.custom_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_HOOK, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn create_hook(req: CreateHookRequest) -> APIEntitiesSystemHook
     w.field_patch("url_variables", req.url_variables)
     w.field_patch("custom_headers", req.custom_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOOK, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn create_project_hook(req: CreateProjectHookRequest) -> APIEntitiesProjectH
     w.field_patch("url_variables", req.url_variables)
     w.field_patch("custom_headers", req.custom_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_HOOK, to, move call, move about)? {
@@ -1119,7 +1119,7 @@ pub fn put_group_hook(req: PutGroupHookRequest) -> APIEntitiesGroupHook
     w.field_patch("url_variables", req.url_variables)
     w.field_patch("custom_headers", req.custom_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_HOOK, to, move call, move about)? {
@@ -1262,7 +1262,7 @@ pub fn put_hook(req: PutHookRequest) -> APIEntitiesSystemHook
     w.field_patch("url_variables", req.url_variables)
     w.field_patch("custom_headers", req.custom_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_HOOK, to, move call, move about)? {
@@ -1420,7 +1420,7 @@ pub fn put_project_hook(req: PutProjectHookRequest) -> APIEntitiesProjectHook
     w.field_patch("url_variables", req.url_variables)
     w.field_patch("custom_headers", req.custom_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_HOOK, to, move call, move about)? {

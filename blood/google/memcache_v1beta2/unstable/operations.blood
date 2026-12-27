@@ -230,7 +230,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     w.field_opt("memcacheNodes", req.memcache_nodes)
     w.field_opt("nodeConfig", req.node_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -724,7 +724,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     w.field_opt("memcacheNodes", req.memcache_nodes)
     w.field_opt("nodeConfig", req.node_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -775,7 +775,7 @@ pub fn reschedule_maintenance_projects_locations_instances(req: RescheduleMainte
     w.field_opt("rescheduleType", req.reschedule_type)
     w.field_opt("scheduleTime", req.schedule_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESCHEDULE_MAINTENANCE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -878,7 +878,7 @@ pub fn upgrade_projects_locations_instances(req: UpgradeProjectsLocationsInstanc
     w.begin_object()
     w.field_opt("memcacheVersion", req.memcache_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPGRADE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {

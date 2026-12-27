@@ -45,7 +45,7 @@ pub fn associate_entities_to_experience(req: AssociateEntitiesToExperienceReques
     w.field_str("IndexId", req.index_id)
     w.field("EntityList", req.entity_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_ENTITIES_TO_EXPERIENCE, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn associate_personas_to_entities(req: AssociatePersonasToEntitiesRequest) -
     w.field_str("IndexId", req.index_id)
     w.field("Personas", req.personas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_PERSONAS_TO_ENTITIES, to, move call, move about)? {
@@ -434,7 +434,7 @@ pub fn create_access_control_configuration(req: CreateAccessControlConfiguration
     w.field_opt("HierarchicalAccessControlList", req.hierarchical_access_control_list)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESS_CONTROL_CONFIGURATION, to, move call, move about)? {
@@ -620,7 +620,7 @@ pub fn create_faq(req: CreateFaqRequest) -> CreateFaqResponse
     w.field_str("ClientToken", token)
     w.field_opt("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FAQ, to, move call, move about)? {
@@ -679,7 +679,7 @@ pub fn create_featured_results_set(req: CreateFeaturedResultsSetRequest) -> Crea
     w.field_opt("FeaturedDocuments", req.featured_documents)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FEATURED_RESULTS_SET, to, move call, move about)? {
@@ -748,7 +748,7 @@ pub fn create_index(req: CreateIndexRequest) -> CreateIndexResponse
     w.field_opt("UserContextPolicy", req.user_context_policy)
     w.field_opt("UserGroupResolutionConfiguration", req.user_group_resolution_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INDEX, to, move call, move about)? {
@@ -1778,7 +1778,7 @@ pub fn disassociate_entities_from_experience(req: DisassociateEntitiesFromExperi
     w.field_str("IndexId", req.index_id)
     w.field("EntityList", req.entity_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_ENTITIES_FROM_EXPERIENCE, to, move call, move about)? {
@@ -1928,7 +1928,7 @@ pub fn get_snapshots(req: GetSnapshotsRequest) -> GetSnapshotsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SNAPSHOTS, to, move call, move about)? {
@@ -3262,7 +3262,7 @@ pub fn update_access_control_configuration(req: UpdateAccessControlConfiguration
     w.field_opt("AccessControlList", req.access_control_list)
     w.field_opt("HierarchicalAccessControlList", req.hierarchical_access_control_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCESS_CONTROL_CONFIGURATION, to, move call, move about)? {
@@ -3424,7 +3424,7 @@ pub fn update_featured_results_set(req: UpdateFeaturedResultsSetRequest) -> Upda
     w.field_opt("QueryTexts", req.query_texts)
     w.field_opt("FeaturedDocuments", req.featured_documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FEATURED_RESULTS_SET, to, move call, move about)? {
@@ -3594,7 +3594,7 @@ pub fn update_query_suggestions_config(req: UpdateQuerySuggestionsConfigRequest)
     w.field_opt("MinimumQueryCount", req.minimum_query_count)
     w.field_opt("AttributeSuggestionsConfig", req.attribute_suggestions_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUERY_SUGGESTIONS_CONFIG, to, move call, move about)? {

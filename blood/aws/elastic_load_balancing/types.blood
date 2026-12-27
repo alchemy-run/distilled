@@ -27,11 +27,12 @@ impl aws.Query for AccessLog {
 
 impl aws.FromXml for AccessLog {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessLog {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            s3_bucket_name: aws.read_opt<str>(d, at, "S3BucketName")?,
-            emit_interval: aws.read_opt<i64>(d, at, "EmitInterval")?,
-            s3_bucket_prefix: aws.read_opt<str>(d, at, "S3BucketPrefix")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            s3_bucket_name: aws.read_opt<str>(d, at, mut near, "S3BucketName")?,
+            emit_interval: aws.read_opt<i64>(d, at, mut near, "EmitInterval")?,
+            s3_bucket_prefix: aws.read_opt<str>(d, at, mut near, "S3BucketPrefix")?,
         }
     }
 }
@@ -52,8 +53,9 @@ pub struct AddAvailabilityZonesOutput {
 
 impl aws.FromXml for AddAvailabilityZonesOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AddAvailabilityZonesOutput {
-            availability_zones: aws.read_list<str>(d, at, "AvailabilityZones", "member")?,
+            availability_zones: aws.read_list<str>(d, at, mut near, "AvailabilityZones", "member")?,
         }
     }
 }
@@ -79,9 +81,10 @@ impl aws.Query for AdditionalAttribute {
 
 impl aws.FromXml for AdditionalAttribute {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AdditionalAttribute {
-            key: aws.read_opt<str>(d, at, "Key")?,
-            value: aws.read_opt<str>(d, at, "Value")?,
+            key: aws.read_opt<str>(d, at, mut near, "Key")?,
+            value: aws.read_opt<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -116,9 +119,10 @@ pub struct AppCookieStickinessPolicy {
 
 impl aws.FromXml for AppCookieStickinessPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AppCookieStickinessPolicy {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            cookie_name: aws.read_opt<str>(d, at, "CookieName")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            cookie_name: aws.read_opt<str>(d, at, mut near, "CookieName")?,
         }
     }
 }
@@ -140,8 +144,9 @@ pub struct ApplySecurityGroupsToLoadBalancerOutput {
 
 impl aws.FromXml for ApplySecurityGroupsToLoadBalancerOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ApplySecurityGroupsToLoadBalancerOutput {
-            security_groups: aws.read_list<str>(d, at, "SecurityGroups", "member")?,
+            security_groups: aws.read_list<str>(d, at, mut near, "SecurityGroups", "member")?,
         }
     }
 }
@@ -162,8 +167,9 @@ pub struct AttachLoadBalancerToSubnetsOutput {
 
 impl aws.FromXml for AttachLoadBalancerToSubnetsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AttachLoadBalancerToSubnetsOutput {
-            subnets: aws.read_list<str>(d, at, "Subnets", "member")?,
+            subnets: aws.read_list<str>(d, at, mut near, "Subnets", "member")?,
         }
     }
 }
@@ -178,9 +184,10 @@ pub struct BackendServerDescription {
 
 impl aws.FromXml for BackendServerDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         BackendServerDescription {
-            instance_port: aws.read_opt<i64>(d, at, "InstancePort")?,
-            policy_names: aws.read_list<str>(d, at, "PolicyNames", "member")?,
+            instance_port: aws.read_opt<i64>(d, at, mut near, "InstancePort")?,
+            policy_names: aws.read_list<str>(d, at, mut near, "PolicyNames", "member")?,
         }
     }
 }
@@ -201,8 +208,9 @@ pub struct ConfigureHealthCheckOutput {
 
 impl aws.FromXml for ConfigureHealthCheckOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConfigureHealthCheckOutput {
-            health_check: aws.read_opt<HealthCheck>(d, at, "HealthCheck")?,
+            health_check: aws.read_opt<HealthCheck>(d, at, mut near, "HealthCheck")?,
         }
     }
 }
@@ -225,9 +233,10 @@ impl aws.Query for ConnectionDraining {
 
 impl aws.FromXml for ConnectionDraining {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionDraining {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            timeout: aws.read_opt<i64>(d, at, "Timeout")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            timeout: aws.read_opt<i64>(d, at, mut near, "Timeout")?,
         }
     }
 }
@@ -247,8 +256,9 @@ impl aws.Query for ConnectionSettings {
 
 impl aws.FromXml for ConnectionSettings {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionSettings {
-            idle_timeout: aws.read_need<i64>(d, at, "IdleTimeout")?,
+            idle_timeout: aws.read_need<i64>(d, at, mut near, "IdleTimeout")?,
         }
     }
 }
@@ -296,8 +306,9 @@ pub struct CreateAccessPointOutput {
 
 impl aws.FromXml for CreateAccessPointOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessPointOutput {
-            dns_name: aws.read_opt<str>(d, at, "DNSName")?,
+            dns_name: aws.read_opt<str>(d, at, mut near, "DNSName")?,
         }
     }
 }
@@ -408,8 +419,9 @@ impl aws.Query for CrossZoneLoadBalancing {
 
 impl aws.FromXml for CrossZoneLoadBalancing {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CrossZoneLoadBalancing {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
         }
     }
 }
@@ -485,8 +497,9 @@ pub struct DeregisterEndPointsOutput {
 
 impl aws.FromXml for DeregisterEndPointsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeregisterEndPointsOutput {
-            instances: aws.read_list<Instance>(d, at, "Instances", "member")?,
+            instances: aws.read_list<Instance>(d, at, mut near, "Instances", "member")?,
         }
     }
 }
@@ -514,9 +527,10 @@ pub struct DescribeAccessPointsOutput {
 
 impl aws.FromXml for DescribeAccessPointsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeAccessPointsOutput {
-            load_balancer_descriptions: aws.read_list<LoadBalancerDescription>(d, at, "LoadBalancerDescriptions", "member")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            load_balancer_descriptions: aws.read_list<LoadBalancerDescription>(d, at, mut near, "LoadBalancerDescriptions", "member")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
         }
     }
 }
@@ -539,9 +553,10 @@ pub struct DescribeAccountLimitsOutput {
 
 impl aws.FromXml for DescribeAccountLimitsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeAccountLimitsOutput {
-            limits: aws.read_list<Limit>(d, at, "Limits", "member")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            limits: aws.read_list<Limit>(d, at, mut near, "Limits", "member")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
         }
     }
 }
@@ -562,8 +577,9 @@ pub struct DescribeEndPointStateOutput {
 
 impl aws.FromXml for DescribeEndPointStateOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeEndPointStateOutput {
-            instance_states: aws.read_list<InstanceState>(d, at, "InstanceStates", "member")?,
+            instance_states: aws.read_list<InstanceState>(d, at, mut near, "InstanceStates", "member")?,
         }
     }
 }
@@ -582,8 +598,9 @@ pub struct DescribeLoadBalancerAttributesOutput {
 
 impl aws.FromXml for DescribeLoadBalancerAttributesOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeLoadBalancerAttributesOutput {
-            load_balancer_attributes: aws.read_opt<LoadBalancerAttributes>(d, at, "LoadBalancerAttributes")?,
+            load_balancer_attributes: aws.read_opt<LoadBalancerAttributes>(d, at, mut near, "LoadBalancerAttributes")?,
         }
     }
 }
@@ -604,8 +621,9 @@ pub struct DescribeLoadBalancerPoliciesOutput {
 
 impl aws.FromXml for DescribeLoadBalancerPoliciesOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeLoadBalancerPoliciesOutput {
-            policy_descriptions: aws.read_list<PolicyDescription>(d, at, "PolicyDescriptions", "member")?,
+            policy_descriptions: aws.read_list<PolicyDescription>(d, at, mut near, "PolicyDescriptions", "member")?,
         }
     }
 }
@@ -625,8 +643,9 @@ pub struct DescribeLoadBalancerPolicyTypesOutput {
 
 impl aws.FromXml for DescribeLoadBalancerPolicyTypesOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeLoadBalancerPolicyTypesOutput {
-            policy_type_descriptions: aws.read_list<PolicyTypeDescription>(d, at, "PolicyTypeDescriptions", "member")?,
+            policy_type_descriptions: aws.read_list<PolicyTypeDescription>(d, at, mut near, "PolicyTypeDescriptions", "member")?,
         }
     }
 }
@@ -645,8 +664,9 @@ pub struct DescribeTagsOutput {
 
 impl aws.FromXml for DescribeTagsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeTagsOutput {
-            tag_descriptions: aws.read_list<TagDescription>(d, at, "TagDescriptions", "member")?,
+            tag_descriptions: aws.read_list<TagDescription>(d, at, mut near, "TagDescriptions", "member")?,
         }
     }
 }
@@ -667,8 +687,9 @@ pub struct DetachLoadBalancerFromSubnetsOutput {
 
 impl aws.FromXml for DetachLoadBalancerFromSubnetsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DetachLoadBalancerFromSubnetsOutput {
-            subnets: aws.read_list<str>(d, at, "Subnets", "member")?,
+            subnets: aws.read_list<str>(d, at, mut near, "Subnets", "member")?,
         }
     }
 }
@@ -713,12 +734,13 @@ impl aws.Query for HealthCheck {
 
 impl aws.FromXml for HealthCheck {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         HealthCheck {
-            target: aws.read_need<str>(d, at, "Target")?,
-            interval: aws.read_need<i64>(d, at, "Interval")?,
-            timeout: aws.read_need<i64>(d, at, "Timeout")?,
-            unhealthy_threshold: aws.read_need<i64>(d, at, "UnhealthyThreshold")?,
-            healthy_threshold: aws.read_need<i64>(d, at, "HealthyThreshold")?,
+            target: aws.read_need<str>(d, at, mut near, "Target")?,
+            interval: aws.read_need<i64>(d, at, mut near, "Interval")?,
+            timeout: aws.read_need<i64>(d, at, mut near, "Timeout")?,
+            unhealthy_threshold: aws.read_need<i64>(d, at, mut near, "UnhealthyThreshold")?,
+            healthy_threshold: aws.read_need<i64>(d, at, mut near, "HealthyThreshold")?,
         }
     }
 }
@@ -737,8 +759,9 @@ impl aws.Query for Instance {
 
 impl aws.FromXml for Instance {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Instance {
-            instance_id: aws.read_opt<str>(d, at, "InstanceId")?,
+            instance_id: aws.read_opt<str>(d, at, mut near, "InstanceId")?,
         }
     }
 }
@@ -773,11 +796,12 @@ pub struct InstanceState {
 
 impl aws.FromXml for InstanceState {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         InstanceState {
-            instance_id: aws.read_opt<str>(d, at, "InstanceId")?,
-            state: aws.read_opt<str>(d, at, "State")?,
-            reason_code: aws.read_opt<str>(d, at, "ReasonCode")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
+            instance_id: aws.read_opt<str>(d, at, mut near, "InstanceId")?,
+            state: aws.read_opt<str>(d, at, mut near, "State")?,
+            reason_code: aws.read_opt<str>(d, at, mut near, "ReasonCode")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
         }
     }
 }
@@ -795,9 +819,10 @@ pub struct LBCookieStickinessPolicy {
 
 impl aws.FromXml for LBCookieStickinessPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LBCookieStickinessPolicy {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            cookie_expiration_period: aws.read_opt<i64>(d, at, "CookieExpirationPeriod")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            cookie_expiration_period: aws.read_opt<i64>(d, at, mut near, "CookieExpirationPeriod")?,
         }
     }
 }
@@ -814,9 +839,10 @@ pub struct Limit {
 
 impl aws.FromXml for Limit {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Limit {
-            name: aws.read_opt<str>(d, at, "Name")?,
-            max: aws.read_opt<str>(d, at, "Max")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            max: aws.read_opt<str>(d, at, mut near, "Max")?,
         }
     }
 }
@@ -859,12 +885,13 @@ impl aws.Query for Listener {
 
 impl aws.FromXml for Listener {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Listener {
-            protocol: aws.read_need<str>(d, at, "Protocol")?,
-            load_balancer_port: aws.read_need<i64>(d, at, "LoadBalancerPort")?,
-            instance_protocol: aws.read_opt<str>(d, at, "InstanceProtocol")?,
-            instance_port: aws.read_need<i64>(d, at, "InstancePort")?,
-            ssl_certificate_id: aws.read_opt<str>(d, at, "SSLCertificateId")?,
+            protocol: aws.read_need<str>(d, at, mut near, "Protocol")?,
+            load_balancer_port: aws.read_need<i64>(d, at, mut near, "LoadBalancerPort")?,
+            instance_protocol: aws.read_opt<str>(d, at, mut near, "InstanceProtocol")?,
+            instance_port: aws.read_need<i64>(d, at, mut near, "InstancePort")?,
+            ssl_certificate_id: aws.read_opt<str>(d, at, mut near, "SSLCertificateId")?,
         }
     }
 }
@@ -879,9 +906,10 @@ pub struct ListenerDescription {
 
 impl aws.FromXml for ListenerDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListenerDescription {
-            listener: aws.read_opt<Listener>(d, at, "Listener")?,
-            policy_names: aws.read_list<str>(d, at, "PolicyNames", "member")?,
+            listener: aws.read_opt<Listener>(d, at, mut near, "Listener")?,
+            policy_names: aws.read_list<str>(d, at, mut near, "PolicyNames", "member")?,
         }
     }
 }
@@ -928,12 +956,13 @@ impl aws.Query for LoadBalancerAttributes {
 
 impl aws.FromXml for LoadBalancerAttributes {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LoadBalancerAttributes {
-            cross_zone_load_balancing: aws.read_opt<CrossZoneLoadBalancing>(d, at, "CrossZoneLoadBalancing")?,
-            access_log: aws.read_opt<AccessLog>(d, at, "AccessLog")?,
-            connection_draining: aws.read_opt<ConnectionDraining>(d, at, "ConnectionDraining")?,
-            connection_settings: aws.read_opt<ConnectionSettings>(d, at, "ConnectionSettings")?,
-            additional_attributes: aws.read_list<AdditionalAttribute>(d, at, "AdditionalAttributes", "member")?,
+            cross_zone_load_balancing: aws.read_opt<CrossZoneLoadBalancing>(d, at, mut near, "CrossZoneLoadBalancing")?,
+            access_log: aws.read_opt<AccessLog>(d, at, mut near, "AccessLog")?,
+            connection_draining: aws.read_opt<ConnectionDraining>(d, at, mut near, "ConnectionDraining")?,
+            connection_settings: aws.read_opt<ConnectionSettings>(d, at, mut near, "ConnectionSettings")?,
+            additional_attributes: aws.read_list<AdditionalAttribute>(d, at, mut near, "AdditionalAttributes", "member")?,
         }
     }
 }
@@ -984,23 +1013,24 @@ pub struct LoadBalancerDescription {
 
 impl aws.FromXml for LoadBalancerDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LoadBalancerDescription {
-            load_balancer_name: aws.read_opt<str>(d, at, "LoadBalancerName")?,
-            dns_name: aws.read_opt<str>(d, at, "DNSName")?,
-            canonical_hosted_zone_name: aws.read_opt<str>(d, at, "CanonicalHostedZoneName")?,
-            canonical_hosted_zone_name_id: aws.read_opt<str>(d, at, "CanonicalHostedZoneNameID")?,
-            listener_descriptions: aws.read_list<ListenerDescription>(d, at, "ListenerDescriptions", "member")?,
-            policies: aws.read_opt<Policies>(d, at, "Policies")?,
-            backend_server_descriptions: aws.read_list<BackendServerDescription>(d, at, "BackendServerDescriptions", "member")?,
-            availability_zones: aws.read_list<str>(d, at, "AvailabilityZones", "member")?,
-            subnets: aws.read_list<str>(d, at, "Subnets", "member")?,
-            vpc_id: aws.read_opt<str>(d, at, "VPCId")?,
-            instances: aws.read_list<Instance>(d, at, "Instances", "member")?,
-            health_check: aws.read_opt<HealthCheck>(d, at, "HealthCheck")?,
-            source_security_group: aws.read_opt<SourceSecurityGroup>(d, at, "SourceSecurityGroup")?,
-            security_groups: aws.read_list<str>(d, at, "SecurityGroups", "member")?,
-            created_time: aws.read_opt<str>(d, at, "CreatedTime")?,
-            scheme: aws.read_opt<str>(d, at, "Scheme")?,
+            load_balancer_name: aws.read_opt<str>(d, at, mut near, "LoadBalancerName")?,
+            dns_name: aws.read_opt<str>(d, at, mut near, "DNSName")?,
+            canonical_hosted_zone_name: aws.read_opt<str>(d, at, mut near, "CanonicalHostedZoneName")?,
+            canonical_hosted_zone_name_id: aws.read_opt<str>(d, at, mut near, "CanonicalHostedZoneNameID")?,
+            listener_descriptions: aws.read_list<ListenerDescription>(d, at, mut near, "ListenerDescriptions", "member")?,
+            policies: aws.read_opt<Policies>(d, at, mut near, "Policies")?,
+            backend_server_descriptions: aws.read_list<BackendServerDescription>(d, at, mut near, "BackendServerDescriptions", "member")?,
+            availability_zones: aws.read_list<str>(d, at, mut near, "AvailabilityZones", "member")?,
+            subnets: aws.read_list<str>(d, at, mut near, "Subnets", "member")?,
+            vpc_id: aws.read_opt<str>(d, at, mut near, "VPCId")?,
+            instances: aws.read_list<Instance>(d, at, mut near, "Instances", "member")?,
+            health_check: aws.read_opt<HealthCheck>(d, at, mut near, "HealthCheck")?,
+            source_security_group: aws.read_opt<SourceSecurityGroup>(d, at, mut near, "SourceSecurityGroup")?,
+            security_groups: aws.read_list<str>(d, at, mut near, "SecurityGroups", "member")?,
+            created_time: aws.read_opt<str>(d, at, mut near, "CreatedTime")?,
+            scheme: aws.read_opt<str>(d, at, mut near, "Scheme")?,
         }
     }
 }
@@ -1023,9 +1053,10 @@ pub struct ModifyLoadBalancerAttributesOutput {
 
 impl aws.FromXml for ModifyLoadBalancerAttributesOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ModifyLoadBalancerAttributesOutput {
-            load_balancer_name: aws.read_opt<str>(d, at, "LoadBalancerName")?,
-            load_balancer_attributes: aws.read_opt<LoadBalancerAttributes>(d, at, "LoadBalancerAttributes")?,
+            load_balancer_name: aws.read_opt<str>(d, at, mut near, "LoadBalancerName")?,
+            load_balancer_attributes: aws.read_opt<LoadBalancerAttributes>(d, at, mut near, "LoadBalancerAttributes")?,
         }
     }
 }
@@ -1042,10 +1073,11 @@ pub struct Policies {
 
 impl aws.FromXml for Policies {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Policies {
-            app_cookie_stickiness_policies: aws.read_list<AppCookieStickinessPolicy>(d, at, "AppCookieStickinessPolicies", "member")?,
-            lb_cookie_stickiness_policies: aws.read_list<LBCookieStickinessPolicy>(d, at, "LBCookieStickinessPolicies", "member")?,
-            other_policies: aws.read_list<str>(d, at, "OtherPolicies", "member")?,
+            app_cookie_stickiness_policies: aws.read_list<AppCookieStickinessPolicy>(d, at, mut near, "AppCookieStickinessPolicies", "member")?,
+            lb_cookie_stickiness_policies: aws.read_list<LBCookieStickinessPolicy>(d, at, mut near, "LBCookieStickinessPolicies", "member")?,
+            other_policies: aws.read_list<str>(d, at, mut near, "OtherPolicies", "member")?,
         }
     }
 }
@@ -1075,9 +1107,10 @@ pub struct PolicyAttributeDescription {
 
 impl aws.FromXml for PolicyAttributeDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyAttributeDescription {
-            attribute_name: aws.read_opt<str>(d, at, "AttributeName")?,
-            attribute_value: aws.read_opt<str>(d, at, "AttributeValue")?,
+            attribute_name: aws.read_opt<str>(d, at, mut near, "AttributeName")?,
+            attribute_value: aws.read_opt<str>(d, at, mut near, "AttributeValue")?,
         }
     }
 }
@@ -1101,12 +1134,13 @@ pub struct PolicyAttributeTypeDescription {
 
 impl aws.FromXml for PolicyAttributeTypeDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyAttributeTypeDescription {
-            attribute_name: aws.read_opt<str>(d, at, "AttributeName")?,
-            attribute_type: aws.read_opt<str>(d, at, "AttributeType")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            cardinality: aws.read_opt<str>(d, at, "Cardinality")?,
+            attribute_name: aws.read_opt<str>(d, at, mut near, "AttributeName")?,
+            attribute_type: aws.read_opt<str>(d, at, mut near, "AttributeType")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            cardinality: aws.read_opt<str>(d, at, mut near, "Cardinality")?,
         }
     }
 }
@@ -1123,10 +1157,11 @@ pub struct PolicyDescription {
 
 impl aws.FromXml for PolicyDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyDescription {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            policy_type_name: aws.read_opt<str>(d, at, "PolicyTypeName")?,
-            policy_attribute_descriptions: aws.read_list<PolicyAttributeDescription>(d, at, "PolicyAttributeDescriptions", "member")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            policy_type_name: aws.read_opt<str>(d, at, mut near, "PolicyTypeName")?,
+            policy_attribute_descriptions: aws.read_list<PolicyAttributeDescription>(d, at, mut near, "PolicyAttributeDescriptions", "member")?,
         }
     }
 }
@@ -1144,10 +1179,11 @@ pub struct PolicyTypeDescription {
 
 impl aws.FromXml for PolicyTypeDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyTypeDescription {
-            policy_type_name: aws.read_opt<str>(d, at, "PolicyTypeName")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            policy_attribute_type_descriptions: aws.read_list<PolicyAttributeTypeDescription>(d, at, "PolicyAttributeTypeDescriptions", "member")?,
+            policy_type_name: aws.read_opt<str>(d, at, mut near, "PolicyTypeName")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            policy_attribute_type_descriptions: aws.read_list<PolicyAttributeTypeDescription>(d, at, mut near, "PolicyAttributeTypeDescriptions", "member")?,
         }
     }
 }
@@ -1168,8 +1204,9 @@ pub struct RegisterEndPointsOutput {
 
 impl aws.FromXml for RegisterEndPointsOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RegisterEndPointsOutput {
-            instances: aws.read_list<Instance>(d, at, "Instances", "member")?,
+            instances: aws.read_list<Instance>(d, at, mut near, "Instances", "member")?,
         }
     }
 }
@@ -1190,8 +1227,9 @@ pub struct RemoveAvailabilityZonesOutput {
 
 impl aws.FromXml for RemoveAvailabilityZonesOutput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RemoveAvailabilityZonesOutput {
-            availability_zones: aws.read_list<str>(d, at, "AvailabilityZones", "member")?,
+            availability_zones: aws.read_list<str>(d, at, mut near, "AvailabilityZones", "member")?,
         }
     }
 }
@@ -1291,9 +1329,10 @@ pub struct SourceSecurityGroup {
 
 impl aws.FromXml for SourceSecurityGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SourceSecurityGroup {
-            owner_alias: aws.read_opt<str>(d, at, "OwnerAlias")?,
-            group_name: aws.read_opt<str>(d, at, "GroupName")?,
+            owner_alias: aws.read_opt<str>(d, at, mut near, "OwnerAlias")?,
+            group_name: aws.read_opt<str>(d, at, mut near, "GroupName")?,
         }
     }
 }
@@ -1315,9 +1354,10 @@ impl aws.Query for Tag {
 
 impl aws.FromXml for Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_opt<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_opt<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -1332,9 +1372,10 @@ pub struct TagDescription {
 
 impl aws.FromXml for TagDescription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TagDescription {
-            load_balancer_name: aws.read_opt<str>(d, at, "LoadBalancerName")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            load_balancer_name: aws.read_opt<str>(d, at, mut near, "LoadBalancerName")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }

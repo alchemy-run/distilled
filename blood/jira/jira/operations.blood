@@ -205,7 +205,7 @@ pub fn add_comment(req: AddCommentRequest) -> Comment
     w.field_opt("properties", req.properties)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_COMMENT, to, move call, move about)? {
@@ -607,7 +607,7 @@ pub fn add_share_permission(req: AddSharePermissionRequest) -> Vec<SharePermissi
     w.field_opt("rights", req.rights)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SHARE_PERMISSION, to, move call, move about)? {
@@ -828,7 +828,7 @@ pub fn add_worklog(req: AddWorklogRequest) -> Worklog
     w.field_opt("timeSpentSeconds", req.time_spent_seconds)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_WORKLOG, to, move call, move about)? {
@@ -1309,7 +1309,7 @@ pub fn bulk_delete_issue_property(req: BulkDeleteIssuePropertyRequest) -> ()
     w.field_opt("currentValue", req.current_value)
     w.field_opt("entityIds", req.entity_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(BULK_DELETE_ISSUE_PROPERTY, to, move call, move about)? {
@@ -1409,7 +1409,7 @@ pub fn bulk_pin_unpin_projects_async(req: BulkPinUnpinProjectsAsyncRequest) -> (
     w.field_str("moduleId", req.module_id)
     w.field("projectList", req.project_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_PIN_UNPIN_PROJECTS_ASYNC, to, move call, move about)? {
@@ -1456,7 +1456,7 @@ pub fn bulk_set_issue_properties_by_issue(req: BulkSetIssuePropertiesByIssueRequ
     w.begin_object()
     w.field_opt("issues", req.issues)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_SET_ISSUE_PROPERTIES_BY_ISSUE, to, move call, move about)? {
@@ -1524,7 +1524,7 @@ pub fn bulk_set_issue_property(req: BulkSetIssuePropertyRequest) -> ()
     w.field_opt("filter", req.filter)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BULK_SET_ISSUE_PROPERTY, to, move call, move about)? {
@@ -1572,7 +1572,7 @@ pub fn bulk_set_issues_properties_list(req: BulkSetIssuesPropertiesListRequest) 
     w.field_opt("entitiesIds", req.entities_ids)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_SET_ISSUES_PROPERTIES_LIST, to, move call, move about)? {
@@ -1708,7 +1708,7 @@ pub fn create_associations(req: CreateAssociationsRequest) -> std.json.Value
     w.field("associationContexts", req.association_contexts)
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ASSOCIATIONS, to, move call, move about)? {
@@ -1756,7 +1756,7 @@ pub fn create_component(req: CreateComponentRequest) -> ProjectComponentOutput
     w.field_opt("name", req.name)
     w.field_opt("project", req.project)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPONENT, to, move call, move about)? {
@@ -1798,7 +1798,7 @@ pub fn create_custom_field(req: CreateCustomFieldRequest) -> FieldDetails
     w.field_opt("searcherKey", req.searcher_key)
     w.field_str("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_FIELD, to, move call, move about)? {
@@ -1958,7 +1958,7 @@ pub fn create_filter(req: CreateFilterRequest) -> FilterOutput
     w.field_str("name", req.name)
     w.field_opt("sharePermissions", req.share_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FILTER, to, move call, move about)? {
@@ -2251,7 +2251,7 @@ pub fn create_issue_type(req: CreateIssueTypeRequest) -> IssueTypeDetails
     w.field_str("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ISSUE_TYPE, to, move call, move about)? {
@@ -2650,7 +2650,7 @@ pub fn create_priority(req: CreatePriorityRequest) -> PriorityId
     w.field_str("name", req.name)
     w.field_str("statusColor", req.status_color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIORITY, to, move call, move about)? {
@@ -2762,7 +2762,7 @@ pub fn create_project(req: CreateProjectRequest) -> ProjectIdentifiers
     w.field_opt("url", req.url)
     w.field_opt("workflowScheme", req.workflow_scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -3091,7 +3091,7 @@ pub fn create_statuses(req: CreateStatusesRequest) -> Vec<JiraStatus>
     w.field("scope", req.r#scope)
     w.field("statuses", req.statuses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STATUSES, to, move call, move about)? {
@@ -3150,7 +3150,7 @@ pub fn create_ui_modification(req: CreateUiModificationRequest) -> UiModificatio
     w.field_opt("description", req.description)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_UI_MODIFICATION, to, move call, move about)? {
@@ -3293,7 +3293,7 @@ pub fn create_workflows(req: CreateWorkflowsRequest) -> WorkflowCreateResponse
     w.field_opt("statuses", req.statuses)
     w.field_opt("workflows", req.workflows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKFLOWS, to, move call, move about)? {
@@ -18182,7 +18182,7 @@ pub fn link_issues(req: LinkIssuesRequest) -> std.json.Value
     w.field("outwardIssue", req.outward_issue)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_ISSUES, to, move call, move about)? {
@@ -18495,7 +18495,7 @@ pub fn move_screen_tab_field(req: MoveScreenTabFieldRequest) -> std.json.Value
     w.field_opt("after", req.after)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_SCREEN_TAB_FIELD, to, move call, move about)? {
@@ -18543,7 +18543,7 @@ pub fn move_version(req: MoveVersionRequest) -> Version
     w.field_opt("after", req.after)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_VERSION, to, move call, move about)? {
@@ -19030,7 +19030,7 @@ pub fn redact(req: RedactRequest) -> ()
     w.begin_object()
     w.field_opt("redactions", req.redactions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REDACT, to, move call, move about)? {
@@ -19115,7 +19115,7 @@ pub fn register_dynamic_webhooks(req: RegisterDynamicWebhooksRequest) -> Contain
     w.field_str("url", req.url)
     w.field("webhooks", req.webhooks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_DYNAMIC_WEBHOOKS, to, move call, move about)? {
@@ -19198,7 +19198,7 @@ pub fn remove_associations(req: RemoveAssociationsRequest) -> std.json.Value
     w.field("associationContexts", req.association_contexts)
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(REMOVE_ASSOCIATIONS, to, move call, move about)? {
@@ -19970,7 +19970,7 @@ pub fn reorder_custom_field_options(req: ReorderCustomFieldOptionsRequest) -> st
     w.field("customFieldOptionIds", req.custom_field_option_ids)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REORDER_CUSTOM_FIELD_OPTIONS, to, move call, move about)? {
@@ -20021,7 +20021,7 @@ pub fn reorder_issue_types_in_issue_type_scheme(req: ReorderIssueTypesInIssueTyp
     w.field("issueTypeIds", req.issue_type_ids)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REORDER_ISSUE_TYPES_IN_ISSUE_TYPE_SCHEME, to, move call, move about)? {
@@ -21308,7 +21308,7 @@ pub fn set_default_share_scope(req: SetDefaultShareScopeRequest) -> DefaultShare
     w.begin_object()
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DEFAULT_SHARE_SCOPE, to, move call, move about)? {
@@ -21637,7 +21637,7 @@ pub fn set_shared_time_tracking_configuration(req: SetSharedTimeTrackingConfigur
     w.field("workingDaysPerWeek", req.working_days_per_week)
     w.field("workingHoursPerDay", req.working_hours_per_day)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SHARED_TIME_TRACKING_CONFIGURATION, to, move call, move about)? {
@@ -22435,7 +22435,7 @@ pub fn toggle_feature_for_project(req: ToggleFeatureForProjectRequest) -> Contai
     w.begin_object()
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TOGGLE_FEATURE_FOR_PROJECT, to, move call, move about)? {
@@ -22542,7 +22542,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> Comment
     w.field_opt("properties", req.properties)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMMENT, to, move call, move about)? {
@@ -22594,7 +22594,7 @@ pub fn update_component(req: UpdateComponentRequest) -> ProjectComponentOutput
     w.field_opt("name", req.name)
     w.field_opt("project", req.project)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMPONENT, to, move call, move about)? {
@@ -22641,7 +22641,7 @@ pub fn update_custom_field(req: UpdateCustomFieldRequest) -> std.json.Value
     w.field_opt("name", req.name)
     w.field_opt("searcherKey", req.searcher_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_FIELD, to, move call, move about)? {
@@ -22691,7 +22691,7 @@ pub fn update_custom_field_configuration(req: UpdateCustomFieldConfigurationRequ
     w.begin_object()
     w.field("configurations", req.configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_FIELD_CONFIGURATION, to, move call, move about)? {
@@ -23151,7 +23151,7 @@ pub fn update_filter(req: UpdateFilterRequest) -> FilterOutput
     w.field_str("name", req.name)
     w.field_opt("sharePermissions", req.share_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FILTER, to, move call, move about)? {
@@ -23708,7 +23708,7 @@ pub fn update_priority(req: UpdatePriorityRequest) -> std.json.Value
     w.field_patch("name", req.name)
     w.field_patch("statusColor", req.status_color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIORITY, to, move call, move about)? {
@@ -23826,7 +23826,7 @@ pub fn update_project(req: UpdateProjectRequest) -> ProjectOutput
     w.field_opt("releasedProjectKeys", req.released_project_keys)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -24214,7 +24214,7 @@ pub fn update_statuses(req: UpdateStatusesRequest) -> std.json.Value
     w.begin_object()
     w.field("statuses", req.statuses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_STATUSES, to, move call, move about)? {
@@ -24278,7 +24278,7 @@ pub fn update_ui_modification(req: UpdateUiModificationRequest) -> std.json.Valu
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_UI_MODIFICATION, to, move call, move about)? {
@@ -24430,7 +24430,7 @@ pub fn update_workflows(req: UpdateWorkflowsRequest) -> WorkflowUpdateResponse
     w.field_opt("statuses", req.statuses)
     w.field_opt("workflows", req.workflows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WORKFLOWS, to, move call, move about)? {
@@ -24660,7 +24660,7 @@ pub fn update_worklog(req: UpdateWorklogRequest) -> Worklog
     w.field_opt("timeSpentSeconds", req.time_spent_seconds)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WORKLOG, to, move call, move about)? {
@@ -24700,7 +24700,7 @@ pub fn validate_create_workflows(req: ValidateCreateWorkflowsRequest) -> Workflo
     w.field("payload", req.payload)
     w.field_opt("validationOptions", req.validation_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CREATE_WORKFLOWS, to, move call, move about)? {
@@ -24769,7 +24769,7 @@ pub fn validate_update_workflows(req: ValidateUpdateWorkflowsRequest) -> Workflo
     w.field("payload", req.payload)
     w.field_opt("validationOptions", req.validation_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_UPDATE_WORKFLOWS, to, move call, move about)? {

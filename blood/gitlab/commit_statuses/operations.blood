@@ -153,7 +153,7 @@ pub fn update_project_status(req: UpdateProjectStatusRequest) -> APIEntitiesComm
     w.field_patch("coverage", req.coverage)
     w.field_patch("pipeline_id", req.pipeline_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PROJECT_STATUS, to, move call, move about)? {

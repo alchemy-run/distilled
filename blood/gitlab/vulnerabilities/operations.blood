@@ -81,7 +81,7 @@ pub fn create_security_group_vulnerability_export(req: CreateSecurityGroupVulner
     w.field_patch("send_email", req.send_email)
     w.field_patch("report_data", req.report_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_GROUP_VULNERABILITY_EXPORT, to, move call, move about)? {
@@ -121,7 +121,7 @@ pub fn create_security_project_vulnerability_archive_export(req: CreateSecurityP
     w.field("end_date", req.end_date)
     w.field_patch("export_format", req.export_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_PROJECT_VULNERABILITY_ARCHIVE_EXPORT, to, move call, move about)? {
@@ -163,7 +163,7 @@ pub fn create_security_project_vulnerability_export(req: CreateSecurityProjectVu
     w.field_patch("report_data", req.report_data)
     w.field_patch("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_PROJECT_VULNERABILITY_EXPORT, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn create_security_vulnerability_export(req: CreateSecurityVulnerabilityExpo
     w.field_patch("export_format", req.export_format)
     w.field_patch("send_email", req.send_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_VULNERABILITY_EXPORT, to, move call, move about)? {

@@ -279,7 +279,7 @@ pub fn duplicate_secret(req: DuplicateSecretRequest) -> DuplicateSecretResponse
     w.field_str("name", req.name)
     w.field_opt("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_SECRET, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn edit_secret(req: EditSecretRequest) -> EditSecretResponse
     w.field_patch("scopes", req.scopes)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SECRET, to, move call, move about)? {

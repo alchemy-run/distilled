@@ -121,7 +121,7 @@ pub fn create_flight(req: CreateFlightRequest) -> CreateFlightResponse
     w.field_opt("instance_type", req.instance_type)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLIGHT, to, move call, move about)? {
@@ -172,7 +172,7 @@ pub fn create_guide(req: CreateGuideRequest) -> CreateGuideResponse
     w.field_opt("access", req.access)
     w.field_opt("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GUIDE, to, move call, move about)? {
@@ -506,7 +506,7 @@ pub fn get_dive_guide(req: GetDiveGuideRequest) -> GetDiveGuideResponse
     w.begin_object()
     w.field("client", req.client)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_DIVE_GUIDE, to, move call, move about)? {
@@ -621,7 +621,7 @@ pub fn get_flight_logs(req: GetFlightLogsRequest) -> GetFlightLogsResponse
     w.field_opt("order", req.order)
     w.field_opt("max_bytes", req.max_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_FLIGHT_LOGS, to, move call, move about)? {
@@ -705,7 +705,7 @@ pub fn get_flight_viz_guide(req: GetFlightVizGuideRequest) -> GetFlightVizGuideR
     w.begin_object()
     w.field_opt("section", req.section)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_FLIGHT_VIZ_GUIDE, to, move call, move about)? {
@@ -866,7 +866,7 @@ pub fn grant_access(req: GrantAccessRequest) -> GrantAccessResponse
     w.field("grantees", req.grantees)
     w.field_opt("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GRANT_ACCESS, to, move call, move about)? {
@@ -1295,7 +1295,7 @@ pub fn log_dive_viewer_event(req: LogDiveViewerEventRequest) -> ()
     w.field_opt("sql_preview", req.sql_preview)
     w.field_opt("row_count", req.row_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOG_DIVE_VIEWER_EVENT, to, move call, move about)? {
@@ -1525,7 +1525,7 @@ pub fn revoke_access(req: RevokeAccessRequest) -> RevokeAccessResponse
     w.field("grantees", req.grantees)
     w.field_opt("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_ACCESS, to, move call, move about)? {
@@ -1644,7 +1644,7 @@ pub fn search_catalog(req: SearchCatalogRequest) -> SearchCatalogResponse
     w.field_str("query", req.query)
     w.field_opt("object_types", req.object_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_CATALOG, to, move call, move about)? {
@@ -1681,7 +1681,7 @@ pub fn set_guide_access(req: SetGuideAccessRequest) -> SetGuideAccessResponse
     w.field_str("uuid", req.uuid)
     w.field("access", req.access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_GUIDE_ACCESS, to, move call, move about)? {
@@ -1734,7 +1734,7 @@ pub fn share_dive_data(req: ShareDiveDataRequest) -> ShareDiveDataResponse
     w.field_str("diveId", req.dive_id)
     w.field_opt("grantees", req.grantees)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SHARE_DIVE_DATA, to, move call, move about)? {
@@ -1831,7 +1831,7 @@ pub fn update_flight(req: UpdateFlightRequest) -> UpdateFlightResponse
     w.field_opt("instance_type", req.instance_type)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_FLIGHT, to, move call, move about)? {
@@ -1877,7 +1877,7 @@ pub fn update_guide(req: UpdateGuideRequest) -> UpdateGuideResponse
     w.field_opt("external_id", req.external_id)
     w.field_opt("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_GUIDE, to, move call, move about)? {

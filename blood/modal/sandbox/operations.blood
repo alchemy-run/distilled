@@ -32,7 +32,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> CreateSandboxResponse
     w.field_opt("environmentName", req.environment_name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateSandboxResponse>(CREATE_SANDBOX, to, target, data, 489, 490, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -111,7 +111,7 @@ pub fn get_sandbox_snapshot_fs_async(req: GetSandboxSnapshotFsAsyncRequest) -> G
     w.field_opt("imageId", req.image_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, GetSandboxSnapshotFsAsyncResponse>(GET_SANDBOX_SNAPSHOT_FS_ASYNC, to, target, data, 541, 545, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -167,7 +167,7 @@ pub fn list_sandbox(req: ListSandboxRequest) -> ListSandboxResponse
     w.field_opt("includeFinished", req.include_finished)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ListSandboxResponse>(LIST_SANDBOX, to, target, data, 530, 531, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -198,7 +198,7 @@ pub fn restore_sandbox(req: RestoreSandboxRequest) -> RestoreSandboxResponse
     w.field_opt("replaceVolumeMounts", req.replace_volume_mounts)
     w.field_opt("volumeMounts", req.volume_mounts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, RestoreSandboxResponse>(RESTORE_SANDBOX, to, target, data, 532, 533, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -230,7 +230,7 @@ pub fn sandbox_container_create_v2(req: SandboxContainerCreateV2Request) -> Sand
     w.field_opt("cloudBucketMountCredentials", req.cloud_bucket_mount_credentials)
     w.field_opt("secretSources", req.secret_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxContainerCreateV2Response>(SANDBOX_CONTAINER_CREATE_V2, to, target, data, 485, 486, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -327,7 +327,7 @@ pub fn sandbox_create_v2(req: SandboxCreateV2Request) -> SandboxCreateV2Response
     w.field_opt("secretSources", req.secret_sources)
     w.field_opt("outboundPolicyEphemeralSecrets", req.outbound_policy_ephemeral_secrets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxCreateV2Response>(SANDBOX_CREATE_V2, to, target, data, 491, 492, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,7 +425,7 @@ pub fn sandbox_get_events(req: SandboxGetEventsRequest) -> SandboxGetEventsRespo
     w.field_opt("state", req.state)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetEventsResponse>(SANDBOX_GET_EVENTS, to, target, data, 500, 503, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -452,7 +452,7 @@ pub fn sandbox_get_exit_snapshot(req: SandboxGetExitSnapshotRequest) -> SandboxG
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetExitSnapshotResponse>(SANDBOX_GET_EXIT_SNAPSHOT, to, target, data, 504, 505, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -479,7 +479,7 @@ pub fn sandbox_get_exit_snapshot_v2(req: SandboxGetExitSnapshotV2Request) -> San
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetExitSnapshotV2Response>(SANDBOX_GET_EXIT_SNAPSHOT_V2, to, target, data, 504, 505, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -576,7 +576,7 @@ pub fn sandbox_get_logs(req: SandboxGetLogsRequest, f: (move TaskLogsBatch) -> (
     w.field_opt("timeout", req.timeout)
     w.field_opt("lastEntryId", req.last_entry_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_stream<modal.Schema, TaskLogsBatch>(SANDBOX_GET_LOGS, to, target, data, 511, 674, modal.options(), move about, { move item => f(move item) })? {
         .Done(_) => ()
         .Failed { failure, found } => match found.id {
@@ -723,7 +723,7 @@ pub fn sandbox_get_task_id(req: SandboxGetTaskIdRequest) -> SandboxGetTaskIdResp
     w.field_opt("timeout", req.timeout)
     w.field_opt("waitUntilReady", req.wait_until_ready)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetTaskIdResponse>(SANDBOX_GET_TASK_ID, to, target, data, 519, 520, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -754,7 +754,7 @@ pub fn sandbox_get_task_id_v2(req: SandboxGetTaskIdV2Request) -> SandboxGetTaskI
     w.field_opt("timeout", req.timeout)
     w.field_opt("waitUntilReady", req.wait_until_ready)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetTaskIdV2Response>(SANDBOX_GET_TASK_ID_V2, to, target, data, 519, 520, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,7 +815,7 @@ pub fn sandbox_get_tunnels(req: SandboxGetTunnelsRequest) -> SandboxGetTunnelsRe
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetTunnelsResponse>(SANDBOX_GET_TUNNELS, to, target, data, 523, 524, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -845,7 +845,7 @@ pub fn sandbox_get_tunnels_v2(req: SandboxGetTunnelsV2Request) -> SandboxGetTunn
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxGetTunnelsV2Response>(SANDBOX_GET_TUNNELS_V2, to, target, data, 523, 524, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,7 +908,7 @@ pub fn sandbox_list_v2(req: SandboxListV2Request) -> SandboxListV2Response
     w.field_opt("includeFinished", req.include_finished)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxListV2Response>(SANDBOX_LIST_V2, to, target, data, 530, 531, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -941,7 +941,7 @@ pub fn sandbox_restore_v2(req: SandboxRestoreV2Request) -> SandboxRestoreV2Respo
     w.field_opt("sandboxNameOverrideType", req.sandbox_name_override_type)
     w.field_opt("workerId", req.worker_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxRestoreV2Response>(SANDBOX_RESTORE_V2, to, target, data, 534, 535, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,7 +1008,7 @@ pub fn sandbox_set_outbound_policy(req: SandboxSetOutboundPolicyRequest) -> ()
     w.field_opt("outboundPolicy", req.outbound_policy)
     w.field_opt("outboundPolicyEphemeralSecrets", req.outbound_policy_ephemeral_secrets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(SANDBOX_SET_OUTBOUND_POLICY, to, target, data, 538, 539, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -1036,7 +1036,7 @@ pub fn sandbox_set_outbound_policy_v2(req: SandboxSetOutboundPolicyV2Request) ->
     w.field_opt("outboundPolicy", req.outbound_policy)
     w.field_opt("outboundPolicyEphemeralSecrets", req.outbound_policy_ephemeral_secrets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(SANDBOX_SET_OUTBOUND_POLICY_V2, to, target, data, 538, 539, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -1098,7 +1098,7 @@ pub fn sandbox_snapshot_fs(req: SandboxSnapshotFsRequest) -> SandboxSnapshotFsRe
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxSnapshotFsResponse>(SANDBOX_SNAPSHOT_FS, to, target, data, 544, 545, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,7 +1290,7 @@ pub fn sandbox_wait_until_ready(req: SandboxWaitUntilReadyRequest) -> SandboxWai
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxWaitUntilReadyResponse>(SANDBOX_WAIT_UNTIL_READY, to, target, data, 567, 568, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,7 +1323,7 @@ pub fn sandbox_wait_v2(req: SandboxWaitV2Request) -> SandboxWaitV2Response
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SandboxWaitV2Response>(SANDBOX_WAIT_V2, to, target, data, 565, 566, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,7 +1407,7 @@ pub fn wait_sandbox(req: WaitSandboxRequest) -> WaitSandboxResponse
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, WaitSandboxResponse>(WAIT_SANDBOX, to, target, data, 565, 566, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -1434,7 +1434,7 @@ pub fn wait_sandbox_snapshot(req: WaitSandboxSnapshotRequest) -> WaitSandboxSnap
     w.field_opt("snapshotId", req.snapshot_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, WaitSandboxSnapshotResponse>(WAIT_SANDBOX_SNAPSHOT, to, target, data, 551, 552, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

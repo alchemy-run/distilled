@@ -155,7 +155,7 @@ pub fn create_organization_user(req: CreateOrganizationUserRequest) -> APIEntiti
     w.field_patch("username", req.username)
     w.field_patch("access_level", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_USER, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn put_organization_user(req: PutOrganizationUserRequest) -> APIEntitiesOrga
     w.begin_object()
     w.field("access_level", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ORGANIZATION_USER, to, move call, move about)? {

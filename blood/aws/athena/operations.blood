@@ -258,7 +258,7 @@ pub fn create_data_catalog(req: CreateDataCatalogInput) -> CreateDataCatalogOutp
     w.field_opt("Parameters", req.parameters)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_CATALOG, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_system_table_configuration(req: CreateSystemTableConfigurationInpu
     w.field_opt("KmsKeyArn", req.kms_key_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SYSTEM_TABLE_CONFIGURATION, to, move call, move about)? {
@@ -520,7 +520,7 @@ pub fn create_work_group(req: CreateWorkGroupInput) -> ()
     w.field_opt("Description", req.description)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORK_GROUP, to, move call, move about)? {
@@ -1740,7 +1740,7 @@ pub fn import_notebook(req: ImportNotebookInput) -> ImportNotebookOutput
     w.field_opt("NotebookS3LocationUri", req.notebook_s3_location_uri)
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_NOTEBOOK, to, move call, move about)? {
@@ -2990,7 +2990,7 @@ pub fn start_query_execution(req: StartQueryExecutionInput) -> StartQueryExecuti
     w.field_opt("EngineConfiguration", req.engine_configuration)
     w.field_opt("EngineVersion", req.engine_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY_EXECUTION, to, move call, move about)? {
@@ -3348,7 +3348,7 @@ pub fn update_data_catalog(req: UpdateDataCatalogInput) -> ()
     w.field_opt("Description", req.description)
     w.field_opt("Parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_CATALOG, to, move call, move about)? {
@@ -3439,7 +3439,7 @@ pub fn update_notebook(req: UpdateNotebookInput) -> ()
     w.field_opt("SessionId", req.session_id)
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NOTEBOOK, to, move call, move about)? {
@@ -3623,7 +3623,7 @@ pub fn update_work_group(req: UpdateWorkGroupInput) -> ()
     w.field_opt("ConfigurationUpdates", req.configuration_updates)
     w.field_opt("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORK_GROUP, to, move call, move about)? {

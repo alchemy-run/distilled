@@ -44,7 +44,7 @@ pub fn create_connection(req: CreateConnectionInput) -> CreateConnectionOutput
     w.field_opt("HostArn", req.host_arn)
     w.field_opt("ProviderEndpoint", req.provider_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTION, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn create_host(req: CreateHostInput) -> CreateHostOutput
     w.field_opt("VpcConfiguration", req.vpc_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_HOST, to, move call, move about)? {
@@ -197,7 +197,7 @@ pub fn create_sync_configuration(req: CreateSyncConfigurationInput) -> CreateSyn
     w.field_opt("TriggerResourceUpdateOn", req.trigger_resource_update_on)
     w.field_opt("PullRequestComment", req.pull_request_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SYNC_CONFIGURATION, to, move call, move about)? {
@@ -368,7 +368,7 @@ pub fn delete_sync_configuration(req: DeleteSyncConfigurationInput) -> ()
     w.field("SyncType", req.sync_type)
     w.field_str("ResourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_SYNC_CONFIGURATION, to, move call, move about)? {
@@ -536,7 +536,7 @@ pub fn get_repository_sync_status(req: GetRepositorySyncStatusInput) -> GetRepos
     w.field_str("RepositoryLinkId", req.repository_link_id)
     w.field("SyncType", req.sync_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_REPOSITORY_SYNC_STATUS, to, move call, move about)? {
@@ -581,7 +581,7 @@ pub fn get_resource_sync_status(req: GetResourceSyncStatusInput) -> GetResourceS
     w.field_str("ResourceName", req.resource_name)
     w.field("SyncType", req.sync_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_SYNC_STATUS, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn get_sync_blocker_summary(req: GetSyncBlockerSummaryInput) -> GetSyncBlock
     w.field("SyncType", req.sync_type)
     w.field_str("ResourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SYNC_BLOCKER_SUMMARY, to, move call, move about)? {
@@ -671,7 +671,7 @@ pub fn get_sync_configuration(req: GetSyncConfigurationInput) -> GetSyncConfigur
     w.field("SyncType", req.sync_type)
     w.field_str("ResourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SYNC_CONFIGURATION, to, move call, move about)? {
@@ -713,7 +713,7 @@ pub fn list_connections(req: ListConnectionsInput) -> ListConnectionsOutput
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONNECTIONS, to, move call, move about)? {
@@ -877,7 +877,7 @@ pub fn list_repository_sync_definitions(req: ListRepositorySyncDefinitionsInput)
     w.field_str("RepositoryLinkId", req.repository_link_id)
     w.field("SyncType", req.sync_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REPOSITORY_SYNC_DEFINITIONS, to, move call, move about)? {
@@ -923,7 +923,7 @@ pub fn list_sync_configurations(req: ListSyncConfigurationsInput) -> ListSyncCon
     w.field_str("RepositoryLinkId", req.repository_link_id)
     w.field("SyncType", req.sync_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SYNC_CONFIGURATIONS, to, move call, move about)? {
@@ -1192,7 +1192,7 @@ pub fn update_sync_blocker(req: UpdateSyncBlockerInput) -> UpdateSyncBlockerOutp
     w.field_str("ResourceName", req.resource_name)
     w.field_str("ResolvedReason", req.resolved_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SYNC_BLOCKER, to, move call, move about)? {
@@ -1248,7 +1248,7 @@ pub fn update_sync_configuration(req: UpdateSyncConfigurationInput) -> UpdateSyn
     w.field_opt("TriggerResourceUpdateOn", req.trigger_resource_update_on)
     w.field_opt("PullRequestComment", req.pull_request_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SYNC_CONFIGURATION, to, move call, move about)? {

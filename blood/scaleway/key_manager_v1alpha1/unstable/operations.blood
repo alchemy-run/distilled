@@ -49,7 +49,7 @@ pub fn create_key(req: CreateKeyRequest) -> Key
     w.field_opt("origin", req.origin)
     w.field_opt("protection_level", req.protection_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KEY, to, move call, move about)? {
@@ -333,7 +333,7 @@ pub fn generate_data_key(req: GenerateDataKeyRequest) -> DataKey
     w.field_opt("algorithm", req.algorithm)
     w.field_opt("without_plaintext", req.without_plaintext)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_DATA_KEY, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn generate_key_material_import_parameters(req: GenerateKeyMaterialImportPar
     w.begin_object()
     w.field_opt("wrapping_algorithm", req.wrapping_algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_KEY_MATERIAL_IMPORT_PARAMETERS, to, move call, move about)? {

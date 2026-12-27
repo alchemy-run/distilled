@@ -51,7 +51,7 @@ pub fn execute_sampling_operation(req: ExecuteSamplingOperationInput) -> Execute
     w.begin_object()
     w.field("operationConfig", req.operation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXECUTE_SAMPLING_OPERATION, to, move call, move about)? {
@@ -111,7 +111,7 @@ pub fn execute_training_operation(req: ExecuteTrainingOperationInput) -> Execute
     w.field_opt("clientToken", req.client_token)
     w.field("operationConfig", req.operation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXECUTE_TRAINING_OPERATION, to, move call, move about)? {

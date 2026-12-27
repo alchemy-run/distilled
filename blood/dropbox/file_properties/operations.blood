@@ -224,7 +224,7 @@ pub fn properties_search(req: PropertiesSearchRequest) -> FilePropertiesProperti
     w.field("queries", req.queries)
     w.field_patch("template_filter", req.template_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -395,7 +395,7 @@ pub fn templates_add_for_team(req: TemplatesAddForTeamRequest) -> FileProperties
     w.field("fields", req.fields)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEMPLATES_ADD_FOR_TEAM, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn templates_add_for_user(req: TemplatesAddForUserRequest) -> FileProperties
     w.field("fields", req.fields)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -788,7 +788,7 @@ pub fn templates_update_for_team(req: TemplatesUpdateForTeamRequest) -> FileProp
     w.field_patch("name", req.name)
     w.field_str("template_id", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEMPLATES_UPDATE_FOR_TEAM, to, move call, move about)? {
@@ -840,7 +840,7 @@ pub fn templates_update_for_user(req: TemplatesUpdateForUserRequest) -> FileProp
     w.field_patch("name", req.name)
     w.field_str("template_id", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {

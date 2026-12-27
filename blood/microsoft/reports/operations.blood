@@ -106,7 +106,7 @@ pub fn create_daily_print_usage_by_printer(req: CreateDailyPrintUsageByPrinterRe
     w.field_opt("printerId", req.printer_id)
     w.field_patch("printerName", req.printer_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DAILY_PRINT_USAGE_BY_PRINTER, to, move call, move about)? {
@@ -148,7 +148,7 @@ pub fn create_daily_print_usage_by_user(req: CreateDailyPrintUsageByUserRequest)
     w.field_opt("usageDate", req.usage_date)
     w.field_opt("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DAILY_PRINT_USAGE_BY_USER, to, move call, move about)? {
@@ -188,7 +188,7 @@ pub fn create_manifests(req: CreateManifestsRequest) -> CreateManifestsResponse
     w.field_opt("sasToken", req.sas_token)
     w.field_opt("schemaVersion", req.schema_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANIFESTS, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn create_monthly_print_usage_by_printer(req: CreateMonthlyPrintUsageByPrint
     w.field_opt("printerId", req.printer_id)
     w.field_patch("printerName", req.printer_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MONTHLY_PRINT_USAGE_BY_PRINTER, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_monthly_print_usage_by_user(req: CreateMonthlyPrintUsageByUserRequ
     w.field_opt("usageDate", req.usage_date)
     w.field_opt("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MONTHLY_PRINT_USAGE_BY_USER, to, move call, move about)? {
@@ -306,7 +306,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     w.field_opt("lastActionDateTime", req.last_action_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATIONS, to, move call, move about)? {
@@ -351,7 +351,7 @@ pub fn create_user_registration_details(req: CreateUserRegistrationDetailsReques
     w.field_opt("userPrincipalName", req.user_principal_name)
     w.field_patch("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_REGISTRATION_DETAILS, to, move call, move about)? {
@@ -1013,7 +1013,7 @@ pub fn export(req: ExportRequest) -> Option<PartnersBillingOperation>
     w.field_patch("invoiceId", req.invoice_id)
     w.field_patch("attributeSet", req.attribute_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT, to, move call, move about)? {
@@ -1073,7 +1073,7 @@ pub fn export_billed(req: ExportBilledRequest) -> Option<PartnersBillingOperatio
     w.field_patch("invoiceId", req.invoice_id)
     w.field_patch("attributeSet", req.attribute_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_BILLED, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn export_reconciliation_unbilled(req: ExportReconciliationUnbilledRequest) 
     w.field_patch("billingPeriod", req.billing_period)
     w.field_patch("attributeSet", req.attribute_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_RECONCILIATION_UNBILLED, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn export_unbilled(req: ExportUnbilledRequest) -> Option<PartnersBillingOper
     w.field_patch("billingPeriod", req.billing_period)
     w.field_patch("attributeSet", req.attribute_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_UNBILLED, to, move call, move about)? {
@@ -6381,7 +6381,7 @@ pub fn update_daily_print_usage_by_printer(req: UpdateDailyPrintUsageByPrinterRe
     w.field_opt("printerId", req.printer_id)
     w.field_patch("printerName", req.printer_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DAILY_PRINT_USAGE_BY_PRINTER, to, move call, move about)? {
@@ -6428,7 +6428,7 @@ pub fn update_daily_print_usage_by_user(req: UpdateDailyPrintUsageByUserRequest)
     w.field_opt("usageDate", req.usage_date)
     w.field_opt("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DAILY_PRINT_USAGE_BY_USER, to, move call, move about)? {
@@ -6473,7 +6473,7 @@ pub fn update_manifests(req: UpdateManifestsRequest) -> UpdateManifestsResponse
     w.field_opt("sasToken", req.sas_token)
     w.field_opt("schemaVersion", req.schema_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANIFESTS, to, move call, move about)? {
@@ -6521,7 +6521,7 @@ pub fn update_monthly_print_usage_by_printer(req: UpdateMonthlyPrintUsageByPrint
     w.field_opt("printerId", req.printer_id)
     w.field_patch("printerName", req.printer_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MONTHLY_PRINT_USAGE_BY_PRINTER, to, move call, move about)? {
@@ -6568,7 +6568,7 @@ pub fn update_monthly_print_usage_by_user(req: UpdateMonthlyPrintUsageByUserRequ
     w.field_opt("usageDate", req.usage_date)
     w.field_opt("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MONTHLY_PRINT_USAGE_BY_USER, to, move call, move about)? {
@@ -6606,7 +6606,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     w.field_opt("lastActionDateTime", req.last_action_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPERATIONS, to, move call, move about)? {
@@ -6899,7 +6899,7 @@ pub fn update_user_registration_details(req: UpdateUserRegistrationDetailsReques
     w.field_opt("userPrincipalName", req.user_principal_name)
     w.field_patch("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_REGISTRATION_DETAILS, to, move call, move about)? {

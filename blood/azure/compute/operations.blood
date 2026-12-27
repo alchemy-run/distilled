@@ -492,7 +492,7 @@ pub fn capacity_reservation_groups_create_or_update(req: CapacityReservationGrou
     w.field_opt("properties", req.properties)
     w.field_opt("zones", req.zones)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CAPACITY_RESERVATION_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -640,7 +640,7 @@ pub fn container_services_create_or_update(req: ContainerServicesCreateOrUpdateR
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -930,7 +930,7 @@ pub fn create_restore_point(req: CreateRestorePointRequest) -> CreateRestorePoin
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_RESTORE_POINT, to, move call, move about)? {
@@ -1066,7 +1066,7 @@ pub fn dedicated_hosts_create_or_update(req: DedicatedHostsCreateOrUpdateRequest
     w.field_opt("properties", req.properties)
     w.field("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEDICATED_HOSTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2087,7 +2087,7 @@ pub fn export_log_analytics_request_rate_by_interval(req: ExportLogAnalyticsRequ
     w.field_opt("groupByUserAgent", req.group_by_user_agent)
     w.field("intervalLength", req.interval_length)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_LOG_ANALYTICS_REQUEST_RATE_BY_INTERVAL, to, move call, move about)? {
@@ -2183,7 +2183,7 @@ pub fn generate_ssh_public_key_key_pair(req: GenerateSshPublicKeyKeyPairRequest)
     w.begin_object()
     w.field_opt("encryptionType", req.encryption_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_SSH_PUBLIC_KEY_KEY_PAIR, to, move call, move about)? {
@@ -3682,7 +3682,7 @@ pub fn images_create_or_update(req: ImagesCreateOrUpdateRequest) -> ImagesCreate
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(IMAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3733,7 +3733,7 @@ pub fn install_virtual_machine_patches(req: InstallVirtualMachinePatchesRequest)
     w.field_opt("windowsParameters", req.windows_parameters)
     w.field_opt("linuxParameters", req.linux_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_VIRTUAL_MACHINE_PATCHES, to, move call, move about)? {
@@ -3786,7 +3786,7 @@ pub fn interconnect_blocks_create_or_update(req: InterconnectBlocksCreateOrUpdat
     w.field_opt("zones", req.zones)
     w.field_opt("placement", req.placement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INTERCONNECT_BLOCKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7503,7 +7503,7 @@ pub fn post_spot_placement_score(req: PostSpotPlacementScoreRequest) -> SpotPlac
     w.field_opt("availabilityZones", req.availability_zones)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_SPOT_PLACEMENT_SCORE, to, move call, move about)? {
@@ -7545,7 +7545,7 @@ pub fn proximity_placement_groups_create_or_update(req: ProximityPlacementGroups
     w.field_opt("properties", req.properties)
     w.field_opt("zones", req.zones)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROXIMITY_PLACEMENT_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8153,7 +8153,7 @@ pub fn set_virtual_machine_scale_set_orchestration_service_state(req: SetVirtual
     w.field("serviceName", req.service_name)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_VIRTUAL_MACHINE_SCALE_SET_ORCHESTRATION_SERVICE_STATE, to, move call, move about)? {
@@ -8558,7 +8558,7 @@ pub fn update_capacity_reservation_group(req: UpdateCapacityReservationGroupRequ
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CAPACITY_RESERVATION_GROUP, to, move call, move about)? {
@@ -8609,7 +8609,7 @@ pub fn update_dedicated_host(req: UpdateDedicatedHostRequest) -> UpdateDedicated
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEDICATED_HOST, to, move call, move about)? {
@@ -8698,7 +8698,7 @@ pub fn update_image(req: UpdateImageRequest) -> UpdateImageResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IMAGE, to, move call, move about)? {
@@ -8967,7 +8967,7 @@ pub fn update_virtual_machine_diagnostic_run_command(req: UpdateVirtualMachineDi
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_DIAGNOSTIC_RUN_COMMAND, to, move call, move about)? {
@@ -9017,7 +9017,7 @@ pub fn update_virtual_machine_extension(req: UpdateVirtualMachineExtensionReques
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_EXTENSION, to, move call, move about)? {
@@ -9067,7 +9067,7 @@ pub fn update_virtual_machine_run_command(req: UpdateVirtualMachineRunCommandReq
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_RUN_COMMAND, to, move call, move about)? {
@@ -9169,7 +9169,7 @@ pub fn update_virtual_machine_scale_set_extension(req: UpdateVirtualMachineScale
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_SCALE_SET_EXTENSION, to, move call, move about)? {
@@ -9258,7 +9258,7 @@ pub fn update_virtual_machine_scale_set_life_cycle_hook_event(req: UpdateVirtual
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_SCALE_SET_LIFE_CYCLE_HOOK_EVENT, to, move call, move about)? {
@@ -9363,7 +9363,7 @@ pub fn update_virtual_machine_scale_set_vm_diagnostic_run_command(req: UpdateVir
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_SCALE_SET_VM_DIAGNOSTIC_RUN_COMMAND, to, move call, move about)? {
@@ -9414,7 +9414,7 @@ pub fn update_virtual_machine_scale_set_vm_extension(req: UpdateVirtualMachineSc
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSION, to, move call, move about)? {
@@ -9466,7 +9466,7 @@ pub fn update_virtual_machine_scale_set_vm_run_command(req: UpdateVirtualMachine
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_SCALE_SET_VM_RUN_COMMAND, to, move call, move about)? {
@@ -9726,7 +9726,7 @@ pub fn virtual_machine_diagnostic_run_commands_create_or_update(req: VirtualMach
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_DIAGNOSTIC_RUN_COMMANDS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9849,7 +9849,7 @@ pub fn virtual_machine_extensions_create_or_update(req: VirtualMachineExtensions
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_EXTENSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9900,7 +9900,7 @@ pub fn virtual_machine_run_commands_create_or_update(req: VirtualMachineRunComma
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_RUN_COMMANDS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -9991,7 +9991,7 @@ pub fn virtual_machines_attach_detach_data_disks(req: VirtualMachinesAttachDetac
     w.field_opt("dataDisksToAttach", req.data_disks_to_attach)
     w.field_opt("dataDisksToDetach", req.data_disks_to_detach)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIRTUAL_MACHINES_ATTACH_DETACH_DATA_DISKS, to, move call, move about)? {
@@ -10041,7 +10041,7 @@ pub fn virtual_machine_scale_set_extensions_create_or_update(req: VirtualMachine
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_SCALE_SET_EXTENSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -10493,7 +10493,7 @@ pub fn virtual_machine_scale_set_vm_diagnostic_run_commands_create_or_update(req
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_SCALE_SET_VM_DIAGNOSTIC_RUN_COMMANDS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -10545,7 +10545,7 @@ pub fn virtual_machine_scale_set_vm_extensions_create_or_update(req: VirtualMach
     w.field_opt("properties", req.properties)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -10598,7 +10598,7 @@ pub fn virtual_machine_scale_set_vm_run_commands_create_or_update(req: VirtualMa
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_SCALE_SET_VM_RUN_COMMANDS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -10649,7 +10649,7 @@ pub fn virtual_machine_scale_set_v_ms_attach_detach_data_disks(req: VirtualMachi
     w.field_opt("dataDisksToAttach", req.data_disks_to_attach)
     w.field_opt("dataDisksToDetach", req.data_disks_to_detach)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_SCALE_SET_V_MS_ATTACH_DETACH_DATA_DISKS, to, move call, move about)? {

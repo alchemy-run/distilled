@@ -38,7 +38,7 @@ pub fn bulk_assign_space_permission_roles(req: BulkAssignSpacePermissionRolesReq
     w.field("assignments", req.assignments)
     w.field("spaceSelection", req.space_selection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_ASSIGN_SPACE_PERMISSION_ROLES, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn bulk_remove_space_permission_access(req: BulkRemoveSpacePermissionAccessR
     w.field("permissionCombinationIds", req.permission_combination_ids)
     w.field("spaceSelection", req.space_selection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_REMOVE_SPACE_PERMISSION_ACCESS, to, move call, move about)? {

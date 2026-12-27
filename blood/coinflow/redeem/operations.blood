@@ -51,7 +51,7 @@ pub fn get_evm_credits_auth_msg(req: GetEvmCreditsAuthMsgRequest) -> GetCreditsA
     w.field("transactionData", req.transaction_data)
     w.field_opt("usdcAmount", req.usdc_amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
@@ -100,7 +100,7 @@ pub fn get_merchant_wallet_redeem_transaction(req: GetMerchantWalletRedeemTransa
     w.field_opt("redeemAmount", req.redeem_amount)
     w.field("subtotal", req.subtotal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_device_id is .Some(v) {
@@ -153,7 +153,7 @@ pub fn get_redeem_transaction(req: GetRedeemTransactionRequest) -> RedeemRespons
     w.field_opt("nativeSolToConvert", req.native_sol_to_convert)
     w.field_opt("skipBalanceCheck", req.skip_balance_check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_device_id is .Some(v) {
@@ -217,7 +217,7 @@ pub fn send_evm_credits_gasless_tx(req: SendEvmCreditsGaslessTxRequest) -> Redee
     w.field_str("nonce", req.nonce)
     w.field("creditsRawAmount", req.credits_raw_amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_device_id is .Some(v) {

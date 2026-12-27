@@ -80,7 +80,7 @@ pub fn emit_event(req: EmitEventRequest) -> ModEventView
     w.field_opt("externalId", req.external_id)
     w.field_opt("reportAction", req.report_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {
@@ -130,7 +130,7 @@ pub fn emit_events(req: EmitEventsRequest) -> EmitEventsResponse
     w.field_str("createdBy", req.created_by)
     w.field_opt("modTool", req.mod_tool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {
@@ -848,7 +848,7 @@ pub fn schedule_action(req: ScheduleActionRequest) -> ScheduleActionScheduledAct
     w.field("scheduling", req.scheduling)
     w.field_opt("modTool", req.mod_tool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {

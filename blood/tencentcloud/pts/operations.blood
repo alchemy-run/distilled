@@ -408,7 +408,7 @@ pub fn create_scenario(req: CreateScenarioRequest) -> CreateScenarioResponse
     w.field_opt("DomainNameConfig", req.domain_name_config)
     w.field_opt("Owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1929,7 +1929,7 @@ pub fn update_scenario(req: UpdateScenarioRequest) -> UpdateScenarioResponse
     w.field_opt("Owner", req.owner)
     w.field_opt("EnvId", req.env_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

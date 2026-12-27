@@ -185,7 +185,7 @@ pub fn scheduled_actions_virtual_machines_execute_deallocate(req: ScheduledActio
     w.field("resources", req.resources)
     w.field_str("correlationid", req.correlationid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_EXECUTE_DEALLOCATE, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn scheduled_actions_virtual_machines_execute_delete(req: ScheduledActionsVi
     w.field_opt("correlationid", req.correlationid)
     w.field_opt("forceDeletion", req.force_deletion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_EXECUTE_DELETE, to, move call, move about)? {
@@ -268,7 +268,7 @@ pub fn scheduled_actions_virtual_machines_execute_hibernate(req: ScheduledAction
     w.field("resources", req.resources)
     w.field_str("correlationid", req.correlationid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_EXECUTE_HIBERNATE, to, move call, move about)? {
@@ -309,7 +309,7 @@ pub fn scheduled_actions_virtual_machines_execute_start(req: ScheduledActionsVir
     w.field("resources", req.resources)
     w.field_str("correlationid", req.correlationid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_EXECUTE_START, to, move call, move about)? {
@@ -430,7 +430,7 @@ pub fn scheduled_actions_virtual_machines_submit_deallocate(req: ScheduledAction
     w.field("resources", req.resources)
     w.field_str("correlationid", req.correlationid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_SUBMIT_DEALLOCATE, to, move call, move about)? {
@@ -472,7 +472,7 @@ pub fn scheduled_actions_virtual_machines_submit_hibernate(req: ScheduledActions
     w.field("resources", req.resources)
     w.field_str("correlationid", req.correlationid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_SUBMIT_HIBERNATE, to, move call, move about)? {
@@ -514,7 +514,7 @@ pub fn scheduled_actions_virtual_machines_submit_start(req: ScheduledActionsVirt
     w.field("resources", req.resources)
     w.field_str("correlationid", req.correlationid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCHEDULED_ACTIONS_VIRTUAL_MACHINES_SUBMIT_START, to, move call, move about)? {

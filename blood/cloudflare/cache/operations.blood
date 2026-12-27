@@ -217,7 +217,7 @@ pub fn create_origin_cloud_region_v1(req: CreateOriginCloudRegionV1Request) -> C
     w.field_str("region", req.r#region)
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORIGIN_CLOUD_REGION_V1, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn edit_origin_cloud_region_v1(req: EditOriginCloudRegionV1Request) -> EditO
     w.field_str("region", req.r#region)
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ORIGIN_CLOUD_REGION_V1, to, move call, move about)? {
@@ -1444,7 +1444,7 @@ pub fn update_origin_cloud_region(req: UpdateOriginCloudRegionRequest) -> Update
     w.field("vendor", req.vendor)
     w.field_str("origin_ip", req.origin_ip2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORIGIN_CLOUD_REGION, to, move call, move about)? {

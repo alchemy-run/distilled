@@ -43,7 +43,7 @@ pub fn update_workflows_versions_tasks_task_processing_results_subject_mailbox_s
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFLOWS_VERSIONS_TASKS_TASK_PROCESSING_RESULTS_SUBJECT_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn update_workflow_templates_tasks_task_processing_results_subject_mailbox_s
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW_TEMPLATES_TASKS_TASK_PROCESSING_RESULTS_SUBJECT_MAILBOX_SETTINGS, to, move call, move about)? {

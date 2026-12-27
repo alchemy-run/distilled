@@ -40,7 +40,7 @@ pub fn create_mount(req: CreateMountRequest) -> std.json.Value
     w.field_opt("serviceType", req.service_type)
     w.field_str("serviceId", req.service_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MOUNT, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn update_mount(req: UpdateMountRequest) -> std.json.Value
     w.field_str("mountId", req.mount_id)
     w.field_patch("expectedContent", req.expected_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MOUNT, to, move call, move about)? {

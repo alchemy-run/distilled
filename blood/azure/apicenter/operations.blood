@@ -91,7 +91,7 @@ pub fn apis_create_or_update(req: ApisCreateOrUpdateRequest) -> ApisCreateOrUpda
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APIS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -136,7 +136,7 @@ pub fn api_versions_create_or_update(req: ApiVersionsCreateOrUpdateRequest) -> A
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(API_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -477,7 +477,7 @@ pub fn deployments_create_or_update(req: DeploymentsCreateOrUpdateRequest) -> De
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEPLOYMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -520,7 +520,7 @@ pub fn environments_create_or_update(req: EnvironmentsCreateOrUpdateRequest) -> 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENVIRONMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -618,7 +618,7 @@ pub fn export_service_metadata_schema(req: ExportServiceMetadataSchemaRequest) -
     w.begin_object()
     w.field_opt("assignedTo", req.assigned_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_SERVICE_METADATA_SCHEMA, to, move call, move about)? {
@@ -972,7 +972,7 @@ pub fn import_api_definition_specification(req: ImportApiDefinitionSpecification
     w.field_opt("format", req.format)
     w.field_opt("specification", req.specification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_API_DEFINITION_SPECIFICATION, to, move call, move about)? {
@@ -1729,7 +1729,7 @@ pub fn metadata_schemas_create_or_update(req: MetadataSchemasCreateOrUpdateReque
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(METADATA_SCHEMAS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1771,7 +1771,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> Services
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1811,7 +1811,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {

@@ -39,7 +39,7 @@ pub fn create_room(req: CreateRoomRequest) -> RoomModel
     w.field_opt("pstnDialOutEnabled", req.pstn_dial_out_enabled)
     w.field_opt("participants", req.participants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -299,7 +299,7 @@ pub fn update_participant(req: UpdateParticipantRequest) -> std.json.Value
     w.begin_object()
     w.field_opt("participants", req.participants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTICIPANT, to, move call, move about)? {

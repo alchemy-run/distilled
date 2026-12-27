@@ -114,7 +114,7 @@ pub fn add_item_for_org(req: AddItemForOrgRequest) -> ProjectsV2ItemSimple
     w.field_opt("repo", req.repo)
     w.field_opt("number", req.number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ITEM_FOR_ORG, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn add_item_for_user(req: AddItemForUserRequest) -> ProjectsV2ItemSimple
     w.field_opt("repo", req.repo)
     w.field_opt("number", req.number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ITEM_FOR_USER, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_view_for_org(req: CreateViewForOrgRequest) -> ProjectsV2View
     w.field_opt("group_by", req.group_by)
     w.field_opt("vertical_group_by", req.vertical_group_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VIEW_FOR_ORG, to, move call, move about)? {
@@ -327,7 +327,7 @@ pub fn create_view_for_user(req: CreateViewForUserRequest) -> ProjectsV2View
     w.field_opt("group_by", req.group_by)
     w.field_opt("vertical_group_by", req.vertical_group_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VIEW_FOR_USER, to, move call, move about)? {

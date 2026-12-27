@@ -319,7 +319,7 @@ pub fn aeo_prompts_bulk_import(req: AeoPromptsBulkImportRequest) -> AEOPromptImp
     w.begin_object()
     w.field("prompts", req.prompts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AEO_PROMPTS_BULK_IMPORT, to, move call, move about)? {
@@ -1079,7 +1079,7 @@ pub fn create_aeo_brand(req: CreateAeoBrandRequest) -> AEOBrand
     w.field("kind", req.kind)
     w.field_opt("aliases", req.aliases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AEO_BRAND, to, move call, move about)? {
@@ -2232,7 +2232,7 @@ pub fn update_aeo_brands_partial(req: UpdateAeoBrandsPartialRequest) -> AEOBrand
     w.field_opt("status", req.status)
     w.field_opt("aliases", req.aliases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AEO_BRANDS_PARTIAL, to, move call, move about)? {
@@ -2272,7 +2272,7 @@ pub fn update_aeo_engines_partial(req: UpdateAeoEnginesPartialRequest) -> AEOEng
     w.field_opt("enabled", req.enabled)
     w.field_opt("frequency", req.frequency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AEO_ENGINES_PARTIAL, to, move call, move about)? {

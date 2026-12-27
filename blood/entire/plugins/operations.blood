@@ -48,7 +48,7 @@ pub fn connect_plugin_template(req: ConnectPluginTemplateRequest) -> ConnectPlug
     w.field_opt("repository_ids", req.repository_ids)
     w.field("repository_selection", req.repository_selection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONNECT_PLUGIN_TEMPLATE, to, move call, move about)? {
@@ -95,7 +95,7 @@ pub fn create_plugin_installation(req: CreatePluginInstallationRequest) -> Plugi
     w.field_opt("repository_selection", req.repository_selection)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLUGIN_INSTALLATION, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn create_plugin_registration(req: CreatePluginRegistrationRequest) -> Plugi
     w.field_str("slug", req.slug)
     w.field_opt("webhook_url", req.webhook_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLUGIN_REGISTRATION, to, move call, move about)? {
@@ -1072,7 +1072,7 @@ pub fn replace_plugin_registration(req: ReplacePluginRegistrationRequest) -> Plu
     w.field_str("slug", req.slug)
     w.field_opt("webhook_url", req.webhook_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_PLUGIN_REGISTRATION, to, move call, move about)? {
@@ -1186,7 +1186,7 @@ pub fn update_plugin_installation(req: UpdatePluginInstallationRequest) -> Updat
     w.field_opt("repository_selection", req.repository_selection)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLUGIN_INSTALLATION, to, move call, move about)? {

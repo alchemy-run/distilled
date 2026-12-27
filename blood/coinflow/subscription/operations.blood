@@ -78,7 +78,7 @@ pub fn create_subscription_ach(req: CreateSubscriptionAchRequest) -> str
     w.field_str("planCode", req.plan_code)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
@@ -128,7 +128,7 @@ pub fn create_subscription_card(req: CreateSubscriptionCardRequest) -> str
     w.field_opt("accountFundingTransaction", req.account_funding_transaction)
     w.field("card", req.card)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_device_id is .Some(v) {
@@ -182,7 +182,7 @@ pub fn create_subscription_token(req: CreateSubscriptionTokenRequest) -> str
     w.field("token", req.token)
     w.field_opt("address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_device_id is .Some(v) {

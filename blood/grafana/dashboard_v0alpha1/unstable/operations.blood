@@ -720,7 +720,7 @@ pub fn list_dashboard_search_v0alpha1(req: ListDashboardSearchV0alpha1Request) -
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_DASHBOARD_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -761,7 +761,7 @@ pub fn list_dashboard_trash_v0alpha1(req: ListDashboardTrashV0alpha1Request) -> 
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_DASHBOARD_TRASH_V0ALPHA1, to, move call, move about)? {

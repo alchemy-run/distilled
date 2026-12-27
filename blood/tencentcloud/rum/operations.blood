@@ -4128,7 +4128,7 @@ pub fn describe_performance_metrics(req: DescribePerformanceMetricsRequest) -> D
     w.field_opt("StartPage", req.start_page)
     w.field_opt("EndPage", req.end_page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7178,7 +7178,7 @@ pub fn modify_sample_rate(req: ModifySampleRateRequest) -> ModifySampleRateRespo
     w.field_opt("SampleRate", req.sample_rate)
     w.field_opt("ReplaySampleRate", req.replay_sample_rate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7479,7 +7479,7 @@ pub fn modify_tdem_sample_rate(req: ModifyTDEMSampleRateRequest) -> ModifyTDEMSa
     w.field("SampleRate", req.sample_rate)
     w.field_opt("ReplaySampleRate", req.replay_sample_rate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

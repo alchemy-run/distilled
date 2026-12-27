@@ -38,7 +38,7 @@ pub fn add_liff_app(req: AddLIFFAppRequest) -> AddLiffAppResponse
     w.field_opt("scope", req.r#scope)
     w.field_opt("botPrompt", req.bot_prompt)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_LIFF_APP, to, move call, move about)? {
@@ -147,7 +147,7 @@ pub fn update_liff_app(req: UpdateLIFFAppRequest) -> ()
     w.field_opt("scope", req.r#scope)
     w.field_opt("botPrompt", req.bot_prompt)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIFF_APP, to, move call, move about)? {

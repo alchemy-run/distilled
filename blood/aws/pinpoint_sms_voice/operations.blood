@@ -100,7 +100,7 @@ pub fn create_configuration_set_event_destination(req: CreateConfigurationSetEve
     w.field_opt("EventDestination", req.event_destination)
     w.field_opt("EventDestinationName", req.event_destination_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURATION_SET_EVENT_DESTINATION, to, move call, move about)? {
@@ -380,7 +380,7 @@ pub fn update_configuration_set_event_destination(req: UpdateConfigurationSetEve
     w.begin_object()
     w.field_opt("EventDestination", req.event_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIGURATION_SET_EVENT_DESTINATION, to, move call, move about)? {

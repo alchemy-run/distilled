@@ -484,7 +484,7 @@ pub fn unsubscribe_professional_service_subscription_level(req: UnsubscribeProfe
     w.field_opt("feedback", req.feedback)
     w.field_opt("deletionSource", req.deletion_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNSUBSCRIBE_PROFESSIONAL_SERVICE_SUBSCRIPTION_LEVEL, to, move call, move about)? {

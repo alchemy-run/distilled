@@ -47,7 +47,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> ApiKey
     w.field_str("resource_id", req.resource_id)
     w.field("resource_type", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -338,7 +338,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ApiKey
     w.field_patch("name", req.name)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_API_KEY, to, move call, move about)? {

@@ -849,7 +849,7 @@ pub fn create_cluster_virtual_node(req: CreateClusterVirtualNodeRequest) -> Crea
     w.field_opt("SubnetIds", req.subnet_ids)
     w.field_opt("VirtualNodes", req.virtual_nodes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -895,7 +895,7 @@ pub fn create_cluster_virtual_node_pool(req: CreateClusterVirtualNodePoolRequest
     w.field_opt("SubnetAllocationPolicy", req.subnet_allocation_policy)
     w.field_opt("AgentPlugin", req.agent_plugin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1123,7 +1123,7 @@ pub fn create_eks_container_instances(req: CreateEKSContainerInstancesRequest) -
     w.field_opt("GpuCount", req.gpu_count)
     w.field_opt("CamRoleName", req.cam_role_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1674,7 +1674,7 @@ pub fn create_reserved_instances(req: CreateReservedInstancesRequest) -> CreateR
     w.field_opt("ClientToken", req.client_token)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5714,7 +5714,7 @@ pub fn describe_pods_by_spec(req: DescribePodsBySpecRequest) -> DescribePodsBySp
     w.field_opt("Limit", req.limit)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8704,7 +8704,7 @@ pub fn modify_cluster_scheduler_policy(req: ModifyClusterSchedulerPolicyRequest)
     w.field_opt("Extenders", req.extenders)
     w.field_opt("HighPerformance", req.high_performance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -10126,7 +10126,7 @@ pub fn update_cluster_version(req: UpdateClusterVersionRequest) -> UpdateCluster
     w.field_opt("MaxNotReadyPercent", req.max_not_ready_percent)
     w.field_opt("SkipPreCheck", req.skip_pre_check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -10254,7 +10254,7 @@ pub fn update_eks_container_instance(req: UpdateEKSContainerInstanceRequest) -> 
     w.field_opt("Name", req.name)
     w.field_opt("ImageRegistryCredentials", req.image_registry_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -10390,7 +10390,7 @@ pub fn upgrade_cluster_instances(req: UpgradeClusterInstancesRequest) -> Upgrade
     w.field_opt("UpgradeRunTime", req.upgrade_run_time)
     w.field_opt("Concurrent", req.concurrent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

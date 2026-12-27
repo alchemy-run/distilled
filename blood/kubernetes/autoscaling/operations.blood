@@ -56,7 +56,7 @@ pub fn create_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: CreateAut
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTOSCALING_V1_NAMESPACED_HORIZONTAL_POD_AUTOSCALER, to, move call, move about)? {
@@ -794,7 +794,7 @@ pub fn patch_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: PatchAutos
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -865,7 +865,7 @@ pub fn patch_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status(req: Pat
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1231,7 +1231,7 @@ pub fn replace_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: ReplaceA
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_AUTOSCALING_V1_NAMESPACED_HORIZONTAL_POD_AUTOSCALER, to, move call, move about)? {
@@ -1294,7 +1294,7 @@ pub fn replace_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status(req: R
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_AUTOSCALING_V1_NAMESPACED_HORIZONTAL_POD_AUTOSCALER_STATUS, to, move call, move about)? {

@@ -54,7 +54,7 @@ pub fn create_board(req: CreateBoardRequest) -> CreateBoardResponse
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOARD, to, move call, move about)? {
@@ -3905,7 +3905,7 @@ pub fn partially_update_epic(req: PartiallyUpdateEpicRequest) -> ()
     w.field_opt("name", req.name)
     w.field_opt("summary", req.summary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PARTIALLY_UPDATE_EPIC, to, move call, move about)? {
@@ -4229,7 +4229,7 @@ pub fn store_development_information(req: StoreDevelopmentInformationRequest) ->
     w.field_opt("properties", req.properties)
     w.field_opt("providerMetadata", req.provider_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STORE_DEVELOPMENT_INFORMATION, to, move call, move about)? {
@@ -4276,7 +4276,7 @@ pub fn submit_builds(req: SubmitBuildsRequest) -> ()
     w.field("builds", req.builds)
     w.field_opt("providerMetadata", req.provider_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_BUILDS, to, move call, move about)? {
@@ -4325,7 +4325,7 @@ pub fn submit_components(req: SubmitComponentsRequest) -> ()
     w.field("devopsComponents", req.devops_components)
     w.field_opt("providerMetadata", req.provider_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_COMPONENTS, to, move call, move about)? {
@@ -4424,7 +4424,7 @@ pub fn submit_entity(req: SubmitEntityRequest) -> ()
     w.field_opt("incidents", req.incidents)
     w.field_opt("reviews", req.reviews)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_ENTITY, to, move call, move about)? {
@@ -4471,7 +4471,7 @@ pub fn submit_feature_flags(req: SubmitFeatureFlagsRequest) -> ()
     w.field("flags", req.flags)
     w.field_opt("providerMetadata", req.provider_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_FEATURE_FLAGS, to, move call, move about)? {
@@ -4559,7 +4559,7 @@ pub fn submit_remote_links(req: SubmitRemoteLinksRequest) -> ()
     w.field("remoteLinks", req.remote_links)
     w.field_opt("providerMetadata", req.provider_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_REMOTE_LINKS, to, move call, move about)? {
@@ -4607,7 +4607,7 @@ pub fn submit_vulnerabilities(req: SubmitVulnerabilitiesRequest) -> ()
     w.field("vulnerabilities", req.vulnerabilities)
     w.field_opt("providerMetadata", req.provider_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_VULNERABILITIES, to, move call, move about)? {

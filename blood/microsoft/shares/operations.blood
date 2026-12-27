@@ -311,7 +311,7 @@ pub fn create_content_types(req: CreateContentTypesRequest) -> CreateContentType
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTENT_TYPES, to, move call, move about)? {
@@ -612,7 +612,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATIONS, to, move call, move about)? {
@@ -7326,7 +7326,7 @@ pub fn update_content_types(req: UpdateContentTypesRequest) -> UpdateContentType
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTENT_TYPES, to, move call, move about)? {
@@ -7440,7 +7440,7 @@ pub fn update_created_by_user_mailbox_settings(req: UpdateCreatedByUserMailboxSe
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CREATED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -7722,7 +7722,7 @@ pub fn update_items_created_by_user_mailbox_settings(req: UpdateItemsCreatedByUs
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ITEMS_CREATED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -7800,7 +7800,7 @@ pub fn update_items_last_modified_by_user_mailbox_settings(req: UpdateItemsLastM
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ITEMS_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -7894,7 +7894,7 @@ pub fn update_last_modified_by_user_mailbox_settings(req: UpdateLastModifiedByUs
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -7987,7 +7987,7 @@ pub fn update_list_last_modified_by_user_mailbox_settings(req: UpdateListLastMod
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIST_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -8031,7 +8031,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -8077,7 +8077,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPERATIONS, to, move call, move about)? {

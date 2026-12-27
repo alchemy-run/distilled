@@ -354,7 +354,7 @@ pub fn manufacturing_data_services_create_or_update(req: ManufacturingDataServic
     w.field_opt("identity", req.identity)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANUFACTURING_DATA_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {

@@ -499,7 +499,7 @@ pub fn generate_query(req: GenerateQueryRequest) -> GenerateQueryResponse
     w.field("queryGenerationInput", req.query_generation_input)
     w.field("transformationConfiguration", req.transformation_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_QUERY, to, move call, move about)? {
@@ -665,7 +665,7 @@ pub fn get_document_content(req: GetDocumentContentRequest) -> GetDocumentConten
     w.field_opt("outputFormat", req.output_format)
     w.field_opt("userContext", req.user_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DOCUMENT_CONTENT, to, move call, move about)? {
@@ -1113,7 +1113,7 @@ pub fn invoke_flow(req: InvokeFlowRequest, f: (move FlowResponseStream) -> () fa
     w.field_opt("modelPerformanceConfiguration", req.model_performance_configuration)
     w.field_opt("executionId", req.execution_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.stream<FlowResponseStream>(INVOKE_FLOW, to, move call, move about, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
@@ -1845,7 +1845,7 @@ pub fn put_invocation_step(req: PutInvocationStepRequest) -> PutInvocationStepRe
     w.field("payload", req.payload)
     w.field_opt("invocationStepId", req.invocation_step_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_INVOCATION_STEP, to, move call, move about)? {
@@ -2255,7 +2255,7 @@ pub fn start_flow_execution(req: StartFlowExecutionRequest) -> StartFlowExecutio
     w.field("inputs", req.inputs)
     w.field_opt("modelPerformanceConfiguration", req.model_performance_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_FLOW_EXECUTION, to, move call, move about)? {

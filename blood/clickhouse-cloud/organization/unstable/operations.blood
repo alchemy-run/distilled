@@ -527,7 +527,7 @@ pub fn validate_byoc_infrastructure(req: ValidateByocInfrastructureRequest) -> B
     w.field_opt("accessModel", req.access_model)
     w.field_opt("restrictedFacts", req.restricted_facts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_BYOC_INFRASTRUCTURE, to, move call, move about)? {

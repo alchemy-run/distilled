@@ -228,7 +228,7 @@ pub fn create_email_pro_domain(req: CreateEmailProDomainRequest) -> EmailProTask
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMAIL_PRO_DOMAIN, to, move call, move about)? {
@@ -1726,7 +1726,7 @@ pub fn put_email_pro_account(req: PutEmailProAccountRequest) -> ()
     w.field_patch("renewPeriod", req.renew_period)
     w.field_opt("spamAndVirusConfiguration", req.spam_and_virus_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMAIL_PRO_ACCOUNT, to, move call, move about)? {
@@ -1763,7 +1763,7 @@ pub fn put_email_pro_domain(req: PutEmailProDomainRequest) -> ()
     w.field_patch("mxRelay", req.mx_relay)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMAIL_PRO_DOMAIN, to, move call, move about)? {

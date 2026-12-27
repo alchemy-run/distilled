@@ -140,7 +140,7 @@ pub fn account_verify_phone_send(req: AccountVerifyPhoneSendRequest) -> AccountV
     w.field_opt("channel", req.channel)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACCOUNT_VERIFY_PHONE_SEND, to, move call, move about)? {
@@ -712,7 +712,7 @@ pub fn apikey_request(req: ApikeyRequestRequest) -> ApikeyRequestResponse
     w.field_opt("scopes", req.scopes)
     w.field_opt("domains", req.domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APIKEY_REQUEST, to, move call, move about)? {
@@ -1022,7 +1022,7 @@ pub fn closeout_buy(req: CloseoutBuyRequest) -> CloseoutBuyResponse
     w.field_opt("cardPaymentId", req.card_payment_id)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOSEOUT_BUY, to, move call, move about)? {
@@ -1073,7 +1073,7 @@ pub fn cloudflare_create_record(req: CloudflareCreateRecordRequest) -> std.json.
     w.field_opt("data", req.data)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOUDFLARE_CREATE_RECORD, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn cloudflare_edit_record(req: CloudflareEditRecordRequest) -> std.json.Valu
     w.field_opt("data", req.data)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOUDFLARE_EDIT_RECORD, to, move call, move about)? {
@@ -1470,7 +1470,7 @@ pub fn cloudflare_set_zone_settings(req: CloudflareSetZoneSettingsRequest) -> st
     w.field_opt("cache_level", req.cache_level)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOUDFLARE_SET_ZONE_SETTINGS, to, move call, move about)? {
@@ -1603,7 +1603,7 @@ pub fn create_dns(req: CreateDnsRequest) -> CreateDnsResponse
     w.field_opt("notes", req.notes)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS, to, move call, move about)? {
@@ -1703,7 +1703,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponseBody
     w.field_opt("cardPaymentId", req.card_payment_id)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN, to, move call, move about)? {
@@ -1786,7 +1786,7 @@ pub fn create_hosting(req: CreateHostingRequest) -> CreateHostingResponse
     w.field_opt("cardPaymentId", req.card_payment_id)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING, to, move call, move about)? {
@@ -2597,7 +2597,7 @@ pub fn domain_add_url_forward(req: DomainAddUrlForwardRequest) -> BasicResponse
     w.field("includePath", req.include_path)
     w.field("wildcard", req.wildcard)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOMAIN_ADD_URL_FORWARD, to, move call, move about)? {
@@ -3115,7 +3115,7 @@ pub fn domain_update_auto_renew(req: DomainUpdateAutoRenewRequest) -> DomainUpda
     w.field("status", req.status)
     w.field_opt("domains", req.domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOMAIN_UPDATE_AUTO_RENEW, to, move call, move about)? {
@@ -3186,7 +3186,7 @@ pub fn domain_update_contacts(req: DomainUpdateContactsRequest) -> DomainUpdateC
     w.field_opt("dryRun", req.dry_run)
     w.field_opt("addressValidationChoice", req.address_validation_choice)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DOMAIN_UPDATE_CONTACTS, to, move call, move about)? {
@@ -3364,7 +3364,7 @@ pub fn edit_dns(req: EditDnsRequest) -> BasicResponse
     w.field_opt("prio", req.prio)
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_DNS, to, move call, move about)? {
@@ -3470,7 +3470,7 @@ pub fn email_create_mailbox(req: EmailCreateMailboxRequest) -> EmailCreateMailbo
     w.field_opt("cardPaymentId", req.card_payment_id)
     w.field_opt("usdcCheckoutId", req.usdc_checkout_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EMAIL_CREATE_MAILBOX, to, move call, move about)? {
@@ -3643,7 +3643,7 @@ pub fn email_renew_mailbox(req: EmailRenewMailboxRequest) -> EmailRenewMailboxRe
     w.field_opt("usdcCheckoutId", req.usdc_checkout_id)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EMAIL_RENEW_MAILBOX, to, move call, move about)? {
@@ -5127,7 +5127,7 @@ pub fn hosting_backups(req: HostingBackupsRequest) -> HostingBackupsResponse
     w.field_opt("limit", req.limit)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HOSTING_BACKUPS, to, move call, move about)? {
@@ -5286,7 +5286,7 @@ pub fn hosting_create_wp_credentials(req: HostingCreateWpCredentialsRequest) -> 
     w.field_opt("name", req.name)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HOSTING_CREATE_WP_CREDENTIALS, to, move call, move about)? {
@@ -6202,7 +6202,7 @@ pub fn hosting_set_staging_environment(req: HostingSetStagingEnvironmentRequest)
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HOSTING_SET_STAGING_ENVIRONMENT, to, move call, move about)? {
@@ -6338,7 +6338,7 @@ pub fn hosting_set_word_press_version(req: HostingSetWordPressVersionRequest) ->
     w.begin_object()
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HOSTING_SET_WORD_PRESS_VERSION, to, move call, move about)? {
@@ -6617,7 +6617,7 @@ pub fn link_in_bio_add_link(req: LinkInBioAddLinkRequest) -> LinkInBioLinkRespon
     w.field_patch("protection", req.protection)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_IN_BIO_ADD_LINK, to, move call, move about)? {
@@ -6710,7 +6710,7 @@ pub fn link_in_bio_edit_link(req: LinkInBioEditLinkRequest) -> LinkInBioLinkResp
     w.field_patch("protection", req.protection)
     w.field("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_IN_BIO_EDIT_LINK, to, move call, move about)? {
@@ -6841,7 +6841,7 @@ pub fn link_in_bio_update_appearance(req: LinkInBioUpdateAppearanceRequest) -> L
     w.field_opt("boxBackgroundColor", req.box_background_color)
     w.field_opt("borderColor", req.border_color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_IN_BIO_UPDATE_APPEARANCE, to, move call, move about)? {
@@ -6932,7 +6932,7 @@ pub fn link_in_bio_update_settings(req: LinkInBioUpdateSettingsRequest) -> LinkI
     w.field_patch("sensitiveContent", req.sensitive_content)
     w.field_opt("analytics", req.analytics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_IN_BIO_UPDATE_SETTINGS, to, move call, move about)? {
@@ -6976,7 +6976,7 @@ pub fn link_in_bio_update_socials(req: LinkInBioUpdateSocialsRequest) -> LinkInB
     w.field_opt("location", req.location)
     w.field_opt("socials", req.socials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_IN_BIO_UPDATE_SOCIALS, to, move call, move about)? {
@@ -7041,7 +7041,7 @@ pub fn list_domains(req: ListDomainsRequest) -> DomainListAllResponse
     w.field_opt("sortName", req.sort_name)
     w.field_opt("sortDirection", req.sort_direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_DOMAINS, to, move call, move about)? {
@@ -7127,7 +7127,7 @@ pub fn list_marketplace_listings(req: ListMarketplaceListingsRequest) -> ListMar
     w.field_opt("sortName", req.sort_name)
     w.field_opt("sortDirection", req.sort_direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_MARKETPLACE_LISTINGS, to, move call, move about)? {
@@ -7462,7 +7462,7 @@ pub fn register_ans(req: RegisterAnsRequest) -> AnsRegisterResponse
     w.field_opt("serverCertificatePEM", req.server_certificate_pem)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_ANS, to, move call, move about)? {
@@ -7540,7 +7540,7 @@ pub fn renew_domain(req: RenewDomainRequest) -> RenewDomainResponseBody
     w.field_opt("cardPaymentId", req.card_payment_id)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RENEW_DOMAIN, to, move call, move about)? {
@@ -7738,7 +7738,7 @@ pub fn revoke_ans(req: RevokeAnsRequest) -> AnsRevokeResponse
     w.field_opt("dryRun", req.dry_run)
     w.field("confirm", req.confirm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_ANS, to, move call, move about)? {
@@ -7782,7 +7782,7 @@ pub fn revoke_apikey(req: RevokeApikeyRequest) -> RevokeApikeyResponse
     w.begin_object()
     w.field("confirm", req.confirm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_APIKEY, to, move call, move about)? {
@@ -7850,7 +7850,7 @@ pub fn sandbox_trigger_webhook(req: SandboxTriggerWebhookRequest) -> SandboxTrig
     w.field("eventType", req.event_type)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SANDBOX_TRIGGER_WEBHOOK, to, move call, move about)? {
@@ -8449,7 +8449,7 @@ pub fn transfer_domain(req: TransferDomainRequest) -> TransferDomainResponseBody
     w.field_opt("cardPaymentId", req.card_payment_id)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_DOMAIN, to, move call, move about)? {
@@ -8532,7 +8532,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> WebhookEndpointResponse
     w.field_opt("events", req.events)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

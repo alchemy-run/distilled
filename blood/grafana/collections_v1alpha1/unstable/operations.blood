@@ -87,7 +87,7 @@ pub fn create_stars(req: CreateStarsRequest) -> Stars
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STARS, to, move call, move about)? {
@@ -331,7 +331,7 @@ pub fn replace_stars(req: ReplaceStarsRequest) -> Stars
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_STARS, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn update_stars(req: UpdateStarsRequest) -> Stars
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }

@@ -435,7 +435,7 @@ pub fn create_posture_integration(req: CreatePostureIntegrationRequest) -> Postu
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("clientSecret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTURE_INTEGRATION, to, move call, move about)? {
@@ -531,7 +531,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     w.field_opt("providerType", req.provider_type)
     w.field("subscriptions", req.subscriptions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -3279,7 +3279,7 @@ pub fn set_key(req: SetKeyRequest) -> Key
     w.field_opt("audience", req.audience)
     w.field_opt("customClaimRules", req.custom_claim_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_KEY, to, move call, move about)? {
@@ -3350,7 +3350,7 @@ pub fn set_log_streaming_configuration(req: SetLogStreamingConfigurationRequest)
     w.field_opt("gcsScopes", req.gcs_scopes)
     w.field_opt("gcsCredentials", req.gcs_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_LOG_STREAMING_CONFIGURATION, to, move call, move about)? {
@@ -3741,7 +3741,7 @@ pub fn update_posture_integration(req: UpdatePostureIntegrationRequest) -> Postu
     w.field_opt("tenantId", req.tenant_id)
     w.field_opt("clientSecret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POSTURE_INTEGRATION, to, move call, move about)? {
@@ -3961,7 +3961,7 @@ pub fn update_tailnet_settings(req: UpdateTailnetSettingsRequest) -> Option<Tail
     w.field_patch("postureIdentityCollectionOn", req.posture_identity_collection_on)
     w.field_patch("httpsEnabled", req.https_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TAILNET_SETTINGS, to, move call, move about)? {
@@ -4009,7 +4009,7 @@ pub fn update_user_role(req: UpdateUserRoleRequest) -> ()
     w.begin_object()
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_USER_ROLE, to, move call, move about)? {
@@ -4053,7 +4053,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     w.begin_object()
     w.field_opt("subscriptions", req.subscriptions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

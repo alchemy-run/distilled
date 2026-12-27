@@ -99,7 +99,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> DestinationResponse
     w.field_opt("description", req.description)
     w.field_str("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DESTINATION, to, move call, move about)? {
@@ -148,7 +148,7 @@ pub fn create_telemetry_router(req: CreateTelemetryRouterRequest) -> TelemetryRo
     w.field_opt("filter", req.filter)
     w.field_opt("resourceLabels", req.resource_labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEMETRY_ROUTER, to, move call, move about)? {
@@ -657,7 +657,7 @@ pub fn partial_update_destination(req: PartialUpdateDestinationRequest) -> Desti
     w.field_opt("description", req.description)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_DESTINATION, to, move call, move about)? {
@@ -709,7 +709,7 @@ pub fn partial_update_telemetry_router(req: PartialUpdateTelemetryRouterRequest)
     w.field_opt("filter", req.filter)
     w.field_opt("resourceLabels", req.resource_labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_TELEMETRY_ROUTER, to, move call, move about)? {
@@ -814,7 +814,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> DestinationResponse
     w.field_opt("description", req.description)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DESTINATION, to, move call, move about)? {
@@ -866,7 +866,7 @@ pub fn update_telemetry_router(req: UpdateTelemetryRouterRequest) -> TelemetryRo
     w.field_opt("filter", req.filter)
     w.field_opt("resourceLabels", req.resource_labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TELEMETRY_ROUTER, to, move call, move about)? {

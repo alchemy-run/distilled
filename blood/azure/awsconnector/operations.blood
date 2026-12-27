@@ -351,7 +351,7 @@ pub fn cloud_formation_stacks_create_or_replace(req: CloudFormationStacksCreateO
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLOUD_FORMATION_STACKS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -401,7 +401,7 @@ pub fn cloud_formation_stack_sets_create_or_replace(req: CloudFormationStackSets
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLOUD_FORMATION_STACK_SETS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -501,7 +501,7 @@ pub fn cloud_trail_trails_create_or_replace(req: CloudTrailTrailsCreateOrReplace
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLOUD_TRAIL_TRAILS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -551,7 +551,7 @@ pub fn cloud_watch_alarms_create_or_replace(req: CloudWatchAlarmsCreateOrReplace
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLOUD_WATCH_ALARMS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -5587,7 +5587,7 @@ pub fn dynamo_db_tables_create_or_replace(req: DynamoDbTablesCreateOrReplaceRequ
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DYNAMO_DB_TABLES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -5737,7 +5737,7 @@ pub fn ec2_flow_logs_create_or_replace(req: Ec2FlowLogsCreateOrReplaceRequest) -
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EC2_FLOW_LOGS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -5982,7 +5982,7 @@ pub fn ec2_key_pairs_create_or_replace(req: Ec2KeyPairsCreateOrReplaceRequest) -
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EC2_KEY_PAIRS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -6682,7 +6682,7 @@ pub fn ecs_services_create_or_replace(req: EcsServicesCreateOrReplaceRequest) ->
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ECS_SERVICES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -6782,7 +6782,7 @@ pub fn efs_file_systems_create_or_replace(req: EfsFileSystemsCreateOrReplaceRequ
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EFS_FILE_SYSTEMS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -11067,7 +11067,7 @@ pub fn guard_duty_detectors_create_or_replace(req: GuardDutyDetectorsCreateOrRep
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GUARD_DUTY_DETECTORS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -11767,7 +11767,7 @@ pub fn lambda_functions_create_or_replace(req: LambdaFunctionsCreateOrReplaceReq
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LAMBDA_FUNCTIONS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -11867,7 +11867,7 @@ pub fn lightsail_instances_create_or_replace(req: LightsailInstancesCreateOrRepl
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LIGHTSAIL_INSTANCES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -26629,7 +26629,7 @@ pub fn logs_log_groups_create_or_replace(req: LogsLogGroupsCreateOrReplaceReques
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOGS_LOG_GROUPS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -26729,7 +26729,7 @@ pub fn logs_metric_filters_create_or_replace(req: LogsMetricFiltersCreateOrRepla
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOGS_METRIC_FILTERS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -26779,7 +26779,7 @@ pub fn logs_subscription_filters_create_or_replace(req: LogsSubscriptionFiltersC
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOGS_SUBSCRIPTION_FILTERS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -26879,7 +26879,7 @@ pub fn macie_allow_lists_create_or_replace(req: MacieAllowListsCreateOrReplaceRe
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MACIE_ALLOW_LISTS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -26929,7 +26929,7 @@ pub fn network_firewall_firewall_policies_create_or_replace(req: NetworkFirewall
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NETWORK_FIREWALL_FIREWALL_POLICIES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27029,7 +27029,7 @@ pub fn network_firewall_rule_groups_create_or_replace(req: NetworkFirewallRuleGr
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NETWORK_FIREWALL_RULE_GROUPS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27129,7 +27129,7 @@ pub fn organizations_accounts_create_or_replace(req: OrganizationsAccountsCreate
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ORGANIZATIONS_ACCOUNTS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27179,7 +27179,7 @@ pub fn organizations_organizations_create_or_replace(req: OrganizationsOrganizat
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ORGANIZATIONS_ORGANIZATIONS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27229,7 +27229,7 @@ pub fn rds_db_clusters_create_or_replace(req: RdsDbClustersCreateOrReplaceReques
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RDS_DB_CLUSTERS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27279,7 +27279,7 @@ pub fn rds_db_instances_create_or_replace(req: RdsDbInstancesCreateOrReplaceRequ
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RDS_DB_INSTANCES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27579,7 +27579,7 @@ pub fn redshift_clusters_create_or_replace(req: RedshiftClustersCreateOrReplaceR
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REDSHIFT_CLUSTERS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -27829,7 +27829,7 @@ pub fn s3_access_points_create_or_replace(req: S3AccessPointsCreateOrReplaceRequ
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(S3_ACCESS_POINTS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -28029,7 +28029,7 @@ pub fn sage_maker_apps_create_or_replace(req: SageMakerAppsCreateOrReplaceReques
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SAGE_MAKER_APPS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -28129,7 +28129,7 @@ pub fn secrets_manager_resource_policies_create_or_replace(req: SecretsManagerRe
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SECRETS_MANAGER_RESOURCE_POLICIES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -28279,7 +28279,7 @@ pub fn sns_topics_create_or_replace(req: SnsTopicsCreateOrReplaceRequest) -> Sns
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SNS_TOPICS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -28429,7 +28429,7 @@ pub fn ssm_parameters_create_or_replace(req: SsmParametersCreateOrReplaceRequest
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SSM_PARAMETERS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -33782,7 +33782,7 @@ pub fn wafv2_logging_configurations_create_or_replace(req: Wafv2LoggingConfigura
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WAFV2_LOGGING_CONFIGURATIONS_CREATE_OR_REPLACE, to, move call, move about)? {

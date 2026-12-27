@@ -52,7 +52,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -1416,7 +1416,7 @@ pub fn single_sign_on_configurations_create_or_update(req: SingleSignOnConfigura
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SINGLE_SIGN_ON_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1458,7 +1458,7 @@ pub fn tag_rules_create_or_update(req: TagRulesCreateOrUpdateRequest) -> TagRule
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TAG_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1507,7 +1507,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     w.field_opt("tags", req.tags)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MONITOR, to, move call, move about)? {
@@ -1557,7 +1557,7 @@ pub fn update_monitored_subscription(req: UpdateMonitoredSubscriptionRequest) ->
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MONITORED_SUBSCRIPTION, to, move call, move about)? {
@@ -1607,7 +1607,7 @@ pub fn update_monitored_subscriptions_createor(req: UpdateMonitoredSubscriptions
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONITORED_SUBSCRIPTIONS_CREATEOR, to, move call, move about)? {

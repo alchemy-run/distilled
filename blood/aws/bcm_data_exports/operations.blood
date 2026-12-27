@@ -57,7 +57,7 @@ pub fn create_export(req: CreateExportRequest) -> CreateExportResponse
     w.field("Export", req.export)
     w.field_opt("ResourceTags", req.resource_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EXPORT, to, move call, move about)? {
@@ -624,7 +624,7 @@ pub fn update_export(req: UpdateExportRequest) -> UpdateExportResponse
     w.field_str("ExportArn", req.export_arn)
     w.field("Export", req.export)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EXPORT, to, move call, move about)? {

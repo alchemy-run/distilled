@@ -55,7 +55,7 @@ pub fn create_scheduling_v1_priority_class(req: CreateSchedulingV1PriorityClassR
     w.field_opt("preemptionPolicy", req.preemption_policy)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULING_V1_PRIORITY_CLASS, to, move call, move about)? {
@@ -368,7 +368,7 @@ pub fn patch_scheduling_v1_priority_class(req: PatchSchedulingV1PriorityClassReq
     w.field_opt("preemptionPolicy", req.preemption_policy)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -472,7 +472,7 @@ pub fn replace_scheduling_v1_priority_class(req: ReplaceSchedulingV1PriorityClas
     w.field_opt("preemptionPolicy", req.preemption_policy)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCHEDULING_V1_PRIORITY_CLASS, to, move call, move about)? {

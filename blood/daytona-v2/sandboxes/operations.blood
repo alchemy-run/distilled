@@ -66,7 +66,7 @@ pub fn create_gpu_sandbox(req: CreateGpuSandboxRequest) -> SandboxCreateOperatio
     w.field_opt("volumes", req.volumes)
     w.field_patch("wait_seconds", req.wait_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GPU_SANDBOX, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn create_macos_sandbox(req: CreateMacosSandboxRequest) -> SandboxCreateOper
     w.field_opt("volumes", req.volumes)
     w.field_patch("wait_seconds", req.wait_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -240,7 +240,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> SandboxCreateOperation
     w.field_opt("volumes", req.volumes)
     w.field_patch("wait_seconds", req.wait_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -307,7 +307,7 @@ pub fn create_sandbox_from_snapshot(req: CreateSandboxFromSnapshotRequest) -> Sa
     w.field_str("snapshot", req.snapshot)
     w.field_patch("wait_seconds", req.wait_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -370,7 +370,7 @@ pub fn create_sandbox_process_exit_action(req: CreateSandboxProcessExitActionReq
     w.field_opt("delay_seconds", req.delay_seconds)
     w.field("pid", req.pid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX_PROCESS_EXIT_ACTION, to, move call, move about)? {
@@ -1424,7 +1424,7 @@ pub fn set_sandbox_identity(req: SetSandboxIdentityRequest) -> SandboxIdentity
     w.field_patch("fetch", req.fetch)
     w.field("identity_tokens", req.identity_tokens)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -1821,7 +1821,7 @@ pub fn update_sandbox_lifecycle_policy(req: UpdateSandboxLifecyclePolicyRequest2
     w.field_patch("timeout_seconds", req.timeout_seconds)
     w.field_patch("wake_on_request", req.wake_on_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SANDBOX_LIFECYCLE_POLICY, to, move call, move about)? {

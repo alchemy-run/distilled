@@ -43,7 +43,7 @@ pub fn create_project_merge_request_draft_note(req: CreateProjectMergeRequestDra
     w.field_patch("resolve_discussion", req.resolve_discussion)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_MERGE_REQUEST_DRAFT_NOTE, to, move call, move about)? {
@@ -86,7 +86,7 @@ pub fn create_project_merge_request_draft_notes_bulk_publish(req: CreateProjectM
     w.field_patch("internal", req.internal)
     w.field_patch("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_MERGE_REQUEST_DRAFT_NOTES_BULK_PUBLISH, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn put_project_merge_request_draft_note(req: PutProjectMergeRequestDraftNote
     w.field_opt("note", req.note)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_MERGE_REQUEST_DRAFT_NOTE, to, move call, move about)? {

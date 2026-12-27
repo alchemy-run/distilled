@@ -53,7 +53,7 @@ pub fn create_flowcontrol_apiserver_v1_flow_schema(req: CreateFlowcontrolApiserv
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLOWCONTROL_APISERVER_V1_FLOW_SCHEMA, to, move call, move about)? {
@@ -109,7 +109,7 @@ pub fn create_flowcontrol_apiserver_v1_priority_level_configuration(req: CreateF
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLOWCONTROL_APISERVER_V1_PRIORITY_LEVEL_CONFIGURATION, to, move call, move about)? {
@@ -623,7 +623,7 @@ pub fn patch_flowcontrol_apiserver_v1_flow_schema(req: PatchFlowcontrolApiserver
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -692,7 +692,7 @@ pub fn patch_flowcontrol_apiserver_v1_flow_schema_status(req: PatchFlowcontrolAp
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -760,7 +760,7 @@ pub fn patch_flowcontrol_apiserver_v1_priority_level_configuration(req: PatchFlo
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -829,7 +829,7 @@ pub fn patch_flowcontrol_apiserver_v1_priority_level_configuration_status(req: P
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1044,7 +1044,7 @@ pub fn replace_flowcontrol_apiserver_v1_flow_schema(req: ReplaceFlowcontrolApise
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FLOWCONTROL_APISERVER_V1_FLOW_SCHEMA, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn replace_flowcontrol_apiserver_v1_flow_schema_status(req: ReplaceFlowcontr
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FLOWCONTROL_APISERVER_V1_FLOW_SCHEMA_STATUS, to, move call, move about)? {
@@ -1165,7 +1165,7 @@ pub fn replace_flowcontrol_apiserver_v1_priority_level_configuration(req: Replac
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FLOWCONTROL_APISERVER_V1_PRIORITY_LEVEL_CONFIGURATION, to, move call, move about)? {
@@ -1226,7 +1226,7 @@ pub fn replace_flowcontrol_apiserver_v1_priority_level_configuration_status(req:
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FLOWCONTROL_APISERVER_V1_PRIORITY_LEVEL_CONFIGURATION_STATUS, to, move call, move about)? {

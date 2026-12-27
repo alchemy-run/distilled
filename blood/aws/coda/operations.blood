@@ -316,7 +316,7 @@ pub fn create_capability(req: CreateCapabilityInput) -> CreateCapabilityOutput
     w.field_opt("ParameterDefinitions", req.parameter_definitions)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CAPABILITY, to, move call, move about)? {
@@ -1072,7 +1072,7 @@ pub fn list_access_groups(req: ListAccessGroupsInput) -> ListAccessGroupsOutput
     w.field_opt("CapabilityGrantArn", req.capability_grant_arn)
     w.field_opt("LinkedAccountArn", req.linked_account_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCESS_GROUPS, to, move call, move about)? {
@@ -1151,7 +1151,7 @@ pub fn list_capabilities(req: ListCapabilitiesInput) -> ListCapabilitiesOutput
     w.field_opt("Name", req.name)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CAPABILITIES, to, move call, move about)? {
@@ -1234,7 +1234,7 @@ pub fn list_capability_grants(req: ListCapabilityGrantsInput) -> ListCapabilityG
     w.field_opt("Status", req.status)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CAPABILITY_GRANTS, to, move call, move about)? {
@@ -1315,7 +1315,7 @@ pub fn list_delegations(req: ListDelegationsInput) -> ListDelegationsOutput
     w.field_opt("RenewalStatus", req.renewal_status)
     w.field_opt("TargetAccountId", req.target_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DELEGATIONS, to, move call, move about)? {
@@ -1392,7 +1392,7 @@ pub fn list_linked_accounts(req: ListLinkedAccountsInput) -> ListLinkedAccountsO
     w.field_opt("NextToken", req.next_token)
     w.field_opt("DisplayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LINKED_ACCOUNTS, to, move call, move about)? {
@@ -1469,7 +1469,7 @@ pub fn list_packages(req: ListPackagesInput) -> ListPackagesOutput
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PACKAGES, to, move call, move about)? {

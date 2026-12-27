@@ -41,7 +41,7 @@ pub fn create_namespace_async(req: CreateNamespaceAsyncRequest) -> CreateNamespa
     w.field_opt("source_region", req.source_region)
     w.field_opt("dest_encryption", req.dest_encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE_ASYNC, to, move call, move about)? {
@@ -82,7 +82,7 @@ pub fn create_namespace_debug_recall(req: CreateNamespaceDebugRecallRequest) -> 
     w.field_opt("include_ground_truth", req.include_ground_truth)
     w.field_opt("rank_by", req.rank_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE_DEBUG_RECALL, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn update_namespace_by_namespace2(req: UpdateNamespaceByNamespaceRequest2) -
     w.field_opt("source_region", req.source_region)
     w.field_opt("dest_encryption", req.dest_encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE_BY_NAMESPACE2, to, move call, move about)? {

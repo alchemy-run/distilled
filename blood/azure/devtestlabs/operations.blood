@@ -54,7 +54,7 @@ pub fn add_virtual_machine_data_disk(req: AddVirtualMachineDataDiskRequest) -> A
     w.field_opt("existingLabDiskId", req.existing_lab_disk_id)
     w.field_opt("hostCaching", req.host_caching)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_VIRTUAL_MACHINE_DATA_DISK, to, move call, move about)? {
@@ -147,7 +147,7 @@ pub fn artifact_sources_create_or_update(req: ArtifactSourcesCreateOrUpdateReque
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ARTIFACT_SOURCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn costs_create_or_update(req: CostsCreateOrUpdateRequest) -> CostsCreateOrU
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COSTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -424,7 +424,7 @@ pub fn create_lab_environment(req: CreateLabEnvironmentRequest) -> CreateLabEnvi
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LAB_ENVIRONMENT, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn custom_images_create_or_update(req: CustomImagesCreateOrUpdateRequest) ->
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CUSTOM_IMAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1337,7 +1337,7 @@ pub fn disks_create_or_update(req: DisksCreateOrUpdateRequest) -> DisksCreateOrU
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DISKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1671,7 +1671,7 @@ pub fn formulas_create_or_update(req: FormulasCreateOrUpdateRequest) -> Formulas
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FORMULAS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1719,7 +1719,7 @@ pub fn generate_artifact_arm_template(req: GenerateArtifactArmTemplateRequest) -
     w.field_opt("location", req.location)
     w.field_opt("fileUploadOptions", req.file_upload_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ARTIFACT_ARM_TEMPLATE, to, move call, move about)? {
@@ -2640,7 +2640,7 @@ pub fn global_schedules_create_or_update(req: GlobalSchedulesCreateOrUpdateReque
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GLOBAL_SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2787,7 +2787,7 @@ pub fn labs_create_or_update(req: LabsCreateOrUpdateRequest) -> LabsCreateOrUpda
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LABS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4936,7 +4936,7 @@ pub fn notification_channels_create_or_update(req: NotificationChannelsCreateOrU
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NOTIFICATION_CHANNELS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4979,7 +4979,7 @@ pub fn notify_notification_channel(req: NotifyNotificationChannelRequest) -> ()
     w.field_opt("eventName", req.event_name)
     w.field_opt("jsonPayload", req.json_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTIFY_NOTIFICATION_CHANNEL, to, move call, move about)? {
@@ -5024,7 +5024,7 @@ pub fn policies_create_or_update(req: PoliciesCreateOrUpdateRequest) -> Policies
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5247,7 +5247,7 @@ pub fn schedules_create_or_update(req: SchedulesCreateOrUpdateRequest) -> Schedu
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5347,7 +5347,7 @@ pub fn service_fabric_schedules_create_or_update(req: ServiceFabricSchedulesCrea
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVICE_FABRIC_SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6474,7 +6474,7 @@ pub fn virtual_machine_schedules_create_or_update(req: VirtualMachineSchedulesCr
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6525,7 +6525,7 @@ pub fn virtual_machines_create_or_update(req: VirtualMachinesCreateOrUpdateReque
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6576,7 +6576,7 @@ pub fn virtual_networks_create_or_update(req: VirtualNetworksCreateOrUpdateReque
     w.field_opt("tags", req.tags)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {

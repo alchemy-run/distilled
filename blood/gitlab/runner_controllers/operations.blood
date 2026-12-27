@@ -31,7 +31,7 @@ pub fn create_runner_controller(req: CreateRunnerControllerRequest) -> APIEntiti
     w.field_patch("description", req.description)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RUNNER_CONTROLLER, to, move call, move about)? {
@@ -318,7 +318,7 @@ pub fn put_runner_controller(req: PutRunnerControllerRequest) -> APIEntitiesCiRu
     w.field_patch("description", req.description)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_RUNNER_CONTROLLER, to, move call, move about)? {

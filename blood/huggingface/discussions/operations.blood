@@ -44,7 +44,7 @@ pub fn change_status(req: ChangeStatusRequest) -> ChangeStatusResponse
     w.field("status", req.status)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_STATUS, to, move call, move about)? {
@@ -489,7 +489,7 @@ pub fn hide_blog_comment(req: HideBlogCommentRequest) -> ()
     w.begin_object()
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_BLOG_COMMENT, to, move call, move about)? {
@@ -528,7 +528,7 @@ pub fn hide_community_blog_comment(req: HideCommunityBlogCommentRequest) -> ()
     w.begin_object()
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_COMMUNITY_BLOG_COMMENT, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn hide_discussion_comment(req: HideDiscussionCommentRequest) -> ()
     w.begin_object()
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_DISCUSSION_COMMENT, to, move call, move about)? {
@@ -609,7 +609,7 @@ pub fn hide_paper_comment(req: HidePaperCommentRequest) -> ()
     w.begin_object()
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_PAPER_COMMENT, to, move call, move about)? {
@@ -648,7 +648,7 @@ pub fn hide_post_comment(req: HidePostCommentRequest) -> ()
     w.begin_object()
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_POST_COMMENT, to, move call, move about)? {
@@ -859,7 +859,7 @@ pub fn react_to_blog_comment(req: ReactToBlogCommentRequest) -> ()
     w.field("reaction", req.reaction)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REACT_TO_BLOG_COMMENT, to, move call, move about)? {
@@ -899,7 +899,7 @@ pub fn react_to_community_blog_comment(req: ReactToCommunityBlogCommentRequest) 
     w.field("reaction", req.reaction)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REACT_TO_COMMUNITY_BLOG_COMMENT, to, move call, move about)? {
@@ -944,7 +944,7 @@ pub fn react_to_discussion_comment(req: ReactToDiscussionCommentRequest) -> ()
     w.field("reaction", req.reaction)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REACT_TO_DISCUSSION_COMMENT, to, move call, move about)? {
@@ -982,7 +982,7 @@ pub fn react_to_paper_comment(req: ReactToPaperCommentRequest) -> ()
     w.field("reaction", req.reaction)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REACT_TO_PAPER_COMMENT, to, move call, move about)? {
@@ -1022,7 +1022,7 @@ pub fn react_to_post_comment(req: ReactToPostCommentRequest) -> ()
     w.field("reaction", req.reaction)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REACT_TO_POST_COMMENT, to, move call, move about)? {
@@ -1216,7 +1216,7 @@ pub fn toggle_ignore_discussion(req: ToggleIgnoreDiscussionRequest) -> ()
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TOGGLE_IGNORE_DISCUSSION, to, move call, move about)? {

@@ -51,7 +51,7 @@ pub fn advanced_activity_logs_export_create(req: AdvancedActivityLogsExportCreat
     w.field_opt("detail", req.detail)
     w.field_opt("created_at", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADVANCED_ACTIVITY_LOGS_EXPORT_CREATE, to, move call, move about)? {

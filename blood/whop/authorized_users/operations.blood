@@ -41,7 +41,7 @@ pub fn create_authorized_user(req: CreateAuthorizedUserRequest) -> AuthorizedUse
     w.field_patch("send_emails", req.send_emails)
     w.field_str("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHORIZED_USER, to, move call, move about)? {

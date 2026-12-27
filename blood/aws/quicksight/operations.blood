@@ -292,7 +292,7 @@ pub fn batch_describe_user_limits(req: BatchDescribeUserLimitsRequest) -> BatchD
     w.field_opt("users", req.users)
     w.field_opt("resourceTypes", req.resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DESCRIBE_USER_LIMITS, to, move call, move about)? {
@@ -479,7 +479,7 @@ pub fn create_access_control_application(req: CreateAccessControlApplicationRequ
     w.field("QuickAuthenticationConfiguration", req.quick_authentication_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESS_CONTROL_APPLICATION, to, move call, move about)? {
@@ -548,7 +548,7 @@ pub fn create_access_control_application_secret(req: CreateAccessControlApplicat
     w.field_opt("Description", req.description)
     w.field("ClientSecretConfiguration", req.client_secret_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESS_CONTROL_APPLICATION_SECRET, to, move call, move about)? {
@@ -738,7 +738,7 @@ pub fn create_account_subscription(req: CreateAccountSubscriptionRequest) -> Cre
     w.field_opt("ContactNumber", req.contact_number)
     w.field_opt("IAMIdentityCenterInstanceArn", req.iam_identity_center_instance_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCOUNT_SUBSCRIPTION, to, move call, move about)? {
@@ -811,7 +811,7 @@ pub fn create_action_connector(req: CreateActionConnectorRequest) -> CreateActio
     w.field_opt("VpcConnectionArn", req.vpc_connection_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACTION_CONNECTOR, to, move call, move about)? {
@@ -875,7 +875,7 @@ pub fn create_agent(req: CreateAgentRequest) -> CreateAgentResponse
     w.field_opt("AgentLifecycle", req.agent_lifecycle)
     w.field_opt("CustomPromptInput", req.custom_prompt_input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT, to, move call, move about)? {
@@ -1011,7 +1011,7 @@ pub fn create_approval_policy(req: CreateApprovalPolicyRequest) -> CreateApprova
     w.field("ApplicableTo", req.applicable_to)
     w.field("ApprovalGroups", req.approval_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPROVAL_POLICY, to, move call, move about)? {
@@ -1130,7 +1130,7 @@ pub fn create_custom_permissions(req: CreateCustomPermissionsRequest) -> CreateC
     w.field_opt("Governance", req.governance)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_PERMISSIONS, to, move call, move about)? {
@@ -1384,7 +1384,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     w.field_opt("Tags", req.tags)
     w.field_opt("FolderArns", req.folder_arns)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_SOURCE, to, move call, move about)? {
@@ -1451,7 +1451,7 @@ pub fn create_dlp_setting(req: CreateDlpSettingRequest) -> CreateDlpSettingRespo
     w.field("Enabled", req.enabled)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DLP_SETTING, to, move call, move about)? {
@@ -1595,7 +1595,7 @@ pub fn create_folder(req: CreateFolderRequest) -> CreateFolderResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("SharingModel", req.sharing_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FOLDER, to, move call, move about)? {
@@ -1863,7 +1863,7 @@ pub fn create_iam_policy_assignment(req: CreateIAMPolicyAssignmentRequest) -> Cr
     w.field_opt("PolicyArn", req.policy_arn)
     w.field_opt("Identities", req.identities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IAM_POLICY_ASSIGNMENT, to, move call, move about)? {
@@ -1935,7 +1935,7 @@ pub fn create_inbound_connector(req: CreateInboundConnectorRequest) -> CreateInb
     w.field("InboundConnectorConfiguration", req.inbound_connector_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INBOUND_CONNECTOR, to, move call, move about)? {
@@ -2009,7 +2009,7 @@ pub fn create_ingestion(req: CreateIngestionRequest) -> CreateIngestionResponse
     w.begin_object()
     w.field_opt("IngestionType", req.ingestion_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_INGESTION, to, move call, move about)? {
@@ -2163,7 +2163,7 @@ pub fn create_knowledge_base_refresh_schedule(req: CreateKnowledgeBaseRefreshSch
     w.field_opt("StartTime", req.start_time)
     w.field_opt("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_KNOWLEDGE_BASE_REFRESH_SCHEDULE, to, move call, move about)? {
@@ -2296,7 +2296,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     w.field("IdentityStore", req.identity_store)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NAMESPACE, to, move call, move about)? {
@@ -2373,7 +2373,7 @@ pub fn create_o_auth_client_application(req: CreateOAuthClientApplicationRequest
     w.field_opt("IdentityProviderVpcConnectionProperties", req.identity_provider_vpc_connection_properties)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_O_AUTH_CLIENT_APPLICATION, to, move call, move about)? {
@@ -2784,7 +2784,7 @@ pub fn create_theme(req: CreateThemeRequest) -> CreateThemeResponse
     w.field_opt("Permissions", req.permissions)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_THEME, to, move call, move about)? {
@@ -10355,7 +10355,7 @@ pub fn generate_embed_url_for_anonymous_user(req: GenerateEmbedUrlForAnonymousUs
     w.field("ExperienceConfiguration", req.experience_configuration)
     w.field_opt("AllowedDomains", req.allowed_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_EMBED_URL_FOR_ANONYMOUS_USER, to, move call, move about)? {
@@ -10829,7 +10829,7 @@ pub fn get_identity_context(req: GetIdentityContextRequest) -> GetIdentityContex
     w.field_opt("SessionExpiresAt", req.session_expires_at)
     w.field_opt("ContextRegion", req.context_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_IDENTITY_CONTEXT, to, move call, move about)? {
@@ -15506,7 +15506,7 @@ pub fn list_users_index_capacity(req: ListUsersIndexCapacityRequest) -> ListUser
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_USERS_INDEX_CAPACITY, to, move call, move about)? {
@@ -15658,7 +15658,7 @@ pub fn predict_qa_results(req: PredictQAResultsRequest) -> PredictQAResultsRespo
     w.field_opt("IncludeGeneratedAnswer", req.include_generated_answer)
     w.field_opt("MaxTopicsToConsider", req.max_topics_to_consider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PREDICT_QA_RESULTS, to, move call, move about)? {
@@ -15720,7 +15720,7 @@ pub fn put_data_set_refresh_properties(req: PutDataSetRefreshPropertiesRequest) 
     w.begin_object()
     w.field("DataSetRefreshProperties", req.data_set_refresh_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_DATA_SET_REFRESH_PROPERTIES, to, move call, move about)? {
@@ -15870,7 +15870,7 @@ pub fn register_user(req: RegisterUserRequest) -> RegisterUserResponse
     w.field_opt("ExternalLoginId", req.external_login_id)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_USER, to, move call, move about)? {
@@ -15998,7 +15998,7 @@ pub fn search_action_connectors(req: SearchActionConnectorsRequest) -> SearchAct
     w.begin_object()
     w.field("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_ACTION_CONNECTORS, to, move call, move about)? {
@@ -16090,7 +16090,7 @@ pub fn search_agents(req: SearchAgentsRequest) -> SearchAgentsResponse
     w.begin_object()
     w.field("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_AGENTS, to, move call, move about)? {
@@ -16154,7 +16154,7 @@ pub fn search_analyses(req: SearchAnalysesRequest) -> SearchAnalysesResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_ANALYSES, to, move call, move about)? {
@@ -16244,7 +16244,7 @@ pub fn search_apps(req: SearchAppsRequest) -> SearchAppsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_APPS, to, move call, move about)? {
@@ -16340,7 +16340,7 @@ pub fn search_dashboards(req: SearchDashboardsRequest) -> SearchDashboardsRespon
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_DASHBOARDS, to, move call, move about)? {
@@ -16437,7 +16437,7 @@ pub fn search_data_sets(req: SearchDataSetsRequest) -> SearchDataSetsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_DATA_SETS, to, move call, move about)? {
@@ -16534,7 +16534,7 @@ pub fn search_data_sources(req: SearchDataSourcesRequest) -> SearchDataSourcesRe
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_DATA_SOURCES, to, move call, move about)? {
@@ -16628,7 +16628,7 @@ pub fn search_flows(req: SearchFlowsInput) -> SearchFlowsOutput
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_FLOWS, to, move call, move about)? {
@@ -16725,7 +16725,7 @@ pub fn search_folders(req: SearchFoldersRequest) -> SearchFoldersResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_FOLDERS, to, move call, move about)? {
@@ -16833,7 +16833,7 @@ pub fn search_groups(req: SearchGroupsRequest) -> SearchGroupsResponse
     w.begin_object()
     w.field("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_GROUPS, to, move call, move about)? {
@@ -16933,7 +16933,7 @@ pub fn search_knowledge_bases(req: SearchKnowledgeBasesRequest) -> SearchKnowled
     w.field_opt("Filters", req.filters)
     w.field_opt("SortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_KNOWLEDGE_BASES, to, move call, move about)? {
@@ -17024,7 +17024,7 @@ pub fn search_spaces(req: SearchSpacesRequest) -> SearchSpacesResponse
     w.field_opt("MaxResults", req.max_results)
     w.field("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_SPACES, to, move call, move about)? {
@@ -17087,7 +17087,7 @@ pub fn search_topics(req: SearchTopicsRequest) -> SearchTopicsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_TOPICS, to, move call, move about)? {
@@ -17184,7 +17184,7 @@ pub fn search_topics_v2(req: SearchTopicsV2Request) -> SearchTopicsV2Response
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_TOPICS_V2, to, move call, move about)? {
@@ -17296,7 +17296,7 @@ pub fn start_asset_bundle_export_job(req: StartAssetBundleExportJobRequest) -> S
     w.field_opt("IncludeFolderMemberships", req.include_folder_memberships)
     w.field_opt("IncludeFolderMembers", req.include_folder_members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_ASSET_BUNDLE_EXPORT_JOB, to, move call, move about)? {
@@ -17873,7 +17873,7 @@ pub fn update_access_control_application(req: UpdateAccessControlApplicationRequ
     w.field_opt("QuickAuthenticationConfiguration", req.quick_authentication_configuration)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCESS_CONTROL_APPLICATION, to, move call, move about)? {
@@ -18200,7 +18200,7 @@ pub fn update_action_connector(req: UpdateActionConnectorRequest) -> UpdateActio
     w.field_opt("Description", req.description)
     w.field_opt("VpcConnectionArn", req.vpc_connection_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACTION_CONNECTOR, to, move call, move about)? {
@@ -18657,7 +18657,7 @@ pub fn update_app_permissions(req: UpdateAppPermissionsRequest) -> UpdateAppPerm
     w.field_opt("RevokePermissions", req.revoke_permissions)
     w.field_opt("Visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP_PERMISSIONS, to, move call, move about)? {
@@ -18717,7 +18717,7 @@ pub fn update_approval_policy(req: UpdateApprovalPolicyRequest) -> UpdateApprova
     w.field_opt("ApplicableTo", req.applicable_to)
     w.field_opt("ApprovalGroups", req.approval_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPROVAL_POLICY, to, move call, move about)? {
@@ -18948,7 +18948,7 @@ pub fn update_custom_permissions(req: UpdateCustomPermissionsRequest) -> UpdateC
     w.field_opt("Capabilities", req.capabilities)
     w.field_opt("Governance", req.governance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CUSTOM_PERMISSIONS, to, move call, move about)? {
@@ -19275,7 +19275,7 @@ pub fn update_dashboards_qa_configuration(req: UpdateDashboardsQAConfigurationRe
     w.begin_object()
     w.field("DashboardsQAStatus", req.dashboards_qa_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DASHBOARDS_QA_CONFIGURATION, to, move call, move about)? {
@@ -19490,7 +19490,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     w.field_opt("VpcConnectionProperties", req.vpc_connection_properties)
     w.field_opt("SslProperties", req.ssl_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_SOURCE, to, move call, move about)? {
@@ -19683,7 +19683,7 @@ pub fn update_dlp_setting(req: UpdateDlpSettingRequest) -> UpdateDlpSettingRespo
     w.field_opt("ProviderOutageAction", req.provider_outage_action)
     w.field_opt("Enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DLP_SETTING, to, move call, move about)? {
@@ -20076,7 +20076,7 @@ pub fn update_iam_policy_assignment(req: UpdateIAMPolicyAssignmentRequest) -> Up
     w.field_opt("PolicyArn", req.policy_arn)
     w.field_opt("Identities", req.identities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IAM_POLICY_ASSIGNMENT, to, move call, move about)? {
@@ -20206,7 +20206,7 @@ pub fn update_inbound_connector(req: UpdateInboundConnectorRequest) -> UpdateInb
     w.field_opt("InboundConnectorConfiguration", req.inbound_connector_configuration)
     w.field_opt("InboundConnectorStatus", req.inbound_connector_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INBOUND_CONNECTOR, to, move call, move about)? {
@@ -20604,7 +20604,7 @@ pub fn update_knowledge_base_refresh_schedule(req: UpdateKnowledgeBaseRefreshSch
     w.field_opt("StartTime", req.start_time)
     w.field_opt("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_KNOWLEDGE_BASE_REFRESH_SCHEDULE, to, move call, move about)? {
@@ -20735,7 +20735,7 @@ pub fn update_o_auth_client_application(req: UpdateOAuthClientApplicationRequest
     w.field_opt("DataSourceType", req.data_source_type)
     w.field_opt("IdentityProviderVpcConnectionProperties", req.identity_provider_vpc_connection_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_O_AUTH_CLIENT_APPLICATION, to, move call, move about)? {
@@ -20874,7 +20874,7 @@ pub fn update_q_personalization_configuration(req: UpdateQPersonalizationConfigu
     w.begin_object()
     w.field("PersonalizationMode", req.personalization_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_Q_PERSONALIZATION_CONFIGURATION, to, move call, move about)? {
@@ -20937,7 +20937,7 @@ pub fn update_quick_sight_q_search_configuration(req: UpdateQuickSightQSearchCon
     w.begin_object()
     w.field("QSearchStatus", req.q_search_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUICK_SIGHT_Q_SEARCH_CONFIGURATION, to, move call, move about)? {
@@ -21069,7 +21069,7 @@ pub fn update_resource_permissions(req: UpdateResourcePermissionsRequest) -> Upd
     w.field("RoleType", req.role_type)
     w.field_str("CustomerManagedRoleArn", req.customer_managed_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOURCE_PERMISSIONS, to, move call, move about)? {
@@ -21198,7 +21198,7 @@ pub fn update_self_upgrade(req: UpdateSelfUpgradeRequest) -> UpdateSelfUpgradeRe
     w.field_str("UpgradeRequestId", req.upgrade_request_id)
     w.field("Action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SELF_UPGRADE, to, move call, move about)? {
@@ -21266,7 +21266,7 @@ pub fn update_self_upgrade_configuration(req: UpdateSelfUpgradeConfigurationRequ
     w.begin_object()
     w.field("SelfUpgradeStatus", req.self_upgrade_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SELF_UPGRADE_CONFIGURATION, to, move call, move about)? {
@@ -21449,7 +21449,7 @@ pub fn update_space_resources(req: UpdateSpaceResourcesRequest) -> UpdateSpaceRe
     w.field_opt("AddResources", req.add_resources)
     w.field_opt("RemoveResources", req.remove_resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SPACE_RESOURCES, to, move call, move about)? {
@@ -21511,7 +21511,7 @@ pub fn update_spice_capacity_configuration(req: UpdateSPICECapacityConfiguration
     w.begin_object()
     w.field("PurchaseMode", req.purchase_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SPICE_CAPACITY_CONFIGURATION, to, move call, move about)? {
@@ -21776,7 +21776,7 @@ pub fn update_theme(req: UpdateThemeRequest) -> UpdateThemeResponse
     w.field_opt("VersionDescription", req.version_description)
     w.field_opt("Configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_THEME, to, move call, move about)? {
@@ -22269,7 +22269,7 @@ pub fn update_topic_v2(req: UpdateTopicV2Request) -> UpdateTopicV2Response
     w.field_opt("CustomInstructions", req.custom_instructions)
     w.field_opt("PublishOption", req.publish_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TOPIC_V2, to, move call, move about)? {
@@ -22342,7 +22342,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     w.field_opt("CustomFederationProviderUrl", req.custom_federation_provider_url)
     w.field_opt("ExternalLoginId", req.external_login_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

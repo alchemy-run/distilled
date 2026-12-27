@@ -70,7 +70,7 @@ pub fn block_telephony_line(req: BlockTelephonyLineRequest) -> ()
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BLOCK_TELEPHONY_LINE, to, move call, move about)? {
@@ -950,7 +950,7 @@ pub fn create_telephony_conference_room_web_access(req: CreateTelephonyConferenc
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_CONFERENCE_ROOM_WEB_ACCESS, to, move call, move about)? {
@@ -987,7 +987,7 @@ pub fn create_telephony_conference_web_access(req: CreateTelephonyConferenceWebA
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_CONFERENCE_WEB_ACCESS, to, move call, move about)? {
@@ -1066,7 +1066,7 @@ pub fn create_telephony_easy_hunting_hunting_agent(req: CreateTelephonyEasyHunti
     w.field("timeout", req.timeout)
     w.field("wrapUpTime", req.wrap_up_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_HUNTING_AGENT, to, move call, move about)? {
@@ -1304,7 +1304,7 @@ pub fn create_telephony_easy_hunting_hunting_agent_call_whisper(req: CreateTelep
     w.field_str("number", req.number)
     w.field("whisperingMode", req.whispering_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_HUNTING_AGENT_CALL_WHISPER, to, move call, move about)? {
@@ -1344,7 +1344,7 @@ pub fn create_telephony_easy_hunting_hunting_agent_event_token(req: CreateTeleph
     w.begin_object()
     w.field("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_HUNTING_AGENT_EVENT_TOKEN, to, move call, move about)? {
@@ -1461,7 +1461,7 @@ pub fn create_telephony_easy_hunting_hunting_event_token(req: CreateTelephonyEas
     w.begin_object()
     w.field("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_HUNTING_EVENT_TOKEN, to, move call, move about)? {
@@ -1510,7 +1510,7 @@ pub fn create_telephony_easy_hunting_hunting_queue(req: CreateTelephonyEasyHunti
     w.field_opt("soundOnHold", req.sound_on_hold)
     w.field("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_HUNTING_QUEUE, to, move call, move about)? {
@@ -1753,7 +1753,7 @@ pub fn create_telephony_easy_hunting_hunting_queue_live_call_whisper(req: Create
     w.field_str("number", req.number)
     w.field("whisperingMode", req.whispering_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_HUNTING_QUEUE_LIVE_CALL_WHISPER, to, move call, move about)? {
@@ -1792,7 +1792,7 @@ pub fn create_telephony_easy_hunting_screen_list_condition_condition(req: Create
     w.field_opt("destinationNumber", req.destination_number)
     w.field("screenListType", req.screen_list_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_SCREEN_LIST_CONDITION_CONDITION, to, move call, move about)? {
@@ -1871,7 +1871,7 @@ pub fn create_telephony_easy_hunting_time_condition_condition(req: CreateTelepho
     w.field_str("timeTo", req.time_to)
     w.field("weekDay", req.week_day)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_EASY_HUNTING_TIME_CONDITION_CONDITION, to, move call, move about)? {
@@ -1906,7 +1906,7 @@ pub fn create_telephony_event_token(req: CreateTelephonyEventTokenRequest) -> st
     w.begin_object()
     w.field("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_EVENT_TOKEN, to, move call, move about)? {
@@ -1950,7 +1950,7 @@ pub fn create_telephony_fax_campaign(req: CreateTelephonyFaxCampaignRequest) -> 
     w.field_opt("sendDate", req.send_date)
     w.field("sendType", req.send_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_FAX_CAMPAIGN, to, move call, move about)? {
@@ -1991,7 +1991,7 @@ pub fn create_telephony_fax_screen_list(req: CreateTelephonyFaxScreenListRequest
     w.field_opt("whitelistedNumbers", req.whitelisted_numbers)
     w.field_opt("whitelistedTSI", req.whitelisted_tsi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_FAX_SCREEN_LIST, to, move call, move about)? {
@@ -2141,7 +2141,7 @@ pub fn create_telephony_line_antihack(req: CreateTelephonyLineAntihackRequest) -
     w.field("action", req.action)
     w.field_opt("restricted", req.restricted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_LINE_ANTIHACK, to, move call, move about)? {
@@ -2224,7 +2224,7 @@ pub fn create_telephony_line_automatic_call(req: CreateTelephonyLineAutomaticCal
     w.field_opt("timeout", req.timeout)
     w.field_opt("ttsTextDialplan", req.tts_text_dialplan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_LINE_AUTOMATIC_CALL, to, move call, move about)? {
@@ -2655,7 +2655,7 @@ pub fn create_telephony_line_phone_rma(req: CreateTelephonyLinePhoneRmaRequest) 
     w.field_opt("shippingContactId", req.shipping_contact_id)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_LINE_PHONE_RMA, to, move call, move about)? {
@@ -2694,7 +2694,7 @@ pub fn create_telephony_line_phone_rma_change_type(req: CreateTelephonyLinePhone
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_LINE_PHONE_RMA_CHANGE_TYPE, to, move call, move about)? {
@@ -2770,7 +2770,7 @@ pub fn create_telephony_line_tone_tone_upload(req: CreateTelephonyLineToneToneUp
     w.field("type", req.r#type)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_LINE_TONE_TONE_UPLOAD, to, move call, move about)? {
@@ -2845,7 +2845,7 @@ pub fn create_telephony_number_change_feature_type(req: CreateTelephonyNumberCha
     w.begin_object()
     w.field("featureType", req.feature_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_NUMBER_CHANGE_FEATURE_TYPE, to, move call, move about)? {
@@ -2882,7 +2882,7 @@ pub fn create_telephony_outplan_notification(req: CreateTelephonyOutplanNotifica
     w.field_opt("notifyEmail", req.notify_email)
     w.field("percentage", req.percentage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OUTPLAN_NOTIFICATION, to, move call, move about)? {
@@ -2922,7 +2922,7 @@ pub fn create_telephony_ovh_pabx_dialplan(req: CreateTelephonyOvhPabxDialplanReq
     w.field("showCallerNumber", req.show_caller_number)
     w.field("transferTimeout", req.transfer_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_DIALPLAN, to, move call, move about)? {
@@ -2965,7 +2965,7 @@ pub fn create_telephony_ovh_pabx_dialplan_extension(req: CreateTelephonyOvhPabxD
     w.field_opt("schedulerCategory", req.scheduler_category)
     w.field_opt("screenListType", req.screen_list_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION, to, move call, move about)? {
@@ -3010,7 +3010,7 @@ pub fn create_telephony_ovh_pabx_dialplan_extension_condition_screen_list(req: C
     w.field_opt("destinationNumber", req.destination_number)
     w.field_opt("screenListType", req.screen_list_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION_CONDITION_SCREEN_LIST, to, move call, move about)? {
@@ -3055,7 +3055,7 @@ pub fn create_telephony_ovh_pabx_dialplan_extension_condition_time(req: CreateTe
     w.field_str("timeTo", req.time_to)
     w.field("weekDay", req.week_day)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION_CONDITION_TIME, to, move call, move about)? {
@@ -3101,7 +3101,7 @@ pub fn create_telephony_ovh_pabx_dialplan_extension_rule(req: CreateTelephonyOvh
     w.field("negativeAction", req.negative_action)
     w.field("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION_RULE, to, move call, move about)? {
@@ -3143,7 +3143,7 @@ pub fn create_telephony_ovh_pabx_hunting_agent(req: CreateTelephonyOvhPabxHuntin
     w.field("timeout", req.timeout)
     w.field("wrapUpTime", req.wrap_up_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_HUNTING_AGENT, to, move call, move about)? {
@@ -3381,7 +3381,7 @@ pub fn create_telephony_ovh_pabx_hunting_agent_call_whisper(req: CreateTelephony
     w.field_str("number", req.number)
     w.field("whisperingMode", req.whispering_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_HUNTING_AGENT_CALL_WHISPER, to, move call, move about)? {
@@ -3421,7 +3421,7 @@ pub fn create_telephony_ovh_pabx_hunting_agent_event_token(req: CreateTelephonyO
     w.begin_object()
     w.field("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_HUNTING_AGENT_EVENT_TOKEN, to, move call, move about)? {
@@ -3538,7 +3538,7 @@ pub fn create_telephony_ovh_pabx_hunting_event_token(req: CreateTelephonyOvhPabx
     w.begin_object()
     w.field("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_HUNTING_EVENT_TOKEN, to, move call, move about)? {
@@ -3587,7 +3587,7 @@ pub fn create_telephony_ovh_pabx_hunting_queue(req: CreateTelephonyOvhPabxHuntin
     w.field_opt("soundOnHold", req.sound_on_hold)
     w.field("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_HUNTING_QUEUE, to, move call, move about)? {
@@ -3830,7 +3830,7 @@ pub fn create_telephony_ovh_pabx_hunting_queue_live_call_whisper(req: CreateTele
     w.field_str("number", req.number)
     w.field("whisperingMode", req.whispering_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_HUNTING_QUEUE_LIVE_CALL_WHISPER, to, move call, move about)? {
@@ -3916,7 +3916,7 @@ pub fn create_telephony_ovh_pabx_menu_entry(req: CreateTelephonyOvhPabxMenuEntry
     w.field_str("dtmf", req.dtmf)
     w.field("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_MENU_ENTRY, to, move call, move about)? {
@@ -3993,7 +3993,7 @@ pub fn create_telephony_ovh_pabx_tts(req: CreateTelephonyOvhPabxTtsRequest) -> (
     w.field_str("text", req.text)
     w.field_opt("voice", req.voice)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_OVH_PABX_TTS, to, move call, move about)? {
@@ -4335,7 +4335,7 @@ pub fn create_telephony_scheduler_event(req: CreateTelephonySchedulerEventReques
     w.field_str("title", req.title)
     w.field_opt("uid", req.uid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_SCHEDULER_EVENT, to, move call, move about)? {
@@ -4374,7 +4374,7 @@ pub fn create_telephony_screen_screen_list(req: CreateTelephonyScreenScreenListR
     w.field("nature", req.nature)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_SCREEN_SCREEN_LIST, to, move call, move about)? {
@@ -4448,7 +4448,7 @@ pub fn create_telephony_service_event_token(req: CreateTelephonyServiceEventToke
     w.begin_object()
     w.field("expiration", req.expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_TELEPHONY_SERVICE_EVENT_TOKEN, to, move call, move about)? {
@@ -4555,7 +4555,7 @@ pub fn create_telephony_time_condition_condition(req: CreateTelephonyTimeConditi
     w.field_str("hourEnd", req.hour_end)
     w.field("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_TIME_CONDITION_CONDITION, to, move call, move about)? {
@@ -4668,7 +4668,7 @@ pub fn create_telephony_voicemail_greeting(req: CreateTelephonyVoicemailGreeting
     w.field("dir", req.dir)
     w.field_str("documentId", req.document_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_VOICEMAIL_GREETING, to, move call, move about)? {
@@ -4742,7 +4742,7 @@ pub fn create_telephony_voicemail_settings_change_routing(req: CreateTelephonyVo
     w.begin_object()
     w.field("routing", req.routing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEPHONY_VOICEMAIL_SETTINGS_CHANGE_ROUTING, to, move call, move about)? {
@@ -16888,7 +16888,7 @@ pub fn move_telephony_voicemail_directory(req: MoveTelephonyVoicemailDirectoryRe
     w.begin_object()
     w.field("dir", req.dir)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_TELEPHONY_VOICEMAIL_DIRECTORY, to, move call, move about)? {
@@ -16928,7 +16928,7 @@ pub fn move_telephony_voicemail_greeting(req: MoveTelephonyVoicemailGreetingRequ
     w.begin_object()
     w.field("dir", req.dir)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_TELEPHONY_VOICEMAIL_GREETING, to, move call, move about)? {
@@ -17036,7 +17036,7 @@ pub fn put_telephony(req: PutTelephonyRequest) -> ()
     w.field_opt("hiddenExternalNumber", req.hidden_external_number)
     w.field_opt("overrideDisplayedNumber", req.override_displayed_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY, to, move call, move about)? {
@@ -17236,7 +17236,7 @@ pub fn put_telephony_conference_room(req: PutTelephonyConferenceRoomRequest) -> 
     w.field_opt("reportStatus", req.report_status)
     w.field_opt("whiteLabelReport", req.white_label_report)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_CONFERENCE_ROOM, to, move call, move about)? {
@@ -17282,7 +17282,7 @@ pub fn put_telephony_conference_settings(req: PutTelephonyConferenceSettingsRequ
     w.field_opt("reportStatus", req.report_status)
     w.field_opt("whiteLabelReport", req.white_label_report)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_CONFERENCE_SETTINGS, to, move call, move about)? {
@@ -17364,7 +17364,7 @@ pub fn put_telephony_easy_hunting(req: PutTelephonyEasyHuntingRequest) -> ()
     w.field_patch("toneOnOpening", req.tone_on_opening)
     w.field_patch("voicemail", req.voicemail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_EASY_HUNTING, to, move call, move about)? {
@@ -17448,7 +17448,7 @@ pub fn put_telephony_easy_hunting_hunting_agent(req: PutTelephonyEasyHuntingHunt
     w.field_opt("timeout", req.timeout)
     w.field_opt("wrapUpTime", req.wrap_up_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_EASY_HUNTING_HUNTING_AGENT, to, move call, move about)? {
@@ -17543,7 +17543,7 @@ pub fn put_telephony_easy_hunting_hunting_queue(req: PutTelephonyEasyHuntingHunt
     w.field_patch("soundOnHold", req.sound_on_hold)
     w.field_opt("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_EASY_HUNTING_HUNTING_QUEUE, to, move call, move about)? {
@@ -17662,7 +17662,7 @@ pub fn put_telephony_easy_hunting_screen_list_conditions(req: PutTelephonyEasyHu
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_EASY_HUNTING_SCREEN_LIST_CONDITIONS, to, move call, move about)? {
@@ -17704,7 +17704,7 @@ pub fn put_telephony_easy_hunting_time_condition_condition(req: PutTelephonyEasy
     w.field_opt("timeTo", req.time_to)
     w.field_opt("weekDay", req.week_day)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_EASY_HUNTING_TIME_CONDITION_CONDITION, to, move call, move about)? {
@@ -17749,7 +17749,7 @@ pub fn put_telephony_easy_hunting_time_conditions(req: PutTelephonyEasyHuntingTi
     w.field_patch("unavailableNumber", req.unavailable_number)
     w.field_patch("unavailableType", req.unavailable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_EASY_HUNTING_TIME_CONDITIONS, to, move call, move about)? {
@@ -17786,7 +17786,7 @@ pub fn put_telephony_fax(req: PutTelephonyFaxRequest) -> ()
     w.field_opt("description", req.description)
     w.field_patch("notifications", req.notifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_FAX, to, move call, move about)? {
@@ -17872,7 +17872,7 @@ pub fn put_telephony_fax_settings(req: PutTelephonyFaxSettingsRequest) -> ()
     w.field_opt("rejectAnonymous", req.reject_anonymous)
     w.field_opt("sender", req.sender)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_FAX_SETTINGS, to, move call, move about)? {
@@ -17909,7 +17909,7 @@ pub fn put_telephony_line(req: PutTelephonyLineRequest) -> ()
     w.field_opt("description", req.description)
     w.field_patch("notifications", req.notifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_LINE, to, move call, move about)? {
@@ -18019,7 +18019,7 @@ pub fn put_telephony_line_options(req: PutTelephonyLineOptionsRequest) -> ()
     w.field_patch("toneOnHoldSoundId", req.tone_on_hold_sound_id)
     w.field_patch("toneRingbackSoundId", req.tone_ringback_sound_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_LINE_OPTIONS, to, move call, move about)? {
@@ -18221,7 +18221,7 @@ pub fn put_telephony_line_phone_rma(req: PutTelephonyLinePhoneRmaRequest) -> ()
     w.field_opt("process", req.process)
     w.field_opt("shippingContact", req.shipping_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_LINE_PHONE_RMA, to, move call, move about)? {
@@ -18408,7 +18408,7 @@ pub fn put_telephony_line_tones(req: PutTelephonyLineTonesRequest) -> ()
     w.field_opt("onHold", req.on_hold)
     w.field_opt("ringback", req.ringback)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_LINE_TONES, to, move call, move about)? {
@@ -18559,7 +18559,7 @@ pub fn put_telephony_ovh_pabx_dialplan(req: PutTelephonyOvhPabxDialplanRequest) 
     w.field_opt("showCallerNumber", req.show_caller_number)
     w.field_opt("transferTimeout", req.transfer_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_DIALPLAN, to, move call, move about)? {
@@ -18604,7 +18604,7 @@ pub fn put_telephony_ovh_pabx_dialplan_extension(req: PutTelephonyOvhPabxDialpla
     w.field_patch("schedulerCategory", req.scheduler_category)
     w.field_patch("screenListType", req.screen_list_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION, to, move call, move about)? {
@@ -18651,7 +18651,7 @@ pub fn put_telephony_ovh_pabx_dialplan_extension_condition_time(req: PutTelephon
     w.field_opt("timeTo", req.time_to)
     w.field_opt("weekDay", req.week_day)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION_CONDITION_TIME, to, move call, move about)? {
@@ -18699,7 +18699,7 @@ pub fn put_telephony_ovh_pabx_dialplan_extension_rule(req: PutTelephonyOvhPabxDi
     w.field_opt("negativeAction", req.negative_action)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_DIALPLAN_EXTENSION_RULE, to, move call, move about)? {
@@ -18783,7 +18783,7 @@ pub fn put_telephony_ovh_pabx_hunting_agent(req: PutTelephonyOvhPabxHuntingAgent
     w.field_opt("timeout", req.timeout)
     w.field_opt("wrapUpTime", req.wrap_up_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_HUNTING_AGENT, to, move call, move about)? {
@@ -18878,7 +18878,7 @@ pub fn put_telephony_ovh_pabx_hunting_queue(req: PutTelephonyOvhPabxHuntingQueue
     w.field_patch("soundOnHold", req.sound_on_hold)
     w.field_opt("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_HUNTING_QUEUE, to, move call, move about)? {
@@ -19009,7 +19009,7 @@ pub fn put_telephony_ovh_pabx_menu_entry(req: PutTelephonyOvhPabxMenuEntryReques
     w.field_opt("actionParam", req.action_param)
     w.field_opt("dtmf", req.dtmf)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_MENU_ENTRY, to, move call, move about)? {
@@ -19049,7 +19049,7 @@ pub fn put_telephony_ovh_pabx_tts(req: PutTelephonyOvhPabxTtsRequest) -> ()
     w.field_opt("text", req.text)
     w.field_opt("voice", req.voice)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_OVH_PABX_TTS, to, move call, move about)? {
@@ -19243,7 +19243,7 @@ pub fn put_telephony_rsva(req: PutTelephonyRsvaRequest) -> ()
     w.begin_object()
     w.field_patch("typology", req.typology)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_RSVA, to, move call, move about)? {
@@ -19279,7 +19279,7 @@ pub fn put_telephony_scheduler(req: PutTelephonySchedulerRequest) -> ()
     w.begin_object()
     w.field_opt("timeZone", req.time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_SCHEDULER, to, move call, move about)? {
@@ -19321,7 +19321,7 @@ pub fn put_telephony_scheduler_event(req: PutTelephonySchedulerEventRequest) -> 
     w.field_patch("description", req.description)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_SCHEDULER_EVENT, to, move call, move about)? {
@@ -19358,7 +19358,7 @@ pub fn put_telephony_screen(req: PutTelephonyScreenRequest) -> ()
     w.field_opt("incomingScreenList", req.incoming_screen_list)
     w.field_opt("outgoingScreenList", req.outgoing_screen_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_SCREEN, to, move call, move about)? {
@@ -19462,7 +19462,7 @@ pub fn put_telephony_service_directory(req: PutTelephonyServiceDirectoryRequest)
     w.field_opt("wayNumberExtra", req.way_number_extra)
     w.field_opt("wayType", req.way_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_SERVICE_DIRECTORY, to, move call, move about)? {
@@ -19758,7 +19758,7 @@ pub fn put_telephony_time_condition_condition(req: PutTelephonyTimeConditionCond
     w.field_opt("policy", req.policy)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_TIME_CONDITION_CONDITION, to, move call, move about)? {
@@ -19804,7 +19804,7 @@ pub fn put_telephony_time_condition_options(req: PutTelephonyTimeConditionOption
     w.field_opt("unavailableNumber", req.unavailable_number)
     w.field_opt("unavailableType", req.unavailable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_TIME_CONDITION_OPTIONS, to, move call, move about)? {
@@ -19923,7 +19923,7 @@ pub fn put_telephony_voicemail_settings(req: PutTelephonyVoicemailSettingsReques
     w.field_opt("temporaryGreetingActivated", req.temporary_greeting_activated)
     w.field_patch("temporaryGreetingSoundId", req.temporary_greeting_sound_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TELEPHONY_VOICEMAIL_SETTINGS, to, move call, move about)? {
@@ -20275,7 +20275,7 @@ pub fn set_telephony_default_sip_domain(req: SetTelephonyDefaultSipDomainRequest
     w.field_str("domain", req.domain)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_TELEPHONY_DEFAULT_SIP_DOMAIN, to, move call, move about)? {

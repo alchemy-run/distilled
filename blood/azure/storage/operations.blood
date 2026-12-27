@@ -85,7 +85,7 @@ pub fn advanced_platform_metrics_create_or_update(req: AdvancedPlatformMetricsCr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADVANCED_PLATFORM_METRICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -128,7 +128,7 @@ pub fn blob_containers_create_or_update_immutability_policy(req: BlobContainersC
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BLOB_CONTAINERS_CREATE_OR_UPDATE_IMMUTABILITY_POLICY, to, move call, move about)? {
@@ -175,7 +175,7 @@ pub fn blob_containers_lease(req: BlobContainersLeaseRequest) -> LeaseContainerR
     w.field_opt("leaseDuration", req.lease_duration)
     w.field_opt("proposedLeaseId", req.proposed_lease_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BLOB_CONTAINERS_LEASE, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn blob_inventory_policies_create_or_update(req: BlobInventoryPoliciesCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BLOB_INVENTORY_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -301,7 +301,7 @@ pub fn check_context_cach_name_availability(req: CheckContextCachNameAvailabilit
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_CONTEXT_CACH_NAME_AVAILABILITY, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn check_storage_account_name_availability(req: CheckStorageAccountNameAvail
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_STORAGE_ACCOUNT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -431,7 +431,7 @@ pub fn context_cache_containers_create_or_update(req: ContextCacheContainersCrea
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTEXT_CACHE_CONTAINERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -481,7 +481,7 @@ pub fn context_caches_create_or_update(req: ContextCachesCreateOrUpdateRequest) 
     w.field("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTEXT_CACHES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -532,7 +532,7 @@ pub fn create_blob_access_point_configuration(req: CreateBlobAccessPointConfigur
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_BLOB_ACCESS_POINT_CONFIGURATION, to, move call, move about)? {
@@ -575,7 +575,7 @@ pub fn create_blob_container(req: CreateBlobContainerRequest) -> CreateBlobConta
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_BLOB_CONTAINER, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -679,7 +679,7 @@ pub fn create_data_share(req: CreateDataShareRequest) -> CreateDataShareResponse
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DATA_SHARE, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn create_file_share(req: CreateFileShareRequest) -> CreateFileShareResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_FILE_SHARE, to, move call, move about)? {
@@ -824,7 +824,7 @@ pub fn create_storage_account(req: CreateStorageAccountRequest) -> CreateStorage
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_STORAGE_ACCOUNT, to, move call, move about)? {
@@ -878,7 +878,7 @@ pub fn create_storage_task_assignment(req: CreateStorageTaskAssignmentRequest) -
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_STORAGE_TASK_ASSIGNMENT, to, move call, move about)? {
@@ -1651,7 +1651,7 @@ pub fn extend_blob_container_immutability_policy(req: ExtendBlobContainerImmutab
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTEND_BLOB_CONTAINER_IMMUTABILITY_POLICY, to, move call, move about)? {
@@ -1698,7 +1698,7 @@ pub fn file_shares_lease(req: FileSharesLeaseRequest) -> LeaseShareResponse
     w.field_opt("leaseDuration", req.lease_duration)
     w.field_opt("proposedLeaseId", req.proposed_lease_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FILE_SHARES_LEASE, to, move call, move about)? {
@@ -4310,7 +4310,7 @@ pub fn list_storage_account_account_sas(req: ListStorageAccountAccountSASRequest
     w.field_str("signedExpiry", req.signed_expiry)
     w.field_opt("keyToSign", req.key_to_sign)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_STORAGE_ACCOUNT_ACCOUNT_SAS, to, move call, move about)? {
@@ -4539,7 +4539,7 @@ pub fn list_storage_account_service_sas(req: ListStorageAccountServiceSASRequest
     w.field_opt("rscl", req.rscl)
     w.field_opt("rsct", req.rsct)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_STORAGE_ACCOUNT_SERVICE_SAS, to, move call, move about)? {
@@ -5055,7 +5055,7 @@ pub fn management_policies_create_or_update(req: ManagementPoliciesCreateOrUpdat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGEMENT_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -5182,7 +5182,7 @@ pub fn patch_encryption_scope(req: PatchEncryptionScopeRequest) -> PatchEncrypti
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ENCRYPTION_SCOPE, to, move call, move about)? {
@@ -5225,7 +5225,7 @@ pub fn put_encryption_scope(req: PutEncryptionScopeRequest) -> PutEncryptionScop
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ENCRYPTION_SCOPE, to, move call, move about)? {
@@ -5266,7 +5266,7 @@ pub fn put_private_endpoint_connection(req: PutPrivateEndpointConnectionRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -5554,7 +5554,7 @@ pub fn set_blob_service_service_properties(req: SetBlobServiceServicePropertiesR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_BLOB_SERVICE_SERVICE_PROPERTIES, to, move call, move about)? {
@@ -5595,7 +5595,7 @@ pub fn set_file_service_service_properties(req: SetFileServiceServicePropertiesR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_FILE_SERVICE_SERVICE_PROPERTIES, to, move call, move about)? {
@@ -5636,7 +5636,7 @@ pub fn set_queue_service_service_properties(req: SetQueueServiceServicePropertie
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_QUEUE_SERVICE_SERVICE_PROPERTIES, to, move call, move about)? {
@@ -5677,7 +5677,7 @@ pub fn set_table_service_service_properties(req: SetTableServiceServicePropertie
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_TABLE_SERVICE_SERVICE_PROPERTIES, to, move call, move about)? {
@@ -5774,7 +5774,7 @@ pub fn storage_accounts_customer_initiated_migration(req: StorageAccountsCustome
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STORAGE_ACCOUNTS_CUSTOMER_INITIATED_MIGRATION, to, move call, move about)? {
@@ -5974,7 +5974,7 @@ pub fn test_blob_access_point_connection_test_proposed_connection(req: TestBlobA
     w.begin_object()
     w.field("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_BLOB_ACCESS_POINT_CONNECTION_TEST_PROPOSED_CONNECTION, to, move call, move about)? {
@@ -6079,7 +6079,7 @@ pub fn update_blob_access_point_configuration(req: UpdateBlobAccessPointConfigur
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BLOB_ACCESS_POINT_CONFIGURATION, to, move call, move about)? {
@@ -6121,7 +6121,7 @@ pub fn update_blob_container(req: UpdateBlobContainerRequest) -> UpdateBlobConta
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BLOB_CONTAINER, to, move call, move about)? {
@@ -6171,7 +6171,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONNECTOR, to, move call, move about)? {
@@ -6220,7 +6220,7 @@ pub fn update_context_cach(req: UpdateContextCachRequest) -> UpdateContextCachRe
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTEXT_CACH, to, move call, move about)? {
@@ -6319,7 +6319,7 @@ pub fn update_data_share(req: UpdateDataShareRequest) -> UpdateDataShareResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_SHARE, to, move call, move about)? {
@@ -6361,7 +6361,7 @@ pub fn update_file_share(req: UpdateFileShareRequest) -> UpdateFileShareResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FILE_SHARE, to, move call, move about)? {
@@ -6454,7 +6454,7 @@ pub fn update_storage_account(req: UpdateStorageAccountRequest) -> UpdateStorage
     w.field_opt("zones", req.zones)
     w.field_opt("placement", req.placement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_ACCOUNT, to, move call, move about)? {
@@ -6504,7 +6504,7 @@ pub fn update_storage_task_assignment(req: UpdateStorageTaskAssignmentRequest) -
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_TASK_ASSIGNMENT, to, move call, move about)? {

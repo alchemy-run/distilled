@@ -114,7 +114,7 @@ pub fn create_projects_locations_catalogs_databases(req: CreateProjectsLocations
     w.field_opt("type", req.r#type)
     w.field_opt("hiveOptions", req.hive_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CATALOGS_DATABASES, to, move call, move about)? {
@@ -176,7 +176,7 @@ pub fn create_projects_locations_catalogs_databases_tables(req: CreateProjectsLo
     w.field_opt("hiveOptions", req.hive_options)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CATALOGS_DATABASES_TABLES, to, move call, move about)? {
@@ -866,7 +866,7 @@ pub fn patch_projects_locations_catalogs_databases(req: PatchProjectsLocationsCa
     w.field_opt("type", req.r#type)
     w.field_opt("hiveOptions", req.hive_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CATALOGS_DATABASES, to, move call, move about)? {
@@ -926,7 +926,7 @@ pub fn patch_projects_locations_catalogs_databases_tables(req: PatchProjectsLoca
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("hiveOptions", req.hive_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CATALOGS_DATABASES_TABLES, to, move call, move about)? {
@@ -1031,7 +1031,7 @@ pub fn set_iam_policy_projects_catalogs(req: SetIamPolicyProjectsCatalogsRequest
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_CATALOGS, to, move call, move about)? {
@@ -1084,7 +1084,7 @@ pub fn set_iam_policy_projects_catalogs_namespaces(req: SetIamPolicyProjectsCata
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_CATALOGS_NAMESPACES, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn set_iam_policy_projects_catalogs_namespaces_tables(req: SetIamPolicyProje
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_CATALOGS_NAMESPACES_TABLES, to, move call, move about)? {
@@ -1189,7 +1189,7 @@ pub fn set_iam_policy_projects_catalogs_namespaces_views(req: SetIamPolicyProjec
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_CATALOGS_NAMESPACES_VIEWS, to, move call, move about)? {

@@ -253,7 +253,7 @@ pub fn create_hit(req: CreateHITRequest) -> CreateHITResponse
     w.field_opt("HITLayoutId", req.hit_layout_id)
     w.field_opt("HITLayoutParameters", req.hit_layout_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_HIT, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn create_hit_type(req: CreateHITTypeRequest) -> CreateHITTypeResponse
     w.field_str("Description", req.description)
     w.field_opt("QualificationRequirements", req.qualification_requirements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_HIT_TYPE, to, move call, move about)? {
@@ -401,7 +401,7 @@ pub fn create_qualification_type(req: CreateQualificationTypeRequest) -> CreateQ
     w.field_opt("AutoGranted", req.auto_granted)
     w.field_opt("AutoGrantedValue", req.auto_granted_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_QUALIFICATION_TYPE, to, move call, move about)? {
@@ -905,7 +905,7 @@ pub fn list_assignments_for_hit(req: ListAssignmentsForHITRequest) -> ListAssign
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("AssignmentStatuses", req.assignment_statuses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ASSIGNMENTS_FOR_HIT, to, move call, move about)? {
@@ -1248,7 +1248,7 @@ pub fn list_reviewable_hi_ts(req: ListReviewableHITsRequest) -> ListReviewableHI
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REVIEWABLE_HI_TS, to, move call, move about)? {
@@ -1310,7 +1310,7 @@ pub fn list_review_policy_results_for_hit(req: ListReviewPolicyResultsForHITRequ
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REVIEW_POLICY_RESULTS_FOR_HIT, to, move call, move about)? {
@@ -1422,7 +1422,7 @@ pub fn list_workers_with_qualification_type(req: ListWorkersWithQualificationTyp
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKERS_WITH_QUALIFICATION_TYPE, to, move call, move about)? {
@@ -1652,7 +1652,7 @@ pub fn send_test_event_notification(req: SendTestEventNotificationRequest) -> ()
     w.field("Notification", req.notification)
     w.field("TestEventType", req.test_event_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_TEST_EVENT_NOTIFICATION, to, move call, move about)? {
@@ -1819,7 +1819,7 @@ pub fn update_notification_settings(req: UpdateNotificationSettingsRequest) -> (
     w.field_opt("Notification", req.notification)
     w.field_opt("Active", req.active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NOTIFICATION_SETTINGS, to, move call, move about)? {
@@ -1883,7 +1883,7 @@ pub fn update_qualification_type(req: UpdateQualificationTypeRequest) -> UpdateQ
     w.field_opt("AutoGranted", req.auto_granted)
     w.field_opt("AutoGrantedValue", req.auto_granted_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUALIFICATION_TYPE, to, move call, move about)? {

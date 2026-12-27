@@ -926,7 +926,7 @@ pub fn set_iam_policy_services(req: SetIamPolicyServicesRequest) -> Policy
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_SERVICES, to, move call, move about)? {
@@ -978,7 +978,7 @@ pub fn set_iam_policy_services_consumers(req: SetIamPolicyServicesConsumersReque
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_SERVICES_CONSUMERS, to, move call, move about)? {
@@ -1034,7 +1034,7 @@ pub fn submit_services_configs(req: SubmitServicesConfigsRequest) -> Operation
     w.field_opt("configSource", req.config_source)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_SERVICES_CONFIGS, to, move call, move about)? {

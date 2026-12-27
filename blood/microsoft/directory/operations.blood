@@ -1010,7 +1010,7 @@ pub fn create_attribute_sets(req: CreateAttributeSetsRequest) -> CreateAttribute
     w.field_patch("description", req.description)
     w.field_patch("maxAttributesPerSet", req.max_attributes_per_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTRIBUTE_SETS, to, move call, move about)? {
@@ -1058,7 +1058,7 @@ pub fn create_certificate_authorities(req: CreateCertificateAuthoritiesRequest) 
     w.field_patch("issuerSubjectKeyIdentifier", req.issuer_subject_key_identifier)
     w.field_opt("thumbprint", req.thumbprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CERTIFICATE_AUTHORITIES, to, move call, move about)? {
@@ -1310,7 +1310,7 @@ pub fn create_governance_policy_templates(req: CreateGovernancePolicyTemplatesRe
     w.field_opt("multiTenantApplicationsToProvision", req.multi_tenant_applications_to_provision)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GOVERNANCE_POLICY_TEMPLATES, to, move call, move about)? {
@@ -1348,7 +1348,7 @@ pub fn create_governance_relationships(req: CreateGovernanceRelationshipsRequest
     w.field_opt("policySnapshot", req.policy_snapshot)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GOVERNANCE_RELATIONSHIPS, to, move call, move about)? {
@@ -1387,7 +1387,7 @@ pub fn create_governance_requests(req: CreateGovernanceRequestsRequest) -> Creat
     w.field_opt("requestDateTime", req.request_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GOVERNANCE_REQUESTS, to, move call, move about)? {
@@ -1424,7 +1424,7 @@ pub fn create_jobs(req: CreateJobsRequest) -> CreateJobsResponse
     w.field_patch("totalChangedLinksCalculated", req.total_changed_links_calculated)
     w.field_patch("totalChangedObjectsCalculated", req.total_changed_objects_calculated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOBS, to, move call, move about)? {
@@ -1494,7 +1494,7 @@ pub fn create_on_premises_synchronization(req: CreateOnPremisesSynchronizationRe
     w.field_patch("configuration", req.configuration)
     w.field_opt("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ON_PREMISES_SYNCHRONIZATION, to, move call, move about)? {
@@ -1634,7 +1634,7 @@ pub fn create_snapshots(req: CreateSnapshotsRequest) -> CreateSnapshotsResponse
     w.field_opt("createdDateTime", req.created_date_time)
     w.field_patch("totalChangedObjects", req.total_changed_objects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNAPSHOTS, to, move call, move about)? {
@@ -1676,7 +1676,7 @@ pub fn create_subscriptions(req: CreateSubscriptionsRequest) -> CreateSubscripti
     w.field_patch("status", req.status)
     w.field_patch("totalLicenses", req.total_licenses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBSCRIPTIONS, to, move call, move about)? {
@@ -8898,7 +8898,7 @@ pub fn update_attribute_sets(req: UpdateAttributeSetsRequest) -> UpdateAttribute
     w.field_patch("description", req.description)
     w.field_patch("maxAttributesPerSet", req.max_attributes_per_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ATTRIBUTE_SETS, to, move call, move about)? {
@@ -8945,7 +8945,7 @@ pub fn update_by_commerce_subscription_id(req: UpdateByCommerceSubscriptionIdReq
     w.field_patch("status", req.status)
     w.field_patch("totalLicenses", req.total_licenses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BY_COMMERCE_SUBSCRIPTION_ID, to, move call, move about)? {
@@ -8994,7 +8994,7 @@ pub fn update_certificate_authorities(req: UpdateCertificateAuthoritiesRequest) 
     w.field_patch("issuerSubjectKeyIdentifier", req.issuer_subject_key_identifier)
     w.field_opt("thumbprint", req.thumbprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CERTIFICATE_AUTHORITIES, to, move call, move about)? {
@@ -9305,7 +9305,7 @@ pub fn update_governance_policy_templates(req: UpdateGovernancePolicyTemplatesRe
     w.field_opt("multiTenantApplicationsToProvision", req.multi_tenant_applications_to_provision)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GOVERNANCE_POLICY_TEMPLATES, to, move call, move about)? {
@@ -9355,7 +9355,7 @@ pub fn update_governance_relationships(req: UpdateGovernanceRelationshipsRequest
     w.field_opt("policySnapshot", req.policy_snapshot)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GOVERNANCE_RELATIONSHIPS, to, move call, move about)? {
@@ -9399,7 +9399,7 @@ pub fn update_governance_requests(req: UpdateGovernanceRequestsRequest) -> Updat
     w.field_opt("requestDateTime", req.request_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GOVERNANCE_REQUESTS, to, move call, move about)? {
@@ -9441,7 +9441,7 @@ pub fn update_jobs(req: UpdateJobsRequest) -> UpdateJobsResponse
     w.field_patch("totalChangedLinksCalculated", req.total_changed_links_calculated)
     w.field_patch("totalChangedObjectsCalculated", req.total_changed_objects_calculated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOBS, to, move call, move about)? {
@@ -9479,7 +9479,7 @@ pub fn update_on_premises_synchronization(req: UpdateOnPremisesSynchronizationRe
     w.field_patch("configuration", req.configuration)
     w.field_opt("features", req.features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ON_PREMISES_SYNCHRONIZATION, to, move call, move about)? {
@@ -9686,7 +9686,7 @@ pub fn update_snapshots(req: UpdateSnapshotsRequest) -> UpdateSnapshotsResponse
     w.field_opt("createdDateTime", req.created_date_time)
     w.field_patch("totalChangedObjects", req.total_changed_objects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SNAPSHOTS, to, move call, move about)? {
@@ -9733,7 +9733,7 @@ pub fn update_subscriptions(req: UpdateSubscriptionsRequest) -> UpdateSubscripti
     w.field_patch("status", req.status)
     w.field_patch("totalLicenses", req.total_licenses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIPTIONS, to, move call, move about)? {

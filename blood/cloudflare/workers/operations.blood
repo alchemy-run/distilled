@@ -182,7 +182,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     w.field("strategy", req.strategy)
     w.field("versions", req.versions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT, to, move call, move about)? {
@@ -541,7 +541,7 @@ pub fn create_version(req: CreateVersionRequest) -> CreateVersionResponse
     w.field_opt("placement", req.placement)
     w.field_opt("usage_model", req.usage_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VERSION, to, move call, move about)? {
@@ -590,7 +590,7 @@ pub fn create_worker(req: CreateWorkerRequest) -> CreateWorkerResponse
     w.field("tags", req.tags)
     w.field("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKER, to, move call, move about)? {
@@ -1119,7 +1119,7 @@ pub fn edit_legacy_script_settings(req: EditLegacyScriptSettingsRequest) -> Edit
     w.field_patch("tags", req.tags)
     w.field_patch("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_LEGACY_SCRIPT_SETTINGS, to, move call, move about)? {
@@ -1165,7 +1165,7 @@ pub fn edit_service_environment_settings(req: EditServiceEnvironmentSettingsRequ
     w.field("success", req.success)
     w.field("result", req.result)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SERVICE_ENVIRONMENT_SETTINGS, to, move call, move about)? {
@@ -1223,7 +1223,7 @@ pub fn edit_version_latest(req: EditVersionLatestRequest) -> EditVersionLatestRe
     w.field_opt("placement", req.placement)
     w.field_opt("usage_model", req.usage_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_VERSION_LATEST, to, move call, move about)? {
@@ -1269,7 +1269,7 @@ pub fn edit_worker(req: EditWorkerRequest) -> EditWorkerResponse
     w.field("tags", req.tags)
     w.field("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_WORKER, to, move call, move about)? {
@@ -2975,7 +2975,7 @@ pub fn update_legacy_script_usage_model(req: UpdateLegacyScriptUsageModelRequest
     w.field_opt("usage_model", req.usage_model)
     w.field_patch("user_limits", req.user_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LEGACY_SCRIPT_USAGE_MODEL, to, move call, move about)? {
@@ -3111,7 +3111,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> Option<WorkersSecretOutput>
     w.field_opt("key_jwk", req.key_jwk)
     w.field_opt("usages", req.usages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SECRET, to, move call, move about)? {
@@ -3255,7 +3255,7 @@ pub fn update_worker(req: UpdateWorkerRequest) -> UpdateWorkerResponse
     w.field("tags", req.tags)
     w.field("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WORKER, to, move call, move about)? {

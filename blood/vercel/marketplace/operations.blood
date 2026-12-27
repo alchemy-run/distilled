@@ -50,7 +50,7 @@ pub fn create_event(req: CreateEventRequest) -> ()
     w.begin_object()
     w.field("event", req.event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn create_installations_by_integration_configuration_id_resources_by_resourc
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTALLATIONS_BY_INTEGRATION_CONFIGURATION_ID_RESOURCES_BY_RESOURCE_ID_EXPERIMENTATION_ITEMS, to, move call, move about)? {
@@ -781,7 +781,7 @@ pub fn submit_billing_data(req: SubmitBillingDataRequest) -> ()
     w.field("billing", req.billing)
     w.field("usage", req.usage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_BILLING_DATA, to, move call, move about)? {
@@ -844,7 +844,7 @@ pub fn submit_invoice(req: SubmitInvoiceRequest) -> SubmitInvoiceResponse
     w.field_opt("final", req.final)
     w.field_opt("test", req.r#test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_INVOICE, to, move call, move about)? {
@@ -892,7 +892,7 @@ pub fn submit_prepayment_balances(req: SubmitPrepaymentBalancesRequest) -> ()
     w.field_str("timestamp", req.timestamp)
     w.field("balances", req.balances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_PREPAYMENT_BALANCES, to, move call, move about)? {
@@ -939,7 +939,7 @@ pub fn update_installation(req: UpdateInstallationRequest) -> ()
     w.field_opt("billingPlan", req.billing_plan)
     w.field_opt("notification", req.notification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTALLATION, to, move call, move about)? {
@@ -994,7 +994,7 @@ pub fn update_installations_by_integration_configuration_id_resourcurce_id_exper
     w.field_opt("createdAt", req.created_at)
     w.field_opt("updatedAt", req.updated_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTALLATIONS_BY_INTEGRATION_CONFIGURATION_ID_RESOURCURCE_ID_EXPERIMENTATION_ITEMS_BY_ITEM_ID, to, move call, move about)? {

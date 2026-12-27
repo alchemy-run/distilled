@@ -47,7 +47,7 @@ pub fn delete_scaling_policy(req: DeleteScalingPolicyRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("ScalableDimension", req.scalable_dimension)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_SCALING_POLICY, to, move call, move about)? {
@@ -94,7 +94,7 @@ pub fn delete_scheduled_action(req: DeleteScheduledActionRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("ScalableDimension", req.scalable_dimension)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_SCHEDULED_ACTION, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn deregister_scalable_target(req: DeregisterScalableTargetRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("ScalableDimension", req.scalable_dimension)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DEREGISTER_SCALABLE_TARGET, to, move call, move about)? {
@@ -187,7 +187,7 @@ pub fn describe_scalable_targets(req: DescribeScalableTargetsRequest) -> Describ
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SCALABLE_TARGETS, to, move call, move about)? {
@@ -272,7 +272,7 @@ pub fn describe_scaling_activities(req: DescribeScalingActivitiesRequest) -> Des
     w.field_opt("NextToken", req.next_token)
     w.field_opt("IncludeNotScaledActivities", req.include_not_scaled_activities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SCALING_ACTIVITIES, to, move call, move about)? {
@@ -360,7 +360,7 @@ pub fn describe_scaling_policies(req: DescribeScalingPoliciesRequest) -> Describ
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SCALING_POLICIES, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn describe_scheduled_actions(req: DescribeScheduledActionsRequest) -> Descr
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SCHEDULED_ACTIONS, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn register_scalable_target(req: RegisterScalableTargetRequest) -> RegisterS
     w.field_opt("SuspendedState", req.suspended_state)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_SCALABLE_TARGET, to, move call, move about)? {

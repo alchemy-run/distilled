@@ -47,7 +47,7 @@ pub fn create_messaging_provider_import(req: CreateMessagingProviderImportReques
     w.field_opt("secret_request_id", req.secret_request_id)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGING_PROVIDER_IMPORT, to, move call, move about)? {
@@ -94,7 +94,7 @@ pub fn create_messaging_provider_imports_domain_setup_check(req: CreateMessaging
     w.field("api_key", req.api_key)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGING_PROVIDER_IMPORTS_DOMAIN_SETUP_CHECK, to, move call, move about)? {

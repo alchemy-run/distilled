@@ -94,7 +94,7 @@ pub fn create(req: CreateRequest) -> FileRequestsApiv2FileRequest
     w.field_str("title", req.title)
     w.field_patch("video_project_id", req.video_project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -496,7 +496,7 @@ pub fn update(req: UpdateRequest) -> FileRequestsApiv2FileRequest
     w.field_patch("open", req.open)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {

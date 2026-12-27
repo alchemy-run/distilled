@@ -55,7 +55,7 @@ pub fn create_projects_attestors(req: CreateProjectsAttestorsRequest) -> Attesto
     w.field_opt("etag", req.etag)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_ATTESTORS, to, move call, move about)? {
@@ -115,7 +115,7 @@ pub fn create_projects_platforms_policies(req: CreateProjectsPlatformsPoliciesRe
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_PLATFORMS_POLICIES, to, move call, move about)? {
@@ -680,7 +680,7 @@ pub fn replace_platform_policy_projects_platforms_policies(req: ReplacePlatformP
     w.field_opt("etag", req.etag)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_PLATFORM_POLICY_PROJECTS_PLATFORMS_POLICIES, to, move call, move about)? {
@@ -949,7 +949,7 @@ pub fn update_policy_projects(req: UpdatePolicyProjectsRequest) -> Policy
     w.field_opt("admissionWhitelistPatterns", req.admission_whitelist_patterns)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POLICY_PROJECTS, to, move call, move about)? {
@@ -1001,7 +1001,7 @@ pub fn update_projects_attestors(req: UpdateProjectsAttestorsRequest) -> Attesto
     w.field_opt("etag", req.etag)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_ATTESTORS, to, move call, move about)? {

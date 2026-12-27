@@ -39,7 +39,7 @@ pub fn create_experiment_assignment(req: CreateExperimentAssignmentRequest) -> A
     w.field_str("variant", req.variant)
     w.field_patch("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENT_ASSIGNMENT, to, move call, move about)? {

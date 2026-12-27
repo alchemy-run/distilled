@@ -37,7 +37,7 @@ pub fn add_apple_pay(req: AddApplePayRequest) -> str
     w.field("applePayPayment", req.apple_pay_payment)
     w.field_opt("merchantId", req.merchant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -80,7 +80,7 @@ pub fn add_debit_card(req: AddDebitCardRequest) -> str
     w.field_opt("address", req.address)
     w.field_opt("merchantId", req.merchant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -235,7 +235,7 @@ pub fn create_bank_account_v2(req: CreateBankAccountV2Request) -> AddWithdrawMet
     w.field_opt("firstName", req.first_name)
     w.field_opt("lastName", req.last_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -277,7 +277,7 @@ pub fn create_eft_account(req: CreateEftAccountRequest) -> str
     w.field_opt("lastName", req.last_name)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -454,7 +454,7 @@ pub fn create_kyc_attested(req: CreateKycAttestedRequest) -> WithdrawCreateKycAt
     w.field_opt("overallResult", req.overall_result)
     w.field_opt("kycEvidence", req.kyc_evidence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -573,7 +573,7 @@ pub fn create_local_bank_account(req: CreateLocalBankAccountRequest) -> PickILoc
     w.field_str("accountHolderName", req.account_holder_name)
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -1027,7 +1027,7 @@ pub fn get_evm_message(req: GetEvmMessageRequest) -> GetMessageResponse
     w.field_opt("authorizationType", req.authorization_type)
     w.field_opt("selfSent", req.self_sent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
@@ -1191,7 +1191,7 @@ pub fn get_transaction(req: GetTransactionRequest) -> GetWithdrawTransactionResp
     w.field_opt("userLocation", req.user_location)
     w.field_opt("ownerOverride", req.owner_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
@@ -1344,7 +1344,7 @@ pub fn send_evm_gasless_transaction(req: SendEvmGaslessTransactionRequest) -> Wi
     w.field_opt("userLocation", req.user_location)
     w.field_opt("address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))

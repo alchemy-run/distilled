@@ -610,7 +610,7 @@ pub fn update_feature_request(req: UpdateFeatureRequestRequest) -> FeatureReques
     w.field_opt("request_status", req.request_status)
     w.field_patch("request_priority", req.request_priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FEATURE_REQUEST, to, move call, move about)? {
@@ -653,7 +653,7 @@ pub fn update_feature_requests_partial(req: UpdateFeatureRequestsPartialRequest)
     w.field_opt("request_status", req.request_status)
     w.field_patch("request_priority", req.request_priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEATURE_REQUESTS_PARTIAL, to, move call, move about)? {

@@ -45,7 +45,7 @@ pub fn create_bot(req: CreateBotRequest) -> CreateBotResponse
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_BOT, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn create_bot_connection(req: CreateBotConnectionRequest) -> CreateBotConnec
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_BOT_CONNECTION, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CHANNEL, to, move call, move about)? {
@@ -179,7 +179,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -1166,7 +1166,7 @@ pub fn regenerate_direct_line_keys(req: RegenerateDirectLineKeysRequest) -> Rege
     w.field_str("siteName", req.site_name)
     w.field("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_DIRECT_LINE_KEYS, to, move call, move about)? {
@@ -1210,7 +1210,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOT, to, move call, move about)? {
@@ -1256,7 +1256,7 @@ pub fn update_bot_connection(req: UpdateBotConnectionRequest) -> UpdateBotConnec
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOT_CONNECTION, to, move call, move about)? {
@@ -1303,7 +1303,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHANNEL, to, move call, move about)? {

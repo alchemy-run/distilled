@@ -60,7 +60,7 @@ pub fn create_experiment_template(req: CreateExperimentTemplateRequest) -> Creat
     w.field_opt("experimentOptions", req.experiment_options)
     w.field_opt("experimentReportConfiguration", req.experiment_report_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EXPERIMENT_TEMPLATE, to, move call, move about)? {
@@ -1025,7 +1025,7 @@ pub fn start_experiment(req: StartExperimentRequest) -> StartExperimentResponse
     w.field_opt("experimentOptions", req.experiment_options)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_EXPERIMENT, to, move call, move about)? {
@@ -1179,7 +1179,7 @@ pub fn update_experiment_template(req: UpdateExperimentTemplateRequest) -> Updat
     w.field_opt("experimentOptions", req.experiment_options)
     w.field_opt("experimentReportConfiguration", req.experiment_report_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EXPERIMENT_TEMPLATE, to, move call, move about)? {
@@ -1226,7 +1226,7 @@ pub fn update_safety_lever_state(req: UpdateSafetyLeverStateRequest) -> UpdateSa
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SAFETY_LEVER_STATE, to, move call, move about)? {

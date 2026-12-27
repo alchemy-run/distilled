@@ -87,7 +87,7 @@ pub fn create_bucket_key(req: CreateBucketKeyRequest) -> CreateBucketKeyResponse
     w.field_opt("name", req.name)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUCKET_KEY, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponse
     w.field_patch("branchGitName", req.branch_git_name)
     w.field_opt("logicalId", req.logical_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -356,7 +356,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("logicalId", req.logical_id)
     w.field_opt("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -407,7 +407,7 @@ pub fn create_project_database(req: CreateProjectDatabaseRequest) -> CreateProje
     w.field_opt("fromDatabase", req.from_database)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_DATABASE, to, move call, move about)? {
@@ -504,7 +504,7 @@ pub fn create_project_variable_group(req: CreateProjectVariableGroupRequest) -> 
     w.field_str("name", req.name)
     w.field("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_VARIABLE_GROUP, to, move call, move about)? {
@@ -2594,7 +2594,7 @@ pub fn update_project_variable_group(req: UpdateProjectVariableGroupRequest) -> 
     w.field_opt("name", req.name)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_VARIABLE_GROUP, to, move call, move about)? {

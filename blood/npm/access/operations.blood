@@ -44,7 +44,7 @@ pub fn create_team_package_grant(req: CreateTeamPackageGrantRequest) -> ()
     w.field_opt("package", req.package)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_TEAM_PACKAGE_GRANT, to, move call, move about)? {
@@ -250,7 +250,7 @@ pub fn set_package_access(req: SetPackageAccessRequest) -> ()
     w.field_opt("publish_requires_tfa", req.publish_requires_tfa)
     w.field_opt("automation_token_overrides_tfa", req.automation_token_overrides_tfa)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PACKAGE_ACCESS, to, move call, move about)? {

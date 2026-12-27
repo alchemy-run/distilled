@@ -234,7 +234,7 @@ pub fn create_mount_session(req: CreateMountSessionRequest) -> CreateMountSessio
     w.field_opt("PreferredAvailabilityZoneId", req.preferred_availability_zone_id)
     w.field_opt("NetworkOrigin", req.network_origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MOUNT_SESSION, to, move call, move about)? {
@@ -331,7 +331,7 @@ pub fn create_mount_target(req: CreateMountTargetRequest) -> MountTargetDescript
     w.field_opt("IpAddressType", req.ip_address_type)
     w.field_opt("SecurityGroups", req.security_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MOUNT_TARGET, to, move call, move about)? {
@@ -1656,7 +1656,7 @@ pub fn put_account_preferences(req: PutAccountPreferencesRequest) -> PutAccountP
     w.begin_object()
     w.field("ResourceIdType", req.resource_id_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_PREFERENCES, to, move call, move about)? {
@@ -1705,7 +1705,7 @@ pub fn put_backup_policy(req: PutBackupPolicyRequest) -> BackupPolicyDescription
     w.begin_object()
     w.field("BackupPolicy", req.backup_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_BACKUP_POLICY, to, move call, move about)? {
@@ -1847,7 +1847,7 @@ pub fn put_lifecycle_configuration(req: PutLifecycleConfigurationRequest) -> Lif
     w.begin_object()
     w.field("LifecyclePolicies", req.lifecycle_policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_LIFECYCLE_CONFIGURATION, to, move call, move about)? {
@@ -2053,7 +2053,7 @@ pub fn update_file_system_protection(req: UpdateFileSystemProtectionRequest) -> 
     w.begin_object()
     w.field_opt("ReplicationOverwriteProtection", req.replication_overwrite_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FILE_SYSTEM_PROTECTION, to, move call, move about)? {

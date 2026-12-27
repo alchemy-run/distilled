@@ -53,7 +53,7 @@ pub fn create_activity(req: CreateActivityInput) -> CreateActivityOutput
     w.field_opt("tags", req.tags)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACTIVITY, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn create_state_machine(req: CreateStateMachineInput) -> CreateStateMachineO
     w.field_opt("versionDescription", req.version_description)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STATE_MACHINE, to, move call, move about)? {
@@ -509,7 +509,7 @@ pub fn describe_execution(req: DescribeExecutionInput) -> DescribeExecutionOutpu
     w.field_str("executionArn", req.execution_arn)
     w.field_opt("includedData", req.included_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EXECUTION, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn describe_state_machine(req: DescribeStateMachineInput) -> DescribeStateMa
     w.field_str("stateMachineArn", req.state_machine_arn)
     w.field_opt("includedData", req.included_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_STATE_MACHINE, to, move call, move about)? {
@@ -709,7 +709,7 @@ pub fn describe_state_machine_for_execution(req: DescribeStateMachineForExecutio
     w.field_str("executionArn", req.execution_arn)
     w.field_opt("includedData", req.included_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_STATE_MACHINE_FOR_EXECUTION, to, move call, move about)? {
@@ -1010,7 +1010,7 @@ pub fn list_executions(req: ListExecutionsInput) -> ListExecutionsOutput
     w.field_opt("mapRunArn", req.map_run_arn)
     w.field_opt("redriveFilter", req.redrive_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EXECUTIONS, to, move call, move about)? {
@@ -1807,7 +1807,7 @@ pub fn start_sync_execution(req: StartSyncExecutionInput) -> StartSyncExecutionO
     w.field_opt("traceHeader", req.trace_header)
     w.field_opt("includedData", req.included_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SYNC_EXECUTION, to, move call, move about)? {
@@ -2000,7 +2000,7 @@ pub fn test_state(req: TestStateInput) -> TestStateOutput
     w.field_opt("context", req.context)
     w.field_opt("stateConfiguration", req.state_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_STATE, to, move call, move about)? {
@@ -2175,7 +2175,7 @@ pub fn update_state_machine(req: UpdateStateMachineInput) -> UpdateStateMachineO
     w.field_opt("versionDescription", req.version_description)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STATE_MACHINE, to, move call, move about)? {
@@ -2303,7 +2303,7 @@ pub fn validate_state_machine_definition(req: ValidateStateMachineDefinitionInpu
     w.field_opt("severity", req.severity)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(VALIDATE_STATE_MACHINE_DEFINITION, to, move call, move about)? {

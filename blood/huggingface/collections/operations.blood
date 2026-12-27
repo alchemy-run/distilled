@@ -41,7 +41,7 @@ pub fn add_item(req: AddItemRequest) -> AddItemResponse
     w.field("item", req.item)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ITEM, to, move call, move about)? {
@@ -79,7 +79,7 @@ pub fn add_item_by_slug(req: AddItemBySlugRequest) -> AddItemBySlugResponse
     w.field("item", req.item)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ITEM_BY_SLUG, to, move call, move about)? {
@@ -190,7 +190,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CreateCollectionRespon
     w.field_opt("private", req.private)
     w.field_opt("resourceGroupId", req.resource_group_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COLLECTION, to, move call, move about)? {
@@ -615,7 +615,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> UpdateCollectionRespon
     w.field_opt("description", req.description)
     w.field_opt("gating", req.gating)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COLLECTION, to, move call, move about)? {
@@ -656,7 +656,7 @@ pub fn update_collection_by_slug(req: UpdateCollectionBySlugRequest) -> UpdateCo
     w.field_opt("description", req.description)
     w.field_opt("gating", req.gating)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COLLECTION_BY_SLUG, to, move call, move about)? {

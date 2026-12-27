@@ -49,7 +49,7 @@ pub fn create_storagemigration_v1_storage_version_migration(req: CreateStoragemi
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGEMIGRATION_V1_STORAGE_VERSION_MIGRATION, to, move call, move about)? {
@@ -343,7 +343,7 @@ pub fn patch_storagemigration_v1_storage_version_migration(req: PatchStoragemigr
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -402,7 +402,7 @@ pub fn patch_storagemigration_v1_storage_version_migration_status(req: PatchStor
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -520,7 +520,7 @@ pub fn replace_storagemigration_v1_storage_version_migration(req: ReplaceStorage
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_STORAGEMIGRATION_V1_STORAGE_VERSION_MIGRATION, to, move call, move about)? {
@@ -571,7 +571,7 @@ pub fn replace_storagemigration_v1_storage_version_migration_status(req: Replace
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_STORAGEMIGRATION_V1_STORAGE_VERSION_MIGRATION_STATUS, to, move call, move about)? {

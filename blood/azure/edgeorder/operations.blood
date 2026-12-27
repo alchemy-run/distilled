@@ -91,7 +91,7 @@ pub fn create_address(req: CreateAddressRequest) -> CreateAddressResponse
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ADDRESS, to, move call, move about)? {
@@ -881,7 +881,7 @@ pub fn list_products_and_configuration_configurations(req: ListProductsAndConfig
     w.field_opt("configurationFilter", req.configuration_filter)
     w.field_opt("customerSubscriptionDetails", req.customer_subscription_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-02-01")? }
@@ -959,7 +959,7 @@ pub fn list_products_and_configuration_product_families(req: ListProductsAndConf
     w.field("filterableProperties", req.filterable_properties)
     w.field_opt("customerSubscriptionDetails", req.customer_subscription_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-02-01")? }
@@ -1113,7 +1113,7 @@ pub fn order_items_return(req: OrderItemsReturnRequest) -> OrderItemsReturnRespo
     w.field_opt("serviceTag", req.service_tag)
     w.field_opt("shippingBoxRequired", req.shipping_box_required)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ORDER_ITEMS_RETURN, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn update_address(req: UpdateAddressRequest) -> UpdateAddressResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADDRESS, to, move call, move about)? {

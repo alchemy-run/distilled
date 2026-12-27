@@ -266,7 +266,7 @@ pub fn create_video_summary_task(req: CreateVideoSummaryTaskRequest) -> CreateVi
     w.field_opt("ExactTextSegSet", req.exact_text_seg_set)
     w.field_opt("ExactShotSegSet", req.exact_shot_seg_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

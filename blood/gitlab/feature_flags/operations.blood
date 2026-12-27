@@ -40,7 +40,7 @@ pub fn create_project_feature_flag(req: CreateProjectFeatureFlagRequest) -> APIE
     w.field_patch("version", req.version)
     w.field_patch("strategies", req.strategies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_FEATURE_FLAG, to, move call, move about)? {
@@ -435,7 +435,7 @@ pub fn put_project_feature_flag(req: PutProjectFeatureFlagRequest) -> APIEntitie
     w.field_patch("active", req.active)
     w.field_patch("strategies", req.strategies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_FEATURE_FLAG, to, move call, move about)? {
@@ -474,7 +474,7 @@ pub fn put_project_feature_flags_settings(req: PutProjectFeatureFlagsSettingsReq
     w.begin_object()
     w.field("minimum_role", req.minimum_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_FEATURE_FLAGS_SETTINGS, to, move call, move about)? {

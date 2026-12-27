@@ -40,7 +40,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     w.begin_object()
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROFILE, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     w.field_opt("spec", req.spec)
     w.field_opt("updateVersion", req.update_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PROFILE, to, move call, move about)? {

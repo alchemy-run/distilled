@@ -3928,7 +3928,7 @@ pub fn modify_alarm_policy(req: ModifyAlarmPolicyRequest) -> ModifyAlarmPolicyRe
     w.field_opt("QuickRule", req.quick_rule)
     w.field_opt("Rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

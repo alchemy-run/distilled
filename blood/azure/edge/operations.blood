@@ -339,7 +339,7 @@ pub fn config_template_versions_create_or_update(req: ConfigTemplateVersionsCrea
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIG_TEMPLATE_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -466,7 +466,7 @@ pub fn contexts_create_or_update(req: ContextsCreateOrUpdateRequest) -> Contexts
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTEXTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -516,7 +516,7 @@ pub fn create_config_template_version(req: CreateConfigTemplateVersionRequest) -
     w.field_opt("version", req.version)
     w.field("configTemplateVersion", req.config_template_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONFIG_TEMPLATE_VERSION, to, move call, move about)? {
@@ -566,7 +566,7 @@ pub fn create_schema_version(req: CreateSchemaVersionRequest) -> CreateSchemaVer
     w.field_opt("version", req.version)
     w.field("schemaVersion", req.schema_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEMA_VERSION, to, move call, move about)? {
@@ -1840,7 +1840,7 @@ pub fn diagnostics_create_or_update(req: DiagnosticsCreateOrUpdateRequest) -> Di
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DIAGNOSTICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1889,7 +1889,7 @@ pub fn disconnected_operations_create_or_update(req: DisconnectedOperationsCreat
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DISCONNECTED_OPERATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1989,7 +1989,7 @@ pub fn dynamic_configuration_versions_create_or_update(req: DynamicConfiguration
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DYNAMIC_CONFIGURATION_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3667,7 +3667,7 @@ pub fn instances_create_or_update(req: InstancesCreateOrUpdateRequest) -> Instan
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INSTANCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7611,7 +7611,7 @@ pub fn solutions_create_or_update(req: SolutionsCreateOrUpdateRequest) -> Soluti
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SOLUTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7660,7 +7660,7 @@ pub fn solution_templates_create_or_update(req: SolutionTemplatesCreateOrUpdateR
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SOLUTION_TEMPLATES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -8191,7 +8191,7 @@ pub fn update_config_template_version(req: UpdateConfigTemplateVersionRequest) -
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIG_TEMPLATE_VERSION, to, move call, move about)? {
@@ -8316,7 +8316,7 @@ pub fn update_context(req: UpdateContextRequest) -> UpdateContextResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTEXT, to, move call, move about)? {
@@ -8404,7 +8404,7 @@ pub fn update_disconnected_operation(req: UpdateDisconnectedOperationRequest) ->
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DISCONNECTED_OPERATION, to, move call, move about)? {
@@ -8488,7 +8488,7 @@ pub fn update_dynamic_configuration_version(req: UpdateDynamicConfigurationVersi
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DYNAMIC_CONFIGURATION_VERSION, to, move call, move about)? {
@@ -8676,7 +8676,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {
@@ -9045,7 +9045,7 @@ pub fn update_solution_template(req: UpdateSolutionTemplateRequest) -> UpdateSol
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SOLUTION_TEMPLATE, to, move call, move about)? {
@@ -9236,7 +9236,7 @@ pub fn update_target_external_validation_status(req: UpdateTargetExternalValidat
     w.field_str("externalValidationId", req.external_validation_id)
     w.field("validationStatus", req.validation_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TARGET_EXTERNAL_VALIDATION_STATUS, to, move call, move about)? {
@@ -9386,7 +9386,7 @@ pub fn workflows_create_or_update(req: WorkflowsCreateOrUpdateRequest) -> Workfl
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKFLOWS_CREATE_OR_UPDATE, to, move call, move about)? {

@@ -119,7 +119,7 @@ pub fn associate_mpa_team(req: AssociateMpaTeamInput) -> AssociateMpaTeamOutput
     w.field_str("MpaTeamArn", req.mpa_team_arn)
     w.field_opt("RequesterComment", req.requester_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_MPA_TEAM, to, move call, move about)? {
@@ -597,7 +597,7 @@ pub fn disassociate_mpa_team(req: DisassociateMpaTeamInput) -> DisassociateMpaTe
     w.field("Action", req.action)
     w.field_opt("RequesterComment", req.requester_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_MPA_TEAM, to, move call, move about)? {
@@ -939,7 +939,7 @@ pub fn get_certificate_signing_request(req: GetCertificateSigningRequestInput) -
     w.field("SigningAlgorithm", req.signing_algorithm)
     w.field("CertificateSubject", req.certificate_subject)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CERTIFICATE_SIGNING_REQUEST, to, move call, move about)? {
@@ -1101,7 +1101,7 @@ pub fn get_mpa_team_association(req: GetMpaTeamAssociationInput) -> GetMpaTeamAs
     w.begin_object()
     w.field("Action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MPA_TEAM_ASSOCIATION, to, move call, move about)? {
@@ -1165,7 +1165,7 @@ pub fn get_parameters_for_export(req: GetParametersForExportInput) -> GetParamet
     w.field("SigningKeyAlgorithm", req.signing_key_algorithm)
     w.field_opt("ReuseLastGeneratedToken", req.reuse_last_generated_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PARAMETERS_FOR_EXPORT, to, move call, move about)? {
@@ -1229,7 +1229,7 @@ pub fn get_parameters_for_import(req: GetParametersForImportInput) -> GetParamet
     w.field("WrappingKeyAlgorithm", req.wrapping_key_algorithm)
     w.field_opt("ReuseLastGeneratedToken", req.reuse_last_generated_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PARAMETERS_FOR_IMPORT, to, move call, move about)? {
@@ -1681,7 +1681,7 @@ pub fn list_keys(req: ListKeysInput) -> ListKeysOutput
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_KEYS, to, move call, move about)? {

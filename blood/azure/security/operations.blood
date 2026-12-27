@@ -72,7 +72,7 @@ pub fn create_defender_for_storage(req: CreateDefenderForStorageRequest) -> Crea
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DEFENDER_FOR_STORAGE, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn start_defender_for_storage_malware_scan(req: StartDefenderForStorageMalwa
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_DEFENDER_FOR_STORAGE_MALWARE_SCAN, to, move call, move about)? {

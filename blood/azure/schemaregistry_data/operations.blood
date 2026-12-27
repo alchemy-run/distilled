@@ -120,12 +120,13 @@ priv const GET_SCHEMA_PROPERTIES_BY_CONTENT: Vec<distilled.Spec> = [.{
 
 priv fn get_schema_properties_by_content_read(got: distilled.Got) -> GetSchemaPropertiesByContentResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = GetSchemaPropertiesByContentResponse {}
-    value.location = got.response.header("Location")
-    value.schema_id = got.response.header("Schema-Id")
-    value.schema_id_location = got.response.header("Schema-Id-Location")
-    value.schema_group_name = got.response.header("Schema-Group-Name")
-    value.schema_name = got.response.header("Schema-Name")
-    value.schema_version = distilled.header_int(got.response.header("Schema-Version"))
+    let lengths = distilled.header_lengths(got.response)
+    value.location = distilled.header_in(got.response, lengths, "Location")
+    value.schema_id = distilled.header_in(got.response, lengths, "Schema-Id")
+    value.schema_id_location = distilled.header_in(got.response, lengths, "Schema-Id-Location")
+    value.schema_group_name = distilled.header_in(got.response, lengths, "Schema-Group-Name")
+    value.schema_name = distilled.header_in(got.response, lengths, "Schema-Name")
+    value.schema_version = distilled.header_int(distilled.header_in(got.response, lengths, "Schema-Version"))
     value
 }
 
@@ -330,12 +331,13 @@ priv const REGISTER_SCHEMA: Vec<distilled.Spec> = [.{
 
 priv fn register_schema_read(got: distilled.Got) -> RegisterSchemaResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = RegisterSchemaResponse {}
-    value.location = got.response.header("Location")
-    value.schema_id = got.response.header("Schema-Id")
-    value.schema_id_location = got.response.header("Schema-Id-Location")
-    value.schema_group_name = got.response.header("Schema-Group-Name")
-    value.schema_name = got.response.header("Schema-Name")
-    value.schema_version = distilled.header_int(got.response.header("Schema-Version"))
+    let lengths = distilled.header_lengths(got.response)
+    value.location = distilled.header_in(got.response, lengths, "Location")
+    value.schema_id = distilled.header_in(got.response, lengths, "Schema-Id")
+    value.schema_id_location = distilled.header_in(got.response, lengths, "Schema-Id-Location")
+    value.schema_group_name = distilled.header_in(got.response, lengths, "Schema-Group-Name")
+    value.schema_name = distilled.header_in(got.response, lengths, "Schema-Name")
+    value.schema_version = distilled.header_int(distilled.header_in(got.response, lengths, "Schema-Version"))
     value
 }
 

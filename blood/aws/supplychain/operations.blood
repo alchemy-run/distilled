@@ -124,7 +124,7 @@ pub fn create_data_integration_flow(req: CreateDataIntegrationFlowRequest) -> Cr
     w.field("target", req.target)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_INTEGRATION_FLOW, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn create_data_lake_dataset(req: CreateDataLakeDatasetRequest) -> CreateData
     w.field_opt("partitionSpec", req.partition_spec)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_LAKE_DATASET, to, move call, move about)? {
@@ -1633,7 +1633,7 @@ pub fn send_data_integration_event(req: SendDataIntegrationEventRequest) -> Send
     w.field_str("clientToken", token)
     w.field_opt("datasetTarget", req.dataset_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_DATA_INTEGRATION_EVENT, to, move call, move about)? {
@@ -1816,7 +1816,7 @@ pub fn update_data_integration_flow(req: UpdateDataIntegrationFlowRequest) -> Up
     w.field_opt("transformation", req.transformation)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_INTEGRATION_FLOW, to, move call, move about)? {

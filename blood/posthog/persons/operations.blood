@@ -46,7 +46,7 @@ pub fn create_persons_batch_by_distinct_ids(req: CreatePersonsBatchByDistinctIds
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PERSONS_BATCH_BY_DISTINCT_IDS, to, move call, move about)? {
@@ -96,7 +96,7 @@ pub fn create_persons_batch_by_uuid(req: CreatePersonsBatchByUuidRequest) -> ()
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PERSONS_BATCH_BY_UUID, to, move call, move about)? {
@@ -923,7 +923,7 @@ pub fn update_person(req: UpdatePersonRequest) -> PersonRecord
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PERSON, to, move call, move about)? {
@@ -975,7 +975,7 @@ pub fn update_persons_partial(req: UpdatePersonsPartialRequest) -> PersonRecord
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PERSONS_PARTIAL, to, move call, move about)? {

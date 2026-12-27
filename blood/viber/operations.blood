@@ -52,7 +52,7 @@ pub fn broadcast_message(req: BroadcastMessageRequest) -> BroadcastMessageRespon
     w.field_opt("keyboard", req.keyboard)
     w.field_opt("alt_text", req.alt_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BROADCAST_MESSAGE, to, move call, move about)? {
@@ -177,7 +177,7 @@ pub fn post(req: PostRequest) -> PostResponse
     w.field_opt("location", req.location)
     w.field_opt("sticker_id", req.sticker_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST, to, move call, move about)? {
@@ -230,7 +230,7 @@ pub fn send_message(req: SendMessageRequest) -> SendMessageResponse
     w.field_opt("keyboard", req.keyboard)
     w.field_opt("alt_text", req.alt_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_MESSAGE, to, move call, move about)? {

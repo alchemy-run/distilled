@@ -140,7 +140,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> AuthAccessPolicy
     w.field("realms", req.realms)
     w.field("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_POLICY, to, move call, move about)? {
@@ -210,7 +210,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> FormattedApiInstance
     w.field_opt("version", req.version)
     w.field_opt("waitForReadiness", req.wait_for_readiness)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -2271,7 +2271,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> AuthAccessPolicy
     w.field_opt("scopes", req.scopes)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_POLICY, to, move call, move about)? {
@@ -2330,7 +2330,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> FormattedApiInstance
     w.field_opt("version", req.version)
     w.field_opt("waitForReadiness", req.wait_for_readiness)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {

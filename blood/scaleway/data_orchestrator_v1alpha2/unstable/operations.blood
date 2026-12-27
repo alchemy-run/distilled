@@ -45,7 +45,7 @@ pub fn create_workflow_definition(req: CreateWorkflowDefinitionRequest) -> Workf
     w.field_opt("cron_schedule", req.cron_schedule)
     w.field("workflow_version", req.workflow_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKFLOW_DEFINITION, to, move call, move about)? {
@@ -567,7 +567,7 @@ pub fn update_workflow_definition(req: UpdateWorkflowDefinitionRequest) -> Workf
     w.field_patch("workflow_timeout", req.workflow_timeout)
     w.field_opt("cron_schedule", req.cron_schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW_DEFINITION, to, move call, move about)? {

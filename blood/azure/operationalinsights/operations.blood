@@ -53,7 +53,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     w.field_opt("identity", req.identity)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -94,7 +94,7 @@ pub fn data_exports_create_or_update(req: DataExportsCreateOrUpdateRequest) -> D
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATA_EXPORTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn data_sources_create_or_update(req: DataSourcesCreateOrUpdateRequest) -> D
     w.field("kind", req.kind)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATA_SOURCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1311,7 +1311,7 @@ pub fn linked_services_create_or_update(req: LinkedServicesCreateOrUpdateRequest
     w.field("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LINKED_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1354,7 +1354,7 @@ pub fn linked_storage_accounts_create_or_update(req: LinkedStorageAccountsCreate
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LINKED_STORAGE_ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2999,7 +2999,7 @@ pub fn put_query(req: PutQueryRequest) -> PutQueryResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_QUERY, to, move call, move about)? {
@@ -3420,7 +3420,7 @@ pub fn storage_insight_configs_create_or_update(req: StorageInsightConfigsCreate
     w.field_opt("eTag", req.e_tag)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STORAGE_INSIGHT_CONFIGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3471,7 +3471,7 @@ pub fn summary_logs_create_or_update(req: SummaryLogsCreateOrUpdateRequest) -> S
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SUMMARY_LOGS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3556,7 +3556,7 @@ pub fn tables_create_or_update(req: TablesCreateOrUpdateRequest) -> TablesCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TABLES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3607,7 +3607,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -3648,7 +3648,7 @@ pub fn update_query(req: UpdateQueryRequest) -> UpdateQueryResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_QUERY, to, move call, move about)? {
@@ -3736,7 +3736,7 @@ pub fn update_table(req: UpdateTableRequest) -> UpdateTableResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TABLE, to, move call, move about)? {
@@ -3777,7 +3777,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE, to, move call, move about)? {
@@ -3863,7 +3863,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     w.field_opt("identity", req.identity)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACES_CREATE_OR_UPDATE, to, move call, move about)? {

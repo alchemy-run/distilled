@@ -824,7 +824,7 @@ pub fn get_billing_group_cost_report(req: GetBillingGroupCostReportInput) -> Get
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_BILLING_GROUP_COST_REPORT, to, move call, move about)? {
@@ -1132,7 +1132,7 @@ pub fn list_billing_groups(req: ListBillingGroupsInput) -> ListBillingGroupsOutp
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BILLING_GROUPS, to, move call, move about)? {
@@ -1722,7 +1722,7 @@ pub fn list_resources_associated_to_custom_line_item(req: ListResourcesAssociate
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCES_ASSOCIATED_TO_CUSTOM_LINE_ITEM, to, move call, move about)? {
@@ -1958,7 +1958,7 @@ pub fn update_billing_group(req: UpdateBillingGroupInput) -> UpdateBillingGroupO
     w.field_opt("Description", req.description)
     w.field_opt("AccountGrouping", req.account_grouping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BILLING_GROUP, to, move call, move about)? {

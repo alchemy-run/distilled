@@ -211,7 +211,7 @@ pub fn create_projects_locations_ekm_connections(req: CreateProjectsLocationsEkm
     w.field_opt("cryptoSpacePath", req.crypto_space_path)
     w.field_opt("keyManagementMode", req.key_management_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_EKM_CONNECTIONS, to, move call, move about)? {
@@ -405,7 +405,7 @@ pub fn create_projects_locations_key_rings_crypto_keys(req: CreateProjectsLocati
     w.field_opt("purpose", req.purpose)
     w.field_opt("nextRotationTime", req.next_rotation_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS, to, move call, move about)? {
@@ -482,7 +482,7 @@ pub fn create_projects_locations_key_rings_crypto_keys_crypto_key_versions(req: 
     w.field_opt("createTime", req.create_time)
     w.field_opt("trustedWrappingEnabled", req.trusted_wrapping_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_projects_locations_key_rings_import_jobs(req: CreateProjectsLocati
     w.field_opt("name", req.name)
     w.field_opt("publicKeyFormat", req.public_key_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_KEY_RINGS_IMPORT_JOBS, to, move call, move about)? {
@@ -612,7 +612,7 @@ pub fn create_projects_locations_single_tenant_hsm_instances(req: CreateProjects
     w.field_opt("unrefreshedDurationUntilDisable", req.unrefreshed_duration_until_disable)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SINGLE_TENANT_HSM_INSTANCES, to, move call, move about)? {
@@ -682,7 +682,7 @@ pub fn create_projects_locations_single_tenant_hsm_instances_proposals(req: Crea
     w.field_opt("ttl", req.ttl)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SINGLE_TENANT_HSM_INSTANCES_PROPOSALS, to, move call, move about)? {
@@ -1224,7 +1224,7 @@ pub fn generate_random_bytes_projects_locations(req: GenerateRandomBytesProjects
     w.field_opt("protectionLevel", req.protection_level)
     w.field_opt("lengthBytes", req.length_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_RANDOM_BYTES_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -2425,7 +2425,7 @@ pub fn import_projects_locations_key_rings_crypto_keys_crypto_key_versions(req: 
     w.field_opt("algorithm", req.algorithm)
     w.field_opt("cryptoKeyVersion", req.crypto_key_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS, to, move call, move about)? {
@@ -2486,7 +2486,7 @@ pub fn import_trusted_key_wrapped_crypto_key_version_projects_locatey_rings_cryp
     w.field_opt("wrappedKey", req.wrapped_key)
     w.field_opt("algorithm", req.algorithm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_TRUSTED_KEY_WRAPPED_CRYPTO_KEY_VERSION_PROJECTS_LOCATEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS, to, move call, move about)? {
@@ -3345,7 +3345,7 @@ pub fn patch_projects_locations_ekm_connections(req: PatchProjectsLocationsEkmCo
     w.field_opt("cryptoSpacePath", req.crypto_space_path)
     w.field_opt("keyManagementMode", req.key_management_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_EKM_CONNECTIONS, to, move call, move about)? {
@@ -3414,7 +3414,7 @@ pub fn patch_projects_locations_key_rings_crypto_keys(req: PatchProjectsLocation
     w.field_opt("purpose", req.purpose)
     w.field_opt("nextRotationTime", req.next_rotation_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS, to, move call, move about)? {
@@ -3489,7 +3489,7 @@ pub fn patch_projects_locations_key_rings_crypto_keys_crypto_key_versions(req: P
     w.field_opt("createTime", req.create_time)
     w.field_opt("trustedWrappingEnabled", req.trusted_wrapping_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS, to, move call, move about)? {
@@ -3709,7 +3709,7 @@ pub fn set_iam_policy_projects_locations_ekm_config(req: SetIamPolicyProjectsLoc
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_EKM_CONFIG, to, move call, move about)? {
@@ -3766,7 +3766,7 @@ pub fn set_iam_policy_projects_locations_ekm_connections(req: SetIamPolicyProjec
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_EKM_CONNECTIONS, to, move call, move about)? {
@@ -3823,7 +3823,7 @@ pub fn set_iam_policy_projects_locations_key_rings(req: SetIamPolicyProjectsLoca
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_KEY_RINGS, to, move call, move about)? {
@@ -3880,7 +3880,7 @@ pub fn set_iam_policy_projects_locations_key_rings_crypto_keys(req: SetIamPolicy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS, to, move call, move about)? {
@@ -3937,7 +3937,7 @@ pub fn set_iam_policy_projects_locations_key_rings_import_jobs(req: SetIamPolicy
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_KEY_RINGS_IMPORT_JOBS, to, move call, move about)? {
@@ -4271,7 +4271,7 @@ pub fn update_autokey_config_folders(req: UpdateAutokeyConfigFoldersRequest) -> 
     w.field_opt("etag", req.etag)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTOKEY_CONFIG_FOLDERS, to, move call, move about)? {
@@ -4330,7 +4330,7 @@ pub fn update_autokey_config_projects(req: UpdateAutokeyConfigProjectsRequest) -
     w.field_opt("etag", req.etag)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTOKEY_CONFIG_PROJECTS, to, move call, move about)? {
@@ -4439,7 +4439,7 @@ pub fn update_kaj_policy_config_folders(req: UpdateKajPolicyConfigFoldersRequest
     w.field_opt("defaultKeyAccessJustificationPolicy", req.default_key_access_justification_policy)
     w.field_opt("defaultPolicyAvailable", req.default_policy_available)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KAJ_POLICY_CONFIG_FOLDERS, to, move call, move about)? {
@@ -4494,7 +4494,7 @@ pub fn update_kaj_policy_config_organizations(req: UpdateKajPolicyConfigOrganiza
     w.field_opt("defaultKeyAccessJustificationPolicy", req.default_key_access_justification_policy)
     w.field_opt("defaultPolicyAvailable", req.default_policy_available)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KAJ_POLICY_CONFIG_ORGANIZATIONS, to, move call, move about)? {
@@ -4549,7 +4549,7 @@ pub fn update_kaj_policy_config_projects(req: UpdateKajPolicyConfigProjectsReque
     w.field_opt("defaultKeyAccessJustificationPolicy", req.default_key_access_justification_policy)
     w.field_opt("defaultPolicyAvailable", req.default_policy_available)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KAJ_POLICY_CONFIG_PROJECTS, to, move call, move about)? {

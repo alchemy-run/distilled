@@ -99,7 +99,7 @@ pub fn put_admin_batched_background_operation_restart(req: PutAdminBatchedBackgr
     w.begin_object()
     w.field_patch("database", req.database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_BATCHED_BACKGROUND_OPERATION_RESTART, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn put_admin_batched_background_operation_stop(req: PutAdminBatchedBackgroun
     w.begin_object()
     w.field_patch("database", req.database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_BATCHED_BACKGROUND_OPERATION_STOP, to, move call, move about)? {

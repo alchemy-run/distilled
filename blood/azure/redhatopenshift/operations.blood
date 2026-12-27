@@ -219,7 +219,7 @@ pub fn external_auths_create_or_update(req: ExternalAuthsCreateOrUpdateRequest) 
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EXTERNAL_AUTHS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -541,7 +541,7 @@ pub fn hcp_open_shift_clusters_create_or_update(req: HcpOpenShiftClustersCreateO
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(HCP_OPEN_SHIFT_CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1448,7 +1448,7 @@ pub fn node_pools_create_or_update(req: NodePoolsCreateOrUpdateRequest) -> NodeP
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NODE_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1499,7 +1499,7 @@ pub fn open_shift_clusters_create_or_update(req: OpenShiftClustersCreateOrUpdate
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(OPEN_SHIFT_CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1590,7 +1590,7 @@ pub fn update_external_auth(req: UpdateExternalAuthRequest) -> UpdateExternalAut
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_AUTH, to, move call, move about)? {
@@ -1740,7 +1740,7 @@ pub fn update_open_shift_cluster(req: UpdateOpenShiftClusterRequest) -> UpdateOp
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_SHIFT_CLUSTER, to, move call, move about)? {

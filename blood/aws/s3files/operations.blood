@@ -169,7 +169,7 @@ pub fn create_mount_session(req: CreateMountSessionRequest) -> CreateMountSessio
     w.field_opt("preferredAvailabilityZoneId", req.preferred_availability_zone_id)
     w.field_opt("networkOrigin", req.network_origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MOUNT_SESSION, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn create_mount_target(req: CreateMountTargetRequest) -> CreateMountTargetRe
     w.field_opt("ipAddressType", req.ip_address_type)
     w.field_opt("securityGroups", req.security_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_MOUNT_TARGET, to, move call, move about)? {
@@ -1079,7 +1079,7 @@ pub fn put_synchronization_configuration(req: PutSynchronizationConfigurationReq
     w.field("importDataRules", req.import_data_rules)
     w.field("expirationDataRules", req.expiration_data_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_SYNCHRONIZATION_CONFIGURATION, to, move call, move about)? {

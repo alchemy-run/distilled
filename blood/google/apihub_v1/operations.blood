@@ -162,7 +162,7 @@ pub fn configure_and_deploy_server_projects_locations_servers(req: ConfigureAndD
     w.begin_object()
     w.field_opt("mcpServerConfig", req.mcp_server_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONFIGURE_AND_DEPLOY_SERVER_PROJECTS_LOCATIONS_SERVERS, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn create_projects_locations_api_hub_instances(req: CreateProjectsLocationsA
     w.field_opt("description", req.description)
     w.field_opt("stateMessage", req.state_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_API_HUB_INSTANCES, to, move call, move about)? {
@@ -649,7 +649,7 @@ pub fn create_projects_locations_curations(req: CreateProjectsLocationsCurations
     w.field_opt("lastExecutionState", req.last_execution_state)
     w.field_opt("lastExecutionErrorMessage", req.last_execution_error_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CURATIONS, to, move call, move about)? {
@@ -4757,7 +4757,7 @@ pub fn manage_source_data_projects_locations_plugins_instances(req: ManageSource
     w.field_opt("action", req.action)
     w.field_opt("dataType", req.data_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MANAGE_SOURCE_DATA_PROJECTS_LOCATIONS_PLUGINS_INSTANCES, to, move call, move about)? {
@@ -4820,7 +4820,7 @@ pub fn patch_projects_locations_api_hub_instances(req: PatchProjectsLocationsApi
     w.field_opt("description", req.description)
     w.field_opt("stateMessage", req.state_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_API_HUB_INSTANCES, to, move call, move about)? {
@@ -5250,7 +5250,7 @@ pub fn patch_projects_locations_curations(req: PatchProjectsLocationsCurationsRe
     w.field_opt("lastExecutionState", req.last_execution_state)
     w.field_opt("lastExecutionErrorMessage", req.last_execution_error_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CURATIONS, to, move call, move about)? {
@@ -5632,7 +5632,7 @@ pub fn update_style_guide_projects_locations_plugins(req: UpdateStyleGuideProjec
     w.field_opt("contents", req.contents)
     w.field_opt("linter", req.linter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STYLE_GUIDE_PROJECTS_LOCATIONS_PLUGINS, to, move call, move about)? {

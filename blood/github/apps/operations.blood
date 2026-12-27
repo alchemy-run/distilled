@@ -169,7 +169,7 @@ pub fn create_installation_access_token(req: CreateInstallationAccessTokenReques
     w.field_opt("repository_ids", req.repository_ids)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTALLATION_ACCESS_TOKEN, to, move call, move about)? {
@@ -1739,7 +1739,7 @@ pub fn scope_token(req: ScopeTokenRequest) -> Authorization
     w.field_opt("repository_ids", req.repository_ids)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCOPE_TOKEN, to, move call, move about)? {
@@ -1852,7 +1852,7 @@ pub fn update_webhook_config_for_app(req: UpdateWebhookConfigForAppRequest) -> W
     w.field_opt("secret", req.secret)
     w.field_opt("insecure_ssl", req.insecure_ssl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK_CONFIG_FOR_APP, to, move call, move about)? {

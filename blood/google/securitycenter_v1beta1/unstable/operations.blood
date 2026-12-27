@@ -957,7 +957,7 @@ pub fn set_iam_policy_organizations_sources(req: SetIamPolicyOrganizationsSource
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS_SOURCES, to, move call, move about)? {
@@ -1008,7 +1008,7 @@ pub fn set_state_organizations_sources_findings(req: SetStateOrganizationsSource
     w.field_opt("startTime", req.start_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_STATE_ORGANIZATIONS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -1110,7 +1110,7 @@ pub fn update_organization_settings_organizations(req: UpdateOrganizationSetting
     w.field_opt("enableAssetDiscovery", req.enable_asset_discovery)
     w.field_opt("assetDiscoveryConfig", req.asset_discovery_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_SETTINGS_ORGANIZATIONS, to, move call, move about)? {

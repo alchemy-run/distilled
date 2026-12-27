@@ -177,7 +177,7 @@ pub fn create_pack_xdsl_domain_service(req: CreatePackXdslDomainServiceRequest) 
     w.field_str("domain", req.domain)
     w.field_str("tld", req.tld)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PACK_XDSL_DOMAIN_SERVICE, to, move call, move about)? {
@@ -1763,7 +1763,7 @@ pub fn migrate_pack_xdsl_migration(req: MigratePackXdslMigrationRequest) -> Pack
     w.field_opt("subServicesToDelete", req.sub_services_to_delete)
     w.field_opt("subServicesToKeep", req.sub_services_to_keep)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATE_PACK_XDSL_MIGRATION, to, move call, move about)? {
@@ -1822,7 +1822,7 @@ pub fn move_pack_xdsl_address_move_offer(req: MovePackXdslAddressMoveOfferReques
     w.field_opt("subServicesToDelete", req.sub_services_to_delete)
     w.field_opt("subServicesToKeep", req.sub_services_to_keep)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_PACK_XDSL_ADDRESS_MOVE_OFFER, to, move call, move about)? {

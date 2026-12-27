@@ -52,7 +52,7 @@ pub fn create_admissionregistration_v1alpha1_mutating_admission_policy(req: Crea
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1ALPHA1_MUTATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -107,7 +107,7 @@ pub fn create_admissionregistration_v1alpha1_mutating_admission_policy_binding(r
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1ALPHA1_MUTATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn create_admissionregistration_v1beta1_mutating_admission_policy(req: Creat
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1BETA1_MUTATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn create_admissionregistration_v1beta1_mutating_admission_policy_binding(re
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMISSIONREGISTRATION_V1BETA1_MUTATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -1136,7 +1136,7 @@ pub fn patch_admissionregistration_v1alpha1_mutating_admission_policy(req: Patch
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1203,7 +1203,7 @@ pub fn patch_admissionregistration_v1alpha1_mutating_admission_policy_binding(re
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1270,7 +1270,7 @@ pub fn patch_admissionregistration_v1beta1_mutating_admission_policy(req: PatchA
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1337,7 +1337,7 @@ pub fn patch_admissionregistration_v1beta1_mutating_admission_policy_binding(req
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1549,7 +1549,7 @@ pub fn replace_admissionregistration_v1alpha1_mutating_admission_policy(req: Rep
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1ALPHA1_MUTATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -1608,7 +1608,7 @@ pub fn replace_admissionregistration_v1alpha1_mutating_admission_policy_binding(
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1ALPHA1_MUTATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {
@@ -1667,7 +1667,7 @@ pub fn replace_admissionregistration_v1beta1_mutating_admission_policy(req: Repl
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1BETA1_MUTATING_ADMISSION_POLICY, to, move call, move about)? {
@@ -1726,7 +1726,7 @@ pub fn replace_admissionregistration_v1beta1_mutating_admission_policy_binding(r
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_ADMISSIONREGISTRATION_V1BETA1_MUTATING_ADMISSION_POLICY_BINDING, to, move call, move about)? {

@@ -49,7 +49,7 @@ pub fn approve_rolling_release_stage(req: ApproveRollingReleaseStageRequest) -> 
     w.field("nextStageIndex", req.next_stage_index)
     w.field_str("canaryDeploymentId", req.canary_deployment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_ROLLING_RELEASE_STAGE, to, move call, move about)? {

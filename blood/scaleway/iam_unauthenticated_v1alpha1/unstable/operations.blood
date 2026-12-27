@@ -127,7 +127,7 @@ pub fn create_o_auth2_login(req: CreateOAuth2LoginRequest) -> Login
     w.field_opt("code", req.code)
     w.field_opt("remote_redirect_uri", req.remote_redirect_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_O_AUTH2_LOGIN, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn login_initiate_o_auth2(req: LoginInitiateOAuth2Request) -> InitiateOAuth2
     w.field_opt("local_redirect_uri", req.local_redirect_uri)
     w.field_opt("remote_redirect_uri", req.remote_redirect_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOGIN_INITIATE_O_AUTH2, to, move call, move about)? {

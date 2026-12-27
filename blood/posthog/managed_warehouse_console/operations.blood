@@ -92,7 +92,7 @@ pub fn create_managed_warehouse_console_login(req: CreateManagedWarehouseConsole
     w.field("team_id", req.team_id)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_WAREHOUSE_CONSOLE_LOGIN, to, move call, move about)? {

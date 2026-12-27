@@ -42,7 +42,7 @@ pub fn app_count_logs(req: AppCountLogsRequest) -> AppCountLogsResponse
     w.field_opt("source", req.source)
     w.field_opt("parametrizedFunctionId", req.parametrized_function_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, AppCountLogsResponse>(APP_COUNT_LOGS, to, target, data, 4, 5, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,7 +116,7 @@ pub fn app_fetch_logs(req: AppFetchLogsRequest) -> AppFetchLogsResponse
     w.field_opt("searchText", req.search_text)
     w.field_opt("parametrizedFunctionId", req.parametrized_function_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, AppFetchLogsResponse>(APP_FETCH_LOGS, to, target, data, 14, 15, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,7 +288,7 @@ pub fn app_get_logs(req: AppGetLogsRequest, f: (move TaskLogsBatch) -> ())
     w.field_opt("sandboxId", req.sandbox_id)
     w.field_opt("searchText", req.search_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_stream<modal.Schema, TaskLogsBatch>(APP_GET_LOGS, to, target, data, 28, 674, modal.options(), move about, { move item => f(move item) })? {
         .Done(_) => ()
         .Failed { failure, found } => match found.id {
@@ -357,7 +357,7 @@ pub fn app_get_or_create(req: AppGetOrCreateRequest) -> AppGetOrCreateResponse
     w.field_opt("environmentName", req.environment_name)
     w.field_opt("objectCreationType", req.object_creation_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, AppGetOrCreateResponse>(APP_GET_OR_CREATE, to, target, data, 32, 33, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,7 +542,7 @@ pub fn app_set_objects(req: AppSetObjectsRequest) -> ()
     w.field_opt("unindexedObjectIds", req.unindexed_object_ids)
     w.field_opt("newAppState", req.new_app_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(APP_SET_OBJECTS, to, target, data, 60, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -608,7 +608,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     w.field_opt("appState", req.app_state)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, CreateAppResponse>(CREATE_APP, to, target, data, 7, 8, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,7 +641,7 @@ pub fn deploy_app(req: DeployAppRequest) -> DeployAppResponse
     w.field_opt("visibility", req.visibility)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, DeployAppResponse>(DEPLOY_APP, to, target, data, 9, 10, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -673,7 +673,7 @@ pub fn disconnect_app_client(req: DisconnectAppClientRequest) -> ()
     w.field_opt("reason", req.reason)
     w.field_opt("exception", req.exception)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(DISCONNECT_APP_CLIENT, to, target, data, 2, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => match found.id {
@@ -809,7 +809,7 @@ pub fn publish_app(req: PublishAppRequest) -> PublishAppResponse
     w.field_opt("staged", req.staged)
     w.field_opt("deploymentType", req.deployment_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, PublishAppResponse>(PUBLISH_APP, to, target, data, 49, 50, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,7 +842,7 @@ pub fn stop_app(req: StopAppRequest) -> ()
     w.field_opt("appId", req.app_id)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(STOP_APP, to, target, data, 62, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => match found.id {

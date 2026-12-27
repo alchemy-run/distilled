@@ -34,7 +34,7 @@ pub fn create_stream(req: CreateStreamRequest) -> StreamInfo
     w.field_patch("config", req.config)
     w.field_str("stream", req.stream)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("s2-request-token", distilled.idempotency_key(req.s2_request_token)?))
@@ -233,7 +233,7 @@ pub fn reconfigure_stream(req: ReconfigureStreamRequest) -> StreamConfig
     w.field_patch("storage_class", req.storage_class)
     w.field_patch("timestamping", req.timestamping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(RECONFIGURE_STREAM, to, move call, move about)? {

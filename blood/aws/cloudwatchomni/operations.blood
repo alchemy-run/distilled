@@ -152,7 +152,7 @@ pub fn create_access_grant(req: CreateAccessGrantInput) -> CreateAccessGrantOutp
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_ACCESS_GRANT, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn create_alert(req: CreateAlertInput) -> CreateAlertOutput
     w.field_opt("notificationRules", req.notification_rules)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_ALERT, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn create_domain(req: CreateDomainInput) -> CreateDomainOutput
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_DOMAIN, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn create_domain_access_grant_for_organization(req: CreateDomainAccessGrantF
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_DOMAIN_ACCESS_GRANT_FOR_ORGANIZATION, to, move call, move about)? {
@@ -418,7 +418,7 @@ pub fn create_domain_for_organization(req: CreateDomainForOrganizationInput) -> 
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_DOMAIN_FOR_ORGANIZATION, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn create_experiment(req: CreateExperimentInput) -> CreateExperimentOutput
     w.field("experimentConfig", req.experiment_config)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_EXPERIMENT, to, move call, move about)? {
@@ -527,7 +527,7 @@ pub fn create_integration(req: CreateIntegrationInput) -> CreateIntegrationOutpu
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -690,7 +690,7 @@ pub fn create_omni_slo(req: CreateOmniSloInput) -> CreateOmniSloOutput
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_OMNI_SLO, to, move call, move about)? {
@@ -798,7 +798,7 @@ pub fn create_provisioning_roles_for_organization(req: CreateProvisioningRolesFo
     w.field_opt("agentCoreEvaluationRoleConfiguration", req.agent_core_evaluation_role_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_PROVISIONING_ROLES_FOR_ORGANIZATION, to, move call, move about)? {
@@ -854,7 +854,7 @@ pub fn create_space(req: CreateSpaceInput) -> CreateSpaceOutput
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_SPACE, to, move call, move about)? {
@@ -1723,7 +1723,7 @@ pub fn get_context_graph(req: GetContextGraphInput) -> GetContextGraphOutput
     w.field_opt("includeMetadata", req.include_metadata)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["startTime", "endTime"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_CONTEXT_GRAPH, to, move call, move about)? {
@@ -2325,7 +2325,7 @@ pub fn get_space_credentials_for_organization(req: GetSpaceCredentialsForOrganiz
     w.field("context", req.context)
     w.field("credentialType", req.credential_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_SPACE_CREDENTIALS_FOR_ORGANIZATION, to, move call, move about)? {
@@ -2547,7 +2547,7 @@ pub fn list_access_grants(req: ListAccessGrantsInput) -> ListAccessGrantsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_ACCESS_GRANTS, to, move call, move about)? {
@@ -2709,7 +2709,7 @@ pub fn list_alerts(req: ListAlertsInput) -> ListAlertsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_ALERTS, to, move call, move about)? {
@@ -2793,7 +2793,7 @@ pub fn list_domain_access_grants_for_organization(req: ListDomainAccessGrantsFor
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_DOMAIN_ACCESS_GRANTS_FOR_ORGANIZATION, to, move call, move about)? {
@@ -3035,7 +3035,7 @@ pub fn list_experiments(req: ListExperimentsInput) -> ListExperimentsOutput
     w.field_opt("createdAfter", req.created_after)
     w.field_opt("createdBefore", req.created_before)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["createdAfter", "createdBefore"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_EXPERIMENTS, to, move call, move about)? {
@@ -3115,7 +3115,7 @@ pub fn list_integrations(req: ListIntegrationsInput) -> ListIntegrationsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_INTEGRATIONS, to, move call, move about)? {
@@ -3352,7 +3352,7 @@ pub fn list_omni_slos(req: ListOmniSlosInput) -> ListOmniSlosOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_OMNI_SLOS, to, move call, move about)? {
@@ -3592,7 +3592,7 @@ pub fn list_telemetry_fields(req: ListTelemetryFieldsRequest) -> ListTelemetryFi
     w.field_opt("endTime", req.end_time)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["startTime", "endTime"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_TELEMETRY_FIELDS, to, move call, move about)? {
@@ -3743,7 +3743,7 @@ pub fn list_views(req: ListViewsRequest) -> ListViewsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_VIEWS, to, move call, move about)? {
@@ -3833,7 +3833,7 @@ pub fn put_experiment_run_results(req: PutExperimentRunResultsInput) -> PutExper
     w.field_opt("run", req.run)
     w.field("results", req.results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["run/startedAt"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(PUT_EXPERIMENT_RUN_RESULTS, to, move call, move about)? {
@@ -3906,7 +3906,7 @@ pub fn put_intelligence_configuration(req: PutIntelligenceConfigurationInput) ->
     w.field_opt("notificationTargets", req.notification_targets)
     w.field_opt("autoInvestigations", req.auto_investigations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(PUT_INTELLIGENCE_CONFIGURATION, to, move call, move about)? {
@@ -4047,7 +4047,7 @@ pub fn start_experiment_run(req: StartExperimentRunInput) -> StartExperimentRunO
     w.field_opt("metadata", req.metadata)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(START_EXPERIMENT_RUN, to, move call, move about)? {
@@ -4375,7 +4375,7 @@ pub fn update_alert(req: UpdateAlertInput) -> ()
     w.field_opt("notificationsEnabled", req.notifications_enabled)
     w.field_opt("notificationRules", req.notification_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_ALERT, to, move call, move about)? {
@@ -4426,7 +4426,7 @@ pub fn update_domain(req: UpdateDomainInput) -> UpdateDomainOutput
     w.field_opt("identityProviders", req.identity_providers)
     w.field_opt("identityProviderConfiguration", req.identity_provider_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {
@@ -4477,7 +4477,7 @@ pub fn update_domain_for_organization(req: UpdateDomainForOrganizationInput) -> 
     w.field_opt("identityProviders", req.identity_providers)
     w.field_opt("identityProviderConfiguration", req.identity_provider_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_DOMAIN_FOR_ORGANIZATION, to, move call, move about)? {
@@ -4732,7 +4732,7 @@ pub fn update_omni_slo(req: UpdateOmniSloInput) -> ()
     w.field_opt("sli", req.sli)
     w.field_opt("objective", req.objective)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_OMNI_SLO, to, move call, move about)? {
@@ -4782,7 +4782,7 @@ pub fn update_space(req: UpdateSpaceInput) -> UpdateSpaceOutput
     w.field_opt("agentCoreEvaluationRoleArn", req.agent_core_evaluation_role_arn)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(UPDATE_SPACE, to, move call, move about)? {

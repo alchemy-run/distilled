@@ -221,7 +221,7 @@ pub fn put_project_repository_file(req: PutProjectRepositoryFileRequest) -> ()
     w.field_patch("start_branch", req.start_branch)
     w.field_patch("last_commit_id", req.last_commit_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_REPOSITORY_FILE, to, move call, move about)? {
@@ -267,7 +267,7 @@ pub fn update_project_repository_file(req: UpdateProjectRepositoryFileRequest) -
     w.field_patch("execute_filemode", req.execute_filemode)
     w.field_patch("start_branch", req.start_branch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PROJECT_REPOSITORY_FILE, to, move call, move about)? {

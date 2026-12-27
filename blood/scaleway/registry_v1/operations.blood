@@ -560,7 +560,7 @@ pub fn update_image(req: UpdateImageRequest) -> Image
     w.begin_object()
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IMAGE, to, move call, move about)? {

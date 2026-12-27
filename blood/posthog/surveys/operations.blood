@@ -214,7 +214,7 @@ pub fn create_surveys_summary_headline(req: CreateSurveysSummaryHeadlineRequest)
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("form_content", req.form_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SURVEYS_SUMMARY_HEADLINE, to, move call, move about)? {
@@ -857,7 +857,7 @@ pub fn surveys_duplicate_to_projects_create(req: SurveysDuplicateToProjectsCreat
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("form_content", req.form_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SURVEYS_DUPLICATE_TO_PROJECTS_CREATE, to, move call, move about)? {
@@ -1046,7 +1046,7 @@ pub fn surveys_responses_archive_create(req: SurveysResponsesArchiveCreateReques
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("form_content", req.form_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SURVEYS_RESPONSES_ARCHIVE_CREATE, to, move call, move about)? {
@@ -1127,7 +1127,7 @@ pub fn surveys_responses_unarchive_create(req: SurveysResponsesUnarchiveCreateRe
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("form_content", req.form_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SURVEYS_RESPONSES_UNARCHIVE_CREATE, to, move call, move about)? {

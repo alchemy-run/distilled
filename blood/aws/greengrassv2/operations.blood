@@ -284,7 +284,7 @@ pub fn create_component_version(req: CreateComponentVersionRequest) -> CreateCom
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COMPONENT_VERSION, to, move call, move about)? {

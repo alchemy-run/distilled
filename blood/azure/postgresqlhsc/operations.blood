@@ -40,7 +40,7 @@ pub fn check_cluster_name_availability(req: CheckClusterNameAvailabilityRequest)
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_CLUSTER_NAME_AVAILABILITY, to, move call, move about)? {
@@ -1219,7 +1219,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {

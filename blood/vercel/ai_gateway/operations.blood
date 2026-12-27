@@ -205,7 +205,7 @@ pub fn create_ai_gateway_rule(req: CreateAiGatewayRuleRequest) -> AiGatewayRule
     w.field_opt("enabled", req.enabled)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_RULE, to, move call, move about)? {
@@ -1248,7 +1248,7 @@ pub fn update_api_key_quota(req: UpdateApiKeyQuotaRequest) -> UpdateApiKeyQuotaR
     w.field_opt("alertThresholds", req.alert_thresholds)
     w.field_opt("justification", req.justification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_API_KEY_QUOTA, to, move call, move about)? {
@@ -1306,7 +1306,7 @@ pub fn upsert_ai_gateway_budget(req: UpsertAiGatewayBudgetRequest) -> AiGatewayB
     w.field_opt("alertThresholds", req.alert_thresholds)
     w.field_opt("justification", req.justification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_AI_GATEWAY_BUDGET, to, move call, move about)? {
@@ -1360,7 +1360,7 @@ pub fn upsert_ai_gateway_budget_default(req: UpsertAiGatewayBudgetDefaultRequest
     w.field_opt("appliesTo", req.applies_to)
     w.field_opt("justification", req.justification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_AI_GATEWAY_BUDGET_DEFAULT, to, move call, move about)? {

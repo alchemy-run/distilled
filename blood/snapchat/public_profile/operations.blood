@@ -182,7 +182,7 @@ pub fn create_pre_approved_creators(req: CreatePreApprovedCreatorsRequest) -> Cr
     w.begin_object()
     w.field_opt("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRE_APPROVED_CREATORS, to, move call, move about)? {
@@ -254,7 +254,7 @@ pub fn create_segment_sharing_policies(req: CreateSegmentSharingPoliciesRequest)
     w.field_opt("sharing_policies", req.sharing_policies)
     w.field_opt("parent_policy_id", req.parent_policy_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEGMENT_SHARING_POLICIES, to, move call, move about)? {

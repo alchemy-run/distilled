@@ -172,7 +172,7 @@ pub fn create_inventory_item(req: CreateInventoryItemRequest) -> CreateInventory
     w.field("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_INVENTORY_ITEM, to, move call, move about)? {
@@ -380,7 +380,7 @@ pub fn create_vm_instance_guest_agent(req: CreateVMInstanceGuestAgentRequest) ->
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VM_INSTANCE_GUEST_AGENT, to, move call, move about)? {
@@ -2765,7 +2765,7 @@ pub fn update_virtual_machine_instance(req: UpdateVirtualMachineInstanceRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_MACHINE_INSTANCE, to, move call, move about)? {
@@ -2882,7 +2882,7 @@ pub fn virtual_machine_instances_create_or_update(req: VirtualMachineInstancesCr
     w.field("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_MACHINE_INSTANCES_CREATE_OR_UPDATE, to, move call, move about)? {

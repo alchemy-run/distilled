@@ -41,7 +41,7 @@ pub fn create_kafka_ingest_source(req: CreateKafkaIngestSourceRequest) -> KafkaI
     w.field("kafkaAuth", req.kafka_auth)
     w.field_opt("cloudRegionId", req.cloud_region_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KAFKA_INGEST_SOURCE, to, move call, move about)? {
@@ -246,7 +246,7 @@ pub fn update_kafka_ingest_source(req: UpdateKafkaIngestSourceRequest) -> ()
     w.field_opt("description", req.description)
     w.field_opt("kafkaAuth", req.kafka_auth)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_KAFKA_INGEST_SOURCE, to, move call, move about)? {

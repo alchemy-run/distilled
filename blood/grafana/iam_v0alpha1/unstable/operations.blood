@@ -52,7 +52,7 @@ pub fn create_team_lbac_rule(req: CreateTeamLBACRuleRequest) -> TeamLBACRule
     w.field("spec", req.spec)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEAM_LBAC_RULE, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn list_auth_info_search_v0alpha1(req: ListAuthInfoSearchV0alpha1Request) ->
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_AUTH_INFO_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn list_external_group_mapping_search_v0alpha1(req: ListExternalGroupMapping
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_EXTERNAL_GROUP_MAPPING_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn list_global_role_binding_search_v0alpha1(req: ListGlobalRoleBindingSearch
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_GLOBAL_ROLE_BINDING_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -477,7 +477,7 @@ pub fn list_role_binding_search_v0alpha1(req: ListRoleBindingSearchV0alpha1Reque
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ROLE_BINDING_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -521,7 +521,7 @@ pub fn list_role_search_v0alpha1(req: ListRoleSearchV0alpha1Request) -> SearchRe
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ROLE_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn list_service_account_search_v0alpha1(req: ListServiceAccountSearchV0alpha
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_SERVICE_ACCOUNT_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -609,7 +609,7 @@ pub fn list_team_binding_search_v0alpha1(req: ListTeamBindingSearchV0alpha1Reque
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TEAM_BINDING_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -706,7 +706,7 @@ pub fn list_team_lbac_rule_search_v0alpha1(req: ListTeamLBACRuleSearchV0alpha1Re
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TEAM_LBAC_RULE_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -750,7 +750,7 @@ pub fn list_team_search_v0alpha1(req: ListTeamSearchV0alpha1Request) -> SearchRe
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TEAM_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -794,7 +794,7 @@ pub fn list_user_search_v0alpha1(req: ListUserSearchV0alpha1Request) -> SearchRe
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_USER_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -846,7 +846,7 @@ pub fn replace_team_lbac_rule(req: ReplaceTeamLBACRuleRequest) -> TeamLBACRule
     w.field("spec", req.spec)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_TEAM_LBAC_RULE, to, move call, move about)? {

@@ -726,7 +726,7 @@ pub fn replace_node_configuration(req: ReplaceNodeConfigurationRequest) -> Repla
     w.field("ha_mode", req.ha_mode)
     w.field_opt("nat_mode", req.nat_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_NODE_CONFIGURATION, to, move call, move about)? {

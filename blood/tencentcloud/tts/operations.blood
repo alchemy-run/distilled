@@ -45,7 +45,7 @@ pub fn create_tts_task(req: CreateTtsTaskRequest) -> CreateTtsTaskResponse
     w.field_opt("EmotionCategory", req.emotion_category)
     w.field_opt("EmotionIntensity", req.emotion_intensity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -132,7 +132,7 @@ pub fn text_to_voice(req: TextToVoiceRequest) -> TextToVoiceResponse
     w.field_opt("EmotionIntensity", req.emotion_intensity)
     w.field_opt("EnableLatex", req.enable_latex)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

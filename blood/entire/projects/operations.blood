@@ -38,7 +38,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreatedProject
     w.field("ownerType", req.owner_type)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -78,7 +78,7 @@ pub fn create_project_invitation(req: CreateProjectInvitationRequest) -> Resourc
     w.field_str("email", req.email)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_INVITATION, to, move call, move about)? {
@@ -349,7 +349,7 @@ pub fn grant_project_access(req: GrantProjectAccessRequest) -> GrantProjectAcces
     w.field("role", req.role)
     w.field_opt("team_id", req.team_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GRANT_PROJECT_ACCESS, to, move call, move about)? {

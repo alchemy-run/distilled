@@ -37,7 +37,7 @@ pub fn create_port(req: CreatePortRequest) -> std.json.Value
     w.field("protocol", req.protocol)
     w.field_str("applicationId", req.application_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PORT, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn update_port(req: UpdatePortRequest) -> std.json.Value
     w.field("targetPort", req.target_port)
     w.field("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PORT, to, move call, move about)? {

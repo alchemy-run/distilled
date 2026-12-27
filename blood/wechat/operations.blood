@@ -83,7 +83,7 @@ pub fn add_draft(req: AddDraftRequest) -> AddDraftResponse
     w.begin_object()
     w.field("articles", req.articles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DRAFT, to, move call, move about)? {
@@ -247,7 +247,7 @@ pub fn add_qrcode_jump(req: AddQrcodeJumpRequest) -> AddQrcodeJumpResponse
     w.field_opt("debug_url", req.debug_url)
     w.field("permit_sub_rule", req.permit_sub_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_QRCODE_JUMP, to, move call, move about)? {
@@ -406,7 +406,7 @@ pub fn applywxastore(req: ApplywxastoreRequest) -> ApplywxastoreResponse
     w.field_opt("org_code", req.org_code)
     w.field_opt("other_files", req.other_files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLYWXASTORE, to, move call, move about)? {
@@ -519,7 +519,7 @@ pub fn batch_get_material(req: BatchGetMaterialRequest) -> BatchGetMaterialRespo
     w.field("offset", req.offset)
     w.field("count", req.count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_GET_MATERIAL, to, move call, move about)? {
@@ -555,7 +555,7 @@ pub fn batch_tagging(req: BatchTaggingRequest) -> BatchTaggingResponse
     w.field("openid_list", req.openid_list)
     w.field("tagid", req.tagid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_TAGGING, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn batch_untagging(req: BatchUntaggingRequest) -> BatchUntaggingResponse
     w.field("openid_list", req.openid_list)
     w.field("tagid", req.tagid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UNTAGGING, to, move call, move about)? {
@@ -987,7 +987,7 @@ pub fn closecomment(req: ClosecommentRequest) -> ClosecommentResponse
     w.field("msg_data_id", req.msg_data_id)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOSECOMMENT, to, move call, move about)? {
@@ -1233,7 +1233,7 @@ pub fn create_qr_code(req: CreateQRCodeRequest) -> CreateQRCodeResponse
     w.field_str("action_name", req.action_name)
     w.field("action_info", req.action_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QR_CODE, to, move call, move about)? {
@@ -1308,7 +1308,7 @@ pub fn delcomment(req: DelcommentRequest) -> DelcommentResponse
     w.field_opt("index", req.index)
     w.field("user_comment_id", req.user_comment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELCOMMENT, to, move call, move about)? {
@@ -1416,7 +1416,7 @@ pub fn delete_freepublish(req: DeleteFreepublishRequest) -> DeleteFreepublishRes
     w.field_str("article_id", req.article_id)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_FREEPUBLISH, to, move call, move about)? {
@@ -1454,7 +1454,7 @@ pub fn delete_mass_msg(req: DeleteMassMsgRequest) -> DeleteMassMsgResponse
     w.field("article_idx", req.article_idx)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_MASS_MSG, to, move call, move about)? {
@@ -1557,7 +1557,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> DeleteTagResponse
     w.begin_object()
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_TAG, to, move call, move about)? {
@@ -1701,7 +1701,7 @@ pub fn delreplycomment(req: DelreplycommentRequest) -> DelreplycommentResponse
     w.field_opt("index", req.index)
     w.field("user_comment_id", req.user_comment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELREPLYCOMMENT, to, move call, move about)? {
@@ -1773,7 +1773,7 @@ pub fn draft_batchget(req: DraftBatchgetRequest) -> DraftBatchgetResponse
     w.field("count", req.count)
     w.field_opt("no_content", req.no_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DRAFT_BATCHGET, to, move call, move about)? {
@@ -1967,7 +1967,7 @@ pub fn ecsgetproductcardinfo(req: EcsgetproductcardinfoRequest) -> Ecsgetproduct
     w.field_str("article_type", req.article_type)
     w.field("card_type", req.card_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ECSGETPRODUCTCARDINFO, to, move call, move about)? {
@@ -2004,7 +2004,7 @@ pub fn electcomment(req: ElectcommentRequest) -> ElectcommentResponse
     w.field_opt("index", req.index)
     w.field("user_comment_id", req.user_comment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ELECTCOMMENT, to, move call, move about)? {
@@ -2079,7 +2079,7 @@ pub fn freepublish_batchget(req: FreepublishBatchgetRequest) -> FreepublishBatch
     w.field("count", req.count)
     w.field_opt("no_content", req.no_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FREEPUBLISH_BATCHGET, to, move call, move about)? {
@@ -2152,7 +2152,7 @@ pub fn gen_short_key(req: GenShortKeyRequest) -> GenShortKeyResponse
     w.field_str("long_data", req.long_data)
     w.field("expire_seconds", req.expire_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GEN_SHORT_KEY, to, move call, move about)? {
@@ -3355,7 +3355,7 @@ pub fn get_qrcode_jump(req: GetQrcodeJumpRequest) -> GetQrcodeJumpResponse
     w.field_opt("page_num", req.page_num)
     w.field_opt("page_size", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_QRCODE_JUMP, to, move call, move about)? {
@@ -3511,7 +3511,7 @@ pub fn get_tag_fans(req: GetTagFansRequest) -> GetTagFansResponse
     w.field_opt("tagid", req.tagid)
     w.field_opt("next_openid", req.next_openid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_TAG_FANS, to, move call, move about)? {
@@ -4402,7 +4402,7 @@ pub fn insertinvoice(req: InsertinvoiceRequest) -> InsertinvoiceResponse
     w.field_str("appid", req.appid)
     w.field("card_ext", req.card_ext)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERTINVOICE, to, move call, move about)? {
@@ -4439,7 +4439,7 @@ pub fn intp_marketcode_applycode(req: IntpMarketcodeApplycodeRequest) -> IntpMar
     w.field("code_count", req.code_count)
     w.field_str("isv_application_id", req.isv_application_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTP_MARKETCODE_APPLYCODE, to, move call, move about)? {
@@ -4476,7 +4476,7 @@ pub fn intp_marketcode_applycodedownload(req: IntpMarketcodeApplycodedownloadReq
     w.field("code_start", req.code_start)
     w.field("code_end", req.code_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTP_MARKETCODE_APPLYCODEDOWNLOAD, to, move call, move about)? {
@@ -4512,7 +4512,7 @@ pub fn intp_marketcode_applycodequery(req: IntpMarketcodeApplycodequeryRequest) 
     w.field("application_id", req.application_id)
     w.field_str("isv_application_id", req.isv_application_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTP_MARKETCODE_APPLYCODEQUERY, to, move call, move about)? {
@@ -4556,7 +4556,7 @@ pub fn intp_marketcode_codeactive(req: IntpMarketcodeCodeactiveRequest) -> IntpM
     w.field("code_start", req.code_start)
     w.field("code_end", req.code_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTP_MARKETCODE_CODEACTIVE, to, move call, move about)? {
@@ -4594,7 +4594,7 @@ pub fn intp_marketcode_codeactivequery(req: IntpMarketcodeCodeactivequeryRequest
     w.field_opt("code_url", req.code_url)
     w.field_opt("code", req.code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTP_MARKETCODE_CODEACTIVEQUERY, to, move call, move about)? {
@@ -4762,7 +4762,7 @@ pub fn invoicebizgetauthurl(req: InvoicebizgetauthurlRequest) -> Invoicebizgetau
     w.field_str("ticket", req.ticket)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOICEBIZGETAUTHURL, to, move call, move about)? {
@@ -4843,7 +4843,7 @@ pub fn invoicebizgetusertitleurl(req: InvoicebizgetusertitleurlRequest) -> Invoi
     w.field_opt("user_fill", req.user_fill)
     w.field_opt("out_title_id", req.out_title_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOICEBIZGETUSERTITLEURL, to, move call, move about)? {
@@ -4937,7 +4937,7 @@ pub fn invoicebizsetattr(req: InvoicebizsetattrRequest) -> InvoicebizsetattrResp
     w.field("paymch_info", req.paymch_info)
     w.field("contact", req.contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOICEBIZSETATTR, to, move call, move about)? {
@@ -5329,7 +5329,7 @@ pub fn list_comment(req: ListCommentRequest) -> ListCommentResponse
     w.field("count", req.count)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_COMMENT, to, move call, move about)? {
@@ -5551,7 +5551,7 @@ pub fn newgetpoilist(req: NewgetpoilistRequest) -> NewgetpoilistResponse
     w.field("offset", req.offset)
     w.field("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NEWGETPOILIST, to, move call, move about)? {
@@ -5666,7 +5666,7 @@ pub fn nontaxgetorder(req: NontaxgetorderRequest) -> NontaxgetorderResponse
     w.field_opt("service_id", req.service_id)
     w.field_str("order_id", req.order_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXGETORDER, to, move call, move about)? {
@@ -5762,7 +5762,7 @@ pub fn nontaxmicropay(req: NontaxmicropayRequest) -> NontaxmicropayResponse
     w.field_str("auth_code", req.auth_code)
     w.field_opt("order_id", req.order_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXMICROPAY, to, move call, move about)? {
@@ -5804,7 +5804,7 @@ pub fn nontaxmocknotification(req: NontaxmocknotificationRequest) -> Nontaxmockn
     w.field_str("url", req.url)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXMOCKNOTIFICATION, to, move call, move about)? {
@@ -5845,7 +5845,7 @@ pub fn nontaxmockqueryfee(req: NontaxmockqueryfeeRequest) -> NontaxmockqueryfeeR
     w.field_str("url", req.url)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXMOCKQUERYFEE, to, move call, move about)? {
@@ -5926,7 +5926,7 @@ pub fn nontaxqueryfee(req: NontaxqueryfeeRequest) -> NontaxqueryfeeResponse
     w.field_opt("payment_notice_type", req.payment_notice_type)
     w.field_str("region_code", req.region_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXQUERYFEE, to, move call, move about)? {
@@ -5965,7 +5965,7 @@ pub fn nontaxrefund(req: NontaxrefundRequest) -> NontaxrefundResponse
     w.field_opt("refund_fee", req.refund_fee)
     w.field_opt("refund_out_id", req.refund_out_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXREFUND, to, move call, move about)? {
@@ -6024,7 +6024,7 @@ pub fn nontaxunifiedorder(req: NontaxunifiedorderRequest) -> NontaxunifiedorderR
     w.field_opt("trade_type", req.trade_type)
     w.field_opt("auto_call_pay", req.auto_call_pay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NONTAXUNIFIEDORDER, to, move call, move about)? {
@@ -6105,7 +6105,7 @@ pub fn notaxinvoicegetauthurl(req: NotaxinvoicegetauthurlRequest) -> Notaxinvoic
     w.field_opt("redirect_url", req.redirect_url)
     w.field_str("ticket", req.ticket)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTAXINVOICEGETAUTHURL, to, move call, move about)? {
@@ -6145,7 +6145,7 @@ pub fn notaxinvoiceinsert(req: NotaxinvoiceinsertRequest) -> NotaxinvoiceinsertR
     w.field_str("appid", req.appid)
     w.field("card_ext", req.card_ext)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTAXINVOICEINSERT, to, move call, move about)? {
@@ -6182,7 +6182,7 @@ pub fn open_article_comment(req: OpenArticleCommentRequest) -> OpenArticleCommen
     w.field("msg_data_id", req.msg_data_id)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OPEN_ARTICLE_COMMENT, to, move call, move about)? {
@@ -6218,7 +6218,7 @@ pub fn poilistsearch(req: PoilistsearchRequest) -> PoilistsearchResponse
     w.field("districtid", req.districtid)
     w.field_str("keyword", req.keyword)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POILISTSEARCH, to, move call, move about)? {
@@ -6263,7 +6263,7 @@ pub fn preview(req: PreviewRequest) -> PreviewResponse
     w.field_opt("mpvideo", req.mpvideo)
     w.field_opt("wxcard", req.wxcard)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW, to, move call, move about)? {
@@ -6338,7 +6338,7 @@ pub fn query_block_tmpl_msg(req: QueryBlockTmplMsgRequest) -> QueryBlockTmplMsgR
     w.field("largest_id", req.largest_id)
     w.field("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_BLOCK_TMPL_MSG, to, move call, move about)? {
@@ -6410,7 +6410,7 @@ pub fn replycomment(req: ReplycommentRequest) -> ReplycommentResponse
     w.field("user_comment_id", req.user_comment_id)
     w.field_str("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLYCOMMENT, to, move call, move about)? {
@@ -6476,7 +6476,7 @@ pub fn send_all(req: SendAllRequest) -> SendAllResponse
     w.field_opt("wxcard", req.wxcard)
     w.field_opt("clientmsgid", req.clientmsgid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_ALL, to, move call, move about)? {
@@ -6536,7 +6536,7 @@ pub fn send_custom_message(req: SendCustomMessageRequest) -> SendCustomMessageRe
     w.field_opt("aimsgcontext", req.aimsgcontext)
     w.field_opt("businessid", req.businessid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_CUSTOM_MESSAGE, to, move call, move about)? {
@@ -6601,7 +6601,7 @@ pub fn send_mass(req: SendMassRequest) -> SendMassResponse
     w.field_opt("wxcard", req.wxcard)
     w.field_opt("clientmsgid", req.clientmsgid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_MASS, to, move call, move about)? {
@@ -6641,7 +6641,7 @@ pub fn send_new_subscribe_msg(req: SendNewSubscribeMsgRequest) -> SendNewSubscri
     w.field_str("miniprogram_state", req.miniprogram_state)
     w.field_str("lang", req.lang)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_NEW_SUBSCRIBE_MSG, to, move call, move about)? {
@@ -6787,7 +6787,7 @@ pub fn set_speed(req: SetSpeedRequest) -> SetSpeedResponse
     w.begin_object()
     w.field("speed", req.speed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_SPEED, to, move call, move about)? {
@@ -7149,7 +7149,7 @@ pub fn unelectcomment(req: UnelectcommentRequest) -> UnelectcommentResponse
     w.field_opt("index", req.index)
     w.field("user_comment_id", req.user_comment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNELECTCOMMENT, to, move call, move about)? {
@@ -7186,7 +7186,7 @@ pub fn update_draft(req: UpdateDraftRequest) -> UpdateDraftResponse
     w.field("index", req.index)
     w.field("articles", req.articles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DRAFT, to, move call, move about)? {
@@ -7298,7 +7298,7 @@ pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
     w.begin_object()
     w.field("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TAG, to, move call, move about)? {
@@ -7407,7 +7407,7 @@ pub fn uploadnewsmsg(req: UploadnewsmsgRequest) -> UploadnewsmsgResponse
     w.begin_object()
     w.field("articles", req.articles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOADNEWSMSG, to, move call, move about)? {

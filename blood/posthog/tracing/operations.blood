@@ -40,7 +40,7 @@ pub fn create_tracing_retention_rule(req: CreateTracingRetentionRuleRequest) -> 
     w.field_patch("priority", req.priority)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_RETENTION_RULE, to, move call, move about)? {
@@ -119,7 +119,7 @@ pub fn create_tracing_retention_rules_suggest_name(req: CreateTracingRetentionRu
     w.field("retention_days", req.retention_days)
     w.field("filter_group", req.filter_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_RETENTION_RULES_SUGGEST_NAME, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn create_tracing_spans_aggregate(req: CreateTracingSpansAggregateRequest) -
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_AGGREGATE, to, move call, move about)? {
@@ -187,7 +187,7 @@ pub fn create_tracing_spans_attribute_breakdown(req: CreateTracingSpansAttribute
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_ATTRIBUTE_BREAKDOWN, to, move call, move about)? {
@@ -255,7 +255,7 @@ pub fn create_tracing_spans_duration_histogram(req: CreateTracingSpansDurationHi
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_DURATION_HISTOGRAM, to, move call, move about)? {
@@ -364,7 +364,7 @@ pub fn create_tracing_spans_latency_heatmap(req: CreateTracingSpansLatencyHeatma
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_LATENCY_HEATMAP, to, move call, move about)? {
@@ -398,7 +398,7 @@ pub fn create_tracing_spans_latency_percentile(req: CreateTracingSpansLatencyPer
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_LATENCY_PERCENTILE, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn create_tracing_spans_query(req: CreateTracingSpansQueryRequest) -> Tracin
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_QUERY, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn create_tracing_spans_service_health(req: CreateTracingSpansServiceHealthR
     w.field("query", req.query)
     w.field_opt("baselineDateRange", req.baseline_date_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_SERVICE_HEALTH, to, move call, move about)? {
@@ -501,7 +501,7 @@ pub fn create_tracing_spans_sparkline(req: CreateTracingSpansSparklineRequest) -
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_SPARKLINE, to, move call, move about)? {
@@ -609,7 +609,7 @@ pub fn create_tracing_spans_tree(req: CreateTracingSpansTreeRequest) -> TracingT
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACING_SPANS_TREE, to, move call, move about)? {
@@ -1115,7 +1115,7 @@ pub fn update_tracing_retention_rule(req: UpdateTracingRetentionRuleRequest) -> 
     w.field_patch("priority", req.priority)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TRACING_RETENTION_RULE, to, move call, move about)? {
@@ -1156,7 +1156,7 @@ pub fn update_tracing_retention_rules_partial(req: UpdateTracingRetentionRulesPa
     w.field_patch("priority", req.priority)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRACING_RETENTION_RULES_PARTIAL, to, move call, move about)? {

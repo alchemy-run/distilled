@@ -115,7 +115,7 @@ pub fn create_mcp_gateway_rule(req: CreateMcpGatewayRuleRequest) -> MCPOrgRule
     w.field_opt("tool_pattern", req.tool_pattern)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_GATEWAY_RULE, to, move call, move about)? {
@@ -155,7 +155,7 @@ pub fn create_mcp_gateway_servers_policy(req: CreateMcpGatewayServersPolicyReque
     w.field_opt("scope_service_account_id", req.scope_service_account_id)
     w.field("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_GATEWAY_SERVERS_POLICY, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn create_mcp_gateway_service_accounts_access(req: CreateMcpGatewayServiceAc
     w.field_opt("all", req.r#all)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_GATEWAY_SERVICE_ACCOUNTS_ACCESS, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn mcp_gateway_config_apply_preset_create(req: McpGatewayConfigApplyPresetCr
     w.field("audience", req.audience)
     w.field("preset", req.preset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MCP_GATEWAY_CONFIG_APPLY_PRESET_CREATE, to, move call, move about)? {
@@ -764,7 +764,7 @@ pub fn mcp_gateway_config_update_settings_create(req: McpGatewayConfigUpdateSett
     w.field_opt("member_default_preset", req.member_default_preset)
     w.field_opt("agent_default_preset", req.agent_default_preset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MCP_GATEWAY_CONFIG_UPDATE_SETTINGS_CREATE, to, move call, move about)? {
@@ -871,7 +871,7 @@ pub fn update_mcp_gateway_rule(req: UpdateMcpGatewayRuleRequest) -> MCPOrgRule
     w.field_opt("tool_pattern", req.tool_pattern)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MCP_GATEWAY_RULE, to, move call, move about)? {
@@ -913,7 +913,7 @@ pub fn update_mcp_gateway_rules_partial(req: UpdateMcpGatewayRulesPartialRequest
     w.field_opt("tool_pattern", req.tool_pattern)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MCP_GATEWAY_RULES_PARTIAL, to, move call, move about)? {
@@ -956,7 +956,7 @@ pub fn update_mcp_gateway_server(req: UpdateMcpGatewayServerRequest) -> MCPGatew
     w.field_opt("category", req.category)
     w.field_opt("is_team_enabled", req.is_team_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MCP_GATEWAY_SERVER, to, move call, move about)? {
@@ -999,7 +999,7 @@ pub fn update_mcp_gateway_servers_partial(req: UpdateMcpGatewayServersPartialReq
     w.field_opt("category", req.category)
     w.field_opt("is_team_enabled", req.is_team_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MCP_GATEWAY_SERVERS_PARTIAL, to, move call, move about)? {
@@ -1038,7 +1038,7 @@ pub fn update_mcp_gateway_service_account(req: UpdateMcpGatewayServiceAccountReq
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MCP_GATEWAY_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -1077,7 +1077,7 @@ pub fn update_mcp_gateway_service_accounts_partial(req: UpdateMcpGatewayServiceA
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MCP_GATEWAY_SERVICE_ACCOUNTS_PARTIAL, to, move call, move about)? {

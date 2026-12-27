@@ -229,7 +229,7 @@ pub fn create_projects_locations_repositories(req: CreateProjectsLocationsReposi
     w.field_opt("cleanupPolicyDryRun", req.cleanup_policy_dry_run)
     w.field_opt("kmsKeyName", req.kms_key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPOSITORIES, to, move call, move about)? {
@@ -402,7 +402,7 @@ pub fn create_projects_locations_repositories_rules(req: CreateProjectsLocations
     w.field_opt("packageId", req.package_id)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_REPOSITORIES_RULES, to, move call, move about)? {
@@ -2562,7 +2562,7 @@ pub fn patch_projects_locations_repositories(req: PatchProjectsLocationsReposito
     w.field_opt("cleanupPolicyDryRun", req.cleanup_policy_dry_run)
     w.field_opt("kmsKeyName", req.kms_key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REPOSITORIES, to, move call, move about)? {
@@ -2620,7 +2620,7 @@ pub fn patch_projects_locations_repositories_files(req: PatchProjectsLocationsRe
     w.field_opt("updateTime", req.update_time)
     w.field_opt("annotations", req.annotations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REPOSITORIES_FILES, to, move call, move about)? {
@@ -2840,7 +2840,7 @@ pub fn patch_projects_locations_repositories_rules(req: PatchProjectsLocationsRe
     w.field_opt("packageId", req.package_id)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REPOSITORIES_RULES, to, move call, move about)? {
@@ -3099,7 +3099,7 @@ pub fn update_project_config_projects_locations(req: UpdateProjectConfigProjects
     w.begin_object()
     w.field_opt("platformLogsConfig", req.platform_logs_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_CONFIG_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -3152,7 +3152,7 @@ pub fn update_project_settings_projects(req: UpdateProjectSettingsProjectsReques
     w.field_opt("pullPercent", req.pull_percent)
     w.field_opt("legacyRedirectionState", req.legacy_redirection_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_SETTINGS_PROJECTS, to, move call, move about)? {
@@ -3204,7 +3204,7 @@ pub fn update_vpcsc_config_projects_locations(req: UpdateVpcscConfigProjectsLoca
     w.begin_object()
     w.field_opt("vpcscPolicy", req.vpcsc_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VPCSC_CONFIG_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -3313,7 +3313,7 @@ pub fn upload_projects_locations_repositories_files(req: UploadProjectsLocations
     w.field_opt("fileType", req.file_type)
     w.field_opt("fileId", req.file_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v1/"
@@ -3356,7 +3356,7 @@ pub fn upload_projects_locations_repositories_files_open(req: UploadProjectsLoca
     w.field_opt("fileType", req.file_type)
     w.field_opt("fileId", req.file_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v1/"

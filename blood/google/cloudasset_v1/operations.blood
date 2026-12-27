@@ -54,7 +54,7 @@ pub fn analyze_iam_policy_longrunning_v1(req: AnalyzeIamPolicyLongrunningV1Reque
     w.field_opt("analysisQuery", req.analysis_query)
     w.field_opt("outputConfig", req.output_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_IAM_POLICY_LONGRUNNING_V1, to, move call, move about)? {
@@ -570,7 +570,7 @@ pub fn create_feeds(req: CreateFeedsRequest) -> Feed
     w.field_opt("feedId", req.feed_id)
     w.field_opt("feed", req.feed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEEDS, to, move call, move about)? {
@@ -778,7 +778,7 @@ pub fn export_assets_v1(req: ExportAssetsV1Request) -> Operation
     w.field_opt("outputConfig", req.output_config)
     w.field_opt("contentType", req.content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ASSETS_V1, to, move call, move about)? {
@@ -1126,7 +1126,7 @@ pub fn patch_feeds(req: PatchFeedsRequest) -> Feed
     w.field_opt("feed", req.feed)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FEEDS, to, move call, move about)? {

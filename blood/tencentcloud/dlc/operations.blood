@@ -1377,7 +1377,7 @@ pub fn create_benchmark_task(req: CreateBenchmarkTaskRequest) -> CreateBenchmark
     w.field_opt("Spec", req.spec)
     w.field_opt("ModelIdentifier", req.model_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7155,7 +7155,7 @@ pub fn describe_post_training_preset(req: DescribePostTrainingPresetRequest) -> 
     w.field_str("FineTuneType", req.fine_tune_type)
     w.field_opt("ParameterSize", req.parameter_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -11254,7 +11254,7 @@ pub fn list_inference_models(req: ListInferenceModelsRequest) -> ListInferenceMo
     w.field_opt("ParameterSizeMin", req.parameter_size_min)
     w.field_opt("ParameterSizeMax", req.parameter_size_max)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -12614,7 +12614,7 @@ pub fn modify_training_job_spec(req: ModifyTrainingJobSpecRequest) -> ModifyTrai
     w.field_opt("TuningParams", req.tuning_params)
     w.field_opt("NetworkConfig", req.network_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -13876,7 +13876,7 @@ pub fn submit_training_job(req: SubmitTrainingJobRequest) -> SubmitTrainingJobRe
     w.field_opt("OutputModelName", req.output_model_name)
     w.field_opt("NetworkConfig", req.network_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

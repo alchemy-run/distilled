@@ -38,7 +38,7 @@ pub fn create_dns_firewall(req: CreateDnsFirewallRequest) -> CreateDnsFirewallRe
     w.field_opt("whitelistFqdns", req.whitelist_fqdns)
     w.field_opt("blacklistFqdns", req.blacklist_fqdns)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS_FIREWALL, to, move call, move about)? {
@@ -413,7 +413,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -455,7 +455,7 @@ pub fn update_dns_firewall(req: UpdateDnsFirewallRequest) -> UpdateDnsFirewallRe
     w.field_opt("whitelistFqdns", req.whitelist_fqdns)
     w.field_opt("blacklistFqdns", req.blacklist_fqdns)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DNS_FIREWALL, to, move call, move about)? {

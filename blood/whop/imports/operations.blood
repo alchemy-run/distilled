@@ -46,7 +46,7 @@ pub fn create_import(req: CreateImportRequest) -> Import
     w.field_opt("types", req.types)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -134,7 +134,7 @@ pub fn import_confirm(req: ImportConfirmRequest) -> Import
     w.field_opt("products_visible", req.products_visible)
     w.field_opt("types", req.types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

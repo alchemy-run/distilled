@@ -200,7 +200,7 @@ pub fn create_projects_android_apps(req: CreateProjectsAndroidAppsRequest) -> Op
     w.field_opt("sha1Hashes", req.sha1_hashes)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_ANDROID_APPS, to, move call, move about)? {
@@ -252,7 +252,7 @@ pub fn create_projects_android_apps_sha(req: CreateProjectsAndroidAppsShaRequest
     w.field_opt("shaHash", req.sha_hash)
     w.field_opt("certType", req.cert_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_ANDROID_APPS_SHA, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn create_projects_ios_apps(req: CreateProjectsIosAppsRequest) -> Operation
     w.field_opt("appId", req.app_id)
     w.field_opt("teamId", req.team_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_IOS_APPS, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn create_projects_web_apps(req: CreateProjectsWebAppsRequest) -> Operation
     w.field_opt("displayName", req.display_name)
     w.field_opt("appUrls", req.app_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_WEB_APPS, to, move call, move about)? {
@@ -1399,7 +1399,7 @@ pub fn patch_projects(req: PatchProjectsRequest) -> FirebaseProject
     w.field_opt("annotations", req.annotations)
     w.field_opt("projectNumber", req.project_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS, to, move call, move about)? {
@@ -1461,7 +1461,7 @@ pub fn patch_projects_android_apps(req: PatchProjectsAndroidAppsRequest) -> Andr
     w.field_opt("sha1Hashes", req.sha1_hashes)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_ANDROID_APPS, to, move call, move about)? {
@@ -1523,7 +1523,7 @@ pub fn patch_projects_ios_apps(req: PatchProjectsIosAppsRequest) -> IosApp
     w.field_opt("appId", req.app_id)
     w.field_opt("teamId", req.team_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_IOS_APPS, to, move call, move about)? {
@@ -1584,7 +1584,7 @@ pub fn patch_projects_web_apps(req: PatchProjectsWebAppsRequest) -> WebApp
     w.field_opt("displayName", req.display_name)
     w.field_opt("appUrls", req.app_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_WEB_APPS, to, move call, move about)? {

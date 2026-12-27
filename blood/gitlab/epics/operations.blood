@@ -42,7 +42,7 @@ pub fn create_group_epic_related_epic(req: CreateGroupEpicRelatedEpicRequest) ->
     w.field("target_epic_iid", req.target_epic_iid)
     w.field_patch("link_type", req.link_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_EPIC_RELATED_EPIC, to, move call, move about)? {
@@ -1332,7 +1332,7 @@ pub fn put_api_v4_groups_id_dash_epics_epic_iid(req: PutApiV4GroupsIdDashEpicsEp
     w.field_patch("state_event", req.state_event)
     w.field_patch("parent_id", req.parent_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_API_V4_GROUPS_ID_DASH_EPICS_EPIC_IID, to, move call, move about)? {

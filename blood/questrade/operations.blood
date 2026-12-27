@@ -149,7 +149,7 @@ pub fn get_bracket_order_impact(req: GetBracketOrderImpactRequest) -> GetBracket
     w.field_opt("secondaryRoute", req.secondary_route)
     w.field_opt("components", req.components)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_BRACKET_ORDER_IMPACT, to, move call, move about)? {
@@ -214,7 +214,7 @@ pub fn get_option_quotes(req: GetOptionQuotesRequest) -> GetOptionQuotesResponse
     w.field_opt("optionIds", req.option_ids)
     w.field_opt("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_OPTION_QUOTES, to, move call, move about)? {
@@ -306,7 +306,7 @@ pub fn get_order_impact(req: GetOrderImpactRequest) -> GetOrderImpactResponse
     w.field_opt("limitPrice", req.limit_price)
     w.field_opt("stopPrice", req.stop_price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ORDER_IMPACT, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn get_strategy_order_impact(req: GetStrategyOrderImpactRequest) -> GetStrat
     w.field_opt("legs", req.legs)
     w.field_opt("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_STRATEGY_ORDER_IMPACT, to, move call, move about)? {
@@ -425,7 +425,7 @@ pub fn get_strategy_quotes(req: GetStrategyQuotesRequest) -> GetStrategyQuotesRe
     w.begin_object()
     w.field_opt("variants", req.variants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_STRATEGY_QUOTES, to, move call, move about)? {
@@ -821,7 +821,7 @@ pub fn place_bracket_order(req: PlaceBracketOrderRequest) -> PlaceBracketOrderRe
     w.field_opt("secondaryRoute", req.secondary_route)
     w.field_opt("components", req.components)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PLACE_BRACKET_ORDER, to, move call, move about)? {
@@ -870,7 +870,7 @@ pub fn place_order(req: PlaceOrderRequest) -> PlaceOrderResponse
     w.field_opt("orderId", req.order_id)
     w.field_opt("stopPrice", req.stop_price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PLACE_ORDER, to, move call, move about)? {
@@ -920,7 +920,7 @@ pub fn place_strategy_order(req: PlaceStrategyOrderRequest) -> PlaceStrategyOrde
     w.field_opt("legs", req.legs)
     w.field_opt("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PLACE_STRATEGY_ORDER, to, move call, move about)? {

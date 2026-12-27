@@ -185,7 +185,7 @@ pub fn create_projects_locations_backup_plans(req: CreateProjectsLocationsBackup
     w.field_opt("name", req.name)
     w.field_opt("lastSuccessfulBackupTime", req.last_successful_backup_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_PLANS, to, move call, move about)? {
@@ -271,7 +271,7 @@ pub fn create_projects_locations_backup_plans_backups(req: CreateProjectsLocatio
     w.field_opt("stateReason", req.state_reason)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_PLANS_BACKUPS, to, move call, move about)? {
@@ -399,7 +399,7 @@ pub fn create_projects_locations_restore_plans(req: CreateProjectsLocationsResto
     w.field_opt("createTime", req.create_time)
     w.field_opt("backupPlan", req.backup_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_RESTORE_PLANS, to, move call, move about)? {
@@ -472,7 +472,7 @@ pub fn create_projects_locations_restore_plans_restores(req: CreateProjectsLocat
     w.field_opt("labels", req.labels)
     w.field_opt("cluster", req.cluster)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_RESTORE_PLANS_RESTORES, to, move call, move about)? {
@@ -2623,7 +2623,7 @@ pub fn patch_projects_locations_backup_plans(req: PatchProjectsLocationsBackupPl
     w.field_opt("etag", req.etag)
     w.field_opt("lastSuccessfulBackupTime", req.last_successful_backup_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_PLANS, to, move call, move about)? {
@@ -2707,7 +2707,7 @@ pub fn patch_projects_locations_backup_plans_backups(req: PatchProjectsLocations
     w.field_opt("stateReason", req.state_reason)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_PLANS_BACKUPS, to, move call, move about)? {
@@ -2831,7 +2831,7 @@ pub fn patch_projects_locations_restore_plans(req: PatchProjectsLocationsRestore
     w.field_opt("createTime", req.create_time)
     w.field_opt("backupPlan", req.backup_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_RESTORE_PLANS, to, move call, move about)? {
@@ -2902,7 +2902,7 @@ pub fn patch_projects_locations_restore_plans_restores(req: PatchProjectsLocatio
     w.field_opt("labels", req.labels)
     w.field_opt("cluster", req.cluster)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_RESTORE_PLANS_RESTORES, to, move call, move about)? {
@@ -2954,7 +2954,7 @@ pub fn set_iam_policy_projects_locations_backup_plans(req: SetIamPolicyProjectsL
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_BACKUP_PLANS, to, move call, move about)? {
@@ -3006,7 +3006,7 @@ pub fn set_iam_policy_projects_locations_backup_plans_backups(req: SetIamPolicyP
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_BACKUP_PLANS_BACKUPS, to, move call, move about)? {
@@ -3058,7 +3058,7 @@ pub fn set_iam_policy_projects_locations_backup_plans_backups_volume_backups(req
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_BACKUP_PLANS_BACKUPS_VOLUME_BACKUPS, to, move call, move about)? {
@@ -3110,7 +3110,7 @@ pub fn set_iam_policy_projects_locations_restore_plans(req: SetIamPolicyProjects
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_RESTORE_PLANS, to, move call, move about)? {
@@ -3162,7 +3162,7 @@ pub fn set_iam_policy_projects_locations_restore_plans_restores(req: SetIamPolic
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_RESTORE_PLANS_RESTORES, to, move call, move about)? {
@@ -3214,7 +3214,7 @@ pub fn set_iam_policy_projects_locations_restore_plans_restores_volume_restores(
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_RESTORE_PLANS_RESTORES_VOLUME_RESTORES, to, move call, move about)? {

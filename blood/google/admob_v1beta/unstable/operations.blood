@@ -47,7 +47,7 @@ pub fn batch_create_accounts_ad_unit_mappings(req: BatchCreateAccountsAdUnitMapp
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_ACCOUNTS_AD_UNIT_MAPPINGS, to, move call, move about)? {
@@ -160,7 +160,7 @@ pub fn create_accounts_ad_units_ad_unit_mappings(req: CreateAccountsAdUnitsAdUni
     w.field_opt("displayName", req.display_name)
     w.field_opt("adapterId", req.adapter_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_AD_UNITS_AD_UNIT_MAPPINGS, to, move call, move about)? {
@@ -216,7 +216,7 @@ pub fn create_accounts_apps(req: CreateAccountsAppsRequest) -> App
     w.field_opt("manualAppInfo", req.manual_app_info)
     w.field_opt("platform", req.platform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_APPS, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_accounts_mediation_groups(req: CreateAccountsMediationGroupsReques
     w.field_opt("displayName", req.display_name)
     w.field_opt("targeting", req.targeting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_MEDIATION_GROUPS, to, move call, move about)? {
@@ -335,7 +335,7 @@ pub fn create_accounts_mediation_groups_mediation_ab_experiments(req: CreateAcco
     w.field_opt("treatmentTrafficPercentage", req.treatment_traffic_percentage)
     w.field_opt("experimentId", req.experiment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_MEDIATION_GROUPS_MEDIATION_AB_EXPERIMENTS, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn generate_accounts_campaign_report(req: GenerateAccountsCampaignReportRequ
     w.begin_object()
     w.field_opt("reportSpec", req.report_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCOUNTS_CAMPAIGN_REPORT, to, move call, move about)? {
@@ -436,7 +436,7 @@ pub fn generate_accounts_mediation_report(req: GenerateAccountsMediationReportRe
     w.begin_object()
     w.field_opt("reportSpec", req.report_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCOUNTS_MEDIATION_REPORT, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn generate_accounts_network_report(req: GenerateAccountsNetworkReportReques
     w.begin_object()
     w.field_opt("reportSpec", req.report_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCOUNTS_NETWORK_REPORT, to, move call, move about)? {
@@ -1026,7 +1026,7 @@ pub fn patch_accounts_mediation_groups(req: PatchAccountsMediationGroupsRequest)
     w.field_opt("displayName", req.display_name)
     w.field_opt("targeting", req.targeting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_MEDIATION_GROUPS, to, move call, move about)? {
@@ -1077,7 +1077,7 @@ pub fn stop_accounts_mediation_groups_mediation_ab_experiments(req: StopAccounts
     w.begin_object()
     w.field_opt("variantChoice", req.variant_choice)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STOP_ACCOUNTS_MEDIATION_GROUPS_MEDIATION_AB_EXPERIMENTS, to, move call, move about)? {

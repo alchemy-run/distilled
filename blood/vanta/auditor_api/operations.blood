@@ -243,7 +243,7 @@ pub fn create_custom_control(req: CreateCustomControlRequest) -> AuditorApiContr
     w.field_patch("sections", req.sections)
     w.field_patch("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_CONTROL, to, move call, move about)? {
@@ -285,7 +285,7 @@ pub fn create_custom_evidence_request(req: CreateCustomEvidenceRequestRequest) -
     w.field("isRestricted", req.is_restricted)
     w.field_str("auditorEmail", req.auditor_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_EVIDENCE_REQUEST, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn create_information_request(req: CreateInformationRequestRequest) -> Infor
     w.field_patch("evidenceCaptureDate", req.evidence_capture_date)
     w.field_opt("additionalControlIds", req.additional_control_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INFORMATION_REQUEST, to, move call, move about)? {
@@ -2282,7 +2282,7 @@ pub fn update_audit_evidence(req: UpdateAuditEvidenceRequest) -> Evidence
     w.begin_object()
     w.field_opt("statusUpdate", req.status_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUDIT_EVIDENCE, to, move call, move about)? {
@@ -2415,7 +2415,7 @@ pub fn update_information_request(req: UpdateInformationRequestRequest) -> Infor
     w.field_opt("additionalControlIds", req.additional_control_ids)
     w.field_opt("linkedControlIds", req.linked_control_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INFORMATION_REQUEST, to, move call, move about)? {
@@ -2606,7 +2606,7 @@ pub fn upsert_assessment_for_control(req: UpsertAssessmentForControlRequest) -> 
     w.field_str("justification", req.justification)
     w.field_str("auditorEmail", req.auditor_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_ASSESSMENT_FOR_CONTROL, to, move call, move about)? {

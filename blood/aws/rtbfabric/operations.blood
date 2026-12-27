@@ -56,7 +56,7 @@ pub fn accept_link(req: AcceptLinkRequest) -> AcceptLinkResponse
     w.field("logSettings", req.log_settings)
     w.field_opt("timeoutInMillis", req.timeout_in_millis)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ACCEPT_LINK, to, move call, move about)? {
@@ -177,7 +177,7 @@ pub fn create_inbound_external_link(req: CreateInboundExternalLinkRequest) -> Cr
     w.field("logSettings", req.log_settings)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INBOUND_EXTERNAL_LINK, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn create_link(req: CreateLinkRequest) -> CreateLinkResponse
     w.field("logSettings", req.log_settings)
     w.field_opt("timeoutInMillis", req.timeout_in_millis)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LINK, to, move call, move about)? {
@@ -371,7 +371,7 @@ pub fn create_outbound_external_link(req: CreateOutboundExternalLinkRequest) -> 
     w.field("logSettings", req.log_settings)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_OUTBOUND_EXTERNAL_LINK, to, move call, move about)? {
@@ -493,7 +493,7 @@ pub fn create_responder_gateway(req: CreateResponderGatewayRequest) -> CreateRes
     w.field_opt("gatewayType", req.gateway_type)
     w.field_opt("clientRoutingPolicy", req.client_routing_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESPONDER_GATEWAY, to, move call, move about)? {
@@ -2360,7 +2360,7 @@ pub fn update_link(req: UpdateLinkRequest) -> UpdateLinkResponse
     w.field_opt("timeoutInMillis", req.timeout_in_millis)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LINK, to, move call, move about)? {
@@ -2421,7 +2421,7 @@ pub fn update_link_module_flow(req: UpdateLinkModuleFlowRequest) -> UpdateLinkMo
     w.field_str("clientToken", req.client_token)
     w.field("modules", req.modules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LINK_MODULE_FLOW, to, move call, move about)? {
@@ -2610,7 +2610,7 @@ pub fn update_responder_gateway(req: UpdateResponderGatewayRequest) -> UpdateRes
     w.field_opt("description", req.description)
     w.field_opt("clientRoutingPolicy", req.client_routing_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESPONDER_GATEWAY, to, move call, move about)? {

@@ -85,7 +85,7 @@ pub fn list_todos(req: ListTodosRequest) -> ListTodosResponse
     w.field_opt("limit", req.limit)
     w.field_opt("cursor", req.cursor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TODOS, to, move call, move about)? {
@@ -172,7 +172,7 @@ pub fn update_todos(req: UpdateTodosRequest) -> UpdateTodosResponse
     w.field_opt("date_due", req.date_due)
     w.field_opt("date_snoozed_until", req.date_snoozed_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TODOS, to, move call, move about)? {

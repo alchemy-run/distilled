@@ -194,7 +194,7 @@ pub fn destroy_persistent_volumes(req: DestroyPersistentVolumesRequest) -> Destr
     w.field_opt("id", req.id)
     w.field_opt("tag", req.tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DESTROY_PERSISTENT_VOLUMES, to, move call, move about)? {
@@ -433,7 +433,7 @@ pub fn list_persistent_volumes(req: ListPersistentVolumesRequest) -> ListPersist
     w.field_opt("maxEntries", req.max_entries)
     w.field_opt("site", req.site)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_PERSISTENT_VOLUMES, to, move call, move about)? {

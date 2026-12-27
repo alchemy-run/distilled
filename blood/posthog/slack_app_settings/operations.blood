@@ -142,7 +142,7 @@ pub fn update_slack_app_settings_channel(req: UpdateSlackAppSettingsChannelReque
     w.field("untagged_question_mode", req.untagged_question_mode)
     w.field_patch("task_instructions", req.task_instructions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SLACK_APP_SETTINGS_CHANNEL, to, move call, move about)? {
@@ -186,7 +186,7 @@ pub fn update_slack_app_settings_personal_partial(req: UpdateSlackAppSettingsPer
     w.field_opt("feature_tips_enabled", req.feature_tips_enabled)
     w.field_opt("chatgpt_apps_mode", req.chatgpt_apps_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SLACK_APP_SETTINGS_PERSONAL_PARTIAL, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn update_slack_app_settings_workspace_partial(req: UpdateSlackAppSettingsWo
     w.field_patch("untagged_question_mode", req.untagged_question_mode)
     w.field_patch("thread_join_mode", req.thread_join_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SLACK_APP_SETTINGS_WORKSPACE_PARTIAL, to, move call, move about)? {

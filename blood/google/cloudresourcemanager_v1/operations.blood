@@ -268,7 +268,7 @@ pub fn create_projects(req: CreateProjectsRequest) -> Operation
     w.field_opt("projectNumber", req.project_number)
     w.field_opt("configuredCapabilities", req.configured_capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS, to, move call, move about)? {
@@ -1542,7 +1542,7 @@ pub fn set_iam_policy_organizations(req: SetIamPolicyOrganizationsRequest) -> Po
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS, to, move call, move about)? {
@@ -1619,7 +1619,7 @@ pub fn set_iam_policy_projects(req: SetIamPolicyProjectsRequest) -> Policy
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS, to, move call, move about)? {
@@ -1991,7 +1991,7 @@ pub fn update_projects(req: UpdateProjectsRequest) -> Project
     w.field_opt("projectNumber", req.project_number)
     w.field_opt("configuredCapabilities", req.configured_capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS, to, move call, move about)? {

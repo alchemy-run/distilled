@@ -311,7 +311,7 @@ pub fn create_detector_version(req: CreateDetectorVersionRequest) -> CreateDetec
     w.field_opt("ruleExecutionMode", req.rule_execution_mode)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DETECTOR_VERSION, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn create_model(req: CreateModelRequest) -> ()
     w.field_str("eventTypeName", req.event_type_name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MODEL, to, move call, move about)? {
@@ -452,7 +452,7 @@ pub fn create_model_version(req: CreateModelVersionRequest) -> CreateModelVersio
     w.field_opt("ingestedEventsDetail", req.ingested_events_detail)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MODEL_VERSION, to, move call, move about)? {
@@ -500,7 +500,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResult
     w.field("outcomes", req.outcomes)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -547,7 +547,7 @@ pub fn create_variable(req: CreateVariableRequest) -> ()
     w.field_opt("variableType", req.variable_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VARIABLE, to, move call, move about)? {
@@ -1084,7 +1084,7 @@ pub fn delete_model(req: DeleteModelRequest) -> ()
     w.field_str("modelId", req.model_id)
     w.field("modelType", req.model_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_MODEL, to, move call, move about)? {
@@ -1132,7 +1132,7 @@ pub fn delete_model_version(req: DeleteModelVersionRequest) -> ()
     w.field("modelType", req.model_type)
     w.field_str("modelVersionNumber", req.model_version_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_MODEL_VERSION, to, move call, move about)? {
@@ -1362,7 +1362,7 @@ pub fn describe_model_versions(req: DescribeModelVersionsRequest) -> DescribeMod
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MODEL_VERSIONS, to, move call, move about)? {
@@ -2283,7 +2283,7 @@ pub fn get_models(req: GetModelsRequest) -> GetModelsResult
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MODELS, to, move call, move about)? {
@@ -2344,7 +2344,7 @@ pub fn get_model_version(req: GetModelVersionRequest) -> GetModelVersionResult
     w.field("modelType", req.model_type)
     w.field_str("modelVersionNumber", req.model_version_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MODEL_VERSION, to, move call, move about)? {
@@ -2825,7 +2825,7 @@ pub fn put_event_type(req: PutEventTypeRequest) -> ()
     w.field_opt("tags", req.tags)
     w.field_opt("eventOrchestration", req.event_orchestration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_EVENT_TYPE, to, move call, move about)? {
@@ -2876,7 +2876,7 @@ pub fn put_external_model(req: PutExternalModelRequest) -> ()
     w.field("modelEndpointStatus", req.model_endpoint_status)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_EXTERNAL_MODEL, to, move call, move about)? {
@@ -3202,7 +3202,7 @@ pub fn update_detector_version(req: UpdateDetectorVersionRequest) -> ()
     w.field_opt("modelVersions", req.model_versions)
     w.field_opt("ruleExecutionMode", req.rule_execution_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DETECTOR_VERSION, to, move call, move about)? {
@@ -3298,7 +3298,7 @@ pub fn update_detector_version_status(req: UpdateDetectorVersionStatusRequest) -
     w.field_str("detectorVersionId", req.detector_version_id)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DETECTOR_VERSION_STATUS, to, move call, move about)? {
@@ -3395,7 +3395,7 @@ pub fn update_list(req: UpdateListRequest) -> ()
     w.field_opt("updateMode", req.update_mode)
     w.field_opt("variableType", req.variable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LIST, to, move call, move about)? {
@@ -3442,7 +3442,7 @@ pub fn update_model(req: UpdateModelRequest) -> ()
     w.field("modelType", req.model_type)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MODEL, to, move call, move about)? {
@@ -3495,7 +3495,7 @@ pub fn update_model_version(req: UpdateModelVersionRequest) -> UpdateModelVersio
     w.field_opt("ingestedEventsDetail", req.ingested_events_detail)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MODEL_VERSION, to, move call, move about)? {
@@ -3547,7 +3547,7 @@ pub fn update_model_version_status(req: UpdateModelVersionStatusRequest) -> ()
     w.field_str("modelVersionNumber", req.model_version_number)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MODEL_VERSION_STATUS, to, move call, move about)? {
@@ -3644,7 +3644,7 @@ pub fn update_rule_version(req: UpdateRuleVersionRequest) -> UpdateRuleVersionRe
     w.field("outcomes", req.outcomes)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RULE_VERSION, to, move call, move about)? {

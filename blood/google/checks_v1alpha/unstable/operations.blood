@@ -100,7 +100,7 @@ pub fn classify_content_aisafety(req: ClassifyContentAisafetyRequest) -> GoogleC
     w.field_opt("classifierVersion", req.classifier_version)
     w.field_opt("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLASSIFY_CONTENT_AISAFETY, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn generate_accounts_repos_scans(req: GenerateAccountsReposScansRequest) -> 
     w.field_opt("scmMetadata", req.scm_metadata)
     w.field_opt("localScanPath", req.local_scan_path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCOUNTS_REPOS_SCANS, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn upload_media(req: UploadMediaRequest) -> Operation
     w.field_opt("codeReferenceId", req.code_reference_id)
     w.field_opt("appBinaryFileType", req.app_binary_file_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v1alpha/"

@@ -278,7 +278,7 @@ pub fn update_public_subnet(req: UpdatePublicSubnetRequest) -> UpdatePublicSubne
     w.field_opt("type", req.r#type)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PUBLIC_SUBNET, to, move call, move about)? {

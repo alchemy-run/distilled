@@ -183,7 +183,7 @@ pub fn create_v2_build(req: CreateV2BuildRequest) -> V2CreateBuildResponse
     w.field_str("uploadSha256", req.upload_sha256)
     w.field_str("uploadSizeBytes", req.upload_size_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_V2_BUILD, to, move call, move about)? {
@@ -287,7 +287,7 @@ pub fn create_v2_replay(req: CreateV2ReplayRequest) -> V2CreateReplayResponse
     w.field("statuses", req.statuses)
     w.field_str("until", req.until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_V2_REPLAY, to, move call, move about)? {
@@ -2268,7 +2268,7 @@ pub fn v2_create_deploy(req: V2CreateDeployRequest) -> V2CreateDeployResponse
     w.field_str("uploadSha256", req.upload_sha256)
     w.field_str("uploadSizeBytes", req.upload_size_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V2_CREATE_DEPLOY, to, move call, move about)? {

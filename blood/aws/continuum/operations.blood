@@ -511,7 +511,7 @@ pub fn create_code_finding(req: CreateCodeFindingInput) -> CreateCodeFindingOutp
     w.field("ocsfDocument", req.ocsf_document)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_FINDING, to, move call, move about)? {
@@ -635,7 +635,7 @@ pub fn create_collector(req: CreateCollectorInput) -> CreateCollectorOutput
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COLLECTOR, to, move call, move about)? {
@@ -691,7 +691,7 @@ pub fn create_environment(req: CreateEnvironmentInput) -> CreateEnvironmentOutpu
     w.field_opt("configuration", req.configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -760,7 +760,7 @@ pub fn create_integration(req: CreateIntegrationInput) -> CreateIntegrationOutpu
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -874,7 +874,7 @@ pub fn create_pentest(req: CreatePentestInput) -> CreatePentestOutput
     w.field_opt("vpcConfig", req.vpc_config)
     w.field_opt("maxTaskHours", req.max_task_hours)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PENTEST, to, move call, move about)? {
@@ -981,7 +981,7 @@ pub fn create_supply_chain_policy_exception(req: CreateSupplyChainPolicyExceptio
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SUPPLY_CHAIN_POLICY_EXCEPTION, to, move call, move about)? {
@@ -1033,7 +1033,7 @@ pub fn create_target_domain(req: CreateTargetDomainInput) -> CreateTargetDomainO
     w.field("verificationMethod", req.verification_method)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TARGET_DOMAIN, to, move call, move about)? {
@@ -4158,7 +4158,7 @@ pub fn start_integration_authorization(req: StartIntegrationAuthorizationInput) 
     w.field("providerType", req.provider_type)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_INTEGRATION_AUTHORIZATION, to, move call, move about)? {
@@ -4272,7 +4272,7 @@ pub fn start_pentest_job(req: StartPentestJobInput) -> StartPentestJobOutput
     w.field_opt("jobType", req.job_type)
     w.field_opt("selectedFindingIds", req.selected_finding_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PENTEST_JOB, to, move call, move about)? {
@@ -4652,7 +4652,7 @@ pub fn update_environment(req: UpdateEnvironmentInput) -> UpdateEnvironmentOutpu
     w.field_opt("name", req.name)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -4778,7 +4778,7 @@ pub fn update_pentest(req: UpdatePentestInput) -> UpdatePentestOutput
     w.field_opt("vpcConfig", req.vpc_config)
     w.field_opt("maxTaskHours", req.max_task_hours)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PENTEST, to, move call, move about)? {
@@ -4841,7 +4841,7 @@ pub fn update_pentest_finding(req: UpdatePentestFindingInput) -> ()
     w.field_opt("attackScript", req.attack_script)
     w.field_opt("reasoning", req.reasoning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PENTEST_FINDING, to, move call, move about)? {
@@ -5007,7 +5007,7 @@ pub fn update_supply_chain_policy_exception(req: UpdateSupplyChainPolicyExceptio
     w.begin_object()
     w.field("exception", req.exception)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUPPLY_CHAIN_POLICY_EXCEPTION, to, move call, move about)? {
@@ -5061,7 +5061,7 @@ pub fn update_target_domain(req: UpdateTargetDomainInput) -> UpdateTargetDomainO
     w.begin_object()
     w.field("verificationMethod", req.verification_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TARGET_DOMAIN, to, move call, move about)? {

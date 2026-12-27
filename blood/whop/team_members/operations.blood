@@ -45,7 +45,7 @@ pub fn create_team_member(req: CreateTeamMemberRequest) -> TeamMember
     w.field("role", req.role)
     w.field_opt("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -305,7 +305,7 @@ pub fn update_team_member(req: UpdateTeamMemberRequest) -> TeamMember
     w.begin_object()
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEAM_MEMBER, to, move call, move about)? {

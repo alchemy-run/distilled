@@ -50,7 +50,7 @@ pub fn activate_kms_signing_key(req: ActivateKmsSigningKeyRequest) -> ActivateKm
     w.begin_object()
     w.field_opt("revokePreviousAfterHours", req.revoke_previous_after_hours)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACTIVATE_KMS_SIGNING_KEY, to, move call, move about)? {
@@ -224,7 +224,7 @@ pub fn create_kms_signing_key(req: CreateKmsSigningKeyRequest) -> CreateKmsSigni
     w.field_opt("importKey", req.import_key)
     w.field_opt("importKeyId", req.import_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KMS_SIGNING_KEY, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn sign_kms_token(req: SignKmsTokenRequest) -> SignKmsTokenResponse
     w.field_opt("headers", req.headers)
     w.field_patch("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_KMS_TOKEN, to, move call, move about)? {

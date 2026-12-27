@@ -60,7 +60,7 @@ pub fn accept_match(req: AcceptMatchInput) -> ()
     w.field("PlayerIds", req.player_ids)
     w.field("AcceptanceType", req.acceptance_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ACCEPT_MATCH, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn claim_game_server(req: ClaimGameServerInput) -> ClaimGameServerOutput
     w.field_opt("GameServerData", req.game_server_data)
     w.field_opt("FilterOption", req.filter_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CLAIM_GAME_SERVER, to, move call, move about)? {
@@ -192,7 +192,7 @@ pub fn create_alias(req: CreateAliasInput) -> CreateAliasOutput
     w.field("RoutingStrategy", req.routing_strategy)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ALIAS, to, move call, move about)? {
@@ -269,7 +269,7 @@ pub fn create_build(req: CreateBuildInput) -> CreateBuildOutput
     w.field_opt("Tags", req.tags)
     w.field_opt("ServerSdkVersion", req.server_sdk_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BUILD, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn create_container_fleet(req: CreateContainerFleetInput) -> CreateContainer
     w.field_opt("Tags", req.tags)
     w.field_opt("PlayerGatewayMode", req.player_gateway_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTAINER_FLEET, to, move call, move about)? {
@@ -596,7 +596,7 @@ pub fn create_fleet(req: CreateFleetInput) -> CreateFleetOutput
     w.field_opt("PlayerGatewayMode", req.player_gateway_mode)
     w.field_opt("PlayerGatewayConfiguration", req.player_gateway_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FLEET, to, move call, move about)? {
@@ -944,7 +944,7 @@ pub fn create_game_session_queue(req: CreateGameSessionQueueInput) -> CreateGame
     w.field_opt("Tags", req.tags)
     w.field_opt("LogConfiguration", req.log_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GAME_SESSION_QUEUE, to, move call, move about)? {
@@ -1070,7 +1070,7 @@ pub fn create_matchmaking_configuration(req: CreateMatchmakingConfigurationInput
     w.field_opt("FlexMatchMode", req.flex_match_mode)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MATCHMAKING_CONFIGURATION, to, move call, move about)? {
@@ -1858,7 +1858,7 @@ pub fn delete_game_server_group(req: DeleteGameServerGroupInput) -> DeleteGameSe
     w.field_str("GameServerGroupName", req.game_server_group_name)
     w.field_opt("DeleteOption", req.delete_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_GAME_SERVER_GROUP, to, move call, move about)? {
@@ -2667,7 +2667,7 @@ pub fn describe_container_group_port_mappings(req: DescribeContainerGroupPortMap
     w.field_opt("InstanceId", req.instance_id)
     w.field_opt("ContainerName", req.container_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONTAINER_GROUP_PORT_MAPPINGS, to, move call, move about)? {
@@ -2747,7 +2747,7 @@ pub fn describe_ec2_instance_limits(req: DescribeEC2InstanceLimitsInput) -> Desc
     w.field_opt("EC2InstanceType", req.ec2_instance_type)
     w.field_opt("Location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EC2_INSTANCE_LIMITS, to, move call, move about)? {
@@ -4470,7 +4470,7 @@ pub fn describe_scaling_policies(req: DescribeScalingPoliciesInput) -> DescribeS
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SCALING_POLICIES, to, move call, move about)? {
@@ -4995,7 +4995,7 @@ pub fn list_aliases(req: ListAliasesInput) -> ListAliasesOutput
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ALIASES, to, move call, move about)? {
@@ -5078,7 +5078,7 @@ pub fn list_builds(req: ListBuildsInput) -> ListBuildsOutput
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILDS, to, move call, move about)? {
@@ -5173,7 +5173,7 @@ pub fn list_compute(req: ListComputeInput) -> ListComputeOutput
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMPUTE, to, move call, move about)? {
@@ -5349,7 +5349,7 @@ pub fn list_container_group_definitions(req: ListContainerGroupDefinitionsInput)
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTAINER_GROUP_DEFINITIONS, to, move call, move about)? {
@@ -5772,7 +5772,7 @@ pub fn list_game_servers(req: ListGameServersInput) -> ListGameServersOutput
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GAME_SERVERS, to, move call, move about)? {
@@ -5853,7 +5853,7 @@ pub fn list_locations(req: ListLocationsInput) -> ListLocationsOutput
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LOCATIONS, to, move call, move about)? {
@@ -6404,7 +6404,7 @@ pub fn resume_game_server_group(req: ResumeGameServerGroupInput) -> ResumeGameSe
     w.field_str("GameServerGroupName", req.game_server_group_name)
     w.field("ResumeActions", req.resume_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESUME_GAME_SERVER_GROUP, to, move call, move about)? {
@@ -6598,7 +6598,7 @@ pub fn start_fleet_actions(req: StartFleetActionsInput) -> StartFleetActionsOutp
     w.field("Actions", req.actions)
     w.field_opt("Location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_FLEET_ACTIONS, to, move call, move about)? {
@@ -6895,7 +6895,7 @@ pub fn stop_fleet_actions(req: StopFleetActionsInput) -> StopFleetActionsOutput
     w.field("Actions", req.actions)
     w.field_opt("Location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(STOP_FLEET_ACTIONS, to, move call, move about)? {
@@ -7053,7 +7053,7 @@ pub fn suspend_game_server_group(req: SuspendGameServerGroupInput) -> SuspendGam
     w.field_str("GameServerGroupName", req.game_server_group_name)
     w.field("SuspendActions", req.suspend_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SUSPEND_GAME_SERVER_GROUP, to, move call, move about)? {
@@ -7187,7 +7187,7 @@ pub fn terminate_game_session(req: TerminateGameSessionInput) -> TerminateGameSe
     w.field_str("GameSessionId", req.game_session_id)
     w.field("TerminationMode", req.termination_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TERMINATE_GAME_SESSION, to, move call, move about)? {
@@ -7295,7 +7295,7 @@ pub fn update_alias(req: UpdateAliasInput) -> UpdateAliasOutput
     w.field_opt("Description", req.description)
     w.field_opt("RoutingStrategy", req.routing_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ALIAS, to, move call, move about)? {
@@ -7430,7 +7430,7 @@ pub fn update_container_fleet(req: UpdateContainerFleetInput) -> UpdateContainer
     w.field_opt("LogConfiguration", req.log_configuration)
     w.field_opt("RemoveAttributes", req.remove_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONTAINER_FLEET, to, move call, move about)? {
@@ -7574,7 +7574,7 @@ pub fn update_fleet_attributes(req: UpdateFleetAttributesInput) -> UpdateFleetAt
     w.field_opt("MetricGroups", req.metric_groups)
     w.field_opt("AnywhereConfiguration", req.anywhere_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLEET_ATTRIBUTES, to, move call, move about)? {
@@ -7668,7 +7668,7 @@ pub fn update_fleet_capacity(req: UpdateFleetCapacityInput) -> UpdateFleetCapaci
     w.field_opt("Location", req.location)
     w.field_opt("ManagedCapacityConfiguration", req.managed_capacity_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLEET_CAPACITY, to, move call, move about)? {
@@ -7728,7 +7728,7 @@ pub fn update_fleet_port_settings(req: UpdateFleetPortSettingsInput) -> UpdateFl
     w.field_opt("InboundPermissionAuthorizations", req.inbound_permission_authorizations)
     w.field_opt("InboundPermissionRevocations", req.inbound_permission_revocations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLEET_PORT_SETTINGS, to, move call, move about)? {
@@ -7794,7 +7794,7 @@ pub fn update_game_server(req: UpdateGameServerInput) -> UpdateGameServerOutput
     w.field_opt("UtilizationStatus", req.utilization_status)
     w.field_opt("HealthCheck", req.health_check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GAME_SERVER, to, move call, move about)? {
@@ -7853,7 +7853,7 @@ pub fn update_game_server_group(req: UpdateGameServerGroupInput) -> UpdateGameSe
     w.field_opt("GameServerProtectionPolicy", req.game_server_protection_policy)
     w.field_opt("BalancingStrategy", req.balancing_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GAME_SERVER_GROUP, to, move call, move about)? {
@@ -7907,7 +7907,7 @@ pub fn update_game_session(req: UpdateGameSessionInput) -> UpdateGameSessionOutp
     w.field_opt("ProtectionPolicy", req.protection_policy)
     w.field_opt("GameProperties", req.game_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GAME_SESSION, to, move call, move about)? {
@@ -7966,7 +7966,7 @@ pub fn update_game_session_queue(req: UpdateGameSessionQueueInput) -> UpdateGame
     w.field_opt("AddLogDeliveryDestinations", req.add_log_delivery_destinations)
     w.field_opt("RemoveLogDeliveryDestinations", req.remove_log_delivery_destinations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GAME_SESSION_QUEUE, to, move call, move about)? {
@@ -8026,7 +8026,7 @@ pub fn update_matchmaking_configuration(req: UpdateMatchmakingConfigurationInput
     w.field_opt("BackfillMode", req.backfill_mode)
     w.field_opt("FlexMatchMode", req.flex_match_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MATCHMAKING_CONFIGURATION, to, move call, move about)? {

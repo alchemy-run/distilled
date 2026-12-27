@@ -144,7 +144,7 @@ pub fn artifact_manifests_create_or_update(req: ArtifactManifestsCreateOrUpdateR
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ARTIFACT_MANIFESTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -187,7 +187,7 @@ pub fn artifact_stores_create_or_update(req: ArtifactStoresCreateOrUpdateRequest
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ARTIFACT_STORES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -868,7 +868,7 @@ pub fn execute_network_function_request(req: ExecuteNetworkFunctionRequestReques
     w.field_str("serviceEndpoint", req.service_endpoint)
     w.field("requestMetadata", req.request_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_NETWORK_FUNCTION_REQUEST, to, move call, move about)? {
@@ -3026,7 +3026,7 @@ pub fn network_function_definition_versions_create_or_update(req: NetworkFunctio
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NETWORK_FUNCTION_DEFINITION_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3199,7 +3199,7 @@ pub fn publishers_create_or_update(req: PublishersCreateOrUpdateRequest) -> Publ
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUBLISHERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3332,7 +3332,7 @@ pub fn sites_create_or_update(req: SitesCreateOrUpdateRequest) -> SitesCreateOrU
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SITES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3426,7 +3426,7 @@ pub fn update_artifact_manifest_state(req: UpdateArtifactManifestStateRequest) -
     w.begin_object()
     w.field_opt("artifactManifestState", req.artifact_manifest_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ARTIFACT_MANIFEST_STATE, to, move call, move about)? {
@@ -3557,7 +3557,7 @@ pub fn update_configuration_group_schema_state(req: UpdateConfigurationGroupSche
     w.begin_object()
     w.field_opt("versionState", req.version_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION_GROUP_SCHEMA_STATE, to, move call, move about)? {
@@ -3731,7 +3731,7 @@ pub fn update_network_function_definition_version_state(req: UpdateNetworkFuncti
     w.begin_object()
     w.field_opt("versionState", req.version_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_FUNCTION_DEFINITION_VERSION_STATE, to, move call, move about)? {
@@ -3905,7 +3905,7 @@ pub fn update_network_service_design_version_state(req: UpdateNetworkServiceDesi
     w.begin_object()
     w.field_opt("versionState", req.version_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NETWORK_SERVICE_DESIGN_VERSION_STATE, to, move call, move about)? {
@@ -3956,7 +3956,7 @@ pub fn update_proxy_artifact_state(req: UpdateProxyArtifactStateRequest) -> Upda
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROXY_ARTIFACT_STATE, to, move call, move about)? {

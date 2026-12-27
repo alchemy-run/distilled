@@ -272,7 +272,7 @@ pub fn delete_anomaly_detector(req: DeleteAnomalyDetectorInput) -> ()
     w.field_opt("SingleMetricAnomalyDetector", req.single_metric_anomaly_detector)
     w.field_opt("MetricMathAnomalyDetector", req.metric_math_anomaly_detector)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ANOMALY_DETECTOR, to, move call, move about)? {
@@ -709,7 +709,7 @@ pub fn describe_alarms_for_metric(req: DescribeAlarmsForMetricInput) -> Describe
     w.field_opt("Period", req.period)
     w.field_opt("Unit", req.unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ALARMS_FOR_METRIC, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn describe_anomaly_detectors(req: DescribeAnomalyDetectorsInput) -> Describ
     w.field_opt("Dimensions", req.dimensions)
     w.field_opt("AnomalyDetectorTypes", req.anomaly_detector_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ANOMALY_DETECTORS, to, move call, move about)? {
@@ -1673,7 +1673,7 @@ pub fn list_alarm_mute_rules(req: ListAlarmMuteRulesInput) -> ListAlarmMuteRules
     w.field_opt("MaxRecords", req.max_records)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ALARM_MUTE_RULES, to, move call, move about)? {
@@ -1985,7 +1985,7 @@ pub fn list_metrics(req: ListMetricsInput) -> ListMetricsOutput
     w.field_opt("IncludeLinkedAccounts", req.include_linked_accounts)
     w.field_opt("OwningAccount", req.owning_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_METRICS, to, move call, move about)? {
@@ -2768,7 +2768,7 @@ pub fn put_metric_data_query_definition(req: PutMetricDataQueryDefinitionInput) 
     w.field("Type", req.r#type)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_METRIC_DATA_QUERY_DEFINITION, to, move call, move about)? {
@@ -2842,7 +2842,7 @@ pub fn put_metric_stream(req: PutMetricStreamInput) -> PutMetricStreamOutput
     w.field_opt("StatisticsConfigurations", req.statistics_configurations)
     w.field_opt("IncludeLinkedAccountsMetrics", req.include_linked_accounts_metrics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_METRIC_STREAM, to, move call, move about)? {

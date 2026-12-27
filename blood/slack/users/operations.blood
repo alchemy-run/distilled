@@ -297,7 +297,7 @@ pub fn set_photo(req: SetPhotoRequest) -> SetPhotoResponse
     w.field_opt("crop_y", req.crop_y)
     w.field_opt("image", req.image)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PHOTO, to, move call, move about)? {
@@ -329,7 +329,7 @@ pub fn set_presence(req: SetPresenceRequest) -> SetPresenceResponse
     w.begin_object()
     w.field("presence", req.presence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PRESENCE, to, move call, move about)? {

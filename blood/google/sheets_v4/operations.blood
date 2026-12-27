@@ -125,7 +125,7 @@ pub fn batch_clear_by_data_filter_spreadsheets_values(req: BatchClearByDataFilte
     w.begin_object()
     w.field_opt("dataFilters", req.data_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CLEAR_BY_DATA_FILTER_SPREADSHEETS_VALUES, to, move call, move about)? {
@@ -688,7 +688,7 @@ pub fn get_by_data_filter_spreadsheets(req: GetByDataFilterSpreadsheetsRequest) 
     w.field_opt("commentsViewMode", req.comments_view_mode)
     w.field_opt("dataFilters", req.data_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_BY_DATA_FILTER_SPREADSHEETS, to, move call, move about)? {
@@ -900,7 +900,7 @@ pub fn search_spreadsheets_developer_metadata(req: SearchSpreadsheetsDeveloperMe
     w.begin_object()
     w.field_opt("dataFilters", req.data_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_SPREADSHEETS_DEVELOPER_METADATA, to, move call, move about)? {

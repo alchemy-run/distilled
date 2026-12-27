@@ -386,7 +386,7 @@ pub fn list_deployment_pattern_versions(req: ListDeploymentPatternVersionsInput)
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEPLOYMENT_PATTERN_VERSIONS, to, move call, move about)? {
@@ -462,7 +462,7 @@ pub fn list_deployments(req: ListDeploymentsInput) -> ListDeploymentsOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEPLOYMENTS, to, move call, move about)? {

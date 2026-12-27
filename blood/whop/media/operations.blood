@@ -47,7 +47,7 @@ pub fn generate_media_asset(req: GenerateMediaAssetRequest) -> MediaAsset
     w.field_opt("resolution", req.resolution)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

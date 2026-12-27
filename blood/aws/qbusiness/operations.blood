@@ -58,7 +58,7 @@ pub fn associate_permission(req: AssociatePermissionRequest) -> AssociatePermiss
     w.field_opt("conditions", req.conditions)
     w.field_str("principal", req.principal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_PERMISSION, to, move call, move about)? {
@@ -591,7 +591,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("personalizationConfiguration", req.personalization_configuration)
     w.field_opt("quickSightConfiguration", req.quick_sight_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -656,7 +656,7 @@ pub fn create_chat_response_configuration(req: CreateChatResponseConfigurationRe
     w.field("responseConfigurations", req.response_configurations)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHAT_RESPONSE_CONFIGURATION, to, move call, move about)? {
@@ -872,7 +872,7 @@ pub fn create_index(req: CreateIndexRequest) -> CreateIndexResponse
     w.field_opt("capacityConfiguration", req.capacity_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INDEX, to, move call, move about)? {
@@ -938,7 +938,7 @@ pub fn create_plugin(req: CreatePluginRequest) -> CreatePluginResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PLUGIN, to, move call, move about)? {
@@ -1070,7 +1070,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     w.field("type", req.r#type)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SUBSCRIPTION, to, move call, move about)? {
@@ -1202,7 +1202,7 @@ pub fn create_web_experience(req: CreateWebExperienceRequest) -> CreateWebExperi
     w.field_opt("browserExtensionConfiguration", req.browser_extension_configuration)
     w.field_opt("customizationConfiguration", req.customization_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_EXPERIENCE, to, move call, move about)? {
@@ -4491,7 +4491,7 @@ pub fn put_group(req: PutGroupRequest) -> ()
     w.field("groupMembers", req.group_members)
     w.field_opt("roleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_GROUP, to, move call, move about)? {
@@ -4874,7 +4874,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     w.field_opt("personalizationConfiguration", req.personalization_configuration)
     w.field_opt("autoSubscriptionConfiguration", req.auto_subscription_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -4940,7 +4940,7 @@ pub fn update_chat_controls_configuration(req: UpdateChatControlsConfigurationRe
     w.field_opt("creatorModeConfiguration", req.creator_mode_configuration)
     w.field_opt("hallucinationReductionConfiguration", req.hallucination_reduction_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHAT_CONTROLS_CONFIGURATION, to, move call, move about)? {
@@ -5003,7 +5003,7 @@ pub fn update_chat_response_configuration(req: UpdateChatResponseConfigurationRe
     w.field("responseConfigurations", req.response_configurations)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHAT_RESPONSE_CONFIGURATION, to, move call, move about)? {
@@ -5193,7 +5193,7 @@ pub fn update_index(req: UpdateIndexRequest) -> ()
     w.field_opt("capacityConfiguration", req.capacity_configuration)
     w.field_opt("documentAttributeConfigurations", req.document_attribute_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INDEX, to, move call, move about)? {
@@ -5257,7 +5257,7 @@ pub fn update_plugin(req: UpdatePluginRequest) -> ()
     w.field_opt("customPluginConfiguration", req.custom_plugin_configuration)
     w.field_opt("authConfiguration", req.auth_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PLUGIN, to, move call, move about)? {
@@ -5380,7 +5380,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> UpdateSubscription
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUBSCRIPTION, to, move call, move about)? {
@@ -5507,7 +5507,7 @@ pub fn update_web_experience(req: UpdateWebExperienceRequest) -> ()
     w.field_opt("browserExtensionConfiguration", req.browser_extension_configuration)
     w.field_opt("customizationConfiguration", req.customization_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WEB_EXPERIENCE, to, move call, move about)? {

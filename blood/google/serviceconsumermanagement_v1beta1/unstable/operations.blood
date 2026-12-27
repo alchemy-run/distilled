@@ -414,7 +414,7 @@ pub fn import_producer_overrides_services_consumer_quota_metrics(req: ImportProd
     w.field_opt("inlineSource", req.inline_source)
     w.field_opt("forceOnly", req.force_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_PRODUCER_OVERRIDES_SERVICES_CONSUMER_QUOTA_METRICS, to, move call, move about)? {

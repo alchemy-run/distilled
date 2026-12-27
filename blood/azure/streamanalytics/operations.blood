@@ -43,7 +43,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -291,7 +291,7 @@ pub fn functions_create_or_replace(req: FunctionsCreateOrReplaceRequest) -> Func
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FUNCTIONS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -618,7 +618,7 @@ pub fn inputs_create_or_replace(req: InputsCreateOrReplaceRequest) -> InputsCrea
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INPUTS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -1378,7 +1378,7 @@ pub fn outputs_create_or_replace(req: OutputsCreateOrReplaceRequest) -> OutputsC
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(OUTPUTS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -1501,7 +1501,7 @@ pub fn start_streaming_job(req: StartStreamingJobRequest) -> ()
     w.field_opt("outputStartMode", req.output_start_mode)
     w.field_opt("outputStartTime", req.output_start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_STREAMING_JOB, to, move call, move about)? {
@@ -1578,7 +1578,7 @@ pub fn streaming_jobs_create_or_replace(req: StreamingJobsCreateOrReplaceRequest
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STREAMING_JOBS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -1623,7 +1623,7 @@ pub fn test_function(req: TestFunctionRequest) -> TestFunctionResponse
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_FUNCTION, to, move call, move about)? {
@@ -1667,7 +1667,7 @@ pub fn test_input(req: TestInputRequest) -> ResourceTestStatus
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_INPUT, to, move call, move about)? {
@@ -1711,7 +1711,7 @@ pub fn test_output(req: TestOutputRequest) -> TestOutputResponse
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_OUTPUT, to, move call, move about)? {
@@ -1797,7 +1797,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -1841,7 +1841,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResponse
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FUNCTION, to, move call, move about)? {
@@ -1885,7 +1885,7 @@ pub fn update_input(req: UpdateInputRequest) -> UpdateInputResponse
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INPUT, to, move call, move about)? {
@@ -1929,7 +1929,7 @@ pub fn update_output(req: UpdateOutputRequest) -> UpdateOutputResponse
     w.field_opt("name", req.name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OUTPUT, to, move call, move about)? {
@@ -1972,7 +1972,7 @@ pub fn update_streaming_job(req: UpdateStreamingJobRequest) -> UpdateStreamingJo
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STREAMING_JOB, to, move call, move about)? {

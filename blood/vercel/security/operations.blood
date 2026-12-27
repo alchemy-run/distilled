@@ -101,7 +101,7 @@ pub fn add_bypass_ip(req: AddBypassIpRequest) -> AddBypassIpResponseBody
     w.field_opt("ttl", req.ttl)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_BYPASS_IP, to, move call, move about)? {
@@ -456,7 +456,7 @@ pub fn delete_page_integrity_resource(req: DeletePageIntegrityResourceRequest) -
     w.field_opt("resourceUrl", req.resource_url)
     w.field_opt("headerName", req.header_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_PAGE_INTEGRITY_RESOURCE, to, move call, move about)? {
@@ -1564,7 +1564,7 @@ pub fn put_page_integrity_config(req: PutPageIntegrityConfigRequest) -> PutPageI
     w.field_opt("connectSrcNormalizationRules", req.connect_src_normalization_rules)
     w.field_opt("scriptApprovalRules", req.script_approval_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PAGE_INTEGRITY_CONFIG, to, move call, move about)? {

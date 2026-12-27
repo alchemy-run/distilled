@@ -89,7 +89,7 @@ pub fn create_or_update_ledger_user(req: CreateOrUpdateLedgerUserRequest) -> Led
     w.begin_object()
     w.field("assignedRoles", req.assigned_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_LEDGER_USER, to, move call, move about)? {
@@ -127,7 +127,7 @@ pub fn create_or_update_user(req: CreateOrUpdateUserRequest) -> LedgerUser
     w.begin_object()
     w.field("assignedRole", req.assigned_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_USER, to, move call, move about)? {

@@ -37,7 +37,7 @@ pub fn create_metrics_characterize(req: CreateMetricsCharacterizeRequest) -> Met
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRICS_CHARACTERIZE, to, move call, move about)? {
@@ -81,7 +81,7 @@ pub fn create_metrics_dashboard_import(req: CreateMetricsDashboardImportRequest)
     w.field_opt("grafana_json", req.grafana_json)
     w.field_opt("image_base64", req.image_base64)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRICS_DASHBOARD_IMPORT, to, move call, move about)? {
@@ -158,7 +158,7 @@ pub fn create_metrics_query(req: CreateMetricsQueryRequest) -> MetricQueryRespon
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRICS_QUERY, to, move call, move about)? {
@@ -238,7 +238,7 @@ pub fn create_metrics_sample(req: CreateMetricsSampleRequest) -> MetricSamplesRe
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRICS_SAMPLE, to, move call, move about)? {
@@ -394,7 +394,7 @@ pub fn create_metrics_variable_option(req: CreateMetricsVariableOptionRequest) -
     w.field_patch("dateFrom", req.date_from)
     w.field_patch("dateTo", req.date_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METRICS_VARIABLE_OPTION, to, move call, move about)? {
@@ -933,7 +933,7 @@ pub fn metrics_dashboard_imports_validate_create(req: MetricsDashboardImportsVal
     w.field("panels", req.panels)
     w.field_patch("import_id", req.import_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(METRICS_DASHBOARD_IMPORTS_VALIDATE_CREATE, to, move call, move about)? {

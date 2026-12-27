@@ -774,7 +774,7 @@ pub fn post_access_domains(req: PostAccessDomainsRequest) -> std.json.Value
         w.field("verify", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ACCESS_DOMAINS, to, move call, move about)? {
@@ -822,7 +822,7 @@ pub fn post_access_domains_by_realm_sync(req: PostAccessDomainsByRealmSyncReques
     w.field_opt("remove-vanished", req.remove_vanished)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_ACCESS_DOMAINS_BY_REALM_SYNC, to, move call, move about)? {
@@ -982,7 +982,7 @@ pub fn post_access_tfa_by_userid(req: PostAccessTfaByUseridRequest) -> PostAcces
     w.field("type", req.r#type)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ACCESS_TFA_BY_USERID, to, move call, move about)? {
@@ -1265,7 +1265,7 @@ pub fn put_access_domains_by_realm(req: PutAccessDomainsByRealmRequest) -> std.j
         w.field("verify", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ACCESS_DOMAINS_BY_REALM, to, move call, move about)? {

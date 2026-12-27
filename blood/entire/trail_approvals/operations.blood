@@ -228,7 +228,7 @@ pub fn submit_change_approval(req: SubmitChangeApprovalRequest) -> TrailApproval
     w.field("event", req.event)
     w.field_opt("expected_head_sha", req.expected_head_sha)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_CHANGE_APPROVAL, to, move call, move about)? {
@@ -271,7 +271,7 @@ pub fn submit_trail_approval_by_slug(req: SubmitTrailApprovalBySlugRequest) -> T
     w.field("event", req.event)
     w.field_opt("expected_head_sha", req.expected_head_sha)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_TRAIL_APPROVAL_BY_SLUG, to, move call, move about)? {

@@ -47,7 +47,7 @@ pub fn create_schedule(req: CreateScheduleRequest) -> std.json.Value
     w.field_patch("timezone", req.timezone)
     w.field_opt("createdAt", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHEDULE, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> std.json.Value
     w.field_patch("timezone", req.timezone)
     w.field_opt("createdAt", req.created_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SCHEDULE, to, move call, move about)? {

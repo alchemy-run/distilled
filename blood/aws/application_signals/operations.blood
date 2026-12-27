@@ -41,7 +41,7 @@ pub fn batch_delete_instrumentation_configurations(req: BatchDeleteInstrumentati
     w.begin_object()
     w.field("DeletionTarget", req.deletion_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DELETE_INSTRUMENTATION_CONFIGURATIONS, to, move call, move about)? {
@@ -90,7 +90,7 @@ pub fn batch_get_service_level_objective_budget_report(req: BatchGetServiceLevel
     w.field("Timestamp", req.timestamp)
     w.field("SloIds", req.slo_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_SERVICE_LEVEL_OBJECTIVE_BUDGET_REPORT, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn batch_update_exclusion_windows(req: BatchUpdateExclusionWindowsInput) -> 
     w.field_opt("AddExclusionWindows", req.add_exclusion_windows)
     w.field_opt("RemoveExclusionWindows", req.remove_exclusion_windows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_EXCLUSION_WINDOWS, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn create_instrumentation_configuration(req: CreateInstrumentationConfigurat
     w.field("CaptureConfiguration", req.capture_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INSTRUMENTATION_CONFIGURATION, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn delete_instrumentation_configuration(req: DeleteInstrumentationConfigurat
     w.field("SignalType", req.signal_type)
     w.field("LocationIdentifier", req.location_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_INSTRUMENTATION_CONFIGURATION, to, move call, move about)? {
@@ -472,7 +472,7 @@ pub fn get_instrumentation_configuration(req: GetInstrumentationConfigurationReq
     w.field("SignalType", req.signal_type)
     w.field("LocationIdentifier", req.location_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_INSTRUMENTATION_CONFIGURATION, to, move call, move about)? {
@@ -527,7 +527,7 @@ pub fn get_instrumentation_configuration_status(req: GetInstrumentationConfigura
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_INSTRUMENTATION_CONFIGURATION_STATUS, to, move call, move about)? {
@@ -700,7 +700,7 @@ pub fn list_audit_findings(req: ListAuditFindingsInput) -> ListAuditFindingsOutp
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AUDIT_FINDINGS, to, move call, move about)? {
@@ -753,7 +753,7 @@ pub fn list_entity_events(req: ListEntityEventsInput) -> ListEntityEventsOutput
     w.field("StartTime", req.start_time)
     w.field("EndTime", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENTITY_EVENTS, to, move call, move about)? {
@@ -890,7 +890,7 @@ pub fn list_instrumentation_configurations(req: ListInstrumentationConfiguration
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INSTRUMENTATION_CONFIGURATIONS, to, move call, move about)? {
@@ -1243,7 +1243,7 @@ pub fn list_service_level_objectives(req: ListServiceLevelObjectivesInput) -> Li
     w.field_opt("MetricSourceTypes", req.metric_source_types)
     w.field_opt("MetricSource", req.metric_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SERVICE_LEVEL_OBJECTIVES, to, move call, move about)? {
@@ -1499,7 +1499,7 @@ pub fn list_service_states(req: ListServiceStatesInput) -> ListServiceStatesOutp
     w.field_opt("AwsAccountId", req.aws_account_id)
     w.field_opt("AttributeFilters", req.attribute_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SERVICE_STATES, to, move call, move about)? {
@@ -1664,7 +1664,7 @@ pub fn report_instrumentation_configuration_status(req: ReportInstrumentationCon
     w.field_str("Environment", req.environment)
     w.field("Configurations", req.configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REPORT_INSTRUMENTATION_CONFIGURATION_STATUS, to, move call, move about)? {

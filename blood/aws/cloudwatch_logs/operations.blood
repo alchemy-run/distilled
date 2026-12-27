@@ -495,7 +495,7 @@ pub fn create_log_anomaly_detector(req: CreateLogAnomalyDetectorRequest) -> Crea
     w.field_opt("anomalyVisibilityTime", req.anomaly_visibility_time)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOG_ANOMALY_DETECTOR, to, move call, move about)? {
@@ -560,7 +560,7 @@ pub fn create_log_group(req: CreateLogGroupRequest) -> ()
     w.field_opt("logGroupClass", req.log_group_class)
     w.field_opt("deletionProtectionEnabled", req.deletion_protection_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOG_GROUP, to, move call, move about)? {
@@ -726,7 +726,7 @@ pub fn create_scheduled_query(req: CreateScheduledQueryRequest) -> CreateSchedul
     w.field_opt("state", req.state)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCHEDULED_QUERY, to, move call, move about)? {
@@ -797,7 +797,7 @@ pub fn delete_account_policy(req: DeleteAccountPolicyRequest) -> DeleteAccountPo
     w.field("policyType", req.policy_type)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_ACCOUNT_POLICY, to, move call, move about)? {
@@ -1760,7 +1760,7 @@ pub fn describe_account_policies(req: DescribeAccountPoliciesRequest) -> Describ
     w.field_opt("accountIdentifiers", req.account_identifiers)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ACCOUNT_POLICIES, to, move call, move about)? {
@@ -1809,7 +1809,7 @@ pub fn describe_configuration_templates(req: DescribeConfigurationTemplatesReque
     w.field_opt("nextToken", req.next_token)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONFIGURATION_TEMPLATES, to, move call, move about)? {
@@ -2200,7 +2200,7 @@ pub fn describe_export_tasks(req: DescribeExportTasksRequest) -> DescribeExportT
     w.field_opt("nextToken", req.next_token)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EXPORT_TASKS, to, move call, move about)? {
@@ -2246,7 +2246,7 @@ pub fn describe_field_indexes(req: DescribeFieldIndexesRequest) -> DescribeField
     w.field_opt("indexCategories", req.index_categories)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_FIELD_INDEXES, to, move call, move about)? {
@@ -2294,7 +2294,7 @@ pub fn describe_import_task_batches(req: DescribeImportTaskBatchesRequest) -> De
     w.field_opt("limit", req.limit)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMPORT_TASK_BATCHES, to, move call, move about)? {
@@ -2342,7 +2342,7 @@ pub fn describe_import_tasks(req: DescribeImportTasksRequest) -> DescribeImportT
     w.field_opt("limit", req.limit)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMPORT_TASKS, to, move call, move about)? {
@@ -2455,7 +2455,7 @@ pub fn describe_log_groups(req: DescribeLogGroupsRequest) -> DescribeLogGroupsRe
     w.field_opt("logGroupClass", req.log_group_class)
     w.field_opt("logGroupIdentifiers", req.log_group_identifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_LOG_GROUPS, to, move call, move about)? {
@@ -2542,7 +2542,7 @@ pub fn describe_log_streams(req: DescribeLogStreamsRequest) -> DescribeLogStream
     w.field_opt("nextToken", req.next_token)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_LOG_STREAMS, to, move call, move about)? {
@@ -2748,7 +2748,7 @@ pub fn describe_queries(req: DescribeQueriesRequest) -> DescribeQueriesResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("queryLanguage", req.query_language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_QUERIES, to, move call, move about)? {
@@ -2793,7 +2793,7 @@ pub fn describe_query_definitions(req: DescribeQueryDefinitionsRequest) -> Descr
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_QUERY_DEFINITIONS, to, move call, move about)? {
@@ -2833,7 +2833,7 @@ pub fn describe_resource_policies(req: DescribeResourcePoliciesRequest) -> Descr
     w.field_opt("resourceArn", req.resource_arn)
     w.field_opt("policyScope", req.policy_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_RESOURCE_POLICIES, to, move call, move about)? {
@@ -3930,7 +3930,7 @@ pub fn get_scheduled_query_history(req: GetScheduledQueryHistoryRequest) -> GetS
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SCHEDULED_QUERY_HISTORY, to, move call, move about)? {
@@ -4104,7 +4104,7 @@ pub fn list_aggregate_log_group_summaries(req: ListAggregateLogGroupSummariesReq
     w.field_opt("nextToken", req.next_token)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGGREGATE_LOG_GROUP_SUMMARIES, to, move call, move about)? {
@@ -4182,7 +4182,7 @@ pub fn list_anomalies(req: ListAnomaliesRequest) -> ListAnomaliesResponse
     w.field_opt("limit", req.limit)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ANOMALIES, to, move call, move about)? {
@@ -4259,7 +4259,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> ListIntegrationsRespon
     w.field_opt("integrationType", req.integration_type)
     w.field_opt("integrationStatus", req.integration_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INTEGRATIONS, to, move call, move about)? {
@@ -4391,7 +4391,7 @@ pub fn list_log_groups(req: ListLogGroupsRequest) -> ListLogGroupsResponse
     w.field_opt("fieldIndexNames", req.field_index_names)
     w.field_opt("logGroupTags", req.log_group_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LOG_GROUPS, to, move call, move about)? {
@@ -4516,7 +4516,7 @@ pub fn list_scheduled_queries(req: ListScheduledQueriesRequest) -> ListScheduled
     w.field_opt("state", req.state)
     w.field_opt("scheduleType", req.schedule_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SCHEDULED_QUERIES, to, move call, move about)? {
@@ -5076,7 +5076,7 @@ pub fn put_account_policy(req: PutAccountPolicyRequest) -> PutAccountPolicyRespo
     w.field_opt("selectionCriteria", req.selection_criteria)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_POLICY, to, move call, move about)? {
@@ -5269,7 +5269,7 @@ pub fn put_delivery_destination(req: PutDeliveryDestinationRequest) -> PutDelive
     w.field_opt("roleArn", req.role_arn)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_DELIVERY_DESTINATION, to, move call, move about)? {
@@ -5641,7 +5641,7 @@ pub fn put_integration(req: PutIntegrationRequest) -> PutIntegrationResponse
     w.field("resourceConfig", req.resource_config)
     w.field("integrationType", req.integration_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_INTEGRATION, to, move call, move about)? {
@@ -5895,7 +5895,7 @@ pub fn put_query_definition(req: PutQueryDefinitionRequest) -> PutQueryDefinitio
     w.field_str("clientToken", token)
     w.field_opt("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_QUERY_DEFINITION, to, move call, move about)? {
@@ -6060,7 +6060,7 @@ pub fn put_storage_tier_policy(req: PutStorageTierPolicyRequest) -> PutStorageTi
     w.begin_object()
     w.field("storageTier", req.storage_tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_STORAGE_TIER_POLICY, to, move call, move about)? {
@@ -6147,7 +6147,7 @@ pub fn put_subscription_filter(req: PutSubscriptionFilterRequest) -> ()
     w.field_opt("emitSystemFields", req.emit_system_fields)
     w.field_opt("otlpDestination", req.otlp_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_SUBSCRIPTION_FILTER, to, move call, move about)? {
@@ -6439,7 +6439,7 @@ pub fn start_query(req: StartQueryRequest) -> StartQueryResponse
     w.field_str("queryString", req.query_string)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_QUERY, to, move call, move about)? {
@@ -6809,7 +6809,7 @@ pub fn update_anomaly(req: UpdateAnomalyRequest) -> ()
     w.field_opt("suppressionPeriod", req.suppression_period)
     w.field_opt("baseline", req.baseline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ANOMALY, to, move call, move about)? {
@@ -6905,7 +6905,7 @@ pub fn update_log_anomaly_detector(req: UpdateLogAnomalyDetectorRequest) -> ()
     w.field_opt("anomalyVisibilityTime", req.anomaly_visibility_time)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOG_ANOMALY_DETECTOR, to, move call, move about)? {
@@ -7012,7 +7012,7 @@ pub fn update_scheduled_query(req: UpdateScheduledQueryRequest) -> UpdateSchedul
     w.field_str("executionRoleArn", req.execution_role_arn)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCHEDULED_QUERY, to, move call, move about)? {

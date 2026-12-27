@@ -180,7 +180,7 @@ pub fn create_organizations_locations_vpc_flow_logs_configs(req: CreateOrganizat
     w.field_opt("filterExpr", req.filter_expr)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_LOCATIONS_VPC_FLOW_LOGS_CONFIGS, to, move call, move about)? {
@@ -328,7 +328,7 @@ pub fn create_projects_locations_vpc_flow_logs_configs(req: CreateProjectsLocati
     w.field_opt("filterExpr", req.filter_expr)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VPC_FLOW_LOGS_CONFIGS, to, move call, move about)? {
@@ -1502,7 +1502,7 @@ pub fn patch_organizations_locations_vpc_flow_logs_configs(req: PatchOrganizatio
     w.field_opt("filterExpr", req.filter_expr)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_LOCATIONS_VPC_FLOW_LOGS_CONFIGS, to, move call, move about)? {
@@ -1648,7 +1648,7 @@ pub fn patch_projects_locations_vpc_flow_logs_configs(req: PatchProjectsLocation
     w.field_opt("filterExpr", req.filter_expr)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VPC_FLOW_LOGS_CONFIGS, to, move call, move about)? {
@@ -1821,7 +1821,7 @@ pub fn set_iam_policy_projects_locations_global_connectivity_tests(req: SetIamPo
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_GLOBAL_CONNECTIVITY_TESTS, to, move call, move about)? {

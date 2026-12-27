@@ -176,7 +176,7 @@ pub fn get_o_auth_token(req: GetOAuthTokenRequest) -> GetOAuthTokenResponse
     w.field_opt("forceAuthentication", req.force_authentication)
     w.field_opt("sessionUri", req.session_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_O_AUTH_TOKEN, to, move call, move about)? {

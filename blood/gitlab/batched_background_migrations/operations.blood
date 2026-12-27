@@ -102,7 +102,7 @@ pub fn put_admin_batched_background_migration_pause(req: PutAdminBatchedBackgrou
     w.begin_object()
     w.field_patch("database", req.database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_BATCHED_BACKGROUND_MIGRATION_PAUSE, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn put_admin_batched_background_migration_resume(req: PutAdminBatchedBackgro
     w.begin_object()
     w.field_patch("database", req.database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_BATCHED_BACKGROUND_MIGRATION_RESUME, to, move call, move about)? {

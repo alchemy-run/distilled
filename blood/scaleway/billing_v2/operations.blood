@@ -33,7 +33,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> Budget
     w.field("consumption_limit", req.consumption_limit)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUDGET, to, move call, move about)? {
@@ -64,7 +64,7 @@ pub fn create_budget_alert(req: CreateBudgetAlertRequest) -> BudgetAlert
     w.field_str("budget_id", req.budget_id)
     w.field("threshold", req.threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUDGET_ALERT, to, move call, move about)? {
@@ -319,7 +319,7 @@ pub fn update_budget(req: UpdateBudgetRequest) -> Budget
     w.field_opt("consumption_limit", req.consumption_limit)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUDGET, to, move call, move about)? {
@@ -354,7 +354,7 @@ pub fn update_budget_alert(req: UpdateBudgetAlertRequest) -> BudgetAlert
     w.begin_object()
     w.field("threshold", req.threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUDGET_ALERT, to, move call, move about)? {

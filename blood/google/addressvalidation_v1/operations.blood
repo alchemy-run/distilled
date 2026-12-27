@@ -46,7 +46,7 @@ pub fn provide_validation_feedback_v1(req: ProvideValidationFeedbackV1Request) -
     w.field_opt("responseId", req.response_id)
     w.field_opt("conclusion", req.conclusion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVIDE_VALIDATION_FEEDBACK_V1, to, move call, move about)? {

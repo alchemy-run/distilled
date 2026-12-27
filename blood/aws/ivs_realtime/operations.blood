@@ -85,13 +85,14 @@ priv const CREATE_INGEST_CONFIGURATION: Vec<distilled.Spec> = [.{
 
 priv fn create_ingest_configuration_read(got: distilled.Got) -> CreateIngestConfigurationResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<CreateIngestConfigurationResponse>()?
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -114,7 +115,7 @@ pub fn create_ingest_configuration(req: CreateIngestConfigurationRequest) -> Cre
     w.field_opt("redundantIngest", req.redundant_ingest)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INGEST_CONFIGURATION, to, move call, move about)? {
@@ -213,7 +214,7 @@ pub fn create_stage(req: CreateStageRequest) -> CreateStageResponse
     w.field_opt("tags", req.tags)
     w.field_opt("autoParticipantRecordingConfiguration", req.auto_participant_recording_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STAGE, to, move call, move about)? {
@@ -1801,7 +1802,7 @@ pub fn start_composition(req: StartCompositionRequest) -> StartCompositionRespon
     w.field("destinations", req.destinations)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_COMPOSITION, to, move call, move about)? {
@@ -1845,13 +1846,14 @@ priv const START_PARTICIPANT_REPLICATION: Vec<distilled.Spec> = [.{
 
 priv fn start_participant_replication_read(got: distilled.Got) -> StartParticipantReplicationResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = StartParticipantReplicationResponse {}
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -1962,13 +1964,14 @@ priv const STOP_PARTICIPANT_REPLICATION: Vec<distilled.Spec> = [.{
 
 priv fn stop_participant_replication_read(got: distilled.Got) -> StopParticipantReplicationResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = StopParticipantReplicationResponse {}
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -2113,13 +2116,14 @@ priv const UPDATE_INGEST_CONFIGURATION: Vec<distilled.Spec> = [.{
 
 priv fn update_ingest_configuration_read(got: distilled.Got) -> UpdateIngestConfigurationResponse needs { distilled.Validation } fails { http.ClientError } {
     let value = got.read<UpdateIngestConfigurationResponse>()?
-    value.access_control_allow_origin = got.response.header("Access-Control-Allow-Origin")
-    value.access_control_expose_headers = got.response.header("Access-Control-Expose-Headers")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_security_policy = got.response.header("Content-Security-Policy")
-    value.strict_transport_security = got.response.header("Strict-Transport-Security")
-    value.x_content_type_options = got.response.header("X-Content-Type-Options")
-    value.x_frame_options = got.response.header("X-Frame-Options")
+    let lengths = distilled.header_lengths(got.response)
+    value.access_control_allow_origin = distilled.header_in(got.response, lengths, "Access-Control-Allow-Origin")
+    value.access_control_expose_headers = distilled.header_in(got.response, lengths, "Access-Control-Expose-Headers")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_security_policy = distilled.header_in(got.response, lengths, "Content-Security-Policy")
+    value.strict_transport_security = distilled.header_in(got.response, lengths, "Strict-Transport-Security")
+    value.x_content_type_options = distilled.header_in(got.response, lengths, "X-Content-Type-Options")
+    value.x_frame_options = distilled.header_in(got.response, lengths, "X-Frame-Options")
     value
 }
 
@@ -2188,7 +2192,7 @@ pub fn update_stage(req: UpdateStageRequest) -> UpdateStageResponse
     w.field_opt("name", req.name)
     w.field_opt("autoParticipantRecordingConfiguration", req.auto_participant_recording_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STAGE, to, move call, move about)? {

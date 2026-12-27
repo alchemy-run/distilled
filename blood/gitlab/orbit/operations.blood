@@ -111,7 +111,7 @@ pub fn create_orbit_context(req: CreateOrbitContextRequest) -> APIEntitiesOrbitC
     w.field_patch("expand", req.expand)
     w.field_patch("response_format", req.response_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORBIT_CONTEXT, to, move call, move about)? {
@@ -143,7 +143,7 @@ pub fn create_orbit_query(req: CreateOrbitQueryRequest) -> OrbitQueryResponse
     w.field_patch("response_format", req.response_format)
     w.field_patch("source_type", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORBIT_QUERY, to, move call, move about)? {
@@ -288,7 +288,7 @@ pub fn update_orbit_query(req: UpdateOrbitQueryRequest) -> OrbitQueryResponse
     w.field_patch("response_format", req.response_format)
     w.field_patch("source_type", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ORBIT_QUERY, to, move call, move about)? {

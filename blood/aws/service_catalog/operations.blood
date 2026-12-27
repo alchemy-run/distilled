@@ -38,7 +38,7 @@ pub fn accept_portfolio_share(req: AcceptPortfolioShareInput) -> ()
     w.field_str("PortfolioId", req.portfolio_id)
     w.field_opt("PortfolioShareType", req.portfolio_share_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ACCEPT_PORTFOLIO_SHARE, to, move call, move about)? {
@@ -135,7 +135,7 @@ pub fn associate_principal_with_portfolio(req: AssociatePrincipalWithPortfolioIn
     w.field_str("PrincipalARN", req.principal_arn)
     w.field("PrincipalType", req.principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_PRINCIPAL_WITH_PORTFOLIO, to, move call, move about)? {
@@ -391,7 +391,7 @@ pub fn copy_product(req: CopyProductInput) -> CopyProductOutput
     w.field_opt("CopyOptions", req.copy_options)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(COPY_PRODUCT, to, move call, move about)? {
@@ -545,7 +545,7 @@ pub fn create_portfolio_share(req: CreatePortfolioShareInput) -> CreatePortfolio
     w.field_opt("ShareTagOptions", req.share_tag_options)
     w.field_opt("SharePrincipals", req.share_principals)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PORTFOLIO_SHARE, to, move call, move about)? {
@@ -601,7 +601,7 @@ pub fn create_product(req: CreateProductInput) -> CreateProductOutput
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.field_opt("SourceConnection", req.source_connection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRODUCT, to, move call, move about)? {
@@ -655,7 +655,7 @@ pub fn create_provisioned_product_plan(req: CreateProvisionedProductPlanInput) -
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROVISIONED_PRODUCT_PLAN, to, move call, move about)? {
@@ -701,7 +701,7 @@ pub fn create_provisioning_artifact(req: CreateProvisioningArtifactInput) -> Cre
     w.field("Parameters", req.parameters)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROVISIONING_ARTIFACT, to, move call, move about)? {
@@ -744,7 +744,7 @@ pub fn create_service_action(req: CreateServiceActionInput) -> CreateServiceActi
     w.field_opt("AcceptLanguage", req.accept_language)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SERVICE_ACTION, to, move call, move about)? {
@@ -912,7 +912,7 @@ pub fn delete_portfolio_share(req: DeletePortfolioShareInput) -> DeletePortfolio
     w.field_opt("AccountId", req.account_id)
     w.field_opt("OrganizationNode", req.organization_node)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_PORTFOLIO_SHARE, to, move call, move about)? {
@@ -1276,7 +1276,7 @@ pub fn describe_portfolio_shares(req: DescribePortfolioSharesInput) -> DescribeP
     w.field_opt("PageToken", req.page_token)
     w.field_opt("PageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PORTFOLIO_SHARES, to, move call, move about)? {
@@ -1919,7 +1919,7 @@ pub fn disassociate_principal_from_portfolio(req: DisassociatePrincipalFromPortf
     w.field_str("PrincipalARN", req.principal_arn)
     w.field_opt("PrincipalType", req.principal_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_PRINCIPAL_FROM_PORTFOLIO, to, move call, move about)? {
@@ -2372,7 +2372,7 @@ pub fn list_accepted_portfolio_shares(req: ListAcceptedPortfolioSharesInput) -> 
     w.field_opt("PageSize", req.page_size)
     w.field_opt("PortfolioShareType", req.portfolio_share_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCEPTED_PORTFOLIO_SHARES, to, move call, move about)? {
@@ -2607,7 +2607,7 @@ pub fn list_organization_portfolio_access(req: ListOrganizationPortfolioAccessIn
     w.field_opt("PageToken", req.page_token)
     w.field_opt("PageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ORGANIZATION_PORTFOLIO_ACCESS, to, move call, move about)? {
@@ -2891,7 +2891,7 @@ pub fn list_provisioned_product_plans(req: ListProvisionedProductPlansInput) -> 
     w.field_opt("PageToken", req.page_token)
     w.field_opt("AccessLevelFilter", req.access_level_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROVISIONED_PRODUCT_PLANS, to, move call, move about)? {
@@ -3060,7 +3060,7 @@ pub fn list_record_history(req: ListRecordHistoryInput) -> ListRecordHistoryOutp
     w.field_opt("PageSize", req.page_size)
     w.field_opt("PageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RECORD_HISTORY, to, move call, move about)? {
@@ -3436,7 +3436,7 @@ pub fn notify_provision_product_engine_workflow_result(req: NotifyProvisionProdu
     w.field_opt("Outputs", req.outputs)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(NOTIFY_PROVISION_PRODUCT_ENGINE_WORKFLOW_RESULT, to, move call, move about)? {
@@ -3477,7 +3477,7 @@ pub fn notify_terminate_provisioned_product_engine_workflow_result(req: NotifyTe
     w.field_opt("FailureReason", req.failure_reason)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(NOTIFY_TERMINATE_PROVISIONED_PRODUCT_ENGINE_WORKFLOW_RESULT, to, move call, move about)? {
@@ -3519,7 +3519,7 @@ pub fn notify_update_provisioned_product_engine_workflow_result(req: NotifyUpdat
     w.field_opt("Outputs", req.outputs)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(NOTIFY_UPDATE_PROVISIONED_PRODUCT_ENGINE_WORKFLOW_RESULT, to, move call, move about)? {
@@ -3618,7 +3618,7 @@ pub fn reject_portfolio_share(req: RejectPortfolioShareInput) -> ()
     w.field_str("PortfolioId", req.portfolio_id)
     w.field_opt("PortfolioShareType", req.portfolio_share_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REJECT_PORTFOLIO_SHARE, to, move call, move about)? {
@@ -3657,7 +3657,7 @@ pub fn scan_provisioned_products(req: ScanProvisionedProductsInput) -> ScanProvi
     w.field_opt("PageSize", req.page_size)
     w.field_opt("PageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SCAN_PROVISIONED_PRODUCTS, to, move call, move about)? {
@@ -3731,7 +3731,7 @@ pub fn search_products(req: SearchProductsInput) -> SearchProductsOutput
     w.field_opt("SortOrder", req.sort_order)
     w.field_opt("PageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_PRODUCTS, to, move call, move about)? {
@@ -3790,7 +3790,7 @@ pub fn search_products_as_admin(req: SearchProductsAsAdminInput) -> SearchProduc
     w.field_opt("PageSize", req.page_size)
     w.field_opt("ProductSource", req.product_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_PRODUCTS_AS_ADMIN, to, move call, move about)? {
@@ -3848,7 +3848,7 @@ pub fn search_provisioned_products(req: SearchProvisionedProductsInput) -> Searc
     w.field_opt("PageSize", req.page_size)
     w.field_opt("PageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_PROVISIONED_PRODUCTS, to, move call, move about)? {
@@ -4055,7 +4055,7 @@ pub fn update_portfolio_share(req: UpdatePortfolioShareInput) -> UpdatePortfolio
     w.field_opt("ShareTagOptions", req.share_tag_options)
     w.field_opt("SharePrincipals", req.share_principals)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PORTFOLIO_SHARE, to, move call, move about)? {
@@ -4106,7 +4106,7 @@ pub fn update_product(req: UpdateProductInput) -> UpdateProductOutput
     w.field_opt("RemoveTags", req.remove_tags)
     w.field_opt("SourceConnection", req.source_connection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PRODUCT, to, move call, move about)? {
@@ -4160,7 +4160,7 @@ pub fn update_provisioned_product(req: UpdateProvisionedProductInput) -> UpdateP
     w.field_opt("Tags", req.tags)
     w.field_str("UpdateToken", req.update_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROVISIONED_PRODUCT, to, move call, move about)? {
@@ -4201,7 +4201,7 @@ pub fn update_provisioned_product_properties(req: UpdateProvisionedProductProper
     w.field("ProvisionedProductProperties", req.provisioned_product_properties)
     w.field_str("IdempotencyToken", req.idempotency_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROVISIONED_PRODUCT_PROPERTIES, to, move call, move about)? {
@@ -4247,7 +4247,7 @@ pub fn update_provisioning_artifact(req: UpdateProvisioningArtifactInput) -> Upd
     w.field_opt("Active", req.active)
     w.field_opt("Guidance", req.guidance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROVISIONING_ARTIFACT, to, move call, move about)? {
@@ -4288,7 +4288,7 @@ pub fn update_service_action(req: UpdateServiceActionInput) -> UpdateServiceActi
     w.field_opt("Description", req.description)
     w.field_opt("AcceptLanguage", req.accept_language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVICE_ACTION, to, move call, move about)? {

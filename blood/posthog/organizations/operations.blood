@@ -198,7 +198,7 @@ pub fn create(req: CreateRequest) -> OrganizationOutput
     w.field_opt("ip_restrictions_excluded_user_ids", req.ip_restrictions_excluded_user_ids)
     w.field_opt("ip_restrictions_expected_excluded_user_ids", req.ip_restrictions_expected_excluded_user_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn create_billing_self_build_cost(req: CreateBillingSelfBuildCostRequest) ->
     w.field_opt("person_processing_compute_factor", req.person_processing_compute_factor)
     w.field_opt("prepaid_credit_discount", req.prepaid_credit_discount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_SELF_BUILD_COST, to, move call, move about)? {
@@ -343,7 +343,7 @@ pub fn create_cross_project_dashboard(req: CreateCrossProjectDashboardRequest) -
     w.field_opt("description", req.description)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CROSS_PROJECT_DASHBOARD, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn create_cross_project_dashboards_tile(req: CreateCrossProjectDashboardsTil
     w.field_patch("color", req.color)
     w.field_opt("filters_overrides", req.filters_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CROSS_PROJECT_DASHBOARDS_TILE, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_identity_provider_config(req: CreateIdentityProviderConfigRequest)
     w.field_patch("id_jag_jwks_url", req.id_jag_jwks_url)
     w.field_opt("id_jag_allowed_clients", req.id_jag_allowed_clients)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IDENTITY_PROVIDER_CONFIG, to, move call, move about)? {
@@ -554,7 +554,7 @@ pub fn create_invite(req: CreateInviteRequest) -> OrganizationInviteOutput
     w.field_opt("send_email", req.send_email)
     w.field_opt("combine_pending_invites", req.combine_pending_invites)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVITE, to, move call, move about)? {
@@ -639,7 +639,7 @@ pub fn create_legal_document(req: CreateLegalDocumentRequest) -> LegalDocumentDT
     w.field_opt("company_address", req.company_address)
     w.field_opt("representative_email", req.representative_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LEGAL_DOCUMENT, to, move call, move about)? {
@@ -3503,7 +3503,7 @@ pub fn invites_bulk_create(req: InvitesBulkCreateRequest) -> ()
     w.field_opt("send_email", req.send_email)
     w.field_opt("combine_pending_invites", req.combine_pending_invites)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVITES_BULK_CREATE, to, move call, move about)? {
@@ -5437,7 +5437,7 @@ pub fn update(req: UpdateRequest) -> OrganizationOutput
     w.field_opt("ip_restrictions_excluded_user_ids", req.ip_restrictions_excluded_user_ids)
     w.field_opt("ip_restrictions_expected_excluded_user_ids", req.ip_restrictions_expected_excluded_user_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE, to, move call, move about)? {
@@ -5526,7 +5526,7 @@ pub fn update_cross_project_dashboards_partial(req: UpdateCrossProjectDashboards
     w.field_opt("description", req.description)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CROSS_PROJECT_DASHBOARDS_PARTIAL, to, move call, move about)? {
@@ -5568,7 +5568,7 @@ pub fn update_cross_project_dashboards_tiles_partial(req: UpdateCrossProjectDash
     w.field_patch("color", req.color)
     w.field_opt("filters_overrides", req.filters_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CROSS_PROJECT_DASHBOARDS_TILES_PARTIAL, to, move call, move about)? {
@@ -5713,7 +5713,7 @@ pub fn update_identity_provider_config(req: UpdateIdentityProviderConfigRequest)
     w.field_patch("id_jag_jwks_url", req.id_jag_jwks_url)
     w.field_opt("id_jag_allowed_clients", req.id_jag_allowed_clients)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_IDENTITY_PROVIDER_CONFIG, to, move call, move about)? {
@@ -5762,7 +5762,7 @@ pub fn update_identity_provider_configs_partial(req: UpdateIdentityProviderConfi
     w.field_patch("id_jag_jwks_url", req.id_jag_jwks_url)
     w.field_opt("id_jag_allowed_clients", req.id_jag_allowed_clients)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IDENTITY_PROVIDER_CONFIGS_PARTIAL, to, move call, move about)? {
@@ -5855,7 +5855,7 @@ pub fn update_member(req: UpdateMemberRequest) -> OrganizationMember
     w.begin_object()
     w.field_opt("level", req.level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MEMBER, to, move call, move about)? {
@@ -5901,7 +5901,7 @@ pub fn update_members_partial(req: UpdateMembersPartialRequest) -> OrganizationM
     w.begin_object()
     w.field_opt("level", req.level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMBERS_PARTIAL, to, move call, move about)? {
@@ -6660,7 +6660,7 @@ pub fn update_partial(req: UpdatePartialRequest) -> OrganizationOutput
     w.field_opt("ip_restrictions_excluded_user_ids", req.ip_restrictions_excluded_user_ids)
     w.field_opt("ip_restrictions_expected_excluded_user_ids", req.ip_restrictions_expected_excluded_user_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTIAL, to, move call, move about)? {

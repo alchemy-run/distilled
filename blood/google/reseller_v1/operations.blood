@@ -475,7 +475,7 @@ pub fn insert_customers(req: InsertCustomersRequest) -> Customer
     w.field_opt("alternateEmail", req.alternate_email)
     w.field_opt("resourceUiUrl", req.resource_ui_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_CUSTOMERS, to, move call, move about)? {
@@ -698,7 +698,7 @@ pub fn patch_customers(req: PatchCustomersRequest) -> Customer
     w.field_opt("alternateEmail", req.alternate_email)
     w.field_opt("resourceUiUrl", req.resource_ui_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CUSTOMERS, to, move call, move about)? {
@@ -958,7 +958,7 @@ pub fn update_customers(req: UpdateCustomersRequest) -> Customer
     w.field_opt("alternateEmail", req.alternate_email)
     w.field_opt("resourceUiUrl", req.resource_ui_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOMERS, to, move call, move about)? {

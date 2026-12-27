@@ -136,7 +136,7 @@ pub fn create_function(req: CreateFunctionRequest) -> Function
     w.field_opt("tags", req.tags)
     w.field_patch("private_network_id", req.private_network_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FUNCTION, to, move call, move about)? {

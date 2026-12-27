@@ -54,7 +54,7 @@ pub fn autocomplete_places(req: AutocompletePlacesRequest) -> GoogleMapsPlacesV1
     w.field_opt("regionCode", req.region_code)
     w.field_opt("locationRestriction", req.location_restriction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AUTOCOMPLETE_PLACES, to, move call, move about)? {
@@ -208,7 +208,7 @@ pub fn search_nearby_places(req: SearchNearbyPlacesRequest) -> GoogleMapsPlacesV
     w.field_opt("regionCode", req.region_code)
     w.field_opt("excludedTypes", req.excluded_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_NEARBY_PLACES, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn search_text_places(req: SearchTextPlacesRequest) -> GoogleMapsPlacesV1Sea
     w.field_opt("pageSize", req.page_size)
     w.field_opt("openNow", req.open_now)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_TEXT_PLACES, to, move call, move about)? {

@@ -237,7 +237,7 @@ pub fn device_management_create_or_update_deployment(req: DeviceManagementCreate
     w.field_opt("isCloudInitiatedRollback", req.is_cloud_initiated_rollback)
     w.field_opt("downloadSecurity", req.download_security)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEVICE_MANAGEMENT_CREATE_OR_UPDATE_DEPLOYMENT, to, move call, move about)? {

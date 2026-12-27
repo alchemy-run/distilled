@@ -279,7 +279,7 @@ pub fn create_ad_account(req: CreateAdAccountRequest) -> AdAccount
     w.field_opt("currency", req.currency)
     w.field_opt("time_zone", req.time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AD_ACCOUNT, to, move call, move about)? {
@@ -477,7 +477,7 @@ pub fn create_advertiser_defined_event(req: CreateAdvertiserDefinedEventRequest)
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVERTISER_DEFINED_EVENT, to, move call, move about)? {
@@ -527,7 +527,7 @@ pub fn create_agency_owned_ad_account_request(req: CreateAgencyOwnedAdAccountReq
     w.field_opt("currency", req.currency)
     w.field("business_id_to_permissions", req.business_id_to_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENCY_OWNED_AD_ACCOUNT_REQUEST, to, move call, move about)? {
@@ -589,7 +589,7 @@ pub fn create_analytics_conversion_product_report(req: CreateAnalyticsConversion
     w.field_str("start_date", req.start_date)
     w.field_opt("view_window_days", req.view_window_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANALYTICS_CONVERSION_PRODUCT_REPORT, to, move call, move about)? {
@@ -651,7 +651,7 @@ pub fn create_analytics_mmm_report(req: CreateAnalyticsMmmReportRequest) -> MMMR
     w.field_opt("advertiser_ids", req.advertiser_ids)
     w.field_opt("custom_column_ids", req.custom_column_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANALYTICS_MMM_REPORT, to, move call, move about)? {
@@ -837,7 +837,7 @@ pub fn create_asset_access_request(req: CreateAssetAccessRequestRequest) -> Crea
     w.begin_object()
     w.field("asset_requests", req.asset_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET_ACCESS_REQUEST, to, move call, move about)? {
@@ -887,7 +887,7 @@ pub fn create_asset_group(req: CreateAssetGroupRequest) -> AssetGroupInput
     w.field("asset_group_types", req.asset_group_types)
     w.field_opt("asset_group", req.asset_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET_GROUP, to, move call, move about)? {
@@ -943,7 +943,7 @@ pub fn create_asset_invites(req: CreateAssetInvitesRequest) -> UpdateInvitesResu
     w.begin_object()
     w.field("invites", req.invites)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET_INVITES, to, move call, move about)? {
@@ -991,7 +991,7 @@ pub fn create_audience(req: CreateAudienceRequest) -> AdAccountsAudience
     w.field_opt("name", req.name)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUDIENCE, to, move call, move about)? {
@@ -1041,7 +1041,7 @@ pub fn create_board(req: CreateBoardRequest) -> CreateBoardResponse
     w.field_opt("is_ads_only", req.is_ads_only)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOARD, to, move call, move about)? {
@@ -1144,7 +1144,7 @@ pub fn create_brand_account(req: CreateBrandAccountRequest) -> BrandAccount
     w.field_str("username", req.username)
     w.field_opt("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRAND_ACCOUNT, to, move call, move about)? {
@@ -1197,7 +1197,7 @@ pub fn create_bulk_download(req: CreateBulkDownloadRequest) -> BulkDownload
     w.field_opt("output_format", req.output_format)
     w.field_opt("updated_since", req.updated_since)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BULK_DOWNLOAD, to, move call, move about)? {
@@ -1404,7 +1404,7 @@ pub fn create_catalog(req: CreateCatalogRequest) -> Catalog
     w.field_str("name", req.name)
     w.field("catalog_type", req.catalog_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CATALOG, to, move call, move about)? {
@@ -1465,7 +1465,7 @@ pub fn create_catalogs_auto_localization_config(req: CreateCatalogsAutoLocalizat
     w.field("source_feeds", req.source_feeds)
     w.field("target_locales", req.target_locales)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CATALOGS_AUTO_LOCALIZATION_CONFIG, to, move call, move about)? {
@@ -1683,7 +1683,7 @@ pub fn create_collaborative_catalog(req: CreateCollaborativeCatalogRequest) -> C
     w.field_opt("country", req.country)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COLLABORATIVE_CATALOG, to, move call, move about)? {
@@ -1784,7 +1784,7 @@ pub fn create_conversion_segment(req: CreateConversionSegmentRequest) -> Convers
     w.field_opt("filters", req.filters)
     w.field_opt("product_ids", req.product_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSION_SEGMENT, to, move call, move about)? {
@@ -1845,7 +1845,7 @@ pub fn create_conversion_tag(req: CreateConversionTagRequest) -> CreateConversio
     w.field_patch("aem_product_metadata_enabled", req.aem_product_metadata_enabled)
     w.field_patch("md_frequency", req.md_frequency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSION_TAG, to, move call, move about)? {
@@ -1942,7 +1942,7 @@ pub fn create_customer_list(req: CreateCustomerListRequest) -> CustomerList
     w.field_opt("records_v2", req.records_v2)
     w.field_opt("is_nca", req.is_nca)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER_LIST, to, move call, move about)? {
@@ -1994,7 +1994,7 @@ pub fn create_customer_list_upload(req: CreateCustomerListUploadRequest) -> Cust
     w.field("operation", req.operation)
     w.field("total_parts", req.total_parts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER_LIST_UPLOAD, to, move call, move about)? {
@@ -2103,7 +2103,7 @@ pub fn create_event(req: CreateEventRequest) -> ConversionEvents
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -2217,7 +2217,7 @@ pub fn create_keyword(req: CreateKeywordRequest) -> Keywords
     w.field_str("parent_id", req.parent_id)
     w.field("keywords", req.keywords)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KEYWORD, to, move call, move about)? {
@@ -2266,7 +2266,7 @@ pub fn create_label(req: CreateLabelRequest) -> LabelsResponse
     w.begin_object()
     w.field("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LABEL, to, move call, move about)? {
@@ -2455,7 +2455,7 @@ pub fn create_media(req: CreateMediaRequest) -> MediaUpload
     w.begin_object()
     w.field("media_type", req.media_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEDIA, to, move call, move about)? {
@@ -2564,7 +2564,7 @@ pub fn create_membership_or_partnership_invites(req: CreateMembershipOrPartnersh
     w.field_opt("members", req.members)
     w.field_opt("partners", req.partners)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEMBERSHIP_OR_PARTNERSHIP_INVITES, to, move call, move about)? {
@@ -2628,7 +2628,7 @@ pub fn create_msot_event(req: CreateMsotEventRequest) -> ()
     w.field_opt("total_events_fractional", req.total_events_fractional)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MSOT_EVENT, to, move call, move about)? {
@@ -2673,7 +2673,7 @@ pub fn create_overlay(req: CreateOverlayRequest) -> Overlay
     w.field("start_time", req.start_time)
     w.field_opt("end_time", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OVERLAY, to, move call, move about)? {
@@ -2720,7 +2720,7 @@ pub fn create_overlay_assignment_rule(req: CreateOverlayAssignmentRuleRequest) -
     w.field_opt("overlay_ids", req.overlay_ids)
     w.field("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OVERLAY_ASSIGNMENT_RULE, to, move call, move about)? {
@@ -2788,7 +2788,7 @@ pub fn create_pin(req: CreatePinRequest) -> CreatePinResponse
     w.field_patch("parent_pin_id", req.parent_pin_id)
     w.field_patch("sponsor_id", req.sponsor_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PIN, to, move call, move about)? {
@@ -2835,7 +2835,7 @@ pub fn create_product_group_promotion(req: CreateProductGroupPromotionRequest) -
     w.field_str("ad_group_id", req.ad_group_id)
     w.field("product_group_promotion", req.product_group_promotion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRODUCT_GROUP_PROMOTION, to, move call, move about)? {
@@ -2980,7 +2980,7 @@ pub fn create_rmn_partnership_invite(req: CreateRmnPartnershipInviteRequest) -> 
     w.field_opt("brand_invite_details", req.brand_invite_details)
     w.field_opt("rmn_invite_details", req.rmn_invite_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RMN_PARTNERSHIP_INVITE, to, move call, move about)? {
@@ -3092,7 +3092,7 @@ pub fn create_ssio_insertion_order(req: CreateSsioInsertionOrderRequest) -> SSIO
     w.field_str("start_date", req.start_date)
     w.field_opt("user_email", req.user_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SSIO_INSERTION_ORDER, to, move call, move about)? {
@@ -3145,7 +3145,7 @@ pub fn create_supplemental_feed(req: CreateSupplementalFeedRequest) -> CatalogsS
     w.begin_object()
     w.field("feed", req.feed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUPPLEMENTAL_FEED, to, move call, move about)? {
@@ -3199,7 +3199,7 @@ pub fn create_targeting_template(req: CreateTargetingTemplateRequest) -> Targeti
     w.field("targeting_attributes", req.targeting_attributes)
     w.field_patch("tracking_urls", req.tracking_urls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TARGETING_TEMPLATE, to, move call, move about)? {
@@ -3485,7 +3485,7 @@ pub fn delete_business_membership(req: DeleteBusinessMembershipRequest) -> Delet
     w.begin_object()
     w.field("members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_BUSINESS_MEMBERSHIP, to, move call, move about)? {
@@ -3525,7 +3525,7 @@ pub fn delete_business_partners2(req: DeleteBusinessPartnersRequest) -> DeleteBu
     w.field("partner_ids", req.partner_ids)
     w.field_patch("partner_type", req.partner_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_BUSINESS_PARTNERS2, to, move call, move about)? {
@@ -4150,7 +4150,7 @@ pub fn delete_partner_asset_access_handler_impl(req: DeletePartnerAssetAccessHan
     w.begin_object()
     w.field("accesses", req.accesses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_PARTNER_ASSET_ACCESS_HANDLER_IMPL, to, move call, move about)? {
@@ -5005,7 +5005,7 @@ pub fn get_ad_groups_audience_sizing(req: GetAdGroupsAudienceSizingRequest) -> A
     w.field_opt("objective_type", req.objective_type)
     w.field_opt("intended_promotion_type", req.intended_promotion_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_AD_GROUPS_AUDIENCE_SIZING, to, move call, move about)? {
@@ -5059,7 +5059,7 @@ pub fn get_ad_groups_bid_floor(req: GetAdGroupsBidFloorRequest) -> BidFloor
     w.field("bid_floor_specs", req.bid_floor_specs)
     w.field_opt("targeting_spec", req.targeting_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_AD_GROUPS_BID_FLOOR, to, move call, move about)? {
@@ -5634,7 +5634,7 @@ pub fn get_advanced_auction_items(req: GetAdvancedAuctionItemsRequest) -> Advanc
     w.field_str("catalog_id", req.catalog_id)
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ADVANCED_AUCTION_ITEMS, to, move call, move about)? {
@@ -14697,7 +14697,7 @@ pub fn operate_catalogs_local_inventory_items_batch(req: OperateCatalogsLocalInv
     w.begin_object()
     w.field("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OPERATE_CATALOGS_LOCAL_INVENTORY_ITEMS_BATCH, to, move call, move about)? {
@@ -14754,7 +14754,7 @@ pub fn patch_integrations_commerce(req: PatchIntegrationsCommerceRequest) -> Int
     w.field_opt("partner_refresh_token_expiry", req.partner_refresh_token_expiry)
     w.field_opt("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INTEGRATIONS_COMMERCE, to, move call, move about)? {
@@ -14916,7 +14916,7 @@ pub fn post_integrations_commerce(req: PostIntegrationsCommerceRequest) -> Integ
     w.field_opt("partner_refresh_token_expiry", req.partner_refresh_token_expiry)
     w.field_opt("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_INTEGRATIONS_COMMERCE, to, move call, move about)? {
@@ -14957,7 +14957,7 @@ pub fn post_integrations_log(req: PostIntegrationsLogRequest) -> MessageResponse
     w.begin_object()
     w.field("logs", req.logs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_INTEGRATIONS_LOG, to, move call, move about)? {
@@ -15014,7 +15014,7 @@ pub fn post_item(req: PostItemRequest) -> PostItemResponse
     w.field("filters", req.filters)
     w.field("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_ITEM, to, move call, move about)? {
@@ -15252,7 +15252,7 @@ pub fn process_rmn_business_relationship_invite(req: ProcessRmnBusinessRelations
     w.field_opt("brand_acceptance_details", req.brand_acceptance_details)
     w.field_opt("rmn_acceptance_details", req.rmn_acceptance_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROCESS_RMN_BUSINESS_RELATIONSHIP_INVITE, to, move call, move about)? {
@@ -15855,7 +15855,7 @@ pub fn replace_catalogs_country_locale_mapping(req: ReplaceCatalogsCountryLocale
     w.begin_object()
     w.field_opt("country_to_locales", req.country_to_locales)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CATALOGS_COUNTRY_LOCALE_MAPPING, to, move call, move about)? {
@@ -15894,7 +15894,7 @@ pub fn respond_business_access_invites(req: RespondBusinessAccessInvitesRequest)
     w.begin_object()
     w.field("invites", req.invites)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(RESPOND_BUSINESS_ACCESS_INVITES, to, move call, move about)? {
@@ -15958,7 +15958,7 @@ pub fn review_catalogs_translation(req: ReviewCatalogsTranslationRequest) -> Cat
     w.field("scope", req.r#scope)
     w.field("target_status", req.target_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVIEW_CATALOGS_TRANSLATION, to, move call, move about)? {
@@ -16323,7 +16323,7 @@ pub fn submit_advanced_auction_items(req: SubmitAdvancedAuctionItemsRequest) -> 
     w.field_str("catalog_id", req.catalog_id)
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_ADVANCED_AUCTION_ITEMS, to, move call, move about)? {
@@ -16426,7 +16426,7 @@ pub fn update_ad_account_to_ad_account_shared_audience(req: UpdateAdAccountToAdA
     w.field("operation_type", req.operation_type)
     w.field("recipient_account_ids", req.recipient_account_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD_ACCOUNT_TO_AD_ACCOUNT_SHARED_AUDIENCE, to, move call, move about)? {
@@ -16477,7 +16477,7 @@ pub fn update_ad_account_to_business_shared_audience(req: UpdateAdAccountToBusin
     w.field("operation_type", req.operation_type)
     w.field("recipient_business_ids", req.recipient_business_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD_ACCOUNT_TO_BUSINESS_SHARED_AUDIENCE, to, move call, move about)? {
@@ -16655,7 +16655,7 @@ pub fn update_advertiser_defined_event(req: UpdateAdvertiserDefinedEventRequest)
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADVERTISER_DEFINED_EVENT, to, move call, move about)? {
@@ -16706,7 +16706,7 @@ pub fn update_agency_owned_ad_account_request(req: UpdateAgencyOwnedAdAccountReq
     w.field_opt("business_request_status", req.business_request_status)
     w.field_opt("business_id_to_permissions", req.business_id_to_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AGENCY_OWNED_AD_ACCOUNT_REQUEST, to, move call, move about)? {
@@ -16751,7 +16751,7 @@ pub fn update_asset_group(req: UpdateAssetGroupRequest) -> AssetGroupModificatio
     w.begin_object()
     w.field_opt("asset_groups_to_update", req.asset_groups_to_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSET_GROUP, to, move call, move about)? {
@@ -16806,7 +16806,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> AdAccountsAudience
     w.field_opt("refresh_cadence", req.refresh_cadence)
     w.field_opt("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUDIENCE, to, move call, move about)? {
@@ -16857,7 +16857,7 @@ pub fn update_board(req: UpdateBoardRequest) -> UpdateBoardResponse
     w.field_patch("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOARD, to, move call, move about)? {
@@ -16968,7 +16968,7 @@ pub fn update_brand_account(req: UpdateBrandAccountRequest) -> BrandAccount
     w.field_opt("profile_place", req.profile_place)
     w.field_opt("impressum_url", req.impressum_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BRAND_ACCOUNT, to, move call, move about)? {
@@ -17018,7 +17018,7 @@ pub fn update_business_members_asset_access(req: UpdateBusinessMembersAssetAcces
     w.begin_object()
     w.field_opt("accesses", req.accesses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_MEMBERS_ASSET_ACCESS, to, move call, move about)? {
@@ -17112,7 +17112,7 @@ pub fn update_business_to_ad_account_shared_audience(req: UpdateBusinessToAdAcco
     w.field("operation_type", req.operation_type)
     w.field("recipient_account_ids", req.recipient_account_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_TO_AD_ACCOUNT_SHARED_AUDIENCE, to, move call, move about)? {
@@ -17163,7 +17163,7 @@ pub fn update_business_to_business_shared_audience(req: UpdateBusinessToBusiness
     w.field("operation_type", req.operation_type)
     w.field("recipient_business_ids", req.recipient_business_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_TO_BUSINESS_SHARED_AUDIENCE, to, move call, move about)? {
@@ -17281,7 +17281,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> Catalog
     w.field_opt("country", req.country)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CATALOG, to, move call, move about)? {
@@ -17343,7 +17343,7 @@ pub fn update_catalogs_auto_localization_config(req: UpdateCatalogsAutoLocalizat
     w.field_opt("source_feeds", req.source_feeds)
     w.field_opt("target_locales", req.target_locales)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CATALOGS_AUTO_LOCALIZATION_CONFIG, to, move call, move about)? {
@@ -17503,7 +17503,7 @@ pub fn update_conversion_segment(req: UpdateConversionSegmentRequest) -> Convers
     w.field_opt("filters", req.filters)
     w.field_opt("product_ids", req.product_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSION_SEGMENT, to, move call, move about)? {
@@ -17557,7 +17557,7 @@ pub fn update_customer_list(req: UpdateCustomerListRequest) -> CustomerList
     w.field_opt("records_v2", req.records_v2)
     w.field("operation_type", req.operation_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_LIST, to, move call, move about)? {
@@ -17604,7 +17604,7 @@ pub fn update_customer_segment(req: UpdateCustomerSegmentRequest) -> ()
     w.field("operation_type", req.operation_type)
     w.field_opt("audience_ids", req.audience_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_SEGMENT, to, move call, move about)? {
@@ -17797,7 +17797,7 @@ pub fn update_label(req: UpdateLabelRequest) -> LabelsResponse
     w.begin_object()
     w.field("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LABEL, to, move call, move about)? {
@@ -17950,7 +17950,7 @@ pub fn update_overlay(req: UpdateOverlayRequest) -> Overlay
     w.field_opt("start_time", req.start_time)
     w.field_opt("end_time", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OVERLAY, to, move call, move about)? {
@@ -17998,7 +17998,7 @@ pub fn update_overlay_assignment_rule(req: UpdateOverlayAssignmentRuleRequest) -
     w.field_opt("overlay_ids", req.overlay_ids)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OVERLAY_ASSIGNMENT_RULE, to, move call, move about)? {
@@ -18050,7 +18050,7 @@ pub fn update_partner_asset_access_handler_impl(req: UpdatePartnerAssetAccessHan
     w.begin_object()
     w.field("accesses", req.accesses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARTNER_ASSET_ACCESS_HANDLER_IMPL, to, move call, move about)? {
@@ -18113,7 +18113,7 @@ pub fn update_pin(req: UpdatePinRequest) -> UpdatePinResponse
     w.field_patch("board_section_id", req.board_section_id)
     w.field_opt("carousel_slots", req.carousel_slots)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PIN, to, move call, move about)? {
@@ -18160,7 +18160,7 @@ pub fn update_product_group_promotion(req: UpdateProductGroupPromotionRequest) -
     w.field_str("ad_group_id", req.ad_group_id)
     w.field("product_group_promotion", req.product_group_promotion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRODUCT_GROUP_PROMOTION, to, move call, move about)? {
@@ -18354,7 +18354,7 @@ pub fn update_ssio_insertion_order(req: UpdateSsioInsertionOrderRequest) -> SSIO
     w.field_opt("start_date", req.start_date)
     w.field_opt("user_email", req.user_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SSIO_INSERTION_ORDER, to, move call, move about)? {
@@ -18408,7 +18408,7 @@ pub fn update_supplemental_feed(req: UpdateSupplementalFeedRequest) -> CatalogsS
     w.begin_object()
     w.field_opt("feed", req.feed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUPPLEMENTAL_FEED, to, move call, move about)? {
@@ -18502,7 +18502,7 @@ pub fn update_targeting_template(req: UpdateTargetingTemplateRequest) -> ()
     w.field("operation_type", req.operation_type)
     w.field_opt("targeting_attributes", req.targeting_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TARGETING_TEMPLATE, to, move call, move about)? {
@@ -18548,7 +18548,7 @@ pub fn verify_website_update(req: VerifyWebsiteUpdateRequest) -> UserWebsite
     w.field_opt("verification_method", req.verification_method)
     w.field_opt("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERIFY_WEBSITE_UPDATE, to, move call, move about)? {

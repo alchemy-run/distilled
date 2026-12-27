@@ -223,7 +223,7 @@ pub fn create_origin_endpoint(req: CreateOriginEndpointRequest) -> CreateOriginE
     w.field_opt("timeDelaySeconds", req.time_delay_seconds)
     w.field_opt("whitelist", req.whitelist)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ORIGIN_ENDPOINT, to, move call, move about)? {
@@ -1049,7 +1049,7 @@ pub fn update_origin_endpoint(req: UpdateOriginEndpointRequest) -> UpdateOriginE
     w.field_opt("timeDelaySeconds", req.time_delay_seconds)
     w.field_opt("whitelist", req.whitelist)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ORIGIN_ENDPOINT, to, move call, move about)? {

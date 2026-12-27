@@ -120,7 +120,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     w.field_opt("priority", req.priority)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn create_rule_plan(req: CreateRulePlanRequest) -> CreateRulePlanResponse
     w.field_str("owner_worker_tag", req.owner_worker_tag)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE_PLAN, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn edit_address(req: EditAddressRequest) -> EditAddressResponse
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ADDRESS, to, move call, move about)? {
@@ -996,7 +996,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.field_opt("priority", req.priority)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {
@@ -1045,7 +1045,7 @@ pub fn update_rule_catch_all(req: UpdateRuleCatchAllRequest) -> UpdateRuleCatchA
     w.field_opt("owner_worker_tag", req.owner_worker_tag)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RULE_CATCH_ALL, to, move call, move about)? {

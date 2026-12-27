@@ -153,7 +153,7 @@ pub fn create_audience_model(req: CreateAudienceModelRequest) -> CreateAudienceM
     w.field_opt("tags", req.tags)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AUDIENCE_MODEL, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn create_configured_audience_model(req: CreateConfiguredAudienceModelReques
     w.field_opt("tags", req.tags)
     w.field_opt("childResourceTagOnCreatePolicy", req.child_resource_tag_on_create_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURED_AUDIENCE_MODEL, to, move call, move about)? {
@@ -391,7 +391,7 @@ pub fn create_ml_input_channel(req: CreateMLInputChannelRequest) -> CreateMLInpu
     w.field_opt("tags", req.tags)
     w.field_opt("payerConfiguration", req.payer_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ML_INPUT_CHANNEL, to, move call, move about)? {
@@ -462,7 +462,7 @@ pub fn create_trained_model(req: CreateTrainedModelRequest) -> CreateTrainedMode
     w.field_opt("tags", req.tags)
     w.field_opt("mlModelTrainingPayerAccountId", req.ml_model_training_payer_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRAINED_MODEL, to, move call, move about)? {
@@ -516,7 +516,7 @@ pub fn create_training_dataset(req: CreateTrainingDatasetRequest) -> CreateTrain
     w.field_opt("tags", req.tags)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRAINING_DATASET, to, move call, move about)? {
@@ -3026,7 +3026,7 @@ pub fn put_configured_audience_model_policy(req: PutConfiguredAudienceModelPolic
     w.field_opt("previousPolicyHash", req.previous_policy_hash)
     w.field_opt("policyExistenceCondition", req.policy_existence_condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_CONFIGURED_AUDIENCE_MODEL_POLICY, to, move call, move about)? {
@@ -3125,7 +3125,7 @@ pub fn start_audience_export_job(req: StartAudienceExportJobRequest) -> ()
     w.field("audienceSize", req.audience_size)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_AUDIENCE_EXPORT_JOB, to, move call, move about)? {
@@ -3182,7 +3182,7 @@ pub fn start_audience_generation_job(req: StartAudienceGenerationJobRequest) -> 
     w.field_opt("description", req.description)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_AUDIENCE_GENERATION_JOB, to, move call, move about)? {
@@ -3308,7 +3308,7 @@ pub fn start_trained_model_inference_job(req: StartTrainedModelInferenceJobReque
     w.field_opt("tags", req.tags)
     w.field_opt("mlModelInferencePayerAccountId", req.ml_model_inference_payer_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TRAINED_MODEL_INFERENCE_JOB, to, move call, move about)? {
@@ -3455,7 +3455,7 @@ pub fn update_configured_audience_model(req: UpdateConfiguredAudienceModelReques
     w.field_opt("audienceSizeConfig", req.audience_size_config)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIGURED_AUDIENCE_MODEL, to, move call, move about)? {

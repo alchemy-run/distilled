@@ -562,7 +562,7 @@ pub fn describe_exclusions(req: DescribeExclusionsRequest) -> DescribeExclusions
     w.field("exclusionArns", req.exclusion_arns)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_EXCLUSIONS, to, move call, move about)? {
@@ -600,7 +600,7 @@ pub fn describe_findings(req: DescribeFindingsRequest) -> DescribeFindingsRespon
     w.field("findingArns", req.finding_arns)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_FINDINGS, to, move call, move about)? {
@@ -675,7 +675,7 @@ pub fn describe_rules_packages(req: DescribeRulesPackagesRequest) -> DescribeRul
     w.field("rulesPackageArns", req.rules_package_arns)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_RULES_PACKAGES, to, move call, move about)? {
@@ -720,7 +720,7 @@ pub fn get_assessment_report(req: GetAssessmentReportRequest) -> GetAssessmentRe
     w.field("reportFileFormat", req.report_file_format)
     w.field("reportType", req.report_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ASSESSMENT_REPORT, to, move call, move about)? {
@@ -769,7 +769,7 @@ pub fn get_exclusions_preview(req: GetExclusionsPreviewRequest) -> GetExclusions
     w.field_opt("maxResults", req.max_results)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_EXCLUSIONS_PREVIEW, to, move call, move about)? {
@@ -871,7 +871,7 @@ pub fn list_assessment_run_agents(req: ListAssessmentRunAgentsRequest) -> ListAs
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ASSESSMENT_RUN_AGENTS, to, move call, move about)? {
@@ -1638,7 +1638,7 @@ pub fn stop_assessment_run(req: StopAssessmentRunRequest) -> ()
     w.field_str("assessmentRunArn", req.assessment_run_arn)
     w.field_opt("stopAction", req.stop_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(STOP_ASSESSMENT_RUN, to, move call, move about)? {
@@ -1685,7 +1685,7 @@ pub fn subscribe_to_event(req: SubscribeToEventRequest) -> ()
     w.field("event", req.event)
     w.field_str("topicArn", req.topic_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SUBSCRIBE_TO_EVENT, to, move call, move about)? {
@@ -1732,7 +1732,7 @@ pub fn unsubscribe_from_event(req: UnsubscribeFromEventRequest) -> ()
     w.field("event", req.event)
     w.field_str("topicArn", req.topic_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UNSUBSCRIBE_FROM_EVENT, to, move call, move about)? {

@@ -189,7 +189,7 @@ pub fn list_objects(req: ListObjectsRequest) -> ListObjectsResponse
     w.begin_object()
     w.field_opt("labelFilter", req.label_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_OBJECTS, to, move call, move about)? {

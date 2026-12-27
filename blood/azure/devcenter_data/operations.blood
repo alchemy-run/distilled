@@ -114,7 +114,7 @@ pub fn create_dev_box_customization_group(req: CreateDevBoxCustomizationGroupReq
     w.begin_object()
     w.field_opt("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DEV_BOX_CUSTOMIZATION_GROUP, to, move call, move about)? {
@@ -3999,7 +3999,7 @@ pub fn validate_dev_box_customization_tasks_action(req: ValidateDevBoxCustomizat
     w.begin_object()
     w.field_opt("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DEV_BOX_CUSTOMIZATION_TASKS_ACTION, to, move call, move about)? {

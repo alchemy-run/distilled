@@ -176,7 +176,7 @@ pub fn create_s3_connection(req: CreateS3ConnectionRequest) -> CreateS3Connectio
     w.field_str("name", req.name)
     w.field("connection", req.connection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_S3_CONNECTION, to, move call, move about)? {
@@ -803,7 +803,7 @@ pub fn replace_s3_connection(req: ReplaceS3ConnectionRequest) -> ReplaceS3Connec
     w.field_str("name", req.name)
     w.field("connection", req.connection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_S3_CONNECTION, to, move call, move about)? {

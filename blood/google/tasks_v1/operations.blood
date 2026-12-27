@@ -340,7 +340,7 @@ pub fn insert_tasks(req: InsertTasksRequest) -> Task
     w.field_opt("hidden", req.hidden)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TASKS, to, move call, move about)? {
@@ -706,7 +706,7 @@ pub fn patch_tasks(req: PatchTasksRequest) -> Task
     w.field_opt("hidden", req.hidden)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TASKS, to, move call, move about)? {
@@ -828,7 +828,7 @@ pub fn update_tasks(req: UpdateTasksRequest) -> Task
     w.field_opt("hidden", req.hidden)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TASKS, to, move call, move about)? {

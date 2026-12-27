@@ -2573,7 +2573,7 @@ pub fn private_endpoint_connections_adt_api_create_or_update(req: PrivateEndpoin
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_ADT_API_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2614,7 +2614,7 @@ pub fn private_endpoint_connections_comp_create_or_update(req: PrivateEndpointCo
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_COMP_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2655,7 +2655,7 @@ pub fn private_endpoint_connections_for_edm_create_or_update(req: PrivateEndpoin
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_FOR_EDM_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2696,7 +2696,7 @@ pub fn private_endpoint_connections_for_mip_policy_sync_create_or_update(req: Pr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_FOR_MIP_POLICY_SYNC_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2737,7 +2737,7 @@ pub fn private_endpoint_connections_for_scc_powershell_create_or_update(req: Pri
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_FOR_SCC_POWERSHELL_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2778,7 +2778,7 @@ pub fn private_endpoint_connections_sec_create_or_update(req: PrivateEndpointCon
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_SEC_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2822,7 +2822,7 @@ pub fn private_link_services_for_edm_upload_create_or_update(req: PrivateLinkSer
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SERVICES_FOR_EDM_UPLOAD_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2866,7 +2866,7 @@ pub fn private_link_services_for_m365_compliance_center_create_or_update(req: Pr
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SERVICES_FOR_M365_COMPLIANCE_CENTER_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2910,7 +2910,7 @@ pub fn private_link_services_for_m365_security_center_create_or_update(req: Priv
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SERVICES_FOR_M365_SECURITY_CENTER_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2954,7 +2954,7 @@ pub fn private_link_services_for_mip_policy_sync_create_or_update(req: PrivateLi
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SERVICES_FOR_MIP_POLICY_SYNC_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2998,7 +2998,7 @@ pub fn private_link_services_for_o365_management_activity_api_create_or_update(r
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SERVICES_FOR_O365_MANAGEMENT_ACTIVITY_API_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3042,7 +3042,7 @@ pub fn private_link_services_for_scc_powershell_create_or_update(req: PrivateLin
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SERVICES_FOR_SCC_POWERSHELL_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3082,7 +3082,7 @@ pub fn update_private_link_services_for_edm_upload(req: UpdatePrivateLinkService
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LINK_SERVICES_FOR_EDM_UPLOAD, to, move call, move about)? {
@@ -3122,7 +3122,7 @@ pub fn update_private_link_services_for_m365_compliance_center(req: UpdatePrivat
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LINK_SERVICES_FOR_M365_COMPLIANCE_CENTER, to, move call, move about)? {
@@ -3162,7 +3162,7 @@ pub fn update_private_link_services_for_m365_security_center(req: UpdatePrivateL
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LINK_SERVICES_FOR_M365_SECURITY_CENTER, to, move call, move about)? {
@@ -3202,7 +3202,7 @@ pub fn update_private_link_services_for_mip_policy_sync(req: UpdatePrivateLinkSe
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LINK_SERVICES_FOR_MIP_POLICY_SYNC, to, move call, move about)? {
@@ -3242,7 +3242,7 @@ pub fn update_private_link_services_for_o365_management_activity_api(req: Update
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LINK_SERVICES_FOR_O365_MANAGEMENT_ACTIVITY_API, to, move call, move about)? {
@@ -3282,7 +3282,7 @@ pub fn update_private_link_services_for_scc_powershell(req: UpdatePrivateLinkSer
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_LINK_SERVICES_FOR_SCC_POWERSHELL, to, move call, move about)? {

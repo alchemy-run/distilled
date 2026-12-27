@@ -161,7 +161,7 @@ pub fn admin_create_hook(req: AdminCreateHookRequest) -> Hook
     w.field_opt("events", req.events)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADMIN_CREATE_HOOK, to, move call, move about)? {
@@ -207,7 +207,7 @@ pub fn admin_create_org(req: AdminCreateOrgRequest) -> Organization
     w.field_opt("visibility", req.visibility)
     w.field_opt("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADMIN_CREATE_ORG, to, move call, move about)? {
@@ -394,7 +394,7 @@ pub fn admin_create_repo(req: AdminCreateRepoRequest) -> Repository
     w.field_opt("template", req.template)
     w.field_opt("trust_model", req.trust_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADMIN_CREATE_REPO, to, move call, move about)? {

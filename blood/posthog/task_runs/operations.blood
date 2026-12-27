@@ -65,7 +65,7 @@ pub fn create_tasks_run(req: CreateTasksRunRequest) -> TaskRunDetailDTO
     w.field_opt("github_user_token", req.github_user_token)
     w.field_opt("initial_permission_mode", req.initial_permission_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_RUN, to, move call, move about)? {
@@ -133,7 +133,7 @@ pub fn create_tasks_runs_analysis_activity(req: CreateTasksRunsAnalysisActivityR
     w.field_opt("commands", req.commands)
     w.field_opt("guidance_read", req.guidance_read)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_RUNS_ANALYSIS_ACTIVITY, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn create_tasks_runs_artifact(req: CreateTasksRunsArtifactRequest) -> TaskRu
     w.begin_object()
     w.field_opt("artifacts", req.artifacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_RUNS_ARTIFACT, to, move call, move about)? {
@@ -423,7 +423,7 @@ pub fn create_tasks_runs_artifacts_reference(req: CreateTasksRunsArtifactsRefere
     w.begin_object()
     w.field("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_RUNS_ARTIFACTS_REFERENCE, to, move call, move about)? {
@@ -1369,7 +1369,7 @@ pub fn tasks_runs_artifacts_finalize_upload_create(req: TasksRunsArtifactsFinali
     w.begin_object()
     w.field_opt("artifacts", req.artifacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TASKS_RUNS_ARTIFACTS_FINALIZE_UPLOAD_CREATE, to, move call, move about)? {
@@ -1419,7 +1419,7 @@ pub fn tasks_runs_artifacts_prepare_upload_create(req: TasksRunsArtifactsPrepare
     w.begin_object()
     w.field_opt("artifacts", req.artifacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TASKS_RUNS_ARTIFACTS_PREPARE_UPLOAD_CREATE, to, move call, move about)? {
@@ -1674,7 +1674,7 @@ pub fn update_tasks_runs_set_output_partial(req: UpdateTasksRunsSetOutputPartial
     w.begin_object()
     w.field_opt("output", req.output)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASKS_RUNS_SET_OUTPUT_PARTIAL, to, move call, move about)? {

@@ -36,7 +36,7 @@ pub fn change_state(req: ChangeStateRequest) -> ()
     w.begin_object()
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_STATE, to, move call, move about)? {
@@ -69,7 +69,7 @@ pub fn create_lifecycle_policy(req: CreateLifecyclePolicyRequest) -> CreateLifec
     w.field_opt("rules", req.rules)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIFECYCLE_POLICY, to, move call, move about)? {
@@ -445,7 +445,7 @@ pub fn update_lifecycle_policy(req: UpdateLifecyclePolicyRequest) -> UpdateLifec
     w.field_opt("rules", req.rules)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIFECYCLE_POLICY, to, move call, move about)? {

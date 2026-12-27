@@ -92,7 +92,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> Deployment
     w.field_patch("move_factor", req.move_factor)
     w.field_patch("kms_key_id", req.kms_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> Endpoint
     w.field_opt("deployment_id", req.deployment_id)
     w.field_opt("endpoint", req.endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENDPOINT, to, move call, move about)? {

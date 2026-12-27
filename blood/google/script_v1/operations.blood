@@ -803,7 +803,7 @@ pub fn update_content_projects(req: UpdateContentProjectsRequest) -> Content
     w.begin_object()
     w.field_opt("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTENT_PROJECTS, to, move call, move about)? {

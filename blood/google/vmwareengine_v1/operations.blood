@@ -59,7 +59,7 @@ pub fn create_projects_locations_datastores(req: CreateProjectsLocationsDatastor
     w.field_opt("uid", req.uid)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATASTORES, to, move call, move about)? {
@@ -135,7 +135,7 @@ pub fn create_projects_locations_network_peerings(req: CreateProjectsLocationsNe
     w.field_opt("peerNetworkType", req.peer_network_type)
     w.field_opt("importCustomRoutes", req.import_custom_routes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_NETWORK_PEERINGS, to, move call, move about)? {
@@ -206,7 +206,7 @@ pub fn create_projects_locations_network_policies(req: CreateProjectsLocationsNe
     w.field_opt("createTime", req.create_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_NETWORK_POLICIES, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn create_projects_locations_network_policies_external_access_rules(req: Cre
     w.field_opt("state", req.state)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_NETWORK_POLICIES_EXTERNAL_ACCESS_RULES, to, move call, move about)? {
@@ -356,7 +356,7 @@ pub fn create_projects_locations_private_clouds(req: CreateProjectsLocationsPriv
     w.field_opt("hcx", req.hcx)
     w.field_opt("encryptionConfig", req.encryption_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS, to, move call, move about)? {
@@ -428,7 +428,7 @@ pub fn create_projects_locations_private_clouds_clusters(req: CreateProjectsLoca
     w.field_opt("placementGroup", req.placement_group)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_CLUSTERS, to, move call, move about)? {
@@ -497,7 +497,7 @@ pub fn create_projects_locations_private_clouds_external_addresses(req: CreatePr
     w.field_opt("internalIp", req.internal_ip)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_EXTERNAL_ADDRESSES, to, move call, move about)? {
@@ -558,7 +558,7 @@ pub fn create_projects_locations_private_clouds_hcx_activation_keys(req: CreateP
     w.field_opt("createTime", req.create_time)
     w.field_opt("activationKey", req.activation_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_HCX_ACTIVATION_KEYS, to, move call, move about)? {
@@ -622,7 +622,7 @@ pub fn create_projects_locations_private_clouds_logging_servers(req: CreateProje
     w.field_opt("updateTime", req.update_time)
     w.field_opt("sourceType", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_LOGGING_SERVERS, to, move call, move about)? {
@@ -690,7 +690,7 @@ pub fn create_projects_locations_private_clouds_management_dns_zone_bindings(req
     w.field_opt("vmwareEngineNetwork", req.vmware_engine_network)
     w.field_opt("uid", req.uid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_MANAGEMENT_DNS_ZONE_BINDINGS, to, move call, move about)? {
@@ -762,7 +762,7 @@ pub fn create_projects_locations_private_connections(req: CreateProjectsLocation
     w.field_opt("type", req.r#type)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CONNECTIONS, to, move call, move about)? {
@@ -830,7 +830,7 @@ pub fn create_projects_locations_vmware_engine_networks(req: CreateProjectsLocat
     w.field_opt("name", req.name)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VMWARE_ENGINE_NETWORKS, to, move call, move about)? {
@@ -4172,7 +4172,7 @@ pub fn mount_datastore_projects_locations_private_clouds_clusters(req: MountData
     w.field_opt("datastoreMountConfig", req.datastore_mount_config)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOUNT_DATASTORE_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_CLUSTERS, to, move call, move about)? {
@@ -4234,7 +4234,7 @@ pub fn patch_projects_locations_datastores(req: PatchProjectsLocationsDatastores
     w.field_opt("uid", req.uid)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATASTORES, to, move call, move about)? {
@@ -4309,7 +4309,7 @@ pub fn patch_projects_locations_network_peerings(req: PatchProjectsLocationsNetw
     w.field_opt("peerNetworkType", req.peer_network_type)
     w.field_opt("importCustomRoutes", req.import_custom_routes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_NETWORK_PEERINGS, to, move call, move about)? {
@@ -4383,7 +4383,7 @@ pub fn patch_projects_locations_network_policies(req: PatchProjectsLocationsNetw
     w.field_opt("description", req.description)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_NETWORK_POLICIES, to, move call, move about)? {
@@ -4454,7 +4454,7 @@ pub fn patch_projects_locations_network_policies_external_access_rules(req: Patc
     w.field_opt("state", req.state)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_NETWORK_POLICIES_EXTERNAL_ACCESS_RULES, to, move call, move about)? {
@@ -4532,7 +4532,7 @@ pub fn patch_projects_locations_private_clouds(req: PatchProjectsLocationsPrivat
     w.field_opt("hcx", req.hcx)
     w.field_opt("encryptionConfig", req.encryption_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS, to, move call, move about)? {
@@ -4603,7 +4603,7 @@ pub fn patch_projects_locations_private_clouds_clusters(req: PatchProjectsLocati
     w.field_opt("datastoreMountConfig", req.datastore_mount_config)
     w.field_opt("placementGroup", req.placement_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_CLUSTERS, to, move call, move about)? {
@@ -4671,7 +4671,7 @@ pub fn patch_projects_locations_private_clouds_external_addresses(req: PatchProj
     w.field_opt("internalIp", req.internal_ip)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_EXTERNAL_ADDRESSES, to, move call, move about)? {
@@ -4734,7 +4734,7 @@ pub fn patch_projects_locations_private_clouds_logging_servers(req: PatchProject
     w.field_opt("updateTime", req.update_time)
     w.field_opt("sourceType", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_LOGGING_SERVERS, to, move call, move about)? {
@@ -4797,7 +4797,7 @@ pub fn patch_projects_locations_private_clouds_management_dns_zone_bindings(req:
     w.field_opt("vmwareEngineNetwork", req.vmware_engine_network)
     w.field_opt("uid", req.uid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_MANAGEMENT_DNS_ZONE_BINDINGS, to, move call, move about)? {
@@ -4856,7 +4856,7 @@ pub fn patch_projects_locations_private_clouds_subnets(req: PatchProjectsLocatio
     w.field_opt("state", req.state)
     w.field_opt("ipCidrRange", req.ip_cidr_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_SUBNETS, to, move call, move about)? {
@@ -4926,7 +4926,7 @@ pub fn patch_projects_locations_private_clouds_upgrades(req: PatchProjectsLocati
     w.field_opt("state", req.state)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_UPGRADES, to, move call, move about)? {
@@ -4997,7 +4997,7 @@ pub fn patch_projects_locations_private_connections(req: PatchProjectsLocationsP
     w.field_opt("type", req.r#type)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PRIVATE_CONNECTIONS, to, move call, move about)? {
@@ -5064,7 +5064,7 @@ pub fn patch_projects_locations_vmware_engine_networks(req: PatchProjectsLocatio
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VMWARE_ENGINE_NETWORKS, to, move call, move about)? {
@@ -5377,7 +5377,7 @@ pub fn set_iam_policy_projects_locations_private_clouds(req: SetIamPolicyProject
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_PRIVATE_CLOUDS, to, move call, move about)? {
@@ -5429,7 +5429,7 @@ pub fn set_iam_policy_projects_locations_private_clouds_clusters(req: SetIamPoli
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_CLUSTERS, to, move call, move about)? {
@@ -5481,7 +5481,7 @@ pub fn set_iam_policy_projects_locations_private_clouds_hcx_activation_keys(req:
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_PRIVATE_CLOUDS_HCX_ACTIVATION_KEYS, to, move call, move about)? {

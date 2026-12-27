@@ -36,7 +36,7 @@ pub fn create_topic(req: CreateTopicRequest) -> CreateTopicResponse
     w.begin_object()
     w.field_opt("topicSpec", req.topic_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOPIC, to, move call, move about)? {
@@ -203,7 +203,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> UpdateTopicResponse
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("topicSpec", req.topic_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TOPIC, to, move call, move about)? {

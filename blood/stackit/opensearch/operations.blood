@@ -84,7 +84,7 @@ pub fn create_credentials(req: CreateCredentialsRequest) -> CredentialsResponse
     w.begin_object()
     w.field_opt("parameters", req.parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CREDENTIALS, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_opt("parameters", req.parameters)
     w.field_str("planId", req.plan_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -673,7 +673,7 @@ pub fn partial_update_instance(req: PartialUpdateInstanceRequest) -> ()
     w.field_opt("parameters", req.parameters)
     w.field_opt("planId", req.plan_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_INSTANCE, to, move call, move about)? {

@@ -651,7 +651,7 @@ pub fn put_cors_policy(req: PutCorsPolicyInput) -> ()
     w.field_str("ContainerName", req.container_name)
     w.field("CorsPolicy", req.cors_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_CORS_POLICY, to, move call, move about)? {
@@ -738,7 +738,7 @@ pub fn put_metric_policy(req: PutMetricPolicyInput) -> ()
     w.field_str("ContainerName", req.container_name)
     w.field("MetricPolicy", req.metric_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_METRIC_POLICY, to, move call, move about)? {

@@ -90,7 +90,7 @@ pub fn create_cluster(req: CreateClusterInput) -> CreateClusterOutput
     w.field_opt("earlyAccess", req.early_access)
     w.field_opt("versions", req.versions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -161,7 +161,7 @@ pub fn create_stream(req: CreateStreamInput) -> CreateStreamOutput
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STREAM, to, move call, move about)? {
@@ -1000,7 +1000,7 @@ pub fn update_cluster(req: UpdateClusterInput) -> UpdateClusterOutput
     w.field_opt("recoveryPeriodInDays", req.recovery_period_in_days)
     w.field_opt("metricGroups", req.metric_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {

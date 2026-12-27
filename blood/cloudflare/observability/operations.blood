@@ -43,7 +43,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> CreateDestinationRes
     w.field_str("name", req.name)
     w.field_opt("skipPreflightCheck", req.skip_preflight_check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DESTINATION, to, move call, move about)? {
@@ -798,7 +798,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> UpdateDestinationRes
     w.field_opt("configuration", req.configuration)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DESTINATION, to, move call, move about)? {
@@ -840,7 +840,7 @@ pub fn upsert_metrics_export(req: UpsertMetricsExportRequest) -> Option<Vec<Upse
     w.field("requester", req.requester)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPSERT_METRICS_EXPORT, to, move call, move about)? {

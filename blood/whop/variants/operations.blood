@@ -68,7 +68,7 @@ pub fn create_variant(req: CreateVariantRequest) -> Variant
     w.field_patch("unlimited_stock", req.unlimited_stock)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -342,7 +342,7 @@ pub fn update_variant(req: UpdateVariantRequest) -> Variant
     w.field_patch("unlimited_stock", req.unlimited_stock)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VARIANT, to, move call, move about)? {

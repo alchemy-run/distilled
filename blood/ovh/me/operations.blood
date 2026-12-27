@@ -302,7 +302,7 @@ pub fn create_me_access_restriction_ip(req: CreateMeAccessRestrictionIpRequest) 
     w.field("rule", req.rule)
     w.field("warning", req.warning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_ACCESS_RESTRICTION_IP, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn create_me_account(req: CreateMeAccountRequest) -> NichandleNichandle
     w.field_patch("vat", req.vat)
     w.field_patch("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_ACCOUNT, to, move call, move about)? {
@@ -620,7 +620,7 @@ pub fn create_me_billing_purchase_order(req: CreateMeBillingPurchaseOrderRequest
     w.field_str("startDate", req.start_date)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_BILLING_PURCHASE_ORDER, to, move call, move about)? {
@@ -780,7 +780,7 @@ pub fn create_me_contact(req: CreateMeContactRequest) -> MeContactContact
     w.field_patch("spareEmail", req.spare_email)
     w.field_patch("vat", req.vat)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_CONTACT, to, move call, move about)? {
@@ -1152,7 +1152,7 @@ pub fn create_me_identity_group(req: CreateMeIdentityGroupRequest) -> AuthGroup
     w.field_str("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_IDENTITY_GROUP, to, move call, move about)? {
@@ -1255,7 +1255,7 @@ pub fn create_me_identity_user(req: CreateMeIdentityUserRequest) -> ()
     w.field_opt("password", req.password)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_IDENTITY_USER, to, move call, move about)? {
@@ -1331,7 +1331,7 @@ pub fn create_me_ip_organisation(req: CreateMeIpOrganisationRequest) -> ()
     w.field_opt("state", req.state)
     w.field_opt("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_IP_ORGANISATION, to, move call, move about)? {
@@ -1505,7 +1505,7 @@ pub fn create_me_oauth2_client(req: CreateMeOauth2ClientRequest) -> Oauth2Client
     w.field("flow", req.flow)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_OAUTH2_CLIENT, to, move call, move about)? {
@@ -1640,7 +1640,7 @@ pub fn create_me_order_pay_with_registered_payment_mean(req: CreateMeOrderPayWit
     w.field("paymentMean", req.payment_mean)
     w.field_opt("paymentMeanId", req.payment_mean_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_ORDER_PAY_WITH_REGISTERED_PAYMENT_MEAN, to, move call, move about)? {
@@ -1676,7 +1676,7 @@ pub fn create_me_order_retraction(req: CreateMeOrderRetractionRequest) -> ()
     w.field_opt("comment", req.comment)
     w.field("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_ORDER_RETRACTION, to, move call, move about)? {
@@ -1808,7 +1808,7 @@ pub fn create_me_password_recover(req: CreateMePasswordRecoverRequest) -> ()
     w.field("ovhCompany", req.ovh_company)
     w.field_str("ovhId", req.ovh_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_PASSWORD_RECOVER, to, move call, move about)? {
@@ -1874,7 +1874,7 @@ pub fn create_me_payment_method(req: CreateMePaymentMethodRequest) -> MePaymentM
     w.field_str("paymentType", req.payment_type)
     w.field_opt("register", req.register)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_PAYMENT_METHOD, to, move call, move about)? {
@@ -2309,7 +2309,7 @@ pub fn create_me_telephony_default_ip_restriction(req: CreateMeTelephonyDefaultI
     w.field_str("subnet", req.subnet)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ME_TELEPHONY_DEFAULT_IP_RESTRICTION, to, move call, move about)? {
@@ -3363,7 +3363,7 @@ pub fn edit_account_details(req: EditAccountDetailsRequest) -> ()
     w.field_patch("vat", req.vat)
     w.field_patch("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_ACCOUNT_DETAILS, to, move call, move about)? {
@@ -3552,7 +3552,7 @@ pub fn export_me_bill(req: ExportMeBillRequest) -> ()
     w.field_opt("ids", req.ids)
     w.field_opt("startDate", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ME_BILL, to, move call, move about)? {
@@ -3584,7 +3584,7 @@ pub fn export_me_refund(req: ExportMeRefundRequest) -> ()
     w.field_opt("ids", req.ids)
     w.field_opt("startDate", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ME_REFUND, to, move call, move about)? {
@@ -10266,7 +10266,7 @@ pub fn put_me_access_restriction_ip(req: PutMeAccessRestrictionIpRequest) -> ()
     w.field_opt("rule", req.rule)
     w.field_opt("warning", req.warning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ME_ACCESS_RESTRICTION_IP, to, move call, move about)? {
@@ -10296,7 +10296,7 @@ pub fn put_me_access_restriction_ip_default_rule(req: PutMeAccessRestrictionIpDe
     w.field_opt("rule", req.rule)
     w.field_opt("warning", req.warning)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ME_ACCESS_RESTRICTION_IP_DEFAULT_RULE, to, move call, move about)? {
@@ -10504,7 +10504,7 @@ pub fn put_me_billing_purchase_order(req: PutMeBillingPurchaseOrderRequest) -> (
     w.field_patch("startDate", req.start_date)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ME_BILLING_PURCHASE_ORDER, to, move call, move about)? {
@@ -10593,7 +10593,7 @@ pub fn put_me_contact(req: PutMeContactRequest) -> MeContactContact
     w.field_patch("spareEmail", req.spare_email)
     w.field_patch("vat", req.vat)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ME_CONTACT, to, move call, move about)? {
@@ -10725,7 +10725,7 @@ pub fn put_me_identity_group(req: PutMeIdentityGroupRequest) -> ()
     w.field_patch("description", req.description)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ME_IDENTITY_GROUP, to, move call, move about)? {
@@ -10874,7 +10874,7 @@ pub fn put_me_ip_organisation(req: PutMeIpOrganisationRequest) -> ()
     w.field_patch("state", req.state)
     w.field_patch("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ME_IP_ORGANISATION, to, move call, move about)? {

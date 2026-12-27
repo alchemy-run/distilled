@@ -46,7 +46,7 @@ pub fn apps_create_or_update(req: AppsCreateOrUpdateRequest) -> AppsCreateOrUpda
     w.field("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP, to, move call, move about)? {

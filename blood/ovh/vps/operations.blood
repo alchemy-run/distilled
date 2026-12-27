@@ -68,7 +68,7 @@ pub fn confirm_vps_termination(req: ConfirmVpsTerminationRequest) -> str
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_VPS_TERMINATION, to, move call, move about)? {
@@ -277,7 +277,7 @@ pub fn create_vps_open_console_access(req: CreateVpsOpenConsoleAccessRequest) ->
     w.begin_object()
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VPS_OPEN_CONSOLE_ACCESS, to, move call, move about)? {
@@ -2162,7 +2162,7 @@ pub fn put_vps(req: PutVpsRequest) -> ()
     w.field_opt("netbootMode", req.netboot_mode)
     w.field_patch("slaMonitoring", req.sla_monitoring)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VPS, to, move call, move about)? {
@@ -2485,7 +2485,7 @@ pub fn restore_vps_automated_backup(req: RestoreVpsAutomatedBackupRequest) -> Vp
     w.field_str("restorePoint", req.restore_point)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_VPS_AUTOMATED_BACKUP, to, move call, move about)? {
@@ -2525,7 +2525,7 @@ pub fn restore_vps_veeam_restore_point(req: RestoreVpsVeeamRestorePointRequest) 
     w.field_opt("export", req.export)
     w.field("full", req.full)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_VPS_VEEAM_RESTORE_POINT, to, move call, move about)? {

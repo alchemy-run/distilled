@@ -106,7 +106,7 @@ pub fn create_payout(req: CreatePayoutRequest) -> CreatePayoutResponse
     w.field_patch("statement_descriptor", req.statement_descriptor)
     w.field_opt("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -220,7 +220,7 @@ pub fn create_payout_quote(req: CreatePayoutQuoteRequest) -> CreatePayoutQuoteRe
     w.field_patch("statement_descriptor", req.statement_descriptor)
     w.field_opt("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
@@ -278,7 +278,7 @@ pub fn create_paypal_link_session(req: CreatePaypalLinkSessionRequest) -> Create
     w.field_str("supported_payout_method_id", req.supported_payout_method_id)
     w.field_opt("user_id", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

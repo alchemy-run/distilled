@@ -83,7 +83,7 @@ pub fn add_experimental_machine(req: AddExperimentalMachineRequest) -> AddExperi
     w.field("reach", req.reach)
     w.field_patch("replace", req.replace)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_EXPERIMENTAL_MACHINE, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn add_experimental_mcp(req: AddExperimentalMcpRequest) -> ()
     w.begin_object()
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADD_EXPERIMENTAL_MCP, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn create_experimental_artifact(req: CreateExperimentalArtifactRequest) -> C
     w.field_opt("visibility", req.visibility)
     w.field_opt("sessionID", req.session_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENTAL_ARTIFACT, to, move call, move about)? {
@@ -371,7 +371,7 @@ pub fn create_experimental_automation(req: CreateExperimentalAutomationRequest) 
     w.field_opt("timeout", req.timeout)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENTAL_AUTOMATION, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn experimental_generate_image(req: ExperimentalGenerateImageRequest) -> Gen
     w.field_opt("aspect", req.aspect)
     w.field_opt("resolution", req.resolution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_GENERATE_IMAGE, to, move call, move about)? {
@@ -956,7 +956,7 @@ pub fn experimental_generate_speech(req: ExperimentalGenerateSpeechRequest) -> (
     w.field_opt("language", req.language)
     w.field_opt("instructions", req.instructions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_GENERATE_SPEECH, to, move call, move about)? {
@@ -1045,7 +1045,7 @@ pub fn experimental_generate_transcription(req: ExperimentalGenerateTranscriptio
     w.field_opt("prompt", req.prompt)
     w.field_opt("timestamps", req.timestamps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_GENERATE_TRANSCRIPTION, to, move call, move about)? {
@@ -1096,7 +1096,7 @@ pub fn experimental_generate_video_create(req: ExperimentalGenerateVideoCreateRe
     w.field_opt("resolution", req.resolution)
     w.field_opt("sound", req.sound)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_GENERATE_VIDEO_CREATE, to, move call, move about)? {
@@ -1295,7 +1295,7 @@ pub fn experimental_mcp_app_call(req: ExperimentalMcpAppCallRequest) -> Experime
     w.field("name", req.name)
     w.field_patch("arguments", req.arguments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_MCP_APP_CALL, to, move call, move about)? {
@@ -1347,7 +1347,7 @@ pub fn experimental_mcp_app_resource(req: ExperimentalMcpAppResourceRequest) -> 
     w.field("sessionID", req.session_id)
     w.field_str("uri", req.uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_MCP_APP_RESOURCE, to, move call, move about)? {
@@ -2087,7 +2087,7 @@ pub fn experimental_voice_session(req: ExperimentalVoiceSessionRequest) -> Voice
     w.field_patch("session", req.session)
     w.field("transport", req.transport)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTAL_VOICE_SESSION, to, move call, move about)? {
@@ -2843,7 +2843,7 @@ pub fn put_experimental_session_instructions_entry(req: PutExperimentalSessionIn
     w.begin_object()
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EXPERIMENTAL_SESSION_INSTRUCTIONS_ENTRY, to, move call, move about)? {
@@ -2982,7 +2982,7 @@ pub fn register_experimental_push_device(req: RegisterExperimentalPushDeviceRequ
     w.field_str("name", req.name)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTER_EXPERIMENTAL_PUSH_DEVICE, to, move call, move about)? {
@@ -3449,7 +3449,7 @@ pub fn set_experimental_push_device_session(req: SetExperimentalPushDeviceSessio
     w.field("level", req.level)
     w.field_opt("until", req.until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_EXPERIMENTAL_PUSH_DEVICE_SESSION, to, move call, move about)? {
@@ -3492,7 +3492,7 @@ pub fn set_experimental_push_session(req: SetExperimentalPushSessionRequest) -> 
     w.field("level", req.level)
     w.field_opt("until", req.until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_EXPERIMENTAL_PUSH_SESSION, to, move call, move about)? {
@@ -3768,7 +3768,7 @@ pub fn update_experimental_automation(req: UpdateExperimentalAutomationRequest) 
     w.field_opt("timeout", req.timeout)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENTAL_AUTOMATION, to, move call, move about)? {
@@ -3813,7 +3813,7 @@ pub fn update_experimental_blob(req: UpdateExperimentalBlobRequest) -> UpdateExp
     w.field_patch("name", req.name)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENTAL_BLOB, to, move call, move about)? {
@@ -3905,7 +3905,7 @@ pub fn update_experimental_machine(req: UpdateExperimentalMachineRequest) -> Upd
     w.field_opt("version", req.version)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENTAL_MACHINE, to, move call, move about)? {
@@ -3997,7 +3997,7 @@ pub fn update_experimental_push_device(req: UpdateExperimentalPushDeviceRequest)
     w.field_opt("paused", req.paused)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENTAL_PUSH_DEVICE, to, move call, move about)? {

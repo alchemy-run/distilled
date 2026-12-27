@@ -48,7 +48,7 @@ pub fn authorized_applications_create_or_update(req: AuthorizedApplicationsCreat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTHORIZED_APPLICATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -138,7 +138,7 @@ pub fn create_provider_monitor_settings(req: CreateProviderMonitorSettingsReques
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PROVIDER_MONITOR_SETTINGS, to, move call, move about)? {
@@ -938,7 +938,7 @@ pub fn endpoint_registrations_create_or_update(req: EndpointRegistrationsCreateO
     w.field("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENDPOINT_REGISTRATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -982,7 +982,7 @@ pub fn endpoint_registrations_create_or_update_nested_resource_type_first(req: E
     w.field("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENDPOINT_REGISTRATIONS_CREATE_OR_UPDATE_NESTED_RESOURCE_TYPE_FIRST, to, move call, move about)? {
@@ -1028,7 +1028,7 @@ pub fn endpoint_registrations_create_or_update_nested_resource_type_second(req: 
     w.field("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENDPOINT_REGISTRATIONS_CREATE_OR_UPDATE_NESTED_RESOURCE_TYPE_SECOND, to, move call, move about)? {
@@ -1076,7 +1076,7 @@ pub fn endpoint_registrations_create_or_update_nested_resource_type_third(req: E
     w.field("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENDPOINT_REGISTRATIONS_CREATE_OR_UPDATE_NESTED_RESOURCE_TYPE_THIRD, to, move call, move about)? {
@@ -3021,7 +3021,7 @@ pub fn notification_registrations_create_or_update(req: NotificationRegistration
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NOTIFICATION_REGISTRATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3059,7 +3059,7 @@ pub fn operations_create_or_update(req: OperationsCreateOrUpdateRequest) -> Oper
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(OPERATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3105,7 +3105,7 @@ pub fn provider_registrations_create_or_update(req: ProviderRegistrationsCreateO
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROVIDER_REGISTRATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3244,7 +3244,7 @@ pub fn skus_create_or_update(req: SkusCreateOrUpdateRequest) -> SkusCreateOrUpda
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SKUS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3287,7 +3287,7 @@ pub fn skus_create_or_update_nested_resource_type_first(req: SkusCreateOrUpdateN
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SKUS_CREATE_OR_UPDATE_NESTED_RESOURCE_TYPE_FIRST, to, move call, move about)? {
@@ -3332,7 +3332,7 @@ pub fn skus_create_or_update_nested_resource_type_second(req: SkusCreateOrUpdate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SKUS_CREATE_OR_UPDATE_NESTED_RESOURCE_TYPE_SECOND, to, move call, move about)? {
@@ -3379,7 +3379,7 @@ pub fn skus_create_or_update_nested_resource_type_third(req: SkusCreateOrUpdateN
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SKUS_CREATE_OR_UPDATE_NESTED_RESOURCE_TYPE_THIRD, to, move call, move about)? {

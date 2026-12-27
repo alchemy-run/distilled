@@ -52,7 +52,7 @@ pub fn create_folder(req: CreateFolderRequest) -> Folder
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDER, to, move call, move about)? {
@@ -453,7 +453,7 @@ pub fn replace_folder(req: ReplaceFolderRequest) -> Folder
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FOLDER, to, move call, move about)? {
@@ -506,7 +506,7 @@ pub fn replace_folder_status(req: ReplaceFolderStatusRequest) -> Folder
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FOLDER_STATUS, to, move call, move about)? {
@@ -561,7 +561,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> Folder
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -622,7 +622,7 @@ pub fn update_folder_status(req: UpdateFolderStatusRequest) -> Folder
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }

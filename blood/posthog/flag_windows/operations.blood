@@ -48,7 +48,7 @@ pub fn create_flag_windows_record_verdict(req: CreateFlagWindowsRecordVerdictReq
     w.field_str("reversibility_reason", req.reversibility_reason)
     w.field_patch("analyzed_commit", req.analyzed_commit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLAG_WINDOWS_RECORD_VERDICT, to, move call, move about)? {

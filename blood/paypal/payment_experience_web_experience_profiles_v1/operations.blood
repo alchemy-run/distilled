@@ -38,7 +38,7 @@ pub fn create_web_profile(req: CreateWebProfileRequest) -> WebProfile
     w.field_opt("input_fields", req.input_fields)
     w.field_opt("presentation", req.presentation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("PayPal-Request-Id", req.pay_pal_request_id.clone()))
@@ -136,7 +136,7 @@ pub fn update_web_profile(req: UpdateWebProfileRequest) -> ()
     w.field_opt("input_fields", req.input_fields)
     w.field_opt("presentation", req.presentation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_PROFILE, to, move call, move about)? {

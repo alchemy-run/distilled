@@ -42,7 +42,7 @@ pub fn create_binding(req: CreateBindingRequest) -> Binding
     w.field_opt("attributeFilter", req.attribute_filter)
     w.field_str("providerId", req.provider_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BINDING, to, move call, move about)? {
@@ -289,7 +289,7 @@ pub fn grant_service_account_access(req: GrantServiceAccountAccessRequest) -> Gr
     w.field("resourceType", req.resource_type)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GRANT_SERVICE_ACCOUNT_ACCESS, to, move call, move about)? {

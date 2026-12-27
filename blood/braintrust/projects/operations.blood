@@ -246,7 +246,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     w.field_patch("pattern_auto_investigate_min_severity", req.pattern_auto_investigate_min_severity)
     w.field_opt("only_if_unset", req.only_if_unset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {

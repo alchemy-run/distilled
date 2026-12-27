@@ -488,7 +488,7 @@ pub fn restart_azure_large_instance(req: RestartAzureLargeInstanceRequest) -> Re
     w.begin_object()
     w.field_opt("forceState", req.force_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTART_AZURE_LARGE_INSTANCE, to, move call, move about)? {

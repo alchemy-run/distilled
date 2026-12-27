@@ -56,7 +56,7 @@ pub fn export_assets_v1p7beta1(req: ExportAssetsV1p7beta1Request) -> Operation
     w.field_opt("contentType", req.content_type)
     w.field_opt("assetTypes", req.asset_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ASSETS_V1P7BETA1, to, move call, move about)? {

@@ -392,7 +392,7 @@ pub fn set_restrictions_for_authenticated_user(req: SetRestrictionsForAuthentica
     w.field("limit", req.limit)
     w.field_opt("expiry", req.expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_RESTRICTIONS_FOR_AUTHENTICATED_USER, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn set_restrictions_for_org(req: SetRestrictionsForOrgRequest) -> Interactio
     w.field("limit", req.limit)
     w.field_opt("expiry", req.expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_RESTRICTIONS_FOR_ORG, to, move call, move about)? {
@@ -474,7 +474,7 @@ pub fn set_restrictions_for_repo(req: SetRestrictionsForRepoRequest) -> Interact
     w.field("limit", req.limit)
     w.field_opt("expiry", req.expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_RESTRICTIONS_FOR_REPO, to, move call, move about)? {

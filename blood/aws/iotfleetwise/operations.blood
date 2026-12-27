@@ -91,7 +91,7 @@ pub fn batch_create_vehicle(req: BatchCreateVehicleRequest) -> BatchCreateVehicl
     w.begin_object()
     w.field("vehicles", req.vehicles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_VEHICLE, to, move call, move about)? {
@@ -140,7 +140,7 @@ pub fn batch_update_vehicle(req: BatchUpdateVehicleRequest) -> BatchUpdateVehicl
     w.begin_object()
     w.field("vehicles", req.vehicles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_VEHICLE, to, move call, move about)? {
@@ -562,7 +562,7 @@ pub fn create_vehicle(req: CreateVehicleRequest) -> CreateVehicleResponse
     w.field_opt("tags", req.tags)
     w.field_opt("stateTemplates", req.state_templates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VEHICLE, to, move call, move about)? {
@@ -1589,7 +1589,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     w.field_opt("status", req.status)
     w.field_opt("listResponseScope", req.list_response_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CAMPAIGNS, to, move call, move about)? {
@@ -1751,7 +1751,7 @@ pub fn list_decoder_manifests(req: ListDecoderManifestsRequest) -> ListDecoderMa
     w.field_opt("maxResults", req.max_results)
     w.field_opt("listResponseScope", req.list_response_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DECODER_MANIFESTS, to, move call, move about)? {
@@ -1914,7 +1914,7 @@ pub fn list_fleets(req: ListFleetsRequest) -> ListFleetsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("listResponseScope", req.list_response_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FLEETS, to, move call, move about)? {
@@ -2162,7 +2162,7 @@ pub fn list_model_manifests(req: ListModelManifestsRequest) -> ListModelManifest
     w.field_opt("maxResults", req.max_results)
     w.field_opt("listResponseScope", req.list_response_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MODEL_MANIFESTS, to, move call, move about)? {
@@ -2245,7 +2245,7 @@ pub fn list_signal_catalog_nodes(req: ListSignalCatalogNodesRequest) -> ListSign
     w.field_opt("maxResults", req.max_results)
     w.field_opt("signalNodeType", req.signal_node_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SIGNAL_CATALOG_NODES, to, move call, move about)? {
@@ -2409,7 +2409,7 @@ pub fn list_state_templates(req: ListStateTemplatesRequest) -> ListStateTemplate
     w.field_opt("maxResults", req.max_results)
     w.field_opt("listResponseScope", req.list_response_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_STATE_TEMPLATES, to, move call, move about)? {
@@ -2536,7 +2536,7 @@ pub fn list_vehicles(req: ListVehiclesRequest) -> ListVehiclesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("listResponseScope", req.list_response_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_VEHICLES, to, move call, move about)? {
@@ -2701,7 +2701,7 @@ pub fn put_encryption_configuration(req: PutEncryptionConfigurationRequest) -> P
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.field("encryptionType", req.encryption_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ENCRYPTION_CONFIGURATION, to, move call, move about)? {
@@ -2747,7 +2747,7 @@ pub fn put_logging_options(req: PutLoggingOptionsRequest) -> ()
     w.begin_object()
     w.field("cloudWatchLogDelivery", req.cloud_watch_log_delivery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_LOGGING_OPTIONS, to, move call, move about)? {
@@ -2959,7 +2959,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     w.field_opt("dataExtraDimensions", req.data_extra_dimensions)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CAMPAIGN, to, move call, move about)? {
@@ -3119,7 +3119,7 @@ pub fn update_model_manifest(req: UpdateModelManifestRequest) -> UpdateModelMani
     w.field_opt("nodesToRemove", req.nodes_to_remove)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MODEL_MANIFEST, to, move call, move about)? {
@@ -3291,7 +3291,7 @@ pub fn update_vehicle(req: UpdateVehicleRequest) -> UpdateVehicleResponse
     w.field_opt("stateTemplatesToRemove", req.state_templates_to_remove)
     w.field_opt("stateTemplatesToUpdate", req.state_templates_to_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_VEHICLE, to, move call, move about)? {

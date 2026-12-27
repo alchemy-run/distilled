@@ -32,7 +32,7 @@ pub fn create_bulk_import(req: CreateBulkImportRequest) -> APIEntitiesBulkImport
     w.field("configuration", req.configuration)
     w.field("entities", req.entities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BULK_IMPORT, to, move call, move about)? {

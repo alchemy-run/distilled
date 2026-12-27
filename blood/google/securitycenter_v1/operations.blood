@@ -101,7 +101,7 @@ pub fn bulk_mute_folders_findings(req: BulkMuteFoldersFindingsRequest) -> Operat
     w.field_opt("muteAnnotation", req.mute_annotation)
     w.field_opt("muteState", req.mute_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_MUTE_FOLDERS_FINDINGS, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn bulk_mute_organizations_findings(req: BulkMuteOrganizationsFindingsReques
     w.field_opt("muteAnnotation", req.mute_annotation)
     w.field_opt("muteState", req.mute_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_MUTE_ORGANIZATIONS_FINDINGS, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn bulk_mute_projects_findings(req: BulkMuteProjectsFindingsRequest) -> Oper
     w.field_opt("muteAnnotation", req.mute_annotation)
     w.field_opt("muteState", req.mute_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_MUTE_PROJECTS_FINDINGS, to, move call, move about)? {
@@ -448,7 +448,7 @@ pub fn create_folders_mute_configs(req: CreateFoldersMuteConfigsRequest) -> Goog
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_MUTE_CONFIGS, to, move call, move about)? {
@@ -571,7 +571,7 @@ pub fn create_folders_security_health_analytics_settings_custom_modules(req: Cre
     w.field_opt("updateTime", req.update_time)
     w.field_opt("lastEditor", req.last_editor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_SECURITY_HEALTH_ANALYTICS_SETTINGS_CUSTOM_MODULES, to, move call, move about)? {
@@ -761,7 +761,7 @@ pub fn create_organizations_mute_configs(req: CreateOrganizationsMuteConfigsRequ
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_MUTE_CONFIGS, to, move call, move about)? {
@@ -884,7 +884,7 @@ pub fn create_organizations_security_health_analytics_settings_custom_modules(re
     w.field_opt("updateTime", req.update_time)
     w.field_opt("lastEditor", req.last_editor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_SECURITY_HEALTH_ANALYTICS_SETTINGS_CUSTOM_MODULES, to, move call, move about)? {
@@ -1260,7 +1260,7 @@ pub fn create_projects_mute_configs(req: CreateProjectsMuteConfigsRequest) -> Go
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_MUTE_CONFIGS, to, move call, move about)? {
@@ -1383,7 +1383,7 @@ pub fn create_projects_security_health_analytics_settings_custom_modules(req: Cr
     w.field_opt("updateTime", req.update_time)
     w.field_opt("lastEditor", req.last_editor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SECURITY_HEALTH_ANALYTICS_SETTINGS_CUSTOM_MODULES, to, move call, move about)? {
@@ -7207,7 +7207,7 @@ pub fn patch_folders_locations_mute_configs(req: PatchFoldersLocationsMuteConfig
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_LOCATIONS_MUTE_CONFIGS, to, move call, move about)? {
@@ -7269,7 +7269,7 @@ pub fn patch_folders_mute_configs(req: PatchFoldersMuteConfigsRequest) -> Google
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_MUTE_CONFIGS, to, move call, move about)? {
@@ -7391,7 +7391,7 @@ pub fn patch_folders_security_health_analytics_settings_custom_modules(req: Patc
     w.field_opt("updateTime", req.update_time)
     w.field_opt("lastEditor", req.last_editor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_SECURITY_HEALTH_ANALYTICS_SETTINGS_CUSTOM_MODULES, to, move call, move about)? {
@@ -7770,7 +7770,7 @@ pub fn patch_organizations_locations_mute_configs(req: PatchOrganizationsLocatio
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_LOCATIONS_MUTE_CONFIGS, to, move call, move about)? {
@@ -7832,7 +7832,7 @@ pub fn patch_organizations_mute_configs(req: PatchOrganizationsMuteConfigsReques
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_MUTE_CONFIGS, to, move call, move about)? {
@@ -8018,7 +8018,7 @@ pub fn patch_organizations_security_health_analytics_settings_custom_modules(req
     w.field_opt("updateTime", req.update_time)
     w.field_opt("lastEditor", req.last_editor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_SECURITY_HEALTH_ANALYTICS_SETTINGS_CUSTOM_MODULES, to, move call, move about)? {
@@ -8455,7 +8455,7 @@ pub fn patch_projects_locations_mute_configs(req: PatchProjectsLocationsMuteConf
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_MUTE_CONFIGS, to, move call, move about)? {
@@ -8517,7 +8517,7 @@ pub fn patch_projects_mute_configs(req: PatchProjectsMuteConfigsRequest) -> Goog
     w.field_opt("description", req.description)
     w.field_opt("expiryTime", req.expiry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_MUTE_CONFIGS, to, move call, move about)? {
@@ -8639,7 +8639,7 @@ pub fn patch_projects_security_health_analytics_settings_custom_modules(req: Pat
     w.field_opt("updateTime", req.update_time)
     w.field_opt("lastEditor", req.last_editor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SECURITY_HEALTH_ANALYTICS_SETTINGS_CUSTOM_MODULES, to, move call, move about)? {
@@ -8939,7 +8939,7 @@ pub fn set_iam_policy_organizations_sources(req: SetIamPolicyOrganizationsSource
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS_SOURCES, to, move call, move about)? {
@@ -8992,7 +8992,7 @@ pub fn set_mute_folders_sources_findings(req: SetMuteFoldersSourcesFindingsReque
     w.begin_object()
     w.field_opt("mute", req.mute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MUTE_FOLDERS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -9045,7 +9045,7 @@ pub fn set_mute_organizations_sources_findings(req: SetMuteOrganizationsSourcesF
     w.begin_object()
     w.field_opt("mute", req.mute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MUTE_ORGANIZATIONS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -9098,7 +9098,7 @@ pub fn set_mute_projects_sources_findings(req: SetMuteProjectsSourcesFindingsReq
     w.begin_object()
     w.field_opt("mute", req.mute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MUTE_PROJECTS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -9153,7 +9153,7 @@ pub fn set_state_folders_sources_findings(req: SetStateFoldersSourcesFindingsReq
     w.field_opt("startTime", req.start_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_STATE_FOLDERS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -9208,7 +9208,7 @@ pub fn set_state_organizations_sources_findings(req: SetStateOrganizationsSource
     w.field_opt("startTime", req.start_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_STATE_ORGANIZATIONS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -9263,7 +9263,7 @@ pub fn set_state_projects_sources_findings(req: SetStateProjectsSourcesFindingsR
     w.field_opt("startTime", req.start_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_STATE_PROJECTS_SOURCES_FINDINGS, to, move call, move about)? {
@@ -9535,7 +9535,7 @@ pub fn update_organization_settings_organizations(req: UpdateOrganizationSetting
     w.field_opt("assetDiscoveryConfig", req.asset_discovery_config)
     w.field_opt("enableAssetDiscovery", req.enable_asset_discovery)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_SETTINGS_ORGANIZATIONS, to, move call, move about)? {

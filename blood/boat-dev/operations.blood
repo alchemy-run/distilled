@@ -904,7 +904,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> CreateSandboxResponse
     w.field_opt("teamId", req.team_id)
     w.field_opt("from", req.r#from)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -978,7 +978,7 @@ pub fn create_scoped_api_key(req: CreateScopedApiKeyRequest) -> CreateScopedApiK
     w.field_opt("sandboxIds", req.sandbox_ids)
     w.field_opt("environmentIds", req.environment_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCOPED_API_KEY, to, move call, move about)? {
@@ -1159,7 +1159,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field_str("url", req.url)
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -1976,7 +1976,7 @@ pub fn enable_customer_key(req: EnableCustomerKeyRequest) -> EnableCustomerKeyRe
     w.field_opt("resealsEnvironments", req.reseals_environments)
     w.field_opt("owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_CUSTOMER_KEY, to, move call, move about)? {
@@ -2261,7 +2261,7 @@ pub fn fork_sandbox(req: ForkSandboxRequest) -> ForkSandboxResponse
     w.field_opt("type", req.r#type)
     w.field_patch("ttlSeconds", req.ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -4798,7 +4798,7 @@ pub fn prompt_sandbox(req: PromptSandboxRequest) -> PromptSandboxResponse
     w.field_patch("conversationId", req.conversation_id)
     w.field_str("prompt", req.prompt)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROMPT_SANDBOX, to, move call, move about)? {
@@ -5086,7 +5086,7 @@ pub fn resume_sandbox(req: ResumeSandboxRequest) -> ResumeSandboxResponse
     w.field_opt("keepFiles", req.keep_files)
     w.field_patch("ttlSeconds", req.ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESUME_SANDBOX, to, move call, move about)? {
@@ -5923,7 +5923,7 @@ pub fn set_network_policy(req: SetNetworkPolicyRequest) -> SetNetworkPolicyRespo
     w.field_opt("httpsAllow", req.https_allow)
     w.field_opt("httpsAllowAdd", req.https_allow_add)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_NETWORK_POLICY, to, move call, move about)? {
@@ -6151,7 +6151,7 @@ pub fn start_customer_key_rotation(req: StartCustomerKeyRotationRequest) -> Cust
     w.field_opt("resealsEnvironments", req.reseals_environments)
     w.field_opt("owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_CUSTOMER_KEY_ROTATION, to, move call, move about)? {
@@ -6718,7 +6718,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> SandboxEnvironmentRe
     w.field_opt("secretFiles", req.secret_files)
     w.field_opt("repositories", req.repositories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -6894,7 +6894,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.field_opt("url", req.url)
     w.field_opt("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {
@@ -7048,7 +7048,7 @@ pub fn write_sandbox_file(req: WriteSandboxFileRequest) -> WriteSandboxFileRespo
     w.field_str("content", req.content)
     w.field_opt("encoding", req.encoding)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WRITE_SANDBOX_FILE, to, move call, move about)? {

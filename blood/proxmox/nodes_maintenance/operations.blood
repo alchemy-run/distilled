@@ -36,7 +36,7 @@ pub fn put_nodes_by_node_maintenance(req: PutNodesByNodeMaintenanceRequest) -> s
     w.begin_object()
     w.field("maintenance-mode", req.maintenance_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_MAINTENANCE, to, move call, move about)? {

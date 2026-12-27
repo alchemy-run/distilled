@@ -104,7 +104,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> LoadBalancer
     w.field_opt("planId", req.plan_id)
     w.field_opt("targetPools", req.target_pools)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER, to, move call, move about)? {
@@ -541,7 +541,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> LoadBalancer
     w.field_opt("targetPools", req.target_pools)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER, to, move call, move about)? {

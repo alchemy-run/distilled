@@ -49,7 +49,7 @@ pub fn lookup_current_conditions(req: LookupCurrentConditionsRequest) -> LookupC
     w.field_opt("languageCode", req.language_code)
     w.field_opt("uaqiColorPalette", req.uaqi_color_palette)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_CURRENT_CONDITIONS, to, move call, move about)? {
@@ -105,7 +105,7 @@ pub fn lookup_forecast(req: LookupForecastRequest) -> LookupForecastResponse
     w.field_opt("pageToken", req.page_token)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_FORECAST, to, move call, move about)? {
@@ -210,7 +210,7 @@ pub fn lookup_history(req: LookupHistoryRequest) -> LookupHistoryResponse
     w.field_opt("uaqiColorPalette", req.uaqi_color_palette)
     w.field_opt("pageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_HISTORY, to, move call, move about)? {

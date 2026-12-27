@@ -32,7 +32,7 @@ pub fn batch_create_mailboxes(req: BatchCreateMailboxesRequest) -> BatchCreateMa
     w.field_opt("domain_id", req.domain_id)
     w.field_opt("subscription_period", req.subscription_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_MAILBOXES, to, move call, move about)? {
@@ -856,7 +856,7 @@ pub fn update_mailbox(req: UpdateMailboxRequest) -> Mailbox
     w.field_opt("subscription_period", req.subscription_period)
     w.field_patch("new_password", req.new_password)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX, to, move call, move about)? {

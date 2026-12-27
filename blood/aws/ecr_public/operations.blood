@@ -46,7 +46,7 @@ pub fn associate_repositories(req: AssociateRepositoriesRequest) -> AssociateRep
     w.field_str("associatedRepositoryName", req.associated_repository_name)
     w.field("associatedRepositoryType", req.associated_repository_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_REPOSITORIES, to, move call, move about)? {
@@ -98,7 +98,7 @@ pub fn batch_check_layer_availability(req: BatchCheckLayerAvailabilityRequest) -
     w.field_opt("repositoryType", req.repository_type)
     w.field("layerDigests", req.layer_digests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CHECK_LAYER_AVAILABILITY, to, move call, move about)? {
@@ -148,7 +148,7 @@ pub fn batch_delete_image(req: BatchDeleteImageRequest) -> BatchDeleteImageRespo
     w.field_opt("repositoryType", req.repository_type)
     w.field("imageIds", req.image_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DELETE_IMAGE, to, move call, move about)? {
@@ -206,7 +206,7 @@ pub fn complete_layer_upload(req: CompleteLayerUploadRequest) -> CompleteLayerUp
     w.field_str("uploadId", req.upload_id)
     w.field("layerDigests", req.layer_digests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(COMPLETE_LAYER_UPLOAD, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn create_premium_repository(req: CreatePremiumRepositoryRequest) -> CreateP
     w.field("marketplaceProducts", req.marketplace_products)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PREMIUM_REPOSITORY, to, move call, move about)? {
@@ -316,7 +316,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> CreateRepositoryRespon
     w.field_opt("catalogData", req.catalog_data)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REPOSITORY, to, move call, move about)? {
@@ -801,7 +801,7 @@ pub fn describe_images(req: DescribeImagesRequest) -> DescribeImagesResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMAGES, to, move call, move about)? {
@@ -887,7 +887,7 @@ pub fn describe_image_scan_findings(req: DescribeImageScanFindingsRequest) -> De
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMAGE_SCAN_FINDINGS, to, move call, move about)? {
@@ -968,7 +968,7 @@ pub fn describe_image_tags(req: DescribeImageTagsRequest) -> DescribeImageTagsRe
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMAGE_TAGS, to, move call, move about)? {
@@ -1284,7 +1284,7 @@ pub fn disassociate_repositories(req: DisassociateRepositoriesRequest) -> Disass
     w.field_str("associatedRepositoryName", req.associated_repository_name)
     w.field("associatedRepositoryType", req.associated_repository_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_REPOSITORIES, to, move call, move about)? {
@@ -1631,7 +1631,7 @@ pub fn initiate_layer_upload(req: InitiateLayerUploadRequest) -> InitiateLayerUp
     w.field_str("repositoryName", req.repository_name)
     w.field_opt("repositoryType", req.repository_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INITIATE_LAYER_UPLOAD, to, move call, move about)? {
@@ -1678,7 +1678,7 @@ pub fn list_publisher_reports(req: ListPublisherReportsRequest) -> ListPublisher
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PUBLISHER_REPORTS, to, move call, move about)? {
@@ -1814,7 +1814,7 @@ pub fn put_image(req: PutImageRequest) -> PutImageResponse
     w.field_opt("imageTag", req.image_tag)
     w.field_opt("imageDigest", req.image_digest)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_IMAGE, to, move call, move about)? {
@@ -1870,7 +1870,7 @@ pub fn put_premium_repository_catalog_data(req: PutPremiumRepositoryCatalogDataR
     w.field_str("repositoryName", req.repository_name)
     w.field("catalogData", req.catalog_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PREMIUM_REPOSITORY_CATALOG_DATA, to, move call, move about)? {
@@ -2005,7 +2005,7 @@ pub fn put_repository_catalog_data(req: PutRepositoryCatalogDataRequest) -> PutR
     w.field_str("repositoryName", req.repository_name)
     w.field("catalogData", req.catalog_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_REPOSITORY_CATALOG_DATA, to, move call, move about)? {
@@ -2057,7 +2057,7 @@ pub fn set_image_status(req: SetImageStatusRequest) -> SetImageStatusResponse
     w.field("status", req.status)
     w.field_opt("deprecationPeriodDays", req.deprecation_period_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_IMAGE_STATUS, to, move call, move about)? {
@@ -2206,7 +2206,7 @@ pub fn set_repository_state(req: SetRepositoryStateRequest) -> SetRepositoryStat
     w.field("repositoryType", req.repository_type)
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_REPOSITORY_STATE, to, move call, move about)? {
@@ -2357,7 +2357,7 @@ pub fn upload_layer_part(req: UploadLayerPartRequest) -> UploadLayerPartResponse
     w.field("partLastByte", req.part_last_byte)
     w.field("layerPartBlob", req.layer_part_blob)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPLOAD_LAYER_PART, to, move call, move about)? {

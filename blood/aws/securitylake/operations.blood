@@ -52,7 +52,7 @@ pub fn create_aws_log_source(req: CreateAwsLogSourceRequest) -> CreateAwsLogSour
     w.begin_object()
     w.field("sources", req.sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AWS_LOG_SOURCE, to, move call, move about)? {
@@ -296,7 +296,7 @@ pub fn create_data_lake_organization_configuration(req: CreateDataLakeOrganizati
     w.begin_object()
     w.field_opt("autoEnableNewAccount", req.auto_enable_new_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_LAKE_ORGANIZATION_CONFIGURATION, to, move call, move about)? {
@@ -354,7 +354,7 @@ pub fn create_subscriber(req: CreateSubscriberRequest) -> CreateSubscriberRespon
     w.field_opt("accessTypes", req.access_types)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SUBSCRIBER, to, move call, move about)? {
@@ -414,7 +414,7 @@ pub fn create_subscriber_notification(req: CreateSubscriberNotificationRequest) 
     w.begin_object()
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SUBSCRIBER_NOTIFICATION, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn delete_aws_log_source(req: DeleteAwsLogSourceRequest) -> DeleteAwsLogSour
     w.begin_object()
     w.field("sources", req.sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_AWS_LOG_SOURCE, to, move call, move about)? {
@@ -692,7 +692,7 @@ pub fn delete_data_lake_organization_configuration(req: DeleteDataLakeOrganizati
     w.begin_object()
     w.field_opt("autoEnableNewAccount", req.auto_enable_new_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_DATA_LAKE_ORGANIZATION_CONFIGURATION, to, move call, move about)? {
@@ -1285,7 +1285,7 @@ pub fn list_log_sources(req: ListLogSourcesRequest) -> ListLogSourcesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LOG_SOURCES, to, move call, move about)? {
@@ -1829,7 +1829,7 @@ pub fn update_subscriber(req: UpdateSubscriberRequest) -> UpdateSubscriberRespon
     w.field_opt("subscriberDescription", req.subscriber_description)
     w.field_opt("sources", req.sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUBSCRIBER, to, move call, move about)? {
@@ -1888,7 +1888,7 @@ pub fn update_subscriber_notification(req: UpdateSubscriberNotificationRequest) 
     w.begin_object()
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUBSCRIBER_NOTIFICATION, to, move call, move about)? {

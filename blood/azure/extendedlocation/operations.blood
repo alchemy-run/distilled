@@ -44,7 +44,7 @@ pub fn custom_locations_create_or_update(req: CustomLocationsCreateOrUpdateReque
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CUSTOM_LOCATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -420,7 +420,7 @@ pub fn update_custom_location(req: UpdateCustomLocationRequest) -> UpdateCustomL
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_LOCATION, to, move call, move about)? {

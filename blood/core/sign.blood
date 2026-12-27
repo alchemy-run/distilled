@@ -197,84 +197,94 @@ priv fn sigv4(mut req: http.ClientRequest, place: (u64, u64), k: SigV4, at: std.
         let j = signed.len() - 1
         while j > 0 && signed[j].0 < signed[j - 1].0 { signed.swap(j, j - 1); j -= 1 }
     }
-    let h = std.crypto.Sha256.new()
-    h.update(http.method_name(req.method))
-    h.update("\n")
-    hash_target(mut h, req.url[place.1..], k.signing_name)
-    h.update("\n")
+    let said = std.bytes.Bytes.with_capacity(req.url.len() + 512)
+    said.push_str(http.method_name(req.method))
+    said.push_byte('\n')
+    push_target(mut said, req.url[place.1..], k.signing_name)
+    said.push_byte('\n')
     let names: str = std.text.with_capacity(16 * signed.len())
     for s in signed {
-        h.update(s.0)
-        h.update(":")
-        if s.1 == host { h.update(req.url[place.0..place.1]) } else { hash_value(mut h, all[s.1].value) }
-        h.update("\n")
+        said.push_str(s.0)
+        said.push_byte(':')
+        if s.1 == host { said.push_str(req.url[place.0..place.1]) } else { push_value(mut said, all[s.1].value) }
+        said.push_byte('\n')
         if names != "" { names.push(";") }
         names.push(s.0)
     }
-    h.update("\n")
-    h.update(names)
-    h.update("\n")
-    h.update(payload)
-    let digest = hex_of(h.finish())
+    said.push_byte('\n')
+    said.push_str(names)
+    said.push_byte('\n')
+    said.push_str(payload)
+    let digest = hex_of(std.crypto.sha256(said.view_of()))
     let date: str = "${time[..8]}"
     let key: [u8; 32] = if SigningKeys.find(k, date) is .Some(kept) { kept } else {
         let made = signing_key(k, date)
         SigningKeys.keep(k, date, made)
         made
     }
-    let scope: str = std.text.with_capacity(28 + k.aws_region.len() + k.signing_name.len())
-    scope.push(date)
-    scope.push("/")
-    scope.push(k.aws_region)
-    scope.push("/")
-    scope.push(k.signing_name)
-    scope.push("/aws4_request")
-    let m = std.crypto.HmacSha256.new(key)
-    m.update("AWS4-HMAC-SHA256\n")
-    m.update(time)
-    m.update("\n")
-    m.update(scope)
-    m.update("\n")
-    m.update(digest)
+    said.clear()
+    said.push_str("AWS4-HMAC-SHA256\n")
+    said.push_str(time)
+    said.push_byte('\n')
+    let scope = (said.len(), said.len() + date.len() + k.aws_region.len() + k.signing_name.len() + 15)
+    said.push_str(date)
+    said.push_byte('/')
+    said.push_str(k.aws_region)
+    said.push_byte('/')
+    said.push_str(k.signing_name)
+    said.push_str("/aws4_request\n")
+    said.push_bytes(digest)
+    let signature = hex_of(std.crypto.hmac_sha256(key, said.view_of()))
     let id: view str = k.key_id.expose()
-    let said = std.bytes.Bytes.with_capacity(128 + id.len() + scope.len() + names.len())
-    said.push_str("AWS4-HMAC-SHA256 Credential=")
-    said.push_str(id)
-    said.push_str("/")
-    said.push_str(scope)
-    said.push_str(", SignedHeaders=")
-    said.push_str(names)
-    said.push_str(", Signature=")
-    said.push_bytes(hex_of(m.finish()))
-    req.headers.set_bytes("authorization", said.view_of())?
+    let out = std.bytes.Bytes.with_capacity(128 + id.len() + scope.1 - scope.0 + names.len())
+    out.push_str("AWS4-HMAC-SHA256 Credential=")
+    out.push_str(id)
+    out.push_byte('/')
+    out.push_bytes(said.view_range(scope.0, scope.1))
+    out.push_str(", SignedHeaders=")
+    out.push_str(names)
+    out.push_str(", Signature=")
+    out.push_bytes(signature)
+    req.headers.set_bytes("authorization", out.view_of())?
 }
 
 /// A header's value with each run of blanks as one space, and none around it.
-priv fn hash_value(mut h: std.crypto.Sha256, value: [u8]) {
+priv fn push_value(mut out: std.bytes.Bytes, value: [u8]) {
     let n = value.len
     let even = n == 0 || value[0] > ' ' && value[n - 1] > ' '
-    for i in 0..n { if value[i] == '\t' || value[i] > 127 || value[i] == ' ' && value[i + 1] == ' ' { even = false; break } }
-    if even { h.update(value) } else { h.update(single_spaced(std.text.from_utf8_lossy(value))) }
+    let before: u8 = 0
+    for c in value { if c == '\t' || c > 127 || c == ' ' && before == ' ' { even = false; break }; before = c }
+    if even { out.push_bytes(value) } else { out.push_str(single_spaced(std.text.from_utf8_lossy(value))) }
 }
 
 /// The path and the query of a target, a line each, as a signature reads them.
-priv fn hash_target(mut h: std.crypto.Sha256, target: str, signing_name: str) {
-    if target == "/" || target == "" { h.update("/\n"); return }
+priv fn push_target(mut out: std.bytes.Bytes, target: str, signing_name: str) {
+    if target == "/" || target == "" { out.push_str("/\n"); return }
     let t: [u8] = target
-    let mark = target.find("?") ?? t.len
-    if signing_name != "s3" && signing_name != "s3express" && t[0] == '/' && is_encoded(t[..mark]) && is_canonical_query(t, mark) {
-        // Every service but S3 signs the path encoded a second time: `%2F` is `%252F`.
+    let mark: u64 = 0
+    while mark < t.len && t[mark] != '?' { mark += 1 }
+    if t[0] == '/' && is_encoded(t[..mark]) && is_canonical_query(t, mark) {
+        // S3 reads the path before it checks it, so a slash in a name is a slash. Every other
+        // service signs the path encoded a second time: `%2F` is `%252F`.
+        let once = signing_name == "s3" || signing_name == "s3express"
         let from: u64 = 0
-        for i in 0..mark { if t[i] == '%' { h.update(t[from..i + 1]); h.update("25"); from = i + 1 } }
-        h.update(t[from..mark])
-        h.update("\n")
-        if mark < t.len { h.update(t[mark + 1..]) }
+        let i: u64 = 0
+        while i < mark {
+            if t[i] == '%' {
+                if !once { out.push_bytes(t[from..i + 1]); out.push_str("25"); from = i + 1 }
+                else if i + 2 < mark && t[i + 1] == '2' && t[i + 2] == 'F' { out.push_bytes(t[from..i]); out.push_byte('/'); from = i + 3; i += 2 }
+            }
+            i += 1
+        }
+        out.push_bytes(t[from..mark])
+        out.push_byte('\n')
+        if mark < t.len { out.push_bytes(t[mark + 1..]) }
         return
     }
     let (path, query) = canonical_target(if target.starts_with("/") { target } else { "/$target" }, signing_name)
-    h.update(path)
-    h.update("\n")
-    h.update(query)
+    out.push_str(path)
+    out.push_byte('\n')
+    out.push_str(query)
 }
 
 priv fn is_encoded(path: [u8]) -> bool {
@@ -282,12 +292,26 @@ priv fn is_encoded(path: [u8]) -> bool {
     true
 }
 
-/// Whether the query after `mark` is at most one pair, written `name=value`: already in order.
+/// Whether `a` is before `b` in the order of bytes.
+priv fn comes_first(a: [u8], b: [u8]) -> bool {
+    let n = std.num.min(a.len, b.len)
+    for i in 0..n { if a[i] != b[i] { return a[i] < b[i] } }
+    a.len < b.len
+}
+
+/// Whether the query after `mark` is pairs written `name=value`, already in order of name.
 priv fn is_canonical_query(t: [u8], mark: u64) -> bool {
-    if mark >= t.len { return true }
-    let equals: u64 = 0
-    for i in mark + 1..t.len { if t[i] == '&' { return false } else if t[i] == '=' && equals == 0 { equals = i } }
-    equals > mark + 1
+    let at = mark + 1
+    let before: (u64, u64) = (0, 0)
+    while at < t.len {
+        let end = at
+        let equals: u64 = 0
+        while end < t.len && t[end] != '&' { if t[end] == '=' && equals == 0 { equals = end }; end += 1 }
+        if equals <= at || end + 1 == t.len || before.1 > 0 && !comes_first(t[before.0..before.1], t[at..equals]) { return false }
+        before = (at, equals)
+        at = end + 1
+    }
+    true
 }
 
 /// [[sigv4]] for an unusual host, or for SigV4A, whose signature holds in several regions.

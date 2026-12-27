@@ -99,7 +99,7 @@ pub fn add_gpg_key(req: AddGpgKeyRequest) -> AddGpgKeyResponse
     w.field_opt("subkeys", req.subkeys)
     w.field_opt("links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_GPG_KEY, to, move call, move about)? {
@@ -257,7 +257,7 @@ pub fn add_ssh_key(req: AddSshKeyRequest) -> AddSshKeyResponse
     w.field_opt("owner", req.owner)
     w.field_opt("fingerprint", req.fingerprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SSH_KEY, to, move call, move about)? {
@@ -534,7 +534,7 @@ pub fn create_branch_restriction(req: CreateBranchRestrictionRequest) -> CreateB
     w.field_opt("users", req.users)
     w.field_opt("groups", req.groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRANCH_RESTRICTION, to, move call, move about)? {
@@ -606,7 +606,7 @@ pub fn create_commit_build_status(req: CreateCommitBuildStatusRequest) -> Create
     w.field_opt("created_on", req.created_on)
     w.field_opt("updated_on", req.updated_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMIT_BUILD_STATUS, to, move call, move about)? {
@@ -665,7 +665,7 @@ pub fn create_commit_comment(req: CreateCommitCommentRequest) -> ()
     w.field_opt("inline", req.inline)
     w.field_opt("links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMIT_COMMENT, to, move call, move about)? {
@@ -820,7 +820,7 @@ pub fn create_deployment_variable(req: CreateDeploymentVariableRequest) -> Creat
     w.field_opt("value", req.value)
     w.field_opt("secured", req.secured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPLOYMENT_VARIABLE, to, move call, move about)? {
@@ -867,7 +867,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     w.field_opt("uuid", req.uuid)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -947,7 +947,7 @@ pub fn create_or_update_annotation(req: CreateOrUpdateAnnotationRequest) -> Crea
     w.field_opt("created_on", req.created_on)
     w.field_opt("updated_on", req.updated_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_ANNOTATION, to, move call, move about)? {
@@ -1021,7 +1021,7 @@ pub fn create_or_update_report(req: CreateOrUpdateReportRequest) -> CreateOrUpda
     w.field_opt("created_on", req.created_on)
     w.field_opt("updated_on", req.updated_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_REPORT, to, move call, move about)? {
@@ -1197,7 +1197,7 @@ pub fn create_pipeline_for_repository(req: CreatePipelineForRepositoryRequest) -
     w.field_opt("configuration_sources", req.configuration_sources)
     w.field_opt("links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PIPELINE_FOR_REPOSITORY, to, move call, move about)? {
@@ -1244,7 +1244,7 @@ pub fn create_pipeline_variable_for_workspace(req: CreatePipelineVariableForWork
     w.field_opt("value", req.value)
     w.field_opt("secured", req.secured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PIPELINE_VARIABLE_FOR_WORKSPACE, to, move call, move about)? {
@@ -1312,7 +1312,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("has_publicly_visible_repos", req.has_publicly_visible_repos)
     w.field_opt("enforced_signed_commits", req.enforced_signed_commits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -1446,7 +1446,7 @@ pub fn create_pull_request(req: CreatePullRequestRequest) -> CreatePullRequestRe
     w.field_opt("draft", req.draft)
     w.field_opt("queued", req.queued)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULL_REQUEST, to, move call, move about)? {
@@ -1506,7 +1506,7 @@ pub fn create_pull_request_comment(req: CreatePullRequestCommentRequest) -> Crea
     w.field_opt("resolution", req.resolution)
     w.field_opt("pending", req.pending)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULL_REQUEST_COMMENT, to, move call, move about)? {
@@ -1560,7 +1560,7 @@ pub fn create_pull_request_task(req: CreatePullRequestTaskRequest) -> CreatePull
     w.field_opt("comment", req.comment)
     w.field_opt("pending", req.pending)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULL_REQUEST_TASK, to, move call, move about)? {
@@ -1639,7 +1639,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> CreateRepositoryRespon
     w.field_opt("project", req.project)
     w.field_opt("mainbranch", req.mainbranch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY, to, move call, move about)? {
@@ -1699,7 +1699,7 @@ pub fn create_repository_hook(req: CreateRepositoryHookRequest) -> CreateReposit
     w.field_opt("secret", req.secret)
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY_HOOK, to, move call, move about)? {
@@ -1747,7 +1747,7 @@ pub fn create_repository_pipeline_known_host(req: CreateRepositoryPipelineKnownH
     w.field_opt("hostname", req.hostname)
     w.field_opt("public_key", req.public_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY_PIPELINE_KNOWN_HOST, to, move call, move about)? {
@@ -1795,7 +1795,7 @@ pub fn create_repository_pipeline_schedule(req: CreateRepositoryPipelineSchedule
     w.field_opt("enabled", req.enabled)
     w.field_str("cron_pattern", req.cron_pattern)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY_PIPELINE_SCHEDULE, to, move call, move about)? {
@@ -1844,7 +1844,7 @@ pub fn create_repository_pipeline_variable(req: CreateRepositoryPipelineVariable
     w.field_opt("value", req.value)
     w.field_opt("secured", req.secured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPOSITORY_PIPELINE_VARIABLE, to, move call, move about)? {
@@ -1981,7 +1981,7 @@ pub fn create_snippet(req: CreateSnippetRequest) -> CreateSnippetResponse
     w.field_opt("creator", req.creator)
     w.field_opt("is_private", req.is_private)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNIPPET, to, move call, move about)? {
@@ -2025,7 +2025,7 @@ pub fn create_snippet_comment(req: CreateSnippetCommentRequest) -> CreateSnippet
     w.field_opt("links", req.links)
     w.field_opt("snippet", req.snippet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNIPPET_COMMENT, to, move call, move about)? {
@@ -2083,7 +2083,7 @@ pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
     w.field_opt("date", req.date)
     w.field_opt("tagger", req.tagger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG, to, move call, move about)? {
@@ -2141,7 +2141,7 @@ pub fn create_workspace_hook(req: CreateWorkspaceHookRequest) -> CreateWorkspace
     w.field_opt("secret", req.secret)
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKSPACE_HOOK, to, move call, move about)? {
@@ -2229,7 +2229,7 @@ pub fn create_workspace_snippet(req: CreateWorkspaceSnippetRequest) -> CreateWor
     w.field_opt("creator", req.creator)
     w.field_opt("is_private", req.is_private)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKSPACE_SNIPPET, to, move call, move about)? {
@@ -3774,7 +3774,7 @@ pub fn fork_repository(req: ForkRepositoryRequest) -> ForkRepositoryResponse
     w.field_opt("project", req.project)
     w.field_opt("mainbranch", req.mainbranch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FORK_REPOSITORY, to, move call, move about)? {
@@ -12953,7 +12953,7 @@ pub fn merge_pull_request(req: MergePullRequestRequest) -> MergePullRequestRespo
     w.field_opt("close_source_branch", req.close_source_branch)
     w.field_opt("merge_strategy", req.merge_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MERGE_PULL_REQUEST, to, move call, move about)? {
@@ -13703,7 +13703,7 @@ pub fn update_branch_restriction(req: UpdateBranchRestrictionRequest) -> UpdateB
     w.field_opt("users", req.users)
     w.field_opt("groups", req.groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BRANCH_RESTRICTION, to, move call, move about)? {
@@ -13760,7 +13760,7 @@ pub fn update_commit_build_status(req: UpdateCommitBuildStatusRequest) -> Update
     w.field_opt("created_on", req.created_on)
     w.field_opt("updated_on", req.updated_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMMIT_BUILD_STATUS, to, move call, move about)? {
@@ -13820,7 +13820,7 @@ pub fn update_commit_comment(req: UpdateCommitCommentRequest) -> ()
     w.field_opt("inline", req.inline)
     w.field_opt("links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMMIT_COMMENT, to, move call, move about)? {
@@ -13870,7 +13870,7 @@ pub fn update_deployment_variable(req: UpdateDeploymentVariableRequest) -> Updat
     w.field_opt("value", req.value)
     w.field_opt("secured", req.secured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEPLOYMENT_VARIABLE, to, move call, move about)? {
@@ -13955,7 +13955,7 @@ pub fn update_pipeline_variable_for_workspace(req: UpdatePipelineVariableForWork
     w.field_opt("value", req.value)
     w.field_opt("secured", req.secured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PIPELINE_VARIABLE_FOR_WORKSPACE, to, move call, move about)? {
@@ -14020,7 +14020,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("has_publicly_visible_repos", req.has_publicly_visible_repos)
     w.field_opt("enforced_signed_commits", req.enforced_signed_commits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -14135,7 +14135,7 @@ pub fn update_project_group_permission(req: UpdateProjectGroupPermissionRequest)
     w.begin_object()
     w.field("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT_GROUP_PERMISSION, to, move call, move about)? {
@@ -14188,7 +14188,7 @@ pub fn update_project_user_permission(req: UpdateProjectUserPermissionRequest) -
     w.begin_object()
     w.field("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECT_USER_PERMISSION, to, move call, move about)? {
@@ -14259,7 +14259,7 @@ pub fn update_pull_request(req: UpdatePullRequestRequest) -> UpdatePullRequestRe
     w.field_opt("draft", req.draft)
     w.field_opt("queued", req.queued)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PULL_REQUEST, to, move call, move about)? {
@@ -14321,7 +14321,7 @@ pub fn update_pull_request_comment(req: UpdatePullRequestCommentRequest) -> Upda
     w.field_opt("resolution", req.resolution)
     w.field_opt("pending", req.pending)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PULL_REQUEST_COMMENT, to, move call, move about)? {
@@ -14373,7 +14373,7 @@ pub fn update_pull_request_task(req: UpdatePullRequestTaskRequest) -> UpdatePull
     w.field_opt("content", req.content)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PULL_REQUEST_TASK, to, move call, move about)? {
@@ -14445,7 +14445,7 @@ pub fn update_repository(req: UpdateRepositoryRequest) -> UpdateRepositoryRespon
     w.field_opt("project", req.project)
     w.field_opt("mainbranch", req.mainbranch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY, to, move call, move about)? {
@@ -14562,7 +14562,7 @@ pub fn update_repository_build_number(req: UpdateRepositoryBuildNumberRequest) -
     w.field_opt("type", req.r#type)
     w.field_opt("next", req.next)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_BUILD_NUMBER, to, move call, move about)? {
@@ -14667,7 +14667,7 @@ pub fn update_repository_group_permission(req: UpdateRepositoryGroupPermissionRe
     w.begin_object()
     w.field("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_GROUP_PERMISSION, to, move call, move about)? {
@@ -14724,7 +14724,7 @@ pub fn update_repository_hook(req: UpdateRepositoryHookRequest) -> UpdateReposit
     w.field_opt("secret", req.secret)
     w.field_opt("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_HOOK, to, move call, move about)? {
@@ -14767,7 +14767,7 @@ pub fn update_repository_pipeline_config(req: UpdateRepositoryPipelineConfigRequ
     w.field_opt("enabled", req.enabled)
     w.field_opt("repository", req.repository)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_PIPELINE_CONFIG, to, move call, move about)? {
@@ -14810,7 +14810,7 @@ pub fn update_repository_pipeline_key_pair(req: UpdateRepositoryPipelineKeyPairR
     w.field_opt("private_key", req.private_key)
     w.field_opt("public_key", req.public_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_PIPELINE_KEY_PAIR, to, move call, move about)? {
@@ -14857,7 +14857,7 @@ pub fn update_repository_pipeline_known_host(req: UpdateRepositoryPipelineKnownH
     w.field_opt("hostname", req.hostname)
     w.field_opt("public_key", req.public_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_PIPELINE_KNOWN_HOST, to, move call, move about)? {
@@ -14902,7 +14902,7 @@ pub fn update_repository_pipeline_schedule(req: UpdateRepositoryPipelineSchedule
     w.field_opt("type", req.r#type)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_PIPELINE_SCHEDULE, to, move call, move about)? {
@@ -14950,7 +14950,7 @@ pub fn update_repository_pipeline_variable(req: UpdateRepositoryPipelineVariable
     w.field_opt("value", req.value)
     w.field_opt("secured", req.secured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_PIPELINE_VARIABLE, to, move call, move about)? {
@@ -15038,7 +15038,7 @@ pub fn update_repository_user_permission(req: UpdateRepositoryUserPermissionRequ
     w.begin_object()
     w.field("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_USER_PERMISSION, to, move call, move about)? {
@@ -15190,7 +15190,7 @@ pub fn update_snippet_comment(req: UpdateSnippetCommentRequest) -> UpdateSnippet
     w.field_opt("links", req.links)
     w.field_opt("snippet", req.snippet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SNIPPET_COMMENT, to, move call, move about)? {
@@ -15296,7 +15296,7 @@ pub fn update_ssh_key(req: UpdateSshKeyRequest) -> UpdateSshKeyResponse
     w.field_opt("expires_on", req.expires_on)
     w.field_opt("fingerprint", req.fingerprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SSH_KEY, to, move call, move about)? {
@@ -15351,7 +15351,7 @@ pub fn update_workspace_hook(req: UpdateWorkspaceHookRequest) -> UpdateWorkspace
     w.field_opt("secret", req.secret)
     w.field_opt("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE_HOOK, to, move call, move about)? {

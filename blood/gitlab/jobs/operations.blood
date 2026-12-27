@@ -93,7 +93,7 @@ pub fn create_job_artifacts_authorize(req: CreateJobArtifactsAuthorizeRequest) -
     w.field_patch("filesize", req.filesize)
     w.field_patch("artifact_type", req.artifact_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOB_ARTIFACTS_AUTHORIZE, to, move call, move about)? {
@@ -126,7 +126,7 @@ pub fn create_jobs_request(req: CreateJobsRequestRequest) -> APIEntitiesCiJobReq
     w.field_patch("info", req.info)
     w.field_patch("session", req.session)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOBS_REQUEST, to, move call, move about)? {

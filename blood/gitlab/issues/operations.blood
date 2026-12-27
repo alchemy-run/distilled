@@ -80,7 +80,7 @@ pub fn create_project_issue_link(req: CreateProjectIssueLinkRequest) -> APIEntit
     w.field("target_issue_iid", req.target_issue_iid)
     w.field_patch("link_type", req.link_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ISSUE_LINK, to, move call, move about)? {

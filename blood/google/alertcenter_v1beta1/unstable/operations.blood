@@ -149,7 +149,7 @@ pub fn create_alerts_feedback(req: CreateAlertsFeedbackRequest) -> AlertFeedback
     w.field_opt("createTime", req.create_time)
     w.field_opt("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ALERTS_FEEDBACK, to, move call, move about)? {
@@ -542,7 +542,7 @@ pub fn update_settings_v1beta1(req: UpdateSettingsV1beta1Request) -> Settings
     w.begin_object()
     w.field_opt("notifications", req.notifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETTINGS_V1BETA1, to, move call, move about)? {

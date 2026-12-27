@@ -48,7 +48,7 @@ pub fn evaluate_push(req: EvaluatePushRequest) -> EvaluatePushResponse
     w.field_opt("dryRun", req.dry_run)
     w.field_opt("forCodegen", req.for_codegen)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EVALUATE_PUSH, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn evaluate_schema(req: EvaluateSchemaRequest) -> EvaluateSchemaResponse
     w.field_opt("dryRun", req.dry_run)
     w.field_opt("forCodegen", req.for_codegen)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EVALUATE_SCHEMA, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn finish_push(req: FinishPushRequest) -> FinishPushResponse
     w.field("dryRun", req.dry_run)
     w.field_patch("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FINISH_PUSH, to, move call, move about)? {
@@ -295,7 +295,7 @@ pub fn start_push(req: StartPushRequest) -> StartPushResponse
     w.field_opt("dryRun", req.dry_run)
     w.field_opt("forCodegen", req.for_codegen)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_PUSH, to, move call, move about)? {
@@ -342,7 +342,7 @@ pub fn wait_for_schema(req: WaitForSchemaRequest) -> SchemaStatus
     w.field("schemaChange", req.schema_change)
     w.field_patch("timeoutMs", req.timeout_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAIT_FOR_SCHEMA, to, move call, move about)? {

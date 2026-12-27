@@ -232,7 +232,7 @@ pub fn create_properties_audience_exports(req: CreatePropertiesAudienceExportsRe
     w.field_opt("beginCreatingTime", req.begin_creating_time)
     w.field_opt("errorMessage", req.error_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTIES_AUDIENCE_EXPORTS, to, move call, move about)? {

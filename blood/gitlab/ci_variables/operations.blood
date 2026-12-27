@@ -37,7 +37,7 @@ pub fn create_admin_ci_variable(req: CreateAdminCiVariableRequest) -> APIEntitie
     w.field_patch("raw", req.raw)
     w.field_patch("variable_type", req.variable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMIN_CI_VARIABLE, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn create_group_variable(req: CreateGroupVariableRequest) -> APIEntitiesCiVa
     w.field_patch("environment_scope", req.environment_scope)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_VARIABLE, to, move call, move about)? {
@@ -125,7 +125,7 @@ pub fn create_project_variable(req: CreateProjectVariableRequest) -> APIEntities
     w.field_patch("environment_scope", req.environment_scope)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_VARIABLE, to, move call, move about)? {
@@ -591,7 +591,7 @@ pub fn put_admin_ci_variable(req: PutAdminCiVariableRequest) -> APIEntitiesCiVar
     w.field_patch("raw", req.raw)
     w.field_patch("variable_type", req.variable_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_CI_VARIABLE, to, move call, move about)? {
@@ -636,7 +636,7 @@ pub fn put_group_variable(req: PutGroupVariableRequest) -> APIEntitiesCiVariable
     w.field_patch("environment_scope", req.environment_scope)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_VARIABLE, to, move call, move about)? {
@@ -680,7 +680,7 @@ pub fn put_project_variable(req: PutProjectVariableRequest) -> APIEntitiesCiVari
     w.field_patch("filter", req.filter)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_VARIABLE, to, move call, move about)? {

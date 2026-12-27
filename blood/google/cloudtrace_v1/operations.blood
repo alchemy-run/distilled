@@ -167,7 +167,7 @@ pub fn patch_traces_projects(req: PatchTracesProjectsRequest) -> ()
     w.begin_object()
     w.field_opt("traces", req.traces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TRACES_PROJECTS, to, move call, move about)? {

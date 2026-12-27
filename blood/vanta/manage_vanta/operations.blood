@@ -458,7 +458,7 @@ pub fn add_tag_category_product_context(req: AddTagCategoryProductContextRequest
     w.begin_object()
     w.field("productContextId", req.product_context_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_TAG_CATEGORY_PRODUCT_CONTEXT, to, move call, move about)? {
@@ -640,7 +640,7 @@ pub fn add_trust_center_viewer(req: AddTrustCenterViewerRequest) -> TrustCenterV
     w.field("accessLevel", req.access_level)
     w.field_opt("customerTrustAccountId", req.customer_trust_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_TRUST_CENTER_VIEWER, to, move call, move about)? {
@@ -753,7 +753,7 @@ pub fn approve_trust_center_access_request(req: ApproveTrustCenterAccessRequestR
     w.field_opt("resourceIds", req.resource_ids)
     w.field_opt("accessLevel", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_TRUST_CENTER_ACCESS_REQUEST, to, move call, move about)? {
@@ -1029,7 +1029,7 @@ pub fn create_answer_library_entry(req: CreateAnswerLibraryEntryRequest) -> Know
     w.field_opt("expirationDate", req.expiration_date)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANSWER_LIBRARY_ENTRY, to, move call, move about)? {
@@ -1066,7 +1066,7 @@ pub fn create_compliance_framework(req: CreateComplianceFrameworkRequest) -> Tru
     w.field_patch("standard", req.standard)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPLIANCE_FRAMEWORK, to, move call, move about)? {
@@ -1101,7 +1101,7 @@ pub fn create_custom_agent(req: CreateCustomAgentRequest) -> CustomAgent
     w.field_str("prompt", req.prompt)
     w.field("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_AGENT, to, move call, move about)? {
@@ -1262,7 +1262,7 @@ pub fn create_document(req: CreateDocumentRequest) -> Document
     w.field("reminderWindow", req.reminder_window)
     w.field("isSensitive", req.is_sensitive)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOCUMENT, to, move call, move about)? {
@@ -1515,7 +1515,7 @@ pub fn create_questionnaire_export(req: CreateQuestionnaireExportRequest) -> ()
     w.field_str("questionnaireId", req.questionnaire_id)
     w.field("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUESTIONNAIRE_EXPORT, to, move call, move about)? {
@@ -1605,7 +1605,7 @@ pub fn create_risk_scenario_control(req: CreateRiskScenarioControlRequest) -> Ri
     w.field_str("controlId", req.control_id)
     w.field_opt("controlType", req.control_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RISK_SCENARIO_CONTROL, to, move call, move about)? {
@@ -1639,7 +1639,7 @@ pub fn create_task_requirement_set(req: CreateTaskRequirementSetRequest) -> Task
     w.field_opt("offboarding", req.offboarding)
     w.field_str("groupId", req.group_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK_REQUIREMENT_SET, to, move call, move about)? {
@@ -1870,7 +1870,7 @@ pub fn create_trust_center_update(req: CreateTrustCenterUpdateRequest) -> TrustC
     w.field_opt("subscriberGroupIds", req.subscriber_group_ids)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRUST_CENTER_UPDATE, to, move call, move about)? {
@@ -1989,7 +1989,7 @@ pub fn create_vendor_finding(req: CreateVendorFindingRequest) -> VendorFinding
     w.field_opt("securityReviewId", req.security_review_id)
     w.field_opt("documentId", req.document_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VENDOR_FINDING, to, move call, move about)? {
@@ -2027,7 +2027,7 @@ pub fn create_webpage_resource(req: CreateWebpageResourceRequest) -> KnowledgeBa
     w.field_opt("tags", req.tags)
     w.field_patch("categoryId", req.category_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBPAGE_RESOURCE, to, move call, move about)? {
@@ -2067,7 +2067,7 @@ pub fn create_website_questionnaire(req: CreateWebsiteQuestionnaireRequest) -> C
     w.field_opt("includeUntaggedEntitiesForCategoryIds", req.include_untagged_entities_for_category_ids)
     w.field_opt("tagAndCategoryIds", req.tag_and_category_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBSITE_QUESTIONNAIRE, to, move call, move about)? {
@@ -5276,7 +5276,7 @@ pub fn invite_to_assessment(req: InviteToAssessmentRequest) -> VendorAssessmentI
     w.field("emailRecipients", req.email_recipients)
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVITE_TO_ASSESSMENT, to, move call, move about)? {
@@ -9824,7 +9824,7 @@ pub fn update_answer_library_entry_route(req: UpdateAnswerLibraryEntryRouteReque
     w.field_patch("expirationDate", req.expiration_date)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ANSWER_LIBRARY_ENTRY_ROUTE, to, move call, move about)? {
@@ -9871,7 +9871,7 @@ pub fn update_company_profile(req: UpdateCompanyProfileRequest) -> CompanyProfil
     w.field_opt("externalSupport", req.external_support)
     w.field_opt("sensitiveDataTypes", req.sensitive_data_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMPANY_PROFILE, to, move call, move about)? {
@@ -9909,7 +9909,7 @@ pub fn update_compliance_framework(req: UpdateComplianceFrameworkRequest) -> Tru
     w.field_patch("standard", req.standard)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMPLIANCE_FRAMEWORK, to, move call, move about)? {
@@ -10064,7 +10064,7 @@ pub fn update_document_resource(req: UpdateDocumentResourceRequest) -> Knowledge
     w.field_opt("tags", req.tags)
     w.field_patch("categoryId", req.category_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOCUMENT_RESOURCE, to, move call, move about)? {
@@ -10178,7 +10178,7 @@ pub fn update_questionnaire(req: UpdateQuestionnaireRequest) -> CustomerTrustQue
     w.field_opt("metadata", req.metadata)
     w.field_opt("tagAndCategoryIds", req.tag_and_category_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_QUESTIONNAIRE, to, move call, move about)? {
@@ -10255,7 +10255,7 @@ pub fn update_questionnaire_response_owner(req: UpdateQuestionnaireResponseOwner
     w.begin_object()
     w.field("ownerAssignment", req.owner_assignment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_QUESTIONNAIRE_RESPONSE_OWNER, to, move call, move about)? {
@@ -10425,7 +10425,7 @@ pub fn update_risk_scenario_control(req: UpdateRiskScenarioControlRequest) -> Ri
     w.begin_object()
     w.field("controlType", req.control_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RISK_SCENARIO_CONTROL, to, move call, move about)? {
@@ -10491,7 +10491,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> PersonnelNotificationSetti
     w.field_opt("frequency", req.frequency)
     w.field_opt("channels", req.channels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETTINGS, to, move call, move about)? {
@@ -10565,7 +10565,7 @@ pub fn update_task_requirement_set_requirements(req: UpdateTaskRequirementSetReq
     w.field_opt("onboarding", req.onboarding)
     w.field_opt("offboarding", req.offboarding)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK_REQUIREMENT_SET_REQUIREMENTS, to, move call, move about)? {
@@ -10608,7 +10608,7 @@ pub fn update_trust_center(req: UpdateTrustCenterRequest) -> TrustCenter
     w.field_patch("customHeading", req.custom_heading)
     w.field_opt("controlVisibilityMode", req.control_visibility_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRUST_CENTER, to, move call, move about)? {
@@ -10646,7 +10646,7 @@ pub fn update_trust_center_control_category(req: UpdateTrustCenterControlCategor
     w.field_opt("visibility", req.visibility)
     w.field_patch("statusVisibilityOverride", req.status_visibility_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRUST_CENTER_CONTROL_CATEGORY, to, move call, move about)? {
@@ -10947,7 +10947,7 @@ pub fn update_trust_center_update(req: UpdateTrustCenterUpdateRequest) -> TrustC
     w.field_opt("visibilityType", req.visibility_type)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRUST_CENTER_UPDATE, to, move call, move about)? {
@@ -10987,7 +10987,7 @@ pub fn update_trust_center_viewer(req: UpdateTrustCenterViewerRequest) -> TrustC
     w.field_opt("isNdaRequired", req.is_nda_required)
     w.field_patch("customerTrustAccountId", req.customer_trust_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRUST_CENTER_VIEWER, to, move call, move about)? {
@@ -11075,7 +11075,7 @@ pub fn update_vendor_alerts(req: UpdateVendorAlertsRequest) -> UpdateVendorAlert
     w.field("alertIds", req.alert_ids)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VENDOR_ALERTS, to, move call, move about)? {
@@ -11107,7 +11107,7 @@ pub fn update_vendor_alert_settings(req: UpdateVendorAlertSettingsRequest) -> Ve
     w.begin_object()
     w.field("changes", req.changes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VENDOR_ALERT_SETTINGS, to, move call, move about)? {
@@ -11180,7 +11180,7 @@ pub fn update_vendor_finding(req: UpdateVendorFindingRequest) -> VendorFinding
     w.field_opt("riskStatus", req.risk_status)
     w.field_opt("remediation", req.remediation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VENDOR_FINDING, to, move call, move about)? {
@@ -11215,7 +11215,7 @@ pub fn update_vendor_security_incident_alerts(req: UpdateVendorSecurityIncidentA
     w.field("alertIds", req.alert_ids)
     w.field("resolutionState", req.resolution_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VENDOR_SECURITY_INCIDENT_ALERTS, to, move call, move about)? {
@@ -11260,7 +11260,7 @@ pub fn update_webpage_resource(req: UpdateWebpageResourceRequest) -> KnowledgeBa
     w.field_opt("tags", req.tags)
     w.field_patch("categoryId", req.category_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBPAGE_RESOURCE, to, move call, move about)? {
@@ -11694,7 +11694,7 @@ pub fn upsert_trust_center_data_collected(req: UpsertTrustCenterDataCollectedReq
     w.field("dataCollected", req.data_collected)
     w.field_patch("dataCollectedHeading", req.data_collected_heading)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_TRUST_CENTER_DATA_COLLECTED, to, move call, move about)? {

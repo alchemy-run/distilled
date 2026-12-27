@@ -435,7 +435,7 @@ pub fn batch_compute_organizations_security_assessment_results(req: BatchCompute
     w.field_opt("pageSize", req.page_size)
     w.field_opt("include", req.include)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_COMPUTE_ORGANIZATIONS_SECURITY_ASSESSMENT_RESULTS, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn batch_update_organizations_environments_security_incidents(req: BatchUpda
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_ORGANIZATIONS_ENVIRONMENTS_SECURITY_INCIDENTS, to, move call, move about)? {
@@ -670,7 +670,7 @@ pub fn create_organizations(req: CreateOrganizationsRequest) -> GoogleLongrunnin
     w.field_opt("type", req.r#type)
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS, to, move call, move about)? {
@@ -791,7 +791,7 @@ pub fn create_organizations_apim_service_extensions(req: CreateOrganizationsApim
     w.field_opt("lbForwardingRule", req.lb_forwarding_rule)
     w.field_opt("networkConfigs", req.network_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_APIM_SERVICE_EXTENSIONS, to, move call, move about)? {
@@ -879,7 +879,7 @@ pub fn create_organizations_apiproducts(req: CreateOrganizationsApiproductsReque
     w.field_opt("quotaTimeUnit", req.quota_time_unit)
     w.field_opt("grpcOperationGroup", req.grpc_operation_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_APIPRODUCTS, to, move call, move about)? {
@@ -955,7 +955,7 @@ pub fn create_organizations_apiproducts_rateplans(req: CreateOrganizationsApipro
     w.field_opt("name", req.name)
     w.field_opt("paymentFundingModel", req.payment_funding_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_APIPRODUCTS_RATEPLANS, to, move call, move about)? {
@@ -1455,7 +1455,7 @@ pub fn create_organizations_datacollectors(req: CreateOrganizationsDatacollector
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_DATACOLLECTORS, to, move call, move about)? {
@@ -1848,7 +1848,7 @@ pub fn create_organizations_dns_zones(req: CreateOrganizationsDnsZonesRequest) -
     w.field_opt("createTime", req.create_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_DNS_ZONES, to, move call, move about)? {
@@ -1908,7 +1908,7 @@ pub fn create_organizations_endpoint_attachments(req: CreateOrganizationsEndpoin
     w.field_opt("connectionState", req.connection_state)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENDPOINT_ATTACHMENTS, to, move call, move about)? {
@@ -1966,7 +1966,7 @@ pub fn create_organizations_envgroups(req: CreateOrganizationsEnvgroupsRequest) 
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVGROUPS, to, move call, move about)? {
@@ -2088,7 +2088,7 @@ pub fn create_organizations_environments(req: CreateOrganizationsEnvironmentsReq
     w.field_opt("forwardProxyUri", req.forward_proxy_uri)
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVIRONMENTS, to, move call, move about)? {
@@ -2570,7 +2570,7 @@ pub fn create_organizations_environments_queries(req: CreateOrganizationsEnviron
     w.field_opt("metrics", req.metrics)
     w.field_opt("outputFormat", req.output_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVIRONMENTS_QUERIES, to, move call, move about)? {
@@ -2753,7 +2753,7 @@ pub fn create_organizations_environments_security_actions(req: CreateOrganizatio
     w.field_opt("flag", req.flag)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVIRONMENTS_SECURITY_ACTIONS, to, move call, move about)? {
@@ -2817,7 +2817,7 @@ pub fn create_organizations_environments_security_reports(req: CreateOrganizatio
     w.field_opt("limit", req.limit)
     w.field_opt("groupByTimeUnit", req.group_by_time_unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVIRONMENTS_SECURITY_REPORTS, to, move call, move about)? {
@@ -2877,7 +2877,7 @@ pub fn create_organizations_environments_targetservers(req: CreateOrganizationsE
     w.field_opt("sSLInfo", req.s_sl_info)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVIRONMENTS_TARGETSERVERS, to, move call, move about)? {
@@ -2933,7 +2933,7 @@ pub fn create_organizations_environments_trace_config_overrides(req: CreateOrgan
     w.field_opt("apiProxy", req.api_proxy)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ENVIRONMENTS_TRACE_CONFIG_OVERRIDES, to, move call, move about)? {
@@ -2997,7 +2997,7 @@ pub fn create_organizations_host_queries(req: CreateOrganizationsHostQueriesRequ
     w.field_opt("metrics", req.metrics)
     w.field_opt("outputFormat", req.output_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_HOST_QUERIES, to, move call, move about)? {
@@ -3061,7 +3061,7 @@ pub fn create_organizations_host_security_reports(req: CreateOrganizationsHostSe
     w.field_opt("limit", req.limit)
     w.field_opt("groupByTimeUnit", req.group_by_time_unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_HOST_SECURITY_REPORTS, to, move call, move about)? {
@@ -3132,7 +3132,7 @@ pub fn create_organizations_instances(req: CreateOrganizationsInstancesRequest) 
     w.field_opt("createdAt", req.created_at)
     w.field_opt("ipRange", req.ip_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_INSTANCES, to, move call, move about)? {
@@ -3247,7 +3247,7 @@ pub fn create_organizations_instances_canaryevaluations(req: CreateOrganizations
     w.field_opt("createTime", req.create_time)
     w.field_opt("treatment", req.treatment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_INSTANCES_CANARYEVALUATIONS, to, move call, move about)? {
@@ -3304,7 +3304,7 @@ pub fn create_organizations_instances_nat_addresses(req: CreateOrganizationsInst
     w.field_opt("ipAddress", req.ip_address)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_INSTANCES_NAT_ADDRESSES, to, move call, move about)? {
@@ -3552,7 +3552,7 @@ pub fn create_organizations_security_feedback(req: CreateOrganizationsSecurityFe
     w.field_opt("createTime", req.create_time)
     w.field_opt("feedbackContexts", req.feedback_contexts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_SECURITY_FEEDBACK, to, move call, move about)? {
@@ -3617,7 +3617,7 @@ pub fn create_organizations_security_monitoring_conditions(req: CreateOrganizati
     w.field_opt("profile", req.profile)
     w.field_opt("totalDeployedResources", req.total_deployed_resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_SECURITY_MONITORING_CONDITIONS, to, move call, move about)? {
@@ -3799,7 +3799,7 @@ pub fn create_organizations_security_profiles_v2(req: CreateOrganizationsSecurit
     w.field_opt("name", req.name)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_SECURITY_PROFILES_V2, to, move call, move about)? {
@@ -4119,7 +4119,7 @@ pub fn create_projects_locations_auth_providers(req: CreateProjectsLocationsAuth
     w.field_opt("entraOboConfig", req.entra_obo_config)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_AUTH_PROVIDERS, to, move call, move about)? {
@@ -15642,7 +15642,7 @@ pub fn modify_environment_organizations_environments(req: ModifyEnvironmentOrgan
     w.field_opt("forwardProxyUri", req.forward_proxy_uri)
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(MODIFY_ENVIRONMENT_ORGANIZATIONS_ENVIRONMENTS, to, move call, move about)? {
@@ -15862,7 +15862,7 @@ pub fn patch_organizations_apim_service_extensions(req: PatchOrganizationsApimSe
     w.field_opt("lbForwardingRule", req.lb_forwarding_rule)
     w.field_opt("networkConfigs", req.network_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_APIM_SERVICE_EXTENSIONS, to, move call, move about)? {
@@ -15922,7 +15922,7 @@ pub fn patch_organizations_apis(req: PatchOrganizationsApisRequest) -> GoogleClo
     w.field_opt("revision", req.revision)
     w.field_opt("latestRevisionId", req.latest_revision_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_APIS, to, move call, move about)? {
@@ -15979,7 +15979,7 @@ pub fn patch_organizations_datacollectors(req: PatchOrganizationsDatacollectorsR
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_DATACOLLECTORS, to, move call, move about)? {
@@ -16036,7 +16036,7 @@ pub fn patch_organizations_envgroups(req: PatchOrganizationsEnvgroupsRequest) ->
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_ENVGROUPS, to, move call, move about)? {
@@ -16159,7 +16159,7 @@ pub fn patch_organizations_environments_security_actions(req: PatchOrganizations
     w.field_opt("flag", req.flag)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_ENVIRONMENTS_SECURITY_ACTIONS, to, move call, move about)? {
@@ -16220,7 +16220,7 @@ pub fn patch_organizations_environments_security_incidents(req: PatchOrganizatio
     w.field_opt("riskLevel", req.risk_level)
     w.field_opt("detectionTypes", req.detection_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_ENVIRONMENTS_SECURITY_INCIDENTS, to, move call, move about)? {
@@ -16277,7 +16277,7 @@ pub fn patch_organizations_environments_trace_config_overrides(req: PatchOrganiz
     w.field_opt("samplingConfig", req.sampling_config)
     w.field_opt("apiProxy", req.api_proxy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_ENVIRONMENTS_TRACE_CONFIG_OVERRIDES, to, move call, move about)? {
@@ -16349,7 +16349,7 @@ pub fn patch_organizations_instances(req: PatchOrganizationsInstancesRequest) ->
     w.field_opt("createdAt", req.created_at)
     w.field_opt("ipRange", req.ip_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_INSTANCES, to, move call, move about)? {
@@ -16409,7 +16409,7 @@ pub fn patch_organizations_security_feedback(req: PatchOrganizationsSecurityFeed
     w.field_opt("createTime", req.create_time)
     w.field_opt("feedbackContexts", req.feedback_contexts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_SECURITY_FEEDBACK, to, move call, move about)? {
@@ -16472,7 +16472,7 @@ pub fn patch_organizations_security_monitoring_conditions(req: PatchOrganization
     w.field_opt("profile", req.profile)
     w.field_opt("totalDeployedResources", req.total_deployed_resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_SECURITY_MONITORING_CONDITIONS, to, move call, move about)? {
@@ -16595,7 +16595,7 @@ pub fn patch_organizations_security_profiles_v2(req: PatchOrganizationsSecurityP
     w.field_opt("riskAssessmentType", req.risk_assessment_type)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_SECURITY_PROFILES_V2, to, move call, move about)? {
@@ -16772,7 +16772,7 @@ pub fn patch_projects_locations_auth_providers(req: PatchProjectsLocationsAuthPr
     w.field_opt("entraOboConfig", req.entra_obo_config)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_AUTH_PROVIDERS, to, move call, move about)? {
@@ -16884,7 +16884,7 @@ pub fn query_tabular_stats_organizations_environments_security_stats(req: QueryT
     w.field_opt("filter", req.filter)
     w.field_opt("pageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_TABULAR_STATS_ORGANIZATIONS_ENVIRONMENTS_SECURITY_STATS, to, move call, move about)? {
@@ -16943,7 +16943,7 @@ pub fn query_time_series_stats_organizations_environments_security_stats(req: Qu
     w.field_opt("timeRange", req.time_range)
     w.field_opt("windowSize", req.window_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_TIME_SERIES_STATS_ORGANIZATIONS_ENVIRONMENTS_SECURITY_STATS, to, move call, move about)? {
@@ -17059,7 +17059,7 @@ pub fn report_status_organizations_instances(req: ReportStatusOrganizationsInsta
     w.field_opt("reportTime", req.report_time)
     w.field_opt("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_STATUS_ORGANIZATIONS_INSTANCES, to, move call, move about)? {
@@ -17165,7 +17165,7 @@ pub fn set_addons_organizations(req: SetAddonsOrganizationsRequest) -> GoogleLon
     w.begin_object()
     w.field_opt("addonsConfig", req.addons_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_ADDONS_ORGANIZATIONS, to, move call, move about)? {
@@ -17275,7 +17275,7 @@ pub fn set_iam_policy_organizations_environments(req: SetIamPolicyOrganizationsE
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS_ENVIRONMENTS, to, move call, move about)? {
@@ -17331,7 +17331,7 @@ pub fn set_iam_policy_organizations_environments_deployments(req: SetIamPolicyOr
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS_ENVIRONMENTS_DEPLOYMENTS, to, move call, move about)? {
@@ -17384,7 +17384,7 @@ pub fn set_iam_policy_organizations_spaces(req: SetIamPolicyOrganizationsSpacesR
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ORGANIZATIONS_SPACES, to, move call, move about)? {
@@ -18497,7 +18497,7 @@ pub fn update_documentation_organizations_sites_apidocs(req: UpdateDocumentation
     w.field_opt("graphqlDocumentation", req.graphql_documentation)
     w.field_opt("asyncApiDocumentation", req.async_api_documentation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOCUMENTATION_ORGANIZATIONS_SITES_APIDOCS, to, move call, move about)? {
@@ -18564,7 +18564,7 @@ pub fn update_environment_organizations_environments(req: UpdateEnvironmentOrgan
     w.field_opt("forwardProxyUri", req.forward_proxy_uri)
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ENVIRONMENT_ORGANIZATIONS_ENVIRONMENTS, to, move call, move about)? {
@@ -18618,7 +18618,7 @@ pub fn update_monetization_config_organizations_appgroups(req: UpdateMonetizatio
     w.begin_object()
     w.field_opt("billingType", req.billing_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONETIZATION_CONFIG_ORGANIZATIONS_APPGROUPS, to, move call, move about)? {
@@ -18669,7 +18669,7 @@ pub fn update_monetization_config_organizations_developers(req: UpdateMonetizati
     w.begin_object()
     w.field_opt("billingType", req.billing_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONETIZATION_CONFIG_ORGANIZATIONS_DEVELOPERS, to, move call, move about)? {
@@ -18749,7 +18749,7 @@ pub fn update_organizations(req: UpdateOrganizationsRequest) -> GoogleCloudApige
     w.field_opt("type", req.r#type)
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATIONS, to, move call, move about)? {
@@ -18887,7 +18887,7 @@ pub fn update_organizations_apiproducts(req: UpdateOrganizationsApiproductsReque
     w.field_opt("quotaTimeUnit", req.quota_time_unit)
     w.field_opt("grpcOperationGroup", req.grpc_operation_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATIONS_APIPRODUCTS, to, move call, move about)? {
@@ -18955,7 +18955,7 @@ pub fn update_organizations_apiproducts_rateplans(req: UpdateOrganizationsApipro
     w.field_opt("startTime", req.start_time)
     w.field_opt("paymentFundingModel", req.payment_funding_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATIONS_APIPRODUCTS_RATEPLANS, to, move call, move about)? {
@@ -19411,7 +19411,7 @@ pub fn update_organizations_environments(req: UpdateOrganizationsEnvironmentsReq
     w.field_opt("forwardProxyUri", req.forward_proxy_uri)
     w.field_opt("lastModifiedAt", req.last_modified_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATIONS_ENVIRONMENTS, to, move call, move about)? {
@@ -19744,7 +19744,7 @@ pub fn update_organizations_environments_targetservers(req: UpdateOrganizationsE
     w.field_opt("sSLInfo", req.s_sl_info)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATIONS_ENVIRONMENTS_TARGETSERVERS, to, move call, move about)? {
@@ -20219,7 +20219,7 @@ pub fn update_trace_config_organizations_environments(req: UpdateTraceConfigOrga
     w.field_opt("otelCollectorSecurityScheme", req.otel_collector_security_scheme)
     w.field_opt("samplingConfig", req.sampling_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRACE_CONFIG_ORGANIZATIONS_ENVIRONMENTS, to, move call, move about)? {

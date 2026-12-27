@@ -178,7 +178,7 @@ pub fn auto_export_jobs_create_or_update(req: AutoExportJobsCreateOrUpdateReques
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTO_EXPORT_JOBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn auto_import_jobs_create_or_update(req: AutoImportJobsCreateOrUpdateReques
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTO_IMPORT_JOBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -454,7 +454,7 @@ pub fn check_aml_fs_subnets(req: CheckAmlFSSubnetsRequest) -> ()
     w.field_opt("sku", req.sku)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_AML_FS_SUBNETS, to, move call, move about)? {
@@ -860,7 +860,7 @@ pub fn expansion_jobs_create_or_update(req: ExpansionJobsCreateOrUpdateRequest) 
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EXPANSION_JOBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1261,7 +1261,7 @@ pub fn get_required_aml_fs_subnets_size(req: GetRequiredAmlFSSubnetsSizeRequest)
     w.field_opt("storageCapacityTiB", req.storage_capacity_ti_b)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_REQUIRED_AML_FS_SUBNETS_SIZE, to, move call, move about)? {
@@ -1347,7 +1347,7 @@ pub fn import_jobs_create_or_update(req: ImportJobsCreateOrUpdateRequest) -> Imp
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(IMPORT_JOBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2799,7 +2799,7 @@ pub fn storage_targets_create_or_update(req: StorageTargetsCreateOrUpdateRequest
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STORAGE_TARGETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2893,7 +2893,7 @@ pub fn update_aml_filesystem(req: UpdateAmlFilesystemRequest) -> UpdateAmlFilesy
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AML_FILESYSTEM, to, move call, move about)? {
@@ -2944,7 +2944,7 @@ pub fn update_auto_export_job(req: UpdateAutoExportJobRequest) -> UpdateAutoExpo
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTO_EXPORT_JOB, to, move call, move about)? {
@@ -2995,7 +2995,7 @@ pub fn update_auto_import_job(req: UpdateAutoImportJobRequest) -> UpdateAutoImpo
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTO_IMPORT_JOB, to, move call, move about)? {
@@ -3148,7 +3148,7 @@ pub fn update_import_job(req: UpdateImportJobRequest) -> UpdateImportJobResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IMPORT_JOB, to, move call, move about)? {
@@ -3198,7 +3198,7 @@ pub fn update_rebalance_job(req: UpdateRebalanceJobRequest) -> UpdateRebalanceJo
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REBALANCE_JOB, to, move call, move about)? {

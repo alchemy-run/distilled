@@ -34,7 +34,7 @@ pub fn create_vrf(req: CreateVrfRequest) -> CreateVrfResponse
     w.field_opt("staticRoutes", req.static_routes)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VRF, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn update_vrf(req: UpdateVrfRequest) -> UpdateVrfResponse
     w.field_opt("staticRoutes", req.static_routes)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VRF, to, move call, move about)? {

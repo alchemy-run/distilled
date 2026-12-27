@@ -205,7 +205,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("RecordReplayProjectInput", req.record_replay_project_input)
     w.field_opt("MediaCastProjectInput", req.media_cast_project_input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1188,7 +1188,7 @@ pub fn export_video_by_editor_track_data(req: ExportVideoByEditorTrackDataReques
     w.field_opt("ExportExtensionArgs", req.export_extension_args)
     w.field_opt("Operator", req.operator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1232,7 +1232,7 @@ pub fn export_video_by_template(req: ExportVideoByTemplateRequest) -> ExportVide
     w.field_opt("ExportExtensionArgs", req.export_extension_args)
     w.field_opt("Operator", req.operator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1320,7 +1320,7 @@ pub fn export_video_edit_project(req: ExportVideoEditProjectRequest) -> ExportVi
     w.field_opt("ExportExtensionArgs", req.export_extension_args)
     w.field_opt("Operator", req.operator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1522,7 +1522,7 @@ pub fn handle_media_cast_project(req: HandleMediaCastProjectRequest) -> HandleMe
     w.field_opt("Position", req.position)
     w.field_opt("Operator", req.operator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1897,7 +1897,7 @@ pub fn modify_video_encoding_preset(req: ModifyVideoEncodingPresetRequest) -> Mo
     w.field_opt("VideoSetting", req.video_setting)
     w.field_opt("AudioSetting", req.audio_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

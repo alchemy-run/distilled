@@ -885,7 +885,7 @@ pub fn set_identity_pool_roles(req: SetIdentityPoolRolesInput) -> ()
     w.field("Roles", req.roles)
     w.field_opt("RoleMappings", req.role_mappings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_IDENTITY_POOL_ROLES, to, move call, move about)? {

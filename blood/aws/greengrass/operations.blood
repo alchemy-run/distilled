@@ -314,7 +314,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     w.field("DeploymentType", req.deployment_type)
     w.field_opt("GroupVersionId", req.group_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -453,7 +453,7 @@ pub fn create_function_definition(req: CreateFunctionDefinitionRequest) -> Creat
     w.field_opt("Name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -499,7 +499,7 @@ pub fn create_function_definition_version(req: CreateFunctionDefinitionVersionRe
     w.field_opt("DefaultConfig", req.default_config)
     w.field_opt("Functions", req.functions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -686,7 +686,7 @@ pub fn create_logger_definition(req: CreateLoggerDefinitionRequest) -> CreateLog
     w.field_opt("Name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -731,7 +731,7 @@ pub fn create_logger_definition_version(req: CreateLoggerDefinitionVersionReques
     w.begin_object()
     w.field_opt("Loggers", req.loggers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -778,7 +778,7 @@ pub fn create_resource_definition(req: CreateResourceDefinitionRequest) -> Creat
     w.field_opt("Name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -823,7 +823,7 @@ pub fn create_resource_definition_version(req: CreateResourceDefinitionVersionRe
     w.begin_object()
     w.field_opt("Resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -875,7 +875,7 @@ pub fn create_software_update_job(req: CreateSoftwareUpdateJobRequest) -> Create
     w.field("UpdateTargetsArchitecture", req.update_targets_architecture)
     w.field("UpdateTargetsOperatingSystem", req.update_targets_operating_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.amzn_client_token is .Some(v) {
@@ -3628,7 +3628,7 @@ pub fn update_thing_runtime_configuration(req: UpdateThingRuntimeConfigurationRe
     w.begin_object()
     w.field_opt("TelemetryConfiguration", req.telemetry_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_THING_RUNTIME_CONFIGURATION, to, move call, move about)? {

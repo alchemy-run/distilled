@@ -1445,7 +1445,7 @@ pub fn list_retrieved_traces(req: ListRetrievedTracesRequest) -> ListRetrievedTr
     w.field_opt("TraceFormat", req.trace_format)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RETRIEVED_TRACES, to, move call, move about)? {
@@ -1562,7 +1562,7 @@ pub fn put_encryption_config(req: PutEncryptionConfigRequest) -> PutEncryptionCo
     w.field_opt("KeyId", req.key_id)
     w.field("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ENCRYPTION_CONFIG, to, move call, move about)? {
@@ -2042,7 +2042,7 @@ pub fn update_trace_segment_destination(req: UpdateTraceSegmentDestinationReques
     w.field_opt("Destination", req.destination)
     w.field_opt("CloudWatchLogsConfiguration", req.cloud_watch_logs_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TRACE_SEGMENT_DESTINATION, to, move call, move about)? {

@@ -1017,7 +1017,7 @@ pub fn create_inference_service(req: CreateInferenceServiceRequest) -> CreateInf
     w.field_opt("RequestPaths", req.request_paths)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1059,7 +1059,7 @@ pub fn create_just_in_time_transcode_template(req: CreateJustInTimeTranscodeTemp
     w.field_opt("VideoTemplate", req.video_template)
     w.field_opt("AudioTemplate", req.audio_template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8285,7 +8285,7 @@ pub fn modify_inference_service(req: ModifyInferenceServiceRequest) -> ModifyInf
     w.field_opt("AffinityConfig", req.affinity_config)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -48,7 +48,7 @@ pub fn branch_logs2(req: BranchLogsRequest) -> BranchLogs
     w.field_opt("limit", req.limit)
     w.field_opt("cursor", req.cursor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BRANCH_LOGS2, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn branch_metrics2(req: BranchMetricsRequest) -> BranchMetrics
     w.field_opt("instances", req.instances)
     w.field("aggregations", req.aggregations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BRANCH_METRICS2, to, move call, move about)? {
@@ -276,7 +276,7 @@ pub fn create_branch(req: CreateBranchRequest) -> BranchShortMetadata
     w.field_opt("parentID", req.parent_id)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BRANCH, to, move call, move about)? {
@@ -497,7 +497,7 @@ pub fn create_organization_invitation(req: CreateOrganizationInvitationRequest) 
     w.field_str("email", req.email)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_INVITATION, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn create_organization_sso_provider(req: CreateOrganizationSSOProviderReques
     w.field_str("client_id", req.client_id)
     w.field("client_secret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_SSO_PROVIDER, to, move call, move about)? {
@@ -2502,7 +2502,7 @@ pub fn register_marketplace(req: RegisterMarketplaceRequest) -> ()
     w.field_str("company_name", req.company_name)
     w.field("aws", req.aws)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_MARKETPLACE, to, move call, move about)? {
@@ -2821,7 +2821,7 @@ pub fn set_organization_member_role(req: SetOrganizationMemberRoleRequest) -> ()
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ORGANIZATION_MEMBER_ROLE, to, move call, move about)? {

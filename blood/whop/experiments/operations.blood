@@ -104,7 +104,7 @@ pub fn create_experiment(req: CreateExperimentRequest) -> Experiment
     w.field_opt("targeting_rules", req.targeting_rules)
     w.field_opt("variants", req.variants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -481,7 +481,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> Experiment
     w.field_opt("targeting_rules", req.targeting_rules)
     w.field_opt("variants", req.variants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENT, to, move call, move about)? {

@@ -48,7 +48,7 @@ pub fn create_element(req: CreateElementRequest) -> Element
     w.field_opt("attributes", req.attributes)
     w.field_patch("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ELEMENT, to, move call, move about)? {
@@ -331,7 +331,7 @@ pub fn update_element(req: UpdateElementRequest) -> Element
     w.field_opt("attributes", req.attributes)
     w.field_patch("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ELEMENT, to, move call, move about)? {
@@ -386,7 +386,7 @@ pub fn update_elements_partial(req: UpdateElementsPartialRequest) -> Element
     w.field_opt("attributes", req.attributes)
     w.field_patch("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ELEMENTS_PARTIAL, to, move call, move about)? {

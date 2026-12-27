@@ -44,7 +44,7 @@ pub fn init_oral_process(req: InitOralProcessRequest) -> InitOralProcessResponse
     w.field_opt("TextMode", req.text_mode)
     w.field_opt("Keyword", req.keyword)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -88,7 +88,7 @@ pub fn keyword_evaluate(req: KeywordEvaluateRequest) -> KeywordEvaluateResponse
     w.field_opt("SoeAppId", req.soe_app_id)
     w.field_opt("IsQuery", req.is_query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -185,7 +185,7 @@ pub fn transmit_oral_process_with_init(req: TransmitOralProcessWithInitRequest) 
     w.field_opt("Keyword", req.keyword)
     w.field_opt("COSBucketURL", req.cos_bucket_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

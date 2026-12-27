@@ -258,7 +258,7 @@ pub fn batch_associate_user_stack(req: BatchAssociateUserStackRequest) -> BatchA
     w.begin_object()
     w.field("UserStackAssociations", req.user_stack_associations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_ASSOCIATE_USER_STACK, to, move call, move about)? {
@@ -295,7 +295,7 @@ pub fn batch_disassociate_user_stack(req: BatchDisassociateUserStackRequest) -> 
     w.begin_object()
     w.field("UserStackAssociations", req.user_stack_associations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_DISASSOCIATE_USER_STACK, to, move call, move about)? {
@@ -400,7 +400,7 @@ pub fn create_app_block(req: CreateAppBlockRequest) -> CreateAppBlockResult
     w.field_opt("PostSetupScriptDetails", req.post_setup_script_details)
     w.field_opt("PackagingType", req.packaging_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP_BLOCK, to, move call, move about)? {
@@ -457,7 +457,7 @@ pub fn create_app_block_builder(req: CreateAppBlockBuilderRequest) -> CreateAppB
     w.field_opt("AccessEndpoints", req.access_endpoints)
     w.field_opt("DisableIMDSV1", req.disable_imdsv1)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP_BLOCK_BUILDER, to, move call, move about)? {
@@ -558,7 +558,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_str("AppBlockArn", req.app_block_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -608,7 +608,7 @@ pub fn create_directory_config(req: CreateDirectoryConfigRequest) -> CreateDirec
     w.field_opt("ServiceAccountCredentials", req.service_account_credentials)
     w.field_opt("CertificateBasedAuthProperties", req.certificate_based_auth_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DIRECTORY_CONFIG, to, move call, move about)? {
@@ -660,7 +660,7 @@ pub fn create_entitlement(req: CreateEntitlementRequest) -> CreateEntitlementRes
     w.field("AppVisibility", req.app_visibility)
     w.field("Attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENTITLEMENT, to, move call, move about)? {
@@ -789,7 +789,7 @@ pub fn create_fleet(req: CreateFleetRequest) -> CreateFleetResult
     w.field_opt("DisableIMDSV1", req.disable_imdsv1)
     w.field_opt("RootVolumeConfig", req.root_volume_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FLEET, to, move call, move about)? {
@@ -863,7 +863,7 @@ pub fn create_image_builder(req: CreateImageBuilderRequest) -> CreateImageBuilde
     w.field_opt("SoftwaresToUninstall", req.softwares_to_uninstall)
     w.field_opt("AgentAccessConfig", req.agent_access_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IMAGE_BUILDER, to, move call, move about)? {
@@ -970,7 +970,7 @@ pub fn create_imported_image(req: CreateImportedImageRequest) -> CreateImportedI
     w.field_opt("AppCatalogConfig", req.app_catalog_config)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IMPORTED_IMAGE, to, move call, move about)? {
@@ -1039,7 +1039,7 @@ pub fn create_stack(req: CreateStackRequest) -> CreateStackResult
     w.field_opt("StorageConnectorAuthentication", req.storage_connector_authentication)
     w.field_opt("NetworkOptimizerConfiguration", req.network_optimizer_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STACK, to, move call, move about)? {
@@ -1140,7 +1140,7 @@ pub fn create_theme_for_stack(req: CreateThemeForStackRequest) -> CreateThemeFor
     w.field("OrganizationLogoS3Location", req.organization_logo_s3_location)
     w.field("FaviconS3Location", req.favicon_s3_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_THEME_FOR_STACK, to, move call, move about)? {
@@ -1285,7 +1285,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     w.field_opt("LastName", req.last_name)
     w.field("AuthenticationType", req.authentication_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -1802,7 +1802,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     w.field("UserName", req.user_name)
     w.field("AuthenticationType", req.authentication_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_USER, to, move call, move about)? {
@@ -2330,7 +2330,7 @@ pub fn describe_images(req: DescribeImagesRequest) -> DescribeImagesResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMAGES, to, move call, move about)? {
@@ -2391,7 +2391,7 @@ pub fn describe_sessions(req: DescribeSessionsRequest) -> DescribeSessionsResult
     w.field_opt("AuthenticationType", req.authentication_type)
     w.field_opt("InstanceId", req.instance_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SESSIONS, to, move call, move about)? {
@@ -2582,7 +2582,7 @@ pub fn describe_users(req: DescribeUsersRequest) -> DescribeUsersResult
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_USERS, to, move call, move about)? {
@@ -2627,7 +2627,7 @@ pub fn describe_user_stack_associations(req: DescribeUserStackAssociationsReques
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_USER_STACK_ASSOCIATIONS, to, move call, move about)? {
@@ -2665,7 +2665,7 @@ pub fn disable_user(req: DisableUserRequest) -> ()
     w.field("UserName", req.user_name)
     w.field("AuthenticationType", req.authentication_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_USER, to, move call, move about)? {
@@ -2951,7 +2951,7 @@ pub fn enable_user(req: EnableUserRequest) -> ()
     w.field("UserName", req.user_name)
     w.field("AuthenticationType", req.authentication_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_USER, to, move call, move about)? {
@@ -3648,7 +3648,7 @@ pub fn update_app_block_builder(req: UpdateAppBlockBuilderRequest) -> UpdateAppB
     w.field_opt("AttributesToDelete", req.attributes_to_delete)
     w.field_opt("DisableIMDSV1", req.disable_imdsv1)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP_BLOCK_BUILDER, to, move call, move about)? {
@@ -3702,7 +3702,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     w.field_opt("AppBlockArn", req.app_block_arn)
     w.field_opt("AttributesToDelete", req.attributes_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -3750,7 +3750,7 @@ pub fn update_directory_config(req: UpdateDirectoryConfigRequest) -> UpdateDirec
     w.field_opt("ServiceAccountCredentials", req.service_account_credentials)
     w.field_opt("CertificateBasedAuthProperties", req.certificate_based_auth_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DIRECTORY_CONFIG, to, move call, move about)? {
@@ -3798,7 +3798,7 @@ pub fn update_entitlement(req: UpdateEntitlementRequest) -> UpdateEntitlementRes
     w.field_opt("AppVisibility", req.app_visibility)
     w.field_opt("Attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENTITLEMENT, to, move call, move about)? {
@@ -3880,7 +3880,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> UpdateFleetResult
     w.field_opt("DisableIMDSV1", req.disable_imdsv1)
     w.field_opt("RootVolumeConfig", req.root_volume_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLEET, to, move call, move about)? {
@@ -3936,7 +3936,7 @@ pub fn update_image_builder(req: UpdateImageBuilderRequest) -> UpdateImageBuilde
     w.field_opt("AgentAccessConfig", req.agent_access_config)
     w.field_opt("AttributesToDelete", req.attributes_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IMAGE_BUILDER, to, move call, move about)? {
@@ -4043,7 +4043,7 @@ pub fn update_stack(req: UpdateStackRequest) -> UpdateStackResult
     w.field_opt("StorageConnectorAuthentication", req.storage_connector_authentication)
     w.field_opt("NetworkOptimizerConfiguration", req.network_optimizer_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STACK, to, move call, move about)? {
@@ -4099,7 +4099,7 @@ pub fn update_theme_for_stack(req: UpdateThemeForStackRequest) -> UpdateThemeFor
     w.field_opt("State", req.state)
     w.field_opt("AttributesToDelete", req.attributes_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_THEME_FOR_STACK, to, move call, move about)? {

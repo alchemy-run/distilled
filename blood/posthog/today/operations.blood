@@ -82,7 +82,7 @@ pub fn create_today_places_item(req: CreateTodayPlacesItemRequest) -> Place
     w.field("items", req.items)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TODAY_PLACES_ITEM, to, move call, move about)? {
@@ -419,7 +419,7 @@ pub fn today_places_create_create(req: TodayPlacesCreateCreateRequest) -> Place
     w.field_opt("show_recents", req.show_recents)
     w.field_opt("all_products", req.all_products)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TODAY_PLACES_CREATE_CREATE, to, move call, move about)? {
@@ -665,7 +665,7 @@ pub fn update_today_place(req: UpdateTodayPlaceRequest) -> Places
     w.field("rail_display", req.rail_display)
     w.field("base_version", req.base_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TODAY_PLACE, to, move call, move about)? {
@@ -708,7 +708,7 @@ pub fn update_today_places_display(req: UpdateTodayPlacesDisplayRequest) -> Plac
     w.begin_object()
     w.field("rail_display", req.rail_display)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TODAY_PLACES_DISPLAY, to, move call, move about)? {
@@ -754,7 +754,7 @@ pub fn update_today_places_icon(req: UpdateTodayPlacesIconRequest) -> Place
     w.field_patch("item_id", req.item_id)
     w.field_patch("icon", req.icon)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TODAY_PLACES_ICON, to, move call, move about)? {
@@ -802,7 +802,7 @@ pub fn update_today_places_items_partial(req: UpdateTodayPlacesItemsPartialReque
     w.field_opt("label", req.label)
     w.field_patch("icon", req.icon)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TODAY_PLACES_ITEMS_PARTIAL, to, move call, move about)? {
@@ -851,7 +851,7 @@ pub fn update_today_places_partial(req: UpdateTodayPlacesPartialRequest) -> Plac
     w.field_opt("all_products", req.all_products)
     w.field_patch("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TODAY_PLACES_PARTIAL, to, move call, move about)? {

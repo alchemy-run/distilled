@@ -474,7 +474,7 @@ pub fn authorize_vpc_endpoint_access(req: AuthorizeVpcEndpointAccessRequest) -> 
     w.field_opt("Service", req.r#service)
     w.field_opt("ServiceOptions", req.service_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(AUTHORIZE_VPC_ENDPOINT_ACCESS, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("tagList", req.tag_list)
     w.field_opt("kmsKeyArn", req.kms_key_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -1015,7 +1015,7 @@ pub fn create_ingestion_stream(req: CreateIngestionStreamRequest) -> CreateInges
     w.field_str("RoleArn", req.role_arn)
     w.field_opt("TagList", req.tag_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INGESTION_STREAM, to, move call, move about)? {
@@ -1070,7 +1070,7 @@ pub fn create_outbound_connection(req: CreateOutboundConnectionRequest) -> Creat
     w.field_opt("ConnectionMode", req.connection_mode)
     w.field_opt("ConnectionProperties", req.connection_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_OUTBOUND_CONNECTION, to, move call, move about)? {
@@ -1127,7 +1127,7 @@ pub fn create_package(req: CreatePackageRequest) -> CreatePackageResponse
     w.field_opt("PackageVendingOptions", req.package_vending_options)
     w.field_opt("PackageEncryptionOptions", req.package_encryption_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PACKAGE, to, move call, move about)? {
@@ -2280,7 +2280,7 @@ pub fn describe_insight_details(req: DescribeInsightDetailsRequest) -> DescribeI
     w.field_str("InsightId", req.insight_id)
     w.field_opt("ShowHtmlContent", req.show_html_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_INSIGHT_DETAILS, to, move call, move about)? {
@@ -2443,7 +2443,7 @@ pub fn describe_packages(req: DescribePackagesRequest) -> DescribePackagesRespon
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PACKAGES, to, move call, move about)? {
@@ -3601,7 +3601,7 @@ pub fn insight_feedback(req: InsightFeedbackRequest) -> InsightFeedbackResponse
     w.field("Thumbs", req.thumbs)
     w.field_opt("FeedbackText", req.feedback_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INSIGHT_FEEDBACK, to, move call, move about)? {
@@ -4250,7 +4250,7 @@ pub fn list_insights(req: ListInsightsRequest) -> ListInsightsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INSIGHTS, to, move call, move about)? {
@@ -5106,7 +5106,7 @@ pub fn revoke_vpc_endpoint_access(req: RevokeVpcEndpointAccessRequest) -> ()
     w.field_opt("Service", req.r#service)
     w.field_opt("ServiceOptions", req.service_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_VPC_ENDPOINT_ACCESS, to, move call, move about)? {
@@ -5206,7 +5206,7 @@ pub fn start_domain_maintenance(req: StartDomainMaintenanceRequest) -> StartDoma
     w.field("Action", req.action)
     w.field_opt("NodeId", req.node_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DOMAIN_MAINTENANCE, to, move call, move about)? {
@@ -5309,7 +5309,7 @@ pub fn start_service_software_update(req: StartServiceSoftwareUpdateRequest) -> 
     w.field_opt("ScheduleAt", req.schedule_at)
     w.field_opt("DesiredStartTime", req.desired_start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SERVICE_SOFTWARE_UPDATE, to, move call, move about)? {
@@ -5414,7 +5414,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     w.field_opt("appConfigs", req.app_configs)
     w.field_opt("iamIdentityCenterOptions", req.iam_identity_center_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -5472,7 +5472,7 @@ pub fn update_clone(req: UpdateCloneRequest) -> UpdateCloneResponse
     w.field_opt("CutoverOptions", req.cutover_options)
     w.field_opt("RetentionOptions", req.retention_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLONE, to, move call, move about)? {
@@ -5529,7 +5529,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     w.field_opt("Description", req.description)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_SOURCE, to, move call, move about)? {
@@ -5777,7 +5777,7 @@ pub fn update_package(req: UpdatePackageRequest) -> UpdatePackageResponse
     w.field_opt("PackageConfiguration", req.package_configuration)
     w.field_opt("PackageEncryptionOptions", req.package_encryption_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PACKAGE, to, move call, move about)? {
@@ -5826,7 +5826,7 @@ pub fn update_package_scope(req: UpdatePackageScopeRequest) -> UpdatePackageScop
     w.field("Operation", req.operation)
     w.field("PackageUserList", req.package_user_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PACKAGE_SCOPE, to, move call, move about)? {
@@ -5886,7 +5886,7 @@ pub fn update_scheduled_action(req: UpdateScheduledActionRequest) -> UpdateSched
     w.field("ScheduleAt", req.schedule_at)
     w.field_opt("DesiredStartTime", req.desired_start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCHEDULED_ACTION, to, move call, move about)? {
@@ -5987,7 +5987,7 @@ pub fn upgrade_domain(req: UpgradeDomainRequest) -> UpgradeDomainResponse
     w.field_opt("AdvancedOptions", req.advanced_options)
     w.field_opt("DeploymentStrategyOptions", req.deployment_strategy_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPGRADE_DOMAIN, to, move call, move about)? {

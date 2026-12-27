@@ -99,7 +99,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     w.field_opt("flavor", req.flavor)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -1149,7 +1149,7 @@ pub fn patch_instance(req: PatchInstanceRequest) -> Instance
     w.field_opt("feature_toggle", req.feature_toggle)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INSTANCE, to, move call, move about)? {

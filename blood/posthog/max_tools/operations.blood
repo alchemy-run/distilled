@@ -36,7 +36,7 @@ pub fn max_tools_create_and_query_insight_create(req: MaxToolsCreateAndQueryInsi
     w.field_opt("query", req.query)
     w.field_opt("insight_type", req.insight_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MAX_TOOLS_CREATE_AND_QUERY_INSIGHT_CREATE, to, move call, move about)? {

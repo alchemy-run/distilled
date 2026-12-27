@@ -46,7 +46,7 @@ pub fn add_task_comment(req: AddTaskCommentRequest) -> Task
     w.field("createdByType", req.created_by_type)
     w.field_str("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_TASK_COMMENT, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn create_task(req: CreateTaskRequest) -> Task
     w.field_opt("taskResult", req.task_result)
     w.field_opt("storageAssetIds", req.storage_asset_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn run_tool(req: RunToolRequest) -> RunToolResponse
     w.field_opt("infraOverrides", req.infra_overrides)
     w.field_opt("environmentVariables", req.environment_variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_TOOL, to, move call, move about)? {
@@ -986,7 +986,7 @@ pub fn start_task(req: StartTaskRequest) -> Task
     w.begin_object()
     w.field_opt("assignee", req.assignee)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_TASK, to, move call, move about)? {
@@ -1064,7 +1064,7 @@ pub fn update_conversation(req: UpdateConversationRequest) -> Conversation
     w.field_opt("lastModifiedByType", req.last_modified_by_type)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSATION, to, move call, move about)? {
@@ -1200,7 +1200,7 @@ pub fn update_task(req: UpdateTaskRequest) -> Task
     w.field_opt("taskResult", req.task_result)
     w.field_opt("storageAssetIds", req.storage_asset_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {

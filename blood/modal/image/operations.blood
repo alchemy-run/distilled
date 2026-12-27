@@ -199,7 +199,7 @@ pub fn image_get_or_create(req: ImageGetOrCreateRequest) -> ImageGetOrCreateResp
     w.field_opt("allowGlobalDeployment", req.allow_global_deployment)
     w.field_opt("ignoreCache", req.ignore_cache)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ImageGetOrCreateResponse>(IMAGE_GET_OR_CREATE, to, target, data, 367, 368, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -258,7 +258,7 @@ pub fn image_join_streaming(req: ImageJoinStreamingRequest, f: (move ImageJoinSt
     w.field_opt("lastEntryId", req.last_entry_id)
     w.field_opt("includeLogsForFinished", req.include_logs_for_finished)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_stream<modal.Schema, ImageJoinStreamingResponse>(IMAGE_JOIN_STREAMING, to, target, data, 371, 372, modal.options(), move about, { move item => f(move item) })? {
         .Done(_) => ()
         .Failed { failure, found } => match found.id {

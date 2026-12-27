@@ -528,7 +528,7 @@ pub fn create_table(req: CreateTableInput) -> CreateTableOutput
     w.field_opt("GlobalTableSettingsReplicationMode", req.global_table_settings_replication_mode)
     w.field_opt("VectorIndexes", req.vector_indexes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TABLE, to, move call, move about)? {
@@ -1459,7 +1459,7 @@ pub fn disable_kinesis_streaming_destination(req: KinesisStreamingDestinationInp
     w.field_str("StreamArn", req.stream_arn)
     w.field_opt("EnableKinesisStreamingConfiguration", req.enable_kinesis_streaming_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_KINESIS_STREAMING_DESTINATION, to, move call, move about)? {
@@ -1512,7 +1512,7 @@ pub fn enable_kinesis_streaming_destination(req: KinesisStreamingDestinationInpu
     w.field_str("StreamArn", req.stream_arn)
     w.field_opt("EnableKinesisStreamingConfiguration", req.enable_kinesis_streaming_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_KINESIS_STREAMING_DESTINATION, to, move call, move about)? {
@@ -1915,7 +1915,7 @@ pub fn import_table(req: ImportTableInput) -> ImportTableOutput
     w.field_opt("InputCompressionType", req.input_compression_type)
     w.field("TableCreationParameters", req.table_creation_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_TABLE, to, move call, move about)? {
@@ -2799,7 +2799,7 @@ pub fn restore_table_from_backup(req: RestoreTableFromBackupInput) -> RestoreTab
     w.field_opt("SSESpecificationOverride", req.sse_specification_override)
     w.field_opt("VectorIndexOverride", req.vector_index_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESTORE_TABLE_FROM_BACKUP, to, move call, move about)? {
@@ -3176,7 +3176,7 @@ pub fn start_bulk_put_items(req: StartBulkPutItemsInput) -> StartBulkPutItemsOut
     w.field_opt("MaxWriteRequestUnits", req.max_write_request_units)
     w.field_opt("PerformanceTier", req.performance_tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_BULK_PUT_ITEMS, to, move call, move about)? {
@@ -3569,7 +3569,7 @@ pub fn update_contributor_insights(req: UpdateContributorInsightsInput) -> Updat
     w.field("ContributorInsightsAction", req.contributor_insights_action)
     w.field_opt("ContributorInsightsMode", req.contributor_insights_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONTRIBUTOR_INSIGHTS, to, move call, move about)? {
@@ -3835,7 +3835,7 @@ pub fn update_kinesis_streaming_destination(req: UpdateKinesisStreamingDestinati
     w.field_str("StreamArn", req.stream_arn)
     w.field_opt("UpdateKinesisStreamingConfiguration", req.update_kinesis_streaming_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_KINESIS_STREAMING_DESTINATION, to, move call, move about)? {
@@ -3925,7 +3925,7 @@ pub fn update_table(req: UpdateTableInput) -> UpdateTableOutput
     w.field_opt("DisassociationProtectionEnabled", req.disassociation_protection_enabled)
     w.field_opt("VectorIndexUpdates", req.vector_index_updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TABLE, to, move call, move about)? {

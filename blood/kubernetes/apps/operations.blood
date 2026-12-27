@@ -56,7 +56,7 @@ pub fn create_apps_v1_namespaced_controller_revision(req: CreateAppsV1Namespaced
     w.field_opt("metadata", req.metadata)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_V1_NAMESPACED_CONTROLLER_REVISION, to, move call, move about)? {
@@ -115,7 +115,7 @@ pub fn create_apps_v1_namespaced_daemon_set(req: CreateAppsV1NamespacedDaemonSet
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_V1_NAMESPACED_DAEMON_SET, to, move call, move about)? {
@@ -174,7 +174,7 @@ pub fn create_apps_v1_namespaced_deployment(req: CreateAppsV1NamespacedDeploymen
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_V1_NAMESPACED_DEPLOYMENT, to, move call, move about)? {
@@ -233,7 +233,7 @@ pub fn create_apps_v1_namespaced_replica_set(req: CreateAppsV1NamespacedReplicaS
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_V1_NAMESPACED_REPLICA_SET, to, move call, move about)? {
@@ -292,7 +292,7 @@ pub fn create_apps_v1_namespaced_stateful_set(req: CreateAppsV1NamespacedStatefu
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_V1_NAMESPACED_STATEFUL_SET, to, move call, move about)? {
@@ -1767,7 +1767,7 @@ pub fn patch_apps_v1_namespaced_controller_revision(req: PatchAppsV1NamespacedCo
     w.field_opt("metadata", req.metadata)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1837,7 +1837,7 @@ pub fn patch_apps_v1_namespaced_daemon_set(req: PatchAppsV1NamespacedDaemonSetRe
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1908,7 +1908,7 @@ pub fn patch_apps_v1_namespaced_daemon_set_status(req: PatchAppsV1NamespacedDaem
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1978,7 +1978,7 @@ pub fn patch_apps_v1_namespaced_deployment(req: PatchAppsV1NamespacedDeploymentR
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2049,7 +2049,7 @@ pub fn patch_apps_v1_namespaced_deployment_scale(req: PatchAppsV1NamespacedDeplo
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2120,7 +2120,7 @@ pub fn patch_apps_v1_namespaced_deployment_status(req: PatchAppsV1NamespacedDepl
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2190,7 +2190,7 @@ pub fn patch_apps_v1_namespaced_replica_set(req: PatchAppsV1NamespacedReplicaSet
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2261,7 +2261,7 @@ pub fn patch_apps_v1_namespaced_replica_set_scale(req: PatchAppsV1NamespacedRepl
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2332,7 +2332,7 @@ pub fn patch_apps_v1_namespaced_replica_set_status(req: PatchAppsV1NamespacedRep
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2402,7 +2402,7 @@ pub fn patch_apps_v1_namespaced_stateful_set(req: PatchAppsV1NamespacedStatefulS
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2473,7 +2473,7 @@ pub fn patch_apps_v1_namespaced_stateful_set_scale(req: PatchAppsV1NamespacedSta
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -2544,7 +2544,7 @@ pub fn patch_apps_v1_namespaced_stateful_set_status(req: PatchAppsV1NamespacedSt
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -3086,7 +3086,7 @@ pub fn replace_apps_v1_namespaced_controller_revision(req: ReplaceAppsV1Namespac
     w.field_opt("metadata", req.metadata)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_CONTROLLER_REVISION, to, move call, move about)? {
@@ -3148,7 +3148,7 @@ pub fn replace_apps_v1_namespaced_daemon_set(req: ReplaceAppsV1NamespacedDaemonS
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_DAEMON_SET, to, move call, move about)? {
@@ -3211,7 +3211,7 @@ pub fn replace_apps_v1_namespaced_daemon_set_status(req: ReplaceAppsV1Namespaced
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_DAEMON_SET_STATUS, to, move call, move about)? {
@@ -3273,7 +3273,7 @@ pub fn replace_apps_v1_namespaced_deployment(req: ReplaceAppsV1NamespacedDeploym
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_DEPLOYMENT, to, move call, move about)? {
@@ -3336,7 +3336,7 @@ pub fn replace_apps_v1_namespaced_deployment_scale(req: ReplaceAppsV1NamespacedD
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_DEPLOYMENT_SCALE, to, move call, move about)? {
@@ -3399,7 +3399,7 @@ pub fn replace_apps_v1_namespaced_deployment_status(req: ReplaceAppsV1Namespaced
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_DEPLOYMENT_STATUS, to, move call, move about)? {
@@ -3461,7 +3461,7 @@ pub fn replace_apps_v1_namespaced_replica_set(req: ReplaceAppsV1NamespacedReplic
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_REPLICA_SET, to, move call, move about)? {
@@ -3524,7 +3524,7 @@ pub fn replace_apps_v1_namespaced_replica_set_scale(req: ReplaceAppsV1Namespaced
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_REPLICA_SET_SCALE, to, move call, move about)? {
@@ -3587,7 +3587,7 @@ pub fn replace_apps_v1_namespaced_replica_set_status(req: ReplaceAppsV1Namespace
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_REPLICA_SET_STATUS, to, move call, move about)? {
@@ -3649,7 +3649,7 @@ pub fn replace_apps_v1_namespaced_stateful_set(req: ReplaceAppsV1NamespacedState
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_STATEFUL_SET, to, move call, move about)? {
@@ -3712,7 +3712,7 @@ pub fn replace_apps_v1_namespaced_stateful_set_scale(req: ReplaceAppsV1Namespace
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_STATEFUL_SET_SCALE, to, move call, move about)? {
@@ -3775,7 +3775,7 @@ pub fn replace_apps_v1_namespaced_stateful_set_status(req: ReplaceAppsV1Namespac
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_APPS_V1_NAMESPACED_STATEFUL_SET_STATUS, to, move call, move about)? {

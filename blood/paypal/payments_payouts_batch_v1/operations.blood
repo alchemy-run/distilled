@@ -177,7 +177,7 @@ pub fn post_payout(req: PostPayoutRequest) -> Payout
     w.field("sender_batch_header", req.sender_batch_header)
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.pay_pal_request_id is .Some(v) {

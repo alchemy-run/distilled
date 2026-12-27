@@ -984,7 +984,7 @@ pub fn search_post_arm(req: SearchPostArmRequest) -> SearchResponseDto
     w.field_opt("azurePortalCategories", req.azure_portal_categories)
     w.field_opt("facets", req.facets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_POST_ARM, to, move call, move about)? {

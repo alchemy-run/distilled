@@ -361,7 +361,7 @@ pub fn dicom_services_create_or_update(req: DicomServicesCreateOrUpdateRequest) 
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DICOM_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -407,7 +407,7 @@ pub fn fhir_services_create_or_update(req: FhirServicesCreateOrUpdateRequest) ->
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FHIR_SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -833,7 +833,7 @@ pub fn iot_connector_fhir_destination_create_or_update(req: IotConnectorFhirDest
     w.field_opt("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(IOT_CONNECTOR_FHIR_DESTINATION_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -878,7 +878,7 @@ pub fn iot_connectors_create_or_update(req: IotConnectorsCreateOrUpdateRequest) 
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(IOT_CONNECTORS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1659,7 +1659,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1703,7 +1703,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> Services
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVICES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1745,7 +1745,7 @@ pub fn update_dicom_service(req: UpdateDicomServiceRequest) -> UpdateDicomServic
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DICOM_SERVICE, to, move call, move about)? {
@@ -1787,7 +1787,7 @@ pub fn update_fhir_service(req: UpdateFhirServiceRequest) -> UpdateFhirServiceRe
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FHIR_SERVICE, to, move call, move about)? {
@@ -1829,7 +1829,7 @@ pub fn update_iot_connector(req: UpdateIotConnectorRequest) -> UpdateIotConnecto
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IOT_CONNECTOR, to, move call, move about)? {
@@ -1869,7 +1869,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {
@@ -1949,7 +1949,7 @@ pub fn workspace_private_endpoint_connections_create_or_update(req: WorkspacePri
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WORKSPACE_PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {

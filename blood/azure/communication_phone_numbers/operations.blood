@@ -707,7 +707,7 @@ pub fn phone_numbers_browse_available_numbers(req: PhoneNumbersBrowseAvailableNu
     w.field_opt("assignmentType", req.assignment_type)
     w.field_opt("phoneNumberPrefixes", req.phone_number_prefixes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PHONE_NUMBERS_BROWSE_AVAILABLE_NUMBERS, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn phone_numbers_create_or_update_reservation(req: PhoneNumbersCreateOrUpdat
     w.begin_object()
     w.field_opt("phoneNumbers", req.phone_numbers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PHONE_NUMBERS_CREATE_OR_UPDATE_RESERVATION, to, move call, move about)? {
@@ -991,7 +991,7 @@ pub fn search_phone_number_available_phone_numbers(req: SearchPhoneNumberAvailab
     w.field_opt("areaCode", req.area_code)
     w.field_opt("quantity", req.quantity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_PHONE_NUMBER_AVAILABLE_PHONE_NUMBERS, to, move call, move about)? {
@@ -1079,7 +1079,7 @@ pub fn update_phone_number_capabilities(req: UpdatePhoneNumberCapabilitiesReques
     w.field_opt("calling", req.calling)
     w.field_opt("sms", req.sms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PHONE_NUMBER_CAPABILITIES, to, move call, move about)? {

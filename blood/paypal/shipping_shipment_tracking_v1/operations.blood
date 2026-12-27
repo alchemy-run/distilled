@@ -96,7 +96,7 @@ pub fn post_tracker(req: PostTrackerRequest) -> TrackerIdentifierCollection
     w.begin_object()
     w.field_opt("trackers", req.trackers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_TRACKER, to, move call, move about)? {
@@ -139,7 +139,7 @@ pub fn post_tracker_batch(req: PostTrackerBatchRequest) -> BatchTrackerCollectio
     w.begin_object()
     w.field_opt("trackers", req.trackers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_TRACKER_BATCH, to, move call, move about)? {
@@ -192,7 +192,7 @@ pub fn put_tracker(req: PutTrackerRequest) -> ()
     w.field_opt("shipment_direction", req.shipment_direction)
     w.field_opt("tracking_url", req.tracking_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TRACKER, to, move call, move about)? {

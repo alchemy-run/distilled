@@ -144,7 +144,7 @@ pub fn create_location_azure_blob(req: CreateLocationAzureBlobRequest) -> Create
     w.field_opt("CmkSecretConfig", req.cmk_secret_config)
     w.field_opt("CustomSecretConfig", req.custom_secret_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_AZURE_BLOB, to, move call, move about)? {
@@ -193,7 +193,7 @@ pub fn create_location_efs(req: CreateLocationEfsRequest) -> CreateLocationEfsRe
     w.field_opt("FileSystemAccessRoleArn", req.file_system_access_role_arn)
     w.field_opt("InTransitEncryption", req.in_transit_encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_EFS, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_location_fsx_ontap(req: CreateLocationFsxOntapRequest) -> CreateLo
     w.field_opt("Subdirectory", req.subdirectory)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_FSX_ONTAP, to, move call, move about)? {
@@ -330,7 +330,7 @@ pub fn create_location_fsx_open_zfs(req: CreateLocationFsxOpenZfsRequest) -> Cre
     w.field_opt("Subdirectory", req.subdirectory)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_FSX_OPEN_ZFS, to, move call, move about)? {
@@ -434,7 +434,7 @@ pub fn create_location_hdfs(req: CreateLocationHdfsRequest) -> CreateLocationHdf
     w.field_opt("CmkSecretConfig", req.cmk_secret_config)
     w.field_opt("CustomSecretConfig", req.custom_secret_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_HDFS, to, move call, move about)? {
@@ -479,7 +479,7 @@ pub fn create_location_nfs(req: CreateLocationNfsRequest) -> CreateLocationNfsRe
     w.field_opt("MountOptions", req.mount_options)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_NFS, to, move call, move about)? {
@@ -534,7 +534,7 @@ pub fn create_location_object_storage(req: CreateLocationObjectStorageRequest) -
     w.field_opt("CmkSecretConfig", req.cmk_secret_config)
     w.field_opt("CustomSecretConfig", req.custom_secret_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_OBJECT_STORAGE, to, move call, move about)? {
@@ -587,7 +587,7 @@ pub fn create_location_s3(req: CreateLocationS3Request) -> CreateLocationS3Respo
     w.field_opt("AgentArns", req.agent_arns)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_S3, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn create_location_smb(req: CreateLocationSmbRequest) -> CreateLocationSmbRe
     w.field_opt("KerberosKeytab", req.kerberos_keytab)
     w.field_opt("KerberosKrb5Conf", req.kerberos_krb5_conf)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOCATION_SMB, to, move call, move about)? {
@@ -701,7 +701,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     w.field_opt("TaskReportConfig", req.task_report_config)
     w.field_opt("TaskMode", req.task_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TASK, to, move call, move about)? {
@@ -1486,7 +1486,7 @@ pub fn list_locations(req: ListLocationsRequest) -> ListLocationsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LOCATIONS, to, move call, move about)? {
@@ -1705,7 +1705,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TASKS, to, move call, move about)? {
@@ -1791,7 +1791,7 @@ pub fn start_task_execution(req: StartTaskExecutionRequest) -> StartTaskExecutio
     w.field_opt("TaskReportConfig", req.task_report_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TASK_EXECUTION, to, move call, move about)? {
@@ -1957,7 +1957,7 @@ pub fn update_location_azure_blob(req: UpdateLocationAzureBlobRequest) -> ()
     w.field_opt("CmkSecretConfig", req.cmk_secret_config)
     w.field_opt("CustomSecretConfig", req.custom_secret_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_AZURE_BLOB, to, move call, move about)? {
@@ -2001,7 +2001,7 @@ pub fn update_location_efs(req: UpdateLocationEfsRequest) -> ()
     w.field_opt("FileSystemAccessRoleArn", req.file_system_access_role_arn)
     w.field_opt("InTransitEncryption", req.in_transit_encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_EFS, to, move call, move about)? {
@@ -2084,7 +2084,7 @@ pub fn update_location_fsx_ontap(req: UpdateLocationFsxOntapRequest) -> ()
     w.field_opt("Protocol", req.protocol)
     w.field_opt("Subdirectory", req.subdirectory)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_FSX_ONTAP, to, move call, move about)? {
@@ -2128,7 +2128,7 @@ pub fn update_location_fsx_open_zfs(req: UpdateLocationFsxOpenZfsRequest) -> ()
     w.field_opt("Protocol", req.protocol)
     w.field_opt("Subdirectory", req.subdirectory)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_FSX_OPEN_ZFS, to, move call, move about)? {
@@ -2228,7 +2228,7 @@ pub fn update_location_hdfs(req: UpdateLocationHdfsRequest) -> ()
     w.field_opt("CmkSecretConfig", req.cmk_secret_config)
     w.field_opt("CustomSecretConfig", req.custom_secret_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_HDFS, to, move call, move about)? {
@@ -2272,7 +2272,7 @@ pub fn update_location_nfs(req: UpdateLocationNfsRequest) -> ()
     w.field_opt("OnPremConfig", req.on_prem_config)
     w.field_opt("MountOptions", req.mount_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_NFS, to, move call, move about)? {
@@ -2323,7 +2323,7 @@ pub fn update_location_object_storage(req: UpdateLocationObjectStorageRequest) -
     w.field_opt("CmkSecretConfig", req.cmk_secret_config)
     w.field_opt("CustomSecretConfig", req.custom_secret_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_OBJECT_STORAGE, to, move call, move about)? {
@@ -2369,7 +2369,7 @@ pub fn update_location_s3(req: UpdateLocationS3Request) -> ()
     w.field_opt("S3StorageClass", req.s3_storage_class)
     w.field_opt("S3Config", req.s3_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_S3, to, move call, move about)? {
@@ -2423,7 +2423,7 @@ pub fn update_location_smb(req: UpdateLocationSmbRequest) -> ()
     w.field_opt("KerberosKeytab", req.kerberos_keytab)
     w.field_opt("KerberosKrb5Conf", req.kerberos_krb5_conf)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOCATION_SMB, to, move call, move about)? {
@@ -2470,7 +2470,7 @@ pub fn update_task(req: UpdateTaskRequest) -> ()
     w.field_opt("ManifestConfig", req.manifest_config)
     w.field_opt("TaskReportConfig", req.task_report_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {
@@ -2512,7 +2512,7 @@ pub fn update_task_execution(req: UpdateTaskExecutionRequest) -> ()
     w.field_str("TaskExecutionArn", req.task_execution_arn)
     w.field("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TASK_EXECUTION, to, move call, move about)? {

@@ -624,7 +624,7 @@ pub fn update_service(req: UpdateServiceRequest) -> Service
     w.field_opt("queryEndpointsEnabled", req.query_endpoints_enabled)
     w.field_opt("sqlConsoleJwtAuthEnabled", req.sql_console_jwt_auth_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn update_service_replica_scaling(req: UpdateServiceReplicaScalingRequest) -
     w.field_opt("idleTimeoutMinutes", req.idle_timeout_minutes)
     w.field_opt("profile", req.profile)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_REPLICA_SCALING, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn update_service_state(req: UpdateServiceStateRequest) -> Service
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_STATE, to, move call, move about)? {
@@ -821,7 +821,7 @@ pub fn update_upgrade_window(req: UpdateUpgradeWindowRequest) -> UpgradeWindow
     w.field("weekday", req.weekday)
     w.field("startHourUtc", req.start_hour_utc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_UPGRADE_WINDOW, to, move call, move about)? {
@@ -869,7 +869,7 @@ pub fn upsert_scaling_schedule(req: UpsertScalingScheduleRequest) -> ScalingSche
     w.begin_object()
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPSERT_SCALING_SCHEDULE, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn upsert_service_query_endpoint(req: UpsertServiceQueryEndpointRequest) -> 
     w.field("openApiKeys", req.open_api_keys)
     w.field_opt("allowedOrigins", req.allowed_origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPSERT_SERVICE_QUERY_ENDPOINT, to, move call, move about)? {

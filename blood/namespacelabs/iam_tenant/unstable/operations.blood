@@ -47,7 +47,7 @@ pub fn create_tenant(req: CreateTenantRequest) -> CreateTenantResponse
     w.field_opt("externalAccountId", req.external_account_id)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TENANT, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn ensure_tenant_for_external_account(req: EnsureTenantForExternalAccountReq
     w.field_opt("labels", req.labels)
     w.field_opt("enrolledGroups", req.enrolled_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENSURE_TENANT_FOR_EXTERNAL_ACCOUNT, to, move call, move about)? {
@@ -439,7 +439,7 @@ pub fn ensure_tenant_group(req: EnsureTenantGroupRequest) -> EnsureTenantGroupRe
     w.field_opt("name", req.name)
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENSURE_TENANT_GROUP, to, move call, move about)? {
@@ -965,7 +965,7 @@ pub fn update_policies(req: UpdatePoliciesRequest) -> ()
     w.field_opt("policies", req.policies)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_POLICIES, to, move call, move about)? {
@@ -1016,7 +1016,7 @@ pub fn update_tenant(req: UpdateTenantRequest) -> UpdateTenantResponse
     w.field_opt("policies", req.policies)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TENANT, to, move call, move about)? {

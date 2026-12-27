@@ -49,7 +49,7 @@ pub fn exchange_projects_locations_auth_providers_credentials(req: ExchangeProje
     w.field_opt("tokenBinding", req.token_binding)
     w.field_opt("sourceCredential", req.source_credential)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXCHANGE_PROJECTS_LOCATIONS_AUTH_PROVIDERS_CREDENTIALS, to, move call, move about)? {

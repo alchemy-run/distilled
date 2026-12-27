@@ -155,7 +155,7 @@ pub fn add_resource_permissions(req: AddResourcePermissionsRequest) -> AddResour
     w.field("Principals", req.principals)
     w.field_opt("NotificationOptions", req.notification_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {
@@ -219,7 +219,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CreateCommentResponse
     w.field_opt("Visibility", req.visibility)
     w.field_opt("NotifyCollaborators", req.notify_collaborators)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {
@@ -469,7 +469,7 @@ pub fn create_notification_subscription(req: CreateNotificationSubscriptionReque
     w.field("Protocol", req.protocol)
     w.field("SubscriptionType", req.subscription_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NOTIFICATION_SUBSCRIPTION, to, move call, move about)? {
@@ -527,7 +527,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_opt("TimeZoneId", req.time_zone_id)
     w.field_opt("StorageRule", req.storage_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {
@@ -2741,7 +2741,7 @@ pub fn update_document(req: UpdateDocumentRequest) -> ()
     w.field_opt("ParentFolderId", req.parent_folder_id)
     w.field_opt("ResourceState", req.resource_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {
@@ -2809,7 +2809,7 @@ pub fn update_document_version(req: UpdateDocumentVersionRequest) -> ()
     w.begin_object()
     w.field_opt("VersionStatus", req.version_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {
@@ -2874,7 +2874,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> ()
     w.field_opt("ParentFolderId", req.parent_folder_id)
     w.field_opt("ResourceState", req.resource_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {
@@ -2945,7 +2945,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     w.field_opt("Locale", req.locale)
     w.field_opt("GrantPoweruserPrivileges", req.grant_poweruser_privileges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.authentication_token is .Some(v) {

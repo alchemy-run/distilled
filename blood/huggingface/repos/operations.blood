@@ -161,7 +161,7 @@ pub fn duplicate_repository(req: DuplicateRepositoryRequest) -> DuplicateReposit
     w.field_opt("variables", req.variables)
     w.field_opt("volumes", req.volumes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_REPOSITORY, to, move call, move about)? {
@@ -261,7 +261,7 @@ pub fn move_repo(req: MoveRepoRequest) -> ()
     w.field_str("toRepo", req.to_repo)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_REPO, to, move call, move about)? {

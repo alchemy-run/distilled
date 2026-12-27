@@ -160,7 +160,7 @@ pub fn checkout_borrow_license(req: CheckoutBorrowLicenseRequest) -> CheckoutBor
     w.field_opt("CheckoutMetadata", req.checkout_metadata)
     w.field_str("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CHECKOUT_BORROW_LICENSE, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn checkout_license(req: CheckoutLicenseRequest) -> CheckoutLicenseResponse
     w.field_opt("Beneficiary", req.beneficiary)
     w.field_opt("NodeId", req.node_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CHECKOUT_LICENSE, to, move call, move about)? {
@@ -305,7 +305,7 @@ pub fn create_grant(req: CreateGrantRequest) -> CreateGrantResponse
     w.field_opt("GrantType", req.grant_type)
     w.field_opt("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GRANT, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn create_grant_version(req: CreateGrantVersionRequest) -> CreateGrantVersio
     w.field_opt("SourceVersion", req.source_version)
     w.field_opt("Options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GRANT_VERSION, to, move call, move about)? {
@@ -427,7 +427,7 @@ pub fn create_license(req: CreateLicenseRequest) -> CreateLicenseResponse
     w.field_str("ClientToken", req.client_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LICENSE, to, move call, move about)? {
@@ -599,7 +599,7 @@ pub fn create_license_configuration(req: CreateLicenseConfigurationRequest) -> C
     w.field_opt("ProductInformationList", req.product_information_list)
     w.field_opt("LicenseExpiry", req.license_expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LICENSE_CONFIGURATION, to, move call, move about)? {
@@ -650,7 +650,7 @@ pub fn create_license_conversion_task_for_resource(req: CreateLicenseConversionT
     w.field("SourceLicenseContext", req.source_license_context)
     w.field("DestinationLicenseContext", req.destination_license_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LICENSE_CONVERSION_TASK_FOR_RESOURCE, to, move call, move about)? {
@@ -773,7 +773,7 @@ pub fn create_license_version(req: CreateLicenseVersionRequest) -> CreateLicense
     w.field_opt("SourceVersion", req.source_version)
     w.field_opt("ResetUsage", req.reset_usage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LICENSE_VERSION, to, move call, move about)? {
@@ -2683,7 +2683,7 @@ pub fn list_resource_inventory(req: ListResourceInventoryRequest) -> ListResourc
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_INVENTORY, to, move call, move about)? {
@@ -3048,7 +3048,7 @@ pub fn update_license_asset_group(req: UpdateLicenseAssetGroupRequest) -> Update
     w.field_opt("Status", req.status)
     w.field_str("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LICENSE_ASSET_GROUP, to, move call, move about)? {
@@ -3161,7 +3161,7 @@ pub fn update_license_configuration(req: UpdateLicenseConfigurationRequest) -> (
     w.field_opt("DisassociateWhenNotFound", req.disassociate_when_not_found)
     w.field_opt("LicenseExpiry", req.license_expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LICENSE_CONFIGURATION, to, move call, move about)? {

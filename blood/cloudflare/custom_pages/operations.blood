@@ -659,7 +659,7 @@ pub fn update_custom_page_for_account(req: UpdateCustomPageForAccountRequest) ->
     w.field("state", req.state)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_PAGE_FOR_ACCOUNT, to, move call, move about)? {
@@ -697,7 +697,7 @@ pub fn update_custom_page_for_zone(req: UpdateCustomPageForZoneRequest) -> Updat
     w.field("state", req.state)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_PAGE_FOR_ZONE, to, move call, move about)? {

@@ -195,7 +195,7 @@ pub fn create_aigw_custom_guardrail_policy(req: CreateAIGWCustomGuardrailPolicyR
     w.field_opt("Enabled", req.enabled)
     w.field_opt("FilterConfig", req.filter_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -325,7 +325,7 @@ pub fn create_cloud_native_api_gateway_canary_rule(req: CreateCloudNativeAPIGate
     w.field_opt("CanaryRule", req.canary_rule)
     w.field_opt("CanaryRuleList", req.canary_rule_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -504,7 +504,7 @@ pub fn create_cloud_native_api_gateway_llm_model_api(req: CreateCloudNativeAPIGa
     w.field_opt("ModelNameRoute", req.model_name_route)
     w.field_opt("StandardModelName", req.standard_model_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5260,7 +5260,7 @@ pub fn modify_aigw_custom_guardrail_policy(req: ModifyAIGWCustomGuardrailPolicyR
     w.field_opt("FilterConfig", req.filter_config)
     w.field_opt("Scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5382,7 +5382,7 @@ pub fn modify_cloud_native_api_gateway_canary_rule(req: ModifyCloudNativeAPIGate
     w.field_opt("CanaryRule", req.canary_rule)
     w.field_opt("CanaryRuleList", req.canary_rule_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5555,7 +5555,7 @@ pub fn modify_cloud_native_api_gateway_llm_model_api(req: ModifyCloudNativeAPIGa
     w.field_opt("PriorityScheduleConfig", req.priority_schedule_config)
     w.field_opt("StandardModelName", req.standard_model_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -6757,7 +6757,7 @@ pub fn update_upstream_health_check_config(req: UpdateUpstreamHealthCheckConfigR
     w.field_str("Name", req.name)
     w.field("HealthCheckConfig", req.health_check_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

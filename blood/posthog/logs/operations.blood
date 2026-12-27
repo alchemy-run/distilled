@@ -113,7 +113,7 @@ pub fn create_logs_alerts_destination(req: CreateLogsAlertsDestinationRequest) -
     w.field_opt("pagerduty_severity", req.pagerduty_severity)
     w.field_opt("pagerduty_region", req.pagerduty_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_ALERTS_DESTINATION, to, move call, move about)? {
@@ -302,7 +302,7 @@ pub fn create_logs_anomalies_series_band(req: CreateLogsAnomaliesSeriesBandReque
     w.field_opt("dateRange", req.date_range)
     w.field_patch("intervalMinutes", req.interval_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_ANOMALIES_SERIES_BAND, to, move call, move about)? {
@@ -340,7 +340,7 @@ pub fn create_logs_context(req: CreateLogsContextRequest) -> LogsContextResponse
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_CONTEXT, to, move call, move about)? {
@@ -379,7 +379,7 @@ pub fn create_logs_count(req: CreateLogsCountRequest) -> LogsCountResponse
     w.begin_object()
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_COUNT, to, move call, move about)? {
@@ -418,7 +418,7 @@ pub fn create_logs_count_range(req: CreateLogsCountRangeRequest) -> LogsCountRan
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_COUNT_RANGE, to, move call, move about)? {
@@ -523,7 +523,7 @@ pub fn create_logs_group_by(req: CreateLogsGroupByRequest) -> LogsGroupByRespons
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_GROUP_BY, to, move call, move about)? {
@@ -557,7 +557,7 @@ pub fn create_logs_impact(req: CreateLogsImpactRequest) -> LogsImpactResponse
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_IMPACT, to, move call, move about)? {
@@ -597,7 +597,7 @@ pub fn create_logs_metric_rule(req: CreateLogsMetricRuleRequest) -> LogsMetricRu
     w.field_opt("group_by", req.group_by)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_METRIC_RULE, to, move call, move about)? {
@@ -668,7 +668,7 @@ pub fn create_logs_pattern(req: CreateLogsPatternRequest) -> LogsPatternsRespons
     w.begin_object()
     w.field("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_PATTERN, to, move call, move about)? {
@@ -703,7 +703,7 @@ pub fn create_logs_patterns_diff(req: CreateLogsPatternsDiffRequest) -> LogsPatt
     w.field("query", req.query)
     w.field_opt("baselineDateRange", req.baseline_date_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_PATTERNS_DIFF, to, move call, move about)? {
@@ -743,7 +743,7 @@ pub fn create_logs_query(req: CreateLogsQueryRequest) -> LogsQueryResponse
     w.field_opt("query", req.query)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_QUERY, to, move call, move about)? {
@@ -788,7 +788,7 @@ pub fn create_logs_retention_rule(req: CreateLogsRetentionRuleRequest) -> LogsRe
     w.field_patch("priority", req.priority)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_RETENTION_RULE, to, move call, move about)? {
@@ -867,7 +867,7 @@ pub fn create_logs_retention_rules_suggest_name(req: CreateLogsRetentionRulesSug
     w.field("retention_days", req.retention_days)
     w.field("filter_group", req.filter_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_RETENTION_RULES_SUGGEST_NAME, to, move call, move about)? {
@@ -1026,7 +1026,7 @@ pub fn create_logs_service(req: CreateLogsServiceRequest) -> LogsServicesRespons
     w.field_opt("query", req.query)
     w.field_opt("baselineDateRange", req.baseline_date_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_SERVICE, to, move call, move about)? {
@@ -1070,7 +1070,7 @@ pub fn create_logs_sparkline(req: CreateLogsSparklineRequest) -> Vec<LogsSparkli
     w.begin_object()
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGS_SPARKLINE, to, move call, move about)? {
@@ -2194,7 +2194,7 @@ pub fn update_logs_metric_rule(req: UpdateLogsMetricRuleRequest) -> LogsMetricRu
     w.field_opt("group_by", req.group_by)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOGS_METRIC_RULE, to, move call, move about)? {
@@ -2236,7 +2236,7 @@ pub fn update_logs_metric_rules_partial(req: UpdateLogsMetricRulesPartialRequest
     w.field_opt("group_by", req.group_by)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOGS_METRIC_RULES_PARTIAL, to, move call, move about)? {
@@ -2278,7 +2278,7 @@ pub fn update_logs_retention_rule(req: UpdateLogsRetentionRuleRequest) -> LogsRe
     w.field_patch("priority", req.priority)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOGS_RETENTION_RULE, to, move call, move about)? {
@@ -2320,7 +2320,7 @@ pub fn update_logs_retention_rules_partial(req: UpdateLogsRetentionRulesPartialR
     w.field_patch("priority", req.priority)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOGS_RETENTION_RULES_PARTIAL, to, move call, move about)? {

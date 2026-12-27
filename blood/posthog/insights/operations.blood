@@ -191,7 +191,7 @@ pub fn create_insights_sharing_password(req: CreateInsightsSharingPasswordReques
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSIGHTS_SHARING_PASSWORD, to, move call, move about)? {
@@ -802,7 +802,7 @@ pub fn insights_bulk_update_tags_create(req: InsightsBulkUpdateTagsCreateRequest
     w.field_opt("action", req.action)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSIGHTS_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {
@@ -1051,7 +1051,7 @@ pub fn insights_sharing_refresh_create(req: InsightsSharingRefreshCreateRequest)
     w.field_opt("password_required", req.password_required)
     w.field_patch("link_expires_at", req.link_expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSIGHTS_SHARING_REFRESH_CREATE, to, move call, move about)? {

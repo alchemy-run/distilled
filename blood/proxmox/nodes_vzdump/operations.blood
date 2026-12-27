@@ -143,7 +143,7 @@ pub fn post_nodes_by_node_vzdump(req: PostNodesByNodeVzdumpRequest) -> str
     w.field_opt("vmid", req.vmid)
     w.field_opt("zstd", req.zstd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_VZDUMP, to, move call, move about)? {

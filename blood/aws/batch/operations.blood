@@ -177,7 +177,7 @@ pub fn create_compute_environment(req: CreateComputeEnvironmentRequest) -> Creat
     w.field_opt("context", req.context)
     w.field_opt("ecsSettings", req.ecs_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_COMPUTE_ENVIRONMENT, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_job_queue(req: CreateJobQueueRequest) -> CreateJobQueueResponse
     w.field_opt("tags", req.tags)
     w.field_opt("jobStateTimeLimitActions", req.job_state_time_limit_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_JOB_QUEUE, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn create_quota_share(req: CreateQuotaShareRequest) -> CreateQuotaShareRespo
     w.field_opt("state", req.state)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_QUOTA_SHARE, to, move call, move about)? {
@@ -407,7 +407,7 @@ pub fn create_service_environment(req: CreateServiceEnvironmentRequest) -> Creat
     w.field("capacityLimits", req.capacity_limits)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SERVICE_ENVIRONMENT, to, move call, move about)? {
@@ -1916,7 +1916,7 @@ pub fn submit_service_job(req: SubmitServiceJobRequest) -> SubmitServiceJobRespo
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SUBMIT_SERVICE_JOB, to, move call, move about)? {
@@ -2237,7 +2237,7 @@ pub fn update_compute_environment(req: UpdateComputeEnvironmentRequest) -> Updat
     w.field_opt("ecsSettings", req.ecs_settings)
     w.field_opt("eksConfiguration", req.eks_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_COMPUTE_ENVIRONMENT, to, move call, move about)? {
@@ -2329,7 +2329,7 @@ pub fn update_job_queue(req: UpdateJobQueueRequest) -> UpdateJobQueueResponse
     w.field_opt("serviceEnvironmentOrder", req.service_environment_order)
     w.field_opt("jobStateTimeLimitActions", req.job_state_time_limit_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_JOB_QUEUE, to, move call, move about)? {
@@ -2374,7 +2374,7 @@ pub fn update_quota_share(req: UpdateQuotaShareRequest) -> UpdateQuotaShareRespo
     w.field_opt("preemptionConfiguration", req.preemption_configuration)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUOTA_SHARE, to, move call, move about)? {
@@ -2458,7 +2458,7 @@ pub fn update_service_environment(req: UpdateServiceEnvironmentRequest) -> Updat
     w.field_opt("state", req.state)
     w.field_opt("capacityLimits", req.capacity_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SERVICE_ENVIRONMENT, to, move call, move about)? {

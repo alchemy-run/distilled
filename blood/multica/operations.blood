@@ -1002,7 +1002,7 @@ pub fn change_workspace_plan(req: ChangeWorkspacePlanRequest) -> Option<ChangeWo
     w.field_str("currency", req.currency)
     w.field_str("idempotency_key", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -1046,7 +1046,7 @@ pub fn check_qoder_connection(req: CheckQoderConnectionRequest) -> ()
     w.field("max_concurrency", req.max_concurrency)
     w.field("run_timeout_minutes", req.run_timeout_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -1229,7 +1229,7 @@ pub fn connect_vcs(req: ConnectVCSRequest) -> ConnectVCSResponse
     w.field_str("instance_url", req.instance_url)
     w.field("access_token", req.access_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -1359,7 +1359,7 @@ pub fn create_autopilot(req: CreateAutopilotRequest) -> Autopilot
     w.field_patch("issue_title_template", req.issue_title_template)
     w.field_opt("subscribers", req.subscribers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -1771,7 +1771,7 @@ pub fn create_feedback(req: CreateFeedbackRequest) -> CreateFeedbackResponse
     w.field_opt("kind", req.kind)
     w.field_opt("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -1893,7 +1893,7 @@ pub fn create_issue_status(req: CreateIssueStatusRequest) -> IssueStatusEntry
     w.field_str("color", req.color)
     w.field_opt("icon", req.icon)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -1989,7 +1989,7 @@ pub fn create_issue_wakeup(req: CreateIssueWakeupRequest) -> ()
     w.field_opt("condition", req.condition)
     w.field_opt("max_fires", req.max_fires)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2028,7 +2028,7 @@ pub fn create_issue_workflow(req: CreateIssueWorkflowRequest) -> IssueWorkflow
     w.field_opt("status_mapping", req.status_mapping)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2066,7 +2066,7 @@ pub fn create_label(req: CreateLabelRequest) -> Label
     w.field_opt("description", req.description)
     w.field_str("color", req.color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2106,7 +2106,7 @@ pub fn create_member(req: CreateMemberRequest) -> Invitation
     w.field_opt("role", req.role)
     w.field_opt("project_ids", req.project_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2148,7 +2148,7 @@ pub fn create_mika_agent(req: CreateMikaAgentRequest) -> MikaBootstrapResponse
     w.field_opt("model", req.model)
     w.field_opt("session_title", req.session_title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2184,7 +2184,7 @@ pub fn create_personal_access_token(req: CreatePersonalAccessTokenRequest) -> Cr
     w.field_str("name", req.name)
     w.field_opt("expires_in_days", req.expires_in_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2220,7 +2220,7 @@ pub fn create_pin(req: CreatePinRequest) -> PinnedItem
     w.field("item_type", req.item_type)
     w.field_str("item_id", req.item_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2382,7 +2382,7 @@ pub fn create_property(req: CreatePropertyRequest) -> IssueProperty
     w.field_opt("icon", req.icon)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2422,7 +2422,7 @@ pub fn create_quick_action(req: CreateQuickActionRequest) -> QuickAction
     w.field_str("prompt", req.prompt)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2468,7 +2468,7 @@ pub fn create_runtime_profile(req: CreateRuntimeProfileRequest) -> RuntimeProfil
     w.field_opt("visibility", req.visibility)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2508,7 +2508,7 @@ pub fn create_share_link(req: CreateShareLinkRequest) -> ShareLink
     w.field_opt("expires_in", req.expires_in)
     w.field_opt("max_uses", req.max_uses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2662,7 +2662,7 @@ pub fn create_workspace_autopilot_addon_checkout(req: CreateWorkspaceAutopilotAd
     w.field_str("currency", req.currency)
     w.field_str("idempotency_key", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -2741,7 +2741,7 @@ pub fn create_workspace_subscription_checkout(req: CreateWorkspaceSubscriptionCh
     w.field_str("idempotency_key", req.idempotency_key)
     w.field_opt("additional_seats", req.additional_seats)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -4183,7 +4183,7 @@ pub fn edit_issue_wakeup_instruction(req: EditIssueWakeupInstructionRequest) -> 
     w.field_str("expected_instruction", req.expected_instruction)
     w.field("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -4225,7 +4225,7 @@ pub fn enable_issue_wakeup(req: EnableIssueWakeupRequest) -> ()
     w.field_opt("at", req.at)
     w.field_opt("rearm", req.rearm)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -6399,7 +6399,7 @@ pub fn get_search_index_changes(req: GetSearchIndexChangesRequest) -> SearchInde
     w.field_str("cursor", req.cursor)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -7214,7 +7214,7 @@ pub fn initiate_import_local_skill(req: InitiateImportLocalSkillRequest) -> Runt
     w.field_opt("target_skill_id", req.target_skill_id)
     w.field_opt("supports_conflict", req.supports_conflict)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -7437,7 +7437,7 @@ pub fn invoke_plugin_hook(req: InvokePluginHookRequest) -> PluginHookResult
     w.field_opt("issue_id", req.issue_id)
     w.field_opt("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -11393,7 +11393,7 @@ pub fn mark_onboarding_complete(req: MarkOnboardingCompleteRequest) -> User
     w.field_opt("completion_path", req.completion_path)
     w.field_opt("workspace_id", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -11578,7 +11578,7 @@ pub fn move_issue(req: MoveIssueRequest) -> Issue
     w.field("before_id", req.before_id)
     w.field("after_id", req.after_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -11720,7 +11720,7 @@ pub fn poll_weixin_login(req: PollWeixinLoginRequest) -> WeixinLogin
     w.begin_object()
     w.field_opt("verify_code", req.verify_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -11912,7 +11912,7 @@ pub fn preview_workspace_plan_change(req: PreviewWorkspacePlanChangeRequest) -> 
     w.begin_object()
     w.field("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -11947,7 +11947,7 @@ pub fn preview_workspace_seat_purchase(req: PreviewWorkspaceSeatPurchaseRequest)
     w.begin_object()
     w.field("additional_seats", req.additional_seats)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -12062,7 +12062,7 @@ pub fn purchase_workspace_seats(req: PurchaseWorkspaceSeatsRequest) -> Option<Pu
     w.field_str("currency", req.currency)
     w.field_str("idempotency_key", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -12174,7 +12174,7 @@ pub fn quick_create_issue(req: QuickCreateIssueRequest) -> QuickCreateIssueRespo
     w.field_patch("parent_issue_id", req.parent_issue_id)
     w.field_opt("attachment_ids", req.attachment_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -13245,7 +13245,7 @@ pub fn reorder_doc_tree(req: ReorderDocTreeRequest) -> ()
     w.field("parent_id", req.parent_id)
     w.field("ordered_ids", req.ordered_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -13285,7 +13285,7 @@ pub fn reorder_issue_statuses(req: ReorderIssueStatusesRequest) -> ListIssueStat
     w.field("ids", req.ids)
     w.field_opt("include_system", req.include_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -13320,7 +13320,7 @@ pub fn reorder_pins(req: ReorderPinsRequest) -> ()
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -13470,7 +13470,7 @@ pub fn reschedule_chat_wakeup(req: RescheduleChatWakeupRequest) -> ()
     w.field_opt("interval_seconds", req.interval_seconds)
     w.field_opt("expires_at", req.expires_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -13751,7 +13751,7 @@ pub fn resume_qoder_connection(req: ResumeQoderConnectionRequest) -> std.json.Va
     w.field("max_concurrency", req.max_concurrency)
     w.field("run_timeout_minutes", req.run_timeout_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -14238,7 +14238,7 @@ pub fn save_agent_builder_draft(req: SaveAgentBuilderDraftRequest) -> ()
     w.begin_object()
     w.field("draft", req.draft)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -14282,7 +14282,7 @@ pub fn save_qoder_connection(req: SaveQoderConnectionRequest) -> std.json.Value
     w.field("max_concurrency", req.max_concurrency)
     w.field("run_timeout_minutes", req.run_timeout_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -14594,7 +14594,7 @@ pub fn set_agent_runtime_skill_enabled(req: SetAgentRuntimeSkillEnabledRequest) 
     w.field_opt("plugin", req.plugin)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -15065,7 +15065,7 @@ pub fn set_workflow_handoff(req: SetWorkflowHandoffRequest) -> IssueWorkflow
     w.field_opt("next_status_key", req.next_status_key)
     w.field_opt("back_status_key", req.back_status_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -15220,7 +15220,7 @@ pub fn start_mika_onboarding(req: StartMikaOnboardingRequest) -> StartMikaOnboar
     w.begin_object()
     w.field("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -15534,7 +15534,7 @@ pub fn trigger_preview_issue(req: TriggerPreviewIssueRequest) -> IssueTriggerPre
     w.field_patch("assignee_id", req.assignee_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -15997,7 +15997,7 @@ pub fn update_agent_apps(req: UpdateAgentAppsRequest) -> UpdateAgentAppsResponse
     w.begin_object()
     w.field("apps", req.apps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16080,7 +16080,7 @@ pub fn update_app_rules(req: UpdateAppRulesRequest) -> UpdateAppRulesResponse
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16116,7 +16116,7 @@ pub fn update_app_settings(req: UpdateAppSettingsRequest) -> UpdateAppSettingsRe
     w.field("catalog_mode", req.catalog_mode)
     w.field_opt("allowed_toolkits", req.allowed_toolkits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16161,7 +16161,7 @@ pub fn update_autopilot(req: UpdateAutopilotRequest) -> Autopilot
     w.field_patch("issue_title_template", req.issue_title_template)
     w.field_opt("subscribers", req.subscribers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16279,7 +16279,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> Comment
     w.field_opt("content_base", req.content_base)
     w.field_opt("expected_revision", req.expected_revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16321,7 +16321,7 @@ pub fn update_doc(req: UpdateDocRequest) -> Doc
     w.field("base_revision", req.base_revision)
     w.field_opt("action_ref", req.action_ref)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16418,7 +16418,7 @@ pub fn update_issue(req: UpdateIssueRequest) -> Issue
     w.field_opt("enter_workflow_step", req.enter_workflow_step)
     w.field_opt("duplicate_of_issue_id", req.duplicate_of_issue_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16459,7 +16459,7 @@ pub fn update_issue_status(req: UpdateIssueStatusRequest) -> IssueStatusEntry
     w.field_opt("icon", req.icon)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16586,7 +16586,7 @@ pub fn update_issue_workflow(req: UpdateIssueWorkflowRequest) -> IssueWorkflow
     w.field_opt("status_mapping", req.status_mapping)
     w.field("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16704,7 +16704,7 @@ pub fn update_member(req: UpdateMemberRequest) -> MemberWithUser
     w.field("role", req.role)
     w.field_opt("project_ids", req.project_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16786,7 +16786,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     w.field_patch("start_date", req.start_date)
     w.field_patch("due_date", req.due_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16911,7 +16911,7 @@ pub fn update_quick_action(req: UpdateQuickActionRequest) -> QuickAction
     w.field_opt("visibility", req.visibility)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16952,7 +16952,7 @@ pub fn update_runtime(req: UpdateRuntimeRequest) -> RuntimeDevice
     w.field_opt("apply_to_machine", req.apply_to_machine)
     w.field_patch("max_concurrent_tasks", req.max_concurrent_tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -16997,7 +16997,7 @@ pub fn update_runtime_profile(req: UpdateRuntimeProfileRequest) -> RuntimeProfil
     w.field_opt("visibility", req.visibility)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {
@@ -17080,7 +17080,7 @@ pub fn update_squad(req: UpdateSquadRequest) -> Squad
     w.field_opt("avatar_url", req.avatar_url)
     w.field_opt("handoff_mode", req.handoff_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_workspace_id is .Some(v) {

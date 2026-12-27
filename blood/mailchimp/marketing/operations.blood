@@ -42,7 +42,7 @@ pub fn add_cart_line_item(req: AddCartLineItemRequest) -> AddCartLineItemRespons
     w.field("quantity", req.quantity)
     w.field("price", req.price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_CART_LINE_ITEM, to, move call, move about)? {
@@ -173,7 +173,7 @@ pub fn add_list_merge_field(req: AddListMergeFieldRequest) -> AddListMergeFieldR
     w.field_opt("options", req.options)
     w.field_opt("help_text", req.help_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_LIST_MERGE_FIELD, to, move call, move about)? {
@@ -301,7 +301,7 @@ pub fn add_product_variant(req: AddProductVariantRequest) -> AddProductVariantRe
     w.field_opt("backorders", req.backorders)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADD_PRODUCT_VARIANT, to, move call, move about)? {
@@ -346,7 +346,7 @@ pub fn add_product_variants(req: AddProductVariantsRequest) -> AddProductVariant
     w.field_opt("backorders", req.backorders)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PRODUCT_VARIANTS, to, move call, move about)? {
@@ -434,7 +434,7 @@ pub fn add_promo_rules(req: AddPromoRulesRequest) -> AddPromoRulesResponse
     w.field_opt("created_at_foreign", req.created_at_foreign)
     w.field_opt("updated_at_foreign", req.updated_at_foreign)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PROMO_RULES, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn add_store(req: AddStoreRequest) -> AddStoreResponse
     w.field_opt("phone", req.phone)
     w.field_opt("address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_STORE, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn add_store_cart(req: AddStoreCartRequest) -> AddStoreCartResponse
     w.field_opt("tax_total", req.tax_total)
     w.field("lines", req.lines)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_STORE_CART, to, move call, move about)? {
@@ -931,7 +931,7 @@ pub fn create_account_export(req: CreateAccountExportRequest) -> CreateAccountEx
     w.field("include_stages", req.include_stages)
     w.field_opt("since_timestamp", req.since_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNT_EXPORT, to, move call, move about)? {
@@ -1275,7 +1275,7 @@ pub fn create_landing_page(req: CreateLandingPageRequest) -> CreateLandingPageRe
     w.field_opt("template_id", req.template_id)
     w.field_opt("tracking", req.tracking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LANDING_PAGE, to, move call, move about)? {
@@ -1350,7 +1350,7 @@ pub fn create_list_interest_category(req: CreateListInterestCategoryRequest) -> 
     w.field_opt("display_order", req.display_order)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIST_INTEREST_CATEGORY, to, move call, move about)? {
@@ -1547,7 +1547,7 @@ pub fn create_resend(req: CreateResendRequest) -> CreateResendResponse
     w.begin_object()
     w.field_opt("shortcut_type", req.shortcut_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESEND, to, move call, move about)? {
@@ -1690,7 +1690,7 @@ pub fn create_survey(req: CreateSurveyRequest) -> ()
     w.field_opt("title", req.title)
     w.field_opt("sections", req.sections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SURVEY, to, move call, move about)? {
@@ -11557,7 +11557,7 @@ pub fn send_test_email(req: SendTestEmailRequest) -> ()
     w.field("test_emails", req.test_emails)
     w.field("send_type", req.send_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_TEST_EMAIL, to, move call, move about)? {
@@ -11597,7 +11597,7 @@ pub fn set_campaign_content(req: SetCampaignContentRequest) -> SetCampaignConten
     w.field_opt("archive", req.archive)
     w.field_opt("variate_contents", req.variate_contents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_CAMPAIGN_CONTENT, to, move call, move about)? {
@@ -11846,7 +11846,7 @@ pub fn start_batch(req: StartBatchRequest) -> StartBatchResponse
     w.begin_object()
     w.field("operations", req.operations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_BATCH, to, move call, move about)? {
@@ -12226,7 +12226,7 @@ pub fn update_cart_line_item(req: UpdateCartLineItemRequest) -> UpdateCartLineIt
     w.field_opt("quantity", req.quantity)
     w.field_opt("price", req.price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CART_LINE_ITEM, to, move call, move about)? {
@@ -12371,7 +12371,7 @@ pub fn update_interest_category(req: UpdateInterestCategoryRequest) -> UpdateInt
     w.field_opt("display_order", req.display_order)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEREST_CATEGORY, to, move call, move about)? {
@@ -12581,7 +12581,7 @@ pub fn update_list_member_tags(req: UpdateListMemberTagsRequest) -> ()
     w.field("tags", req.tags)
     w.field_opt("is_syncing", req.is_syncing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LIST_MEMBER_TAGS, to, move call, move about)? {
@@ -12661,7 +12661,7 @@ pub fn update_list_signup_form(req: UpdateListSignupFormRequest) -> UpdateListSi
     w.field_opt("contents", req.contents)
     w.field_opt("styles", req.styles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LIST_SIGNUP_FORM, to, move call, move about)? {
@@ -12758,7 +12758,7 @@ pub fn update_order(req: UpdateOrderRequest) -> UpdateOrderResponse
     w.field_opt("tracking_carrier", req.tracking_carrier)
     w.field_opt("tracking_url", req.tracking_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORDER, to, move call, move about)? {
@@ -12800,7 +12800,7 @@ pub fn update_order_line_item(req: UpdateOrderLineItemRequest) -> UpdateOrderLin
     w.field_opt("price", req.price)
     w.field_opt("discount", req.discount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORDER_LINE_ITEM, to, move call, move about)? {
@@ -12924,7 +12924,7 @@ pub fn update_product_variant(req: UpdateProductVariantRequest) -> UpdateProduct
     w.field_opt("backorders", req.backorders)
     w.field_opt("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRODUCT_VARIANT, to, move call, move about)? {
@@ -13012,7 +13012,7 @@ pub fn update_promo_rule(req: UpdatePromoRuleRequest) -> UpdatePromoRuleResponse
     w.field_opt("created_at_foreign", req.created_at_foreign)
     w.field_opt("updated_at_foreign", req.updated_at_foreign)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROMO_RULE, to, move call, move about)? {
@@ -13131,7 +13131,7 @@ pub fn update_store(req: UpdateStoreRequest) -> UpdateStoreResponse
     w.field_opt("phone", req.phone)
     w.field_opt("address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORE, to, move call, move about)? {
@@ -13173,7 +13173,7 @@ pub fn update_store_cart(req: UpdateStoreCartRequest) -> UpdateStoreCartResponse
     w.field_opt("tax_total", req.tax_total)
     w.field_opt("lines", req.lines)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORE_CART, to, move call, move about)? {
@@ -13297,7 +13297,7 @@ pub fn update_survey(req: UpdateSurveyRequest) -> ()
     w.field_opt("is_piped_to_inbox", req.is_piped_to_inbox)
     w.field_opt("sections", req.sections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SURVEY, to, move call, move about)? {
@@ -13405,7 +13405,7 @@ pub fn update_workflow_email(req: UpdateWorkflowEmailRequest) -> UpdateWorkflowE
     w.field_opt("settings", req.settings)
     w.field_opt("delay", req.delay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW_EMAIL, to, move call, move about)? {

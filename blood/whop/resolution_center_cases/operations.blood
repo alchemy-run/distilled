@@ -136,7 +136,7 @@ pub fn create_resolution_center_case(req: CreateResolutionCenterCaseRequest) -> 
     w.field("reason", req.reason)
     w.field_str("receipt_id", req.receipt_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

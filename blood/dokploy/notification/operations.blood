@@ -139,7 +139,7 @@ pub fn create_notification_email(req: CreateNotificationEmailRequest) -> std.jso
     w.field_str("fromAddress", req.from_address)
     w.field("toAddresses", req.to_addresses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_EMAIL, to, move call, move about)? {
@@ -187,7 +187,7 @@ pub fn create_notification_gotify(req: CreateNotificationGotifyRequest) -> std.j
     w.field("priority", req.priority)
     w.field("decoration", req.decoration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_GOTIFY, to, move call, move about)? {
@@ -327,7 +327,7 @@ pub fn create_notification_ntfy(req: CreateNotificationNtfyRequest) -> std.json.
     w.field("accessToken", req.access_token)
     w.field("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_NTFY, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn create_notification_pushover(req: CreateNotificationPushoverRequest) -> s
     w.field_patch("retry", req.retry)
     w.field_patch("expire", req.expire)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_PUSHOVER, to, move call, move about)? {
@@ -812,7 +812,7 @@ pub fn test_notification_email_connection(req: TestNotificationEmailConnectionRe
     w.field("toAddresses", req.to_addresses)
     w.field_str("fromAddress", req.from_address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_NOTIFICATION_EMAIL_CONNECTION, to, move call, move about)? {
@@ -851,7 +851,7 @@ pub fn test_notification_gotify_connection(req: TestNotificationGotifyConnection
     w.field("priority", req.priority)
     w.field_opt("decoration", req.decoration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_NOTIFICATION_GOTIFY_CONNECTION, to, move call, move about)? {
@@ -964,7 +964,7 @@ pub fn test_notification_ntfy_connection(req: TestNotificationNtfyConnectionRequ
     w.field("accessToken", req.access_token)
     w.field("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_NOTIFICATION_NTFY_CONNECTION, to, move call, move about)? {
@@ -1004,7 +1004,7 @@ pub fn test_notification_pushover_connection(req: TestNotificationPushoverConnec
     w.field_patch("retry", req.retry)
     w.field_patch("expire", req.expire)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_NOTIFICATION_PUSHOVER_CONNECTION, to, move call, move about)? {
@@ -1304,7 +1304,7 @@ pub fn update_notification_email(req: UpdateNotificationEmailRequest) -> std.jso
     w.field_str("emailId", req.email_id)
     w.field_opt("organizationId", req.organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_EMAIL, to, move call, move about)? {
@@ -1355,7 +1355,7 @@ pub fn update_notification_gotify(req: UpdateNotificationGotifyRequest) -> std.j
     w.field_str("gotifyId", req.gotify_id)
     w.field_opt("organizationId", req.organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_GOTIFY, to, move call, move about)? {
@@ -1504,7 +1504,7 @@ pub fn update_notification_ntfy(req: UpdateNotificationNtfyRequest) -> std.json.
     w.field_str("ntfyId", req.ntfy_id)
     w.field_opt("organizationId", req.organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_NTFY, to, move call, move about)? {
@@ -1556,7 +1556,7 @@ pub fn update_notification_pushover(req: UpdateNotificationPushoverRequest) -> s
     w.field_opt("dockerCleanup", req.docker_cleanup)
     w.field_opt("serverThreshold", req.server_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_PUSHOVER, to, move call, move about)? {

@@ -230,7 +230,7 @@ pub fn create_projects_locations_auto_protection_policies_bindings(req: CreatePr
     w.field_opt("etag", req.etag)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_AUTO_PROTECTION_POLICIES_BINDINGS, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn create_projects_locations_backup_plans(req: CreateProjectsLocationsBackup
     w.field_opt("description", req.description)
     w.field_opt("computeInstanceBackupPlanProperties", req.compute_instance_backup_plan_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_PLANS, to, move call, move about)? {
@@ -450,7 +450,7 @@ pub fn create_projects_locations_backup_vaults(req: CreateProjectsLocationsBacku
     w.field_opt("serviceAccount", req.service_account)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_VAULTS, to, move call, move about)? {
@@ -522,7 +522,7 @@ pub fn create_projects_locations_management_servers(req: CreateProjectsLocations
     w.field_opt("type", req.r#type)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_MANAGEMENT_SERVERS, to, move call, move about)? {
@@ -658,7 +658,7 @@ pub fn create_projects_locations_restore_verification_plans(req: CreateProjectsL
     w.field_opt("description", req.description)
     w.field_opt("timeZone", req.time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_RESTORE_VERIFICATION_PLANS, to, move call, move about)? {
@@ -1265,7 +1265,7 @@ pub fn end_projects_locations_trial(req: EndProjectsLocationsTrialRequest) -> Tr
     w.begin_object()
     w.field_opt("endReason", req.end_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(END_PROJECTS_LOCATIONS_TRIAL, to, move call, move about)? {
@@ -2668,7 +2668,7 @@ pub fn initialize_projects_locations_service_config(req: InitializeProjectsLocat
     w.field_opt("backupPlanLocation", req.backup_plan_location)
     w.field_opt("cloudSqlInstanceInitializationConfig", req.cloud_sql_instance_initialization_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INITIALIZE_PROJECTS_LOCATIONS_SERVICE_CONFIG, to, move call, move about)? {
@@ -4323,7 +4323,7 @@ pub fn patch_projects_locations_backup_plans(req: PatchProjectsLocationsBackupPl
     w.field_opt("description", req.description)
     w.field_opt("computeInstanceBackupPlanProperties", req.compute_instance_backup_plan_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_PLANS, to, move call, move about)? {
@@ -4404,7 +4404,7 @@ pub fn patch_projects_locations_backup_vaults(req: PatchProjectsLocationsBackupV
     w.field_opt("accessRestriction", req.access_restriction)
     w.field_opt("serviceAccount", req.service_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_VAULTS, to, move call, move about)? {
@@ -4556,7 +4556,7 @@ pub fn patch_projects_locations_backup_vaults_data_sources_backups(req: PatchPro
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("serviceLocks", req.service_locks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_VAULTS_DATA_SOURCES_BACKUPS, to, move call, move about)? {
@@ -4735,7 +4735,7 @@ pub fn restore_projects_locations_backup_vaults_data_sources_backups(req: Restor
     w.field_opt("computeInstanceRestoreProperties", req.compute_instance_restore_properties)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_PROJECTS_LOCATIONS_BACKUP_VAULTS_DATA_SOURCES_BACKUPS, to, move call, move about)? {
@@ -4839,7 +4839,7 @@ pub fn set_iam_policy_projects_locations_management_servers(req: SetIamPolicyPro
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_MANAGEMENT_SERVERS, to, move call, move about)? {
@@ -4891,7 +4891,7 @@ pub fn set_internal_status_projects_locations_backup_vaults_data_sources(req: Se
     w.field_opt("backupConfigState", req.backup_config_state)
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_INTERNAL_STATUS_PROJECTS_LOCATIONS_BACKUP_VAULTS_DATA_SOURCES, to, move call, move about)? {

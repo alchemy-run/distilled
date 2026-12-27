@@ -46,7 +46,7 @@ pub fn create_bulk_report2(req: CreateBulkReportRequest) -> CreateBulkReport
     w.begin_object()
     w.field("batch", req.batch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BULK_REPORT2, to, move call, move about)? {
@@ -193,7 +193,7 @@ pub fn create_company_bank_account(req: CreateCompanyBankAccountRequest) -> Comp
     w.field("account_type", req.account_type)
     w.field_str("routing_number", req.routing_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_BANK_ACCOUNT, to, move call, move about)? {
@@ -247,7 +247,7 @@ pub fn create_company_company_benefit(req: CreateCompanyCompanyBenefitRequest) -
     w.field_opt("responsible_for_employee_w2", req.responsible_for_employee_w2)
     w.field_opt("responsible_for_employer_taxes", req.responsible_for_employer_taxes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_COMPANY_BENEFIT, to, move call, move about)? {
@@ -305,7 +305,7 @@ pub fn create_company_contractor(req: CreateCompanyContractorRequest) -> Contrac
     w.field_opt("work_email", req.work_email)
     w.field_patch("work_state", req.work_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_CONTRACTOR, to, move call, move about)? {
@@ -357,7 +357,7 @@ pub fn create_company_contractor_payment(req: CreateCompanyContractorPaymentRequ
     w.field_opt("reimbursement", req.reimbursement)
     w.field_opt("wage", req.wage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_CONTRACTOR_PAYMENT, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn create_company_contractor_payment_group(req: CreateCompanyContractorPayme
     w.field_str("creation_token", req.creation_token)
     w.field_opt("submission_blockers", req.submission_blockers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_CONTRACTOR_PAYMENT_GROUP, to, move call, move about)? {
@@ -451,7 +451,7 @@ pub fn create_company_contractor_payment_groups_preview(req: CreateCompanyContra
     w.field_opt("check_date", req.check_date)
     w.field("contractor_payments", req.contractor_payments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_CONTRACTOR_PAYMENT_GROUPS_PREVIEW, to, move call, move about)? {
@@ -654,7 +654,7 @@ pub fn create_company_payroll(req: CreateCompanyPayrollRequest) -> PayrollUnproc
     w.field_str("start_date", req.start_date)
     w.field_opt("withholding_pay_period", req.withholding_pay_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_PAYROLL, to, move call, move about)? {
@@ -714,7 +714,7 @@ pub fn create_company_pay_schedule(req: CreateCompanyPayScheduleRequest) -> PayS
     w.field_patch("day_2", req.day_2)
     w.field("frequency", req.frequency)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_PAY_SCHEDULE, to, move call, move about)? {
@@ -767,7 +767,7 @@ pub fn create_company_pay_schedules_assign(req: CreateCompanyPaySchedulesAssignR
     w.field_opt("salaried_pay_schedule_uuid", req.salaried_pay_schedule_uuid)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_PAY_SCHEDULES_ASSIGN, to, move call, move about)? {
@@ -818,7 +818,7 @@ pub fn create_company_pay_schedules_assignment_preview(req: CreateCompanyPaySche
     w.field_opt("salaried_pay_schedule_uuid", req.salaried_pay_schedule_uuid)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_PAY_SCHEDULES_ASSIGNMENT_PREVIEW, to, move call, move about)? {
@@ -866,7 +866,7 @@ pub fn create_company_people_batch(req: CreateCompanyPeopleBatchRequest) -> Peop
     w.field("batch_action", req.batch_action)
     w.field_str("idempotency_key", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_PEOPLE_BATCH, to, move call, move about)? {
@@ -929,7 +929,7 @@ pub fn create_company_report(req: CreateCompanyReportRequest) -> CreateReport
     w.field_opt("with_totals", req.with_totals)
     w.field_opt("work_address_uuids", req.work_address_uuids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_REPORT, to, move call, move about)? {
@@ -1145,7 +1145,7 @@ pub fn create_company_suspension(req: CreateCompanySuspensionRequest) -> Company
     w.field("reason", req.reason)
     w.field("reconcile_tax_method", req.reconcile_tax_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_SUSPENSION, to, move call, move about)? {
@@ -1247,7 +1247,7 @@ pub fn create_company_time_off_policy(req: CreateCompanyTimeOffPolicyRequest) ->
     w.field_patch("policy_reset_date", req.policy_reset_date)
     w.field("policy_type", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_TIME_OFF_POLICY, to, move call, move about)? {
@@ -1393,7 +1393,7 @@ pub fn create_company_time_tracking_time_sheet(req: CreateCompanyTimeTrackingTim
     w.field_str("shift_started_at", req.shift_started_at)
     w.field_str("time_zone", req.time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPANY_TIME_TRACKING_TIME_SHEET, to, move call, move about)? {
@@ -1441,7 +1441,7 @@ pub fn create_contractor_bank_account(req: CreateContractorBankAccountRequest) -
     w.field_str("name", req.name)
     w.field_str("routing_number", req.routing_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTRACTOR_BANK_ACCOUNT, to, move call, move about)? {
@@ -1530,7 +1530,7 @@ pub fn create_contractor_payment_group_generated_documents_printable_contractor_
     w.field("printing_format", req.printing_format)
     w.field_opt("starting_check_number", req.starting_check_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTRACTOR_PAYMENT_GROUP_GENERATED_DOCUMENTS_PRINTABLE_CONTRACTOR_PAYMENT_CHECK, to, move call, move about)? {
@@ -1668,7 +1668,7 @@ pub fn create_employee_bank_account(req: CreateEmployeeBankAccountRequest) -> Em
     w.field_str("name", req.name)
     w.field_str("routing_number", req.routing_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMPLOYEE_BANK_ACCOUNT, to, move call, move about)? {
@@ -1790,7 +1790,7 @@ pub fn create_employee_garnishment(req: CreateEmployeeGarnishmentRequest) -> Gar
     w.field_patch("times", req.times)
     w.field_patch("total_amount", req.total_amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMPLOYEE_GARNISHMENT, to, move call, move about)? {
@@ -1973,7 +1973,7 @@ pub fn create_employee_recurring_reimbursement(req: CreateEmployeeRecurringReimb
     w.field("amount", req.amount)
     w.field_str("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMPLOYEE_RECURRING_REIMBURSEMENT, to, move call, move about)? {
@@ -2021,7 +2021,7 @@ pub fn create_employee_rehire(req: CreateEmployeeRehireRequest) -> Rehire
     w.field_opt("two_percent_shareholder", req.two_percent_shareholder)
     w.field_str("work_location_uuid", req.work_location_uuid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMPLOYEE_REHIRE, to, move call, move about)? {
@@ -2072,7 +2072,7 @@ pub fn create_employee_salary_estimate(req: CreateEmployeeSalaryEstimateRequest)
     w.field("occupations", req.occupations)
     w.field_str("zip_code", req.zip_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMPLOYEE_SALARY_ESTIMATE, to, move call, move about)? {
@@ -2265,7 +2265,7 @@ pub fn create_employee_ytd_benefit_amounts_from_different_company(req: CreateEmp
     w.field_str("ytd_company_contribution_amount", req.ytd_company_contribution_amount)
     w.field_str("ytd_employee_deduction_amount", req.ytd_employee_deduction_amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMPLOYEE_YTD_BENEFIT_AMOUNTS_FROM_DIFFERENT_COMPANY, to, move call, move about)? {
@@ -2360,7 +2360,7 @@ pub fn create_payroll_batch(req: CreatePayrollBatchRequest) -> PayrollBatch
     w.field("batch_action", req.batch_action)
     w.field_str("idempotency_key", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAYROLL_BATCH, to, move call, move about)? {
@@ -2407,7 +2407,7 @@ pub fn create_payroll_digest(req: CreatePayrollDigestRequest) -> PayrollDigest
     w.field("batch_action", req.batch_action)
     w.field_str("idempotency_key", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAYROLL_DIGEST, to, move call, move about)? {
@@ -2455,7 +2455,7 @@ pub fn create_payroll_generated_documents_printable_payroll_check(req: CreatePay
     w.field("printing_format", req.printing_format)
     w.field_opt("starting_check_number", req.starting_check_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAYROLL_GENERATED_DOCUMENTS_PRINTABLE_PAYROLL_CHECK, to, move call, move about)? {
@@ -2503,7 +2503,7 @@ pub fn create_payroll_reports_general_ledger(req: CreatePayrollReportsGeneralLed
     w.field("aggregation", req.aggregation)
     w.field_patch("integration_type", req.integration_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAYROLL_REPORTS_GENERAL_LEDGER, to, move call, move about)? {
@@ -2547,7 +2547,7 @@ pub fn create_plaid_processor_token(req: CreatePlaidProcessorTokenRequest) -> Co
     w.field("owner_type", req.owner_type)
     w.field("processor_token", req.processor_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLAID_PROCESSOR_TOKEN, to, move call, move about)? {
@@ -2594,7 +2594,7 @@ pub fn create_provision(req: CreateProvisionRequest) -> ProvisionCreated
     w.field("company", req.company)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROVISION, to, move call, move about)? {
@@ -2758,7 +2758,7 @@ pub fn create_webhook_subscription(req: CreateWebhookSubscriptionRequest) -> Web
     w.field("subscription_types", req.subscription_types)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK_SUBSCRIPTION, to, move call, move about)? {
@@ -4688,7 +4688,7 @@ pub fn get_company_contractor_payments_preview(req: GetCompanyContractorPayments
     w.begin_object()
     w.field("contractor_payments", req.contractor_payments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(GET_COMPANY_CONTRACTOR_PAYMENTS_PREVIEW, to, move call, move about)? {
@@ -10355,7 +10355,7 @@ pub fn post_companies_payroll_skip_company_uuid(req: PostCompaniesPayrollSkipCom
     w.field("payroll_type", req.payroll_type)
     w.field_opt("start_date", req.start_date)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_COMPANIES_PAYROLL_SKIP_COMPANY_UUID, to, move call, move about)? {
@@ -10501,7 +10501,7 @@ pub fn post_v1_compensations_compensation_id(req: PostV1CompensationsCompensatio
     w.field_str("rate", req.rate)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_V1_COMPENSATIONS_COMPENSATION_ID, to, move call, move about)? {
@@ -11024,7 +11024,7 @@ pub fn put_company_bank_accounts_verify(req: PutCompanyBankAccountsVerifyRequest
     w.field("deposit_1", req.deposit_1)
     w.field("deposit_2", req.deposit_2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPANY_BANK_ACCOUNTS_VERIFY, to, move call, move about)? {
@@ -11077,7 +11077,7 @@ pub fn put_company_benefit(req: PutCompanyBenefitRequest) -> CompanyBenefit
     w.field_opt("responsible_for_employer_taxes", req.responsible_for_employer_taxes)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPANY_BENEFIT, to, move call, move about)? {
@@ -11274,7 +11274,7 @@ pub fn put_company_federal_tax_details(req: PutCompanyFederalTaxDetailsRequest) 
     w.field_opt("taxable_as_scorp", req.taxable_as_scorp)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPANY_FEDERAL_TAX_DETAILS, to, move call, move about)? {
@@ -11459,7 +11459,7 @@ pub fn put_company_payment_configs(req: PutCompanyPaymentConfigsRequest) -> Paym
     w.begin_object()
     w.field_opt("payment_configs", req.payment_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPANY_PAYMENT_CONFIGS, to, move call, move about)? {
@@ -11625,7 +11625,7 @@ pub fn put_company_payrolls(req: PutCompanyPayrollsRequest) -> PayrollPrepared
     w.field_opt("skip_regular_deductions", req.skip_regular_deductions)
     w.field_opt("withholding_pay_period", req.withholding_pay_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPANY_PAYROLLS, to, move call, move about)? {
@@ -11740,7 +11740,7 @@ pub fn put_company_pay_schedule(req: PutCompanyPayScheduleRequest) -> PaySchedul
     w.field_opt("frequency", req.frequency)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPANY_PAY_SCHEDULE, to, move call, move about)? {
@@ -11903,7 +11903,7 @@ pub fn put_compensation(req: PutCompensationRequest) -> Compensation
     w.field_opt("rate", req.rate)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMPENSATION, to, move call, move about)? {
@@ -11965,7 +11965,7 @@ pub fn put_contractor(req: PutContractorRequest) -> Contractor
     w.field_opt("work_email", req.work_email)
     w.field_patch("work_state", req.work_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CONTRACTOR, to, move call, move about)? {
@@ -12063,7 +12063,7 @@ pub fn put_contractor_onboarding_status(req: PutContractorOnboardingStatusReques
     w.begin_object()
     w.field("onboarding_status", req.onboarding_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CONTRACTOR_ONBOARDING_STATUS, to, move call, move about)? {
@@ -12156,7 +12156,7 @@ pub fn put_employee_bank_accounts(req: PutEmployeeBankAccountsRequest) -> Employ
     w.field_str("name", req.name)
     w.field_str("routing_number", req.routing_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMPLOYEE_BANK_ACCOUNTS, to, move call, move about)? {
@@ -12368,7 +12368,7 @@ pub fn put_employee_i9_authorization(req: PutEmployeeI9AuthorizationRequest) -> 
     w.field_opt("expiration_date", req.expiration_date)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMPLOYEE_I9_AUTHORIZATION, to, move call, move about)? {
@@ -12566,7 +12566,7 @@ pub fn put_employee_onboarding_status(req: PutEmployeeOnboardingStatusRequest) -
     w.begin_object()
     w.field("onboarding_status", req.onboarding_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMPLOYEE_ONBOARDING_STATUS, to, move call, move about)? {
@@ -12614,7 +12614,7 @@ pub fn put_employee_payment_method(req: PutEmployeePaymentMethodRequest) -> Empl
     w.field("type", req.r#type)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMPLOYEE_PAYMENT_METHOD, to, move call, move about)? {
@@ -12663,7 +12663,7 @@ pub fn put_employee_rehire(req: PutEmployeeRehireRequest) -> Rehire
     w.field_opt("two_percent_shareholder", req.two_percent_shareholder)
     w.field_str("work_location_uuid", req.work_location_uuid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EMPLOYEE_REHIRE, to, move call, move about)? {
@@ -12775,7 +12775,7 @@ pub fn put_garnishment(req: PutGarnishmentRequest) -> Garnishment
     w.field_patch("total_amount", req.total_amount)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GARNISHMENT, to, move call, move about)? {
@@ -13058,7 +13058,7 @@ pub fn put_recurring_reimbursements(req: PutRecurringReimbursementsRequest) -> R
     w.field_opt("amount", req.amount)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_RECURRING_REIMBURSEMENTS, to, move call, move about)? {
@@ -13208,7 +13208,7 @@ pub fn put_time_off_policy(req: PutTimeOffPolicyRequest) -> TimeOffPolicy
     w.field_patch("policy_reset_date", req.policy_reset_date)
     w.field_opt("policy_type", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TIME_OFF_POLICY, to, move call, move about)? {
@@ -13523,7 +13523,7 @@ pub fn put_time_tracking_time_sheet(req: PutTimeTrackingTimeSheetRequest) -> Tim
     w.field_opt("shift_started_at", req.shift_started_at)
     w.field_opt("time_zone", req.time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TIME_TRACKING_TIME_SHEET, to, move call, move about)? {
@@ -13752,7 +13752,7 @@ pub fn put_v1_contractors_contractor_id_payment_method(req: PutV1ContractorsCont
     w.field("type", req.r#type)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_V1_CONTRACTORS_CONTRACTOR_ID_PAYMENT_METHOD, to, move call, move about)? {
@@ -13807,7 +13807,7 @@ pub fn put_v1_employees_employee_id_federal_taxes(req: PutV1EmployeesEmployeeIdF
     w.field_str("version", req.version)
     w.field("w4_data_type", req.w4_data_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_V1_EMPLOYEES_EMPLOYEE_ID_FEDERAL_TAXES, to, move call, move about)? {
@@ -13900,7 +13900,7 @@ pub fn put_v1_external_payroll(req: PutV1ExternalPayrollRequest) -> ExternalPayr
     w.field("external_payroll_items", req.external_payroll_items)
     w.field_opt("replace_fields", req.replace_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_V1_EXTERNAL_PAYROLL, to, move call, move about)? {
@@ -14051,7 +14051,7 @@ pub fn put_v1_salary_estimates_id(req: PutV1SalaryEstimatesIdRequest) -> SalaryE
     w.field("occupations", req.occupations)
     w.field_str("zip_code", req.zip_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_V1_SALARY_ESTIMATES_ID, to, move call, move about)? {
@@ -14230,7 +14230,7 @@ pub fn put_webhook_subscription_uuid(req: PutWebhookSubscriptionUuidRequest) -> 
     w.begin_object()
     w.field("subscription_types", req.subscription_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_WEBHOOK_SUBSCRIPTION_UUID, to, move call, move about)? {
@@ -14442,7 +14442,7 @@ pub fn update_company_payroll_partner_disbursements(req: UpdateCompanyPayrollPar
     w.begin_object()
     w.field("disbursements", req.disbursements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMPANY_PAYROLL_PARTNER_DISBURSEMENTS, to, move call, move about)? {
@@ -14486,7 +14486,7 @@ pub fn update_contractor_payment_group_partner_disbursements(req: UpdateContract
     w.begin_object()
     w.field("disbursements", req.disbursements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTRACTOR_PAYMENT_GROUP_PARTNER_DISBURSEMENTS, to, move call, move about)? {

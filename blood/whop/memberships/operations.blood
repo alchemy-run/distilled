@@ -109,7 +109,7 @@ pub fn assign_affiliate_membership(req: AssignAffiliateMembershipRequest) -> Mem
     w.field_opt("user_id", req.user_id)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -221,7 +221,7 @@ pub fn change_variant_membership(req: ChangeVariantMembershipRequest) -> Members
     w.field_opt("proration_behavior", req.proration_behavior)
     w.field_str("variant_id", req.variant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -825,7 +825,7 @@ pub fn update_membership(req: UpdateMembershipRequest) -> Membership
     w.field_opt("renewal_price", req.renewal_price)
     w.field_patch("scheduled_variant_id", req.scheduled_variant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMBERSHIP, to, move call, move about)? {

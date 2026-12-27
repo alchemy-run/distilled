@@ -103,7 +103,7 @@ pub fn create_domain(req: CreateDomainRequest) -> Domain
     w.field_patch("verification", req.verification)
     w.field_patch("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -367,7 +367,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> Domain
     w.field_patch("verification", req.verification)
     w.field_patch("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {

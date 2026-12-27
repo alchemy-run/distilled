@@ -578,7 +578,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> CreateBudgetResponse
     w.field_opt("RateLimitConfig", req.rate_limit_config)
     w.field_opt("Resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -695,7 +695,7 @@ pub fn create_intent_router(req: CreateIntentRouterRequest) -> CreateIntentRoute
     w.field_opt("DecisionModelConfig", req.decision_model_config)
     w.field_opt("DecisionThreshold", req.decision_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1062,7 +1062,7 @@ pub fn create_model_router(req: CreateModelRouterRequest) -> CreateModelRouterRe
     w.field_opt("RealtimeConfig", req.realtime_config)
     w.field_opt("InferenceTimeoutSeconds", req.inference_timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -4574,7 +4574,7 @@ pub fn modify_budget_attributes(req: ModifyBudgetAttributesRequest) -> ModifyBud
     w.field_opt("BudgetName", req.budget_name)
     w.field_opt("RateLimitConfig", req.rate_limit_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -4742,7 +4742,7 @@ pub fn modify_intent_router_attribute(req: ModifyIntentRouterAttributeRequest) -
     w.field_opt("DecisionModelConfig", req.decision_model_config)
     w.field_opt("DecisionThreshold", req.decision_threshold)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5113,7 +5113,7 @@ pub fn modify_model_alias_attributes(req: ModifyModelAliasAttributesRequest) -> 
     w.field_opt("CoefficientTiers", req.coefficient_tiers)
     w.field_opt("CoefficientSchedule", req.coefficient_schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -5211,7 +5211,7 @@ pub fn modify_model_router_attributes(req: ModifyModelRouterAttributesRequest) -
     w.field_opt("QoSConfig", req.qo_s_config)
     w.field_opt("InferenceTimeoutSeconds", req.inference_timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

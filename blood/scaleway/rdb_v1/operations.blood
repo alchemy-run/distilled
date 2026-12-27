@@ -293,7 +293,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> Endpoint
     w.begin_object()
     w.field_opt("endpoint_spec", req.endpoint_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENDPOINT, to, move call, move about)? {
@@ -349,7 +349,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     w.field_opt("backup_same_region", req.backup_same_region)
     w.field_opt("encryption", req.encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -398,7 +398,7 @@ pub fn create_instance_from_snapshot(req: CreateInstanceFromSnapshotRequest) -> 
     w.field_opt("high_availability_mode", req.high_availability_mode)
     w.field_patch("node_type", req.node_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE_FROM_SNAPSHOT, to, move call, move about)? {
@@ -440,7 +440,7 @@ pub fn create_read_replica(req: CreateReadReplicaRequest) -> ReadReplica
     w.field_opt("endpoint_spec", req.endpoint_spec)
     w.field_patch("same_zone", req.same_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_READ_REPLICA, to, move call, move about)? {
@@ -482,7 +482,7 @@ pub fn create_read_replica_endpoint(req: CreateReadReplicaEndpointRequest) -> Re
     w.begin_object()
     w.field("endpoint_spec", req.endpoint_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_READ_REPLICA_ENDPOINT, to, move call, move about)? {
@@ -2524,7 +2524,7 @@ pub fn set_privilege(req: SetPrivilegeRequest) -> Privilege
     w.field_opt("user_name", req.user_name)
     w.field_opt("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PRIVILEGE, to, move call, move about)? {
@@ -2749,7 +2749,7 @@ pub fn upgrade_instance(req: UpgradeInstanceRequest) -> Instance
     w.field_patch("major_upgrade_workflow", req.major_upgrade_workflow)
     w.field_patch("enable_encryption", req.enable_encryption)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPGRADE_INSTANCE, to, move call, move about)? {

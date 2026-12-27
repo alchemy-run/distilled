@@ -52,7 +52,7 @@ pub fn create_lifecycle_v1alpha1_namespaced_eviction(req: CreateLifecycleV1alpha
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIFECYCLE_V1ALPHA1_NAMESPACED_EVICTION, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn create_lifecycle_v1alpha1_namespaced_eviction_request(req: CreateLifecycl
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIFECYCLE_V1ALPHA1_NAMESPACED_EVICTION_REQUEST, to, move call, move about)? {
@@ -711,7 +711,7 @@ pub fn patch_lifecycle_v1alpha1_namespaced_eviction(req: PatchLifecycleV1alpha1N
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -771,7 +771,7 @@ pub fn patch_lifecycle_v1alpha1_namespaced_eviction_request(req: PatchLifecycleV
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -832,7 +832,7 @@ pub fn patch_lifecycle_v1alpha1_namespaced_eviction_request_status(req: PatchLif
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -893,7 +893,7 @@ pub fn patch_lifecycle_v1alpha1_namespaced_eviction_status(req: PatchLifecycleV1
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -1084,7 +1084,7 @@ pub fn replace_lifecycle_v1alpha1_namespaced_eviction(req: ReplaceLifecycleV1alp
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_LIFECYCLE_V1ALPHA1_NAMESPACED_EVICTION, to, move call, move about)? {
@@ -1136,7 +1136,7 @@ pub fn replace_lifecycle_v1alpha1_namespaced_eviction_request(req: ReplaceLifecy
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_LIFECYCLE_V1ALPHA1_NAMESPACED_EVICTION_REQUEST, to, move call, move about)? {
@@ -1189,7 +1189,7 @@ pub fn replace_lifecycle_v1alpha1_namespaced_eviction_request_status(req: Replac
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_LIFECYCLE_V1ALPHA1_NAMESPACED_EVICTION_REQUEST_STATUS, to, move call, move about)? {
@@ -1242,7 +1242,7 @@ pub fn replace_lifecycle_v1alpha1_namespaced_eviction_status(req: ReplaceLifecyc
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_LIFECYCLE_V1ALPHA1_NAMESPACED_EVICTION_STATUS, to, move call, move about)? {

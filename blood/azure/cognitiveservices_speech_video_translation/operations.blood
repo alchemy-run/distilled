@@ -49,7 +49,7 @@ pub fn create_iteration_operation_iteration(req: CreateIterationOperationIterati
     w.field("input", req.input)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Operation-Id", req.operation_id.clone()))
@@ -99,7 +99,7 @@ pub fn create_translation_operation_translation(req: CreateTranslationOperationT
     w.field_opt("displayName", req.display_name)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Operation-Id", req.operation_id.clone()))
@@ -203,7 +203,7 @@ pub fn event_hub_configuration_operations_create_or_replace_event_hub_configurat
     w.field_opt("managedIdentityClientId", req.managed_identity_client_id)
     w.field("enabledEvents", req.enabled_events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EVENT_HUB_CONFIGURATION_OPERATIONS_CREATE_OR_REPLACE_EVENT_HUB_CONFIGURATION, to, move call, move about)? {

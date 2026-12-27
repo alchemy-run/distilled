@@ -69,7 +69,7 @@ pub fn associate_cross_account_replica(req: AssociateCrossAccountReplicaRequest)
     w.field_opt("ReplicaRestriction", req.replica_restriction)
     w.field_opt("ReplicationRoleARN", req.replication_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_CROSS_ACCOUNT_REPLICA, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn batch_get_secret_value(req: BatchGetSecretValueRequest) -> BatchGetSecret
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_SECRET_VALUE, to, move call, move about)? {
@@ -1007,7 +1007,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> ListSecretsResponse
     w.field_opt("SortOrder", req.sort_order)
     w.field_opt("SortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SECRETS, to, move call, move about)? {

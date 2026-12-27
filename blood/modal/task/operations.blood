@@ -159,7 +159,7 @@ pub fn task_result(req: TaskResultRequest) -> ()
     w.field_opt("result", req.result)
     w.field_opt("terminationReason", req.termination_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(TASK_RESULT, to, target, data, 676, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

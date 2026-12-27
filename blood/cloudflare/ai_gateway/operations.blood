@@ -45,7 +45,7 @@ pub fn create_billing_spending_limit(req: CreateBillingSpendingLimitRequest) -> 
     w.field("duration", req.duration)
     w.field("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_SPENDING_LIMIT, to, move call, move about)? {
@@ -131,7 +131,7 @@ pub fn create_billing_topup_config(req: CreateBillingTopupConfigRequest) -> Opti
     w.field_opt("setup_idempotency_key", req.setup_idempotency_key)
     w.field_opt("setup_intent_id", req.setup_intent_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_TOPUP_CONFIG, to, move call, move about)? {
@@ -244,7 +244,7 @@ pub fn create_custom_domain(req: CreateCustomDomainRequest) -> CreateCustomDomai
     w.field_opt("minTLS", req.min_tls)
     w.field_str("zone_id", req.zone_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_DOMAIN, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn create_custom_provider_cost(req: CreateCustomProviderCostRequest) -> Crea
     w.field_opt("model_rule", req.model_rule)
     w.field_opt("token_pricing", req.token_pricing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_PROVIDER_COST, to, move call, move about)? {
@@ -555,7 +555,7 @@ pub fn create_gateway_provider(req: CreateGatewayProviderRequest) -> CreateGatew
     w.field_opt("secret", req.secret)
     w.field_opt("secret_id", req.secret_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_PROVIDER, to, move call, move about)? {
@@ -2910,7 +2910,7 @@ pub fn update_custom_provider_cost(req: UpdateCustomProviderCostRequest) -> Upda
     w.field_opt("model_rule", req.model_rule)
     w.field_opt("token_pricing", req.token_pricing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_PROVIDER_COST, to, move call, move about)? {
@@ -3064,7 +3064,7 @@ pub fn update_gateway_provider(req: UpdateGatewayProviderRequest) -> UpdateGatew
     w.field_opt("aws_role", req.aws_role)
     w.field_opt("secret", req.secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY_PROVIDER, to, move call, move about)? {

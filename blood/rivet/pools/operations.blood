@@ -310,7 +310,7 @@ pub fn upsert_pool(req: UpsertPoolRequest) -> PoolResponse
     w.field_opt("actor_eviction_rate", req.actor_eviction_rate)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_POOL, to, move call, move about)? {

@@ -36,7 +36,7 @@ pub fn create_bus(req: CreateBusRequest) -> CreateBusResponse
     w.field_opt("loggingEnabled", req.logging_enabled)
     w.field_opt("logOptions", req.log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUS, to, move call, move about)? {
@@ -375,7 +375,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -415,7 +415,7 @@ pub fn update_bus(req: UpdateBusRequest) -> UpdateBusResponse
     w.field_opt("loggingEnabled", req.logging_enabled)
     w.field_opt("logOptions", req.log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUS, to, move call, move about)? {

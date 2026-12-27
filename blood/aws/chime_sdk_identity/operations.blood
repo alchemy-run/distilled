@@ -178,7 +178,7 @@ pub fn create_app_instance_bot(req: CreateAppInstanceBotRequest) -> CreateAppIns
     w.field_opt("Tags", req.tags)
     w.field("Configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP_INSTANCE_BOT, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn create_app_instance_user(req: CreateAppInstanceUserRequest) -> CreateAppI
     w.field_opt("Tags", req.tags)
     w.field_opt("ExpirationSettings", req.expiration_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP_INSTANCE_USER, to, move call, move about)? {
@@ -1333,7 +1333,7 @@ pub fn put_app_instance_user_expiration_settings(req: PutAppInstanceUserExpirati
     w.begin_object()
     w.field_opt("ExpirationSettings", req.expiration_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_APP_INSTANCE_USER_EXPIRATION_SETTINGS, to, move call, move about)? {
@@ -1399,7 +1399,7 @@ pub fn register_app_instance_user_endpoint(req: RegisterAppInstanceUserEndpointR
     w.field_str("ClientRequestToken", req.client_request_token)
     w.field_opt("AllowMessages", req.allow_messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_APP_INSTANCE_USER_ENDPOINT, to, move call, move about)? {
@@ -1626,7 +1626,7 @@ pub fn update_app_instance_bot(req: UpdateAppInstanceBotRequest) -> UpdateAppIns
     w.field("Metadata", req.metadata)
     w.field_opt("Configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP_INSTANCE_BOT, to, move call, move about)? {
@@ -1750,7 +1750,7 @@ pub fn update_app_instance_user_endpoint(req: UpdateAppInstanceUserEndpointReque
     w.field_opt("Name", req.name)
     w.field_opt("AllowMessages", req.allow_messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APP_INSTANCE_USER_ENDPOINT, to, move call, move about)? {

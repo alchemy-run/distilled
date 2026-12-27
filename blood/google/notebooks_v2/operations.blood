@@ -217,7 +217,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     w.field_opt("gceSetup", req.gce_setup)
     w.field_opt("enableThirdPartyIdentity", req.enable_third_party_identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -899,7 +899,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     w.field_opt("gceSetup", req.gce_setup)
     w.field_opt("enableThirdPartyIdentity", req.enable_third_party_identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -952,7 +952,7 @@ pub fn report_info_system_projects_locations_instances(req: ReportInfoSystemProj
     w.field_opt("vmId", req.vm_id)
     w.field_opt("event", req.event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_INFO_SYSTEM_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -1004,7 +1004,7 @@ pub fn report_telemetry_projects_locations_instances(req: ReportTelemetryProject
     w.field_opt("vmId", req.vm_id)
     w.field_opt("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_TELEMETRY_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn resize_disk_projects_locations_instances(req: ResizeDiskProjectsLocations
     w.field_opt("dataDisk", req.data_disk)
     w.field_opt("bootDisk", req.boot_disk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESIZE_DISK_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {

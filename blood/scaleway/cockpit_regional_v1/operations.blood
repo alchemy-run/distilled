@@ -91,7 +91,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> DataSource
     w.field_patch("logs_limits", req.logs_limits)
     w.field_patch("traces_limits", req.traces_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_SOURCE, to, move call, move about)? {
@@ -180,7 +180,7 @@ pub fn create_token(req: CreateTokenRequest) -> Token
     w.field_str("name", req.name)
     w.field_opt("token_scopes", req.token_scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN, to, move call, move about)? {

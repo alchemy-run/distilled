@@ -1281,7 +1281,7 @@ pub fn create_core_v1_namespace(req: CreateCoreV1NamespaceRequest) -> IoK8sApiCo
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACE, to, move call, move about)? {
@@ -1339,7 +1339,7 @@ pub fn create_core_v1_namespaced_binding(req: CreateCoreV1NamespacedBindingReque
     w.field_opt("metadata", req.metadata)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_BINDING, to, move call, move about)? {
@@ -1399,7 +1399,7 @@ pub fn create_core_v1_namespaced_config_map(req: CreateCoreV1NamespacedConfigMap
     w.field_opt("kind", req.kind)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_CONFIG_MAP, to, move call, move about)? {
@@ -1457,7 +1457,7 @@ pub fn create_core_v1_namespaced_endpoints(req: CreateCoreV1NamespacedEndpointsR
     w.field_opt("metadata", req.metadata)
     w.field_opt("subsets", req.subsets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_ENDPOINTS, to, move call, move about)? {
@@ -1528,7 +1528,7 @@ pub fn create_core_v1_namespaced_event(req: CreateCoreV1NamespacedEventRequest) 
     w.field_opt("source", req.source)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_EVENT, to, move call, move about)? {
@@ -1586,7 +1586,7 @@ pub fn create_core_v1_namespaced_limit_range(req: CreateCoreV1NamespacedLimitRan
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_LIMIT_RANGE, to, move call, move about)? {
@@ -1645,7 +1645,7 @@ pub fn create_core_v1_namespaced_persistent_volume_claim(req: CreateCoreV1Namesp
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_PERSISTENT_VOLUME_CLAIM, to, move call, move about)? {
@@ -1704,7 +1704,7 @@ pub fn create_core_v1_namespaced_pod(req: CreateCoreV1NamespacedPodRequest) -> I
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_POD, to, move call, move about)? {
@@ -1764,7 +1764,7 @@ pub fn create_core_v1_namespaced_pod_binding(req: CreateCoreV1NamespacedPodBindi
     w.field_opt("metadata", req.metadata)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_POD_BINDING, to, move call, move about)? {
@@ -1824,7 +1824,7 @@ pub fn create_core_v1_namespaced_pod_eviction(req: CreateCoreV1NamespacedPodEvic
     w.field_opt("kind", req.kind)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_POD_EVICTION, to, move call, move about)? {
@@ -1882,7 +1882,7 @@ pub fn create_core_v1_namespaced_pod_template(req: CreateCoreV1NamespacedPodTemp
     w.field_opt("metadata", req.metadata)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_POD_TEMPLATE, to, move call, move about)? {
@@ -1941,7 +1941,7 @@ pub fn create_core_v1_namespaced_replication_controller(req: CreateCoreV1Namespa
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_REPLICATION_CONTROLLER, to, move call, move about)? {
@@ -2000,7 +2000,7 @@ pub fn create_core_v1_namespaced_resource_quota(req: CreateCoreV1NamespacedResou
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_RESOURCE_QUOTA, to, move call, move about)? {
@@ -2061,7 +2061,7 @@ pub fn create_core_v1_namespaced_secret(req: CreateCoreV1NamespacedSecretRequest
     w.field_opt("stringData", req.string_data)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_SECRET, to, move call, move about)? {
@@ -2120,7 +2120,7 @@ pub fn create_core_v1_namespaced_service(req: CreateCoreV1NamespacedServiceReque
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_SERVICE, to, move call, move about)? {
@@ -2180,7 +2180,7 @@ pub fn create_core_v1_namespaced_service_account(req: CreateCoreV1NamespacedServ
     w.field_opt("metadata", req.metadata)
     w.field_opt("secrets", req.secrets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -2241,7 +2241,7 @@ pub fn create_core_v1_namespaced_service_account_token(req: CreateCoreV1Namespac
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NAMESPACED_SERVICE_ACCOUNT_TOKEN, to, move call, move about)? {
@@ -2297,7 +2297,7 @@ pub fn create_core_v1_node(req: CreateCoreV1NodeRequest) -> IoK8sApiCoreV1Node
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_NODE, to, move call, move about)? {
@@ -2353,7 +2353,7 @@ pub fn create_core_v1_persistent_volume(req: CreateCoreV1PersistentVolumeRequest
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_V1_PERSISTENT_VOLUME, to, move call, move about)? {
@@ -6493,7 +6493,7 @@ pub fn patch_core_v1_namespace(req: PatchCoreV1NamespaceRequest) -> IoK8sApiCore
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6564,7 +6564,7 @@ pub fn patch_core_v1_namespaced_config_map(req: PatchCoreV1NamespacedConfigMapRe
     w.field_opt("kind", req.kind)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6633,7 +6633,7 @@ pub fn patch_core_v1_namespaced_endpoints(req: PatchCoreV1NamespacedEndpointsReq
     w.field_opt("metadata", req.metadata)
     w.field_opt("subsets", req.subsets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6715,7 +6715,7 @@ pub fn patch_core_v1_namespaced_event(req: PatchCoreV1NamespacedEventRequest) ->
     w.field_opt("source", req.source)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6784,7 +6784,7 @@ pub fn patch_core_v1_namespaced_limit_range(req: PatchCoreV1NamespacedLimitRange
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6854,7 +6854,7 @@ pub fn patch_core_v1_namespaced_persistent_volume_claim(req: PatchCoreV1Namespac
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6925,7 +6925,7 @@ pub fn patch_core_v1_namespaced_persistent_volume_claim_status(req: PatchCoreV1N
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -6995,7 +6995,7 @@ pub fn patch_core_v1_namespaced_pod(req: PatchCoreV1NamespacedPodRequest) -> IoK
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7112,7 +7112,7 @@ pub fn patch_core_v1_namespaced_pod_ephemeralcontainers(req: PatchCoreV1Namespac
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7183,7 +7183,7 @@ pub fn patch_core_v1_namespaced_pod_resize(req: PatchCoreV1NamespacedPodResizeRe
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7254,7 +7254,7 @@ pub fn patch_core_v1_namespaced_pod_status(req: PatchCoreV1NamespacedPodStatusRe
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7323,7 +7323,7 @@ pub fn patch_core_v1_namespaced_pod_template(req: PatchCoreV1NamespacedPodTempla
     w.field_opt("metadata", req.metadata)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7393,7 +7393,7 @@ pub fn patch_core_v1_namespaced_replication_controller(req: PatchCoreV1Namespace
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7464,7 +7464,7 @@ pub fn patch_core_v1_namespaced_replication_controller_scale(req: PatchCoreV1Nam
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7535,7 +7535,7 @@ pub fn patch_core_v1_namespaced_replication_controller_status(req: PatchCoreV1Na
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7605,7 +7605,7 @@ pub fn patch_core_v1_namespaced_resource_quota(req: PatchCoreV1NamespacedResourc
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7676,7 +7676,7 @@ pub fn patch_core_v1_namespaced_resource_quota_status(req: PatchCoreV1Namespaced
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7748,7 +7748,7 @@ pub fn patch_core_v1_namespaced_secret(req: PatchCoreV1NamespacedSecretRequest) 
     w.field_opt("stringData", req.string_data)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7818,7 +7818,7 @@ pub fn patch_core_v1_namespaced_service(req: PatchCoreV1NamespacedServiceRequest
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7889,7 +7889,7 @@ pub fn patch_core_v1_namespaced_service_account(req: PatchCoreV1NamespacedServic
     w.field_opt("metadata", req.metadata)
     w.field_opt("secrets", req.secrets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -7960,7 +7960,7 @@ pub fn patch_core_v1_namespaced_service_status(req: PatchCoreV1NamespacedService
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -8029,7 +8029,7 @@ pub fn patch_core_v1_namespace_status(req: PatchCoreV1NamespaceStatusRequest) ->
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -8097,7 +8097,7 @@ pub fn patch_core_v1_node(req: PatchCoreV1NodeRequest) -> IoK8sApiCoreV1Node
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -8166,7 +8166,7 @@ pub fn patch_core_v1_node_status(req: PatchCoreV1NodeStatusRequest) -> IoK8sApiC
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -8234,7 +8234,7 @@ pub fn patch_core_v1_persistent_volume(req: PatchCoreV1PersistentVolumeRequest) 
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -8303,7 +8303,7 @@ pub fn patch_core_v1_persistent_volume_status(req: PatchCoreV1PersistentVolumeSt
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -9519,7 +9519,7 @@ pub fn replace_core_v1_namespace(req: ReplaceCoreV1NamespaceRequest) -> IoK8sApi
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACE, to, move call, move about)? {
@@ -9582,7 +9582,7 @@ pub fn replace_core_v1_namespaced_config_map(req: ReplaceCoreV1NamespacedConfigM
     w.field_opt("kind", req.kind)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_CONFIG_MAP, to, move call, move about)? {
@@ -9643,7 +9643,7 @@ pub fn replace_core_v1_namespaced_endpoints(req: ReplaceCoreV1NamespacedEndpoint
     w.field_opt("metadata", req.metadata)
     w.field_opt("subsets", req.subsets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_ENDPOINTS, to, move call, move about)? {
@@ -9717,7 +9717,7 @@ pub fn replace_core_v1_namespaced_event(req: ReplaceCoreV1NamespacedEventRequest
     w.field_opt("source", req.source)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_EVENT, to, move call, move about)? {
@@ -9778,7 +9778,7 @@ pub fn replace_core_v1_namespaced_limit_range(req: ReplaceCoreV1NamespacedLimitR
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_LIMIT_RANGE, to, move call, move about)? {
@@ -9840,7 +9840,7 @@ pub fn replace_core_v1_namespaced_persistent_volume_claim(req: ReplaceCoreV1Name
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_PERSISTENT_VOLUME_CLAIM, to, move call, move about)? {
@@ -9903,7 +9903,7 @@ pub fn replace_core_v1_namespaced_persistent_volume_claim_status(req: ReplaceCor
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_PERSISTENT_VOLUME_CLAIM_STATUS, to, move call, move about)? {
@@ -9965,7 +9965,7 @@ pub fn replace_core_v1_namespaced_pod(req: ReplaceCoreV1NamespacedPodRequest) ->
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_POD, to, move call, move about)? {
@@ -10023,7 +10023,7 @@ pub fn replace_core_v1_namespaced_pod_dynamic(req: ReplaceCoreV1NamespacedPodDyn
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_POD_DYNAMIC, to, move call, move about)? {
@@ -10081,7 +10081,7 @@ pub fn replace_core_v1_namespaced_pod_ephemeralcontainers(req: ReplaceCoreV1Name
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_POD_EPHEMERALCONTAINERS, to, move call, move about)? {
@@ -10144,7 +10144,7 @@ pub fn replace_core_v1_namespaced_pod_resize(req: ReplaceCoreV1NamespacedPodResi
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_POD_RESIZE, to, move call, move about)? {
@@ -10207,7 +10207,7 @@ pub fn replace_core_v1_namespaced_pod_status(req: ReplaceCoreV1NamespacedPodStat
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_POD_STATUS, to, move call, move about)? {
@@ -10268,7 +10268,7 @@ pub fn replace_core_v1_namespaced_pod_template(req: ReplaceCoreV1NamespacedPodTe
     w.field_opt("metadata", req.metadata)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_POD_TEMPLATE, to, move call, move about)? {
@@ -10330,7 +10330,7 @@ pub fn replace_core_v1_namespaced_replication_controller(req: ReplaceCoreV1Names
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_REPLICATION_CONTROLLER, to, move call, move about)? {
@@ -10393,7 +10393,7 @@ pub fn replace_core_v1_namespaced_replication_controller_scale(req: ReplaceCoreV
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_REPLICATION_CONTROLLER_SCALE, to, move call, move about)? {
@@ -10456,7 +10456,7 @@ pub fn replace_core_v1_namespaced_replication_controller_status(req: ReplaceCore
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_REPLICATION_CONTROLLER_STATUS, to, move call, move about)? {
@@ -10518,7 +10518,7 @@ pub fn replace_core_v1_namespaced_resource_quota(req: ReplaceCoreV1NamespacedRes
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_RESOURCE_QUOTA, to, move call, move about)? {
@@ -10581,7 +10581,7 @@ pub fn replace_core_v1_namespaced_resource_quota_status(req: ReplaceCoreV1Namesp
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_RESOURCE_QUOTA_STATUS, to, move call, move about)? {
@@ -10645,7 +10645,7 @@ pub fn replace_core_v1_namespaced_secret(req: ReplaceCoreV1NamespacedSecretReque
     w.field_opt("stringData", req.string_data)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_SECRET, to, move call, move about)? {
@@ -10707,7 +10707,7 @@ pub fn replace_core_v1_namespaced_service(req: ReplaceCoreV1NamespacedServiceReq
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_SERVICE, to, move call, move about)? {
@@ -10770,7 +10770,7 @@ pub fn replace_core_v1_namespaced_service_account(req: ReplaceCoreV1NamespacedSe
     w.field_opt("metadata", req.metadata)
     w.field_opt("secrets", req.secrets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -10833,7 +10833,7 @@ pub fn replace_core_v1_namespaced_service_status(req: ReplaceCoreV1NamespacedSer
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACED_SERVICE_STATUS, to, move call, move about)? {
@@ -10894,7 +10894,7 @@ pub fn replace_core_v1_namespace_finalize(req: ReplaceCoreV1NamespaceFinalizeReq
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACE_FINALIZE, to, move call, move about)? {
@@ -10955,7 +10955,7 @@ pub fn replace_core_v1_namespace_status(req: ReplaceCoreV1NamespaceStatusRequest
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NAMESPACE_STATUS, to, move call, move about)? {
@@ -11015,7 +11015,7 @@ pub fn replace_core_v1_node(req: ReplaceCoreV1NodeRequest) -> IoK8sApiCoreV1Node
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NODE, to, move call, move about)? {
@@ -11076,7 +11076,7 @@ pub fn replace_core_v1_node_status(req: ReplaceCoreV1NodeStatusRequest) -> IoK8s
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_NODE_STATUS, to, move call, move about)? {
@@ -11136,7 +11136,7 @@ pub fn replace_core_v1_persistent_volume(req: ReplaceCoreV1PersistentVolumeReque
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_PERSISTENT_VOLUME, to, move call, move about)? {
@@ -11197,7 +11197,7 @@ pub fn replace_core_v1_persistent_volume_status(req: ReplaceCoreV1PersistentVolu
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CORE_V1_PERSISTENT_VOLUME_STATUS, to, move call, move about)? {

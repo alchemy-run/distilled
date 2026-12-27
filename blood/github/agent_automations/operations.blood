@@ -127,7 +127,7 @@ pub fn create_repo_automation(req: CreateRepoAutomationRequest) -> CreateRepoAut
     w.field_opt("require_actor_write_permission", req.require_actor_write_permission)
     w.field_opt("continuous_history", req.continuous_history)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPO_AUTOMATION, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn create_repo_automation_task(req: CreateRepoAutomationTaskRequest) -> ()
     w.field("event", req.event)
     w.field_opt("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPO_AUTOMATION_TASK, to, move call, move about)? {
@@ -449,7 +449,7 @@ pub fn edit_repo_automation(req: EditRepoAutomationRequest) -> EditRepoAutomatio
     w.field_opt("prompt", req.prompt)
     w.field_opt("tools", req.tools)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_REPO_AUTOMATION, to, move call, move about)? {

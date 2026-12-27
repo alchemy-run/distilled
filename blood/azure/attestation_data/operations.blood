@@ -113,7 +113,7 @@ pub fn attestation_attest_open_enclave(req: AttestationAttestOpenEnclaveRequest)
     w.field_opt("draftPolicyForAttestation", req.draft_policy_for_attestation)
     w.field_opt("nonce", req.nonce)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTESTATION_ATTEST_OPEN_ENCLAVE, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn attestation_attest_sev_snp_vm(req: AttestationAttestSevSnpVmRequest) -> A
     w.field_opt("draftPolicyForAttestation", req.draft_policy_for_attestation)
     w.field_opt("nonce", req.nonce)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTESTATION_ATTEST_SEV_SNP_VM, to, move call, move about)? {
@@ -193,7 +193,7 @@ pub fn attestation_attest_sgx_enclave(req: AttestationAttestSgxEnclaveRequest) -
     w.field_opt("draftPolicyForAttestation", req.draft_policy_for_attestation)
     w.field_opt("nonce", req.nonce)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTESTATION_ATTEST_SGX_ENCLAVE, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn attestation_attest_tdx_vm(req: AttestationAttestTdxVmRequest) -> Attestat
     w.field_opt("initTimeData", req.init_time_data)
     w.field_opt("nonce", req.nonce)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTESTATION_ATTEST_TDX_VM, to, move call, move about)? {

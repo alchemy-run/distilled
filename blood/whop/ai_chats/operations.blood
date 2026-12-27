@@ -43,7 +43,7 @@ pub fn create_ai_chat(req: CreateAiChatRequest) -> AiChat
     w.field_patch("suggestion_type", req.suggestion_type)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_CHAT, to, move call, move about)? {
@@ -263,7 +263,7 @@ pub fn update_ai_chat(req: UpdateAiChatRequest) -> AiChat
     w.field_patch("notification_preference", req.notification_preference)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_CHAT, to, move call, move about)? {

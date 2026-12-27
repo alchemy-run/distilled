@@ -193,7 +193,7 @@ pub fn create_address_map(req: CreateAddressMapRequest) -> CreateAddressMapRespo
     w.field_opt("ips", req.ips)
     w.field_opt("memberships", req.memberships)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADDRESS_MAP, to, move call, move about)? {

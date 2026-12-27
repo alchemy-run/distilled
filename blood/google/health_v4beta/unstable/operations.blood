@@ -114,7 +114,7 @@ pub fn create_projects_subscribers(req: CreateProjectsSubscribersRequest) -> Ope
     w.field_opt("endpointAuthorization", req.endpoint_authorization)
     w.field_opt("endpointUri", req.endpoint_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SUBSCRIBERS, to, move call, move about)? {
@@ -271,7 +271,7 @@ pub fn create_users_data_types_data_points(req: CreateUsersDataTypesDataPointsRe
     w.field_opt("dataSource", req.data_source)
     w.field_opt("height", req.height)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_DATA_TYPES_DATA_POINTS, to, move call, move about)? {
@@ -1118,7 +1118,7 @@ pub fn patch_projects_subscribers(req: PatchProjectsSubscribersRequest) -> Opera
     w.field_opt("endpointAuthorization", req.endpoint_authorization)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SUBSCRIBERS, to, move call, move about)? {
@@ -1272,7 +1272,7 @@ pub fn patch_users_data_types_data_points(req: PatchUsersDataTypesDataPointsRequ
     w.field_opt("dataSource", req.data_source)
     w.field_opt("height", req.height)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS_DATA_TYPES_DATA_POINTS, to, move call, move about)? {
@@ -1519,7 +1519,7 @@ pub fn update_settings_users(req: UpdateSettingsUsersRequest) -> Settings
     w.field_opt("timeZone", req.time_zone)
     w.field_opt("strideLengthWalkingType", req.stride_length_walking_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETTINGS_USERS, to, move call, move about)? {

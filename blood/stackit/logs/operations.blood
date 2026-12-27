@@ -49,7 +49,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> AccessPolicy
     w.field_patch("labels", req.labels)
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_POLICY, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> AccessToken
     w.field_opt("lifetime", req.lifetime)
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_TOKEN, to, move call, move about)? {
@@ -730,7 +730,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> AccessPolicy
     w.field_patch("labels", req.labels)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_POLICY, to, move call, move about)? {

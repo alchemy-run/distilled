@@ -156,7 +156,7 @@ pub fn create_projects_device_sessions(req: CreateProjectsDeviceSessionsRequest)
     w.field_opt("state", req.state)
     w.field_opt("inactivityTimeout", req.inactivity_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DEVICE_SESSIONS, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn create_projects_test_matrices(req: CreateProjectsTestMatricesRequest) -> 
     w.field_opt("invalidMatrixDetails", req.invalid_matrix_details)
     w.field_opt("failFast", req.fail_fast)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TEST_MATRICES, to, move call, move about)? {
@@ -537,7 +537,7 @@ pub fn patch_projects_device_sessions(req: PatchProjectsDeviceSessionsRequest) -
     w.field_opt("state", req.state)
     w.field_opt("inactivityTimeout", req.inactivity_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_DEVICE_SESSIONS, to, move call, move about)? {

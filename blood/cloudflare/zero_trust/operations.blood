@@ -428,7 +428,7 @@ pub fn create_access_application_policy_for_account(req: CreateAccessApplication
     w.field_opt("purpose_justification_required", req.purpose_justification_required)
     w.field_patch("session_duration", req.session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_APPLICATION_POLICY_FOR_ACCOUNT, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn create_access_application_policy_for_zone(req: CreateAccessApplicationPol
     w.field_opt("purpose_justification_required", req.purpose_justification_required)
     w.field_opt("require", req.require)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_APPLICATION_POLICY_FOR_ZONE, to, move call, move about)? {
@@ -510,7 +510,7 @@ pub fn create_access_application_policy_test(req: CreateAccessApplicationPolicyT
     w.begin_object()
     w.field_opt("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_APPLICATION_POLICY_TEST, to, move call, move about)? {
@@ -688,7 +688,7 @@ pub fn create_access_custom_page(req: CreateAccessCustomPageRequest) -> CreateAc
     w.field_opt("uid", req.uid)
     w.field_opt("updated_at", req.updated_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_CUSTOM_PAGE, to, move call, move about)? {
@@ -730,7 +730,7 @@ pub fn create_access_group_for_account(req: CreateAccessGroupForAccountRequest) 
     w.field_str("name", req.name)
     w.field_opt("require", req.require)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_GROUP_FOR_ACCOUNT, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn create_access_group_for_zone(req: CreateAccessGroupForZoneRequest) -> Cre
     w.field_str("name", req.name)
     w.field_opt("require", req.require)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_GROUP_FOR_ZONE, to, move call, move about)? {
@@ -808,7 +808,7 @@ pub fn create_access_identity_provider_for_account(req: CreateAccessIdentityProv
     w.field_opt("scim_config", req.scim_config)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_IDENTITY_PROVIDER_FOR_ACCOUNT, to, move call, move about)? {
@@ -894,7 +894,7 @@ pub fn create_access_organization_for_account(req: CreateAccessOrganizationForAc
     w.field_opt("warp_auth_non_browser_401", req.warp_auth_non_browser_401)
     w.field_opt("warp_auth_session_duration", req.warp_auth_session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_ORGANIZATION_FOR_ACCOUNT, to, move call, move about)? {
@@ -992,7 +992,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> CreateAccessPolic
     w.field_opt("purpose_justification_required", req.purpose_justification_required)
     w.field_patch("session_duration", req.session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_POLICY, to, move call, move about)? {
@@ -1034,7 +1034,7 @@ pub fn create_access_service_token_for_account(req: CreateAccessServiceTokenForA
     w.field_opt("previous_client_secret_expires_at", req.previous_client_secret_expires_at)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_SERVICE_TOKEN_FOR_ACCOUNT, to, move call, move about)? {
@@ -1076,7 +1076,7 @@ pub fn create_access_service_token_for_zone(req: CreateAccessServiceTokenForZone
     w.field_opt("previous_client_secret_expires_at", req.previous_client_secret_expires_at)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_SERVICE_TOKEN_FOR_ZONE, to, move call, move about)? {
@@ -1152,7 +1152,7 @@ pub fn create_access_target(req: CreateAccessTargetRequest) -> CreateAccessTarge
     w.field_patch("tags", req.tags)
     w.field_opt("target_type", req.target_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_TARGET, to, move call, move about)? {
@@ -1351,7 +1351,7 @@ pub fn create_casb_finding_type(req: CreateCasbFindingTypeRequest) -> CreateCasb
     w.field_str("name", req.name)
     w.field("severity", req.severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CASB_FINDING_TYPE, to, move call, move about)? {
@@ -1472,7 +1472,7 @@ pub fn create_casb_webhook(req: CreateCasbWebhookRequest) -> CreateCasbWebhookRe
     w.field_opt("signing_secret", req.signing_secret)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CASB_WEBHOOK, to, move call, move about)? {
@@ -1629,7 +1629,7 @@ pub fn create_device_network(req: CreateDeviceNetworkRequest) -> CreateDeviceNet
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_NETWORK, to, move call, move about)? {
@@ -1671,7 +1671,7 @@ pub fn create_device_override_code(req: CreateDeviceOverrideCodeRequest) -> Crea
     w.field("scope", req.r#scope)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_OVERRIDE_CODE, to, move call, move about)? {
@@ -1713,7 +1713,7 @@ pub fn create_device_posture_integration(req: CreateDevicePostureIntegrationRequ
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_POSTURE_INTEGRATION, to, move call, move about)? {
@@ -1761,7 +1761,7 @@ pub fn create_device_posture_rule(req: CreateDevicePostureRuleRequest) -> Create
     w.field_opt("schedule", req.schedule)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_POSTURE_RULE, to, move call, move about)? {
@@ -1875,7 +1875,7 @@ pub fn create_dex_command(req: CreateDexCommandRequest) -> CreateDexCommandRespo
     w.begin_object()
     w.field("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEX_COMMAND, to, move call, move about)? {
@@ -1956,7 +1956,7 @@ pub fn create_dex_test(req: CreateDexTestRequest) -> CreateDexTestResponse
     w.field_opt("target_policies", req.target_policies)
     w.field_opt("targeted", req.targeted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEX_TEST, to, move call, move about)? {
@@ -2228,7 +2228,7 @@ pub fn create_dlp_email_account_mapping(req: CreateDlpEmailAccountMappingRequest
     w.begin_object()
     w.field("auth_requirements", req.auth_requirements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DLP_EMAIL_ACCOUNT_MAPPING, to, move call, move about)? {
@@ -2308,7 +2308,7 @@ pub fn create_dlp_entry(req: CreateDlpEntryRequest) -> CreateDlpEntryResponse
     w.field_opt("profile_id", req.profile_id)
     w.field_opt("validator_ids", req.validator_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DLP_ENTRY, to, move call, move about)? {
@@ -2433,7 +2433,7 @@ pub fn create_dlp_profile_custom(req: CreateDlpProfileCustomRequest) -> Option<D
     w.field_opt("sensitivity_levels", req.sensitivity_levels)
     w.field_opt("shared_entries", req.shared_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DLP_PROFILE_CUSTOM, to, move call, move about)? {
@@ -2636,7 +2636,7 @@ pub fn create_dlp_validator_proximity_word(req: CreateDlpValidatorProximityWordR
     w.field_str("name", req.name)
     w.field("words", req.words)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DLP_VALIDATOR_PROXIMITY_WORD, to, move call, move about)? {
@@ -2674,7 +2674,7 @@ pub fn create_dlp_validator_worker(req: CreateDlpValidatorWorkerRequest) -> Crea
     w.field_str("name", req.name)
     w.field_str("script_tag", req.script_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DLP_VALIDATOR_WORKER, to, move call, move about)? {
@@ -2783,7 +2783,7 @@ pub fn create_gateway_list(req: CreateGatewayListRequest) -> CreateGatewayListRe
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_LIST, to, move call, move about)? {
@@ -2825,7 +2825,7 @@ pub fn create_gateway_location(req: CreateGatewayLocationRequest) -> CreateGatew
     w.field_str("name", req.name)
     w.field_patch("networks", req.networks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_LOCATION, to, move call, move about)? {
@@ -2944,7 +2944,7 @@ pub fn create_gateway_proxy_endpoint(req: CreateGatewayProxyEndpointRequest) -> 
     w.field_opt("name", req.name)
     w.field_opt("ips", req.ips)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_PROXY_ENDPOINT, to, move call, move about)? {
@@ -2994,7 +2994,7 @@ pub fn create_gateway_rule(req: CreateGatewayRuleRequest) -> CreateGatewayRuleRe
     w.field_patch("schedule", req.schedule)
     w.field_opt("traffic", req.traffic)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_RULE, to, move call, move about)? {
@@ -3073,7 +3073,7 @@ pub fn create_risk_scoring_integration(req: CreateRiskScoringIntegrationRequest)
     w.field_patch("reference_id", req.reference_id)
     w.field_str("tenant_url", req.tenant_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RISK_SCORING_INTEGRATION, to, move call, move about)? {
@@ -5780,7 +5780,7 @@ pub fn edit_access_organization_for_account(req: EditAccessOrganizationForAccoun
     w.field_opt("warp_auth_non_browser_401", req.warp_auth_non_browser_401)
     w.field_opt("warp_auth_session_duration", req.warp_auth_session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ACCESS_ORGANIZATION_FOR_ACCOUNT, to, move call, move about)? {
@@ -5894,7 +5894,7 @@ pub fn edit_dlp_settings(req: EditDlpSettingsRequest) -> EditDlpSettingsResponse
     w.field_patch("ocr", req.ocr)
     w.field_opt("payload_logging", req.payload_logging)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_DLP_SETTINGS, to, move call, move about)? {
@@ -5935,7 +5935,7 @@ pub fn edit_gateway_configuration(req: EditGatewayConfigurationRequest) -> EditG
     w.begin_object()
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_GATEWAY_CONFIGURATION, to, move call, move about)? {
@@ -6136,7 +6136,7 @@ pub fn evaluate_casb_webhook(req: EvaluateCasbWebhookRequest) -> EvaluateCasbWeb
     w.field_opt("headers", req.headers)
     w.field_opt("signing_secret", req.signing_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EVALUATE_CASB_WEBHOOK, to, move call, move about)? {
@@ -6214,7 +6214,7 @@ pub fn export_casb_content(req: ExportCasbContentRequest) -> ExportCasbContentRe
     w.field_opt("search", req.search)
     w.field_opt("vendors", req.vendors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_CASB_CONTENT, to, move call, move about)? {
@@ -6258,7 +6258,7 @@ pub fn export_casb_finding(req: ExportCasbFindingRequest) -> ExportCasbFindingRe
     w.field_opt("severities", req.severities)
     w.field_opt("vendors", req.vendors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_CASB_FINDING, to, move call, move about)? {
@@ -6302,7 +6302,7 @@ pub fn export_casb_finding_instance(req: ExportCasbFindingInstanceRequest) -> Ex
     w.field_opt("orders", req.orders)
     w.field_opt("search", req.search)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_CASB_FINDING_INSTANCE, to, move call, move about)? {
@@ -6343,7 +6343,7 @@ pub fn export_casb_remediation_job(req: ExportCasbRemediationJobRequest) -> Expo
     w.field_opt("search", req.search)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_CASB_REMEDIATION_JOB, to, move call, move about)? {
@@ -17562,7 +17562,7 @@ pub fn tune_casb_finding_severity(req: TuneCasbFindingSeverityRequest) -> TuneCa
     w.begin_object()
     w.field("new_severity", req.new_severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TUNE_CASB_FINDING_SEVERITY, to, move call, move about)? {
@@ -17754,7 +17754,7 @@ pub fn update_access_application_policy_for_account(req: UpdateAccessApplication
     w.field_opt("purpose_justification_required", req.purpose_justification_required)
     w.field_patch("session_duration", req.session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPLICATION_POLICY_FOR_ACCOUNT, to, move call, move about)? {
@@ -17802,7 +17802,7 @@ pub fn update_access_application_policy_for_zone(req: UpdateAccessApplicationPol
     w.field_opt("purpose_justification_required", req.purpose_justification_required)
     w.field_opt("require", req.require)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPLICATION_POLICY_FOR_ZONE, to, move call, move about)? {
@@ -18127,7 +18127,7 @@ pub fn update_access_custom_page(req: UpdateAccessCustomPageRequest) -> UpdateAc
     w.field_opt("uid", req.uid)
     w.field_opt("updated_at", req.updated_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_CUSTOM_PAGE, to, move call, move about)? {
@@ -18170,7 +18170,7 @@ pub fn update_access_group_for_account(req: UpdateAccessGroupForAccountRequest) 
     w.field_str("name", req.name)
     w.field_opt("require", req.require)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_GROUP_FOR_ACCOUNT, to, move call, move about)? {
@@ -18209,7 +18209,7 @@ pub fn update_access_group_for_zone(req: UpdateAccessGroupForZoneRequest) -> Upd
     w.field_str("name", req.name)
     w.field_opt("require", req.require)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_GROUP_FOR_ZONE, to, move call, move about)? {
@@ -18253,7 +18253,7 @@ pub fn update_access_identity_provider_for_account(req: UpdateAccessIdentityProv
     w.field_opt("scim_config", req.scim_config)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_IDENTITY_PROVIDER_FOR_ACCOUNT, to, move call, move about)? {
@@ -18346,7 +18346,7 @@ pub fn update_access_organization_for_account(req: UpdateAccessOrganizationForAc
     w.field_opt("warp_auth_non_browser_401", req.warp_auth_non_browser_401)
     w.field_opt("warp_auth_session_duration", req.warp_auth_session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_ORGANIZATION_FOR_ACCOUNT, to, move call, move about)? {
@@ -18436,7 +18436,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> UpdateAccessPolic
     w.field_opt("purpose_justification_required", req.purpose_justification_required)
     w.field_patch("session_duration", req.session_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_POLICY, to, move call, move about)? {
@@ -18477,7 +18477,7 @@ pub fn update_access_service_token_for_account(req: UpdateAccessServiceTokenForA
     w.field_opt("previous_client_secret_expires_at", req.previous_client_secret_expires_at)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_SERVICE_TOKEN_FOR_ACCOUNT, to, move call, move about)? {
@@ -18518,7 +18518,7 @@ pub fn update_access_service_token_for_zone(req: UpdateAccessServiceTokenForZone
     w.field_opt("previous_client_secret_expires_at", req.previous_client_secret_expires_at)
     w.field_patch("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_SERVICE_TOKEN_FOR_ZONE, to, move call, move about)? {
@@ -18558,7 +18558,7 @@ pub fn update_access_signing_key(req: UpdateAccessSigningKeyRequest) -> UpdateAc
     w.field_opt("enable_post_quantum_keys", req.enable_post_quantum_keys)
     w.field_opt("key_rotation_interval_days", req.key_rotation_interval_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_SIGNING_KEY, to, move call, move about)? {
@@ -18648,7 +18648,7 @@ pub fn update_access_target(req: UpdateAccessTargetRequest) -> UpdateAccessTarge
     w.field_patch("tags", req.tags)
     w.field_opt("target_type", req.target_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_TARGET, to, move call, move about)? {
@@ -18844,7 +18844,7 @@ pub fn update_casb_finding_type(req: UpdateCasbFindingTypeRequest) -> UpdateCasb
     w.field_opt("name", req.name)
     w.field_opt("severity", req.severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CASB_FINDING_TYPE, to, move call, move about)? {
@@ -18927,7 +18927,7 @@ pub fn update_casb_webhook(req: UpdateCasbWebhookRequest) -> UpdateCasbWebhookRe
     w.field_opt("signing_secret", req.signing_secret)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CASB_WEBHOOK, to, move call, move about)? {
@@ -19011,7 +19011,7 @@ pub fn update_device_network(req: UpdateDeviceNetworkRequest) -> UpdateDeviceNet
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEVICE_NETWORK, to, move call, move about)? {
@@ -19059,7 +19059,7 @@ pub fn update_device_posture_integration(req: UpdateDevicePostureIntegrationRequ
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_POSTURE_INTEGRATION, to, move call, move about)? {
@@ -19110,7 +19110,7 @@ pub fn update_device_posture_rule(req: UpdateDevicePostureRuleRequest) -> Update
     w.field_opt("schedule", req.schedule)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEVICE_POSTURE_RULE, to, move call, move about)? {
@@ -19573,7 +19573,7 @@ pub fn update_device_settings(req: UpdateDeviceSettingsRequest) -> UpdateDeviceS
     w.field_opt("root_certificate_installation_enabled", req.root_certificate_installation_enabled)
     w.field_opt("use_zt_virtual_ip", req.use_zt_virtual_ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_SETTINGS, to, move call, move about)? {
@@ -19623,7 +19623,7 @@ pub fn update_device_v1_settings(req: UpdateDeviceV1SettingsRequest) -> UpdateDe
     w.field_opt("root_certificate_installation_enabled", req.root_certificate_installation_enabled)
     w.field_opt("use_zt_virtual_ip", req.use_zt_virtual_ip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEVICE_V1_SETTINGS, to, move call, move about)? {
@@ -19710,7 +19710,7 @@ pub fn update_dex_test(req: UpdateDexTestRequest) -> UpdateDexTestResponse
     w.field_opt("target_policies", req.target_policies)
     w.field_opt("targeted", req.targeted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DEX_TEST, to, move call, move about)? {
@@ -20065,7 +20065,7 @@ pub fn update_dlp_entry_custom(req: UpdateDlpEntryCustomRequest) -> UpdateDlpEnt
     w.field_opt("validator_ids", req.validator_ids)
     w.field("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DLP_ENTRY_CUSTOM, to, move call, move about)? {
@@ -20178,7 +20178,7 @@ pub fn update_dlp_payload_log(req: UpdateDlpPayloadLogRequest) -> UpdateDlpPaylo
     w.field_opt("masking_level", req.masking_level)
     w.field_patch("public_key", req.public_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DLP_PAYLOAD_LOG, to, move call, move about)? {
@@ -20229,7 +20229,7 @@ pub fn update_dlp_profile_custom(req: UpdateDlpProfileCustomRequest) -> Option<D
     w.field_patch("sensitivity_levels", req.sensitivity_levels)
     w.field_opt("shared_entries", req.shared_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DLP_PROFILE_CUSTOM, to, move call, move about)? {
@@ -20472,7 +20472,7 @@ pub fn update_dlp_settings(req: UpdateDlpSettingsRequest) -> UpdateDlpSettingsRe
     w.field_patch("ocr", req.ocr)
     w.field_opt("payload_logging", req.payload_logging)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DLP_SETTINGS, to, move call, move about)? {
@@ -20510,7 +20510,7 @@ pub fn update_dlp_validator_proximity_word(req: UpdateDlpValidatorProximityWordR
     w.field_str("name", req.name)
     w.field("words", req.words)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DLP_VALIDATOR_PROXIMITY_WORD, to, move call, move about)? {
@@ -20549,7 +20549,7 @@ pub fn update_dlp_validator_worker(req: UpdateDlpValidatorWorkerRequest) -> Upda
     w.field_str("name", req.name)
     w.field_str("script_tag", req.script_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DLP_VALIDATOR_WORKER, to, move call, move about)? {
@@ -20584,7 +20584,7 @@ pub fn update_gateway_configuration(req: UpdateGatewayConfigurationRequest) -> U
     w.begin_object()
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY_CONFIGURATION, to, move call, move about)? {
@@ -20676,7 +20676,7 @@ pub fn update_gateway_location(req: UpdateGatewayLocationRequest) -> UpdateGatew
     w.field_str("name", req.name)
     w.field_patch("networks", req.networks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY_LOCATION, to, move call, move about)? {
@@ -20844,7 +20844,7 @@ pub fn update_gateway_rule(req: UpdateGatewayRuleRequest) -> UpdateGatewayRuleRe
     w.field_patch("schedule", req.schedule)
     w.field_opt("traffic", req.traffic)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY_RULE, to, move call, move about)? {
@@ -20991,7 +20991,7 @@ pub fn update_risk_scoring_behaviour(req: UpdateRiskScoringBehaviourRequest) -> 
     w.begin_object()
     w.field("behaviors", req.behaviors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RISK_SCORING_BEHAVIOUR, to, move call, move about)? {
@@ -21030,7 +21030,7 @@ pub fn update_risk_scoring_behaviour_high_dlp(req: UpdateRiskScoringBehaviourHig
     w.field_patch("points", req.points)
     w.field_opt("risk_level", req.risk_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RISK_SCORING_BEHAVIOUR_HIGH_DLP, to, move call, move about)? {
@@ -21070,7 +21070,7 @@ pub fn update_risk_scoring_behaviour_single(req: UpdateRiskScoringBehaviourSingl
     w.field_patch("points", req.points)
     w.field_opt("risk_level", req.risk_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RISK_SCORING_BEHAVIOUR_SINGLE, to, move call, move about)? {
@@ -21309,7 +21309,7 @@ pub fn validate_access_custom_page(req: ValidateAccessCustomPageRequest) -> Vali
     w.field("type", req.r#type)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_ACCESS_CUSTOM_PAGE, to, move call, move about)? {
@@ -21359,7 +21359,7 @@ pub fn validate_casb_finding_type(req: ValidateCasbFindingTypeRequest) -> Valida
     w.field_str("name", req.name)
     w.field("severity", req.severity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CASB_FINDING_TYPE, to, move call, move about)? {

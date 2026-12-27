@@ -39,7 +39,7 @@ pub fn add_workload(req: AddWorkloadRequest) -> AddWorkloadResponse
     w.field_str("ComponentName", req.component_name)
     w.field("WorkloadConfiguration", req.workload_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_WORKLOAD, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("GroupingType", req.grouping_type)
     w.field_opt("AttachMissingPermission", req.attach_missing_permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn describe_component_configuration_recommendation(req: DescribeComponentCon
     w.field_opt("WorkloadName", req.workload_name)
     w.field_opt("RecommendationType", req.recommendation_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_COMPONENT_CONFIGURATION_RECOMMENDATION, to, move call, move about)? {
@@ -1396,7 +1396,7 @@ pub fn update_component_configuration(req: UpdateComponentConfigurationRequest) 
     w.field_opt("ComponentConfiguration", req.component_configuration)
     w.field_opt("AutoConfigEnabled", req.auto_config_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_COMPONENT_CONFIGURATION, to, move call, move about)? {
@@ -1483,7 +1483,7 @@ pub fn update_problem(req: UpdateProblemRequest) -> ()
     w.field_opt("UpdateStatus", req.update_status)
     w.field_opt("Visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROBLEM, to, move call, move about)? {
@@ -1525,7 +1525,7 @@ pub fn update_workload(req: UpdateWorkloadRequest) -> UpdateWorkloadResponse
     w.field_opt("WorkloadId", req.workload_id)
     w.field("WorkloadConfiguration", req.workload_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKLOAD, to, move call, move about)? {

@@ -818,7 +818,7 @@ pub fn execute_fast_reset(req: ExecuteFastResetInput) -> ExecuteFastResetOutput
     w.field("action", req.action)
     w.field_opt("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXECUTE_FAST_RESET, to, move call, move about)? {
@@ -1199,7 +1199,7 @@ pub fn execute_open_cypher_explain_query(req: ExecuteOpenCypherExplainQueryInput
     w.field_opt("parameters", req.parameters)
     w.field("explain", req.explain_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.download(EXECUTE_OPEN_CYPHER_EXPLAIN_QUERY, to, move call, move about, { chunk => f(chunk)? })? {
@@ -3048,7 +3048,7 @@ pub fn manage_propertygraph_statistics(req: ManagePropertygraphStatisticsInput) 
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MANAGE_PROPERTYGRAPH_STATISTICS, to, move call, move about)? {
@@ -3114,7 +3114,7 @@ pub fn manage_sparql_statistics(req: ManageSparqlStatisticsInput) -> ManageSparq
     w.begin_object()
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MANAGE_SPARQL_STATISTICS, to, move call, move about)? {
@@ -3285,7 +3285,7 @@ pub fn start_loader_job(req: StartLoaderJobInput) -> StartLoaderJobOutput
     w.field_opt("userProvidedEdgeIds", req.user_provided_edge_ids)
     w.field_opt("edgeOnlyLoad", req.edge_only_load)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_LOADER_JOB, to, move call, move about)? {

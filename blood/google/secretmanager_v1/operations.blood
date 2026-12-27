@@ -299,7 +299,7 @@ pub fn create_projects_locations_backups(req: CreateProjectsLocationsBackupsRequ
     w.field_opt("updateTime", req.update_time)
     w.field_opt("versionCount", req.version_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUPS, to, move call, move about)? {
@@ -1891,7 +1891,7 @@ pub fn patch_projects_locations_backups(req: PatchProjectsLocationsBackupsReques
     w.field_opt("updateTime", req.update_time)
     w.field_opt("versionCount", req.version_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUPS, to, move call, move about)? {
@@ -2236,7 +2236,7 @@ pub fn set_iam_policy_projects_locations_secrets(req: SetIamPolicyProjectsLocati
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_SECRETS, to, move call, move about)? {
@@ -2289,7 +2289,7 @@ pub fn set_iam_policy_projects_secrets(req: SetIamPolicyProjectsSecretsRequest) 
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_SECRETS, to, move call, move about)? {

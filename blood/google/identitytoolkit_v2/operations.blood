@@ -235,7 +235,7 @@ pub fn create_projects_tenants(req: CreateProjectsTenantsRequest) -> GoogleCloud
     w.field_opt("passwordPolicyConfig", req.password_policy_config)
     w.field_opt("autodeleteAnonymousUsers", req.autodelete_anonymous_users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TENANTS, to, move call, move about)? {
@@ -2041,7 +2041,7 @@ pub fn patch_projects_tenants(req: PatchProjectsTenantsRequest) -> GoogleCloudId
     w.field_opt("passwordPolicyConfig", req.password_policy_config)
     w.field_opt("autodeleteAnonymousUsers", req.autodelete_anonymous_users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_TENANTS, to, move call, move about)? {
@@ -2263,7 +2263,7 @@ pub fn revoke_token_accounts(req: RevokeTokenAccountsRequest) -> ()
     w.field_opt("idToken", req.id_token)
     w.field_opt("tokenType", req.token_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVOKE_TOKEN_ACCOUNTS, to, move call, move about)? {
@@ -2315,7 +2315,7 @@ pub fn set_iam_policy_projects_tenants(req: SetIamPolicyProjectsTenantsRequest) 
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_TENANTS, to, move call, move about)? {
@@ -2366,7 +2366,7 @@ pub fn start_accounts_mfa_enrollment(req: StartAccountsMfaEnrollmentRequest) -> 
     w.field_opt("idToken", req.id_token)
     w.field_opt("totpEnrollmentInfo", req.totp_enrollment_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_ACCOUNTS_MFA_ENROLLMENT, to, move call, move about)? {
@@ -2416,7 +2416,7 @@ pub fn start_accounts_mfa_sign_in(req: StartAccountsMfaSignInRequest) -> GoogleC
     w.field_opt("mfaEnrollmentId", req.mfa_enrollment_id)
     w.field_opt("phoneSignInInfo", req.phone_sign_in_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_ACCOUNTS_MFA_SIGN_IN, to, move call, move about)? {
@@ -2535,7 +2535,7 @@ pub fn update_config_projects(req: UpdateConfigProjectsRequest) -> GoogleCloudId
     w.field_opt("emailPrivacyConfig", req.email_privacy_config)
     w.field_opt("quota", req.quota)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIG_PROJECTS, to, move call, move about)? {

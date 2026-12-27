@@ -46,7 +46,7 @@ pub fn add_artifact(req: AddArtifactInput) -> AddArtifactOutput
     w.field("artifactType", req.artifact_type)
     w.field_str("fileName", req.file_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_ARTIFACT, to, move call, move about)? {
@@ -1004,7 +1004,7 @@ pub fn create_code_review(req: CreateCodeReviewInput) -> CreateCodeReviewOutput
     w.field_opt("reportDestination", req.report_destination)
     w.field_opt("reportFilters", req.report_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_REVIEW, to, move call, move about)? {
@@ -1052,7 +1052,7 @@ pub fn create_integration(req: CreateIntegrationInput) -> CreateIntegrationOutpu
     w.field_opt("tags", req.tags)
     w.field_opt("privateConnectionName", req.private_connection_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -1094,7 +1094,7 @@ pub fn create_membership(req: CreateMembershipRequest) -> ()
     w.field("memberType", req.member_type)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEMBERSHIP, to, move call, move about)? {
@@ -1139,7 +1139,7 @@ pub fn create_pentest(req: CreatePentestInput) -> CreatePentestOutput
     w.field_opt("cicdConfiguration", req.cicd_configuration)
     w.field_opt("testScope", req.test_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PENTEST, to, move call, move about)? {
@@ -1184,7 +1184,7 @@ pub fn create_private_connection(req: CreatePrivateConnectionInput) -> CreatePri
     w.field("mode", req.mode)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRIVATE_CONNECTION, to, move call, move about)? {
@@ -1238,7 +1238,7 @@ pub fn create_security_requirement_pack(req: CreateSecurityRequirementPackInput)
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SECURITY_REQUIREMENT_PACK, to, move call, move about)? {
@@ -1278,7 +1278,7 @@ pub fn create_target_domain(req: CreateTargetDomainInput) -> CreateTargetDomainO
     w.field("verificationMethod", req.verification_method)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TARGET_DOMAIN, to, move call, move about)? {
@@ -1322,7 +1322,7 @@ pub fn create_threat(req: CreateThreatInput) -> CreateThreatOutput
     w.field_opt("evidence", req.evidence)
     w.field_opt("recommendation", req.recommendation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_THREAT, to, move call, move about)? {
@@ -1359,7 +1359,7 @@ pub fn create_threat_model(req: CreateThreatModelInput) -> CreateThreatModelOutp
     w.field_opt("logConfig", req.log_config)
     w.field_opt("reportDestination", req.report_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_THREAT_MODEL, to, move call, move about)? {
@@ -1549,7 +1549,7 @@ pub fn delete_membership(req: DeleteMembershipRequest) -> ()
     w.field_str("membershipId", req.membership_id)
     w.field_opt("memberType", req.member_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_MEMBERSHIP, to, move call, move about)? {
@@ -1945,7 +1945,7 @@ pub fn import_security_requirements(req: ImportSecurityRequirementsInput) -> Imp
     w.field_str("packId", req.pack_id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_SECURITY_REQUIREMENTS, to, move call, move about)? {
@@ -2001,7 +2001,7 @@ pub fn initiate_provider_registration(req: InitiateProviderRegistrationInput) ->
     w.field_opt("clientId", req.client_id)
     w.field_opt("clientSecret", req.client_secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INITIATE_PROVIDER_REGISTRATION, to, move call, move about)? {
@@ -2390,7 +2390,7 @@ pub fn list_code_review_job_tasks(req: ListCodeReviewJobTasksInput) -> ListCodeR
     w.field_opt("categoryName", req.category_name)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CODE_REVIEW_JOB_TASKS, to, move call, move about)? {
@@ -2594,7 +2594,7 @@ pub fn list_findings(req: ListFindingsInput) -> ListFindingsOutput
     w.field_opt("confidence", req.confidence)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FINDINGS, to, move call, move about)? {
@@ -2673,7 +2673,7 @@ pub fn list_integrated_resources(req: ListIntegratedResourcesInput) -> ListInteg
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INTEGRATED_RESOURCES, to, move call, move about)? {
@@ -2756,7 +2756,7 @@ pub fn list_integrations(req: ListIntegrationsInput) -> ListIntegrationsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INTEGRATIONS, to, move call, move about)? {
@@ -2831,7 +2831,7 @@ pub fn list_memberships(req: ListMembershipsRequest) -> ListMembershipsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MEMBERSHIPS, to, move call, move about)? {
@@ -2899,7 +2899,7 @@ pub fn list_pentest_jobs_for_pentest(req: ListPentestJobsForPentestInput) -> Lis
     w.field_opt("nextToken", req.next_token)
     w.field_opt("jobType", req.job_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PENTEST_JOBS_FOR_PENTEST, to, move call, move about)? {
@@ -2968,7 +2968,7 @@ pub fn list_pentest_job_tasks(req: ListPentestJobTasksInput) -> ListPentestJobTa
     w.field_opt("categoryName", req.category_name)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PENTEST_JOB_TASKS, to, move call, move about)? {
@@ -3186,7 +3186,7 @@ pub fn list_security_requirement_packs(req: ListSecurityRequirementPacksInput) -
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SECURITY_REQUIREMENT_PACKS, to, move call, move about)? {
@@ -3700,7 +3700,7 @@ pub fn resume_pentest_job(req: ResumePentestJobInput) -> ResumePentestJobOutput
     w.field_opt("maxTaskHours", req.max_task_hours)
     w.field_opt("copyConfigFromPentest", req.copy_config_from_pentest)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESUME_PENTEST_JOB, to, move call, move about)? {
@@ -3799,7 +3799,7 @@ pub fn start_pentest_job(req: StartPentestJobInput) -> StartPentestJobOutput
     w.field_opt("selectedFindingIds", req.selected_finding_ids)
     w.field_opt("scopeChanges", req.scope_changes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PENTEST_JOB, to, move call, move about)? {
@@ -4089,7 +4089,7 @@ pub fn update_code_review(req: UpdateCodeReviewInput) -> UpdateCodeReviewOutput
     w.field_opt("reportDestination", req.report_destination)
     w.field_opt("reportFilters", req.report_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CODE_REVIEW, to, move call, move about)? {
@@ -4128,7 +4128,7 @@ pub fn update_finding(req: UpdateFindingInput) -> ()
     w.field_opt("status", req.status)
     w.field_opt("customerNote", req.customer_note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FINDING, to, move call, move about)? {
@@ -4172,7 +4172,7 @@ pub fn update_integrated_resources(req: UpdateIntegratedResourcesInput) -> ()
     w.field_str("integrationId", req.integration_id)
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTEGRATED_RESOURCES, to, move call, move about)? {
@@ -4224,7 +4224,7 @@ pub fn update_integration(req: UpdateIntegrationInput) -> UpdateIntegrationOutpu
     w.field_str("integrationId", req.integration_id)
     w.field("webhookAction", req.webhook_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTEGRATION, to, move call, move about)? {
@@ -4277,7 +4277,7 @@ pub fn update_pentest(req: UpdatePentestInput) -> UpdatePentestOutput
     w.field_opt("cicdConfiguration", req.cicd_configuration)
     w.field_opt("testScope", req.test_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PENTEST, to, move call, move about)? {
@@ -4375,7 +4375,7 @@ pub fn update_security_requirement_pack(req: UpdateSecurityRequirementPackInput)
     w.field_opt("description", req.description)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SECURITY_REQUIREMENT_PACK, to, move call, move about)? {
@@ -4413,7 +4413,7 @@ pub fn update_target_domain(req: UpdateTargetDomainInput) -> UpdateTargetDomainO
     w.field_str("targetDomainId", req.target_domain_id)
     w.field("verificationMethod", req.verification_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TARGET_DOMAIN, to, move call, move about)? {
@@ -4457,7 +4457,7 @@ pub fn update_threat(req: UpdateThreatInput) -> UpdateThreatOutput
     w.field_opt("evidence", req.evidence)
     w.field_opt("recommendation", req.recommendation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_THREAT, to, move call, move about)? {
@@ -4494,7 +4494,7 @@ pub fn update_threat_model(req: UpdateThreatModelInput) -> UpdateThreatModelOutp
     w.field_opt("logConfig", req.log_config)
     w.field_opt("reportDestination", req.report_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_THREAT_MODEL, to, move call, move about)? {

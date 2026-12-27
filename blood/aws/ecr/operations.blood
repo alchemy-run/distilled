@@ -292,7 +292,7 @@ pub fn create_pull_through_cache_rule(req: CreatePullThroughCacheRuleRequest) ->
     w.field_opt("upstreamRoleArn", req.upstream_role_arn)
     w.field_opt("upstreamRepositoryPrefix", req.upstream_repository_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PULL_THROUGH_CACHE_RULE, to, move call, move about)? {
@@ -349,7 +349,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> CreateRepositoryRespon
     w.field_opt("imageScanningConfiguration", req.image_scanning_configuration)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REPOSITORY, to, move call, move about)? {
@@ -408,7 +408,7 @@ pub fn create_repository_creation_template(req: CreateRepositoryCreationTemplate
     w.field("appliedFor", req.applied_for)
     w.field_opt("customRoleArn", req.custom_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_REPOSITORY_CREATION_TEMPLATE, to, move call, move about)? {
@@ -844,7 +844,7 @@ pub fn describe_images(req: DescribeImagesRequest) -> DescribeImagesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMAGES, to, move call, move about)? {
@@ -1153,7 +1153,7 @@ pub fn describe_replication_backfill_results(req: DescribeReplicationBackfillRes
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_REPLICATION_BACKFILL_RESULTS, to, move call, move about)? {
@@ -1567,7 +1567,7 @@ pub fn get_lifecycle_policy_preview(req: GetLifecyclePolicyPreviewRequest) -> Ge
     w.field_opt("maxResults", req.max_results)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_LIFECYCLE_POLICY_PREVIEW, to, move call, move about)? {
@@ -1849,7 +1849,7 @@ pub fn list_image_referrers(req: ListImageReferrersRequest) -> ListImageReferrer
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IMAGE_REFERRERS, to, move call, move about)? {
@@ -1899,7 +1899,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IMAGES, to, move call, move about)? {
@@ -2287,7 +2287,7 @@ pub fn put_image_tag_mutability(req: PutImageTagMutabilityRequest) -> PutImageTa
     w.field("imageTagMutability", req.image_tag_mutability)
     w.field_opt("imageTagMutabilityExclusionFilters", req.image_tag_mutability_exclusion_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_IMAGE_TAG_MUTABILITY, to, move call, move about)? {
@@ -2417,7 +2417,7 @@ pub fn put_registry_scanning_configuration(req: PutRegistryScanningConfiguration
     w.field_opt("scanType", req.scan_type)
     w.field_opt("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_REGISTRY_SCANNING_CONFIGURATION, to, move call, move about)? {
@@ -2468,7 +2468,7 @@ pub fn put_replication_configuration(req: PutReplicationConfigurationRequest) ->
     w.begin_object()
     w.field("replicationConfiguration", req.replication_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_REPLICATION_CONFIGURATION, to, move call, move about)? {
@@ -2513,7 +2513,7 @@ pub fn put_signing_configuration(req: PutSigningConfigurationRequest) -> PutSign
     w.begin_object()
     w.field("signingConfiguration", req.signing_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_SIGNING_CONFIGURATION, to, move call, move about)? {
@@ -2943,7 +2943,7 @@ pub fn update_image_storage_class(req: UpdateImageStorageClassRequest) -> Update
     w.field("imageId", req.image_id)
     w.field("targetStorageClass", req.target_storage_class)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IMAGE_STORAGE_CLASS, to, move call, move about)? {
@@ -3046,7 +3046,7 @@ pub fn update_repository_creation_template(req: UpdateRepositoryCreationTemplate
     w.field_opt("appliedFor", req.applied_for)
     w.field_opt("customRoleArn", req.custom_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REPOSITORY_CREATION_TEMPLATE, to, move call, move about)? {

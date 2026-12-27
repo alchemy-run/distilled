@@ -44,7 +44,7 @@ pub fn create_agreement_acceptance(req: CreateAgreementAcceptanceRequest) -> Cre
     w.field_patch("userId", req.user_id)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGREEMENT_ACCEPTANCE, to, move call, move about)? {
@@ -248,7 +248,7 @@ pub fn update_agreement_acceptance(req: UpdateAgreementAcceptanceRequest) -> Upd
     w.field_patch("userId", req.user_id)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AGREEMENT_ACCEPTANCE, to, move call, move about)? {

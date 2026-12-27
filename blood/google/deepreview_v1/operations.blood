@@ -558,7 +558,7 @@ pub fn upload_media(req: UploadMediaRequest) -> Document
     w.field_opt("createTime", req.create_time)
     w.field_opt("latestReviewSummary", req.latest_review_summary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v1/documents"
@@ -605,7 +605,7 @@ pub fn upload_media_open(req: UploadMediaRequest, file: distilled.SessionFile) -
     w.field_opt("createTime", req.create_time)
     w.field_opt("latestReviewSummary", req.latest_review_summary)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v1/documents"

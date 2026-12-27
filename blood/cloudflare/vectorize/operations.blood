@@ -112,7 +112,7 @@ pub fn create_deprecated_index(req: CreateDeprecatedIndexRequest) -> CreateDepre
     w.field_opt("description", req.description)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEPRECATED_INDEX, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn create_metadata_index(req: CreateMetadataIndexRequest) -> CreateMetadataI
     w.field("indexType", req.index_type)
     w.field_str("propertyName", req.property_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METADATA_INDEX, to, move call, move about)? {
@@ -392,7 +392,7 @@ pub fn create_vectorize(req: CreateVectorizeRequest) -> CreateVectorizeResponse
     w.field_opt("description", req.description)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VECTORIZE, to, move call, move about)? {

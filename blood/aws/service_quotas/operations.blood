@@ -653,7 +653,7 @@ pub fn list_requested_service_quota_change_history(req: ListRequestedServiceQuot
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("QuotaRequestedAtLevel", req.quota_requested_at_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REQUESTED_SERVICE_QUOTA_CHANGE_HISTORY, to, move call, move about)? {
@@ -738,7 +738,7 @@ pub fn list_requested_service_quota_change_history_by_quota(req: ListRequestedSe
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("QuotaRequestedAtLevel", req.quota_requested_at_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REQUESTED_SERVICE_QUOTA_CHANGE_HISTORY_BY_QUOTA, to, move call, move about)? {
@@ -910,7 +910,7 @@ pub fn list_service_quotas(req: ListServiceQuotasRequest) -> ListServiceQuotasRe
     w.field_opt("QuotaCode", req.quota_code)
     w.field_opt("QuotaAppliedAtLevel", req.quota_applied_at_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SERVICE_QUOTAS, to, move call, move about)? {
@@ -1229,7 +1229,7 @@ pub fn start_auto_management(req: StartAutoManagementRequest) -> ()
     w.field_opt("NotificationArn", req.notification_arn)
     w.field_opt("ExclusionList", req.exclusion_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_AUTO_MANAGEMENT, to, move call, move about)? {
@@ -1459,7 +1459,7 @@ pub fn update_auto_management(req: UpdateAutoManagementRequest) -> ()
     w.field_opt("NotificationArn", req.notification_arn)
     w.field_opt("ExclusionList", req.exclusion_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AUTO_MANAGEMENT, to, move call, move about)? {

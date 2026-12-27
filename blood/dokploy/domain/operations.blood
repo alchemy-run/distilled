@@ -84,7 +84,7 @@ pub fn create_domain(req: CreateDomainRequest) -> std.json.Value
     w.field_patch("middlewares", req.middlewares)
     w.field_opt("forwardAuthEnabled", req.forward_auth_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> std.json.Value
     w.field_opt("enabled", req.enabled)
     w.field_str("domainId", req.domain_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {

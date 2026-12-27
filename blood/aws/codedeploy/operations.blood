@@ -89,7 +89,7 @@ pub fn batch_get_application_revisions(req: BatchGetApplicationRevisionsInput) -
     w.field_str("applicationName", req.application_name)
     w.field("revisions", req.revisions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_APPLICATION_REVISIONS, to, move call, move about)? {
@@ -423,7 +423,7 @@ pub fn continue_deployment(req: ContinueDeploymentInput) -> ()
     w.field_opt("deploymentId", req.deployment_id)
     w.field_opt("deploymentWaitType", req.deployment_wait_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CONTINUE_DEPLOYMENT, to, move call, move about)? {
@@ -473,7 +473,7 @@ pub fn create_application(req: CreateApplicationInput) -> CreateApplicationOutpu
     w.field_opt("computePlatform", req.compute_platform)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -556,7 +556,7 @@ pub fn create_deployment(req: CreateDeploymentInput) -> CreateDeploymentOutput
     w.field_opt("ec2DeploymentOptions", req.ec2_deployment_options)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DEPLOYMENT, to, move call, move about)? {
@@ -631,7 +631,7 @@ pub fn create_deployment_config(req: CreateDeploymentConfigInput) -> CreateDeplo
     w.field_opt("computePlatform", req.compute_platform)
     w.field_opt("zonalConfig", req.zonal_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DEPLOYMENT_CONFIG, to, move call, move about)? {
@@ -726,7 +726,7 @@ pub fn create_deployment_group(req: CreateDeploymentGroupInput) -> CreateDeploym
     w.field_opt("deploymentQueue", req.deployment_queue)
     w.field_opt("terminationHookEnabled", req.termination_hook_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DEPLOYMENT_GROUP, to, move call, move about)? {
@@ -1077,7 +1077,7 @@ pub fn get_application_revision(req: GetApplicationRevisionInput) -> GetApplicat
     w.field_str("applicationName", req.application_name)
     w.field("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APPLICATION_REVISION, to, move call, move about)? {
@@ -1401,7 +1401,7 @@ pub fn list_application_revisions(req: ListApplicationRevisionsInput) -> ListApp
     w.field_opt("deployed", req.deployed)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_APPLICATION_REVISIONS, to, move call, move about)? {
@@ -1711,7 +1711,7 @@ pub fn list_deployment_instances(req: ListDeploymentInstancesInput) -> ListDeplo
     w.field_opt("instanceStatusFilter", req.instance_status_filter)
     w.field_opt("instanceTypeFilter", req.instance_type_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEPLOYMENT_INSTANCES, to, move call, move about)? {
@@ -1898,7 +1898,7 @@ pub fn list_deployment_targets(req: ListDeploymentTargetsInput) -> ListDeploymen
     w.field_opt("nextToken", req.next_token)
     w.field_opt("targetFilters", req.target_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEPLOYMENT_TARGETS, to, move call, move about)? {
@@ -1989,7 +1989,7 @@ pub fn list_on_premises_instances(req: ListOnPremisesInstancesInput) -> ListOnPr
     w.field_opt("tagFilters", req.tag_filters)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ON_PREMISES_INSTANCES, to, move call, move about)? {
@@ -2085,7 +2085,7 @@ pub fn put_lifecycle_event_hook_execution_status(req: PutLifecycleEventHookExecu
     w.field_opt("lifecycleEventHookExecutionId", req.lifecycle_event_hook_execution_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_LIFECYCLE_EVENT_HOOK_EXECUTION_STATUS, to, move call, move about)? {
@@ -2133,7 +2133,7 @@ pub fn register_application_revision(req: RegisterApplicationRevisionInput) -> (
     w.field_opt("description", req.description)
     w.field("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_APPLICATION_REVISION, to, move call, move about)? {
@@ -2565,7 +2565,7 @@ pub fn update_deployment_group(req: UpdateDeploymentGroupInput) -> UpdateDeploym
     w.field_opt("deploymentQueue", req.deployment_queue)
     w.field_opt("terminationHookEnabled", req.termination_hook_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DEPLOYMENT_GROUP, to, move call, move about)? {

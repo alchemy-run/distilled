@@ -218,7 +218,7 @@ pub fn create_access_policies_access_levels(req: CreateAccessPoliciesAccessLevel
     w.field_opt("custom", req.custom)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_POLICIES_ACCESS_LEVELS, to, move call, move about)? {
@@ -275,7 +275,7 @@ pub fn create_access_policies_authorized_orgs_descs(req: CreateAccessPoliciesAut
     w.field_opt("name", req.name)
     w.field_opt("orgs", req.orgs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_POLICIES_AUTHORIZED_ORGS_DESCS, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn create_access_policies_service_perimeters(req: CreateAccessPoliciesServic
     w.field_opt("status", req.status)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_POLICIES_SERVICE_PERIMETERS, to, move call, move about)? {
@@ -394,7 +394,7 @@ pub fn create_organizations_gcp_user_access_bindings(req: CreateOrganizationsGcp
     w.field_opt("scopedAccessSettings", req.scoped_access_settings)
     w.field_opt("restrictedClientApplications", req.restricted_client_applications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_GCP_USER_ACCESS_BINDINGS, to, move call, move about)? {
@@ -1690,7 +1690,7 @@ pub fn patch_access_policies_access_levels(req: PatchAccessPoliciesAccessLevelsR
     w.field_opt("description", req.description)
     w.field_opt("custom", req.custom)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCESS_POLICIES_ACCESS_LEVELS, to, move call, move about)? {
@@ -1749,7 +1749,7 @@ pub fn patch_access_policies_authorized_orgs_descs(req: PatchAccessPoliciesAutho
     w.field_opt("authorizationDirection", req.authorization_direction)
     w.field_opt("orgs", req.orgs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCESS_POLICIES_AUTHORIZED_ORGS_DESCS, to, move call, move about)? {
@@ -1812,7 +1812,7 @@ pub fn patch_access_policies_service_perimeters(req: PatchAccessPoliciesServiceP
     w.field_opt("status", req.status)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCESS_POLICIES_SERVICE_PERIMETERS, to, move call, move about)? {
@@ -1874,7 +1874,7 @@ pub fn patch_organizations_gcp_user_access_bindings(req: PatchOrganizationsGcpUs
     w.field_opt("scopedAccessSettings", req.scoped_access_settings)
     w.field_opt("restrictedClientApplications", req.restricted_client_applications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_GCP_USER_ACCESS_BINDINGS, to, move call, move about)? {
@@ -1931,7 +1931,7 @@ pub fn replace_all_access_policies_access_levels(req: ReplaceAllAccessPoliciesAc
     w.field_opt("etag", req.etag)
     w.field_opt("accessLevels", req.access_levels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_ALL_ACCESS_POLICIES_ACCESS_LEVELS, to, move call, move about)? {
@@ -1987,7 +1987,7 @@ pub fn replace_all_access_policies_service_perimeters(req: ReplaceAllAccessPolic
     w.field_opt("etag", req.etag)
     w.field_opt("servicePerimeters", req.service_perimeters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_ALL_ACCESS_POLICIES_SERVICE_PERIMETERS, to, move call, move about)? {
@@ -2040,7 +2040,7 @@ pub fn set_iam_policy_access_policies(req: SetIamPolicyAccessPoliciesRequest) ->
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ACCESS_POLICIES, to, move call, move about)? {

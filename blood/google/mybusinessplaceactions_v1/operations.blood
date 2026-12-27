@@ -55,7 +55,7 @@ pub fn create_locations_place_action_links(req: CreateLocationsPlaceActionLinksR
     w.field_opt("uri", req.uri)
     w.field_opt("isEditable", req.is_editable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_PLACE_ACTION_LINKS, to, move call, move about)? {
@@ -326,7 +326,7 @@ pub fn patch_locations_place_action_links(req: PatchLocationsPlaceActionLinksReq
     w.field_opt("uri", req.uri)
     w.field_opt("isEditable", req.is_editable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_PLACE_ACTION_LINKS, to, move call, move about)? {

@@ -66,7 +66,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     w.field_opt("packages_and_scopes_permission", req.packages_and_scopes_permission)
     w.field_opt("orgs_permission", req.orgs_permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("npm-otp", "${req.npm_otp.expose()}".clone()))

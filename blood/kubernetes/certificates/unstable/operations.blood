@@ -52,7 +52,7 @@ pub fn create_certificates_v1beta1_cluster_trust_bundle(req: CreateCertificatesV
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CERTIFICATES_V1BETA1_CLUSTER_TRUST_BUNDLE, to, move call, move about)? {
@@ -111,7 +111,7 @@ pub fn create_certificates_v1beta1_namespaced_pod_certificate_request(req: Creat
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CERTIFICATES_V1BETA1_NAMESPACED_POD_CERTIFICATE_REQUEST, to, move call, move about)? {
@@ -671,7 +671,7 @@ pub fn patch_certificates_v1beta1_cluster_trust_bundle(req: PatchCertificatesV1b
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -741,7 +741,7 @@ pub fn patch_certificates_v1beta1_namespaced_pod_certificate_request(req: PatchC
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -812,7 +812,7 @@ pub fn patch_certificates_v1beta1_namespaced_pod_certificate_request_status(req:
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -992,7 +992,7 @@ pub fn replace_certificates_v1beta1_cluster_trust_bundle(req: ReplaceCertificate
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CERTIFICATES_V1BETA1_CLUSTER_TRUST_BUNDLE, to, move call, move about)? {
@@ -1054,7 +1054,7 @@ pub fn replace_certificates_v1beta1_namespaced_pod_certificate_request(req: Repl
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CERTIFICATES_V1BETA1_NAMESPACED_POD_CERTIFICATE_REQUEST, to, move call, move about)? {
@@ -1117,7 +1117,7 @@ pub fn replace_certificates_v1beta1_namespaced_pod_certificate_request_status(re
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_CERTIFICATES_V1BETA1_NAMESPACED_POD_CERTIFICATE_REQUEST_STATUS, to, move call, move about)? {

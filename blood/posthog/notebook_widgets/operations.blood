@@ -47,7 +47,7 @@ pub fn generate_reusable_widget(req: GenerateReusableWidgetRequest) -> ()
     w.field_opt("generation_operation", req.generation_operation)
     w.field_opt("expected_current_version_id", req.expected_current_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_REUSABLE_WIDGET, to, move call, move about)? {

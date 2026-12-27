@@ -51,7 +51,7 @@ pub fn app_service_certificate_orders_create_or_update(req: AppServiceCertificat
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_SERVICE_CERTIFICATE_ORDERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn app_service_certificate_orders_create_or_update_certificate(req: AppServi
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(APP_SERVICE_CERTIFICATE_ORDERS_CREATE_OR_UPDATE_CERTIFICATE, to, move call, move about)? {
@@ -940,7 +940,7 @@ pub fn update_app_service_certificate_order(req: UpdateAppServiceCertificateOrde
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_SERVICE_CERTIFICATE_ORDER, to, move call, move about)? {
@@ -983,7 +983,7 @@ pub fn update_app_service_certificate_order_certificate(req: UpdateAppServiceCer
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_SERVICE_CERTIFICATE_ORDER_CERTIFICATE, to, move call, move about)? {
@@ -1023,7 +1023,7 @@ pub fn validate_app_service_certificate_order_purchase_information(req: Validate
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_APP_SERVICE_CERTIFICATE_ORDER_PURCHASE_INFORMATION, to, move call, move about)? {

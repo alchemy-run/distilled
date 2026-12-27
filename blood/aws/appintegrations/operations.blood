@@ -59,7 +59,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("ApplicationType", req.application_type)
     w.field_opt("AuthConfig", req.auth_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -185,7 +185,7 @@ pub fn create_data_integration_association(req: CreateDataIntegrationAssociation
     w.field_str("ClientToken", token)
     w.field_opt("ExecutionConfiguration", req.execution_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_INTEGRATION_ASSOCIATION, to, move call, move about)? {
@@ -1304,7 +1304,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     w.field_opt("ApplicationType", req.application_type)
     w.field_opt("AuthConfig", req.auth_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -1423,7 +1423,7 @@ pub fn update_data_integration_association(req: UpdateDataIntegrationAssociation
     w.begin_object()
     w.field("ExecutionConfiguration", req.execution_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_INTEGRATION_ASSOCIATION, to, move call, move about)? {

@@ -95,7 +95,7 @@ pub fn bulk_get_keys(req: BulkGetKeysRequest) -> Option<BulkGetKeysResponseResul
     w.field_opt("type", req.r#type)
     w.field_opt("withMetadata", req.with_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_GET_KEYS, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     w.field_opt("mode", req.mode)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NAMESPACE, to, move call, move about)? {

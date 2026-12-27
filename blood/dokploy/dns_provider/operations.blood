@@ -34,7 +34,7 @@ pub fn create_dns_provider(req: CreateDnsProviderRequest) -> std.json.Value
     w.field_str("name", req.name)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS_PROVIDER, to, move call, move about)? {
@@ -76,7 +76,7 @@ pub fn create_dns_provider_record(req: CreateDnsProviderRecordRequest) -> std.js
     w.field_str("dnsProviderId", req.dns_provider_id)
     w.field_str("zoneId", req.zone_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DNS_PROVIDER_RECORD, to, move call, move about)? {
@@ -328,7 +328,7 @@ pub fn test_dns_provider_connection(req: TestDnsProviderConnectionRequest) -> st
     w.field_opt("dnsProviderId", req.dns_provider_id)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_DNS_PROVIDER_CONNECTION, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn update_dns_provider(req: UpdateDnsProviderRequest) -> std.json.Value
     w.field_str("name", req.name)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DNS_PROVIDER, to, move call, move about)? {
@@ -409,7 +409,7 @@ pub fn update_dns_provider_record(req: UpdateDnsProviderRecordRequest) -> std.js
     w.field_str("zoneId", req.zone_id)
     w.field_str("recordId", req.record_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DNS_PROVIDER_RECORD, to, move call, move about)? {

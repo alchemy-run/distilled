@@ -77,7 +77,7 @@ pub fn appeal_actioned_subject(req: AppealActionedSubjectRequest) -> SubjectView
     w.field_opt("reason", req.reason)
     w.field_opt("modTool", req.mod_tool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {

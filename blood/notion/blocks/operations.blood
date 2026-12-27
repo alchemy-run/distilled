@@ -38,7 +38,7 @@ pub fn append_block_children(req: AppendBlockChildrenRequest) -> AppendBlockChil
     w.field_opt("position", req.position)
     w.field_opt("notifications", req.notifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(APPEND_BLOCK_CHILDREN, to, move call, move about)? {

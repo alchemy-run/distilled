@@ -86,7 +86,7 @@ pub fn create_oauth_grant(req: CreateOauthGrantRequest) -> OauthGrant
     w.field_opt("response_type", req.response_type)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -195,7 +195,7 @@ pub fn create_passkey_challenge(req: CreatePasskeyChallengeRequest) -> PasskeyCh
     w.field("challenge_type", req.challenge_type)
     w.field_opt("passkey_id", req.passkey_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -962,7 +962,7 @@ pub fn set_user_notification_preferences(req: SetUserNotificationPreferencesRequ
     w.begin_object()
     w.field("preferences", req.preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_USER_NOTIFICATION_PREFERENCES, to, move call, move about)? {

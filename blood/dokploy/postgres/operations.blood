@@ -71,7 +71,7 @@ pub fn change_postgres_status(req: ChangePostgresStatusRequest) -> std.json.Valu
     w.field_str("postgresId", req.postgres_id)
     w.field("applicationStatus", req.application_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_POSTGRES_STATUS, to, move call, move about)? {
@@ -452,7 +452,7 @@ pub fn save_postgres_external_port(req: SavePostgresExternalPortRequest) -> std.
     w.field_str("postgresId", req.postgres_id)
     w.field("externalPort", req.external_port)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_POSTGRES_EXTERNAL_PORT, to, move call, move about)? {
@@ -652,7 +652,7 @@ pub fn update_postgres(req: UpdatePostgresRequest) -> std.json.Value
     w.field_patch("networkIds", req.network_ids)
     w.field_opt("detachDokployNetwork", req.detach_dokploy_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_POSTGRES, to, move call, move about)? {

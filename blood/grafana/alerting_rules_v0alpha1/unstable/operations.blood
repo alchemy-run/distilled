@@ -1125,7 +1125,7 @@ pub fn list_alert_rule_search_rules_v0alpha1(req: ListAlertRuleSearchRulesV0alph
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ALERT_RULE_SEARCH_RULES_V0ALPHA1, to, move call, move about)? {
@@ -1169,7 +1169,7 @@ pub fn list_alert_rule_search_v0alpha1(req: ListAlertRuleSearchV0alpha1Request) 
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ALERT_RULE_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1266,7 +1266,7 @@ pub fn list_config_search_v0alpha1(req: ListConfigSearchV0alpha1Request) -> Sear
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_CONFIG_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1362,7 +1362,7 @@ pub fn list_recording_rule_search_rules_v0alpha1(req: ListRecordingRuleSearchRul
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_RECORDING_RULE_SEARCH_RULES_V0ALPHA1, to, move call, move about)? {
@@ -1406,7 +1406,7 @@ pub fn list_recording_rule_search_v0alpha1(req: ListRecordingRuleSearchV0alpha1R
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_RECORDING_RULE_SEARCH_V0ALPHA1, to, move call, move about)? {
@@ -1503,7 +1503,7 @@ pub fn list_rule_sequence_search_v0alpha1(req: ListRuleSequenceSearchV0alpha1Req
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_RULE_SEQUENCE_SEARCH_V0ALPHA1, to, move call, move about)? {

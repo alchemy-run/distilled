@@ -2108,7 +2108,7 @@ pub fn put_bot_alias(req: PutBotAliasRequest) -> PutBotAliasResponse
     w.field_opt("conversationLogs", req.conversation_logs)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_BOT_ALIAS, to, move call, move about)? {
@@ -2314,7 +2314,7 @@ pub fn start_import(req: StartImportRequest) -> StartImportResponse
     w.field("mergeStrategy", req.merge_strategy)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_IMPORT, to, move call, move about)? {
@@ -2367,7 +2367,7 @@ pub fn start_migration(req: StartMigrationRequest) -> StartMigrationResponse
     w.field_str("v2BotRole", req.v2_bot_role)
     w.field("migrationStrategy", req.migration_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_MIGRATION, to, move call, move about)? {

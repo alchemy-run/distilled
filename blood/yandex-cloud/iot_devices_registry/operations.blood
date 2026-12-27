@@ -106,7 +106,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     w.field_opt("password", req.password)
     w.field_opt("logOptions", req.log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRY, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     w.field_opt("labels", req.labels)
     w.field_opt("logOptions", req.log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRY, to, move call, move about)? {

@@ -151,12 +151,13 @@ priv const COMPLETE_MULTIPART_UPLOAD: Vec<distilled.Spec> = [.{
 
 priv fn complete_multipart_upload_read(got: distilled.Got) -> CompleteMultipartUploadOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = aws.xml_body<CompleteMultipartUploadOutput>(got.response, [])?
-    value.expiration = got.response.header("x-amz-expiration")
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.version_id = got.response.header("x-amz-version-id")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.expiration = distilled.header_in(got.response, lengths, "x-amz-expiration")
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
     value
 }
 
@@ -372,16 +373,17 @@ priv const COPY_OBJECT: Vec<distilled.Spec> = [.{
 
 priv fn copy_object_read(got: distilled.Got) -> CopyObjectOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = CopyObjectOutput { copy_object_result: aws.xml_body<Option<CopyObjectResult>>(got.response, [])? }
-    value.expiration = got.response.header("x-amz-expiration")
-    value.copy_source_version_id = got.response.header("x-amz-copy-source-version-id")
-    value.version_id = got.response.header("x-amz-version-id")
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.sse_customer_algorithm = got.response.header("x-amz-server-side-encryption-customer-algorithm")
-    value.sse_customer_key_md5 = got.response.header("x-amz-server-side-encryption-customer-key-MD5")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.ssekms_encryption_context = if got.response.header("x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.expiration = distilled.header_in(got.response, lengths, "x-amz-expiration")
+    value.copy_source_version_id = distilled.header_in(got.response, lengths, "x-amz-copy-source-version-id")
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.sse_customer_algorithm = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-algorithm")
+    value.sse_customer_key_md5 = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-key-MD5")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.ssekms_encryption_context = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
     value
 }
 
@@ -1084,18 +1086,19 @@ priv const CREATE_MULTIPART_UPLOAD: Vec<distilled.Spec> = [.{
 
 priv fn create_multipart_upload_read(got: distilled.Got) -> CreateMultipartUploadOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = aws.xml_body<CreateMultipartUploadOutput>(got.response, [])?
-    value.abort_date = got.response.header("x-amz-abort-date")
-    value.abort_rule_id = got.response.header("x-amz-abort-rule-id")
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.sse_customer_algorithm = got.response.header("x-amz-server-side-encryption-customer-algorithm")
-    value.sse_customer_key_md5 = got.response.header("x-amz-server-side-encryption-customer-key-MD5")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.ssekms_encryption_context = if got.response.header("x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
-    value.checksum_algorithm = if got.response.header("x-amz-checksum-algorithm") is .Some(h) { .Some(ChecksumAlgorithm.from_str(h)) } else { .None }
-    value.checksum_type = if got.response.header("x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
-    value.version_id = got.response.header("x-amz-version-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.abort_date = distilled.header_in(got.response, lengths, "x-amz-abort-date")
+    value.abort_rule_id = distilled.header_in(got.response, lengths, "x-amz-abort-rule-id")
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.sse_customer_algorithm = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-algorithm")
+    value.sse_customer_key_md5 = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-key-MD5")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.ssekms_encryption_context = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    value.checksum_algorithm = if distilled.header_in(got.response, lengths, "x-amz-checksum-algorithm") is .Some(h) { .Some(ChecksumAlgorithm.from_str(h)) } else { .None }
+    value.checksum_type = if distilled.header_in(got.response, lengths, "x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
     value
 }
 
@@ -1434,10 +1437,11 @@ priv const CREATE_SESSION: Vec<distilled.Spec> = [.{
 
 priv fn create_session_read(got: distilled.Got) -> CreateSessionOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = aws.xml_body<CreateSessionOutput>(got.response, [])?
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.ssekms_encryption_context = if got.response.header("x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.ssekms_encryption_context = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -5466,10 +5470,11 @@ priv const GET_OBJECT_ATTRIBUTES: Vec<distilled.Spec> = [.{
 
 priv fn get_object_attributes_read(got: distilled.Got) -> GetObjectAttributesOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = aws.xml_body<GetObjectAttributesOutput>(got.response, [])?
-    value.delete_marker = if got.response.header("x-amz-delete-marker") is .Some(h) { .Some(h == "true") } else { .None }
-    value.last_modified = got.response.header("Last-Modified")
-    value.version_id = got.response.header("x-amz-version-id")
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.delete_marker = if distilled.header_in(got.response, lengths, "x-amz-delete-marker") is .Some(h) { .Some(h == "true") } else { .None }
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
     value
 }
 
@@ -6218,11 +6223,12 @@ priv const HEAD_BUCKET: Vec<distilled.Spec> = [.{
 
 priv fn head_bucket_read(got: distilled.Got) -> HeadBucketOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = HeadBucketOutput {}
-    value.bucket_arn = got.response.header("x-amz-bucket-arn")
-    value.bucket_location_type = if got.response.header("x-amz-bucket-location-type") is .Some(h) { .Some(LocationType.from_str(h)) } else { .None }
-    value.bucket_location_name = got.response.header("x-amz-bucket-location-name")
-    value.bucket_region = got.response.header("x-amz-bucket-region")
-    value.access_point_alias = if got.response.header("x-amz-access-point-alias") is .Some(h) { .Some(h == "true") } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.bucket_arn = distilled.header_in(got.response, lengths, "x-amz-bucket-arn")
+    value.bucket_location_type = if distilled.header_in(got.response, lengths, "x-amz-bucket-location-type") is .Some(h) { .Some(LocationType.from_str(h)) } else { .None }
+    value.bucket_location_name = distilled.header_in(got.response, lengths, "x-amz-bucket-location-name")
+    value.bucket_region = distilled.header_in(got.response, lengths, "x-amz-bucket-region")
+    value.access_point_alias = if distilled.header_in(got.response, lengths, "x-amz-access-point-alias") is .Some(h) { .Some(h == "true") } else { .None }
     value
 }
 
@@ -6333,52 +6339,53 @@ priv const HEAD_OBJECT: Vec<distilled.Spec> = [.{
 
 priv fn head_object_read(got: distilled.Got) -> HeadObjectOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = HeadObjectOutput {}
-    value.delete_marker = if got.response.header("x-amz-delete-marker") is .Some(h) { .Some(h == "true") } else { .None }
-    value.accept_ranges = got.response.header("accept-ranges")
-    value.expiration = got.response.header("x-amz-expiration")
-    value.restore = got.response.header("x-amz-restore")
-    value.archive_status = if got.response.header("x-amz-archive-status") is .Some(h) { .Some(ArchiveStatus.from_str(h)) } else { .None }
-    value.last_modified = got.response.header("Last-Modified")
-    value.content_length = distilled.header_int(got.response.header("Content-Length"))
-    value.checksum_crc32 = got.response.header("x-amz-checksum-crc32")
-    value.checksum_crc32_c = got.response.header("x-amz-checksum-crc32c")
-    value.checksum_crc64_nvme = got.response.header("x-amz-checksum-crc64nvme")
-    value.checksum_sha1 = got.response.header("x-amz-checksum-sha1")
-    value.checksum_sha256 = got.response.header("x-amz-checksum-sha256")
-    value.checksum_sha512 = got.response.header("x-amz-checksum-sha512")
-    value.checksum_md5 = got.response.header("x-amz-checksum-md5")
-    value.checksum_xxhash64 = got.response.header("x-amz-checksum-xxhash64")
-    value.checksum_xxhash3 = got.response.header("x-amz-checksum-xxhash3")
-    value.checksum_xxhash128 = got.response.header("x-amz-checksum-xxhash128")
-    value.checksum_type = if got.response.header("x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
-    value.e_tag = got.response.header("ETag")
-    value.missing_meta = distilled.header_int(got.response.header("x-amz-missing-meta"))
-    value.version_id = got.response.header("x-amz-version-id")
-    value.cache_control = got.response.header("Cache-Control")
-    value.content_disposition = got.response.header("Content-Disposition")
-    value.content_encoding = got.response.header("Content-Encoding")
-    value.content_language = got.response.header("Content-Language")
-    value.content_type = got.response.header("Content-Type")
-    value.content_range = got.response.header("Content-Range")
-    value.expires = got.response.header("Expires")
-    value.website_redirect_location = got.response.header("x-amz-website-redirect-location")
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.delete_marker = if distilled.header_in(got.response, lengths, "x-amz-delete-marker") is .Some(h) { .Some(h == "true") } else { .None }
+    value.accept_ranges = distilled.header_in(got.response, lengths, "accept-ranges")
+    value.expiration = distilled.header_in(got.response, lengths, "x-amz-expiration")
+    value.restore = distilled.header_in(got.response, lengths, "x-amz-restore")
+    value.archive_status = if distilled.header_in(got.response, lengths, "x-amz-archive-status") is .Some(h) { .Some(ArchiveStatus.from_str(h)) } else { .None }
+    value.last_modified = distilled.header_in(got.response, lengths, "Last-Modified")
+    value.content_length = distilled.header_int(distilled.header_in(got.response, lengths, "Content-Length"))
+    value.checksum_crc32 = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32")
+    value.checksum_crc32_c = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32c")
+    value.checksum_crc64_nvme = distilled.header_in(got.response, lengths, "x-amz-checksum-crc64nvme")
+    value.checksum_sha1 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha1")
+    value.checksum_sha256 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha256")
+    value.checksum_sha512 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha512")
+    value.checksum_md5 = distilled.header_in(got.response, lengths, "x-amz-checksum-md5")
+    value.checksum_xxhash64 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash64")
+    value.checksum_xxhash3 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash3")
+    value.checksum_xxhash128 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash128")
+    value.checksum_type = if distilled.header_in(got.response, lengths, "x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.missing_meta = distilled.header_int(distilled.header_in(got.response, lengths, "x-amz-missing-meta"))
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
+    value.cache_control = distilled.header_in(got.response, lengths, "Cache-Control")
+    value.content_disposition = distilled.header_in(got.response, lengths, "Content-Disposition")
+    value.content_encoding = distilled.header_in(got.response, lengths, "Content-Encoding")
+    value.content_language = distilled.header_in(got.response, lengths, "Content-Language")
+    value.content_type = distilled.header_in(got.response, lengths, "Content-Type")
+    value.content_range = distilled.header_in(got.response, lengths, "Content-Range")
+    value.expires = distilled.header_in(got.response, lengths, "Expires")
+    value.website_redirect_location = distilled.header_in(got.response, lengths, "x-amz-website-redirect-location")
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
     value.metadata = .Some(distilled.prefixed_headers(got.response, "x-amz-meta-"))
-    value.sse_customer_algorithm = got.response.header("x-amz-server-side-encryption-customer-algorithm")
-    value.sse_customer_key_md5 = got.response.header("x-amz-server-side-encryption-customer-key-MD5")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.storage_class = if got.response.header("x-amz-storage-class") is .Some(h) { .Some(StorageClass.from_str(h)) } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
-    value.replication_status = if got.response.header("x-amz-replication-status") is .Some(h) { .Some(ReplicationStatus.from_str(h)) } else { .None }
-    value.parts_count = distilled.header_int(got.response.header("x-amz-mp-parts-count"))
-    value.tag_count = distilled.header_int(got.response.header("x-amz-tagging-count"))
-    value.object_lock_mode = if got.response.header("x-amz-object-lock-mode") is .Some(h) { .Some(ObjectLockMode.from_str(h)) } else { .None }
-    value.object_lock_retain_until_date = got.response.header("x-amz-object-lock-retain-until-date")
-    value.object_lock_legal_hold_status = if got.response.header("x-amz-object-lock-legal-hold") is .Some(h) { .Some(ObjectLockLegalHoldStatus.from_str(h)) } else { .None }
-    value.object_lock_event_hold = if got.response.header("x-amz-object-lock-event-hold") is .Some(h) { .Some(ObjectLockEventHold.from_str(h)) } else { .None }
-    value.object_lock_event_hold_duration_days = distilled.header_int(got.response.header("x-amz-object-lock-event-hold-duration-days"))
-    value.object_lock_event_hold_duration_years = distilled.header_int(got.response.header("x-amz-object-lock-event-hold-duration-years"))
+    value.sse_customer_algorithm = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-algorithm")
+    value.sse_customer_key_md5 = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-key-MD5")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.storage_class = if distilled.header_in(got.response, lengths, "x-amz-storage-class") is .Some(h) { .Some(StorageClass.from_str(h)) } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    value.replication_status = if distilled.header_in(got.response, lengths, "x-amz-replication-status") is .Some(h) { .Some(ReplicationStatus.from_str(h)) } else { .None }
+    value.parts_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-amz-mp-parts-count"))
+    value.tag_count = distilled.header_int(distilled.header_in(got.response, lengths, "x-amz-tagging-count"))
+    value.object_lock_mode = if distilled.header_in(got.response, lengths, "x-amz-object-lock-mode") is .Some(h) { .Some(ObjectLockMode.from_str(h)) } else { .None }
+    value.object_lock_retain_until_date = distilled.header_in(got.response, lengths, "x-amz-object-lock-retain-until-date")
+    value.object_lock_legal_hold_status = if distilled.header_in(got.response, lengths, "x-amz-object-lock-legal-hold") is .Some(h) { .Some(ObjectLockLegalHoldStatus.from_str(h)) } else { .None }
+    value.object_lock_event_hold = if distilled.header_in(got.response, lengths, "x-amz-object-lock-event-hold") is .Some(h) { .Some(ObjectLockEventHold.from_str(h)) } else { .None }
+    value.object_lock_event_hold_duration_days = distilled.header_int(distilled.header_in(got.response, lengths, "x-amz-object-lock-event-hold-duration-days"))
+    value.object_lock_event_hold_duration_years = distilled.header_int(distilled.header_in(got.response, lengths, "x-amz-object-lock-event-hold-duration-years"))
     value
 }
 
@@ -7786,10 +7793,11 @@ priv const LIST_PARTS: Vec<distilled.Spec> = [.{
 
 priv fn list_parts_read(got: distilled.Got) -> ListPartsOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = aws.xml_body<ListPartsOutput>(got.response, [])?
-    value.abort_date = got.response.header("x-amz-abort-date")
-    value.abort_rule_id = got.response.header("x-amz-abort-rule-id")
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
-    value.version_id = got.response.header("x-amz-version-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.abort_date = distilled.header_in(got.response, lengths, "x-amz-abort-date")
+    value.abort_rule_id = distilled.header_in(got.response, lengths, "x-amz-abort-rule-id")
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
     value
 }
 
@@ -10076,28 +10084,29 @@ priv const PUT_OBJECT: Vec<distilled.Spec> = [.{
 
 priv fn put_object_read(got: distilled.Got) -> PutObjectOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = PutObjectOutput {}
-    value.expiration = got.response.header("x-amz-expiration")
-    value.e_tag = got.response.header("ETag")
-    value.checksum_crc32 = got.response.header("x-amz-checksum-crc32")
-    value.checksum_crc32_c = got.response.header("x-amz-checksum-crc32c")
-    value.checksum_crc64_nvme = got.response.header("x-amz-checksum-crc64nvme")
-    value.checksum_sha1 = got.response.header("x-amz-checksum-sha1")
-    value.checksum_sha256 = got.response.header("x-amz-checksum-sha256")
-    value.checksum_sha512 = got.response.header("x-amz-checksum-sha512")
-    value.checksum_md5 = got.response.header("x-amz-checksum-md5")
-    value.checksum_xxhash64 = got.response.header("x-amz-checksum-xxhash64")
-    value.checksum_xxhash3 = got.response.header("x-amz-checksum-xxhash3")
-    value.checksum_xxhash128 = got.response.header("x-amz-checksum-xxhash128")
-    value.checksum_type = if got.response.header("x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.version_id = got.response.header("x-amz-version-id")
-    value.sse_customer_algorithm = got.response.header("x-amz-server-side-encryption-customer-algorithm")
-    value.sse_customer_key_md5 = got.response.header("x-amz-server-side-encryption-customer-key-MD5")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.ssekms_encryption_context = if got.response.header("x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.size = distilled.header_int(got.response.header("x-amz-object-size"))
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.expiration = distilled.header_in(got.response, lengths, "x-amz-expiration")
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.checksum_crc32 = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32")
+    value.checksum_crc32_c = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32c")
+    value.checksum_crc64_nvme = distilled.header_in(got.response, lengths, "x-amz-checksum-crc64nvme")
+    value.checksum_sha1 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha1")
+    value.checksum_sha256 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha256")
+    value.checksum_sha512 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha512")
+    value.checksum_md5 = distilled.header_in(got.response, lengths, "x-amz-checksum-md5")
+    value.checksum_xxhash64 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash64")
+    value.checksum_xxhash3 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash3")
+    value.checksum_xxhash128 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash128")
+    value.checksum_type = if distilled.header_in(got.response, lengths, "x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
+    value.sse_customer_algorithm = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-algorithm")
+    value.sse_customer_key_md5 = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-key-MD5")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.ssekms_encryption_context = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-context") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.size = distilled.header_int(distilled.header_in(got.response, lengths, "x-amz-object-size"))
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
     value
 }
 
@@ -10588,21 +10597,22 @@ priv const PUT_OBJECT_ANNOTATION: Vec<distilled.Spec> = [.{
 
 priv fn put_object_annotation_read(got: distilled.Got) -> PutObjectAnnotationOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = aws.xml_body<PutObjectAnnotationOutput>(got.response, [])?
-    value.object_version_id = got.response.header("x-amz-object-version-id")
-    value.e_tag = got.response.header("ETag")
-    value.checksum_crc32 = got.response.header("x-amz-checksum-crc32")
-    value.checksum_crc32_c = got.response.header("x-amz-checksum-crc32c")
-    value.checksum_crc64_nvme = got.response.header("x-amz-checksum-crc64nvme")
-    value.checksum_sha1 = got.response.header("x-amz-checksum-sha1")
-    value.checksum_sha256 = got.response.header("x-amz-checksum-sha256")
-    value.checksum_sha512 = got.response.header("x-amz-checksum-sha512")
-    value.checksum_md5 = got.response.header("x-amz-checksum-md5")
-    value.checksum_xxhash64 = got.response.header("x-amz-checksum-xxhash64")
-    value.checksum_xxhash3 = got.response.header("x-amz-checksum-xxhash3")
-    value.checksum_xxhash128 = got.response.header("x-amz-checksum-xxhash128")
-    value.checksum_type = if got.response.header("x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    let lengths = distilled.header_lengths(got.response)
+    value.object_version_id = distilled.header_in(got.response, lengths, "x-amz-object-version-id")
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.checksum_crc32 = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32")
+    value.checksum_crc32_c = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32c")
+    value.checksum_crc64_nvme = distilled.header_in(got.response, lengths, "x-amz-checksum-crc64nvme")
+    value.checksum_sha1 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha1")
+    value.checksum_sha256 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha256")
+    value.checksum_sha512 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha512")
+    value.checksum_md5 = distilled.header_in(got.response, lengths, "x-amz-checksum-md5")
+    value.checksum_xxhash64 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash64")
+    value.checksum_xxhash3 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash3")
+    value.checksum_xxhash128 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash128")
+    value.checksum_type = if distilled.header_in(got.response, lengths, "x-amz-checksum-type") is .Some(h) { .Some(ChecksumType.from_str(h)) } else { .None }
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
     value
 }
 
@@ -12004,24 +12014,25 @@ priv const UPLOAD_PART: Vec<distilled.Spec> = [.{
 
 priv fn upload_part_read(got: distilled.Got) -> UploadPartOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadPartOutput {}
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.e_tag = got.response.header("ETag")
-    value.checksum_crc32 = got.response.header("x-amz-checksum-crc32")
-    value.checksum_crc32_c = got.response.header("x-amz-checksum-crc32c")
-    value.checksum_crc64_nvme = got.response.header("x-amz-checksum-crc64nvme")
-    value.checksum_sha1 = got.response.header("x-amz-checksum-sha1")
-    value.checksum_sha256 = got.response.header("x-amz-checksum-sha256")
-    value.checksum_sha512 = got.response.header("x-amz-checksum-sha512")
-    value.checksum_md5 = got.response.header("x-amz-checksum-md5")
-    value.checksum_xxhash64 = got.response.header("x-amz-checksum-xxhash64")
-    value.checksum_xxhash3 = got.response.header("x-amz-checksum-xxhash3")
-    value.checksum_xxhash128 = got.response.header("x-amz-checksum-xxhash128")
-    value.sse_customer_algorithm = got.response.header("x-amz-server-side-encryption-customer-algorithm")
-    value.sse_customer_key_md5 = got.response.header("x-amz-server-side-encryption-customer-key-MD5")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
-    value.version_id = got.response.header("x-amz-version-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.e_tag = distilled.header_in(got.response, lengths, "ETag")
+    value.checksum_crc32 = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32")
+    value.checksum_crc32_c = distilled.header_in(got.response, lengths, "x-amz-checksum-crc32c")
+    value.checksum_crc64_nvme = distilled.header_in(got.response, lengths, "x-amz-checksum-crc64nvme")
+    value.checksum_sha1 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha1")
+    value.checksum_sha256 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha256")
+    value.checksum_sha512 = distilled.header_in(got.response, lengths, "x-amz-checksum-sha512")
+    value.checksum_md5 = distilled.header_in(got.response, lengths, "x-amz-checksum-md5")
+    value.checksum_xxhash64 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash64")
+    value.checksum_xxhash3 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash3")
+    value.checksum_xxhash128 = distilled.header_in(got.response, lengths, "x-amz-checksum-xxhash128")
+    value.sse_customer_algorithm = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-algorithm")
+    value.sse_customer_key_md5 = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-key-MD5")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
     value
 }
 
@@ -12265,14 +12276,15 @@ priv const UPLOAD_PART_COPY: Vec<distilled.Spec> = [.{
 
 priv fn upload_part_copy_read(got: distilled.Got) -> UploadPartCopyOutput needs { distilled.Validation } fails { http.ClientError } {
     let value = UploadPartCopyOutput { copy_part_result: aws.xml_body<Option<CopyPartResult>>(got.response, [])? }
-    value.copy_source_version_id = got.response.header("x-amz-copy-source-version-id")
-    value.server_side_encryption = if got.response.header("x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
-    value.sse_customer_algorithm = got.response.header("x-amz-server-side-encryption-customer-algorithm")
-    value.sse_customer_key_md5 = got.response.header("x-amz-server-side-encryption-customer-key-MD5")
-    value.ssekms_key_id = if got.response.header("x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
-    value.bucket_key_enabled = if got.response.header("x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
-    value.request_charged = if got.response.header("x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
-    value.version_id = got.response.header("x-amz-version-id")
+    let lengths = distilled.header_lengths(got.response)
+    value.copy_source_version_id = distilled.header_in(got.response, lengths, "x-amz-copy-source-version-id")
+    value.server_side_encryption = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption") is .Some(h) { .Some(ServerSideEncryption.from_str(h)) } else { .None }
+    value.sse_customer_algorithm = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-algorithm")
+    value.sse_customer_key_md5 = distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-customer-key-MD5")
+    value.ssekms_key_id = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-aws-kms-key-id") is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }
+    value.bucket_key_enabled = if distilled.header_in(got.response, lengths, "x-amz-server-side-encryption-bucket-key-enabled") is .Some(h) { .Some(h == "true") } else { .None }
+    value.request_charged = if distilled.header_in(got.response, lengths, "x-amz-request-charged") is .Some(h) { .Some(RequestCharged.from_str(h)) } else { .None }
+    value.version_id = distilled.header_in(got.response, lengths, "x-amz-version-id")
     value
 }
 

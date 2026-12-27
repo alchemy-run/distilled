@@ -41,7 +41,7 @@ pub fn create_customer_task(req: CreateCustomerTaskRequest) -> CustomerTask
     w.field_opt("status", req.status)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOMER_TASK, to, move call, move about)? {
@@ -111,7 +111,7 @@ pub fn customer_tasks_bulk_update_create(req: CustomerTasksBulkUpdateCreateReque
     w.field("task_ids", req.task_ids)
     w.field("updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CUSTOMER_TASKS_BULK_UPDATE_CREATE, to, move call, move about)? {
@@ -323,7 +323,7 @@ pub fn update_customer_task(req: UpdateCustomerTaskRequest) -> CustomerTask
     w.field_str("name", req.name)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_TASK, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn update_customer_tasks_partial(req: UpdateCustomerTasksPartialRequest) -> 
     w.field_opt("name", req.name)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_TASKS_PARTIAL, to, move call, move about)? {

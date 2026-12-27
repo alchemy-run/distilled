@@ -36,7 +36,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CreateCommentResponseBody
     w.field_opt("markdown", req.markdown)
     w.field_opt("discussion_id", req.discussion_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMENT, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> UpdateCommentResponseBody
     w.field_opt("rich_text", req.rich_text)
     w.field_opt("markdown", req.markdown)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMMENT, to, move call, move about)? {

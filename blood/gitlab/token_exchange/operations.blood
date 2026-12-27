@@ -45,7 +45,7 @@ pub fn create_token_exchange(req: CreateTokenExchangeRequest) -> APIEntitiesAuth
     w.field_patch("resource", req.resource)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN_EXCHANGE, to, move call, move about)? {

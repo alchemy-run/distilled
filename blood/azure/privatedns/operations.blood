@@ -840,7 +840,7 @@ pub fn update_virtual_network_link(req: UpdateVirtualNetworkLinkRequest) -> Upda
     w.field_opt("location", req.location)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIRTUAL_NETWORK_LINK, to, move call, move about)? {
@@ -892,7 +892,7 @@ pub fn virtual_network_links_create_or_update(req: VirtualNetworkLinksCreateOrUp
     w.field_opt("location", req.location)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_NETWORK_LINKS_CREATE_OR_UPDATE, to, move call, move about)? {

@@ -186,7 +186,7 @@ pub fn move_page(req: MovePageRequest) -> MovePageResponseBody
     w.field("parent", req.parent)
     w.field_opt("missing_properties", req.missing_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MOVE_PAGE, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn update_page_markdown(req: UpdatePageMarkdownRequest) -> PageMarkdownRespo
     w.field_opt("update_content", req.update_content)
     w.field_opt("replace_content", req.replace_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PAGE_MARKDOWN, to, move call, move about)? {

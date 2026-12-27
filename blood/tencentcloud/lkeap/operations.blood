@@ -74,7 +74,7 @@ pub fn chat_completions(req: ChatCompletionsRequest) -> ChatCompletionsResponse
     w.field_opt("EnableSearch", req.enable_search)
     w.field_opt("Thinking", req.thinking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -1097,7 +1097,7 @@ pub fn insert_datasets(req: InsertDatasetsRequest) -> Dataset
     w.field_opt("description", req.description)
     w.field_opt("friendlyName", req.friendly_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_DATASETS, to, move call, move about)? {
@@ -1317,7 +1317,7 @@ pub fn insert_routines(req: InsertRoutinesRequest) -> Routine
     w.field_opt("returnTableType", req.return_table_type)
     w.field_opt("returnType", req.return_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ROUTINES, to, move call, move about)? {
@@ -1483,7 +1483,7 @@ pub fn insert_tables(req: InsertTablesRequest) -> Table
     w.field_opt("etag", req.etag)
     w.field_opt("numCurrentPhysicalBytes", req.num_current_physical_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TABLES, to, move call, move about)? {
@@ -2131,7 +2131,7 @@ pub fn patch_datasets(req: PatchDatasetsRequest) -> Dataset
     w.field_opt("description", req.description)
     w.field_opt("friendlyName", req.friendly_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DATASETS, to, move call, move about)? {
@@ -2316,7 +2316,7 @@ pub fn patch_tables(req: PatchTablesRequest) -> Table
     w.field_opt("etag", req.etag)
     w.field_opt("numCurrentPhysicalBytes", req.num_current_physical_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TABLES, to, move call, move about)? {
@@ -2450,7 +2450,7 @@ pub fn set_iam_policy_routines(req: SetIamPolicyRoutinesRequest) -> Policy
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_ROUTINES, to, move call, move about)? {
@@ -2502,7 +2502,7 @@ pub fn set_iam_policy_tables(req: SetIamPolicyTablesRequest) -> Policy
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_TABLES, to, move call, move about)? {
@@ -2808,7 +2808,7 @@ pub fn update_datasets(req: UpdateDatasetsRequest) -> Dataset
     w.field_opt("description", req.description)
     w.field_opt("friendlyName", req.friendly_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATASETS, to, move call, move about)? {
@@ -2882,7 +2882,7 @@ pub fn update_routines(req: UpdateRoutinesRequest) -> Routine
     w.field_opt("returnTableType", req.return_table_type)
     w.field_opt("returnType", req.return_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ROUTINES, to, move call, move about)? {
@@ -3054,7 +3054,7 @@ pub fn update_tables(req: UpdateTablesRequest) -> Table
     w.field_opt("etag", req.etag)
     w.field_opt("numCurrentPhysicalBytes", req.num_current_physical_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TABLES, to, move call, move about)? {

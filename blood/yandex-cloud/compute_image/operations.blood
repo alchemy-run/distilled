@@ -45,7 +45,7 @@ pub fn create_image(req: CreateImageRequest) -> CreateImageResponse
     w.field_opt("pooled", req.pooled)
     w.field_opt("hardwareGeneration", req.hardware_generation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMAGE, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {

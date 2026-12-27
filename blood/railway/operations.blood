@@ -32,7 +32,7 @@ pub fn access_group_create<T: distilled.graphql.Selection + std.Json>(req: Acces
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation AccessGroupCreate($$input: AccessGroupCreateInput!)", "accessGroupCreate(input: $$input)", "AccessGroupCreate", target, data)
     match move distilled.call(ACCESS_GROUP_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -219,7 +219,7 @@ pub fn access_group_update<T: distilled.graphql.Selection + std.Json>(req: Acces
     w.field_str("id", req.id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation AccessGroupUpdate($$id: String!, $$input: AccessGroupUpdateInput!)", "accessGroupUpdate(id: $$id, input: $$input)", "AccessGroupUpdate", target, data)
     match move distilled.call(ACCESS_GROUP_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -281,7 +281,7 @@ pub fn agent_dashboard_feedback_create(req: AgentDashboardFeedbackCreateArgs) ->
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation AgentDashboardFeedbackCreate($$input: AgentDashboardFeedbackInput!)", "agentDashboardFeedbackCreate(input: $$input)", "AgentDashboardFeedbackCreate", target, data)
     match move distilled.call(AGENT_DASHBOARD_FEEDBACK_CREATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -600,7 +600,7 @@ pub fn audit_logs<T: distilled.graphql.Selection + std.Json>(req: AuditLogsArgs)
     w.field_opt("sort", req.sort)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query AuditLogs($$after: String, $$before: String, $$filter: AuditLogFilterInput, $$first: Int, $$last: Int, $$sort: SortOrder, $$workspaceId: String!)", "auditLogs(after: $$after, before: $$before, filter: $$filter, first: $$first, last: $$last, sort: $$sort, workspaceId: $$workspaceId)", "AuditLogs", target, data)
     match move distilled.call(AUDIT_LOGS, to, move call, move about)? {
         .Got(got) => got.json<distilled.graphql.Edges<T>>()?
@@ -1687,7 +1687,7 @@ pub fn cloud_agent_create<T: distilled.graphql.Selection + std.Json>(req: CloudA
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CloudAgentCreate($$input: CloudAgentCreateInput!)", "cloudAgentCreate(input: $$input)", "CloudAgentCreate", target, data)
     match move distilled.call(CLOUD_AGENT_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -1758,7 +1758,7 @@ pub fn cloud_agent_deploy<T: distilled.graphql.Selection + std.Json>(req: CloudA
     w.field_opt("regions", req.regions)
     w.field_opt("serviceName", req.service_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CloudAgentDeploy($$id: ID!, $$path: String, $$regions: JSON, $$serviceName: String)", "cloudAgentDeploy(id: $$id, path: $$path, regions: $$regions, serviceName: $$serviceName)", "CloudAgentDeploy", target, data)
     match move distilled.call(CLOUD_AGENT_DEPLOY, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -1788,7 +1788,7 @@ pub fn cloud_agent_experience_report(req: CloudAgentExperienceReportArgs) -> boo
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation CloudAgentExperienceReport($$input: CloudAgentExperienceReportInput!)", "cloudAgentExperienceReport(input: $$input)", "CloudAgentExperienceReport", target, data)
     match move distilled.call(CLOUD_AGENT_EXPERIENCE_REPORT, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -1818,7 +1818,7 @@ pub fn cloud_agent_feedback_create(req: CloudAgentFeedbackCreateArgs) -> str
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<str>("mutation CloudAgentFeedbackCreate($$input: CloudAgentFeedbackInput!)", "cloudAgentFeedbackCreate(input: $$input)", "CloudAgentFeedbackCreate", target, data)
     match move distilled.call(CLOUD_AGENT_FEEDBACK_CREATE, to, move call, move about)? {
         .Got(got) => got.json<str>()?
@@ -1859,7 +1859,7 @@ pub fn cloud_agent_fork<T: distilled.graphql.Selection + std.Json>(req: CloudAge
     w.field_opt("sessionId", req.session_id)
     w.field_opt("variables", req.variables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CloudAgentFork($$id: ID!, $$name: String, $$prompt: String, $$sessionId: String, $$variables: JSON)", "cloudAgentFork(id: $$id, name: $$name, prompt: $$prompt, sessionId: $$sessionId, variables: $$variables)", "CloudAgentFork", target, data)
     match move distilled.call(CLOUD_AGENT_FORK, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -2308,7 +2308,7 @@ pub fn cloud_agent_task_dispatch<T: distilled.graphql.Selection + std.Json>(req:
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CloudAgentTaskDispatch($$input: CloudAgentTaskDispatchInput!)", "cloudAgentTaskDispatch(input: $$input)", "CloudAgentTaskDispatch", target, data)
     match move distilled.call(CLOUD_AGENT_TASK_DISPATCH, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -2446,7 +2446,7 @@ pub fn cloud_agent_task_respond<T: distilled.graphql.Selection + std.Json>(req: 
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CloudAgentTaskRespond($$input: CloudAgentTaskRespondInput!)", "cloudAgentTaskRespond(input: $$input)", "CloudAgentTaskRespond", target, data)
     match move distilled.call(CLOUD_AGENT_TASK_RESPOND, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -2490,7 +2490,7 @@ pub fn cloud_agent_tasks<T: distilled.graphql.Selection + std.Json>(req: CloudAg
     w.field_opt("sessionId", req.session_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query CloudAgentTasks($$cloudAgentId: String, $$cursor: String, $$environmentId: String!, $$limit: Int, $$sessionId: String, $$status: CloudAgentTaskStatus)", "cloudAgentTasks(cloudAgentId: $$cloudAgentId, cursor: $$cursor, environmentId: $$environmentId, limit: $$limit, sessionId: $$sessionId, status: $$status)", "CloudAgentTasks", target, data)
     match move distilled.call(CLOUD_AGENT_TASKS, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -3618,7 +3618,7 @@ pub fn deployments<T: distilled.graphql.Selection + std.Json>(req: DeploymentsAr
     w.field("input", req.input)
     w.field_opt("last", req.last)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query Deployments($$after: String, $$before: String, $$first: Int, $$input: DeploymentListInput!, $$last: Int)", "deployments(after: $$after, before: $$before, first: $$first, input: $$input, last: $$last)", "Deployments", target, data)
     match move distilled.call(DEPLOYMENTS, to, move call, move about)? {
         .Got(got) => got.json<distilled.graphql.Edges<T>>()?
@@ -4632,7 +4632,7 @@ pub fn enable_service_cdn<T: distilled.graphql.Selection + std.Json>(req: Enable
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation EnableServiceCdn($$input: EnableServiceCdnInput!)", "enableServiceCdn(input: $$input)", "EnableServiceCdn", target, data)
     match move distilled.call(ENABLE_SERVICE_CDN, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -4732,7 +4732,7 @@ pub fn environment_apply_change_set<T: distilled.graphql.Selection + std.Json>(r
     w.field("input", req.input)
     w.field_opt("waitForCompletion", req.wait_for_completion)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation EnvironmentApplyChangeSet($$baseConfigEtag: String, $$commitMessage: String, $$environmentId: String!, $$input: JSON!, $$waitForCompletion: Boolean)", "environmentApplyChangeSet(baseConfigEtag: $$baseConfigEtag, commitMessage: $$commitMessage, environmentId: $$environmentId, input: $$input, waitForCompletion: $$waitForCompletion)", "EnvironmentApplyChangeSet", target, data)
     match move distilled.call(ENVIRONMENT_APPLY_CHANGE_SET, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -4836,7 +4836,7 @@ pub fn environment_config_plan_comment_upsert<T: distilled.graphql.Selection + s
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation EnvironmentConfigPlanCommentUpsert($$input: EnvironmentConfigPlanCommentUpsertInput!)", "environmentConfigPlanCommentUpsert(input: $$input)", "EnvironmentConfigPlanCommentUpsert", target, data)
     match move distilled.call(ENVIRONMENT_CONFIG_PLAN_COMMENT_UPSERT, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -5015,7 +5015,7 @@ pub fn environment_history<T: distilled.graphql.Selection + std.Json>(req: Envir
     w.field_opt("filter", req.filter)
     w.field_opt("first", req.first)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query EnvironmentHistory($$after: String, $$environmentId: String!, $$filter: HistoryFilterInput, $$first: Int)", "environmentHistory(after: $$after, environmentId: $$environmentId, filter: $$filter, first: $$first)", "EnvironmentHistory", target, data)
     match move distilled.call(ENVIRONMENT_HISTORY, to, move call, move about)? {
         .Got(got) => got.json<distilled.graphql.Edges<T>>()?
@@ -5254,7 +5254,7 @@ pub fn environment_patch_commit(req: EnvironmentPatchCommitArgs) -> str
     w.field_opt("patch", req.patch)
     w.field_opt("skipDeploys", req.skip_deploys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<str>("mutation EnvironmentPatchCommit($$commitMessage: String, $$environmentId: String!, $$patch: EnvironmentConfig, $$skipDeploys: Boolean)", "environmentPatchCommit(commitMessage: $$commitMessage, environmentId: $$environmentId, patch: $$patch, skipDeploys: $$skipDeploys)", "EnvironmentPatchCommit", target, data)
     match move distilled.call(ENVIRONMENT_PATCH_COMMIT, to, move call, move about)? {
         .Got(got) => got.json<str>()?
@@ -5503,7 +5503,7 @@ pub fn environment_preview_change_set<T: distilled.graphql.Selection + std.Json>
     w.field_str("environmentId", req.environment_id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation EnvironmentPreviewChangeSet($$environmentId: String!, $$input: JSON!)", "environmentPreviewChangeSet(environmentId: $$environmentId, input: $$input)", "EnvironmentPreviewChangeSet", target, data)
     match move distilled.call(ENVIRONMENT_PREVIEW_CHANGE_SET, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -5688,7 +5688,7 @@ pub fn environment_stage_changes<T: distilled.graphql.Selection + std.Json>(req:
     w.field("input", req.input)
     w.field_opt("merge", req.merge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation EnvironmentStageChanges($$environmentId: String!, $$input: EnvironmentConfig!, $$merge: Boolean)", "environmentStageChanges(environmentId: $$environmentId, input: $$input, merge: $$merge)", "EnvironmentStageChanges", target, data)
     match move distilled.call(ENVIRONMENT_STAGE_CHANGES, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -5830,7 +5830,7 @@ pub fn estimated_usage<T: distilled.graphql.Selection + std.Json>(req: Estimated
     w.field_opt("projectId", req.project_id)
     w.field_opt("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query EstimatedUsage($$includeDeleted: Boolean, $$measurements: [MetricMeasurement!]!, $$projectId: String, $$workspaceId: String)", "estimatedUsage(includeDeleted: $$includeDeleted, measurements: $$measurements, projectId: $$projectId, workspaceId: $$workspaceId)", "EstimatedUsage", target, data)
     match move distilled.call(ESTIMATED_USAGE, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -5982,7 +5982,7 @@ pub fn feature_flag_add(req: FeatureFlagAddArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation FeatureFlagAdd($$input: FeatureFlagToggleInput!)", "featureFlagAdd(input: $$input)", "FeatureFlagAdd", target, data)
     match move distilled.call(FEATURE_FLAG_ADD, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -6012,7 +6012,7 @@ pub fn feature_flag_remove(req: FeatureFlagRemoveArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation FeatureFlagRemove($$input: FeatureFlagToggleInput!)", "featureFlagRemove(input: $$input)", "FeatureFlagRemove", target, data)
     match move distilled.call(FEATURE_FLAG_REMOVE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -6041,7 +6041,7 @@ pub fn function_runtime<T: distilled.graphql.Selection + std.Json>(req: Function
     w.begin_object()
     w.field("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query FunctionRuntime($$name: FunctionRuntimeName!)", "functionRuntime(name: $$name)", "FunctionRuntime", target, data)
     match move distilled.call(FUNCTION_RUNTIME, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -6672,7 +6672,7 @@ pub fn job_application_create(req: JobApplicationCreateArgs) -> bool
     w.field("input", req.input)
     w.field("resume", req.resume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation JobApplicationCreate($$input: JobApplicationCreateInput!, $$resume: Upload!)", "jobApplicationCreate(input: $$input, resume: $$resume)", "JobApplicationCreate", target, data)
     match move distilled.call(JOB_APPLICATION_CREATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -7025,7 +7025,7 @@ pub fn metrics<T: distilled.graphql.Selection + std.Json>(req: MetricsArgs) -> V
     w.field_opt("volumeInstanceExternalId", req.volume_instance_external_id)
     w.field_opt("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query Metrics($$averagingWindowSeconds: Int, $$endDate: DateTime, $$environmentId: String, $$groupBy: [MetricTag!], $$includeDeleted: Boolean, $$measurements: [MetricMeasurement!]!, $$projectId: String, $$sampleRateSeconds: Int, $$serviceId: String, $$startDate: DateTime!, $$volumeId: String, $$volumeInstanceExternalId: String, $$workspaceId: String)", "metrics(averagingWindowSeconds: $$averagingWindowSeconds, endDate: $$endDate, environmentId: $$environmentId, groupBy: $$groupBy, includeDeleted: $$includeDeleted, measurements: $$measurements, projectId: $$projectId, sampleRateSeconds: $$sampleRateSeconds, serviceId: $$serviceId, startDate: $$startDate, volumeId: $$volumeId, volumeInstanceExternalId: $$volumeInstanceExternalId, workspaceId: $$workspaceId)", "Metrics", target, data)
     match move distilled.call(METRICS, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -7177,7 +7177,7 @@ pub fn notification_deliveries<T: distilled.graphql.Selection + std.Json>(req: N
     w.field_opt("first", req.first)
     w.field_opt("last", req.last)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query NotificationDeliveries($$after: String, $$before: String, $$filter: NotificationDeliveryFilterInput, $$first: Int, $$last: Int)", "notificationDeliveries(after: $$after, before: $$before, filter: $$filter, first: $$first, last: $$last)", "NotificationDeliveries", target, data)
     match move distilled.call(NOTIFICATION_DELIVERIES, to, move call, move about)? {
         .Got(got) => got.json<distilled.graphql.Edges<T>>()?
@@ -7419,7 +7419,7 @@ pub fn observability_dashboard_create(req: ObservabilityDashboardCreateArgs) -> 
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ObservabilityDashboardCreate($$input: ObservabilityDashboardCreateInput!)", "observabilityDashboardCreate(input: $$input)", "ObservabilityDashboardCreate", target, data)
     match move distilled.call(OBSERVABILITY_DASHBOARD_CREATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -7453,7 +7453,7 @@ pub fn observability_dashboard_monitor_create(req: ObservabilityDashboardMonitor
     w.field_str("dashboardItemId", req.dashboard_item_id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ObservabilityDashboardMonitorCreate($$dashboardItemId: String!, $$input: ObservabilityDashboardMonitorCreateInput!)", "observabilityDashboardMonitorCreate(dashboardItemId: $$dashboardItemId, input: $$input)", "ObservabilityDashboardMonitorCreate", target, data)
     match move distilled.call(OBSERVABILITY_DASHBOARD_MONITOR_CREATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -7520,7 +7520,7 @@ pub fn observability_dashboard_monitor_update(req: ObservabilityDashboardMonitor
     w.field_str("id", req.id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ObservabilityDashboardMonitorUpdate($$id: String!, $$input: ObservabilityDashboardMonitorUpdateInput!)", "observabilityDashboardMonitorUpdate(id: $$id, input: $$input)", "ObservabilityDashboardMonitorUpdate", target, data)
     match move distilled.call(OBSERVABILITY_DASHBOARD_MONITOR_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -7641,7 +7641,7 @@ pub fn observability_dashboard_update(req: ObservabilityDashboardUpdateArgs) -> 
     w.field("input", req.input)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ObservabilityDashboardUpdate($$id: String!, $$input: [ObservabilityDashboardUpdateInput!]!, $$revision: String)", "observabilityDashboardUpdate(id: $$id, input: $$input, revision: $$revision)", "ObservabilityDashboardUpdate", target, data)
     match move distilled.call(OBSERVABILITY_DASHBOARD_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -8343,7 +8343,7 @@ pub fn project_create<T: distilled.graphql.Selection + std.Json>(req: ProjectCre
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ProjectCreate($$input: ProjectCreateInput!)", "projectCreate(input: $$input)", "ProjectCreate", target, data)
     match move distilled.call(PROJECT_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -8436,7 +8436,7 @@ pub fn project_favorites(req: ProjectFavoritesArgs) -> Vec<str>
     w.field_opt("orderBy", req.order_by)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<str>>("query ProjectFavorites($$orderBy: ProjectsOrderBy, $$workspaceId: String!)", "projectFavorites(orderBy: $$orderBy, workspaceId: $$workspaceId)", "ProjectFavorites", target, data)
     match move distilled.call(PROJECT_FAVORITES, to, move call, move about)? {
         .Got(got) => got.json<Vec<str>>()?
@@ -8500,7 +8500,7 @@ pub fn project_feature_flag_add(req: ProjectFeatureFlagAddArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ProjectFeatureFlagAdd($$input: ProjectFeatureFlagToggleInput!)", "projectFeatureFlagAdd(input: $$input)", "ProjectFeatureFlagAdd", target, data)
     match move distilled.call(PROJECT_FEATURE_FLAG_ADD, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -8530,7 +8530,7 @@ pub fn project_feature_flag_remove(req: ProjectFeatureFlagRemoveArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ProjectFeatureFlagRemove($$input: ProjectFeatureFlagToggleInput!)", "projectFeatureFlagRemove(input: $$input)", "ProjectFeatureFlagRemove", target, data)
     match move distilled.call(PROJECT_FEATURE_FLAG_REMOVE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -8623,7 +8623,7 @@ pub fn project_invitation_create<T: distilled.graphql.Selection + std.Json>(req:
     w.field_str("id", req.id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ProjectInvitationCreate($$id: String!, $$input: ProjectInvitee!)", "projectInvitationCreate(id: $$id, input: $$input)", "ProjectInvitationCreate", target, data)
     match move distilled.call(PROJECT_INVITATION_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -8754,7 +8754,7 @@ pub fn project_invite_code<T: distilled.graphql.Selection + std.Json>(req: Proje
     w.field_str("projectId", req.project_id)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query ProjectInviteCode($$projectId: String!, $$role: ProjectRole!)", "projectInviteCode(projectId: $$projectId, role: $$role)", "ProjectInviteCode", target, data)
     match move distilled.call(PROJECT_INVITE_CODE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -8789,7 +8789,7 @@ pub fn project_invite_code_create<T: distilled.graphql.Selection + std.Json>(req
     w.field_str("projectId", req.project_id)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ProjectInviteCodeCreate($$projectId: String!, $$role: ProjectRole!)", "projectInviteCodeCreate(projectId: $$projectId, role: $$role)", "ProjectInviteCodeCreate", target, data)
     match move distilled.call(PROJECT_INVITE_CODE_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -8853,7 +8853,7 @@ pub fn project_member_add<T: distilled.graphql.Selection + std.Json>(req: Projec
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ProjectMemberAdd($$input: ProjectMemberAddInput!)", "projectMemberAdd(input: $$input)", "ProjectMemberAdd", target, data)
     match move distilled.call(PROJECT_MEMBER_ADD, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -8945,7 +8945,7 @@ pub fn project_member_update<T: distilled.graphql.Selection + std.Json>(req: Pro
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ProjectMemberUpdate($$input: ProjectMemberUpdateInput!)", "projectMemberUpdate(input: $$input)", "ProjectMemberUpdate", target, data)
     match move distilled.call(PROJECT_MEMBER_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -9021,7 +9021,7 @@ pub fn projects<T: distilled.graphql.Selection + std.Json>(req: ProjectsArgs) ->
     w.field_opt("userId", req.user_id)
     w.field_opt("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query Projects($$after: String, $$before: String, $$first: Int, $$includeDeleted: Boolean, $$last: Int, $$orderBy: ProjectsOrderBy, $$userId: String, $$workspaceId: String)", "projects(after: $$after, before: $$before, first: $$first, includeDeleted: $$includeDeleted, last: $$last, orderBy: $$orderBy, userId: $$userId, workspaceId: $$workspaceId)", "Projects", target, data)
     match move distilled.call(PROJECTS, to, move call, move about)? {
         .Got(got) => got.json<distilled.graphql.Edges<T>>()?
@@ -9228,7 +9228,7 @@ pub fn project_service_usage<T: distilled.graphql.Selection + std.Json>(req: Pro
     w.field_str("startDate", req.start_date)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query ProjectServiceUsage($$after: String, $$endDate: DateTime!, $$first: Int, $$includeDeleted: Boolean, $$measurements: [MetricMeasurement!]!, $$startDate: DateTime!, $$workspaceId: String!)", "projectServiceUsage(after: $$after, endDate: $$endDate, first: $$first, includeDeleted: $$includeDeleted, measurements: $$measurements, startDate: $$startDate, workspaceId: $$workspaceId)", "ProjectServiceUsage", target, data)
     match move distilled.call(PROJECT_SERVICE_USAGE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -9739,7 +9739,7 @@ pub fn purge_service_cache(req: PurgeServiceCacheArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation PurgeServiceCache($$input: PurgeServiceCacheInput!)", "purgeServiceCache(input: $$input)", "PurgeServiceCache", target, data)
     match move distilled.call(PURGE_SERVICE_CACHE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -9962,7 +9962,7 @@ pub fn railway_domain_dns_record_create<T: distilled.graphql.Selection + std.Jso
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation RailwayDomainDnsRecordCreate($$input: RailwayDomainDnsRecordCreateInput!)", "railwayDomainDnsRecordCreate(input: $$input)", "RailwayDomainDnsRecordCreate", target, data)
     match move distilled.call(RAILWAY_DOMAIN_DNS_RECORD_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -10055,7 +10055,7 @@ pub fn railway_domain_dns_record_update<T: distilled.graphql.Selection + std.Jso
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation RailwayDomainDnsRecordUpdate($$input: RailwayDomainDnsRecordUpdateInput!)", "railwayDomainDnsRecordUpdate(input: $$input)", "RailwayDomainDnsRecordUpdate", target, data)
     match move distilled.call(RAILWAY_DOMAIN_DNS_RECORD_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -10375,7 +10375,7 @@ pub fn railway_domains<T: distilled.graphql.Selection + std.Json>(req: RailwayDo
     w.field_opt("status", req.status)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query RailwayDomains($$status: RailwayDomainStatus, $$workspaceId: String!)", "railwayDomains(status: $$status, workspaceId: $$workspaceId)", "RailwayDomains", target, data)
     match move distilled.call(RAILWAY_DOMAINS, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -10586,7 +10586,7 @@ pub fn resource_access<T: distilled.graphql.Selection + std.Json>(req: ResourceA
     w.begin_object()
     w.field("explicitResourceOwner", req.explicit_resource_owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query ResourceAccess($$explicitResourceOwner: ExplicitOwnerInput!)", "resourceAccess(explicitResourceOwner: $$explicitResourceOwner)", "ResourceAccess", target, data)
     match move distilled.call(RESOURCE_ACCESS, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -10821,7 +10821,7 @@ pub fn sandbox_create<T: distilled.graphql.Selection + std.Json>(req: SandboxCre
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SandboxCreate($$input: SandboxCreateInput!)", "sandboxCreate(input: $$input)", "SandboxCreate", target, data)
     match move distilled.call(SANDBOX_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -10988,7 +10988,7 @@ pub fn sandbox_fork<T: distilled.graphql.Selection + std.Json>(req: SandboxForkA
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("mutation SandboxFork($$input: SandboxForkInput!)", "sandboxFork(input: $$input)", "SandboxFork", target, data)
     match move distilled.call(SANDBOX_FORK, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -11129,7 +11129,7 @@ pub fn sandbox_template_build_mutation<T: distilled.graphql.Selection + std.Json
     w.field_str("environmentId", req.environment_id)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SandboxTemplateBuildMutation($$environmentId: String!, $$input: SandboxTemplateInput!)", "sandboxTemplateBuild(environmentId: $$environmentId, input: $$input)", "SandboxTemplateBuildMutation", target, data)
     match move distilled.call(SANDBOX_TEMPLATE_BUILD_MUTATION, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -11215,7 +11215,7 @@ pub fn service_create<T: distilled.graphql.Selection + std.Json>(req: ServiceCre
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ServiceCreate($$input: ServiceCreateInput!)", "serviceCreate(input: $$input)", "ServiceCreate", target, data)
     match move distilled.call(SERVICE_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -11578,7 +11578,7 @@ pub fn service_feature_flag_add(req: ServiceFeatureFlagAddArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ServiceFeatureFlagAdd($$input: ServiceFeatureFlagToggleInput!)", "serviceFeatureFlagAdd(input: $$input)", "ServiceFeatureFlagAdd", target, data)
     match move distilled.call(SERVICE_FEATURE_FLAG_ADD, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -11608,7 +11608,7 @@ pub fn service_feature_flag_remove(req: ServiceFeatureFlagRemoveArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ServiceFeatureFlagRemove($$input: ServiceFeatureFlagToggleInput!)", "serviceFeatureFlagRemove(input: $$input)", "ServiceFeatureFlagRemove", target, data)
     match move distilled.call(SERVICE_FEATURE_FLAG_REMOVE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -12112,7 +12112,7 @@ pub fn service_instance_limits_update(req: ServiceInstanceLimitsUpdateArgs) -> b
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ServiceInstanceLimitsUpdate($$input: ServiceInstanceLimitsUpdateInput!)", "serviceInstanceLimitsUpdate(input: $$input)", "ServiceInstanceLimitsUpdate", target, data)
     match move distilled.call(SERVICE_INSTANCE_LIMITS_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -12207,7 +12207,7 @@ pub fn service_instance_update(req: ServiceInstanceUpdateArgs) -> bool
     w.field("input", req.input)
     w.field_str("serviceId", req.service_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ServiceInstanceUpdate($$environmentId: String, $$input: ServiceInstanceUpdateInput!, $$serviceId: String!)", "serviceInstanceUpdate(environmentId: $$environmentId, input: $$input, serviceId: $$serviceId)", "ServiceInstanceUpdate", target, data)
     match move distilled.call(SERVICE_INSTANCE_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -12312,7 +12312,7 @@ pub fn service_kind_update(req: ServiceKindUpdateArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation ServiceKindUpdate($$input: ServiceKindUpdateInput!)", "serviceKindUpdate(input: $$input)", "ServiceKindUpdate", target, data)
     match move distilled.call(SERVICE_KIND_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -12700,7 +12700,7 @@ pub fn signal_create<T: distilled.graphql.Selection + std.Json>(req: SignalCreat
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SignalCreate($$input: SignalCreateInput!)", "signalCreate(input: $$input)", "SignalCreate", target, data)
     match move distilled.call(SIGNAL_CREATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -12730,7 +12730,7 @@ pub fn signal_default_set<T: distilled.graphql.Selection + std.Json>(req: Signal
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SignalDefaultSet($$input: SignalDefaultSetInput!)", "signalDefaultSet(input: $$input)", "SignalDefaultSet", target, data)
     match move distilled.call(SIGNAL_DEFAULT_SET, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -12792,7 +12792,7 @@ pub fn signal_evaluate<T: distilled.graphql.Selection + std.Json>(req: SignalEva
     w.field_str("name", req.name)
     w.field_opt("owner", req.owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query SignalEvaluate($$context: JSON!, $$name: String!, $$owner: String)", "signalEvaluate(context: $$context, name: $$name, owner: $$owner)", "SignalEvaluate", target, data)
     match move distilled.call(SIGNAL_EVALUATE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -12823,7 +12823,7 @@ pub fn signal_replace<T: distilled.graphql.Selection + std.Json>(req: SignalRepl
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SignalReplace($$input: SignalReplaceInput!)", "signalReplace(input: $$input)", "SignalReplace", target, data)
     match move distilled.call(SIGNAL_REPLACE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -12854,7 +12854,7 @@ pub fn signal_rollback<T: distilled.graphql.Selection + std.Json>(req: SignalRol
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SignalRollback($$input: SignalRollbackInput!)", "signalRollback(input: $$input)", "SignalRollback", target, data)
     match move distilled.call(SIGNAL_ROLLBACK, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -12918,7 +12918,7 @@ pub fn signal_rule_set<T: distilled.graphql.Selection + std.Json>(req: SignalRul
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SignalRuleSet($$input: SignalRuleSetInput!)", "signalRuleSet(input: $$input)", "SignalRuleSet", target, data)
     match move distilled.call(SIGNAL_RULE_SET, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -13624,7 +13624,7 @@ pub fn template_deploy_v2<T: distilled.graphql.Selection + std.Json>(req: Templa
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation TemplateDeployV2($$input: TemplateDeployV2Input!)", "templateDeployV2(input: $$input)", "TemplateDeployV2", target, data)
     match move distilled.call(TEMPLATE_DEPLOY_V2, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -14467,7 +14467,7 @@ pub fn update_service_edge_config<T: distilled.graphql.Selection + std.Json>(req
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation UpdateServiceEdgeConfig($$input: UpdateServiceEdgeConfigInput!)", "updateServiceEdgeConfig(input: $$input)", "UpdateServiceEdgeConfig", target, data)
     match move distilled.call(UPDATE_SERVICE_EDGE_CONFIG, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -14502,7 +14502,7 @@ pub fn update_service_edge_rules<T: distilled.graphql.Selection + std.Json>(req:
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation UpdateServiceEdgeRules($$input: UpdateServiceEdgeRulesInput!)", "updateServiceEdgeRules(input: $$input)", "UpdateServiceEdgeRules", target, data)
     match move distilled.call(UPDATE_SERVICE_EDGE_RULES, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -14581,7 +14581,7 @@ pub fn usage<T: distilled.graphql.Selection + std.Json>(req: UsageArgs) -> Vec<T
     w.field_opt("startDate", req.start_date)
     w.field_opt("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query Usage($$endDate: DateTime, $$groupBy: [MetricTag!], $$includeDeleted: Boolean, $$measurements: [MetricMeasurement!]!, $$projectId: String, $$startDate: DateTime, $$workspaceId: String)", "usage(endDate: $$endDate, groupBy: $$groupBy, includeDeleted: $$includeDeleted, measurements: $$measurements, projectId: $$projectId, startDate: $$startDate, workspaceId: $$workspaceId)", "Usage", target, data)
     match move distilled.call(USAGE, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -14746,7 +14746,7 @@ pub fn user_flags_remove(req: UserFlagsRemoveArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation UserFlagsRemove($$input: UserFlagsRemoveInput!)", "userFlagsRemove(input: $$input)", "UserFlagsRemove", target, data)
     match move distilled.call(USER_FLAGS_REMOVE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -14776,7 +14776,7 @@ pub fn user_flags_set(req: UserFlagsSetArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation UserFlagsSet($$input: UserFlagsSetInput!)", "userFlagsSet(input: $$input)", "UserFlagsSet", target, data)
     match move distilled.call(USER_FLAGS_SET, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -14971,7 +14971,7 @@ pub fn validate_service_edge_rules<T: distilled.graphql.Selection + std.Json>(re
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query ValidateServiceEdgeRules($$input: ValidateServiceEdgeRulesInput!)", "validateServiceEdgeRules(input: $$input)", "ValidateServiceEdgeRules", target, data)
     match move distilled.call(VALIDATE_SERVICE_EDGE_RULES, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -15020,7 +15020,7 @@ pub fn variable_collection_upsert(req: VariableCollectionUpsertArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation VariableCollectionUpsert($$input: VariableCollectionUpsertInput!)", "variableCollectionUpsert(input: $$input)", "VariableCollectionUpsert", target, data)
     match move distilled.call(VARIABLE_COLLECTION_UPSERT, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -15690,7 +15690,7 @@ pub fn volume_instance_backup_restore<T: distilled.graphql.Selection + std.Json>
     w.field_str("volumeInstanceId", req.volume_instance_id)
     w.field_opt("wipeServiceIds", req.wipe_service_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation VolumeInstanceBackupRestore($$destination: VolumeInstanceBackupRestoreDestination, $$replicaServiceIds: [String!], $$volumeInstanceBackupId: String!, $$volumeInstanceId: String!, $$wipeServiceIds: [String!])", "volumeInstanceBackupRestore(destination: $$destination, replicaServiceIds: $$replicaServiceIds, volumeInstanceBackupId: $$volumeInstanceBackupId, volumeInstanceId: $$volumeInstanceId, wipeServiceIds: $$wipeServiceIds)", "VolumeInstanceBackupRestore", target, data)
     match move distilled.call(VOLUME_INSTANCE_BACKUP_RESTORE, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -15800,7 +15800,7 @@ pub fn volume_instance_backup_schedule_update(req: VolumeInstanceBackupScheduleU
     w.field("kinds", req.kinds)
     w.field_str("volumeInstanceId", req.volume_instance_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation VolumeInstanceBackupScheduleUpdate($$kinds: [VolumeInstanceBackupScheduleKind!]!, $$volumeInstanceId: String!)", "volumeInstanceBackupScheduleUpdate(kinds: $$kinds, volumeInstanceId: $$volumeInstanceId)", "VolumeInstanceBackupScheduleUpdate", target, data)
     match move distilled.call(VOLUME_INSTANCE_BACKUP_SCHEDULE_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -15935,7 +15935,7 @@ pub fn volume_instance_update(req: VolumeInstanceUpdateArgs) -> bool
     w.field("input", req.input)
     w.field_str("volumeId", req.volume_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation VolumeInstanceUpdate($$environmentId: String, $$input: VolumeInstanceUpdateInput!, $$volumeId: String!)", "volumeInstanceUpdate(environmentId: $$environmentId, input: $$input, volumeId: $$volumeId)", "VolumeInstanceUpdate", target, data)
     match move distilled.call(VOLUME_INSTANCE_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -16451,7 +16451,7 @@ pub fn workspace_permission_change(req: WorkspacePermissionChangeArgs) -> bool
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation WorkspacePermissionChange($$input: WorkspacePermissionChangeInput!)", "workspacePermissionChange(input: $$input)", "WorkspacePermissionChange", target, data)
     match move distilled.call(WORKSPACE_PERMISSION_CHANGE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -16519,7 +16519,7 @@ pub fn workspace_policy_deploy_source_allowlist_add<T: distilled.graphql.Selecti
     w.field("sourceType", req.source_type)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation WorkspacePolicyDeploySourceAllowlistAdd($$sourceId: String!, $$sourceType: WorkspacePolicyDeploySourceType!, $$workspaceId: String!)", "workspacePolicyDeploySourceAllowlistAdd(sourceId: $$sourceId, sourceType: $$sourceType, workspaceId: $$workspaceId)", "WorkspacePolicyDeploySourceAllowlistAdd", target, data)
     match move distilled.call(WORKSPACE_POLICY_DEPLOY_SOURCE_ALLOWLIST_ADD, to, move call, move about)? {
         .Got(got) => got.json<T>()?
@@ -16588,7 +16588,7 @@ pub fn workspace_policy_item_update(req: WorkspacePolicyItemUpdateArgs) -> bool
     w.field_opt("policy", req.policy)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("mutation WorkspacePolicyItemUpdate($$enabled: Boolean, $$input: WorkspacePolicyItemUpdateInput, $$policy: WorkspacePolicyName, $$workspaceId: String!)", "workspacePolicyItemUpdate(enabled: $$enabled, input: $$input, policy: $$policy, workspaceId: $$workspaceId)", "WorkspacePolicyItemUpdate", target, data)
     match move distilled.call(WORKSPACE_POLICY_ITEM_UPDATE, to, move call, move about)? {
         .Got(got) => got.json<bool>()?
@@ -16622,7 +16622,7 @@ pub fn workspace_policy_selectable_deploy_sources<T: distilled.graphql.Selection
     w.field("sourceType", req.source_type)
     w.field_str("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query WorkspacePolicySelectableDeploySources($$sourceType: WorkspacePolicyDeploySourceType!, $$workspaceId: String!)", "workspacePolicySelectableDeploySources(sourceType: $$sourceType, workspaceId: $$workspaceId)", "WorkspacePolicySelectableDeploySources", target, data)
     match move distilled.call(WORKSPACE_POLICY_SELECTABLE_DEPLOY_SOURCES, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?
@@ -16850,7 +16850,7 @@ pub fn workspace_usage_totals<T: distilled.graphql.Selection + std.Json>(req: Wo
     w.field_opt("startDate", req.start_date)
     w.field_opt("workspaceId", req.workspace_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query WorkspaceUsageTotals($$endDate: DateTime, $$includeDeleted: Boolean, $$measurements: [MetricMeasurement!]!, $$startDate: DateTime, $$workspaceId: String)", "workspaceUsageTotals(endDate: $$endDate, includeDeleted: $$includeDeleted, measurements: $$measurements, startDate: $$startDate, workspaceId: $$workspaceId)", "WorkspaceUsageTotals", target, data)
     match move distilled.call(WORKSPACE_USAGE_TOTALS, to, move call, move about)? {
         .Got(got) => got.json<Vec<T>>()?

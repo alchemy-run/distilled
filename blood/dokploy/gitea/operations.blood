@@ -47,7 +47,7 @@ pub fn create_gitea(req: CreateGiteaRequest) -> std.json.Value
     w.field_opt("giteaUsername", req.gitea_username)
     w.field_opt("organizationName", req.organization_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GITEA, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn update_gitea(req: UpdateGiteaRequest) -> std.json.Value
     w.field_opt("giteaUsername", req.gitea_username)
     w.field_opt("organizationName", req.organization_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_GITEA, to, move call, move about)? {

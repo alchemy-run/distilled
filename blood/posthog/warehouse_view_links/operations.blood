@@ -42,7 +42,7 @@ pub fn create_warehouse_view_link(req: CreateWarehouseViewLinkRequest) -> ViewLi
     w.field_str("field_name", req.field_name)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAREHOUSE_VIEW_LINK, to, move call, move about)? {
@@ -154,7 +154,7 @@ pub fn update_warehouse_view_link(req: UpdateWarehouseViewLinkRequest) -> ViewLi
     w.field_str("field_name", req.field_name)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WAREHOUSE_VIEW_LINK, to, move call, move about)? {
@@ -197,7 +197,7 @@ pub fn update_warehouse_view_links_partial(req: UpdateWarehouseViewLinksPartialR
     w.field_opt("field_name", req.field_name)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WAREHOUSE_VIEW_LINKS_PARTIAL, to, move call, move about)? {

@@ -139,7 +139,7 @@ pub fn image_operations_analyze_image(req: ImageOperationsAnalyzeImageRequest) -
     w.field_opt("categories", req.categories)
     w.field_opt("outputType", req.output_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMAGE_OPERATIONS_ANALYZE_IMAGE, to, move call, move about)? {
@@ -441,7 +441,7 @@ pub fn text_operations_analyze_text(req: TextOperationsAnalyzeTextRequest) -> An
     w.field_opt("haltOnBlocklistHit", req.halt_on_blocklist_hit)
     w.field_opt("outputType", req.output_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEXT_OPERATIONS_ANALYZE_TEXT, to, move call, move about)? {

@@ -36,7 +36,7 @@ pub fn add_hosts(req: AddHostsRequest) -> AddHostsResponse
     w.begin_object()
     w.field_opt("hostSpecs", req.host_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_HOSTS, to, move call, move about)? {
@@ -73,7 +73,7 @@ pub fn add_shard(req: AddShardRequest) -> AddShardResponse
     w.field_opt("shardName", req.shard_name)
     w.field_opt("hostSpecs", req.host_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SHARD, to, move call, move about)? {
@@ -146,7 +146,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     w.field_opt("retentionPolicies", req.retention_policies)
     w.field_opt("maintenanceWindows", req.maintenance_windows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -279,7 +279,7 @@ pub fn enable_sharding(req: EnableShardingRequest) -> EnableShardingResponse
     w.field_opt("hostSpecs", req.host_specs)
     w.field_opt("mongoinfra", req.mongoinfra)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_SHARDING, to, move call, move about)? {
@@ -918,7 +918,7 @@ pub fn reschedule_maintenance(req: RescheduleMaintenanceRequest) -> RescheduleMa
     w.field_opt("rescheduleType", req.reschedule_type)
     w.field_opt("delayedUntil", req.delayed_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESCHEDULE_MAINTENANCE, to, move call, move about)? {
@@ -1032,7 +1032,7 @@ pub fn restore_cluster(req: RestoreClusterRequest) -> RestoreClusterResponse
     w.field_opt("partialRestoreSpec", req.partial_restore_spec)
     w.field_opt("maintenanceWindows", req.maintenance_windows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_CLUSTER, to, move call, move about)? {
@@ -1231,7 +1231,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -1274,7 +1274,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("networkId", req.network_id)
     w.field_opt("maintenanceWindows", req.maintenance_windows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -1310,7 +1310,7 @@ pub fn update_hosts(req: UpdateHostsRequest) -> UpdateHostsResponse
     w.begin_object()
     w.field_opt("updateHostSpecs", req.update_host_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_HOSTS, to, move call, move about)? {

@@ -134,7 +134,7 @@ pub fn chat_unfurl(req: ChatUnfurlRequest) -> ChatUnfurlResponse
     w.field_opt("unfurl_id", req.unfurl_id)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHAT_UNFURL, to, move call, move about)? {
@@ -723,7 +723,7 @@ pub fn stop_stream(req: StopStreamRequest) -> StopStreamResponse
     w.field_patch("metadata", req.metadata)
     w.field_opt("session_status", req.session_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STOP_STREAM, to, move call, move about)? {

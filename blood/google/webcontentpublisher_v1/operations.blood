@@ -158,7 +158,7 @@ pub fn create_organizations_publications(req: CreateOrganizationsPublicationsReq
     w.field_opt("organizationId", req.organization_id)
     w.field_opt("publicationTosUrl", req.publication_tos_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_PUBLICATIONS, to, move call, move about)? {
@@ -216,7 +216,7 @@ pub fn create_organizations_publications_ctas(req: CreateOrganizationsPublicatio
     w.field_opt("state", req.state)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_PUBLICATIONS_CTAS, to, move call, move about)? {
@@ -581,7 +581,7 @@ pub fn patch_organizations_publications(req: PatchOrganizationsPublicationsReque
     w.field_opt("organizationId", req.organization_id)
     w.field_opt("publicationTosUrl", req.publication_tos_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_PUBLICATIONS, to, move call, move about)? {
@@ -637,7 +637,7 @@ pub fn patch_organizations_publications_ctas(req: PatchOrganizationsPublications
     w.field_opt("state", req.state)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_PUBLICATIONS_CTAS, to, move call, move about)? {

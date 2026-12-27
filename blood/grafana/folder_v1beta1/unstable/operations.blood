@@ -52,7 +52,7 @@ pub fn create_folder(req: CreateFolderRequest) -> Folder
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDER, to, move call, move about)? {
@@ -456,7 +456,7 @@ pub fn list_folder_search_v1beta1(req: ListFolderSearchV1beta1Request) -> Search
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_FOLDER_SEARCH_V1BETA1, to, move call, move about)? {
@@ -508,7 +508,7 @@ pub fn replace_folder(req: ReplaceFolderRequest) -> Folder
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FOLDER, to, move call, move about)? {
@@ -561,7 +561,7 @@ pub fn replace_folder_status(req: ReplaceFolderStatusRequest) -> Folder
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_FOLDER_STATUS, to, move call, move about)? {
@@ -616,7 +616,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> Folder
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -677,7 +677,7 @@ pub fn update_folder_status(req: UpdateFolderStatusRequest) -> Folder
     w.field_opt("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }

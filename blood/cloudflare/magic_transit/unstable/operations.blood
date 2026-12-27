@@ -39,7 +39,7 @@ pub fn create_bgp_filter_profile(req: CreateBgpFilterProfileRequest) -> CreateBg
     w.field_str("name", req.name)
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BGP_FILTER_PROFILE, to, move call, move about)? {
@@ -198,7 +198,7 @@ pub fn update_bgp_filter_profile(req: UpdateBgpFilterProfileRequest) -> UpdateBg
     w.field_opt("name", req.name)
     w.field_opt("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BGP_FILTER_PROFILE, to, move call, move about)? {

@@ -257,7 +257,7 @@ pub fn create_projects_locations_skills(req: CreateProjectsLocationsSkillsReques
     w.field_opt("initialRevision", req.initial_revision)
     w.field_opt("uid", req.uid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SKILLS, to, move call, move about)? {
@@ -323,7 +323,7 @@ pub fn create_projects_locations_skills_revisions(req: CreateProjectsLocationsSk
     w.field_opt("state", req.state)
     w.field_opt("archiveUploadSource", req.archive_upload_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SKILLS_REVISIONS, to, move call, move about)? {
@@ -2569,7 +2569,7 @@ pub fn patch_projects_locations_skills(req: PatchProjectsLocationsSkillsRequest)
     w.field_opt("uid", req.uid)
     w.field_opt("skillId", req.skill_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_SKILLS, to, move call, move about)? {
@@ -2800,7 +2800,7 @@ pub fn set_iam_policy_projects_locations_ai_applications(req: SetIamPolicyProjec
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_AI_APPLICATIONS, to, move call, move about)? {
@@ -2852,7 +2852,7 @@ pub fn set_iam_policy_projects_locations_skills(req: SetIamPolicyProjectsLocatio
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_SKILLS, to, move call, move about)? {

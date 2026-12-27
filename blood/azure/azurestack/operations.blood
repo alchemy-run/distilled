@@ -890,7 +890,7 @@ pub fn registrations_create_or_update(req: RegistrationsCreateOrUpdateRequest) -
     w.field("properties", req.properties)
     w.field("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -930,7 +930,7 @@ pub fn update_registration(req: UpdateRegistrationRequest) -> UpdateRegistration
     w.field("properties", req.properties)
     w.field("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRATION, to, move call, move about)? {

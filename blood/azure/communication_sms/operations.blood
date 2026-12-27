@@ -199,7 +199,7 @@ pub fn send_sms(req: SendSmsRequest) -> SmsSendResponse
     w.field_str("message", req.message)
     w.field_opt("smsSendOptions", req.sms_send_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SMS, to, move call, move about)? {

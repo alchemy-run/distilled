@@ -607,7 +607,7 @@ pub fn update_projects_groups(req: UpdateProjectsGroupsRequest) -> ErrorGroup
     w.field_opt("trackingIssues", req.tracking_issues)
     w.field_opt("resolutionStatus", req.resolution_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_GROUPS, to, move call, move about)? {
@@ -658,7 +658,7 @@ pub fn update_projects_locations_groups(req: UpdateProjectsLocationsGroupsReques
     w.field_opt("trackingIssues", req.tracking_issues)
     w.field_opt("resolutionStatus", req.resolution_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_GROUPS, to, move call, move about)? {

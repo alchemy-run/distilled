@@ -39,7 +39,7 @@ pub fn confirm_storage_netapp_termination(req: ConfirmStorageNetappTerminationRe
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_STORAGE_NETAPP_TERMINATION, to, move call, move about)? {
@@ -114,7 +114,7 @@ pub fn create_storage_netapp_share_acl(req: CreateStorageNetappShareAclRequest) 
     w.field("accessLevel", req.access_level)
     w.field("accessTo", req.access_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STORAGE_NETAPP_SHARE_ACL, to, move call, move about)? {
@@ -1308,7 +1308,7 @@ pub fn share_storage_netapp(req: ShareStorageNetappRequest) -> StorageNetAppShar
     w.field("size", req.size)
     w.field_patch("snapshotID", req.snapshot_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SHARE_STORAGE_NETAPP, to, move call, move about)? {

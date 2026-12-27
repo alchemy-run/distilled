@@ -45,7 +45,7 @@ pub fn create_live_table(req: CreateLiveTableRequest) -> LiveTable
     w.field("failureMode", req.failure_mode)
     w.field("typeProperties", req.type_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIVE_TABLE, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn update_live_table_schema(req: UpdateLiveTableSchemaRequest) -> LiveTable
     w.field_str("transformLiveTableSchemaUpdateId", req.transform_live_table_schema_update_id)
     w.field("newSchema", req.new_schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_TABLE_SCHEMA, to, move call, move about)? {

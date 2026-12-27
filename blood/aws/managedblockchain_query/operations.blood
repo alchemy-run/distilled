@@ -47,7 +47,7 @@ pub fn batch_get_token_balance(req: BatchGetTokenBalanceInput) -> BatchGetTokenB
     w.begin_object()
     w.field_opt("getTokenBalanceInputs", req.get_token_balance_inputs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_TOKEN_BALANCE, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn get_token_balance(req: GetTokenBalanceInput) -> GetTokenBalanceOutput
     w.field("ownerIdentifier", req.owner_identifier)
     w.field_opt("atBlockchainInstant", req.at_blockchain_instant)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_TOKEN_BALANCE, to, move call, move about)? {
@@ -356,7 +356,7 @@ pub fn list_filtered_transaction_events(req: ListFilteredTransactionEventsInput)
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_FILTERED_TRANSACTION_EVENTS, to, move call, move about)? {
@@ -624,7 +624,7 @@ pub fn list_transactions(req: ListTransactionsInput) -> ListTransactionsOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("confirmationStatusFilter", req.confirmation_status_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TRANSACTIONS, to, move call, move about)? {

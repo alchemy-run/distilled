@@ -56,7 +56,7 @@ pub fn create_authorization_v1_namespaced_local_subject_access_review(req: Creat
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHORIZATION_V1_NAMESPACED_LOCAL_SUBJECT_ACCESS_REVIEW, to, move call, move about)? {
@@ -112,7 +112,7 @@ pub fn create_authorization_v1_self_subject_access_review(req: CreateAuthorizati
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHORIZATION_V1_SELF_SUBJECT_ACCESS_REVIEW, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn create_authorization_v1_self_subject_rules_review(req: CreateAuthorizatio
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHORIZATION_V1_SELF_SUBJECT_RULES_REVIEW, to, move call, move about)? {
@@ -224,7 +224,7 @@ pub fn create_authorization_v1_subject_access_review(req: CreateAuthorizationV1S
     w.field("spec", req.spec)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHORIZATION_V1_SUBJECT_ACCESS_REVIEW, to, move call, move about)? {

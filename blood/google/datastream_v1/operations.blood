@@ -208,7 +208,7 @@ pub fn create_projects_locations_private_connections(req: CreateProjectsLocation
     w.field_opt("vpcPeeringConfig", req.vpc_peering_config)
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRIVATE_CONNECTIONS, to, move call, move about)? {
@@ -350,7 +350,7 @@ pub fn create_projects_locations_streams(req: CreateProjectsLocationsStreamsRequ
     w.field_opt("lastRecoveryTime", req.last_recovery_time)
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_STREAMS, to, move call, move about)? {
@@ -1674,7 +1674,7 @@ pub fn patch_projects_locations_streams(req: PatchProjectsLocationsStreamsReques
     w.field_opt("lastRecoveryTime", req.last_recovery_time)
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_STREAMS, to, move call, move about)? {

@@ -187,7 +187,7 @@ pub fn create_chat(req: CreateChatRequest) -> CreateChatResponse
     w.field_patch("viewpoint", req.viewpoint)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHAT, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn create_installed_apps(req: CreateInstalledAppsRequest) -> CreateInstalled
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("consentedPermissionSet", req.consented_permission_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTALLED_APPS, to, move call, move about)? {
@@ -363,7 +363,7 @@ pub fn create_messages(req: CreateMessagesRequest) -> CreateMessagesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGES, to, move call, move about)? {
@@ -503,7 +503,7 @@ pub fn create_replies(req: CreateRepliesRequest) -> CreateRepliesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPLIES, to, move call, move about)? {
@@ -644,7 +644,7 @@ pub fn create_targeted_messages(req: CreateTargetedMessagesRequest) -> CreateTar
     w.field_patch("webUrl", req.web_url)
     w.field_patch("recipient", req.recipient)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TARGETED_MESSAGES, to, move call, move about)? {
@@ -744,7 +744,7 @@ pub fn create_targeted_messages_replies(req: CreateTargetedMessagesRepliesReques
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TARGETED_MESSAGES_REPLIES, to, move call, move about)? {
@@ -3426,7 +3426,7 @@ pub fn hide_for_user(req: HideForUserRequest) -> ()
     w.begin_object()
     w.field_patch("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_FOR_USER, to, move call, move about)? {
@@ -4803,7 +4803,7 @@ pub fn mark_chat_read_for_user(req: MarkChatReadForUserRequest) -> ()
     w.begin_object()
     w.field_patch("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MARK_CHAT_READ_FOR_USER, to, move call, move about)? {
@@ -4839,7 +4839,7 @@ pub fn mark_chat_unread_for_user(req: MarkChatUnreadForUserRequest) -> ()
     w.field_patch("user", req.user)
     w.field_patch("lastMessageReadDateTime", req.last_message_read_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MARK_CHAT_UNREAD_FOR_USER, to, move call, move about)? {
@@ -4945,7 +4945,7 @@ pub fn remove_all_access_for_user(req: RemoveAllAccessForUserRequest) -> ()
     w.begin_object()
     w.field_patch("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_ALL_ACCESS_FOR_USER, to, move call, move about)? {
@@ -5128,7 +5128,7 @@ pub fn replies_reply_with_quote(req: RepliesReplyWithQuoteRequest) -> Option<Cha
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLIES_REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -5165,7 +5165,7 @@ pub fn reply_with_quote(req: ReplyWithQuoteRequest) -> Option<ChatMessage>
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -5510,7 +5510,7 @@ pub fn targeted_chat_message_replies_reply_with_quote(req: TargetedChatMessageRe
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TARGETED_CHAT_MESSAGE_REPLIES_REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -5545,7 +5545,7 @@ pub fn unhide_for_user(req: UnhideForUserRequest) -> ()
     w.begin_object()
     w.field_patch("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNHIDE_FOR_USER, to, move call, move about)? {
@@ -5628,7 +5628,7 @@ pub fn update_chat(req: UpdateChatRequest) -> UpdateChatResponse
     w.field_patch("viewpoint", req.viewpoint)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHAT, to, move call, move about)? {
@@ -5741,7 +5741,7 @@ pub fn update_installed_apps(req: UpdateInstalledAppsRequest) -> UpdateInstalled
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("consentedPermissionSet", req.consented_permission_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTALLED_APPS, to, move call, move about)? {
@@ -5783,7 +5783,7 @@ pub fn update_last_message_preview(req: UpdateLastMessagePreviewRequest) -> Upda
     w.field_patch("isDeleted", req.is_deleted)
     w.field_opt("messageType", req.message_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LAST_MESSAGE_PREVIEW, to, move call, move about)? {
@@ -5882,7 +5882,7 @@ pub fn update_messages(req: UpdateMessagesRequest) -> UpdateMessagesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MESSAGES, to, move call, move about)? {
@@ -6023,7 +6023,7 @@ pub fn update_replies(req: UpdateRepliesRequest) -> UpdateRepliesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLIES, to, move call, move about)? {
@@ -6203,7 +6203,7 @@ pub fn update_targeted_messages(req: UpdateTargetedMessagesRequest) -> UpdateTar
     w.field_patch("webUrl", req.web_url)
     w.field_patch("recipient", req.recipient)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TARGETED_MESSAGES, to, move call, move about)? {
@@ -6339,7 +6339,7 @@ pub fn update_targeted_messages_replies(req: UpdateTargetedMessagesRepliesReques
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TARGETED_MESSAGES_REPLIES, to, move call, move about)? {
@@ -6455,7 +6455,7 @@ pub fn upgrade(req: UpgradeRequest) -> ()
     w.begin_object()
     w.field_patch("consentedPermissionSet", req.consented_permission_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPGRADE, to, move call, move about)? {

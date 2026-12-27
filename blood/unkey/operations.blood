@@ -867,7 +867,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> V2ConnectionsCreateCon
     w.field_str("environment", req.environment)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTION, to, move call, move about)? {
@@ -930,7 +930,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> V2DatabasesCreateDatabaseR
     w.field("cluster", req.cluster)
     w.field_opt("storage", req.storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -2041,7 +2041,7 @@ pub fn environments_set_environment_variables(req: EnvironmentsSetEnvironmentVar
     w.field("variables", req.variables)
     w.field_opt("prune", req.prune)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENVIRONMENTS_SET_ENVIRONMENT_VARIABLES, to, move call, move about)? {
@@ -2106,7 +2106,7 @@ pub fn environments_update_settings(req: EnvironmentsUpdateSettingsRequest) -> V
     w.field_patch("openapiSpecPath", req.openapi_spec_path)
     w.field_opt("regions", req.regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENVIRONMENTS_UPDATE_SETTINGS, to, move call, move about)? {
@@ -2207,7 +2207,7 @@ pub fn gateway_set_policies(req: GatewaySetPoliciesRequest) -> V2GatewaySetPolic
     w.field_str("environment", req.environment)
     w.field("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GATEWAY_SET_POLICIES, to, move call, move about)? {
@@ -2267,7 +2267,7 @@ pub fn gateway_update_policy(req: GatewayUpdatePolicyRequest) -> V2GatewayUpdate
     w.field_opt("openapi", req.openapi)
     w.field_opt("logging", req.logging)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GATEWAY_UPDATE_POLICY, to, move call, move about)? {
@@ -2804,7 +2804,7 @@ pub fn integrations_planetscale_list_cluster_sizes(req: IntegrationsPlanetscaleL
     w.field("engine", req.engine)
     w.field_str("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INTEGRATIONS_PLANETSCALE_LIST_CLUSTER_SIZES, to, move call, move about)? {
@@ -3415,7 +3415,7 @@ pub fn keys_update_credits(req: KeysUpdateCreditsRequest) -> V2KeysUpdateCredits
     w.field_patch("value", req.value)
     w.field("operation", req.operation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(KEYS_UPDATE_CREDITS, to, move call, move about)? {
@@ -3609,7 +3609,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> V2ConnectionsListConnect
     w.field_opt("limit", req.limit)
     w.field_opt("cursor", req.cursor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_CONNECTIONS, to, move call, move about)? {
@@ -3788,7 +3788,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> V2DeploymentsListDeploym
     w.field_opt("limit", req.limit)
     w.field_opt("cursor", req.cursor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_DEPLOYMENTS, to, move call, move about)? {
@@ -4339,7 +4339,7 @@ pub fn login_cli_decide_device(req: LoginCliDecideDeviceRequest) -> V2CliDecideD
     w.field("decision", req.decision)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOGIN_CLI_DECIDE_DEVICE, to, move call, move about)? {
@@ -4388,7 +4388,7 @@ pub fn logs_get_api_request_metrics(req: LogsGetApiRequestMetricsRequest) -> V2L
     w.begin_object()
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOGS_GET_API_REQUEST_METRICS, to, move call, move about)? {
@@ -4438,7 +4438,7 @@ pub fn logs_list_api_requests(req: LogsListApiRequestsRequest) -> V2LogsListApiR
     w.field_opt("cursor", req.cursor)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOGS_LIST_API_REQUESTS, to, move call, move about)? {
@@ -5170,7 +5170,7 @@ pub fn portal_create_session(req: PortalCreateSessionRequest) -> V2PortalCreateS
     w.field_opt("returnUrl", req.return_url)
     w.field_opt("hostname", req.hostname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PORTAL_CREATE_SESSION, to, move call, move about)? {
@@ -5972,7 +5972,7 @@ pub fn ratelimit_limit(req: RatelimitLimitRequest) -> V3RatelimitLimitResponseBo
     w.field_opt("record", req.record)
     w.field("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RATELIMIT_LIMIT, to, move call, move about)? {
@@ -6812,7 +6812,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> V2ConnectionsUpdateCon
     w.field_str("connectionId", req.connection_id)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CONNECTION, to, move call, move about)? {

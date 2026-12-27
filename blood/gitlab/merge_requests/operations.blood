@@ -2138,7 +2138,7 @@ pub fn put_project_merge_request(req: PutProjectMergeRequestRequest) -> APIEntit
     w.field_patch("merge_after", req.merge_after)
     w.field_patch("approvals_before_merge", req.approvals_before_merge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_MERGE_REQUEST, to, move call, move about)? {

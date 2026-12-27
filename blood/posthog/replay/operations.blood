@@ -48,7 +48,7 @@ pub fn create_session_recording_playlist(req: CreateSessionRecordingPlaylistRequ
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("creation_method", req.creation_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSION_RECORDING_PLAYLIST, to, move call, move about)? {
@@ -104,7 +104,7 @@ pub fn create_session_recording_playlists_recording(req: CreateSessionRecordingP
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("creation_method", req.creation_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SESSION_RECORDING_PLAYLISTS_RECORDING, to, move call, move about)? {
@@ -805,7 +805,7 @@ pub fn update_session_recording_playlist(req: UpdateSessionRecordingPlaylistRequ
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("creation_method", req.creation_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SESSION_RECORDING_PLAYLIST, to, move call, move about)? {
@@ -859,7 +859,7 @@ pub fn update_session_recording_playlists_partial(req: UpdateSessionRecordingPla
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.field_opt("creation_method", req.creation_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SESSION_RECORDING_PLAYLISTS_PARTIAL, to, move call, move about)? {

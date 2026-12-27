@@ -48,7 +48,7 @@ pub fn add_atlassian_team(req: AddAtlassianTeamRequest) -> std.json.Value
     w.field("planningStyle", req.planning_style)
     w.field_opt("sprintLength", req.sprint_length)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ATLASSIAN_TEAM, to, move call, move about)? {
@@ -575,7 +575,7 @@ pub fn bulk_edit_dashboards(req: BulkEditDashboardsRequest) -> BulkEditShareable
     w.field_opt("extendAdminPermissions", req.extend_admin_permissions)
     w.field_opt("permissionDetails", req.permission_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BULK_EDIT_DASHBOARDS, to, move call, move about)? {
@@ -1038,7 +1038,7 @@ pub fn copy_dashboard(req: CopyDashboardRequest) -> DashboardOutput
     w.field_str("name", req.name)
     w.field("sharePermissions", req.share_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_DASHBOARD, to, move call, move about)? {
@@ -1083,7 +1083,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> DashboardOutput
     w.field_str("name", req.name)
     w.field("sharePermissions", req.share_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD, to, move call, move about)? {
@@ -1227,7 +1227,7 @@ pub fn create_plan(req: CreatePlanRequest) -> i64
     w.field_opt("permissions", req.permissions)
     w.field("scheduling", req.scheduling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLAN, to, move call, move about)? {
@@ -1279,7 +1279,7 @@ pub fn create_plan_only_team(req: CreatePlanOnlyTeamRequest) -> i64
     w.field("planningStyle", req.planning_style)
     w.field_opt("sprintLength", req.sprint_length)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLAN_ONLY_TEAM, to, move call, move about)? {
@@ -4408,7 +4408,7 @@ pub fn save_template(req: SaveTemplateRequest) -> SaveTemplateResponse
     w.field_opt("templateFromProjectRequest", req.template_from_project_request)
     w.field_opt("templateName", req.template_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_TEMPLATE, to, move call, move about)? {
@@ -5378,7 +5378,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> DashboardOutput
     w.field_str("name", req.name)
     w.field("sharePermissions", req.share_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD, to, move call, move about)? {

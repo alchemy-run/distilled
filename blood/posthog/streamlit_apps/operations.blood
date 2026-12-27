@@ -39,7 +39,7 @@ pub fn create_streamlit_app(req: CreateStreamlitAppRequest) -> AppContract
     w.field_opt("cpu_cores", req.cpu_cores)
     w.field_opt("memory_gb", req.memory_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STREAMLIT_APP, to, move call, move about)? {
@@ -563,7 +563,7 @@ pub fn update_streamlit_app(req: UpdateStreamlitAppRequest) -> AppContract
     w.field_opt("cpu_cores", req.cpu_cores)
     w.field_opt("memory_gb", req.memory_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_STREAMLIT_APP, to, move call, move about)? {
@@ -603,7 +603,7 @@ pub fn update_streamlit_apps_partial(req: UpdateStreamlitAppsPartialRequest) -> 
     w.field_opt("cpu_cores", req.cpu_cores)
     w.field_opt("memory_gb", req.memory_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STREAMLIT_APPS_PARTIAL, to, move call, move about)? {

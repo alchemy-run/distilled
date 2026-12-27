@@ -1092,7 +1092,7 @@ pub fn private_store_collection_offer_create_or_update(req: PrivateStoreCollecti
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_STORE_COLLECTION_OFFER_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1164,7 +1164,7 @@ pub fn private_store_create_or_update(req: PrivateStoreCreateOrUpdateRequest) ->
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_STORE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1545,7 +1545,7 @@ pub fn set_collection_rules(req: SetCollectionRulesRequest) -> ()
     w.field_opt("value", req.value)
     w.field_opt("nextLink", req.next_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_COLLECTION_RULES, to, move call, move about)? {
@@ -1620,7 +1620,7 @@ pub fn update_private_store_admin_request_approval(req: UpdatePrivateStoreAdminR
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_STORE_ADMIN_REQUEST_APPROVAL, to, move call, move about)? {

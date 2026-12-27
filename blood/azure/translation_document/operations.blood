@@ -479,7 +479,7 @@ pub fn start_document_translation_operation_translation(req: StartDocumentTransl
     w.field("inputs", req.inputs)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_DOCUMENT_TRANSLATION_OPERATION_TRANSLATION, to, move call, move about)? {

@@ -36,7 +36,7 @@ pub fn create_match_list(req: CreateMatchListRequest) -> CreateMatchListResponse
     w.field_opt("itemType", req.item_type)
     w.field_opt("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MATCH_LIST, to, move call, move about)? {

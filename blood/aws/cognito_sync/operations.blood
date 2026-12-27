@@ -749,7 +749,7 @@ pub fn register_device(req: RegisterDeviceRequest) -> RegisterDeviceResponse
     w.field("Platform", req.platform)
     w.field_str("Token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_DEVICE, to, move call, move about)? {
@@ -881,7 +881,7 @@ pub fn set_identity_pool_configuration(req: SetIdentityPoolConfigurationRequest)
     w.field_opt("PushSync", req.push_sync)
     w.field_opt("CognitoStreams", req.cognito_streams)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_IDENTITY_POOL_CONFIGURATION, to, move call, move about)? {

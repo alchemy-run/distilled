@@ -144,7 +144,7 @@ pub fn insert_group_items(req: InsertGroupItemsRequest) -> GroupItem
     w.field_opt("errors", req.errors)
     w.field_opt("groupId", req.group_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GROUP_ITEMS, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn insert_groups(req: InsertGroupsRequest) -> Group
     w.field_opt("contentDetails", req.content_details)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GROUPS, to, move call, move about)? {
@@ -452,7 +452,7 @@ pub fn update_groups(req: UpdateGroupsRequest) -> Group
     w.field_opt("contentDetails", req.content_details)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GROUPS, to, move call, move about)? {

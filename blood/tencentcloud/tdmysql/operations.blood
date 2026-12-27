@@ -197,7 +197,7 @@ pub fn create_db_instances(req: CreateDBInstancesRequest) -> CreateDBInstancesRe
     w.field_opt("AutoScaleConfigs", req.auto_scale_configs)
     w.field_opt("PasswordComplexity", req.password_complexity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1848,7 +1848,7 @@ pub fn modify_instance_data_reserved_space(req: ModifyInstanceDataReservedSpaceR
     w.field_str("InstanceId", req.instance_id)
     w.field("ReservedSpaceGB", req.reserved_space_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

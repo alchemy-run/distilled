@@ -324,7 +324,7 @@ pub fn prepare_upload_result(req: PrepareUploadResultRequest) -> PrepareUploadRe
     w.field_opt("snapshots", req.snapshots)
     w.field_opt("annotations", req.annotations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREPARE_UPLOAD_RESULT, to, move call, move about)? {

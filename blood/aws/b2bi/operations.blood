@@ -48,7 +48,7 @@ pub fn create_capability(req: CreateCapabilityRequest) -> CreateCapabilityRespon
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CAPABILITY, to, move call, move about)? {
@@ -106,7 +106,7 @@ pub fn create_partnership(req: CreatePartnershipRequest) -> CreatePartnershipRes
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PARTNERSHIP, to, move call, move about)? {
@@ -163,7 +163,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROFILE, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_starter_mapping_template(req: CreateStarterMappingTemplateRequest)
     w.field("mappingType", req.mapping_type)
     w.field("templateDetails", req.template_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STARTER_MAPPING_TEMPLATE, to, move call, move about)? {
@@ -291,7 +291,7 @@ pub fn create_transformer(req: CreateTransformerRequest) -> CreateTransformerRes
     w.field_opt("outputConversion", req.output_conversion)
     w.field_opt("sampleDocuments", req.sample_documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRANSFORMER, to, move call, move about)? {
@@ -537,7 +537,7 @@ pub fn generate_mapping(req: GenerateMappingRequest) -> GenerateMappingResponse
     w.field_str("outputFileContent", req.output_file_content)
     w.field("mappingType", req.mapping_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_MAPPING, to, move call, move about)? {
@@ -1278,7 +1278,7 @@ pub fn test_conversion(req: TestConversionRequest) -> TestConversionResponse
     w.field("source", req.source)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_CONVERSION, to, move call, move about)? {
@@ -1326,7 +1326,7 @@ pub fn test_mapping(req: TestMappingRequest) -> TestMappingResponse
     w.field_str("mappingTemplate", req.mapping_template)
     w.field("fileFormat", req.file_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_MAPPING, to, move call, move about)? {
@@ -1374,7 +1374,7 @@ pub fn test_parsing(req: TestParsingRequest) -> TestParsingResponse
     w.field("ediType", req.edi_type)
     w.field_opt("advancedOptions", req.advanced_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_PARSING, to, move call, move about)? {
@@ -1467,7 +1467,7 @@ pub fn update_capability(req: UpdateCapabilityRequest) -> UpdateCapabilityRespon
     w.field_opt("configuration", req.configuration)
     w.field_opt("instructionsDocuments", req.instructions_documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CAPABILITY, to, move call, move about)? {
@@ -1520,7 +1520,7 @@ pub fn update_partnership(req: UpdatePartnershipRequest) -> UpdatePartnershipRes
     w.field_opt("capabilities", req.capabilities)
     w.field_opt("capabilityOptions", req.capability_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PARTNERSHIP, to, move call, move about)? {
@@ -1633,7 +1633,7 @@ pub fn update_transformer(req: UpdateTransformerRequest) -> UpdateTransformerRes
     w.field_opt("outputConversion", req.output_conversion)
     w.field_opt("sampleDocuments", req.sample_documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TRANSFORMER, to, move call, move about)? {

@@ -181,7 +181,7 @@ pub fn create_skill(req: CreateSkillRequest) -> CreateSkillResponse
     w.field_opt("mcp_servers", req.mcp_servers)
     w.field_opt("custom_category_id", req.custom_category_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SKILL, to, move call, move about)? {
@@ -416,7 +416,7 @@ pub fn list_skills(req: ListSkillsRequest) -> ListSkillsResponse
     w.field_opt("custom_category_id", req.custom_category_id)
     w.field_opt("app_id", req.app_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_SKILLS, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn list_skill_sets(req: ListSkillSetsRequest) -> ListSkillSetsResponse
     w.field_opt("cursor", req.cursor)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_SKILL_SETS, to, move call, move about)? {
@@ -746,7 +746,7 @@ pub fn skills_info(req: SkillsInfoRequest) -> SkillsInfoResponse
     w.field_str("skill_id", req.skill_id)
     w.field_opt("purpose", req.purpose)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SKILLS_INFO, to, move call, move about)? {
@@ -803,7 +803,7 @@ pub fn update_skill(req: UpdateSkillRequest) -> UpdateSkillResponse
     w.field_opt("mcp_servers", req.mcp_servers)
     w.field_opt("custom_category_id", req.custom_category_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SKILL, to, move call, move about)? {

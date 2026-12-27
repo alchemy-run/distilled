@@ -196,7 +196,7 @@ pub fn create_backup_plan(req: CreateBackupPlanInput) -> CreateBackupPlanOutput
     w.field_opt("BackupPlanTags", req.backup_plan_tags)
     w.field_str("CreatorRequestId", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_BACKUP_PLAN, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_backup_selection(req: CreateBackupSelectionInput) -> CreateBackupS
     w.field("BackupSelection", req.backup_selection)
     w.field_str("CreatorRequestId", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_BACKUP_SELECTION, to, move call, move about)? {
@@ -674,7 +674,7 @@ pub fn create_restore_testing_plan(req: CreateRestoreTestingPlanInput) -> Create
     w.field("RestoreTestingPlan", req.restore_testing_plan)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESTORE_TESTING_PLAN, to, move call, move about)? {
@@ -5471,7 +5471,7 @@ pub fn put_backup_vault_notifications(req: PutBackupVaultNotificationsInput) -> 
     w.field("BackupVaultEvents", req.backup_vault_events)
     w.field_opt("ReportsInS3", req.reports_in_s3)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_BACKUP_VAULT_NOTIFICATIONS, to, move call, move about)? {
@@ -5521,7 +5521,7 @@ pub fn put_restore_validation_result(req: PutRestoreValidationResultInput) -> ()
     w.field("ValidationStatus", req.validation_status)
     w.field_opt("ValidationStatusMessage", req.validation_status_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_RESTORE_VALIDATION_RESULT, to, move call, move about)? {
@@ -5623,7 +5623,7 @@ pub fn start_backup_job(req: StartBackupJobInput) -> StartBackupJobOutput
     w.field_opt("BackupOptions", req.backup_options)
     w.field_opt("Index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(START_BACKUP_JOB, to, move call, move about)? {
@@ -5677,7 +5677,7 @@ pub fn start_copy_job(req: StartCopyJobInput) -> StartCopyJobOutput
     w.field_str("IdempotencyToken", token)
     w.field_opt("Lifecycle", req.lifecycle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(START_COPY_JOB, to, move call, move about)? {
@@ -5825,7 +5825,7 @@ pub fn start_scan_job(req: StartScanJobInput) -> StartScanJobOutput
     w.field("ScanMode", req.scan_mode)
     w.field_str("ScannerRoleArn", req.scanner_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(START_SCAN_JOB, to, move call, move about)? {
@@ -6013,7 +6013,7 @@ pub fn update_backup_plan(req: UpdateBackupPlanInput) -> UpdateBackupPlanOutput
     w.begin_object()
     w.field("BackupPlan", req.backup_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BACKUP_PLAN, to, move call, move about)? {
@@ -6163,7 +6163,7 @@ pub fn update_recovery_point_index_settings(req: UpdateRecoveryPointIndexSetting
     w.field_opt("IamRoleArn", req.iam_role_arn)
     w.field("Index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RECOVERY_POINT_INDEX_SETTINGS, to, move call, move about)? {
@@ -6225,7 +6225,7 @@ pub fn update_recovery_point_lifecycle(req: UpdateRecoveryPointLifecycleInput) -
     w.begin_object()
     w.field_opt("Lifecycle", req.lifecycle)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RECOVERY_POINT_LIFECYCLE, to, move call, move about)? {
@@ -6372,7 +6372,7 @@ pub fn update_restore_testing_plan(req: UpdateRestoreTestingPlanInput) -> Update
     w.begin_object()
     w.field("RestoreTestingPlan", req.restore_testing_plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESTORE_TESTING_PLAN, to, move call, move about)? {

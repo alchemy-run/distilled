@@ -37,7 +37,7 @@ pub fn create_zone(req: CreateZoneRequest) -> CreateZoneResponse
     w.field_opt("rrsets", req.rrsets)
     w.field_opt("zonefile", req.zonefile)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ZONE, to, move call, move about)? {

@@ -41,7 +41,7 @@ pub fn create_card_present_payment_method_type_session(req: CreateCardPresentPay
     w.field_str("account_id", req.account_id)
     w.field("platform", req.platform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

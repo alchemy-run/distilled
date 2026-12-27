@@ -724,7 +724,7 @@ pub fn create_cluster_service(req: CreateClusterServiceRequest) -> V1alpha1Clust
     w.field_opt("serverVersion", req.server_version)
     w.field_opt("shard", req.shard)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLUSTER_SERVICE, to, move call, move about)? {
@@ -3655,7 +3655,7 @@ pub fn update_cluster_service(req: UpdateClusterServiceRequest) -> V1alpha1Clust
     w.field_opt("serverVersion", req.server_version)
     w.field_opt("shard", req.shard)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CLUSTER_SERVICE, to, move call, move about)? {

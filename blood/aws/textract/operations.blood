@@ -72,7 +72,7 @@ pub fn analyze_document(req: AnalyzeDocumentRequest) -> AnalyzeDocumentResponse
     w.field_opt("QueriesConfig", req.queries_config)
     w.field_opt("AdaptersConfig", req.adapters_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ANALYZE_DOCUMENT, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn create_adapter(req: CreateAdapterRequest) -> CreateAdapterResponse
     w.field_opt("AutoUpdate", req.auto_update)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ADAPTER, to, move call, move about)? {
@@ -480,7 +480,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("EncryptionConfiguration", req.encryption_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -1540,7 +1540,7 @@ pub fn list_blueprints(req: ListBlueprintsRequest) -> ListBlueprintsResponse
     w.field_opt("ProjectFilter", req.project_filter)
     w.field_opt("ResourceOwner", req.resource_owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BLUEPRINTS, to, move call, move about)? {
@@ -1776,7 +1776,7 @@ pub fn start_document_analysis(req: StartDocumentAnalysisRequest) -> StartDocume
     w.field_opt("QueriesConfig", req.queries_config)
     w.field_opt("AdaptersConfig", req.adapters_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DOCUMENT_ANALYSIS, to, move call, move about)? {
@@ -1836,7 +1836,7 @@ pub fn start_document_insights(req: StartDocumentInsightsRequest) -> StartDocume
     w.field_opt("NotificationConfiguration", req.notification_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DOCUMENT_INSIGHTS, to, move call, move about)? {
@@ -2217,7 +2217,7 @@ pub fn update_adapter(req: UpdateAdapterRequest) -> UpdateAdapterResponse
     w.field_opt("AdapterName", req.adapter_name)
     w.field_opt("AutoUpdate", req.auto_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ADAPTER, to, move call, move about)? {
@@ -2325,7 +2325,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("SensitiveDataConfiguration", req.sensitive_data_configuration)
     w.field_opt("EncryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {

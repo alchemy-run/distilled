@@ -243,7 +243,7 @@ pub fn batch_create_billing_adjustment_request(req: BatchCreateBillingAdjustment
     w.begin_object()
     w.field("billingAdjustmentRequestEntries", req.billing_adjustment_request_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_BILLING_ADJUSTMENT_REQUEST, to, move call, move about)? {
@@ -495,7 +495,7 @@ pub fn create_agreement_request(req: CreateAgreementRequestInput) -> CreateAgree
     w.field_opt("taxConfiguration", req.tax_configuration)
     w.field_opt("acceptorContact", req.acceptor_contact)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGREEMENT_REQUEST, to, move call, move about)? {
@@ -1206,7 +1206,7 @@ pub fn list_agreement_approvals(req: ListAgreementApprovalsInput) -> ListAgreeme
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGREEMENT_APPROVALS, to, move call, move about)? {
@@ -1291,7 +1291,7 @@ pub fn list_agreement_cancellation_requests(req: ListAgreementCancellationReques
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGREEMENT_CANCELLATION_REQUESTS, to, move call, move about)? {
@@ -1547,7 +1547,7 @@ pub fn list_agreement_payment_requests(req: ListAgreementPaymentRequestsInput) -
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGREEMENT_PAYMENT_REQUESTS, to, move call, move about)? {
@@ -1627,7 +1627,7 @@ pub fn list_agreement_requests(req: ListAgreementRequestsInput) -> ListAgreement
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGREEMENT_REQUESTS, to, move call, move about)? {
@@ -1943,7 +1943,7 @@ pub fn search_agreements(req: SearchAgreementsInput) -> SearchAgreementsOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_AGREEMENTS, to, move call, move about)? {
@@ -2026,7 +2026,7 @@ pub fn send_agreement_cancellation_request(req: SendAgreementCancellationRequest
     w.field_str("clientToken", token)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_AGREEMENT_CANCELLATION_REQUEST, to, move call, move about)? {

@@ -1441,7 +1441,7 @@ pub fn post_nodes_by_node_lxc(req: PostNodesByNodeLxcRequest) -> str
     }
     w.field("vmid", req.vmid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_LXC, to, move call, move about)? {
@@ -1492,7 +1492,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_clone(req: PostNodesByNodeLxcByVmidCloneRe
     w.field_opt("storage", req.storage)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_LXC_BY_VMID_CLONE, to, move call, move about)? {
@@ -1692,7 +1692,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_firewall_rules(req: PostNodesByNodeLxcByVm
     w.field_opt("sport", req.sport)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_NODES_BY_NODE_LXC_BY_VMID_FIREWALL_RULES, to, move call, move about)? {
@@ -1748,7 +1748,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_migrate(req: PostNodesByNodeLxcByVmidMigra
     w.field_opt("target-storage", req.target_storage)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_LXC_BY_VMID_MIGRATE, to, move call, move about)? {
@@ -1801,7 +1801,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_move_volume(req: PostNodesByNodeLxcByVmidM
     w.field_opt("target-volume", req.target_volume)
     w.field("volume", req.volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_LXC_BY_VMID_MOVE_VOLUME, to, move call, move about)? {
@@ -1907,7 +1907,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_remote_migrate(req: PostNodesByNodeLxcByVm
     w.field_opt("target-vmid", req.target_vmid)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_NODES_BY_NODE_LXC_BY_VMID_REMOTE_MIGRATE, to, move call, move about)? {
@@ -2531,7 +2531,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_config(req: PutNodesByNodeLxcByVmidConfigRe
         for key in v.keys_view() { if v.get_view(key) is .Some(value) { w.field(key, value) } }
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_LXC_BY_VMID_CONFIG, to, move call, move about)? {
@@ -2697,7 +2697,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_firewall_options(req: PutNodesByNodeLxcByVm
         w.field("radv", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_LXC_BY_VMID_FIREWALL_OPTIONS, to, move call, move about)? {
@@ -2758,7 +2758,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos(req: PutNodesByNodeLx
     w.field_opt("sport", req.sport)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODES_BY_NODE_LXC_BY_VMID_FIREWALL_RULES_BY_POS, to, move call, move about)? {
@@ -2804,7 +2804,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_resize(req: PutNodesByNodeLxcByVmidResizeRe
     w.field("disk", req.disk)
     w.field_str("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     match move distilled.call(PUT_NODES_BY_NODE_LXC_BY_VMID_RESIZE, to, move call, move about)? {

@@ -426,7 +426,7 @@ pub fn close_instance_public_ports(req: CloseInstancePublicPortsRequest) -> Clos
     w.field("portInfo", req.port_info)
     w.field_str("instanceName", req.instance_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CLOSE_INSTANCE_PUBLIC_PORTS, to, move call, move about)? {
@@ -489,7 +489,7 @@ pub fn copy_snapshot(req: CopySnapshotRequest) -> CopySnapshotResult
     w.field_str("targetSnapshotName", req.target_snapshot_name)
     w.field("sourceRegion", req.source_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(COPY_SNAPSHOT, to, move call, move about)? {
@@ -711,7 +711,7 @@ pub fn create_cloud_formation_stack(req: CreateCloudFormationStackRequest) -> Cr
     w.begin_object()
     w.field("instances", req.instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLOUD_FORMATION_STACK, to, move call, move about)? {
@@ -771,7 +771,7 @@ pub fn create_contact_method(req: CreateContactMethodRequest) -> CreateContactMe
     w.field_str("contactEndpoint", req.contact_endpoint)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTACT_METHOD, to, move call, move about)? {
@@ -827,7 +827,7 @@ pub fn create_container_service(req: CreateContainerServiceRequest) -> CreateCon
     w.field_opt("deployment", req.deployment)
     w.field_opt("privateRegistryAccess", req.private_registry_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTAINER_SERVICE, to, move call, move about)? {
@@ -884,7 +884,7 @@ pub fn create_container_service_deployment(req: CreateContainerServiceDeployment
     w.field_opt("containers", req.containers)
     w.field_opt("publicEndpoint", req.public_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTAINER_SERVICE_DEPLOYMENT, to, move call, move about)? {
@@ -996,7 +996,7 @@ pub fn create_disk(req: CreateDiskRequest) -> CreateDiskResult
     w.field_opt("tags", req.tags)
     w.field_opt("addOns", req.add_ons)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DISK, to, move call, move about)? {
@@ -1060,7 +1060,7 @@ pub fn create_disk_from_snapshot(req: CreateDiskFromSnapshotRequest) -> CreateDi
     w.field_opt("restoreDate", req.restore_date)
     w.field_opt("useLatestRestorableAutoSnapshot", req.use_latest_restorable_auto_snapshot)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DISK_FROM_SNAPSHOT, to, move call, move about)? {
@@ -1420,7 +1420,7 @@ pub fn create_instances(req: CreateInstancesRequest) -> CreateInstancesResult
     w.field_opt("addOns", req.add_ons)
     w.field_opt("ipAddressType", req.ip_address_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INSTANCES, to, move call, move about)? {
@@ -1487,7 +1487,7 @@ pub fn create_instances_from_snapshot(req: CreateInstancesFromSnapshotRequest) -
     w.field_opt("restoreDate", req.restore_date)
     w.field_opt("useLatestRestorableAutoSnapshot", req.use_latest_restorable_auto_snapshot)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INSTANCES_FROM_SNAPSHOT, to, move call, move about)? {
@@ -1669,7 +1669,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> CreateLoadBalance
     w.field_opt("ipAddressType", req.ip_address_type)
     w.field_opt("tlsPolicyName", req.tls_policy_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LOAD_BALANCER, to, move call, move about)? {
@@ -2278,7 +2278,7 @@ pub fn delete_contact_method(req: DeleteContactMethodRequest) -> DeleteContactMe
     w.begin_object()
     w.field("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_CONTACT_METHOD, to, move call, move about)? {
@@ -3409,7 +3409,7 @@ pub fn disable_add_on(req: DisableAddOnRequest) -> DisableAddOnResult
     w.field("addOnType", req.add_on_type)
     w.field_str("resourceName", req.resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_ADD_ON, to, move call, move about)? {
@@ -3508,7 +3508,7 @@ pub fn enable_add_on(req: EnableAddOnRequest) -> EnableAddOnResult
     w.field_str("resourceName", req.resource_name)
     w.field("addOnRequest", req.add_on_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_ADD_ON, to, move call, move about)? {
@@ -3786,7 +3786,7 @@ pub fn get_blueprints(req: GetBlueprintsRequest) -> GetBlueprintsResult
     w.field_opt("pageToken", req.page_token)
     w.field_opt("appCategory", req.app_category)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_BLUEPRINTS, to, move call, move about)? {
@@ -4049,7 +4049,7 @@ pub fn get_bundles(req: GetBundlesRequest) -> GetBundlesResult
     w.field_opt("pageToken", req.page_token)
     w.field_opt("appCategory", req.app_category)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_BUNDLES, to, move call, move about)? {
@@ -4103,7 +4103,7 @@ pub fn get_certificates(req: GetCertificatesRequest) -> GetCertificatesResult
     w.field_opt("certificateName", req.certificate_name)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CERTIFICATES, to, move call, move about)? {
@@ -4209,7 +4209,7 @@ pub fn get_contact_methods(req: GetContactMethodsRequest) -> GetContactMethodsRe
     w.begin_object()
     w.field_opt("protocols", req.protocols)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CONTACT_METHODS, to, move call, move about)? {
@@ -5255,7 +5255,7 @@ pub fn get_instance_access_details(req: GetInstanceAccessDetailsRequest) -> GetI
     w.field_str("instanceName", req.instance_name)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_INSTANCE_ACCESS_DETAILS, to, move call, move about)? {
@@ -6544,7 +6544,7 @@ pub fn get_relational_database_master_user_password(req: GetRelationalDatabaseMa
     w.field_str("relationalDatabaseName", req.relational_database_name)
     w.field_opt("passwordVersion", req.password_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RELATIONAL_DATABASE_MASTER_USER_PASSWORD, to, move call, move about)? {
@@ -7157,7 +7157,7 @@ pub fn open_instance_public_ports(req: OpenInstancePublicPortsRequest) -> OpenIn
     w.field("portInfo", req.port_info)
     w.field_str("instanceName", req.instance_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(OPEN_INSTANCE_PUBLIC_PORTS, to, move call, move about)? {
@@ -7334,7 +7334,7 @@ pub fn put_instance_public_ports(req: PutInstancePublicPortsRequest) -> PutInsta
     w.field("portInfos", req.port_infos)
     w.field_str("instanceName", req.instance_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_INSTANCE_PUBLIC_PORTS, to, move call, move about)? {
@@ -7652,7 +7652,7 @@ pub fn send_contact_method_verification(req: SendContactMethodVerificationReques
     w.begin_object()
     w.field("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_CONTACT_METHOD_VERIFICATION, to, move call, move about)? {
@@ -7706,7 +7706,7 @@ pub fn set_ip_address_type(req: SetIpAddressTypeRequest) -> SetIpAddressTypeResu
     w.field("ipAddressType", req.ip_address_type)
     w.field_opt("acceptBundleUpdate", req.accept_bundle_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_IP_ADDRESS_TYPE, to, move call, move about)? {
@@ -7758,7 +7758,7 @@ pub fn set_resource_access_for_bucket(req: SetResourceAccessForBucketRequest) ->
     w.field_str("bucketName", req.bucket_name)
     w.field("access", req.access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SET_RESOURCE_ACCESS_FOR_BUCKET, to, move call, move about)? {
@@ -7810,7 +7810,7 @@ pub fn setup_instance_https(req: SetupInstanceHttpsRequest) -> SetupInstanceHttp
     w.field("domainNames", req.domain_names)
     w.field("certificateProvider", req.certificate_provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SETUP_INSTANCE_HTTPS, to, move call, move about)? {
@@ -8255,7 +8255,7 @@ pub fn test_alarm(req: TestAlarmRequest) -> TestAlarmResult
     w.field_str("alarmName", req.alarm_name)
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TEST_ALARM, to, move call, move about)? {
@@ -8411,7 +8411,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> UpdateBucketResult
     w.field_opt("accessLogConfig", req.access_log_config)
     w.field_opt("cors", req.cors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BUCKET, to, move call, move about)? {
@@ -8522,7 +8522,7 @@ pub fn update_container_service(req: UpdateContainerServiceRequest) -> UpdateCon
     w.field_opt("publicDomainNames", req.public_domain_names)
     w.field_opt("privateRegistryAccess", req.private_registry_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONTAINER_SERVICE, to, move call, move about)? {
@@ -8750,7 +8750,7 @@ pub fn update_instance_metadata_options(req: UpdateInstanceMetadataOptionsReques
     w.field_opt("httpPutResponseHopLimit", req.http_put_response_hop_limit)
     w.field_opt("httpProtocolIpv6", req.http_protocol_ipv6)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INSTANCE_METADATA_OPTIONS, to, move call, move about)? {
@@ -8807,7 +8807,7 @@ pub fn update_load_balancer_attribute(req: UpdateLoadBalancerAttributeRequest) -
     w.field("attributeName", req.attribute_name)
     w.field_str("attributeValue", req.attribute_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOAD_BALANCER_ATTRIBUTE, to, move call, move about)? {
@@ -8994,7 +8994,7 @@ pub fn update_subdomain_association(req: UpdateSubdomainAssociationRequest) -> U
     w.field("action", req.action)
     w.field_opt("targetResourceArn", req.target_resource_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUBDOMAIN_ASSOCIATION, to, move call, move about)? {

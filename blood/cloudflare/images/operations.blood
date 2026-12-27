@@ -102,7 +102,7 @@ pub fn check_import_source_pre(req: CheckImportSourcePreRequest) -> CheckImportS
     w.field("secret", req.secret)
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_IMPORT_SOURCE_PRE, to, move call, move about)? {
@@ -201,7 +201,7 @@ pub fn create_import(req: CreateImportRequest) -> CreateImportResponse
     w.field_opt("rootDirectory", req.root_directory)
     w.field_str("sourceId", req.source_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMPORT, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn create_import_source(req: CreateImportSourceRequest) -> CreateImportSourc
     w.field("secret", req.secret)
     w.field("vendor", req.vendor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IMPORT_SOURCE, to, move call, move about)? {
@@ -358,7 +358,7 @@ pub fn create_variant(req: CreateVariantRequest) -> CreateVariantResponse
     w.field_opt("neverRequireSignedURLs", req.never_require_signed_ur_ls)
     w.field("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VARIANT, to, move call, move about)? {
@@ -624,7 +624,7 @@ pub fn edit_image(req: EditImageRequest) -> EditImageResponse
     w.field_opt("metadata", req.metadata)
     w.field_opt("requireSignedURLs", req.require_signed_ur_ls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_IMAGE, to, move call, move about)? {
@@ -672,7 +672,7 @@ pub fn edit_variant(req: EditVariantRequest) -> EditVariantResponse
     w.field_opt("neverRequireSignedURLs", req.never_require_signed_ur_ls)
     w.field("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_VARIANT, to, move call, move about)? {

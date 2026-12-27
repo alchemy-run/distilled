@@ -37,7 +37,7 @@ pub fn commit_password(req: CommitPasswordRequest) -> CommitPasswordResponse
     w.field_opt("generated", req.generated)
     w.field_opt("userpoolId", req.userpool_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_PASSWORD, to, move call, move about)? {
@@ -117,7 +117,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_opt("expiresAt", req.expires_at)
     w.field_opt("passwordChangeRequired", req.password_change_required)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -451,7 +451,7 @@ pub fn set_password_hash(req: SetPasswordHashRequest) -> SetPasswordHashResponse
     w.field_opt("hash", req.hash)
     w.field_opt("needChange", req.need_change)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PASSWORD_HASH, to, move call, move about)? {

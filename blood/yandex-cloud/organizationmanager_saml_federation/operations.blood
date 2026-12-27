@@ -110,7 +110,7 @@ pub fn create_federation(req: CreateFederationRequest) -> CreateFederationRespon
     w.field_opt("caseInsensitiveNameIds", req.case_insensitive_name_ids)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEDERATION, to, move call, move about)? {
@@ -665,7 +665,7 @@ pub fn update_federation(req: UpdateFederationRequest) -> UpdateFederationRespon
     w.field_opt("caseInsensitiveNameIds", req.case_insensitive_name_ids)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEDERATION, to, move call, move about)? {

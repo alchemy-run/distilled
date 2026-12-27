@@ -218,7 +218,7 @@ pub fn enable_r2_data_catalog(req: EnableR2DataCatalogRequest) -> EnableR2DataCa
     w.field_opt("credential", req.credential)
     w.field_opt("jurisdiction", req.jurisdiction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_R2_DATA_CATALOG, to, move call, move about)? {
@@ -658,7 +658,7 @@ pub fn update_maintenance_config(req: UpdateMaintenanceConfigRequest) -> UpdateM
     w.field_opt("compaction", req.compaction)
     w.field_opt("snapshot_expiration", req.snapshot_expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_MAINTENANCE_CONFIG, to, move call, move about)? {
@@ -712,7 +712,7 @@ pub fn update_namespace_table_maintenance_config(req: UpdateNamespaceTableMainte
     w.field_opt("compaction", req.compaction)
     w.field_opt("snapshot_expiration", req.snapshot_expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE_TABLE_MAINTENANCE_CONFIG, to, move call, move about)? {

@@ -32,7 +32,7 @@ pub fn configure_logs_for_channel(req: ConfigureLogsForChannelRequest) -> Config
     w.field_str("ChannelName", req.channel_name)
     w.field("LogTypes", req.log_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CONFIGURE_LOGS_FOR_CHANNEL, to, move call, move about)? {
@@ -65,7 +65,7 @@ pub fn configure_logs_for_playback_configuration(req: ConfigureLogsForPlaybackCo
     w.field_opt("AdsInteractionLog", req.ads_interaction_log)
     w.field_opt("ManifestServiceInteractionLog", req.manifest_service_interaction_log)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CONFIGURE_LOGS_FOR_PLAYBACK_CONFIGURATION, to, move call, move about)? {
@@ -106,7 +106,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     w.field_opt("TimeShiftConfiguration", req.time_shift_configuration)
     w.field_opt("Audiences", req.audiences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL, to, move call, move about)? {
@@ -142,7 +142,7 @@ pub fn create_live_source(req: CreateLiveSourceRequest) -> CreateLiveSourceRespo
     w.field("HttpPackageConfigurations", req.http_package_configurations)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LIVE_SOURCE, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn create_prefetch_schedule(req: CreatePrefetchScheduleRequest) -> CreatePre
     w.field_opt("StreamId", req.stream_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PREFETCH_SCHEDULE, to, move call, move about)? {
@@ -288,7 +288,7 @@ pub fn create_source_location(req: CreateSourceLocationRequest) -> CreateSourceL
     w.field_opt("SegmentDeliveryConfigurations", req.segment_delivery_configurations)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SOURCE_LOCATION, to, move call, move about)? {
@@ -324,7 +324,7 @@ pub fn create_vod_source(req: CreateVodSourceRequest) -> CreateVodSourceResponse
     w.field("HttpPackageConfigurations", req.http_package_configurations)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOD_SOURCE, to, move call, move about)? {
@@ -1376,7 +1376,7 @@ pub fn list_prefetch_schedules(req: ListPrefetchSchedulesRequest) -> ListPrefetc
     w.field_opt("ScheduleType", req.schedule_type)
     w.field_opt("StreamId", req.stream_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PREFETCH_SCHEDULES, to, move call, move about)? {
@@ -1668,7 +1668,7 @@ pub fn put_function(req: PutFunctionRequest) -> PutFunctionResponse
     w.field_opt("HlsTagProcessorConfiguration", req.hls_tag_processor_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_FUNCTION, to, move call, move about)? {
@@ -1720,7 +1720,7 @@ pub fn put_playback_configuration(req: PutPlaybackConfigurationRequest) -> PutPl
     w.field_opt("AdsPersonalizationConcurrency", req.ads_personalization_concurrency)
     w.field_opt("BeaconingConfiguration", req.beaconing_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_PLAYBACK_CONFIGURATION, to, move call, move about)? {
@@ -1914,7 +1914,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     w.field_opt("TimeShiftConfiguration", req.time_shift_configuration)
     w.field_opt("Audiences", req.audiences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHANNEL, to, move call, move about)? {
@@ -1949,7 +1949,7 @@ pub fn update_live_source(req: UpdateLiveSourceRequest) -> UpdateLiveSourceRespo
     w.begin_object()
     w.field("HttpPackageConfigurations", req.http_package_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LIVE_SOURCE, to, move call, move about)? {
@@ -2035,7 +2035,7 @@ pub fn update_source_location(req: UpdateSourceLocationRequest) -> UpdateSourceL
     w.field("HttpConfiguration", req.http_configuration)
     w.field_opt("SegmentDeliveryConfigurations", req.segment_delivery_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SOURCE_LOCATION, to, move call, move about)? {
@@ -2070,7 +2070,7 @@ pub fn update_vod_source(req: UpdateVodSourceRequest) -> UpdateVodSourceResponse
     w.begin_object()
     w.field("HttpPackageConfigurations", req.http_package_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_VOD_SOURCE, to, move call, move about)? {

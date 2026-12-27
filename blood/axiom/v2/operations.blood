@@ -170,7 +170,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> DashboardWriteResponse
     w.field_opt("uid", req.uid)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_label(req: CreateLabelRequest) -> LabelSummary
     w.field_patch("description", req.description)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LABEL, to, move call, move about)? {
@@ -416,7 +416,7 @@ pub fn create_starred(req: CreateStarredRequest) -> CreateStarredResponse
     w.field("query", req.query)
     w.field_str("who", req.who)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STARRED, to, move call, move about)? {
@@ -1771,7 +1771,7 @@ pub fn list_label_assignments(req: ListLabelAssignmentsRequest) -> Vec<LabelAssi
     w.begin_object()
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_LABEL_ASSIGNMENTS, to, move call, move about)? {
@@ -2009,7 +2009,7 @@ pub fn replace_label_assignments(req: ReplaceLabelAssignmentsRequest) -> LabelAs
     w.field("labelIds", req.label_ids)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_LABEL_ASSIGNMENTS, to, move call, move about)? {
@@ -2159,7 +2159,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> DashboardWriteResponse
     w.field_opt("overwrite", req.overwrite)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD, to, move call, move about)? {
@@ -2300,7 +2300,7 @@ pub fn update_label(req: UpdateLabelRequest) -> LabelSummary
     w.field_patch("description", req.description)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LABEL, to, move call, move about)? {
@@ -2477,7 +2477,7 @@ pub fn update_starred(req: UpdateStarredRequest) -> UpdateStarredResponse
     w.field("query", req.query)
     w.field_str("who", req.who)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_STARRED, to, move call, move about)? {

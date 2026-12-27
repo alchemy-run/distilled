@@ -55,7 +55,7 @@ pub fn create_coordination_v1_namespaced_lease(req: CreateCoordinationV1Namespac
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COORDINATION_V1_NAMESPACED_LEASE, to, move call, move about)? {
@@ -437,7 +437,7 @@ pub fn patch_coordination_v1_namespaced_lease(req: PatchCoordinationV1Namespaced
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -542,7 +542,7 @@ pub fn replace_coordination_v1_namespaced_lease(req: ReplaceCoordinationV1Namesp
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_COORDINATION_V1_NAMESPACED_LEASE, to, move call, move about)? {

@@ -546,7 +546,7 @@ pub fn query_vitals_anonrssandswapmemoryusage(req: QueryVitalsAnonrssandswapmemo
     w.field_opt("filter", req.filter)
     w.field_opt("userCohort", req.user_cohort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_ANONRSSANDSWAPMEMORYUSAGE, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn query_vitals_anrrate(req: QueryVitalsAnrrateRequest) -> GooglePlayDevelop
     w.field_opt("pageToken", req.page_token)
     w.field_opt("timelineSpec", req.timeline_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_ANRRATE, to, move call, move about)? {
@@ -658,7 +658,7 @@ pub fn query_vitals_bitmapmemoryusage(req: QueryVitalsBitmapmemoryusageRequest) 
     w.field_opt("timelineSpec", req.timeline_spec)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_BITMAPMEMORYUSAGE, to, move call, move about)? {
@@ -714,7 +714,7 @@ pub fn query_vitals_crashrate(req: QueryVitalsCrashrateRequest) -> GooglePlayDev
     w.field_opt("userCohort", req.user_cohort)
     w.field_opt("pageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_CRASHRATE, to, move call, move about)? {
@@ -769,7 +769,7 @@ pub fn query_vitals_errors_counts(req: QueryVitalsErrorsCountsRequest) -> Google
     w.field_opt("pageSize", req.page_size)
     w.field_opt("timelineSpec", req.timeline_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_ERRORS_COUNTS, to, move call, move about)? {
@@ -825,7 +825,7 @@ pub fn query_vitals_excessivewakeuprate(req: QueryVitalsExcessivewakeuprateReque
     w.field_opt("timelineSpec", req.timeline_spec)
     w.field_opt("pageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_EXCESSIVEWAKEUPRATE, to, move call, move about)? {
@@ -881,7 +881,7 @@ pub fn query_vitals_lmkrate(req: QueryVitalsLmkrateRequest) -> GooglePlayDevelop
     w.field_opt("pageToken", req.page_token)
     w.field_opt("pageSize", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_LMKRATE, to, move call, move about)? {
@@ -937,7 +937,7 @@ pub fn query_vitals_slowrenderingrate(req: QueryVitalsSlowrenderingrateRequest) 
     w.field_opt("userCohort", req.user_cohort)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_SLOWRENDERINGRATE, to, move call, move about)? {
@@ -993,7 +993,7 @@ pub fn query_vitals_slowstartrate(req: QueryVitalsSlowstartrateRequest) -> Googl
     w.field_opt("metrics", req.metrics)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_SLOWSTARTRATE, to, move call, move about)? {
@@ -1049,7 +1049,7 @@ pub fn query_vitals_stuckbackgroundwakelockrate(req: QueryVitalsStuckbackgroundw
     w.field_opt("pageSize", req.page_size)
     w.field_opt("userCohort", req.user_cohort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_VITALS_STUCKBACKGROUNDWAKELOCKRATE, to, move call, move about)? {

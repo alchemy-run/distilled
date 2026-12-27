@@ -105,7 +105,7 @@ pub fn change_account_type(req: ChangeAccountTypeRequest) -> ()
     w.begin_object()
     w.field("accountType", req.account_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CHANGE_ACCOUNT_TYPE, to, move call, move about)? {
@@ -143,7 +143,7 @@ pub fn change_member_role(req: ChangeMemberRoleRequest) -> ()
     w.field("role", req.role)
     w.field_opt("resourceGroups", req.resource_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CHANGE_MEMBER_ROLE, to, move call, move about)? {
@@ -949,7 +949,7 @@ pub fn update_network_security(req: UpdateNetworkSecurityRequest) -> UpdateNetwo
     w.field_opt("allowedContents", req.allowed_contents)
     w.field_opt("keepReposMetadataVisible", req.keep_repos_metadata_visible)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_SECURITY, to, move call, move about)? {

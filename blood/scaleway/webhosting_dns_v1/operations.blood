@@ -153,7 +153,7 @@ pub fn sync_domain_dns_records(req: SyncDomainDnsRecordsRequest) -> DnsRecords
     w.field_opt("custom_records", req.custom_records)
     w.field_opt("auto_config_domain_dns", req.auto_config_domain_dns)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SYNC_DOMAIN_DNS_RECORDS, to, move call, move about)? {

@@ -47,7 +47,7 @@ pub fn create_early_access_feature(req: CreateEarlyAccessFeatureRequest) -> Earl
     w.field_opt("feature_flag_id", req.feature_flag_id)
     w.field_opt("_create_in_folder", req.create_in_folder)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EARLY_ACCESS_FEATURE, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn update_early_access_feature(req: UpdateEarlyAccessFeatureRequest) -> Earl
     w.field_opt("documentation_url", req.documentation_url)
     w.field_opt("image_url", req.image_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EARLY_ACCESS_FEATURE, to, move call, move about)? {
@@ -279,7 +279,7 @@ pub fn update_early_access_feature_partial(req: UpdateEarlyAccessFeaturePartialR
     w.field_opt("documentation_url", req.documentation_url)
     w.field_opt("image_url", req.image_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EARLY_ACCESS_FEATURE_PARTIAL, to, move call, move about)? {

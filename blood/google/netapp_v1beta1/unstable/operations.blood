@@ -124,7 +124,7 @@ pub fn create_projects_locations_active_directories(req: CreateProjectsLocations
     w.field_opt("kdcHostname", req.kdc_hostname)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ACTIVE_DIRECTORIES, to, move call, move about)? {
@@ -186,7 +186,7 @@ pub fn create_projects_locations_backup_policies(req: CreateProjectsLocationsBac
     w.field_opt("description", req.description)
     w.field_opt("monthlyBackupLimit", req.monthly_backup_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_POLICIES, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn create_projects_locations_backup_vaults(req: CreateProjectsLocationsBacku
     w.field_opt("kmsConfig", req.kms_config)
     w.field_opt("backupVaultType", req.backup_vault_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_VAULTS, to, move call, move about)? {
@@ -323,7 +323,7 @@ pub fn create_projects_locations_backup_vaults_backups(req: CreateProjectsLocati
     w.field_opt("createTime", req.create_time)
     w.field_opt("sourceVolume", req.source_volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BACKUP_VAULTS_BACKUPS, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn create_projects_locations_host_groups(req: CreateProjectsLocationsHostGro
     w.field_opt("labels", req.labels)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_HOST_GROUPS, to, move call, move about)? {
@@ -444,7 +444,7 @@ pub fn create_projects_locations_kms_configs(req: CreateProjectsLocationsKmsConf
     w.field_opt("stateDetails", req.state_details)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_KMS_CONFIGS, to, move call, move about)? {
@@ -531,7 +531,7 @@ pub fn create_projects_locations_storage_pools(req: CreateProjectsLocationsStora
     w.field_opt("enableHotTierAutoResize", req.enable_hot_tier_auto_resize)
     w.field_opt("stateDetails", req.state_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_STORAGE_POOLS, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn create_projects_locations_volumes(req: CreateProjectsLocationsVolumesRequ
     w.field_opt("ldapEnabled", req.ldap_enabled)
     w.field_opt("throughputMibps", req.throughput_mibps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VOLUMES, to, move call, move about)? {
@@ -688,7 +688,7 @@ pub fn create_projects_locations_volumes_quota_rules(req: CreateProjectsLocation
     w.field_opt("createTime", req.create_time)
     w.field_opt("stateDetails", req.state_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VOLUMES_QUOTA_RULES, to, move call, move about)? {
@@ -758,7 +758,7 @@ pub fn create_projects_locations_volumes_replications(req: CreateProjectsLocatio
     w.field_opt("destinationVolumeParameters", req.destination_volume_parameters)
     w.field_opt("transferStats", req.transfer_stats)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VOLUMES_REPLICATIONS, to, move call, move about)? {
@@ -817,7 +817,7 @@ pub fn create_projects_locations_volumes_snapshots(req: CreateProjectsLocationsV
     w.field_opt("createTime", req.create_time)
     w.field_opt("usedBytes", req.used_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_VOLUMES_SNAPSHOTS, to, move call, move about)? {
@@ -3247,7 +3247,7 @@ pub fn patch_projects_locations_active_directories(req: PatchProjectsLocationsAc
     w.field_opt("kdcHostname", req.kdc_hostname)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ACTIVE_DIRECTORIES, to, move call, move about)? {
@@ -3307,7 +3307,7 @@ pub fn patch_projects_locations_backup_policies(req: PatchProjectsLocationsBacku
     w.field_opt("description", req.description)
     w.field_opt("monthlyBackupLimit", req.monthly_backup_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_POLICIES, to, move call, move about)? {
@@ -3372,7 +3372,7 @@ pub fn patch_projects_locations_backup_vaults(req: PatchProjectsLocationsBackupV
     w.field_opt("kmsConfig", req.kms_config)
     w.field_opt("backupVaultType", req.backup_vault_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_VAULTS, to, move call, move about)? {
@@ -3438,7 +3438,7 @@ pub fn patch_projects_locations_backup_vaults_backups(req: PatchProjectsLocation
     w.field_opt("createTime", req.create_time)
     w.field_opt("sourceVolume", req.source_volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BACKUP_VAULTS_BACKUPS, to, move call, move about)? {
@@ -3496,7 +3496,7 @@ pub fn patch_projects_locations_host_groups(req: PatchProjectsLocationsHostGroup
     w.field_opt("labels", req.labels)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_HOST_GROUPS, to, move call, move about)? {
@@ -3555,7 +3555,7 @@ pub fn patch_projects_locations_kms_configs(req: PatchProjectsLocationsKmsConfig
     w.field_opt("stateDetails", req.state_details)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_KMS_CONFIGS, to, move call, move about)? {
@@ -3640,7 +3640,7 @@ pub fn patch_projects_locations_storage_pools(req: PatchProjectsLocationsStorage
     w.field_opt("enableHotTierAutoResize", req.enable_hot_tier_auto_resize)
     w.field_opt("stateDetails", req.state_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_STORAGE_POOLS, to, move call, move about)? {
@@ -3734,7 +3734,7 @@ pub fn patch_projects_locations_volumes(req: PatchProjectsLocationsVolumesReques
     w.field_opt("ldapEnabled", req.ldap_enabled)
     w.field_opt("throughputMibps", req.throughput_mibps)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VOLUMES, to, move call, move about)? {
@@ -3793,7 +3793,7 @@ pub fn patch_projects_locations_volumes_quota_rules(req: PatchProjectsLocationsV
     w.field_opt("createTime", req.create_time)
     w.field_opt("stateDetails", req.state_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VOLUMES_QUOTA_RULES, to, move call, move about)? {
@@ -3861,7 +3861,7 @@ pub fn patch_projects_locations_volumes_replications(req: PatchProjectsLocations
     w.field_opt("destinationVolumeParameters", req.destination_volume_parameters)
     w.field_opt("transferStats", req.transfer_stats)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VOLUMES_REPLICATIONS, to, move call, move about)? {
@@ -3918,7 +3918,7 @@ pub fn patch_projects_locations_volumes_snapshots(req: PatchProjectsLocationsVol
     w.field_opt("createTime", req.create_time)
     w.field_opt("usedBytes", req.used_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_VOLUMES_SNAPSHOTS, to, move call, move about)? {
@@ -4473,7 +4473,7 @@ pub fn validate_directory_service_projects_locations_storage_pools(req: Validate
     w.begin_object()
     w.field_opt("directoryServiceType", req.directory_service_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DIRECTORY_SERVICE_PROJECTS_LOCATIONS_STORAGE_POOLS, to, move call, move about)? {

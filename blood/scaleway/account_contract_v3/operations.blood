@@ -32,7 +32,7 @@ pub fn check_contract_signature(req: CheckContractSignatureRequest) -> CheckCont
     w.field_opt("contract_type", req.contract_type)
     w.field_opt("contract_name", req.contract_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_CONTRACT_SIGNATURE, to, move call, move about)? {
@@ -64,7 +64,7 @@ pub fn create_contract_signature(req: CreateContractSignatureRequest) -> Contrac
     w.field_opt("validated", req.validated)
     w.field_opt("organization_id", req.organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTRACT_SIGNATURE, to, move call, move about)? {

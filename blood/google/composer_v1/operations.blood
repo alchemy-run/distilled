@@ -106,7 +106,7 @@ pub fn create_projects_locations_environments(req: CreateProjectsLocationsEnviro
     w.field_opt("satisfiesPzi", req.satisfies_pzi)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ENVIRONMENTS, to, move call, move about)? {
@@ -1247,7 +1247,7 @@ pub fn patch_projects_locations_environments(req: PatchProjectsLocationsEnvironm
     w.field_opt("satisfiesPzi", req.satisfies_pzi)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ENVIRONMENTS, to, move call, move about)? {

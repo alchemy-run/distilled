@@ -52,7 +52,7 @@ pub fn create_managed_short_links(req: CreateManagedShortLinksRequest) -> Create
     w.field_opt("name", req.name)
     w.field_opt("longDynamicLink", req.long_dynamic_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_SHORT_LINKS, to, move call, move about)? {
@@ -106,7 +106,7 @@ pub fn create_short_links(req: CreateShortLinksRequest) -> CreateShortDynamicLin
     w.field_opt("sdkVersion", req.sdk_version)
     w.field_opt("suffix", req.suffix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHORT_LINKS, to, move call, move about)? {
@@ -207,7 +207,7 @@ pub fn install_attribution_v1(req: InstallAttributionV1Request) -> GetIosPostIns
     w.field_opt("bundleId", req.bundle_id)
     w.field_opt("iosVersion", req.ios_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_ATTRIBUTION_V1, to, move call, move about)? {

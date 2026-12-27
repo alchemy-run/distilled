@@ -2768,7 +2768,7 @@ pub fn update_org_contact(req: UpdateOrgContactRequest) -> UpdateOrgContactRespo
     w.field_opt("serviceProvisioningErrors", req.service_provisioning_errors)
     w.field_patch("surname", req.surname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_CONTACT, to, move call, move about)? {

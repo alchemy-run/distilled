@@ -356,7 +356,7 @@ pub fn chat_multimodal_ocr(req: ChatMultimodalOCRRequest) -> ChatMultimodalOCRRe
     w.field_opt("Temperature", req.temperature)
     w.field_opt("MaxTokens", req.max_tokens)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

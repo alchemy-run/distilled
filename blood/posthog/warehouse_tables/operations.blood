@@ -400,7 +400,7 @@ pub fn warehouse_tables_create_from_upload_create(req: WarehouseTablesCreateFrom
     w.field_str("filename", req.filename)
     w.field_str("table_name", req.table_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAREHOUSE_TABLES_CREATE_FROM_UPLOAD_CREATE, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn warehouse_tables_replace_file_create(req: WarehouseTablesReplaceFileCreat
     w.field_str("upload_id", req.upload_id)
     w.field_str("filename", req.filename)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WAREHOUSE_TABLES_REPLACE_FILE_CREATE, to, move call, move about)? {

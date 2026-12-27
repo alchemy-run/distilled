@@ -234,7 +234,7 @@ pub fn create_sdk_key(req: CreateSdkKeyRequest) -> FlagsSdkKeyWithSecrets
     w.field_str("environment", req.environment)
     w.field_opt("label", req.label)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SDK_KEY, to, move call, move about)? {
@@ -1606,7 +1606,7 @@ pub fn sign_flag_overrides(req: SignFlagOverridesRequest) -> SignFlagOverridesRe
     w.field_opt("environment", req.environment)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SIGN_FLAG_OVERRIDES, to, move call, move about)? {

@@ -38,7 +38,7 @@ pub fn create_integrations_slack_event(req: CreateIntegrationsSlackEventRequest)
     w.field_patch("event_time", req.event_time)
     w.field_patch("authed_users", req.authed_users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTEGRATIONS_SLACK_EVENT, to, move call, move about)? {
@@ -1005,7 +1005,7 @@ pub fn put_group_integrations_discord(req: PutGroupIntegrationsDiscordRequest) -
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_DISCORD, to, move call, move about)? {
@@ -1310,7 +1310,7 @@ pub fn put_group_integrations_gitlab_slack_application(req: PutGroupIntegrations
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_GITLAB_SLACK_APPLICATION, to, move call, move about)? {
@@ -1479,7 +1479,7 @@ pub fn put_group_integrations_hangouts_chat(req: PutGroupIntegrationsHangoutsCha
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_HANGOUTS_CHAT, to, move call, move about)? {
@@ -1790,7 +1790,7 @@ pub fn put_group_integrations_matrix(req: PutGroupIntegrationsMatrixRequest) -> 
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_MATRIX, to, move call, move about)? {
@@ -1861,7 +1861,7 @@ pub fn put_group_integrations_mattermost(req: PutGroupIntegrationsMattermostRequ
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_MATTERMOST, to, move call, move about)? {
@@ -1950,7 +1950,7 @@ pub fn put_group_integrations_microsoft_teams(req: PutGroupIntegrationsMicrosoft
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_MICROSOFT_TEAMS, to, move call, move about)? {
@@ -2236,7 +2236,7 @@ pub fn put_group_integrations_pumble(req: PutGroupIntegrationsPumbleRequest) -> 
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_PUMBLE, to, move call, move about)? {
@@ -2388,7 +2388,7 @@ pub fn put_group_integrations_slack(req: PutGroupIntegrationsSlackRequest) -> AP
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_SLACK, to, move call, move about)? {
@@ -2526,7 +2526,7 @@ pub fn put_group_integrations_telegram(req: PutGroupIntegrationsTelegramRequest)
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_TELEGRAM, to, move call, move about)? {
@@ -2577,7 +2577,7 @@ pub fn put_group_integrations_unify_circuit(req: PutGroupIntegrationsUnifyCircui
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_UNIFY_CIRCUIT, to, move call, move about)? {
@@ -2628,7 +2628,7 @@ pub fn put_group_integrations_webex_teams(req: PutGroupIntegrationsWebexTeamsReq
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GROUP_INTEGRATIONS_WEBEX_TEAMS, to, move call, move about)? {
@@ -3293,7 +3293,7 @@ pub fn put_project_integrations_discord(req: PutProjectIntegrationsDiscordReques
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_DISCORD, to, move call, move about)? {
@@ -3598,7 +3598,7 @@ pub fn put_project_integrations_gitlab_slack_application(req: PutProjectIntegrat
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_GITLAB_SLACK_APPLICATION, to, move call, move about)? {
@@ -3767,7 +3767,7 @@ pub fn put_project_integrations_hangouts_chat(req: PutProjectIntegrationsHangout
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_HANGOUTS_CHAT, to, move call, move about)? {
@@ -4078,7 +4078,7 @@ pub fn put_project_integrations_matrix(req: PutProjectIntegrationsMatrixRequest)
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_MATRIX, to, move call, move about)? {
@@ -4149,7 +4149,7 @@ pub fn put_project_integrations_mattermost(req: PutProjectIntegrationsMattermost
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_MATTERMOST, to, move call, move about)? {
@@ -4238,7 +4238,7 @@ pub fn put_project_integrations_microsoft_teams(req: PutProjectIntegrationsMicro
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_MICROSOFT_TEAMS, to, move call, move about)? {
@@ -4524,7 +4524,7 @@ pub fn put_project_integrations_pumble(req: PutProjectIntegrationsPumbleRequest)
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_PUMBLE, to, move call, move about)? {
@@ -4676,7 +4676,7 @@ pub fn put_project_integrations_slack(req: PutProjectIntegrationsSlackRequest) -
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_SLACK, to, move call, move about)? {
@@ -4814,7 +4814,7 @@ pub fn put_project_integrations_telegram(req: PutProjectIntegrationsTelegramRequ
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_TELEGRAM, to, move call, move about)? {
@@ -4865,7 +4865,7 @@ pub fn put_project_integrations_unify_circuit(req: PutProjectIntegrationsUnifyCi
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_UNIFY_CIRCUIT, to, move call, move about)? {
@@ -4916,7 +4916,7 @@ pub fn put_project_integrations_webex_teams(req: PutProjectIntegrationsWebexTeam
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_INTEGRATIONS_WEBEX_TEAMS, to, move call, move about)? {
@@ -5581,7 +5581,7 @@ pub fn put_project_services_discord(req: PutProjectServicesDiscordRequest) -> AP
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_DISCORD, to, move call, move about)? {
@@ -5886,7 +5886,7 @@ pub fn put_project_services_gitlab_slack_application(req: PutProjectServicesGitl
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_GITLAB_SLACK_APPLICATION, to, move call, move about)? {
@@ -6055,7 +6055,7 @@ pub fn put_project_services_hangouts_chat(req: PutProjectServicesHangoutsChatReq
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_HANGOUTS_CHAT, to, move call, move about)? {
@@ -6366,7 +6366,7 @@ pub fn put_project_services_matrix(req: PutProjectServicesMatrixRequest) -> APIE
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_MATRIX, to, move call, move about)? {
@@ -6437,7 +6437,7 @@ pub fn put_project_services_mattermost(req: PutProjectServicesMattermostRequest)
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_MATTERMOST, to, move call, move about)? {
@@ -6526,7 +6526,7 @@ pub fn put_project_services_microsoft_teams(req: PutProjectServicesMicrosoftTeam
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_MICROSOFT_TEAMS, to, move call, move about)? {
@@ -6812,7 +6812,7 @@ pub fn put_project_services_pumble(req: PutProjectServicesPumbleRequest) -> APIE
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_PUMBLE, to, move call, move about)? {
@@ -6964,7 +6964,7 @@ pub fn put_project_services_slack(req: PutProjectServicesSlackRequest) -> APIEnt
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_SLACK, to, move call, move about)? {
@@ -7102,7 +7102,7 @@ pub fn put_project_services_telegram(req: PutProjectServicesTelegramRequest) -> 
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_TELEGRAM, to, move call, move about)? {
@@ -7153,7 +7153,7 @@ pub fn put_project_services_unify_circuit(req: PutProjectServicesUnifyCircuitReq
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_UNIFY_CIRCUIT, to, move call, move about)? {
@@ -7204,7 +7204,7 @@ pub fn put_project_services_webex_teams(req: PutProjectServicesWebexTeamsRequest
     w.field_patch("use_inherited_settings", req.use_inherited_settings)
     w.field_patch("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_SERVICES_WEBEX_TEAMS, to, move call, move about)? {

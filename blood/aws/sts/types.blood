@@ -17,9 +17,10 @@ pub struct AssumedRoleUser {
 
 impl aws.FromXml for AssumedRoleUser {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssumedRoleUser {
-            assumed_role_id: aws.read_need<str>(d, at, "AssumedRoleId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
+            assumed_role_id: aws.read_need<str>(d, at, mut near, "AssumedRoleId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
         }
     }
 }
@@ -231,13 +232,14 @@ pub struct AssumeRoleResponse {
 
 impl aws.FromXml for AssumeRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssumeRoleResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            assumed_role_user: aws.read_opt<AssumedRoleUser>(d, at, "AssumedRoleUser")?,
-            packed_policy_size: aws.read_opt<i64>(d, at, "PackedPolicySize")?,
-            source_identity: aws.read_opt<str>(d, at, "SourceIdentity")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            assumed_role_user: aws.read_opt<AssumedRoleUser>(d, at, mut near, "AssumedRoleUser")?,
+            packed_policy_size: aws.read_opt<i64>(d, at, mut near, "PackedPolicySize")?,
+            source_identity: aws.read_opt<str>(d, at, mut near, "SourceIdentity")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
         }
     }
 }
@@ -396,19 +398,20 @@ pub struct AssumeRoleWithSAMLResponse {
 
 impl aws.FromXml for AssumeRoleWithSAMLResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssumeRoleWithSAMLResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            assumed_role_user: aws.read_opt<AssumedRoleUser>(d, at, "AssumedRoleUser")?,
-            packed_policy_size: aws.read_opt<i64>(d, at, "PackedPolicySize")?,
-            subject: aws.read_opt<str>(d, at, "Subject")?,
-            subject_type: aws.read_opt<str>(d, at, "SubjectType")?,
-            issuer: aws.read_opt<str>(d, at, "Issuer")?,
-            audience: aws.read_opt<str>(d, at, "Audience")?,
-            name_qualifier: aws.read_opt<str>(d, at, "NameQualifier")?,
-            source_identity: aws.read_opt<str>(d, at, "SourceIdentity")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
-            trusted_identity_propagation_context: aws.read_opt<TrustedIdentityPropagationContext>(d, at, "TrustedIdentityPropagationContext")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            assumed_role_user: aws.read_opt<AssumedRoleUser>(d, at, mut near, "AssumedRoleUser")?,
+            packed_policy_size: aws.read_opt<i64>(d, at, mut near, "PackedPolicySize")?,
+            subject: aws.read_opt<str>(d, at, mut near, "Subject")?,
+            subject_type: aws.read_opt<str>(d, at, mut near, "SubjectType")?,
+            issuer: aws.read_opt<str>(d, at, mut near, "Issuer")?,
+            audience: aws.read_opt<str>(d, at, mut near, "Audience")?,
+            name_qualifier: aws.read_opt<str>(d, at, mut near, "NameQualifier")?,
+            source_identity: aws.read_opt<str>(d, at, mut near, "SourceIdentity")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
+            trusted_identity_propagation_context: aws.read_opt<TrustedIdentityPropagationContext>(d, at, mut near, "TrustedIdentityPropagationContext")?,
         }
     }
 }
@@ -610,17 +613,18 @@ pub struct AssumeRoleWithWebIdentityResponse {
 
 impl aws.FromXml for AssumeRoleWithWebIdentityResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssumeRoleWithWebIdentityResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            subject_from_web_identity_token: aws.read_opt<str>(d, at, "SubjectFromWebIdentityToken")?,
-            assumed_role_user: aws.read_opt<AssumedRoleUser>(d, at, "AssumedRoleUser")?,
-            packed_policy_size: aws.read_opt<i64>(d, at, "PackedPolicySize")?,
-            provider: aws.read_opt<str>(d, at, "Provider")?,
-            audience: aws.read_opt<str>(d, at, "Audience")?,
-            source_identity: aws.read_opt<str>(d, at, "SourceIdentity")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
-            trusted_identity_propagation_context: aws.read_opt<TrustedIdentityPropagationContext>(d, at, "TrustedIdentityPropagationContext")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            subject_from_web_identity_token: aws.read_opt<str>(d, at, mut near, "SubjectFromWebIdentityToken")?,
+            assumed_role_user: aws.read_opt<AssumedRoleUser>(d, at, mut near, "AssumedRoleUser")?,
+            packed_policy_size: aws.read_opt<i64>(d, at, mut near, "PackedPolicySize")?,
+            provider: aws.read_opt<str>(d, at, mut near, "Provider")?,
+            audience: aws.read_opt<str>(d, at, mut near, "Audience")?,
+            source_identity: aws.read_opt<str>(d, at, mut near, "SourceIdentity")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
+            trusted_identity_propagation_context: aws.read_opt<TrustedIdentityPropagationContext>(d, at, mut near, "TrustedIdentityPropagationContext")?,
         }
     }
 }
@@ -672,11 +676,12 @@ pub struct AssumeRootResponse {
 
 impl aws.FromXml for AssumeRootResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssumeRootResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            source_identity: aws.read_opt<str>(d, at, "SourceIdentity")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            source_identity: aws.read_opt<str>(d, at, mut near, "SourceIdentity")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
         }
     }
 }
@@ -695,11 +700,12 @@ pub struct CredentialsShape {
 
 impl aws.FromXml for CredentialsShape {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CredentialsShape {
-            access_key_id: aws.read_need<str>(d, at, "AccessKeyId")?,
-            secret_access_key: aws.read_need<distilled.Secret>(d, at, "SecretAccessKey")?,
-            session_token: aws.read_need<distilled.Secret>(d, at, "SessionToken")?,
-            expiration: aws.read_need<str>(d, at, "Expiration")?,
+            access_key_id: aws.read_need<str>(d, at, mut near, "AccessKeyId")?,
+            secret_access_key: aws.read_need<distilled.Secret>(d, at, mut near, "SecretAccessKey")?,
+            session_token: aws.read_need<distilled.Secret>(d, at, mut near, "SessionToken")?,
+            expiration: aws.read_need<str>(d, at, mut near, "Expiration")?,
         }
     }
 }
@@ -718,8 +724,9 @@ pub struct DecodeAuthorizationMessageResponse {
 
 impl aws.FromXml for DecodeAuthorizationMessageResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DecodeAuthorizationMessageResponse {
-            decoded_message: aws.read_opt<str>(d, at, "DecodedMessage")?,
+            decoded_message: aws.read_opt<str>(d, at, mut near, "DecodedMessage")?,
         }
     }
 }
@@ -738,9 +745,10 @@ pub struct FederatedUser {
 
 impl aws.FromXml for FederatedUser {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FederatedUser {
-            federated_user_id: aws.read_need<str>(d, at, "FederatedUserId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
+            federated_user_id: aws.read_need<str>(d, at, mut near, "FederatedUserId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
         }
     }
 }
@@ -758,8 +766,9 @@ pub struct GetAccessKeyInfoResponse {
 
 impl aws.FromXml for GetAccessKeyInfoResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessKeyInfoResponse {
-            account: aws.read_opt<str>(d, at, "Account")?,
+            account: aws.read_opt<str>(d, at, mut near, "Account")?,
         }
     }
 }
@@ -786,10 +795,11 @@ pub struct GetCallerIdentityResponse {
 
 impl aws.FromXml for GetCallerIdentityResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetCallerIdentityResponse {
-            user_id: aws.read_opt<str>(d, at, "UserId")?,
-            account: aws.read_opt<str>(d, at, "Account")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
+            user_id: aws.read_opt<str>(d, at, mut near, "UserId")?,
+            account: aws.read_opt<str>(d, at, mut near, "Account")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
         }
     }
 }
@@ -842,12 +852,13 @@ pub struct GetCertificateResponse {
 
 impl aws.FromXml for GetCertificateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetCertificateResponse {
-            certificate: aws.read_opt<str>(d, at, "Certificate")?,
-            certificate_chain: aws.read_opt<str>(d, at, "CertificateChain")?,
-            not_before: aws.read_opt<str>(d, at, "NotBefore")?,
-            not_after: aws.read_opt<str>(d, at, "NotAfter")?,
-            subject: aws.read_opt<str>(d, at, "Subject")?,
+            certificate: aws.read_opt<str>(d, at, mut near, "Certificate")?,
+            certificate_chain: aws.read_opt<str>(d, at, mut near, "CertificateChain")?,
+            not_before: aws.read_opt<str>(d, at, mut near, "NotBefore")?,
+            not_after: aws.read_opt<str>(d, at, mut near, "NotAfter")?,
+            subject: aws.read_opt<str>(d, at, mut near, "Subject")?,
         }
     }
 }
@@ -871,10 +882,11 @@ pub struct GetDelegatedAccessTokenResponse {
 
 impl aws.FromXml for GetDelegatedAccessTokenResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetDelegatedAccessTokenResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            packed_policy_size: aws.read_opt<i64>(d, at, "PackedPolicySize")?,
-            assumed_principal: aws.read_opt<str>(d, at, "AssumedPrincipal")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            packed_policy_size: aws.read_opt<i64>(d, at, mut near, "PackedPolicySize")?,
+            assumed_principal: aws.read_opt<str>(d, at, mut near, "AssumedPrincipal")?,
         }
     }
 }
@@ -984,12 +996,13 @@ pub struct GetFederationTokenResponse {
 
 impl aws.FromXml for GetFederationTokenResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetFederationTokenResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            federated_user: aws.read_opt<FederatedUser>(d, at, "FederatedUser")?,
-            packed_policy_size: aws.read_opt<i64>(d, at, "PackedPolicySize")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            federated_user: aws.read_opt<FederatedUser>(d, at, mut near, "FederatedUser")?,
+            packed_policy_size: aws.read_opt<i64>(d, at, mut near, "PackedPolicySize")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
         }
     }
 }
@@ -1055,13 +1068,14 @@ pub struct GetScopedCredentialsResponse {
 
 impl aws.FromXml for GetScopedCredentialsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetScopedCredentialsResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            session_info: aws.read_opt<ScopedSession>(d, at, "SessionInfo")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
-            scoped_policies_count: aws.read_opt<i64>(d, at, "ScopedPoliciesCount")?,
-            source_identity: aws.read_opt<str>(d, at, "SourceIdentity")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            session_info: aws.read_opt<ScopedSession>(d, at, mut near, "SessionInfo")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
+            scoped_policies_count: aws.read_opt<i64>(d, at, mut near, "ScopedPoliciesCount")?,
+            source_identity: aws.read_opt<str>(d, at, mut near, "SourceIdentity")?,
         }
     }
 }
@@ -1107,10 +1121,11 @@ pub struct GetSessionTokenResponse {
 
 impl aws.FromXml for GetSessionTokenResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetSessionTokenResponse {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            session_token_utilization: aws.read_opt<i64>(d, at, "SessionTokenUtilization")?,
-            session_token_size: aws.read_opt<i64>(d, at, "SessionTokenSize")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            session_token_utilization: aws.read_opt<i64>(d, at, mut near, "SessionTokenUtilization")?,
+            session_token_size: aws.read_opt<i64>(d, at, mut near, "SessionTokenSize")?,
         }
     }
 }
@@ -1135,8 +1150,9 @@ pub struct GetTrustBundlesResponse {
 
 impl aws.FromXml for GetTrustBundlesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetTrustBundlesResponse {
-            trust_bundles: aws.read_list<TrustBundleEntry>(d, at, "TrustBundles", "member")?,
+            trust_bundles: aws.read_list<TrustBundleEntry>(d, at, mut near, "TrustBundles", "member")?,
         }
     }
 }
@@ -1258,9 +1274,10 @@ pub struct GetWebIdentityTokenResponse {
 
 impl aws.FromXml for GetWebIdentityTokenResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetWebIdentityTokenResponse {
-            web_identity_token: aws.read_opt<distilled.Secret>(d, at, "WebIdentityToken")?,
-            expiration: aws.read_opt<str>(d, at, "Expiration")?,
+            web_identity_token: aws.read_opt<distilled.Secret>(d, at, mut near, "WebIdentityToken")?,
+            expiration: aws.read_opt<str>(d, at, mut near, "Expiration")?,
         }
     }
 }
@@ -1352,12 +1369,13 @@ pub struct IssueWorkloadIdentityContextResponse {
 
 impl aws.FromXml for IssueWorkloadIdentityContextResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IssueWorkloadIdentityContextResponse {
-            provided_context: aws.read_need<ProvidedContext>(d, at, "ProvidedContext")?,
-            subject: aws.read_need<str>(d, at, "Subject")?,
-            audience: aws.read_opt<str>(d, at, "Audience")?,
-            expiration: aws.read_opt<str>(d, at, "Expiration")?,
-            session_expiration: aws.read_opt<str>(d, at, "SessionExpiration")?,
+            provided_context: aws.read_need<ProvidedContext>(d, at, mut near, "ProvidedContext")?,
+            subject: aws.read_need<str>(d, at, mut near, "Subject")?,
+            audience: aws.read_opt<str>(d, at, mut near, "Audience")?,
+            expiration: aws.read_opt<str>(d, at, mut near, "Expiration")?,
+            session_expiration: aws.read_opt<str>(d, at, mut near, "SessionExpiration")?,
         }
     }
 }
@@ -1387,11 +1405,12 @@ pub struct OriginIdentity {
 
 impl aws.FromXml for OriginIdentity {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginIdentity {
-            subject: aws.read_opt<distilled.Secret>(d, at, "Subject")?,
-            subject_type: aws.read_opt<distilled.Secret>(d, at, "SubjectType")?,
-            issuer: aws.read_opt<distilled.Secret>(d, at, "Issuer")?,
-            federated_provider_arn: aws.read_opt<str>(d, at, "FederatedProviderArn")?,
+            subject: aws.read_opt<distilled.Secret>(d, at, mut near, "Subject")?,
+            subject_type: aws.read_opt<distilled.Secret>(d, at, mut near, "SubjectType")?,
+            issuer: aws.read_opt<distilled.Secret>(d, at, mut near, "Issuer")?,
+            federated_provider_arn: aws.read_opt<str>(d, at, mut near, "FederatedProviderArn")?,
         }
     }
 }
@@ -1433,9 +1452,10 @@ impl aws.Query for ProvidedContext {
 
 impl aws.FromXml for ProvidedContext {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ProvidedContext {
-            provider_arn: aws.read_opt<str>(d, at, "ProviderArn")?,
-            context_assertion: aws.read_opt<str>(d, at, "ContextAssertion")?,
+            provider_arn: aws.read_opt<str>(d, at, mut near, "ProviderArn")?,
+            context_assertion: aws.read_opt<str>(d, at, mut near, "ContextAssertion")?,
         }
     }
 }
@@ -1455,9 +1475,10 @@ pub struct ScopedSession {
 
 impl aws.FromXml for ScopedSession {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ScopedSession {
-            scoped_session_id: aws.read_need<str>(d, at, "ScopedSessionId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
+            scoped_session_id: aws.read_need<str>(d, at, mut near, "ScopedSessionId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
         }
     }
 }
@@ -1500,8 +1521,9 @@ pub struct TransactionContext {
 
 impl aws.FromXml for TransactionContext {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TransactionContext {
-            identity_provider: aws.read_map<distilled.Secret>(d, at, "IdentityProvider", "entry", "key", "value")?,
+            identity_provider: aws.read_map<distilled.Secret>(d, at, mut near, "IdentityProvider", "entry", "key", "value")?,
         }
     }
 }
@@ -1528,9 +1550,10 @@ pub struct TrustBundleEntry {
 
 impl aws.FromXml for TrustBundleEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustBundleEntry {
-            trust_domain: aws.read_need<str>(d, at, "TrustDomain")?,
-            r#bundle: aws.read_need<str>(d, at, "Bundle")?,
+            trust_domain: aws.read_need<str>(d, at, mut near, "TrustDomain")?,
+            r#bundle: aws.read_need<str>(d, at, mut near, "Bundle")?,
         }
     }
 }
@@ -1546,9 +1569,10 @@ pub struct TrustedIdentityPropagationContext {
 
 impl aws.FromXml for TrustedIdentityPropagationContext {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustedIdentityPropagationContext {
-            origin_identity: aws.read_opt<OriginIdentity>(d, at, "OriginIdentity")?,
-            transaction_context: aws.read_opt<TransactionContext>(d, at, "TransactionContext")?,
+            origin_identity: aws.read_opt<OriginIdentity>(d, at, mut near, "OriginIdentity")?,
+            transaction_context: aws.read_opt<TransactionContext>(d, at, mut near, "TransactionContext")?,
         }
     }
 }

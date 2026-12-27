@@ -81,7 +81,7 @@ pub fn cg_profile_create_or_update(req: CGProfileCreateOrUpdateRequest) -> CGPro
     w.field_opt("location", req.location)
     w.field_opt("zones", req.zones)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CG_PROFILE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -168,7 +168,7 @@ pub fn container_groups_create_or_update(req: ContainerGroupsCreateOrUpdateReque
     w.field_opt("identity", req.identity)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONTAINER_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1596,7 +1596,7 @@ pub fn n_groups_create_or_update(req: NGroupsCreateOrUpdateRequest) -> NGroupsCr
     w.field_opt("zones", req.zones)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(N_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1734,7 +1734,7 @@ pub fn sandbox_groups_create_or_update(req: SandboxGroupsCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SANDBOX_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2022,7 +2022,7 @@ pub fn update_n_group(req: UpdateNGroupRequest) -> UpdateNGroupResponse
     w.field_opt("tags", req.tags)
     w.field_opt("zones", req.zones)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_N_GROUP, to, move call, move about)? {
@@ -2070,7 +2070,7 @@ pub fn update_sandbox_group(req: UpdateSandboxGroupRequest) -> UpdateSandboxGrou
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SANDBOX_GROUP, to, move call, move about)? {

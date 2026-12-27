@@ -39,7 +39,7 @@ pub fn broadcast(req: BroadcastRequest) -> std.json.Value
     w.field("messages", req.messages)
     w.field_opt("notificationDisabled", req.notification_disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
@@ -150,7 +150,7 @@ pub fn create_coupon(req: CreateCouponRequest) -> CouponCreateResponse
     w.field("visibility", req.visibility)
     w.field("timezone", req.timezone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COUPON, to, move call, move about)? {
@@ -186,7 +186,7 @@ pub fn create_rich_menu(req: CreateRichMenuRequest) -> RichMenuIdResponse
     w.field_opt("chatBarText", req.chat_bar_text)
     w.field_opt("areas", req.areas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RICH_MENU, to, move call, move about)? {
@@ -1844,7 +1844,7 @@ pub fn multicast(req: MulticastRequest) -> std.json.Value
     w.field_opt("notificationDisabled", req.notification_disabled)
     w.field_opt("customAggregationUnits", req.custom_aggregation_units)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
@@ -1892,7 +1892,7 @@ pub fn narrowcast(req: NarrowcastRequest) -> std.json.Value
     w.field_opt("limit", req.limit)
     w.field_opt("notificationDisabled", req.notification_disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
@@ -1939,7 +1939,7 @@ pub fn push_message(req: PushMessageRequest) -> PushMessageResponse
     w.field_opt("notificationDisabled", req.notification_disabled)
     w.field_opt("customAggregationUnits", req.custom_aggregation_units)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
@@ -1984,7 +1984,7 @@ pub fn push_messages_by_phone(req: PushMessagesByPhoneRequest) -> ()
     w.field_opt("notificationDisabled", req.notification_disabled)
     w.field_opt("customAggregationUnits", req.custom_aggregation_units)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_line_delivery_tag is .Some(v) {
@@ -2070,7 +2070,7 @@ pub fn reply_message(req: ReplyMessageRequest) -> ReplyMessageResponse
     w.field("messages", req.messages)
     w.field_opt("notificationDisabled", req.notification_disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_MESSAGE, to, move call, move about)? {
@@ -2107,7 +2107,7 @@ pub fn rich_menu_batch(req: RichMenuBatchRequest) -> ()
     w.field("operations", req.operations)
     w.field_opt("resumeRequestKey", req.resume_request_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RICH_MENU_BATCH, to, move call, move about)? {
@@ -2390,7 +2390,7 @@ pub fn validate_broadcast(req: ValidateBroadcastRequest) -> ()
     w.begin_object()
     w.field("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_BROADCAST, to, move call, move about)? {
@@ -2419,7 +2419,7 @@ pub fn validate_multicast(req: ValidateMulticastRequest) -> ()
     w.begin_object()
     w.field("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_MULTICAST, to, move call, move about)? {
@@ -2448,7 +2448,7 @@ pub fn validate_narrowcast(req: ValidateNarrowcastRequest) -> ()
     w.begin_object()
     w.field("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_NARROWCAST, to, move call, move about)? {
@@ -2477,7 +2477,7 @@ pub fn validate_push(req: ValidatePushRequest) -> ()
     w.begin_object()
     w.field("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_PUSH, to, move call, move about)? {
@@ -2506,7 +2506,7 @@ pub fn validate_reply(req: ValidateReplyRequest) -> ()
     w.begin_object()
     w.field("messages", req.messages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_REPLY, to, move call, move about)? {
@@ -2536,7 +2536,7 @@ pub fn validate_rich_menu_batch_request(req: ValidateRichMenuBatchRequestRequest
     w.field("operations", req.operations)
     w.field_opt("resumeRequestKey", req.resume_request_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RICH_MENU_BATCH_REQUEST, to, move call, move about)? {
@@ -2569,7 +2569,7 @@ pub fn validate_rich_menu_object(req: ValidateRichMenuObjectRequest) -> ()
     w.field_opt("chatBarText", req.chat_bar_text)
     w.field_opt("areas", req.areas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RICH_MENU_OBJECT, to, move call, move about)? {

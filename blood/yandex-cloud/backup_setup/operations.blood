@@ -31,7 +31,7 @@ pub fn get_agent_install_command(req: GetAgentInstallCommandRequest) -> GetAgent
     w.field_opt("type", req.r#type)
     w.field_opt("policyIds", req.policy_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_AGENT_INSTALL_COMMAND, to, move call, move about)? {

@@ -85,7 +85,7 @@ pub fn cluster_create_or_update(req: ClusterCreateOrUpdateRequest) -> ClusterCre
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTER_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn connector_create_or_update(req: ConnectorCreateOrUpdateRequest) -> Connec
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTOR_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -683,7 +683,7 @@ pub fn environment_create_or_update(req: EnvironmentCreateOrUpdateRequest) -> En
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ENVIRONMENT_CREATE_OR_UPDATE, to, move call, move about)? {

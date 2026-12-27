@@ -38,7 +38,7 @@ pub fn launch_repack(req: LaunchRepackRequest) -> LaunchRepackResponse
     w.field_opt("startTimeout", req.start_timeout)
     w.field_opt("launchId", req.launch_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LAUNCH_REPACK, to, move call, move about)? {

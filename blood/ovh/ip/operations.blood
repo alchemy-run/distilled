@@ -39,7 +39,7 @@ pub fn confirm_ip_service_termination(req: ConfirmIpServiceTerminationRequest) -
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_IP_SERVICE_TERMINATION, to, move call, move about)? {
@@ -258,7 +258,7 @@ pub fn create_ip_firewall_rule(req: CreateIpFirewallRuleRequest) -> IpFirewallNe
     w.field_opt("sourcePort", req.source_port)
     w.field_opt("tcpOption", req.tcp_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_FIREWALL_RULE, to, move call, move about)? {
@@ -296,7 +296,7 @@ pub fn create_ip_game_rule(req: CreateIpGameRuleRequest) -> IpGameMitigationRule
     w.field("ports", req.ports)
     w.field("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_GAME_RULE, to, move call, move about)? {
@@ -402,7 +402,7 @@ pub fn create_ip_mitigation_profile(req: CreateIpMitigationProfileRequest) -> Ip
     w.field("autoMitigationTimeOut", req.auto_mitigation_time_out)
     w.field_str("ipMitigationProfile", req.ip_mitigation_profile)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IP_MITIGATION_PROFILE, to, move call, move about)? {
@@ -2370,7 +2370,7 @@ pub fn put_ip_mitigation_profile(req: PutIpMitigationProfileRequest) -> ()
     w.begin_object()
     w.field_opt("autoMitigationTimeOut", req.auto_mitigation_time_out)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IP_MITIGATION_PROFILE, to, move call, move about)? {

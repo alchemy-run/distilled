@@ -548,7 +548,7 @@ pub fn get_approximate_usage_records(req: GetApproximateUsageRecordsRequest) -> 
     w.field_opt("Services", req.services)
     w.field("ApproximationDimension", req.approximation_dimension)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APPROXIMATE_USAGE_RECORDS, to, move call, move about)? {
@@ -1747,7 +1747,7 @@ pub fn list_commitment_purchase_analyses(req: ListCommitmentPurchaseAnalysesRequ
     w.field_opt("PageSize", req.page_size)
     w.field_opt("AnalysisIds", req.analysis_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMMITMENT_PURCHASE_ANALYSES, to, move call, move about)? {
@@ -1897,7 +1897,7 @@ pub fn list_cost_allocation_tags(req: ListCostAllocationTagsRequest) -> ListCost
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COST_ALLOCATION_TAGS, to, move call, move about)? {
@@ -2133,7 +2133,7 @@ pub fn list_savings_plans_purchase_recommendation_generation(req: ListSavingsPla
     w.field_opt("PageSize", req.page_size)
     w.field_opt("NextPageToken", req.next_page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SAVINGS_PLANS_PURCHASE_RECOMMENDATION_GENERATION, to, move call, move about)? {
@@ -2243,7 +2243,7 @@ pub fn provide_anomaly_feedback(req: ProvideAnomalyFeedbackRequest) -> ProvideAn
     w.field_str("AnomalyId", req.anomaly_id)
     w.field("Feedback", req.feedback)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PROVIDE_ANOMALY_FEEDBACK, to, move call, move about)? {
@@ -2585,7 +2585,7 @@ pub fn update_cost_allocation_tags_status(req: UpdateCostAllocationTagsStatusReq
     w.begin_object()
     w.field("CostAllocationTagsStatus", req.cost_allocation_tags_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_COST_ALLOCATION_TAGS_STATUS, to, move call, move about)? {

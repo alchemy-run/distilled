@@ -45,7 +45,7 @@ pub fn batch_edit_tags_projects_locations_observation_jobs_api_observations(req:
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_EDIT_TAGS_PROJECTS_LOCATIONS_OBSERVATION_JOBS_API_OBSERVATIONS, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn create_projects_locations_observation_jobs(req: CreateProjectsLocationsOb
     w.field_opt("updateTime", req.update_time)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_OBSERVATION_JOBS, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn create_projects_locations_observation_sources(req: CreateProjectsLocation
     w.field_opt("updateTime", req.update_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_OBSERVATION_SOURCES, to, move call, move about)? {

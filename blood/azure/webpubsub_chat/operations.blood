@@ -1044,7 +1044,7 @@ pub fn update_web_pub_sub_chat_service_client_topic(req: UpdateWebPubSubChatServ
     w.field_opt("title", req.title)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -1097,7 +1097,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_role(req: WebPubSubChat
     w.begin_object()
     w.field("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -1261,7 +1261,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_topic(req: WebPubSubCha
     w.field_str("title", req.title)
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {

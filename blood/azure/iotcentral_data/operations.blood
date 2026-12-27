@@ -260,7 +260,7 @@ pub fn create_device_template(req: CreateDeviceTemplateRequest) -> DeviceTemplat
     w.field_opt("description", req.description)
     w.field("capabilityModel", req.capability_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DEVICE_TEMPLATE, to, move call, move about)? {
@@ -304,7 +304,7 @@ pub fn create_enrollment_group(req: CreateEnrollmentGroupRequest) -> EnrollmentG
     w.field("attestation", req.attestation)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_ENROLLMENT_GROUP, to, move call, move about)? {
@@ -439,7 +439,7 @@ pub fn create_job(req: CreateJobRequest) -> Job
     w.field("data", req.data)
     w.field_opt("organizations", req.organizations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_JOB, to, move call, move about)? {
@@ -529,7 +529,7 @@ pub fn create_scheduled_job(req: CreateScheduledJobRequest) -> ScheduledJob
     w.field("schedule", req.schedule)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SCHEDULED_JOB, to, move call, move about)? {
@@ -3467,7 +3467,7 @@ pub fn run_device_command(req: RunDeviceCommandRequest) -> DeviceCommand
     w.field_opt("responseTimeout", req.response_timeout)
     w.field_opt("request", req.request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_DEVICE_COMMAND, to, move call, move about)? {
@@ -3513,7 +3513,7 @@ pub fn run_device_component_command(req: RunDeviceComponentCommandRequest) -> De
     w.field_opt("responseTimeout", req.response_timeout)
     w.field_opt("request", req.request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_DEVICE_COMPONENT_COMMAND, to, move call, move about)? {
@@ -3559,7 +3559,7 @@ pub fn run_device_module_command(req: RunDeviceModuleCommandRequest) -> DeviceCo
     w.field_opt("responseTimeout", req.response_timeout)
     w.field_opt("request", req.request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_DEVICE_MODULE_COMMAND, to, move call, move about)? {
@@ -3607,7 +3607,7 @@ pub fn run_device_module_component_command(req: RunDeviceModuleComponentCommandR
     w.field_opt("responseTimeout", req.response_timeout)
     w.field_opt("request", req.request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_DEVICE_MODULE_COMPONENT_COMMAND, to, move call, move about)? {

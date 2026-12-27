@@ -229,7 +229,7 @@ pub fn create_activity_recent(req: CreateActivityRecentRequest) -> ()
     w.field("model", req.model)
     w.field("model_id", req.model_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTIVITY_RECENT, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn create_agent_metric(req: CreateAgentMetricRequest) -> ()
     w.field_str("query", req.query)
     w.field_patch("visualization_settings", req.visualization_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_METRIC, to, move call, move about)? {
@@ -547,7 +547,7 @@ pub fn create_agent_question(req: CreateAgentQuestionRequest) -> ()
     w.field_str("query", req.query)
     w.field_patch("visualization_settings", req.visualization_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_QUESTION, to, move call, move about)? {
@@ -675,7 +675,7 @@ pub fn create_analytics_internal(req: CreateAnalyticsInternalRequest) -> ()
     w.begin_object()
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANALYTICS_INTERNAL, to, move call, move about)? {
@@ -1142,7 +1142,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> ()
     w.field_patch("namespace", req.r#namespace)
     w.field_patch("parent_id", req.parent_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COLLECTION, to, move call, move about)? {
@@ -1240,7 +1240,7 @@ pub fn create_comment(req: CreateCommentRequest) -> ()
     w.field("target_id", req.target_id)
     w.field("target_type", req.target_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMENT, to, move call, move about)? {
@@ -1742,7 +1742,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> ()
     w.field_patch("is_stub", req.is_stub)
     w.field_patch("schedules", req.schedules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -1916,7 +1916,7 @@ pub fn create_database_validate(req: CreateDatabaseValidateRequest) -> ()
     w.begin_object()
     w.field("details", req.details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE_VALIDATE, to, move call, move about)? {
@@ -2304,7 +2304,7 @@ pub fn create_data_studio_table_edit(req: CreateDataStudioTableEditRequest) -> (
     w.field_patch("entity_type", req.entity_type)
     w.field_opt("database_ids", req.database_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_STUDIO_TABLE_EDIT, to, move call, move about)? {
@@ -2986,7 +2986,7 @@ pub fn create_ee_database_replication_connection_database_preview(req: CreateEeD
     w.begin_object()
     w.field_opt("replicationSchemaFilters", req.replication_schema_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EE_DATABASE_REPLICATION_CONNECTION_DATABASE_PREVIEW, to, move call, move about)? {
@@ -3025,7 +3025,7 @@ pub fn create_ee_database_routing_destination_database(req: CreateEeDatabaseRout
     w.field("destinations", req.destinations)
     w.field("router_database_id", req.router_database_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EE_DATABASE_ROUTING_DESTINATION_DATABASE, to, move call, move about)? {
@@ -3557,7 +3557,7 @@ pub fn create_ee_replacement_check_replace_source(req: CreateEeReplacementCheckR
     w.field("target_entity_id", req.target_entity_id)
     w.field("target_entity_type", req.target_entity_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EE_REPLACEMENT_CHECK_REPLACE_SOURCE, to, move call, move about)? {
@@ -3591,7 +3591,7 @@ pub fn create_ee_replacement_replace_source(req: CreateEeReplacementReplaceSourc
     w.field("target_entity_id", req.target_entity_id)
     w.field("target_entity_type", req.target_entity_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EE_REPLACEMENT_REPLACE_SOURCE, to, move call, move about)? {
@@ -4102,7 +4102,7 @@ pub fn create_ee_transforms_python_test_run(req: CreateEeTransformsPythonTestRun
     w.field_opt("per_input_row_limit", req.per_input_row_limit)
     w.field("source_tables", req.source_tables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EE_TRANSFORMS_PYTHON_TEST_RUN, to, move call, move about)? {
@@ -4284,7 +4284,7 @@ pub fn create_embed_mcp_feedback(req: CreateEmbedMcpFeedbackRequest) -> ()
     w.field("conversation_data", req.conversation_data)
     w.field("feedback", req.feedback)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMBED_MCP_FEEDBACK, to, move call, move about)? {
@@ -4415,7 +4415,7 @@ pub fn create_exploration(req: CreateExplorationRequest) -> ()
     w.field_patch("prompt", req.prompt)
     w.field_patch("timeline_ids", req.timeline_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPLORATION, to, move call, move about)? {
@@ -4509,7 +4509,7 @@ pub fn create_exploration_summary_append(req: CreateExplorationSummaryAppendRequ
     w.field("exploration_query_ids", req.exploration_query_ids)
     w.field("visualization_settings", req.visualization_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPLORATION_SUMMARY_APPEND, to, move call, move about)? {
@@ -4616,7 +4616,7 @@ pub fn create_field_dimension(req: CreateFieldDimensionRequest) -> ()
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FIELD_DIMENSION, to, move call, move about)? {
@@ -4773,7 +4773,7 @@ pub fn create_frontend_error(req: CreateFrontendErrorRequest) -> ()
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FRONTEND_ERROR, to, move call, move about)? {
@@ -4834,7 +4834,7 @@ pub fn create_index_request(req: CreateIndexRequestRequest) -> ()
     w.field("structured", req.structured)
     w.field("transform_id", req.transform_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INDEX_REQUEST, to, move call, move about)? {
@@ -4965,7 +4965,7 @@ pub fn create_logger_adjustment(req: CreateLoggerAdjustmentRequest) -> ()
     w.field("duration_unit", req.duration_unit)
     w.field("log_levels", req.log_levels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOGGER_ADJUSTMENT, to, move call, move about)? {
@@ -5304,7 +5304,7 @@ pub fn create_metabot_source_feedback(req: CreateMetabotSourceFeedbackRequest) -
     w.field("source_id", req.source_id)
     w.field("source_type", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METABOT_SOURCE_FEEDBACK, to, move call, move about)? {
@@ -5335,7 +5335,7 @@ pub fn create_metaplow_proxy_send(req: CreateMetaplowProxySendRequest) -> ()
     w.field("payload", req.payload)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_METAPLOW_PROXY_SEND, to, move call, move about)? {
@@ -5610,7 +5610,7 @@ pub fn create_moderation_review(req: CreateModerationReviewRequest) -> ()
     w.field_patch("status", req.status)
     w.field_patch("text", req.text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MODERATION_REVIEW, to, move call, move about)? {
@@ -5769,7 +5769,7 @@ pub fn create_notification_admin_bulk(req: CreateNotificationAdminBulkRequest) -
     w.field_opt("creator_id", req.creator_id)
     w.field("notification_ids", req.notification_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_ADMIN_BULK, to, move call, move about)? {
@@ -6512,7 +6512,7 @@ pub fn create_revision_revert(req: CreateRevisionRevertRequest) -> ()
     w.field("id", req.id)
     w.field("revision_id", req.revision_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REVISION_REVERT, to, move call, move about)? {
@@ -7115,7 +7115,7 @@ pub fn create_timeline(req: CreateTimelineRequest) -> ()
     w.field_patch("icon", req.icon)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIMELINE, to, move call, move about)? {
@@ -7153,7 +7153,7 @@ pub fn create_timeline_event(req: CreateTimelineEventRequest) -> ()
     w.field_patch("description", req.description)
     w.field_patch("icon", req.icon)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIMELINE_EVENT, to, move call, move about)? {
@@ -7282,7 +7282,7 @@ pub fn create_transform_job(req: CreateTransformJobRequest) -> ()
     w.field_opt("tag_ids", req.tag_ids)
     w.field_opt("ui_display_type", req.ui_display_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSFORM_JOB, to, move call, move about)? {
@@ -7452,7 +7452,7 @@ pub fn create_transform_run_dag(req: CreateTransformRunDagRequest) -> ()
     w.begin_object()
     w.field("direction", req.direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRANSFORM_RUN_DAG, to, move call, move about)? {
@@ -7730,7 +7730,7 @@ pub fn delete_cache(req: DeleteCacheRequest) -> ()
     w.field("model", req.model)
     w.field("model_id", req.model_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_CACHE, to, move call, move about)? {
@@ -20698,7 +20698,7 @@ pub fn post_api_ee_replacement_replace_model_with_transform(req: PostApiEeReplac
     w.field_patch("transform_tag_ids", req.transform_tag_ids)
     w.field("transform_target", req.transform_target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_API_EE_REPLACEMENT_REPLACE_MODEL_WITH_TRANSFORM, to, move call, move about)? {
@@ -20775,7 +20775,7 @@ pub fn put_agent_dashboard(req: PutAgentDashboardRequest) -> ()
     w.field_patch("description", req.description)
     w.field_patch("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_DASHBOARD, to, move call, move about)? {
@@ -20821,7 +20821,7 @@ pub fn put_agent_metric(req: PutAgentMetricRequest) -> ()
     w.field_patch("query", req.query)
     w.field_patch("visualization_settings", req.visualization_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_METRIC, to, move call, move about)? {
@@ -20866,7 +20866,7 @@ pub fn put_agent_question(req: PutAgentQuestionRequest) -> ()
     w.field_patch("query", req.query)
     w.field_patch("visualization_settings", req.visualization_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_AGENT_QUESTION, to, move call, move about)? {
@@ -20895,7 +20895,7 @@ pub fn put_bookmark_ordering(req: PutBookmarkOrderingRequest) -> ()
     w.begin_object()
     w.field("orderings", req.orderings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BOOKMARK_ORDERING, to, move call, move about)? {
@@ -20926,7 +20926,7 @@ pub fn put_cache(req: PutCacheRequest) -> ()
     w.field("model_id", req.model_id)
     w.field("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CACHE, to, move call, move about)? {
@@ -21076,7 +21076,7 @@ pub fn put_collection(req: PutCollectionRequest) -> ()
     w.field_patch("name", req.name)
     w.field_patch("parent_id", req.parent_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COLLECTION, to, move call, move about)? {
@@ -21156,7 +21156,7 @@ pub fn put_comment(req: PutCommentRequest) -> ()
     w.field_opt("content", req.content)
     w.field_opt("is_resolved", req.is_resolved)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_COMMENT, to, move call, move about)? {
@@ -21297,7 +21297,7 @@ pub fn put_database(req: PutDatabaseRequest) -> ()
     w.field_patch("schedules", req.schedules)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DATABASE, to, move call, move about)? {
@@ -21789,7 +21789,7 @@ pub fn put_ee_remote_sync_settings(req: PutEeRemoteSyncSettingsRequest) -> ()
     w.field_patch("remote-sync-type", req.remote_sync_type)
     w.field_patch("remote-sync-url", req.remote_sync_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EE_REMOTE_SYNC_SETTINGS, to, move call, move about)? {
@@ -22334,7 +22334,7 @@ pub fn put_index_request(req: PutIndexRequestRequest) -> ()
     w.begin_object()
     w.field("structured", req.structured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_INDEX_REQUEST, to, move call, move about)? {
@@ -22441,7 +22441,7 @@ pub fn put_ldap_settings(req: PutLdapSettingsRequest) -> ()
     w.field_patch("ldap-group-base", req.ldap_group_base)
     w.field_patch("ldap-enabled", req.ldap_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_LDAP_SETTINGS, to, move call, move about)? {
@@ -23183,7 +23183,7 @@ pub fn put_table(req: PutTableRequest) -> ()
     w.field_patch("field_order", req.field_order)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TABLE, to, move call, move about)? {
@@ -23230,7 +23230,7 @@ pub fn put_table_by_id(req: PutTableByIdRequest) -> ()
     w.field_patch("field_order", req.field_order)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TABLE_BY_ID, to, move call, move about)? {
@@ -23304,7 +23304,7 @@ pub fn put_timeline(req: PutTimelineRequest) -> ()
     w.field_patch("icon", req.icon)
     w.field_patch("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TIMELINE, to, move call, move about)? {
@@ -23345,7 +23345,7 @@ pub fn put_timeline_event(req: PutTimelineEventRequest) -> ()
     w.field_patch("timestamp", req.timestamp)
     w.field_patch("timezone", req.timezone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TIMELINE_EVENT, to, move call, move about)? {
@@ -23426,7 +23426,7 @@ pub fn put_transform_job(req: PutTransformJobRequest) -> ()
     w.field_opt("tag_ids", req.tag_ids)
     w.field_opt("ui_display_type", req.ui_display_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_TRANSFORM_JOB, to, move call, move about)? {
@@ -24160,7 +24160,7 @@ pub fn update_ee_database_replication_connection_database(req: UpdateEeDatabaseR
     w.begin_object()
     w.field_opt("replicationSchemaFilters", req.replication_schema_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_EE_DATABASE_REPLICATION_CONNECTION_DATABASE, to, move call, move about)? {
@@ -24281,7 +24281,7 @@ pub fn update_notify_db(req: UpdateNotifyDbRequest) -> ()
     w.field_patch("table_id", req.table_id)
     w.field_patch("table_name", req.table_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NOTIFY_DB, to, move call, move about)? {

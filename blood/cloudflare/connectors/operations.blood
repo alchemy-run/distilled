@@ -43,7 +43,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.field_opt("notes", req.notes)
     w.field_opt("timezone", req.timezone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -117,7 +117,7 @@ pub fn edit_connector(req: EditConnectorRequest) -> EditConnectorResponse
     w.field_opt("timezone", req.timezone)
     w.field_opt("provision_license", req.provision_license)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_CONNECTOR, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     w.field_opt("timezone", req.timezone)
     w.field_opt("provision_license", req.provision_license)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONNECTOR, to, move call, move about)? {

@@ -86,7 +86,7 @@ pub fn add_dashboard_widget_v1(req: AddDashboardWidgetV1Request) -> AddDashboard
     w.field_opt("position", req.position)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DASHBOARD_WIDGET_V1, to, move call, move about)? {
@@ -418,7 +418,7 @@ pub fn complete_waitpoint_token_v1(req: CompleteWaitpointTokenV1Request) -> Comp
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_WAITPOINT_TOKEN_V1, to, move call, move about)? {
@@ -493,7 +493,7 @@ pub fn create_dashboard_v1(req: CreateDashboardV1Request) -> DashboardObject
     w.field_opt("description", req.description)
     w.field_opt("widgets", req.widgets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD_V1, to, move call, move about)? {
@@ -1034,7 +1034,7 @@ pub fn execute_query_v1(req: ExecuteQueryV1Request) -> ExecuteQueryResponse
     w.field_patch("to", req.to)
     w.field_opt("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_QUERY_V1, to, move call, move about)? {
@@ -1857,7 +1857,7 @@ pub fn ignore_error_v1(req: IgnoreErrorV1Request) -> ErrorObject
     w.field_opt("totalOccurrences", req.total_occurrences)
     w.field_opt("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IGNORE_ERROR_V1, to, move call, move about)? {
@@ -2506,7 +2506,7 @@ pub fn override_queue_concurrency_v1(req: OverrideQueueConcurrencyV1Request) -> 
     w.field_opt("type", req.r#type)
     w.field("concurrencyLimit", req.concurrency_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OVERRIDE_QUEUE_CONCURRENCY_V1, to, move call, move about)? {
@@ -2552,7 +2552,7 @@ pub fn pause_concurrency_limit_v1(req: PauseConcurrencyLimitV1Request) -> Concur
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PAUSE_CONCURRENCY_LIMIT_V1, to, move call, move about)? {
@@ -2598,7 +2598,7 @@ pub fn pause_queue_v1(req: PauseQueueV1Request) -> QueueObject
     w.field_opt("type", req.r#type)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PAUSE_QUEUE_V1, to, move call, move about)? {
@@ -2685,7 +2685,7 @@ pub fn replace_dashboard_v1(req: ReplaceDashboardV1Request) -> DashboardObject
     w.field("widgets", req.widgets)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_DASHBOARD_V1, to, move call, move about)? {
@@ -2822,7 +2822,7 @@ pub fn reset_queue_concurrency_v1(req: ResetQueueConcurrencyV1Request) -> QueueO
     w.begin_object()
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESET_QUEUE_CONCURRENCY_V1, to, move call, move about)? {
@@ -3157,7 +3157,7 @@ pub fn trigger_batch_task_by_id_v1(req: TriggerBatchTaskByIdV1Request) -> BatchT
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_BATCH_TASK_BY_ID_V1, to, move call, move about)? {
@@ -3195,7 +3195,7 @@ pub fn trigger_batch_task_v1(req: TriggerBatchTaskV1Request) -> BatchTriggerTask
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_BATCH_TASK_V1, to, move call, move about)? {
@@ -3240,7 +3240,7 @@ pub fn trigger_task_v1(req: TriggerTaskV1Request) -> TriggerTaskResponse
     w.field_opt("context", req.context)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_TASK_V1, to, move call, move about)? {
@@ -3369,7 +3369,7 @@ pub fn update_dashboard_widget_v1(req: UpdateDashboardWidgetV1Request) -> Dashbo
     w.field_opt("position", req.position)
     w.field_opt("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD_WIDGET_V1, to, move call, move about)? {
@@ -3466,7 +3466,7 @@ pub fn update_run_metadata_v1(req: UpdateRunMetadataV1Request) -> UpdateRunMetad
     w.begin_object()
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RUN_METADATA_V1, to, move call, move about)? {

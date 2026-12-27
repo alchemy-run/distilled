@@ -48,7 +48,7 @@ pub fn add_call_connection_participant(req: AddCallConnectionParticipantRequest)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.field_opt("customCallingContext", req.custom_calling_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -102,7 +102,7 @@ pub fn answer_call(req: AnswerCallRequest) -> CallConnectionProperties
     w.field_opt("mediaStreamingOptions", req.media_streaming_options)
     w.field_opt("transcriptionOptions", req.transcription_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -250,7 +250,7 @@ pub fn call_media_hold(req: CallMediaHoldRequest) -> ()
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CALL_MEDIA_HOLD, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn call_media_play(req: CallMediaPlayRequest) -> ()
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CALL_MEDIA_PLAY, to, move call, move about)? {
@@ -349,7 +349,7 @@ pub fn call_media_recognize(req: CallMediaRecognizeRequest) -> ()
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CALL_MEDIA_RECOGNIZE, to, move call, move about)? {
@@ -396,7 +396,7 @@ pub fn call_media_unhold(req: CallMediaUnholdRequest) -> ()
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CALL_MEDIA_UNHOLD, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn connect(req: ConnectRequest) -> CallConnectionProperties
     w.field_opt("mediaStreamingOptions", req.media_streaming_options)
     w.field_opt("transcriptionOptions", req.transcription_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -529,7 +529,7 @@ pub fn create_call(req: CreateCallRequest) -> CallConnectionProperties
     w.field_opt("transcriptionOptions", req.transcription_options)
     w.field_opt("teamsAppSource", req.teams_app_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -767,7 +767,7 @@ pub fn move_call_connection_participants(req: MoveCallConnectionParticipantsRequ
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.field_str("fromCall", req.from_call)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -820,7 +820,7 @@ pub fn mute_call_connection(req: MuteCallConnectionRequest) -> MuteParticipantsR
     w.field("targetParticipants", req.target_participants)
     w.field_opt("operationContext", req.operation_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -908,7 +908,7 @@ pub fn redirect_call(req: RedirectCallRequest) -> ()
     w.field_str("incomingCallContext", req.incoming_call_context)
     w.field("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -957,7 +957,7 @@ pub fn reject_call(req: RejectCallRequest) -> ()
     w.field_str("incomingCallContext", req.incoming_call_context)
     w.field_opt("callRejectReason", req.call_reject_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -1011,7 +1011,7 @@ pub fn remove_call_connection_participant(req: RemoveCallConnectionParticipantRe
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -1104,7 +1104,7 @@ pub fn send_call_media_dtmf_tones(req: SendCallMediaDtmfTonesRequest) -> SendDtm
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -1157,7 +1157,7 @@ pub fn start_call_media_continuous_dtmf_recognition(req: StartCallMediaContinuou
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_CALL_MEDIA_CONTINUOUS_DTMF_RECOGNITION, to, move call, move about)? {
@@ -1299,7 +1299,7 @@ pub fn start_call_recording_recording(req: StartCallRecordingRecordingRequest) -
     w.field_opt("pauseOnStart", req.pause_on_start)
     w.field_opt("externalStorage", req.external_storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {
@@ -1352,7 +1352,7 @@ pub fn stop_call_media_continuous_dtmf_recognition(req: StopCallMediaContinuousD
     w.field_opt("operationContext", req.operation_context)
     w.field_opt("operationCallbackUri", req.operation_callback_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STOP_CALL_MEDIA_CONTINUOUS_DTMF_RECOGNITION, to, move call, move about)? {
@@ -1574,7 +1574,7 @@ pub fn transfer_call_connection_to_participant(req: TransferCallConnectionToPart
     w.field_opt("customCallingContext", req.custom_calling_context)
     w.field_opt("sourceCallerIdNumber", req.source_caller_id_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.repeatability_request_id is .Some(v) {

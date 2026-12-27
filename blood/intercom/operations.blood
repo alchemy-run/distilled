@@ -566,7 +566,7 @@ pub fn bulk_content_actions(req: BulkContentActionsRequest) -> ()
     w.field_opt("audience", req.audience)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_CONTENT_ACTIONS, to, move call, move about)? {
@@ -641,7 +641,7 @@ pub fn change_ticket_type(req: ChangeTicketTypeRequest) -> Ticket
     w.field_str("ticket_state_id", req.ticket_state_id)
     w.field_opt("ticket_attributes", req.ticket_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_TICKET_TYPE, to, move call, move about)? {
@@ -858,7 +858,7 @@ pub fn convert_visitor(req: ConvertVisitorRequest) -> Contact
     w.field("user", req.user)
     w.field("visitor", req.visitor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERT_VISITOR, to, move call, move about)? {
@@ -907,7 +907,7 @@ pub fn create_article(req: CreateArticleRequest) -> CreateArticleResponse
     w.field_patch("scheduled_publish_at", req.scheduled_publish_at)
     w.field_patch("scheduled_unpublish_at", req.scheduled_unpublish_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ARTICLE, to, move call, move about)? {
@@ -985,7 +985,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> Collection
     w.field_patch("parent_id", req.parent_id)
     w.field_patch("help_center_id", req.help_center_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COLLECTION, to, move call, move about)? {
@@ -1070,7 +1070,7 @@ pub fn create_contact(req: CreateContactRequest) -> CreateContactResponse
     w.field_patch("unsubscribed_from_emails", req.unsubscribed_from_emails)
     w.field_patch("custom_attributes", req.custom_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTACT, to, move call, move about)? {
@@ -1103,7 +1103,7 @@ pub fn create_content_import_source(req: CreateContentImportSourceRequest) -> Co
     w.field_str("url", req.url)
     w.field_patch("audience_ids", req.audience_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTENT_IMPORT_SOURCE, to, move call, move about)? {
@@ -1193,7 +1193,7 @@ pub fn create_conversation(req: CreateConversationRequest) -> CreateConversation
     w.field_opt("message_type", req.message_type)
     w.field_opt("brand_id", req.brand_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONVERSATION, to, move call, move about)? {
@@ -1397,7 +1397,7 @@ pub fn create_data_attribute(req: CreateDataAttributeRequest) -> DataAttribute
     w.field("data_type", req.data_type)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_ATTRIBUTE, to, move call, move about)? {
@@ -1454,7 +1454,7 @@ pub fn create_data_connector(req: CreateDataConnectorRequest) -> DataConnectorDe
     w.field_opt("mock_response", req.mock_response)
     w.field_opt("token_ids", req.token_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_CONNECTOR, to, move call, move about)? {
@@ -1645,7 +1645,7 @@ pub fn create_external_page(req: CreateExternalPageRequest) -> ExternalPage
     w.field_str("external_id", req.external_id)
     w.field_patch("audience_ids", req.audience_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_PAGE, to, move call, move about)? {
@@ -1691,7 +1691,7 @@ pub fn create_help_center_redirect(req: CreateHelpCenterRedirectRequest) -> Help
     w.field("target_type", req.target_type)
     w.field_str("target_id", req.target_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HELP_CENTER_REDIRECT, to, move call, move about)? {
@@ -1796,7 +1796,7 @@ pub fn create_message(req: CreateMessageRequest) -> Message
     w.field_opt("created_at", req.created_at)
     w.field_opt("create_conversation_without_contact_reply", req.create_conversation_without_contact_reply)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGE, to, move call, move about)? {
@@ -1837,7 +1837,7 @@ pub fn create_news_item(req: CreateNewsItemRequest) -> NewsItem
     w.field_opt("reactions", req.reactions)
     w.field_opt("newsfeed_assignments", req.newsfeed_assignments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NEWS_ITEM, to, move call, move about)? {
@@ -1924,7 +1924,7 @@ pub fn create_office_hours_exception(req: CreateOfficeHoursExceptionRequest) -> 
     w.field_patch("time_intervals", req.time_intervals)
     w.field_opt("recurring_annually", req.recurring_annually)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OFFICE_HOURS_EXCEPTION, to, move call, move about)? {
@@ -2174,7 +2174,7 @@ pub fn create_ticket_type(req: CreateTicketTypeRequest) -> TicketType2
     w.field_opt("icon", req.icon)
     w.field_opt("is_internal", req.is_internal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TICKET_TYPE, to, move call, move about)? {
@@ -2218,7 +2218,7 @@ pub fn create_ticket_type_attribute(req: CreateTicketTypeAttributeRequest) -> Ti
     w.field_opt("list_items", req.list_items)
     w.field_opt("allow_multiple_values", req.allow_multiple_values)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TICKET_TYPE_ATTRIBUTE, to, move call, move about)? {
@@ -7469,7 +7469,7 @@ pub fn register_fin_voice_call(req: RegisterFinVoiceCallRequest) -> AiCallRespon
     w.field_opt("source", req.source)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_FIN_VOICE_CALL, to, move call, move about)? {
@@ -7574,7 +7574,7 @@ pub fn reply_ticket(req: ReplyTicketRequest) -> TicketReply
     w.field_opt("attachment_files", req.attachment_files)
     w.field_opt("cross_post", req.cross_post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_TICKET, to, move call, move about)? {
@@ -8289,7 +8289,7 @@ pub fn stage_article_draft(req: StageArticleDraftRequest) -> StageArticleDraftRe
     w.field_patch("scheduled_publish_at", req.scheduled_publish_at)
     w.field_patch("scheduled_unpublish_at", req.scheduled_unpublish_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STAGE_ARTICLE_DRAFT, to, move call, move about)? {
@@ -8387,7 +8387,7 @@ pub fn submit_fin_csat(req: SubmitFinCsatRequest) -> SubmitFinCsatResponse
     w.field("rating", req.rating)
     w.field_opt("remark", req.remark)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_FIN_CSAT, to, move call, move about)? {
@@ -8513,7 +8513,7 @@ pub fn update_article(req: UpdateArticleRequest) -> UpdateArticleResponse
     w.field_patch("scheduled_publish_at", req.scheduled_publish_at)
     w.field_patch("scheduled_unpublish_at", req.scheduled_unpublish_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ARTICLE, to, move call, move about)? {
@@ -8602,7 +8602,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> Collection
     w.field_patch("translated_content", req.translated_content)
     w.field_patch("parent_id", req.parent_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COLLECTION, to, move call, move about)? {
@@ -8731,7 +8731,7 @@ pub fn update_content_import_source(req: UpdateContentImportSourceRequest) -> Co
     w.field_patch("audience_ids", req.audience_ids)
     w.field_opt("apply_audience_to_existing_content", req.apply_audience_to_existing_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTENT_IMPORT_SOURCE, to, move call, move about)? {
@@ -8881,7 +8881,7 @@ pub fn update_conversation_attribute(req: UpdateConversationAttributeRequest) ->
     w.field_opt("visible_to_team_ids", req.visible_to_team_ids)
     w.field_opt("reference", req.reference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONVERSATION_ATTRIBUTE, to, move call, move about)? {
@@ -9042,7 +9042,7 @@ pub fn update_data_connector(req: UpdateDataConnectorRequest) -> DataConnectorDe
     w.field_opt("mock_response", req.mock_response)
     w.field_opt("token_ids", req.token_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_CONNECTOR, to, move call, move about)? {
@@ -9089,7 +9089,7 @@ pub fn update_external_page(req: UpdateExternalPageRequest) -> ExternalPage
     w.field_opt("external_id", req.external_id)
     w.field_patch("audience_ids", req.audience_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_PAGE, to, move call, move about)? {
@@ -9222,7 +9222,7 @@ pub fn update_news_item(req: UpdateNewsItemRequest) -> NewsItem
     w.field_opt("reactions", req.reactions)
     w.field_opt("newsfeed_assignments", req.newsfeed_assignments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NEWS_ITEM, to, move call, move about)? {
@@ -9269,7 +9269,7 @@ pub fn update_office_hours_exception(req: UpdateOfficeHoursExceptionRequest) -> 
     w.field_patch("time_intervals", req.time_intervals)
     w.field_opt("recurring_annually", req.recurring_annually)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OFFICE_HOURS_EXCEPTION, to, move call, move about)? {
@@ -9363,7 +9363,7 @@ pub fn update_ticket(req: UpdateTicketRequest) -> Ticket
     w.field_opt("assignee_id", req.assignee_id)
     w.field_opt("skip_notifications", req.skip_notifications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TICKET, to, move call, move about)? {
@@ -9407,7 +9407,7 @@ pub fn update_ticket_type(req: UpdateTicketTypeRequest) -> TicketType2
     w.field_opt("archived", req.archived)
     w.field_opt("is_internal", req.is_internal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TICKET_TYPE, to, move call, move about)? {

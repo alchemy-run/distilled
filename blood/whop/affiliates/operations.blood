@@ -534,7 +534,7 @@ pub fn update_override_affiliate(req: UpdateOverrideAffiliateRequest) -> UpdateO
     w.field_patch("commission_value", req.commission_value)
     w.field_patch("revenue_basis", req.revenue_basis)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OVERRIDE_AFFILIATE, to, move call, move about)? {

@@ -566,7 +566,7 @@ pub fn test_projects(req: TestProjectsRequest) -> TestRulesetResponse
     w.field_opt("testSuite", req.test_suite)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_PROJECTS, to, move call, move about)? {

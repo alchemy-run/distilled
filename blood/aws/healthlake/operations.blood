@@ -51,7 +51,7 @@ pub fn create_data_transformation_profile(req: CreateDataTransformationProfileRe
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_TRANSFORMATION_PROFILE, to, move call, move about)? {
@@ -106,7 +106,7 @@ pub fn create_fhir_datastore(req: CreateFHIRDatastoreRequest) -> CreateFHIRDatas
     w.field_opt("ProfileConfiguration", req.profile_configuration)
     w.field_opt("BackupConfiguration", req.backup_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FHIR_DATASTORE, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn list_data_transformation_profiles(req: ListDataTransformationProfilesRequ
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DATA_TRANSFORMATION_PROFILES, to, move call, move about)? {
@@ -945,7 +945,7 @@ pub fn publish_data_transformation_profile(req: PublishDataTransformationProfile
     w.field_opt("FromExistingVersion", req.from_existing_version)
     w.field_opt("ChangeDescription", req.change_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUBLISH_DATA_TRANSFORMATION_PROFILE, to, move call, move about)? {
@@ -1056,7 +1056,7 @@ pub fn start_data_transformation_job(req: StartDataTransformationJobRequest) -> 
     w.field_opt("DriftDetectionEnabled", req.drift_detection_enabled)
     w.field_opt("ProvenanceEnabled", req.provenance_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DATA_TRANSFORMATION_JOB, to, move call, move about)? {
@@ -1163,7 +1163,7 @@ pub fn start_fhir_import_job(req: StartFHIRImportJobRequest) -> StartFHIRImportJ
     w.field_opt("DriftDetectionEnabled", req.drift_detection_enabled)
     w.field_opt("ProvenanceEnabled", req.provenance_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_FHIR_IMPORT_JOB, to, move call, move about)? {
@@ -1339,7 +1339,7 @@ pub fn update_fhir_datastore(req: UpdateFHIRDatastoreRequest) -> UpdateFHIRDatas
     w.field_opt("IdentityProviderConfiguration", req.identity_provider_configuration)
     w.field_opt("BackupConfiguration", req.backup_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FHIR_DATASTORE, to, move call, move about)? {
@@ -1391,7 +1391,7 @@ pub fn update_profile_with_agent(req: UpdateProfileWithAgentRequest, f: (move Ag
     w.field("InputMessage", req.input_message)
     w.field_opt("ConversationId", req.conversation_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.stream<AgentOutputMessageStream>(UPDATE_PROFILE_WITH_AGENT, to, move call, move about, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {

@@ -369,7 +369,7 @@ pub fn create_custom_api_connector(req: CreateCustomApiConnectorRequest) -> Conn
     w.field_opt("refresh_token", req.refresh_token)
     w.field_opt("access_policy", req.access_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_API_CONNECTOR, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn create_sprite(req: CreateSpriteRequest) -> SpriteResponse
     w.field_opt("wait_for_capacity", req.wait_for_capacity)
     w.field_opt("runtime", req.runtime)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPRITE, to, move call, move about)? {
@@ -2545,7 +2545,7 @@ pub fn test_custom_api_connector(req: TestCustomApiConnectorRequest) -> CustomAp
     w.field_opt("auth_query_param_name", req.auth_query_param_name)
     w.field_opt("auth_custom_header_name", req.auth_custom_header_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_CUSTOM_API_CONNECTOR, to, move call, move about)? {
@@ -2605,7 +2605,7 @@ pub fn update_custom_api_connector(req: UpdateCustomApiConnectorRequest) -> Conn
     w.field_opt("test_url", req.test_url)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_API_CONNECTOR, to, move call, move about)? {
@@ -2753,7 +2753,7 @@ pub fn update_sprite(req: UpdateSpriteRequest) -> SpriteResponse
     w.field_opt("url_settings", req.url_settings)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SPRITE, to, move call, move about)? {

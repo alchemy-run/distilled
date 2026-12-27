@@ -93,7 +93,7 @@ pub fn data_search(req: DataSearchRequest) -> DataSearchResponse
     w.field_opt("Latitude", req.latitude)
     w.field_opt("MultiFilter", req.multi_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -147,7 +147,7 @@ pub fn batch_create_delegation_by_assessment(req: BatchCreateDelegationByAssessm
     w.begin_object()
     w.field("createDelegationRequests", req.create_delegation_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_DELEGATION_BY_ASSESSMENT, to, move call, move about)? {
@@ -372,7 +372,7 @@ pub fn create_assessment(req: CreateAssessmentRequest) -> CreateAssessmentRespon
     w.field_str("frameworkId", req.framework_id)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ASSESSMENT, to, move call, move about)? {
@@ -531,7 +531,7 @@ pub fn create_control(req: CreateControlRequest) -> CreateControlResponse
     w.field("controlMappingSources", req.control_mapping_sources)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTROL, to, move call, move about)? {
@@ -2928,7 +2928,7 @@ pub fn update_assessment(req: UpdateAssessmentRequest) -> UpdateAssessmentRespon
     w.field_opt("assessmentReportsDestination", req.assessment_reports_destination)
     w.field_opt("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSESSMENT, to, move call, move about)? {
@@ -2984,7 +2984,7 @@ pub fn update_assessment_control(req: UpdateAssessmentControlRequest) -> UpdateA
     w.field_opt("controlStatus", req.control_status)
     w.field_opt("commentBody", req.comment_body)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSESSMENT_CONTROL, to, move call, move about)? {
@@ -3037,7 +3037,7 @@ pub fn update_assessment_control_set_status(req: UpdateAssessmentControlSetStatu
     w.field("status", req.status)
     w.field("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSESSMENT_CONTROL_SET_STATUS, to, move call, move about)? {
@@ -3144,7 +3144,7 @@ pub fn update_assessment_framework_share(req: UpdateAssessmentFrameworkShareRequ
     w.field("requestType", req.request_type)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSESSMENT_FRAMEWORK_SHARE, to, move call, move about)? {
@@ -3197,7 +3197,7 @@ pub fn update_assessment_status(req: UpdateAssessmentStatusRequest) -> UpdateAss
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSESSMENT_STATUS, to, move call, move about)? {
@@ -3252,7 +3252,7 @@ pub fn update_control(req: UpdateControlRequest) -> UpdateControlResponse
     w.field_opt("actionPlanInstructions", req.action_plan_instructions)
     w.field("controlMappingSources", req.control_mapping_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONTROL, to, move call, move about)? {
@@ -3301,7 +3301,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResponse
     w.field_opt("deregistrationPolicy", req.deregistration_policy)
     w.field_opt("defaultExportDestination", req.default_export_destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SETTINGS, to, move call, move about)? {

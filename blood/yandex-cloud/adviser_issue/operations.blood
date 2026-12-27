@@ -41,7 +41,7 @@ pub fn dismiss_issue(req: DismissIssueRequest) -> ()
     w.field_opt("duration", req.duration)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISMISS_ISSUE, to, move call, move about)? {

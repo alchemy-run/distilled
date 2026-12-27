@@ -41,7 +41,7 @@ pub fn agent_pool_create_or_update(req: AgentPoolCreateOrUpdateRequest) -> Agent
     w.field_opt("tags", req.tags)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AGENT_POOL_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1126,7 +1126,7 @@ pub fn provisioned_cluster_instances_create_or_update(req: ProvisionedClusterIns
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROVISIONED_CLUSTER_INSTANCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1201,7 +1201,7 @@ pub fn put_kubernetes_versions(req: PutKubernetesVersionsRequest) -> PutKubernet
     w.begin_object()
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_KUBERNETES_VERSIONS, to, move call, move about)? {
@@ -1238,7 +1238,7 @@ pub fn put_vm_skus(req: PutVMSkusRequest) -> PutVMSkusResponse
     w.begin_object()
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VM_SKUS, to, move call, move about)? {
@@ -1319,7 +1319,7 @@ pub fn virtual_networks_create_or_update(req: VirtualNetworksCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VIRTUAL_NETWORKS_CREATE_OR_UPDATE, to, move call, move about)? {

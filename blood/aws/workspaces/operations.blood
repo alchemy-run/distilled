@@ -1026,7 +1026,7 @@ pub fn create_agentic_context(req: CreateAgenticContextRequest) -> CreateAgentic
     w.field_opt("ContextBody", req.context_body)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENTIC_CONTEXT, to, move call, move about)? {
@@ -1086,7 +1086,7 @@ pub fn create_agentic_persona_configuration(req: CreateAgenticPersonaConfigurati
     w.field_opt("AgenticManagementMode", req.agentic_management_mode)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENTIC_PERSONA_CONFIGURATION, to, move call, move about)? {
@@ -1281,7 +1281,7 @@ pub fn create_standby_workspaces(req: CreateStandbyWorkspacesRequest) -> CreateS
     w.field_str("PrimaryRegion", req.primary_region)
     w.field("StandbyWorkspaces", req.standby_workspaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STANDBY_WORKSPACES, to, move call, move about)? {
@@ -1434,7 +1434,7 @@ pub fn create_workspace_bundle(req: CreateWorkspaceBundleRequest) -> CreateWorks
     w.field_opt("RootStorage", req.root_storage)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKSPACE_BUNDLE, to, move call, move about)? {
@@ -1586,7 +1586,7 @@ pub fn create_workspaces(req: CreateWorkspacesRequest) -> CreateWorkspacesResult
     w.begin_object()
     w.field("Workspaces", req.workspaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKSPACES, to, move call, move about)? {
@@ -1640,7 +1640,7 @@ pub fn create_workspaces_pool(req: CreateWorkspacesPoolRequest) -> CreateWorkspa
     w.field_opt("TimeoutSettings", req.timeout_settings)
     w.field_opt("RunningMode", req.running_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKSPACES_POOL, to, move call, move about)? {
@@ -1871,7 +1871,7 @@ pub fn delete_client_branding(req: DeleteClientBrandingRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("Platforms", req.platforms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_CLIENT_BRANDING, to, move call, move about)? {
@@ -2393,7 +2393,7 @@ pub fn describe_application_associations(req: DescribeApplicationAssociationsReq
     w.field_str("ApplicationId", req.application_id)
     w.field("AssociatedResourceTypes", req.associated_resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_APPLICATION_ASSOCIATIONS, to, move call, move about)? {
@@ -2457,7 +2457,7 @@ pub fn describe_applications(req: DescribeApplicationsRequest) -> DescribeApplic
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_APPLICATIONS, to, move call, move about)? {
@@ -2515,7 +2515,7 @@ pub fn describe_bundle_associations(req: DescribeBundleAssociationsRequest) -> D
     w.field_str("BundleId", req.bundle_id)
     w.field("AssociatedResourceTypes", req.associated_resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_BUNDLE_ASSOCIATIONS, to, move call, move about)? {
@@ -2809,7 +2809,7 @@ pub fn describe_image_associations(req: DescribeImageAssociationsRequest) -> Des
     w.field_str("ImageId", req.image_id)
     w.field("AssociatedResourceTypes", req.associated_resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_IMAGE_ASSOCIATIONS, to, move call, move about)? {
@@ -2925,7 +2925,7 @@ pub fn describe_workspace_associations(req: DescribeWorkspaceAssociationsRequest
     w.field_str("WorkspaceId", req.workspace_id)
     w.field("AssociatedResourceTypes", req.associated_resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_WORKSPACE_ASSOCIATIONS, to, move call, move about)? {
@@ -3039,7 +3039,7 @@ pub fn describe_workspace_directories(req: DescribeWorkspaceDirectoriesRequest) 
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_WORKSPACE_DIRECTORIES, to, move call, move about)? {
@@ -3154,7 +3154,7 @@ pub fn describe_workspace_images(req: DescribeWorkspaceImagesRequest) -> Describ
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_WORKSPACE_IMAGES, to, move call, move about)? {
@@ -3353,7 +3353,7 @@ pub fn describe_workspaces_pools(req: DescribeWorkspacesPoolsRequest) -> Describ
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_WORKSPACES_POOLS, to, move call, move about)? {
@@ -3996,7 +3996,7 @@ pub fn import_custom_workspace_image(req: ImportCustomWorkspaceImageRequest) -> 
     w.field_opt("Tags", req.tags)
     w.field_opt("ImageValidationMode", req.image_validation_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_CUSTOM_WORKSPACE_IMAGE, to, move call, move about)? {
@@ -4050,7 +4050,7 @@ pub fn import_workspace_image(req: ImportWorkspaceImageRequest) -> ImportWorkspa
     w.field_opt("Tags", req.tags)
     w.field_opt("Applications", req.applications)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_WORKSPACE_IMAGE, to, move call, move about)? {
@@ -4094,7 +4094,7 @@ pub fn list_account_links(req: ListAccountLinksRequest) -> ListAccountLinksResul
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCOUNT_LINKS, to, move call, move about)? {
@@ -4246,7 +4246,7 @@ pub fn list_agent_enforced_policies(req: ListAgentEnforcedPoliciesRequest) -> Li
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGENT_ENFORCED_POLICIES, to, move call, move about)? {
@@ -4323,7 +4323,7 @@ pub fn list_agentic_connectors(req: ListAgenticConnectorsRequest) -> ListAgentic
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGENTIC_CONNECTORS, to, move call, move about)? {
@@ -4399,7 +4399,7 @@ pub fn list_agentic_contexts(req: ListAgenticContextsRequest) -> ListAgenticCont
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGENTIC_CONTEXTS, to, move call, move about)? {
@@ -4672,7 +4672,7 @@ pub fn list_workspace_enforced_policies(req: ListWorkspaceEnforcedPoliciesReques
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKSPACE_ENFORCED_POLICIES, to, move call, move about)? {
@@ -4804,7 +4804,7 @@ pub fn modify_account(req: ModifyAccountRequest) -> ModifyAccountResult
     w.field_opt("DedicatedTenancySupport", req.dedicated_tenancy_support)
     w.field_opt("DedicatedTenancyManagementCidrRange", req.dedicated_tenancy_management_cidr_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_ACCOUNT, to, move call, move about)? {
@@ -4849,7 +4849,7 @@ pub fn modify_certificate_based_auth_properties(req: ModifyCertificateBasedAuthP
     w.field_opt("CertificateBasedAuthProperties", req.certificate_based_auth_properties)
     w.field_opt("PropertiesToDelete", req.properties_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_CERTIFICATE_BASED_AUTH_PROPERTIES, to, move call, move about)? {
@@ -4891,7 +4891,7 @@ pub fn modify_client_properties(req: ModifyClientPropertiesRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("ClientProperties", req.client_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_CLIENT_PROPERTIES, to, move call, move about)? {
@@ -4933,7 +4933,7 @@ pub fn modify_endpoint_encryption_mode(req: ModifyEndpointEncryptionModeRequest)
     w.field_str("DirectoryId", req.directory_id)
     w.field("EndpointEncryptionMode", req.endpoint_encryption_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_ENDPOINT_ENCRYPTION_MODE, to, move call, move about)? {
@@ -4977,7 +4977,7 @@ pub fn modify_saml_properties(req: ModifySamlPropertiesRequest) -> ()
     w.field_opt("SamlProperties", req.saml_properties)
     w.field_opt("PropertiesToDelete", req.properties_to_delete)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_SAML_PROPERTIES, to, move call, move about)? {
@@ -5022,7 +5022,7 @@ pub fn modify_selfservice_permissions(req: ModifySelfservicePermissionsRequest) 
     w.field_str("ResourceId", req.resource_id)
     w.field("SelfservicePermissions", req.selfservice_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_SELFSERVICE_PERMISSIONS, to, move call, move about)? {
@@ -5064,7 +5064,7 @@ pub fn modify_streaming_properties(req: ModifyStreamingPropertiesRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field_opt("StreamingProperties", req.streaming_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_STREAMING_PROPERTIES, to, move call, move about)? {
@@ -5205,7 +5205,7 @@ pub fn modify_workspace_properties(req: ModifyWorkspacePropertiesRequest) -> ()
     w.field_opt("WorkspaceProperties", req.workspace_properties)
     w.field_opt("DataReplication", req.data_replication)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_WORKSPACE_PROPERTIES, to, move call, move about)? {
@@ -5254,7 +5254,7 @@ pub fn modify_workspace_state(req: ModifyWorkspaceStateRequest) -> ()
     w.field_str("WorkspaceId", req.workspace_id)
     w.field("WorkspaceState", req.workspace_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_WORKSPACE_STATE, to, move call, move about)? {
@@ -5399,7 +5399,7 @@ pub fn register_workspace_directory(req: RegisterWorkspaceDirectoryRequest) -> R
     w.field_opt("WorkspaceType", req.workspace_type)
     w.field_opt("ActiveDirectoryConfig", req.active_directory_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_WORKSPACE_DIRECTORY, to, move call, move about)? {
@@ -5940,7 +5940,7 @@ pub fn update_agentic_connector_activation_status(req: UpdateAgenticConnectorAct
     w.field_str("AgenticConnectorId", req.agentic_connector_id)
     w.field("ActivationStatus", req.activation_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENTIC_CONNECTOR_ACTIVATION_STATUS, to, move call, move about)? {
@@ -6255,7 +6255,7 @@ pub fn update_workspaces_pool(req: UpdateWorkspacesPoolRequest) -> UpdateWorkspa
     w.field_opt("TimeoutSettings", req.timeout_settings)
     w.field_opt("RunningMode", req.running_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKSPACES_POOL, to, move call, move about)? {

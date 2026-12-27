@@ -47,7 +47,7 @@ pub fn analyze_packages_projects_locations_scans(req: AnalyzePackagesProjectsLoc
     w.field_opt("includeOsvData", req.include_osv_data)
     w.field_opt("resourceUri", req.resource_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ANALYZE_PACKAGES_PROJECTS_LOCATIONS_SCANS, to, move call, move about)? {

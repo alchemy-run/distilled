@@ -91,7 +91,7 @@ pub fn close_reports(req: CloseReportsRequest) -> CloseReportsResponse
     w.field_opt("isAutomated", req.is_automated)
     w.field_opt("meta", req.meta)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {
@@ -139,7 +139,7 @@ pub fn create_activity(req: CreateActivityRequest) -> CreateActivityResponse
     w.field_opt("isAutomated", req.is_automated)
     w.field_opt("meta", req.meta)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.atproto_proxy is .Some(v) {

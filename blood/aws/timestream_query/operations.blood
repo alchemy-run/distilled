@@ -604,7 +604,7 @@ pub fn query(req: QueryRequest) -> QueryResponse
     w.field_opt("MaxRows", req.max_rows)
     w.field_opt("QueryInsights", req.query_insights)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(QUERY, to, move call, move about)? {
@@ -778,7 +778,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsRequest) -> UpdateAccou
     w.field_opt("QueryPricingModel", req.query_pricing_model)
     w.field_opt("QueryCompute", req.query_compute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCOUNT_SETTINGS, to, move call, move about)? {
@@ -823,7 +823,7 @@ pub fn update_scheduled_query(req: UpdateScheduledQueryRequest) -> ()
     w.field_str("ScheduledQueryArn", req.scheduled_query_arn)
     w.field("State", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SCHEDULED_QUERY, to, move call, move about)? {

@@ -576,7 +576,7 @@ pub fn search_posts_of_publication<T: distilled.graphql.Selection + std.Json>(re
     w.field_opt("sortBy", req.sort_by)
     w.field("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query SearchPostsOfPublication($$first: Int!, $$after: String, $$sortBy: PostSortBy, $$filter: SearchPostsOfPublicationFilter!)", "searchPostsOfPublication(first: $$first, after: $$after, sortBy: $$sortBy, filter: $$filter)", "SearchPostsOfPublication", target, data)
     match move distilled.call(SEARCH_POSTS_OF_PUBLICATION, to, move call, move about)? {
         .Got(got) => got.json<distilled.graphql.Edges<T>>()?

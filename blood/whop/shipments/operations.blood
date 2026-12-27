@@ -52,7 +52,7 @@ pub fn create_shipment(req: CreateShipmentRequest) -> Shipment
     w.field("label", req.label)
     w.field("line_items", req.line_items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -103,7 +103,7 @@ pub fn create_shipment_quote(req: CreateShipmentQuoteRequest) -> CreateShipmentQ
     w.field("ship_from", req.ship_from)
     w.field_opt("shipment_id", req.shipment_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -358,7 +358,7 @@ pub fn update_shipment(req: UpdateShipmentRequest) -> Shipment
     w.field_opt("label", req.label)
     w.field_opt("line_items", req.line_items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHIPMENT, to, move call, move about)? {

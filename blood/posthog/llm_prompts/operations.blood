@@ -38,7 +38,7 @@ pub fn create_llm_prompt(req: CreateLlmPromptRequest) -> LLMPrompt
     w.field_patch("config", req.config)
     w.field_patch("version_description", req.version_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LLM_PROMPT, to, move call, move about)? {
@@ -410,7 +410,7 @@ pub fn update_llm_prompts_name_partial(req: UpdateLlmPromptsNamePartialRequest) 
     w.field_opt("base_version", req.base_version)
     w.field_opt("version_description", req.version_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LLM_PROMPTS_NAME_PARTIAL, to, move call, move about)? {

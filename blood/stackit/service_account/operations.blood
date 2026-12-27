@@ -146,7 +146,7 @@ pub fn create_service_account_key(req: CreateServiceAccountKeyRequest) -> Create
     w.field_opt("publicKey", req.public_key)
     w.field_opt("validUntil", req.valid_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_ACCOUNT_KEY, to, move call, move about)? {
@@ -189,7 +189,7 @@ pub fn create_short_lived_access_token(req: CreateShortLivedAccessTokenRequest) 
     w.field("grant_type", req.grant_type)
     w.field_opt("refresh_token", req.refresh_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHORT_LIVED_ACCESS_TOKEN, to, move call, move about)? {

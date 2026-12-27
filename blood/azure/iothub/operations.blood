@@ -339,7 +339,7 @@ pub fn export_iot_hub_resource_devices(req: ExportIotHubResourceDevicesRequest) 
     w.field_opt("includeConfigurations", req.include_configurations)
     w.field_opt("configurationsBlobName", req.configurations_blob_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_IOT_HUB_RESOURCE_DEVICES, to, move call, move about)? {
@@ -955,7 +955,7 @@ pub fn import_iot_hub_resource_devices(req: ImportIotHubResourceDevicesRequest) 
     w.field_opt("includeConfigurations", req.include_configurations)
     w.field_opt("configurationsBlobName", req.configurations_blob_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_IOT_HUB_RESOURCE_DEVICES, to, move call, move about)? {
@@ -1060,7 +1060,7 @@ pub fn iot_hub_resource_create_or_update(req: IotHubResourceCreateOrUpdateReques
     w.field("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -1760,7 +1760,7 @@ pub fn update_private_endpoint_connection(req: UpdatePrivateEndpointConnectionRe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {

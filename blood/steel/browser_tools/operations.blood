@@ -38,7 +38,7 @@ pub fn pdf(req: PdfRequest) -> PdfResponse
     w.field_str("url", req.url)
     w.field_opt("useProxy", req.use_proxy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PDF, to, move call, move about)? {
@@ -82,7 +82,7 @@ pub fn scrape(req: ScrapeRequest) -> ScrapeResponse
     w.field_str("url", req.url)
     w.field_opt("useProxy", req.use_proxy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCRAPE, to, move call, move about)? {
@@ -124,7 +124,7 @@ pub fn screenshot(req: ScreenshotRequest) -> ScreenshotResponse
     w.field_str("url", req.url)
     w.field_opt("useProxy", req.use_proxy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCREENSHOT, to, move call, move about)? {

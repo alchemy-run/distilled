@@ -611,7 +611,7 @@ pub fn create_priority_intelligence_interest(req: CreatePriorityIntelligenceInte
     w.field_opt("enabled", req.enabled)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIORITY_INTELLIGENCE_INTEREST, to, move call, move about)? {
@@ -655,7 +655,7 @@ pub fn create_priority_intelligence_interest_backtest(req: CreatePriorityIntelli
     w.field_patch("established_min_relative_delta", req.established_min_relative_delta)
     w.field_opt("window_days", req.window_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIORITY_INTELLIGENCE_INTEREST_BACKTEST, to, move call, move about)? {
@@ -700,7 +700,7 @@ pub fn create_priority_intelligence_interest_evaluation(req: CreatePriorityIntel
     w.field_patch("established_min_relative_delta", req.established_min_relative_delta)
     w.field_opt("window_days", req.window_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIORITY_INTELLIGENCE_INTEREST_EVALUATION, to, move call, move about)? {
@@ -741,7 +741,7 @@ pub fn create_request(req: CreateRequestInput) -> CreateRequestResponse
     w.field_opt("summary", req.summary)
     w.field_opt("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REQUEST, to, move call, move about)? {
@@ -904,7 +904,7 @@ pub fn create_request_message_v2(req: CreateRequestMessageV2Request) -> CreateRe
     w.field_opt("publish", req.publish)
     w.field_opt("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -945,7 +945,7 @@ pub fn create_request_priority(req: CreateRequestPriorityRequest) -> CreateReque
     w.field_str("requirement", req.requirement)
     w.field("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REQUEST_PRIORITY, to, move call, move about)? {
@@ -1151,7 +1151,7 @@ pub fn create_scan_config(req: CreateScanConfigRequest) -> CreateScanConfigRespo
     w.field("ips", req.ips)
     w.field_opt("ports", req.ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCAN_CONFIG, to, move call, move about)? {
@@ -1234,7 +1234,7 @@ pub fn create_stakeout_column(req: CreateStakeoutColumnRequest) -> CreateStakeou
     w.field_opt("required", req.required)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STAKEOUT_COLUMN, to, move call, move about)? {
@@ -1435,7 +1435,7 @@ pub fn create_stakeout_takedown_notice(req: CreateStakeoutTakedownNoticeRequest)
     w.field_opt("queryId", req.query_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STAKEOUT_TAKEDOWN_NOTICE, to, move call, move about)? {
@@ -1588,7 +1588,7 @@ pub fn create_threat_intel_dataset_access_permissions(req: CreateThreatIntelData
     w.field_str("subjectId", req.subject_id)
     w.field("subjectType", req.subject_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_INTEL_DATASET_ACCESS_PERMISSIONS, to, move call, move about)? {
@@ -1681,7 +1681,7 @@ pub fn create_threat_intel_event_category(req: CreateThreatIntelEventCategoryReq
     w.field_str("name", req.name)
     w.field_opt("shortname", req.shortname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_INTEL_EVENT_CATEGORY, to, move call, move about)? {
@@ -1901,7 +1901,7 @@ pub fn create_threat_intel_event_relationship(req: CreateThreatIntelEventRelatio
     w.field_str("parentId", req.parent_id)
     w.field("relationshipType", req.relationship_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_INTEL_EVENT_RELATIONSHIP, to, move call, move about)? {
@@ -2121,7 +2121,7 @@ pub fn create_threat_intel_tag_category(req: CreateThreatIntelTagCategoryRequest
     w.field_str("name", req.name)
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_INTEL_TAG_CATEGORY, to, move call, move about)? {
@@ -2211,7 +2211,7 @@ pub fn create_threat_signal_feed(req: CreateThreatSignalFeedRequest) -> CreateTh
     w.field_patch("title", req.title)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_SIGNAL_FEED, to, move call, move about)? {
@@ -2254,7 +2254,7 @@ pub fn create_threat_signal_skill(req: CreateThreatSignalSkillRequest) -> Create
     w.field_str("prompt", req.prompt)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAT_SIGNAL_SKILL, to, move call, move about)? {
@@ -3535,7 +3535,7 @@ pub fn edit_scan_config(req: EditScanConfigRequest) -> EditScanConfigResponse
     w.field_opt("ips", req.ips)
     w.field_opt("ports", req.ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SCAN_CONFIG, to, move call, move about)? {
@@ -3666,7 +3666,7 @@ pub fn edit_threat_intel_event_category(req: EditThreatIntelEventCategoryRequest
     w.field_opt("name", req.name)
     w.field_opt("shortname", req.shortname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_THREAT_INTEL_EVENT_CATEGORY, to, move call, move about)? {
@@ -3707,7 +3707,7 @@ pub fn edit_threat_intel_event_legacy_raw(req: EditThreatIntelEventLegacyRawRequ
     w.field_opt("source", req.source)
     w.field_opt("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_THREAT_INTEL_EVENT_LEGACY_RAW, to, move call, move about)? {
@@ -3936,7 +3936,7 @@ pub fn edit_threat_intel_tag_category(req: EditThreatIntelTagCategoryRequest) ->
     w.field_opt("name", req.name)
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_THREAT_INTEL_TAG_CATEGORY, to, move call, move about)? {
@@ -4055,7 +4055,7 @@ pub fn edit_threat_signal_feed(req: EditThreatSignalFeedRequest) -> EditThreatSi
     w.field_opt("tagging_enabled", req.tagging_enabled)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_THREAT_SIGNAL_FEED, to, move call, move about)? {
@@ -4180,7 +4180,7 @@ pub fn generate_stakeout_takedown_letter(req: GenerateStakeoutTakedownLetterRequ
     w.field_opt("noticeParams", req.notice_params)
     w.field_str("templateId", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_STAKEOUT_TAKEDOWN_LETTER, to, move call, move about)? {
@@ -6290,7 +6290,7 @@ pub fn list_request_messages_v1(req: ListRequestMessagesV1Request) -> Option<Vec
     w.field_opt("sort_by", req.sort_by)
     w.field_opt("sort_order", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_REQUEST_MESSAGES_V1, to, move call, move about)? {
@@ -6409,7 +6409,7 @@ pub fn list_requests(req: ListRequestsRequest) -> Option<Vec<RequestListItem>>
     w.field_opt("sort_order", req.sort_order)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_REQUESTS, to, move call, move about)? {
@@ -8653,7 +8653,7 @@ pub fn replace_threat_intel_event_category(req: ReplaceThreatIntelEventCategoryR
     w.field_opt("name", req.name)
     w.field_opt("shortname", req.shortname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_THREAT_INTEL_EVENT_CATEGORY, to, move call, move about)? {
@@ -8694,7 +8694,7 @@ pub fn replace_threat_intel_event_category_legacy(req: ReplaceThreatIntelEventCa
     w.field_opt("name", req.name)
     w.field_opt("shortname", req.shortname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_THREAT_INTEL_EVENT_CATEGORY_LEGACY, to, move call, move about)? {
@@ -8735,7 +8735,7 @@ pub fn replace_threat_intel_event_legacy_raw(req: ReplaceThreatIntelEventLegacyR
     w.field_opt("source", req.source)
     w.field_opt("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_THREAT_INTEL_EVENT_LEGACY_RAW, to, move call, move about)? {
@@ -9180,7 +9180,7 @@ pub fn update_request(req: UpdateRequestInput) -> UpdateRequestResponse
     w.field_opt("summary", req.summary)
     w.field_opt("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REQUEST, to, move call, move about)? {
@@ -9302,7 +9302,7 @@ pub fn update_request_message_v2(req: UpdateRequestMessageV2Request) -> UpdateRe
     w.field("publish", req.publish)
     w.field("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -9344,7 +9344,7 @@ pub fn update_request_priority(req: UpdateRequestPriorityRequest) -> UpdateReque
     w.field_str("requirement", req.requirement)
     w.field("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REQUEST_PRIORITY, to, move call, move about)? {
@@ -9391,7 +9391,7 @@ pub fn update_request_v2(req: UpdateRequestV2Request) -> UpdateRequestV2Response
     w.field_opt("title", req.title)
     w.field_opt("tlp", req.tlp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REQUEST_V2, to, move call, move about)? {
@@ -9594,7 +9594,7 @@ pub fn update_stakeout_column(req: UpdateStakeoutColumnRequest) -> UpdateStakeou
     w.field_opt("required", req.required)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STAKEOUT_COLUMN, to, move call, move about)? {
@@ -9769,7 +9769,7 @@ pub fn update_stakeout_takedown_notice(req: UpdateStakeoutTakedownNoticeRequest)
     w.field_patch("queryId", req.query_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_STAKEOUT_TAKEDOWN_NOTICE, to, move call, move about)? {
@@ -9844,7 +9844,7 @@ pub fn update_threat_intel_dataset_access_permissions(req: UpdateThreatIntelData
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_THREAT_INTEL_DATASET_ACCESS_PERMISSIONS, to, move call, move about)? {
@@ -9885,7 +9885,7 @@ pub fn update_threat_intel_event_category_legacy(req: UpdateThreatIntelEventCate
     w.field_opt("name", req.name)
     w.field_opt("shortname", req.shortname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_THREAT_INTEL_EVENT_CATEGORY_LEGACY, to, move call, move about)? {
@@ -9924,7 +9924,7 @@ pub fn update_threat_intel_tag_category_legacy(req: UpdateThreatIntelTagCategory
     w.field_opt("name", req.name)
     w.field_opt("schema", req.schema)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_THREAT_INTEL_TAG_CATEGORY_LEGACY, to, move call, move about)? {

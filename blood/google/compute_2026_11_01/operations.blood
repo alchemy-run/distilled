@@ -194,7 +194,7 @@ pub fn add_access_config_instances(req: AddAccessConfigInstancesRequest) -> Oper
     w.field_opt("type", req.r#type)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ACCESS_CONFIG_INSTANCES, to, move call, move about)? {
@@ -702,7 +702,7 @@ pub fn add_network_interface_instances(req: AddNetworkInterfaceInstancesRequest)
     w.field_opt("network", req.network)
     w.field_opt("ipv6AccessConfigs", req.ipv6_access_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_NETWORK_INTERFACE_INSTANCES, to, move call, move about)? {
@@ -836,7 +836,7 @@ pub fn add_packet_mirroring_rule_network_firewall_policies(req: AddPacketMirrori
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PACKET_MIRRORING_RULE_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -894,7 +894,7 @@ pub fn add_peering_networks(req: AddPeeringNetworksRequest) -> Operation
     w.field_opt("networkPeering", req.network_peering)
     w.field_opt("autoCreateRoutes", req.auto_create_routes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PEERING_NETWORKS, to, move call, move about)? {
@@ -1137,7 +1137,7 @@ pub fn add_rule_firewall_policies(req: AddRuleFirewallPoliciesRequest) -> Operat
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RULE_FIREWALL_POLICIES, to, move call, move about)? {
@@ -1214,7 +1214,7 @@ pub fn add_rule_network_firewall_policies(req: AddRuleNetworkFirewallPoliciesReq
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RULE_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -1279,7 +1279,7 @@ pub fn add_rule_organization_security_policies(req: AddRuleOrganizationSecurityP
     w.field_opt("preview", req.preview)
     w.field_opt("networkMatch", req.network_match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RULE_ORGANIZATION_SECURITY_POLICIES, to, move call, move about)? {
@@ -1358,7 +1358,7 @@ pub fn add_rule_region_network_firewall_policies(req: AddRuleRegionNetworkFirewa
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RULE_REGION_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -1425,7 +1425,7 @@ pub fn add_rule_region_security_policies(req: AddRuleRegionSecurityPoliciesReque
     w.field_opt("preview", req.preview)
     w.field_opt("networkMatch", req.network_match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RULE_REGION_SECURITY_POLICIES, to, move call, move about)? {
@@ -1490,7 +1490,7 @@ pub fn add_rule_security_policies(req: AddRuleSecurityPoliciesRequest) -> Operat
     w.field_opt("preview", req.preview)
     w.field_opt("networkMatch", req.network_match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RULE_SECURITY_POLICIES, to, move call, move about)? {
@@ -5812,7 +5812,7 @@ pub fn apply_updates_to_instances_instance_group_managers(req: ApplyUpdatesToIns
     w.field_opt("instances", req.instances)
     w.field_opt("mostDisruptiveAllowedAction", req.most_disruptive_allowed_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_UPDATES_TO_INSTANCES_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -5869,7 +5869,7 @@ pub fn apply_updates_to_instances_region_instance_group_managers(req: ApplyUpdat
     w.field_opt("instances", req.instances)
     w.field_opt("mostDisruptiveAllowedAction", req.most_disruptive_allowed_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_UPDATES_TO_INSTANCES_REGION_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -5947,7 +5947,7 @@ pub fn attach_disk_instances(req: AttachDiskInstancesRequest) -> Operation
     w.field_opt("shieldedInstanceInitialState", req.shielded_instance_initial_state)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_DISK_INSTANCES, to, move call, move about)? {
@@ -6236,7 +6236,7 @@ pub fn bulk_insert_instances(req: BulkInsertInstancesRequest) -> Operation
     w.field_opt("count", req.count)
     w.field_opt("perInstanceProperties", req.per_instance_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_INSERT_INSTANCES, to, move call, move about)? {
@@ -6355,7 +6355,7 @@ pub fn bulk_insert_region_instances(req: BulkInsertRegionInstancesRequest) -> Op
     w.field_opt("count", req.count)
     w.field_opt("perInstanceProperties", req.per_instance_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_INSERT_REGION_INSTANCES, to, move call, move about)? {
@@ -6468,7 +6468,7 @@ pub fn calendar_mode_advice(req: CalendarModeAdviceRequest) -> CalendarModeAdvic
     w.begin_object()
     w.field_opt("futureResourcesSpecs", req.future_resources_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CALENDAR_MODE_ADVICE, to, move call, move about)? {
@@ -6792,7 +6792,7 @@ pub fn capacity_advice(req: CapacityAdviceRequest) -> CapacityAdviceResponse
     w.field_opt("instanceFlexibilityPolicy", req.instance_flexibility_policy)
     w.field_opt("distributionPolicy", req.distribution_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CAPACITY_ADVICE, to, move call, move about)? {
@@ -6846,7 +6846,7 @@ pub fn capacity_history_advice(req: CapacityHistoryAdviceRequest) -> CapacityHis
     w.field_opt("locationPolicy", req.location_policy)
     w.field_opt("instanceProperties", req.instance_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CAPACITY_HISTORY_ADVICE, to, move call, move about)? {
@@ -7114,7 +7114,7 @@ pub fn create_instances_instance_group_managers(req: CreateInstancesInstanceGrou
     w.begin_object()
     w.field_opt("instances", req.instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCES_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -7175,7 +7175,7 @@ pub fn create_instances_region_instance_group_managers(req: CreateInstancesRegio
     w.begin_object()
     w.field_opt("instances", req.instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCES_REGION_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -7227,7 +7227,7 @@ pub fn create_members_interconnect_groups(req: CreateMembersInterconnectGroupsRe
     w.begin_object()
     w.field_opt("request", req.request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEMBERS_INTERCONNECT_GROUPS, to, move call, move about)? {
@@ -7328,7 +7328,7 @@ pub fn create_snapshot_disks(req: CreateSnapshotDisksRequest) -> Operation
     w.field_opt("autoCreated", req.auto_created)
     w.field_opt("guestOsFeatures", req.guest_os_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNAPSHOT_DISKS, to, move call, move about)? {
@@ -7426,7 +7426,7 @@ pub fn create_snapshot_region_disks(req: CreateSnapshotRegionDisksRequest) -> Op
     w.field_opt("autoCreated", req.auto_created)
     w.field_opt("guestOsFeatures", req.guest_os_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNAPSHOT_REGION_DISKS, to, move call, move about)? {
@@ -8363,7 +8363,7 @@ pub fn delete_global_vm_extension_policies(req: DeleteGlobalVmExtensionPoliciesR
     w.field_opt("name", req.name)
     w.field_opt("retryUuid", req.retry_uuid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_GLOBAL_VM_EXTENSION_POLICIES, to, move call, move about)? {
@@ -13025,7 +13025,7 @@ pub fn deprecate_images(req: DeprecateImagesRequest) -> Operation
     w.field_opt("state", req.state)
     w.field_opt("deprecated", req.deprecated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPRECATE_IMAGES, to, move call, move about)? {
@@ -13348,7 +13348,7 @@ pub fn disable_xpn_resource_projects(req: DisableXpnResourceProjectsRequest) -> 
     w.begin_object()
     w.field_opt("xpnResource", req.xpn_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISABLE_XPN_RESOURCE_PROJECTS, to, move call, move about)? {
@@ -13449,7 +13449,7 @@ pub fn enable_xpn_resource_projects(req: EnableXpnResourceProjectsRequest) -> Op
     w.begin_object()
     w.field_opt("xpnResource", req.xpn_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_XPN_RESOURCE_PROJECTS, to, move call, move about)? {
@@ -22101,7 +22101,7 @@ pub fn get_version_hosts(req: GetVersionHostsRequest) -> Operation
     w.begin_object()
     w.field_opt("sbomSelections", req.sbom_selections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_VERSION_HOSTS, to, move call, move about)? {
@@ -22160,7 +22160,7 @@ pub fn get_version_reservation_slots(req: GetVersionReservationSlotsRequest) -> 
     w.begin_object()
     w.field_opt("sbomSelections", req.sbom_selections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_VERSION_RESERVATION_SLOTS, to, move call, move about)? {
@@ -22219,7 +22219,7 @@ pub fn get_version_reservation_sub_blocks(req: GetVersionReservationSubBlocksReq
     w.begin_object()
     w.field_opt("sbomSelections", req.sbom_selections)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_VERSION_RESERVATION_SUB_BLOCKS, to, move call, move about)? {
@@ -22659,7 +22659,7 @@ pub fn insert_addresses(req: InsertAddressesRequest) -> Operation
     w.field_opt("addressType", req.address_type)
     w.field_opt("networkAttachment", req.network_attachment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ADDRESSES, to, move call, move about)? {
@@ -22726,7 +22726,7 @@ pub fn insert_autoscalers(req: InsertAutoscalersRequest) -> Operation
     w.field_opt("target", req.target)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_AUTOSCALERS, to, move call, move about)? {
@@ -22795,7 +22795,7 @@ pub fn insert_backend_buckets(req: InsertBackendBucketsRequest) -> Operation
     w.field_opt("edgeSecurityPolicy", req.edge_security_policy)
     w.field_opt("loadBalancingScheme", req.load_balancing_scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_BACKEND_BUCKETS, to, move call, move about)? {
@@ -22901,7 +22901,7 @@ pub fn insert_backend_services(req: InsertBackendServicesRequest) -> Operation
     w.field_opt("healthChecks", req.health_checks)
     w.field_opt("securityPolicy", req.security_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_BACKEND_SERVICES, to, move call, move about)? {
@@ -23075,7 +23075,7 @@ pub fn insert_disks(req: InsertDisksRequest) -> Operation
     w.field_opt("type", req.r#type)
     w.field_opt("asyncSecondaryDisks", req.async_secondary_disks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_DISKS, to, move call, move about)? {
@@ -23138,7 +23138,7 @@ pub fn insert_external_vpn_gateways(req: InsertExternalVpnGatewaysRequest) -> Op
     w.field_opt("kind", req.kind)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_EXTERNAL_VPN_GATEWAYS, to, move call, move about)? {
@@ -23208,7 +23208,7 @@ pub fn insert_firewall_policies(req: InsertFirewallPoliciesRequest) -> Operation
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.field_opt("policyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_FIREWALL_POLICIES, to, move call, move about)? {
@@ -23280,7 +23280,7 @@ pub fn insert_firewalls(req: InsertFirewallsRequest) -> Operation
     w.field_opt("sourceTags", req.source_tags)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_FIREWALLS, to, move call, move about)? {
@@ -23377,7 +23377,7 @@ pub fn insert_forwarding_rules(req: InsertForwardingRulesRequest) -> Operation
     w.field_opt("ipCollection", req.ip_collection)
     w.field_opt("metadataFilters", req.metadata_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_FORWARDING_RULES, to, move call, move about)? {
@@ -23461,7 +23461,7 @@ pub fn insert_future_reservations(req: InsertFutureReservationsRequest) -> Opera
     w.field_opt("selfLink", req.self_link)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_FUTURE_RESERVATIONS, to, move call, move about)? {
@@ -23536,7 +23536,7 @@ pub fn insert_global_addresses(req: InsertGlobalAddressesRequest) -> Operation
     w.field_opt("addressType", req.address_type)
     w.field_opt("networkAttachment", req.network_attachment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GLOBAL_ADDRESSES, to, move call, move about)? {
@@ -23632,7 +23632,7 @@ pub fn insert_global_forwarding_rules(req: InsertGlobalForwardingRulesRequest) -
     w.field_opt("ipCollection", req.ip_collection)
     w.field_opt("metadataFilters", req.metadata_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GLOBAL_FORWARDING_RULES, to, move call, move about)? {
@@ -23707,7 +23707,7 @@ pub fn insert_global_network_endpoint_groups(req: InsertGlobalNetworkEndpointGro
     w.field_opt("cloudFunction", req.cloud_function)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GLOBAL_NETWORK_ENDPOINT_GROUPS, to, move call, move about)? {
@@ -23779,7 +23779,7 @@ pub fn insert_global_public_delegated_prefixes(req: InsertGlobalPublicDelegatedP
     w.field_opt("region", req.r#region)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GLOBAL_PUBLIC_DELEGATED_PREFIXES, to, move call, move about)? {
@@ -23844,7 +23844,7 @@ pub fn insert_global_vm_extension_policies(req: InsertGlobalVmExtensionPoliciesR
     w.field_opt("updateTimestamp", req.update_timestamp)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_GLOBAL_VM_EXTENSION_POLICIES, to, move call, move about)? {
@@ -23917,7 +23917,7 @@ pub fn insert_health_checks(req: InsertHealthChecksRequest) -> Operation
     w.field_opt("httpHealthCheck", req.http_health_check)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_HEALTH_CHECKS, to, move call, move about)? {
@@ -24139,7 +24139,7 @@ pub fn insert_images(req: InsertImagesRequest) -> Operation
     w.field_opt("rawDisk", req.raw_disk)
     w.field_opt("sourceSnapshot", req.source_snapshot)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_IMAGES, to, move call, move about)? {
@@ -24208,7 +24208,7 @@ pub fn insert_instance_group_manager_resize_requests(req: InsertInstanceGroupMan
     w.field_opt("region", req.r#region)
     w.field_opt("requestedRunDuration", req.requested_run_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS, to, move call, move about)? {
@@ -24299,7 +24299,7 @@ pub fn insert_instance_group_managers(req: InsertInstanceGroupManagersRequest) -
     w.field_opt("instanceTemplate", req.instance_template)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -24472,7 +24472,7 @@ pub fn insert_instances(req: InsertInstancesRequest) -> Operation
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("reservationAffinity", req.reservation_affinity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANCES, to, move call, move about)? {
@@ -24537,7 +24537,7 @@ pub fn insert_instance_templates(req: InsertInstanceTemplatesRequest) -> Operati
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANCE_TEMPLATES, to, move call, move about)? {
@@ -24604,7 +24604,7 @@ pub fn insert_instant_snapshot_groups(req: InsertInstantSnapshotGroupsRequest) -
     w.field_opt("selfLink", req.self_link)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANT_SNAPSHOT_GROUPS, to, move call, move about)? {
@@ -24679,7 +24679,7 @@ pub fn insert_instant_snapshots(req: InsertInstantSnapshotsRequest) -> Operation
     w.field_opt("kind", req.kind)
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANT_SNAPSHOTS, to, move call, move about)? {
@@ -24744,7 +24744,7 @@ pub fn insert_interconnect_attachment_groups(req: InsertInterconnectAttachmentGr
     w.field_opt("interconnectGroup", req.interconnect_group)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INTERCONNECT_ATTACHMENT_GROUPS, to, move call, move about)? {
@@ -24848,7 +24848,7 @@ pub fn insert_interconnect_attachments(req: InsertInterconnectAttachmentsRequest
     w.field_opt("candidateCloudRouterIpAddress", req.candidate_cloud_router_ip_address)
     w.field_opt("privateInterconnectInfo", req.private_interconnect_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INTERCONNECT_ATTACHMENTS, to, move call, move about)? {
@@ -24912,7 +24912,7 @@ pub fn insert_interconnect_groups(req: InsertInterconnectGroupsRequest) -> Opera
     w.field_opt("physicalStructure", req.physical_structure)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INTERCONNECT_GROUPS, to, move call, move about)? {
@@ -25002,7 +25002,7 @@ pub fn insert_interconnects(req: InsertInterconnectsRequest) -> Operation
     w.field_opt("interconnectAttachments", req.interconnect_attachments)
     w.field_opt("wireGroups", req.wire_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INTERCONNECTS, to, move call, move about)? {
@@ -25154,7 +25154,7 @@ pub fn insert_machine_images(req: InsertMachineImagesRequest) -> Operation
     w.field_opt("selfLink", req.self_link)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_MACHINE_IMAGES, to, move call, move about)? {
@@ -25223,7 +25223,7 @@ pub fn insert_network_attachments(req: InsertNetworkAttachmentsRequest) -> Opera
     w.field_opt("subnetworks", req.subnetworks)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_NETWORK_ATTACHMENTS, to, move call, move about)? {
@@ -25365,7 +25365,7 @@ pub fn insert_network_endpoint_groups(req: InsertNetworkEndpointGroupsRequest) -
     w.field_opt("cloudFunction", req.cloud_function)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_NETWORK_ENDPOINT_GROUPS, to, move call, move about)? {
@@ -25435,7 +25435,7 @@ pub fn insert_network_firewall_policies(req: InsertNetworkFirewallPoliciesReques
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.field_opt("policyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -25508,7 +25508,7 @@ pub fn insert_networks(req: InsertNetworksRequest) -> Operation
     w.field_opt("networkProfile", req.network_profile)
     w.field_opt("additionalTags", req.additional_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_NETWORKS, to, move call, move about)? {
@@ -25579,7 +25579,7 @@ pub fn insert_node_groups(req: InsertNodeGroupsRequest) -> Operation
     w.field_opt("kind", req.kind)
     w.field_opt("shareSettings", req.share_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_NODE_GROUPS, to, move call, move about)? {
@@ -25648,7 +25648,7 @@ pub fn insert_node_templates(req: InsertNodeTemplatesRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("nodeAffinityLabels", req.node_affinity_labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_NODE_TEMPLATES, to, move call, move about)? {
@@ -25723,7 +25723,7 @@ pub fn insert_organization_security_policies(req: InsertOrganizationSecurityPoli
     w.field_opt("kind", req.kind)
     w.field_opt("adaptiveProtectionConfig", req.adaptive_protection_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ORGANIZATION_SECURITY_POLICIES, to, move call, move about)? {
@@ -25790,7 +25790,7 @@ pub fn insert_packet_mirrorings(req: InsertPacketMirroringsRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("enable", req.enable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_PACKET_MIRRORINGS, to, move call, move about)? {
@@ -25858,7 +25858,7 @@ pub fn insert_public_advertised_prefixes(req: InsertPublicAdvertisedPrefixesRequ
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_PUBLIC_ADVERTISED_PREFIXES, to, move call, move about)? {
@@ -25931,7 +25931,7 @@ pub fn insert_public_delegated_prefixes(req: InsertPublicDelegatedPrefixesReques
     w.field_opt("status", req.status)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_PUBLIC_DELEGATED_PREFIXES, to, move call, move about)? {
@@ -25998,7 +25998,7 @@ pub fn insert_region_autoscalers(req: InsertRegionAutoscalersRequest) -> Operati
     w.field_opt("zone", req.zone)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_AUTOSCALERS, to, move call, move about)? {
@@ -26068,7 +26068,7 @@ pub fn insert_region_backend_buckets(req: InsertRegionBackendBucketsRequest) -> 
     w.field_opt("edgeSecurityPolicy", req.edge_security_policy)
     w.field_opt("loadBalancingScheme", req.load_balancing_scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_BACKEND_BUCKETS, to, move call, move about)? {
@@ -26175,7 +26175,7 @@ pub fn insert_region_backend_services(req: InsertRegionBackendServicesRequest) -
     w.field_opt("healthChecks", req.health_checks)
     w.field_opt("securityPolicy", req.security_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_BACKEND_SERVICES, to, move call, move about)? {
@@ -26252,7 +26252,7 @@ pub fn insert_region_commitments(req: InsertRegionCommitmentsRequest) -> Operati
     w.field_opt("resources", req.resources)
     w.field_opt("customEndTimestamp", req.custom_end_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_COMMITMENTS, to, move call, move about)? {
@@ -26427,7 +26427,7 @@ pub fn insert_region_disks(req: InsertRegionDisksRequest) -> Operation
     w.field_opt("type", req.r#type)
     w.field_opt("asyncSecondaryDisks", req.async_secondary_disks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_DISKS, to, move call, move about)? {
@@ -26493,7 +26493,7 @@ pub fn insert_region_health_aggregation_policies(req: InsertRegionHealthAggregat
     w.field_opt("description", req.description)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_HEALTH_AGGREGATION_POLICIES, to, move call, move about)? {
@@ -26567,7 +26567,7 @@ pub fn insert_region_health_checks(req: InsertRegionHealthChecksRequest) -> Oper
     w.field_opt("httpHealthCheck", req.http_health_check)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_HEALTH_CHECKS, to, move call, move about)? {
@@ -26633,7 +26633,7 @@ pub fn insert_region_health_check_services(req: InsertRegionHealthCheckServicesR
     w.field_opt("notificationEndpoints", req.notification_endpoints)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_HEALTH_CHECK_SERVICES, to, move call, move about)? {
@@ -26699,7 +26699,7 @@ pub fn insert_region_health_sources(req: InsertRegionHealthSourcesRequest) -> Op
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_HEALTH_SOURCES, to, move call, move about)? {
@@ -26768,7 +26768,7 @@ pub fn insert_region_instance_group_manager_resize_requests(req: InsertRegionIns
     w.field_opt("status", req.status)
     w.field_opt("requestedRunDuration", req.requested_run_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS, to, move call, move about)? {
@@ -26859,7 +26859,7 @@ pub fn insert_region_instance_group_managers(req: InsertRegionInstanceGroupManag
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.field_opt("instanceTemplate", req.instance_template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -26923,7 +26923,7 @@ pub fn insert_region_instance_templates(req: InsertRegionInstanceTemplatesReques
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_INSTANCE_TEMPLATES, to, move call, move about)? {
@@ -26990,7 +26990,7 @@ pub fn insert_region_instant_snapshot_groups(req: InsertRegionInstantSnapshotGro
     w.field_opt("status", req.status)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_INSTANT_SNAPSHOT_GROUPS, to, move call, move about)? {
@@ -27065,7 +27065,7 @@ pub fn insert_region_instant_snapshots(req: InsertRegionInstantSnapshotsRequest)
     w.field_opt("kind", req.kind)
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_INSTANT_SNAPSHOTS, to, move call, move about)? {
@@ -27141,7 +27141,7 @@ pub fn insert_region_network_endpoint_groups(req: InsertRegionNetworkEndpointGro
     w.field_opt("cloudFunction", req.cloud_function)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_NETWORK_ENDPOINT_GROUPS, to, move call, move about)? {
@@ -27212,7 +27212,7 @@ pub fn insert_region_network_firewall_policies(req: InsertRegionNetworkFirewallP
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.field_opt("policyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -27350,7 +27350,7 @@ pub fn insert_region_security_policies(req: InsertRegionSecurityPoliciesRequest)
     w.field_opt("kind", req.kind)
     w.field_opt("adaptiveProtectionConfig", req.adaptive_protection_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_SECURITY_POLICIES, to, move call, move about)? {
@@ -27444,7 +27444,7 @@ pub fn insert_region_snapshots(req: InsertRegionSnapshotsRequest) -> Operation
     w.field_opt("autoCreated", req.auto_created)
     w.field_opt("guestOsFeatures", req.guest_os_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_SNAPSHOTS, to, move call, move about)? {
@@ -27579,7 +27579,7 @@ pub fn insert_region_ssl_policies(req: InsertRegionSslPoliciesRequest) -> Operat
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("minTlsVersion", req.min_tls_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_SSL_POLICIES, to, move call, move about)? {
@@ -27716,7 +27716,7 @@ pub fn insert_region_target_https_proxies(req: InsertRegionTargetHttpsProxiesReq
     w.field_opt("certificateMap", req.certificate_map)
     w.field_opt("urlMap", req.url_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_TARGET_HTTPS_PROXIES, to, move call, move about)? {
@@ -27781,7 +27781,7 @@ pub fn insert_region_target_tcp_proxies(req: InsertRegionTargetTcpProxiesRequest
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_TARGET_TCP_PROXIES, to, move call, move about)? {
@@ -27851,7 +27851,7 @@ pub fn insert_region_url_maps(req: InsertRegionUrlMapsRequest) -> Operation
     w.field_opt("defaultService", req.default_service)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_REGION_URL_MAPS, to, move call, move about)? {
@@ -27933,7 +27933,7 @@ pub fn insert_reservations(req: InsertReservationsRequest) -> Operation
     w.field_opt("deleteAtTime", req.delete_at_time)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_RESERVATIONS, to, move call, move about)? {
@@ -28000,7 +28000,7 @@ pub fn insert_resource_policies(req: InsertResourcePoliciesRequest) -> Operation
     w.field_opt("snapshotSchedulePolicy", req.snapshot_schedule_policy)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_RESOURCE_POLICIES, to, move call, move about)? {
@@ -28061,7 +28061,7 @@ pub fn insert_rollout_plans(req: InsertRolloutPlansRequest) -> Operation
     w.field_opt("selfLink", req.self_link)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ROLLOUT_PLANS, to, move call, move about)? {
@@ -28131,7 +28131,7 @@ pub fn insert_routers(req: InsertRoutersRequest) -> Operation
     w.field_opt("bgp", req.bgp)
     w.field_opt("bgpPeers", req.bgp_peers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ROUTERS, to, move call, move about)? {
@@ -28210,7 +28210,7 @@ pub fn insert_routes(req: InsertRoutesRequest) -> Operation
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("nextHopInterRegionCost", req.next_hop_inter_region_cost)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ROUTES, to, move call, move about)? {
@@ -28285,7 +28285,7 @@ pub fn insert_security_policies(req: InsertSecurityPoliciesRequest) -> Operation
     w.field_opt("kind", req.kind)
     w.field_opt("adaptiveProtectionConfig", req.adaptive_protection_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SECURITY_POLICIES, to, move call, move about)? {
@@ -28361,7 +28361,7 @@ pub fn insert_service_attachments(req: InsertServiceAttachmentsRequest) -> Opera
     w.field_opt("consumerRejectLists", req.consumer_reject_lists)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SERVICE_ATTACHMENTS, to, move call, move about)? {
@@ -28457,7 +28457,7 @@ pub fn insert_snapshots(req: InsertSnapshotsRequest) -> Operation
     w.field_opt("autoCreated", req.auto_created)
     w.field_opt("guestOsFeatures", req.guest_os_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SNAPSHOTS, to, move call, move about)? {
@@ -28590,7 +28590,7 @@ pub fn insert_ssl_policies(req: InsertSslPoliciesRequest) -> Operation
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("minTlsVersion", req.min_tls_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SSL_POLICIES, to, move call, move about)? {
@@ -28665,7 +28665,7 @@ pub fn insert_storage_pools(req: InsertStoragePoolsRequest) -> Operation
     w.field_opt("id", req.id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_STORAGE_POOLS, to, move call, move about)? {
@@ -28751,7 +28751,7 @@ pub fn insert_subnetworks(req: InsertSubnetworksRequest) -> Operation
     w.field_opt("state", req.state)
     w.field_opt("ipv6GceEndpoint", req.ipv6_gce_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SUBNETWORKS, to, move call, move about)? {
@@ -28949,7 +28949,7 @@ pub fn insert_target_https_proxies(req: InsertTargetHttpsProxiesRequest) -> Oper
     w.field_opt("certificateMap", req.certificate_map)
     w.field_opt("urlMap", req.url_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TARGET_HTTPS_PROXIES, to, move call, move about)? {
@@ -29014,7 +29014,7 @@ pub fn insert_target_instances(req: InsertTargetInstancesRequest) -> Operation
     w.field_opt("network", req.network)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TARGET_INSTANCES, to, move call, move about)? {
@@ -29081,7 +29081,7 @@ pub fn insert_target_pools(req: InsertTargetPoolsRequest) -> Operation
     w.field_opt("securityPolicy", req.security_policy)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TARGET_POOLS, to, move call, move about)? {
@@ -29145,7 +29145,7 @@ pub fn insert_target_ssl_proxies(req: InsertTargetSslProxiesRequest) -> Operatio
     w.field_opt("kind", req.kind)
     w.field_opt("certificateMap", req.certificate_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TARGET_SSL_PROXIES, to, move call, move about)? {
@@ -29209,7 +29209,7 @@ pub fn insert_target_tcp_proxies(req: InsertTargetTcpProxiesRequest) -> Operatio
     w.field_opt("region", req.r#region)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TARGET_TCP_PROXIES, to, move call, move about)? {
@@ -29277,7 +29277,7 @@ pub fn insert_target_vpn_gateways(req: InsertTargetVpnGatewaysRequest) -> Operat
     w.field_opt("selfLink", req.self_link)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_TARGET_VPN_GATEWAYS, to, move call, move about)? {
@@ -29346,7 +29346,7 @@ pub fn insert_url_maps(req: InsertUrlMapsRequest) -> Operation
     w.field_opt("defaultService", req.default_service)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_URL_MAPS, to, move call, move about)? {
@@ -29414,7 +29414,7 @@ pub fn insert_vpn_gateways(req: InsertVpnGatewaysRequest) -> Operation
     w.field_opt("vpnInterfaces", req.vpn_interfaces)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_VPN_GATEWAYS, to, move call, move about)? {
@@ -29494,7 +29494,7 @@ pub fn insert_vpn_tunnels(req: InsertVpnTunnelsRequest) -> Operation
     w.field_opt("peerExternalGatewayInterface", req.peer_external_gateway_interface)
     w.field_opt("vpnGatewayInterface", req.vpn_gateway_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_VPN_TUNNELS, to, move call, move about)? {
@@ -29564,7 +29564,7 @@ pub fn insert_wire_groups(req: InsertWireGroupsRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_WIRE_GROUPS, to, move call, move about)? {
@@ -29632,7 +29632,7 @@ pub fn insert_zone_vm_extension_policies(req: InsertZoneVmExtensionPoliciesReque
     w.field_opt("id", req.id)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ZONE_VM_EXTENSION_POLICIES, to, move call, move about)? {
@@ -32931,7 +32931,7 @@ pub fn list_instances_instance_groups(req: ListInstancesInstanceGroupsRequest) -
     w.begin_object()
     w.field_opt("instanceState", req.instance_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INSTANCES_INSTANCE_GROUPS, to, move call, move about)? {
@@ -33034,7 +33034,7 @@ pub fn list_instances_region_instance_groups(req: ListInstancesRegionInstanceGro
     w.field_opt("instanceState", req.instance_state)
     w.field_opt("portName", req.port_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INSTANCES_REGION_INSTANCE_GROUPS, to, move call, move about)? {
@@ -34766,7 +34766,7 @@ pub fn list_network_endpoints_network_endpoint_groups(req: ListNetworkEndpointsN
     w.begin_object()
     w.field_opt("healthStatus", req.health_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_NETWORK_ENDPOINTS_NETWORK_ENDPOINT_GROUPS, to, move call, move about)? {
@@ -43143,7 +43143,7 @@ pub fn patch_autoscalers(req: PatchAutoscalersRequest) -> Operation
     w.field_opt("target", req.target)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_AUTOSCALERS, to, move call, move about)? {
@@ -43213,7 +43213,7 @@ pub fn patch_backend_buckets(req: PatchBackendBucketsRequest) -> Operation
     w.field_opt("edgeSecurityPolicy", req.edge_security_policy)
     w.field_opt("loadBalancingScheme", req.load_balancing_scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BACKEND_BUCKETS, to, move call, move about)? {
@@ -43321,7 +43321,7 @@ pub fn patch_backend_services(req: PatchBackendServicesRequest) -> Operation
     w.field_opt("healthChecks", req.health_checks)
     w.field_opt("securityPolicy", req.security_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BACKEND_SERVICES, to, move call, move about)? {
@@ -43456,7 +43456,7 @@ pub fn patch_firewall_policies(req: PatchFirewallPoliciesRequest) -> Operation
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.field_opt("policyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FIREWALL_POLICIES, to, move call, move about)? {
@@ -43530,7 +43530,7 @@ pub fn patch_firewalls(req: PatchFirewallsRequest) -> Operation
     w.field_opt("sourceTags", req.source_tags)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FIREWALLS, to, move call, move about)? {
@@ -43629,7 +43629,7 @@ pub fn patch_forwarding_rules(req: PatchForwardingRulesRequest) -> Operation
     w.field_opt("ipCollection", req.ip_collection)
     w.field_opt("metadataFilters", req.metadata_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FORWARDING_RULES, to, move call, move about)? {
@@ -43727,7 +43727,7 @@ pub fn patch_global_forwarding_rules(req: PatchGlobalForwardingRulesRequest) -> 
     w.field_opt("ipCollection", req.ip_collection)
     w.field_opt("metadataFilters", req.metadata_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_GLOBAL_FORWARDING_RULES, to, move call, move about)? {
@@ -43789,7 +43789,7 @@ pub fn patch_global_frontend_settings(req: PatchGlobalFrontendSettingsRequest) -
     w.field_opt("id", req.id)
     w.field_opt("bundleType", req.bundle_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_GLOBAL_FRONTEND_SETTINGS, to, move call, move about)? {
@@ -43863,7 +43863,7 @@ pub fn patch_global_public_delegated_prefixes(req: PatchGlobalPublicDelegatedPre
     w.field_opt("region", req.r#region)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_GLOBAL_PUBLIC_DELEGATED_PREFIXES, to, move call, move about)? {
@@ -43938,7 +43938,7 @@ pub fn patch_health_checks(req: PatchHealthChecksRequest) -> Operation
     w.field_opt("httpHealthCheck", req.http_health_check)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_HEALTH_CHECKS, to, move call, move about)? {
@@ -44163,7 +44163,7 @@ pub fn patch_images(req: PatchImagesRequest) -> Operation
     w.field_opt("rawDisk", req.raw_disk)
     w.field_opt("sourceSnapshot", req.source_snapshot)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_IMAGES, to, move call, move about)? {
@@ -44257,7 +44257,7 @@ pub fn patch_instance_group_managers(req: PatchInstanceGroupManagersRequest) -> 
     w.field_opt("instanceTemplate", req.instance_template)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -44387,7 +44387,7 @@ pub fn patch_interconnect_attachment_groups(req: PatchInterconnectAttachmentGrou
     w.field_opt("interconnectGroup", req.interconnect_group)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INTERCONNECT_ATTACHMENT_GROUPS, to, move call, move about)? {
@@ -44489,7 +44489,7 @@ pub fn patch_interconnect_attachments(req: PatchInterconnectAttachmentsRequest) 
     w.field_opt("candidateCloudRouterIpAddress", req.candidate_cloud_router_ip_address)
     w.field_opt("privateInterconnectInfo", req.private_interconnect_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INTERCONNECT_ATTACHMENTS, to, move call, move about)? {
@@ -44557,7 +44557,7 @@ pub fn patch_interconnect_groups(req: PatchInterconnectGroupsRequest) -> Operati
     w.field_opt("physicalStructure", req.physical_structure)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INTERCONNECT_GROUPS, to, move call, move about)? {
@@ -44649,7 +44649,7 @@ pub fn patch_interconnects(req: PatchInterconnectsRequest) -> Operation
     w.field_opt("interconnectAttachments", req.interconnect_attachments)
     w.field_opt("wireGroups", req.wire_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INTERCONNECTS, to, move call, move about)? {
@@ -44710,7 +44710,7 @@ pub fn patch_named_set_routers(req: PatchNamedSetRoutersRequest) -> Operation
     w.field_opt("elements", req.elements)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_NAMED_SET_ROUTERS, to, move call, move about)? {
@@ -44780,7 +44780,7 @@ pub fn patch_network_attachments(req: PatchNetworkAttachmentsRequest) -> Operati
     w.field_opt("subnetworks", req.subnetworks)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_NETWORK_ATTACHMENTS, to, move call, move about)? {
@@ -44921,7 +44921,7 @@ pub fn patch_network_firewall_policies(req: PatchNetworkFirewallPoliciesRequest)
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.field_opt("policyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -44996,7 +44996,7 @@ pub fn patch_networks(req: PatchNetworksRequest) -> Operation
     w.field_opt("networkProfile", req.network_profile)
     w.field_opt("additionalTags", req.additional_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_NETWORKS, to, move call, move about)? {
@@ -45067,7 +45067,7 @@ pub fn patch_node_groups(req: PatchNodeGroupsRequest) -> Operation
     w.field_opt("kind", req.kind)
     w.field_opt("shareSettings", req.share_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_NODE_GROUPS, to, move call, move about)? {
@@ -45140,7 +45140,7 @@ pub fn patch_organization_security_policies(req: PatchOrganizationSecurityPolici
     w.field_opt("kind", req.kind)
     w.field_opt("adaptiveProtectionConfig", req.adaptive_protection_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATION_SECURITY_POLICIES, to, move call, move about)? {
@@ -45212,7 +45212,7 @@ pub fn patch_packet_mirroring_rule_network_firewall_policies(req: PatchPacketMir
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_PACKET_MIRRORING_RULE_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -45280,7 +45280,7 @@ pub fn patch_packet_mirrorings(req: PatchPacketMirroringsRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("enable", req.enable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PACKET_MIRRORINGS, to, move call, move about)? {
@@ -45338,7 +45338,7 @@ pub fn patch_per_instance_configs_instance_group_managers(req: PatchPerInstanceC
     w.begin_object()
     w.field_opt("perInstanceConfigs", req.per_instance_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_PER_INSTANCE_CONFIGS_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -45396,7 +45396,7 @@ pub fn patch_per_instance_configs_region_instance_group_managers(req: PatchPerIn
     w.begin_object()
     w.field_opt("perInstanceConfigs", req.per_instance_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_PER_INSTANCE_CONFIGS_REGION_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -45465,7 +45465,7 @@ pub fn patch_public_advertised_prefixes(req: PatchPublicAdvertisedPrefixesReques
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PUBLIC_ADVERTISED_PREFIXES, to, move call, move about)? {
@@ -45539,7 +45539,7 @@ pub fn patch_public_delegated_prefixes(req: PatchPublicDelegatedPrefixesRequest)
     w.field_opt("status", req.status)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PUBLIC_DELEGATED_PREFIXES, to, move call, move about)? {
@@ -45610,7 +45610,7 @@ pub fn patch_region_autoscalers(req: PatchRegionAutoscalersRequest) -> Operation
     w.field_opt("zone", req.zone)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_AUTOSCALERS, to, move call, move about)? {
@@ -45681,7 +45681,7 @@ pub fn patch_region_backend_buckets(req: PatchRegionBackendBucketsRequest) -> Op
     w.field_opt("edgeSecurityPolicy", req.edge_security_policy)
     w.field_opt("loadBalancingScheme", req.load_balancing_scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_BACKEND_BUCKETS, to, move call, move about)? {
@@ -45790,7 +45790,7 @@ pub fn patch_region_backend_services(req: PatchRegionBackendServicesRequest) -> 
     w.field_opt("healthChecks", req.health_checks)
     w.field_opt("securityPolicy", req.security_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_BACKEND_SERVICES, to, move call, move about)? {
@@ -45925,7 +45925,7 @@ pub fn patch_region_health_aggregation_policies(req: PatchRegionHealthAggregatio
     w.field_opt("description", req.description)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_HEALTH_AGGREGATION_POLICIES, to, move call, move about)? {
@@ -46001,7 +46001,7 @@ pub fn patch_region_health_checks(req: PatchRegionHealthChecksRequest) -> Operat
     w.field_opt("httpHealthCheck", req.http_health_check)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_HEALTH_CHECKS, to, move call, move about)? {
@@ -46069,7 +46069,7 @@ pub fn patch_region_health_check_services(req: PatchRegionHealthCheckServicesReq
     w.field_opt("notificationEndpoints", req.notification_endpoints)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_HEALTH_CHECK_SERVICES, to, move call, move about)? {
@@ -46136,7 +46136,7 @@ pub fn patch_region_health_sources(req: PatchRegionHealthSourcesRequest) -> Oper
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_HEALTH_SOURCES, to, move call, move about)? {
@@ -46230,7 +46230,7 @@ pub fn patch_region_instance_group_managers(req: PatchRegionInstanceGroupManager
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.field_opt("instanceTemplate", req.instance_template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -46302,7 +46302,7 @@ pub fn patch_region_network_firewall_policies(req: PatchRegionNetworkFirewallPol
     w.field_opt("selfLinkWithId", req.self_link_with_id)
     w.field_opt("policyType", req.policy_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -46382,7 +46382,7 @@ pub fn patch_region_security_policies(req: PatchRegionSecurityPoliciesRequest) -
     w.field_opt("kind", req.kind)
     w.field_opt("adaptiveProtectionConfig", req.adaptive_protection_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_SECURITY_POLICIES, to, move call, move about)? {
@@ -46441,7 +46441,7 @@ pub fn patch_region_snapshot_settings(req: PatchRegionSnapshotSettingsRequest) -
     w.field_opt("accessLocation", req.access_location)
     w.field_opt("storageLocation", req.storage_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_SNAPSHOT_SETTINGS, to, move call, move about)? {
@@ -46509,7 +46509,7 @@ pub fn patch_region_ssl_policies(req: PatchRegionSslPoliciesRequest) -> Operatio
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("minTlsVersion", req.min_tls_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_SSL_POLICIES, to, move call, move about)? {
@@ -46582,7 +46582,7 @@ pub fn patch_region_target_https_proxies(req: PatchRegionTargetHttpsProxiesReque
     w.field_opt("certificateMap", req.certificate_map)
     w.field_opt("urlMap", req.url_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_TARGET_HTTPS_PROXIES, to, move call, move about)? {
@@ -46654,7 +46654,7 @@ pub fn patch_region_url_maps(req: PatchRegionUrlMapsRequest) -> Operation
     w.field_opt("defaultService", req.default_service)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REGION_URL_MAPS, to, move call, move about)? {
@@ -46725,7 +46725,7 @@ pub fn patch_resource_policies(req: PatchResourcePoliciesRequest) -> Operation
     w.field_opt("snapshotSchedulePolicy", req.snapshot_schedule_policy)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_RESOURCE_POLICIES, to, move call, move about)? {
@@ -46786,7 +46786,7 @@ pub fn patch_route_policy_routers(req: PatchRoutePolicyRoutersRequest) -> Operat
     w.field_opt("description", req.description)
     w.field_opt("fingerprint", req.fingerprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_ROUTE_POLICY_ROUTERS, to, move call, move about)? {
@@ -46857,7 +46857,7 @@ pub fn patch_routers(req: PatchRoutersRequest) -> Operation
     w.field_opt("bgp", req.bgp)
     w.field_opt("bgpPeers", req.bgp_peers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ROUTERS, to, move call, move about)? {
@@ -46927,7 +46927,7 @@ pub fn patch_rule_firewall_policies(req: PatchRuleFirewallPoliciesRequest) -> Op
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_RULE_FIREWALL_POLICIES, to, move call, move about)? {
@@ -46999,7 +46999,7 @@ pub fn patch_rule_network_firewall_policies(req: PatchRuleNetworkFirewallPolicie
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_RULE_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -47065,7 +47065,7 @@ pub fn patch_rule_organization_security_policies(req: PatchRuleOrganizationSecur
     w.field_opt("preview", req.preview)
     w.field_opt("networkMatch", req.network_match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_RULE_ORGANIZATION_SECURITY_POLICIES, to, move call, move about)? {
@@ -47139,7 +47139,7 @@ pub fn patch_rule_region_network_firewall_policies(req: PatchRuleRegionNetworkFi
     w.field_opt("disabled", req.disabled)
     w.field_opt("match", req.r#match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_RULE_REGION_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -47211,7 +47211,7 @@ pub fn patch_rule_region_security_policies(req: PatchRuleRegionSecurityPoliciesR
     w.field_opt("preview", req.preview)
     w.field_opt("networkMatch", req.network_match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_RULE_REGION_SECURITY_POLICIES, to, move call, move about)? {
@@ -47281,7 +47281,7 @@ pub fn patch_rule_security_policies(req: PatchRuleSecurityPoliciesRequest) -> Op
     w.field_opt("preview", req.preview)
     w.field_opt("networkMatch", req.network_match)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_RULE_SECURITY_POLICIES, to, move call, move about)? {
@@ -47360,7 +47360,7 @@ pub fn patch_security_policies(req: PatchSecurityPoliciesRequest) -> Operation
     w.field_opt("kind", req.kind)
     w.field_opt("adaptiveProtectionConfig", req.adaptive_protection_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SECURITY_POLICIES, to, move call, move about)? {
@@ -47437,7 +47437,7 @@ pub fn patch_service_attachments(req: PatchServiceAttachmentsRequest) -> Operati
     w.field_opt("consumerRejectLists", req.consumer_reject_lists)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SERVICE_ATTACHMENTS, to, move call, move about)? {
@@ -47494,7 +47494,7 @@ pub fn patch_snapshot_settings(req: PatchSnapshotSettingsRequest) -> Operation
     w.field_opt("accessLocation", req.access_location)
     w.field_opt("storageLocation", req.storage_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SNAPSHOT_SETTINGS, to, move call, move about)? {
@@ -47561,7 +47561,7 @@ pub fn patch_ssl_policies(req: PatchSslPoliciesRequest) -> Operation
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.field_opt("minTlsVersion", req.min_tls_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SSL_POLICIES, to, move call, move about)? {
@@ -47653,7 +47653,7 @@ pub fn patch_subnetworks(req: PatchSubnetworksRequest) -> Operation
     w.field_opt("state", req.state)
     w.field_opt("ipv6GceEndpoint", req.ipv6_gce_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SUBNETWORKS, to, move call, move about)? {
@@ -47854,7 +47854,7 @@ pub fn patch_target_https_proxies(req: PatchTargetHttpsProxiesRequest) -> Operat
     w.field_opt("certificateMap", req.certificate_map)
     w.field_opt("urlMap", req.url_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_TARGET_HTTPS_PROXIES, to, move call, move about)? {
@@ -47925,7 +47925,7 @@ pub fn patch_url_maps(req: PatchUrlMapsRequest) -> Operation
     w.field_opt("defaultService", req.default_service)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_URL_MAPS, to, move call, move about)? {
@@ -47999,7 +47999,7 @@ pub fn patch_wire_groups(req: PatchWireGroupsRequest) -> Operation
     w.field_opt("description", req.description)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_WIRE_GROUPS, to, move call, move about)? {
@@ -48219,7 +48219,7 @@ pub fn perform_maintenance_reservation_blocks(req: PerformMaintenanceReservation
     w.begin_object()
     w.field_opt("maintenanceScope", req.maintenance_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PERFORM_MAINTENANCE_RESERVATION_BLOCKS, to, move call, move about)? {
@@ -48276,7 +48276,7 @@ pub fn perform_maintenance_reservations(req: PerformMaintenanceReservationsReque
     w.begin_object()
     w.field_opt("maintenanceScope", req.maintenance_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PERFORM_MAINTENANCE_RESERVATIONS, to, move call, move about)? {
@@ -48398,7 +48398,7 @@ pub fn preview_routers(req: PreviewRoutersRequest) -> RoutersPreviewResponse
     w.field_opt("bgp", req.bgp)
     w.field_opt("bgpPeers", req.bgp_peers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_ROUTERS, to, move call, move about)? {
@@ -49562,7 +49562,7 @@ pub fn report_faulty_reservation_sub_blocks(req: ReportFaultyReservationSubBlock
     w.field_opt("failureComponent", req.failure_component)
     w.field_opt("faultReasons", req.fault_reasons)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_FAULTY_RESERVATION_SUB_BLOCKS, to, move call, move about)? {
@@ -49620,7 +49620,7 @@ pub fn report_host_as_faulty_instances(req: ReportHostAsFaultyInstancesRequest) 
     w.field_opt("disruptionSchedule", req.disruption_schedule)
     w.field_opt("faultReasons", req.fault_reasons)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPORT_HOST_AS_FAULTY_INSTANCES, to, move call, move about)? {
@@ -50638,7 +50638,7 @@ pub fn set_cloud_armor_tier_projects(req: SetCloudArmorTierProjectsRequest) -> O
     w.begin_object()
     w.field_opt("cloudArmorTier", req.cloud_armor_tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_CLOUD_ARMOR_TIER_PROJECTS, to, move call, move about)? {
@@ -50748,7 +50748,7 @@ pub fn set_default_network_tier_projects(req: SetDefaultNetworkTierProjectsReque
     w.begin_object()
     w.field_opt("networkTier", req.network_tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_DEFAULT_NETWORK_TIER_PROJECTS, to, move call, move about)? {
@@ -51019,7 +51019,7 @@ pub fn set_iam_policy_backend_buckets(req: SetIamPolicyBackendBucketsRequest) ->
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_BACKEND_BUCKETS, to, move call, move about)? {
@@ -51073,7 +51073,7 @@ pub fn set_iam_policy_backend_services(req: SetIamPolicyBackendServicesRequest) 
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_BACKEND_SERVICES, to, move call, move about)? {
@@ -51129,7 +51129,7 @@ pub fn set_iam_policy_disks(req: SetIamPolicyDisksRequest) -> Policy
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_DISKS, to, move call, move about)? {
@@ -51181,7 +51181,7 @@ pub fn set_iam_policy_firewall_policies(req: SetIamPolicyFirewallPoliciesRequest
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_FIREWALL_POLICIES, to, move call, move about)? {
@@ -51235,7 +51235,7 @@ pub fn set_iam_policy_images(req: SetIamPolicyImagesRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_IMAGES, to, move call, move about)? {
@@ -51291,7 +51291,7 @@ pub fn set_iam_policy_instances(req: SetIamPolicyInstancesRequest) -> Policy
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_INSTANCES, to, move call, move about)? {
@@ -51345,7 +51345,7 @@ pub fn set_iam_policy_instance_templates(req: SetIamPolicyInstanceTemplatesReque
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_INSTANCE_TEMPLATES, to, move call, move about)? {
@@ -51401,7 +51401,7 @@ pub fn set_iam_policy_instant_snapshot_groups(req: SetIamPolicyInstantSnapshotGr
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_INSTANT_SNAPSHOT_GROUPS, to, move call, move about)? {
@@ -51457,7 +51457,7 @@ pub fn set_iam_policy_instant_snapshots(req: SetIamPolicyInstantSnapshotsRequest
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_INSTANT_SNAPSHOTS, to, move call, move about)? {
@@ -51511,7 +51511,7 @@ pub fn set_iam_policy_interconnect_attachment_groups(req: SetIamPolicyInterconne
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_INTERCONNECT_ATTACHMENT_GROUPS, to, move call, move about)? {
@@ -51565,7 +51565,7 @@ pub fn set_iam_policy_interconnect_groups(req: SetIamPolicyInterconnectGroupsReq
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_INTERCONNECT_GROUPS, to, move call, move about)? {
@@ -51621,7 +51621,7 @@ pub fn set_iam_policy_license_codes(req: SetIamPolicyLicenseCodesRequest) -> Pol
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_LICENSE_CODES, to, move call, move about)? {
@@ -51677,7 +51677,7 @@ pub fn set_iam_policy_licenses(req: SetIamPolicyLicensesRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_LICENSES, to, move call, move about)? {
@@ -51731,7 +51731,7 @@ pub fn set_iam_policy_machine_images(req: SetIamPolicyMachineImagesRequest) -> P
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_MACHINE_IMAGES, to, move call, move about)? {
@@ -51787,7 +51787,7 @@ pub fn set_iam_policy_network_attachments(req: SetIamPolicyNetworkAttachmentsReq
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_NETWORK_ATTACHMENTS, to, move call, move about)? {
@@ -51841,7 +51841,7 @@ pub fn set_iam_policy_network_firewall_policies(req: SetIamPolicyNetworkFirewall
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -51897,7 +51897,7 @@ pub fn set_iam_policy_node_groups(req: SetIamPolicyNodeGroupsRequest) -> Policy
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_NODE_GROUPS, to, move call, move about)? {
@@ -51953,7 +51953,7 @@ pub fn set_iam_policy_node_templates(req: SetIamPolicyNodeTemplatesRequest) -> P
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_NODE_TEMPLATES, to, move call, move about)? {
@@ -52009,7 +52009,7 @@ pub fn set_iam_policy_region_backend_buckets(req: SetIamPolicyRegionBackendBucke
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_BACKEND_BUCKETS, to, move call, move about)? {
@@ -52065,7 +52065,7 @@ pub fn set_iam_policy_region_backend_services(req: SetIamPolicyRegionBackendServ
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_BACKEND_SERVICES, to, move call, move about)? {
@@ -52121,7 +52121,7 @@ pub fn set_iam_policy_region_disks(req: SetIamPolicyRegionDisksRequest) -> Polic
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_DISKS, to, move call, move about)? {
@@ -52177,7 +52177,7 @@ pub fn set_iam_policy_region_instant_snapshot_groups(req: SetIamPolicyRegionInst
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_INSTANT_SNAPSHOT_GROUPS, to, move call, move about)? {
@@ -52233,7 +52233,7 @@ pub fn set_iam_policy_region_instant_snapshots(req: SetIamPolicyRegionInstantSna
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_INSTANT_SNAPSHOTS, to, move call, move about)? {
@@ -52289,7 +52289,7 @@ pub fn set_iam_policy_region_network_firewall_policies(req: SetIamPolicyRegionNe
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_NETWORK_FIREWALL_POLICIES, to, move call, move about)? {
@@ -52345,7 +52345,7 @@ pub fn set_iam_policy_region_snapshots(req: SetIamPolicyRegionSnapshotsRequest) 
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_SNAPSHOTS, to, move call, move about)? {
@@ -52401,7 +52401,7 @@ pub fn set_iam_policy_region_ssl_policies(req: SetIamPolicyRegionSslPoliciesRequ
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_REGION_SSL_POLICIES, to, move call, move about)? {
@@ -52459,7 +52459,7 @@ pub fn set_iam_policy_reservation_blocks(req: SetIamPolicyReservationBlocksReque
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_RESERVATION_BLOCKS, to, move call, move about)? {
@@ -52515,7 +52515,7 @@ pub fn set_iam_policy_reservations(req: SetIamPolicyReservationsRequest) -> Poli
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_RESERVATIONS, to, move call, move about)? {
@@ -52573,7 +52573,7 @@ pub fn set_iam_policy_reservation_sub_blocks(req: SetIamPolicyReservationSubBloc
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_RESERVATION_SUB_BLOCKS, to, move call, move about)? {
@@ -52629,7 +52629,7 @@ pub fn set_iam_policy_resource_policies(req: SetIamPolicyResourcePoliciesRequest
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_RESOURCE_POLICIES, to, move call, move about)? {
@@ -52685,7 +52685,7 @@ pub fn set_iam_policy_service_attachments(req: SetIamPolicyServiceAttachmentsReq
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_SERVICE_ATTACHMENTS, to, move call, move about)? {
@@ -52739,7 +52739,7 @@ pub fn set_iam_policy_snapshots(req: SetIamPolicySnapshotsRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_SNAPSHOTS, to, move call, move about)? {
@@ -52793,7 +52793,7 @@ pub fn set_iam_policy_ssl_policies(req: SetIamPolicySslPoliciesRequest) -> Polic
     w.field_opt("policy", req.policy)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_SSL_POLICIES, to, move call, move about)? {
@@ -52849,7 +52849,7 @@ pub fn set_iam_policy_storage_pools(req: SetIamPolicyStoragePoolsRequest) -> Pol
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_STORAGE_POOLS, to, move call, move about)? {
@@ -52905,7 +52905,7 @@ pub fn set_iam_policy_subnetworks(req: SetIamPolicySubnetworksRequest) -> Policy
     w.field_opt("etag", req.etag)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_SUBNETWORKS, to, move call, move about)? {
@@ -54851,7 +54851,7 @@ pub fn set_proxy_header_target_ssl_proxies(req: SetProxyHeaderTargetSslProxiesRe
     w.begin_object()
     w.field_opt("proxyHeader", req.proxy_header)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PROXY_HEADER_TARGET_SSL_PROXIES, to, move call, move about)? {
@@ -54906,7 +54906,7 @@ pub fn set_proxy_header_target_tcp_proxies(req: SetProxyHeaderTargetTcpProxiesRe
     w.begin_object()
     w.field_opt("proxyHeader", req.proxy_header)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PROXY_HEADER_TARGET_TCP_PROXIES, to, move call, move about)? {
@@ -54961,7 +54961,7 @@ pub fn set_quic_override_target_https_proxies(req: SetQuicOverrideTargetHttpsPro
     w.begin_object()
     w.field_opt("quicOverride", req.quic_override)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_QUIC_OVERRIDE_TARGET_HTTPS_PROXIES, to, move call, move about)? {
@@ -55039,7 +55039,7 @@ pub fn set_scheduling_instances(req: SetSchedulingInstancesRequest) -> Operation
     w.field_opt("provisioningModel", req.provisioning_model)
     w.field_opt("protectionTier", req.protection_tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_SCHEDULING_INSTANCES, to, move call, move about)? {
@@ -60763,7 +60763,7 @@ pub fn update_access_config_instances(req: UpdateAccessConfigInstancesRequest) -
     w.field_opt("type", req.r#type)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_CONFIG_INSTANCES, to, move call, move about)? {
@@ -60833,7 +60833,7 @@ pub fn update_autoscalers(req: UpdateAutoscalersRequest) -> Operation
     w.field_opt("target", req.target)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AUTOSCALERS, to, move call, move about)? {
@@ -60902,7 +60902,7 @@ pub fn update_backend_buckets(req: UpdateBackendBucketsRequest) -> Operation
     w.field_opt("edgeSecurityPolicy", req.edge_security_policy)
     w.field_opt("loadBalancingScheme", req.load_balancing_scheme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BACKEND_BUCKETS, to, move call, move about)? {
@@ -61009,7 +61009,7 @@ pub fn update_backend_services(req: UpdateBackendServicesRequest) -> Operation
     w.field_opt("healthChecks", req.health_checks)
     w.field_opt("securityPolicy", req.security_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BACKEND_SERVICES, to, move call, move about)? {
@@ -61124,7 +61124,7 @@ pub fn update_disks(req: UpdateDisksRequest) -> Operation
     w.field_opt("type", req.r#type)
     w.field_opt("asyncSecondaryDisks", req.async_secondary_disks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DISKS, to, move call, move about)? {
@@ -61258,7 +61258,7 @@ pub fn update_firewalls(req: UpdateFirewallsRequest) -> Operation
     w.field_opt("sourceTags", req.source_tags)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FIREWALLS, to, move call, move about)? {
@@ -61346,7 +61346,7 @@ pub fn update_future_reservations(req: UpdateFutureReservationsRequest) -> Opera
     w.field_opt("selfLink", req.self_link)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FUTURE_RESERVATIONS, to, move call, move about)? {
@@ -61412,7 +61412,7 @@ pub fn update_global_vm_extension_policies(req: UpdateGlobalVmExtensionPoliciesR
     w.field_opt("updateTimestamp", req.update_timestamp)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GLOBAL_VM_EXTENSION_POLICIES, to, move call, move about)? {
@@ -61486,7 +61486,7 @@ pub fn update_health_checks(req: UpdateHealthChecksRequest) -> Operation
     w.field_opt("httpHealthCheck", req.http_health_check)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HEALTH_CHECKS, to, move call, move about)? {
@@ -61733,7 +61733,7 @@ pub fn update_instances(req: UpdateInstancesRequest) -> Operation
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("reservationAffinity", req.reservation_affinity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSTANCES, to, move call, move about)? {
@@ -62101,7 +62101,7 @@ pub fn update_named_set_routers(req: UpdateNamedSetRoutersRequest) -> Operation
     w.field_opt("elements", req.elements)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NAMED_SET_ROUTERS, to, move call, move about)? {
@@ -62183,7 +62183,7 @@ pub fn update_network_interface_instances(req: UpdateNetworkInterfaceInstancesRe
     w.field_opt("network", req.network)
     w.field_opt("ipv6AccessConfigs", req.ipv6_access_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_INTERFACE_INSTANCES, to, move call, move about)? {
@@ -62239,7 +62239,7 @@ pub fn update_peering_networks(req: UpdatePeeringNetworksRequest) -> Operation
     w.begin_object()
     w.field_opt("networkPeering", req.network_peering)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PEERING_NETWORKS, to, move call, move about)? {
@@ -62297,7 +62297,7 @@ pub fn update_per_instance_configs_instance_group_managers(req: UpdatePerInstanc
     w.begin_object()
     w.field_opt("perInstanceConfigs", req.per_instance_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PER_INSTANCE_CONFIGS_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -62355,7 +62355,7 @@ pub fn update_per_instance_configs_region_instance_group_managers(req: UpdatePer
     w.begin_object()
     w.field_opt("perInstanceConfigs", req.per_instance_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PER_INSTANCE_CONFIGS_REGION_INSTANCE_GROUP_MANAGERS, to, move call, move about)? {
@@ -62417,7 +62417,7 @@ pub fn update_preview_features(req: UpdatePreviewFeaturesRequest) -> Operation
     w.field_opt("kind", req.kind)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PREVIEW_FEATURES, to, move call, move about)? {
@@ -62487,7 +62487,7 @@ pub fn update_region_autoscalers(req: UpdateRegionAutoscalersRequest) -> Operati
     w.field_opt("zone", req.zone)
     w.field_opt("selfLink", req.self_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REGION_AUTOSCALERS, to, move call, move about)? {
@@ -62595,7 +62595,7 @@ pub fn update_region_backend_services(req: UpdateRegionBackendServicesRequest) -
     w.field_opt("healthChecks", req.health_checks)
     w.field_opt("securityPolicy", req.security_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REGION_BACKEND_SERVICES, to, move call, move about)? {
@@ -62681,7 +62681,7 @@ pub fn update_region_commitments(req: UpdateRegionCommitmentsRequest) -> Operati
     w.field_opt("resources", req.resources)
     w.field_opt("customEndTimestamp", req.custom_end_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGION_COMMITMENTS, to, move call, move about)? {
@@ -62796,7 +62796,7 @@ pub fn update_region_disks(req: UpdateRegionDisksRequest) -> Operation
     w.field_opt("type", req.r#type)
     w.field_opt("asyncSecondaryDisks", req.async_secondary_disks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGION_DISKS, to, move call, move about)? {
@@ -62871,7 +62871,7 @@ pub fn update_region_health_checks(req: UpdateRegionHealthChecksRequest) -> Oper
     w.field_opt("httpHealthCheck", req.http_health_check)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REGION_HEALTH_CHECKS, to, move call, move about)? {
@@ -62942,7 +62942,7 @@ pub fn update_region_url_maps(req: UpdateRegionUrlMapsRequest) -> Operation
     w.field_opt("defaultService", req.default_service)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REGION_URL_MAPS, to, move call, move about)? {
@@ -63031,7 +63031,7 @@ pub fn update_reservations(req: UpdateReservationsRequest) -> Operation
     w.field_opt("deleteAtTime", req.delete_at_time)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESERVATIONS, to, move call, move about)? {
@@ -63098,7 +63098,7 @@ pub fn update_reservation_slots(req: UpdateReservationSlotsRequest) -> Operation
     w.field_opt("state", req.state)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RESERVATION_SLOTS, to, move call, move about)? {
@@ -63159,7 +63159,7 @@ pub fn update_route_policy_routers(req: UpdateRoutePolicyRoutersRequest) -> Oper
     w.field_opt("description", req.description)
     w.field_opt("fingerprint", req.fingerprint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ROUTE_POLICY_ROUTERS, to, move call, move about)? {
@@ -63231,7 +63231,7 @@ pub fn update_routers(req: UpdateRoutersRequest) -> Operation
     w.field_opt("bgp", req.bgp)
     w.field_opt("bgpPeers", req.bgp_peers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ROUTERS, to, move call, move about)? {
@@ -63373,7 +63373,7 @@ pub fn update_storage_pools(req: UpdateStoragePoolsRequest) -> Operation
     w.field_opt("id", req.id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STORAGE_POOLS, to, move call, move about)? {
@@ -63443,7 +63443,7 @@ pub fn update_url_maps(req: UpdateUrlMapsRequest) -> Operation
     w.field_opt("defaultService", req.default_service)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_URL_MAPS, to, move call, move about)? {
@@ -63512,7 +63512,7 @@ pub fn update_zone_vm_extension_policies(req: UpdateZoneVmExtensionPoliciesReque
     w.field_opt("id", req.id)
     w.field_opt("creationTimestamp", req.creation_timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ZONE_VM_EXTENSION_POLICIES, to, move call, move about)? {
@@ -63567,7 +63567,7 @@ pub fn validate_region_url_maps(req: ValidateRegionUrlMapsRequest) -> UrlMapsVal
     w.begin_object()
     w.field_opt("resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_REGION_URL_MAPS, to, move call, move about)? {
@@ -63621,7 +63621,7 @@ pub fn validate_url_maps(req: ValidateUrlMapsRequest) -> UrlMapsValidateResponse
     w.field_opt("loadBalancingSchemes", req.load_balancing_schemes)
     w.field_opt("resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_URL_MAPS, to, move call, move about)? {

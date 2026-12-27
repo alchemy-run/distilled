@@ -48,7 +48,7 @@ pub fn batchinsert_conversions(req: BatchinsertConversionsRequest) -> Conversion
     w.field_opt("conversions", req.conversions)
     w.field_opt("encryptionInfo", req.encryption_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCHINSERT_CONVERSIONS, to, move call, move about)? {
@@ -102,7 +102,7 @@ pub fn batchupdate_conversions(req: BatchupdateConversionsRequest) -> Conversion
     w.field_opt("encryptionInfo", req.encryption_info)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCHUPDATE_CONVERSIONS, to, move call, move about)? {
@@ -3040,7 +3040,7 @@ pub fn insert_account_user_profiles(req: InsertAccountUserProfilesRequest) -> Ac
     w.field_opt("userAccessType", req.user_access_type)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ACCOUNT_USER_PROFILES, to, move call, move about)? {
@@ -3244,7 +3244,7 @@ pub fn insert_advertiser_landing_pages(req: InsertAdvertiserLandingPagesRequest)
     w.field_opt("deepLinks", req.deep_links)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ADVERTISER_LANDING_PAGES, to, move call, move about)? {
@@ -4034,7 +4034,7 @@ pub fn insert_dynamic_feeds(req: InsertDynamicFeedsRequest) -> DynamicFeed
     w.field_opt("dynamicFeed", req.dynamic_feed)
     w.field_opt("dynamicProfileId", req.dynamic_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_DYNAMIC_FEEDS, to, move call, move about)? {
@@ -4150,7 +4150,7 @@ pub fn insert_dynamic_targeting_keys(req: InsertDynamicTargetingKeysRequest) -> 
     w.field_opt("objectId", req.object_id)
     w.field_opt("objectType", req.object_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_DYNAMIC_TARGETING_KEYS, to, move call, move about)? {
@@ -4972,7 +4972,7 @@ pub fn insert_studio_creatives(req: InsertStudioCreativesRequest) -> StudioCreat
     w.field_opt("studioCampaignId", req.studio_campaign_id)
     w.field_opt("lastModifiedInfo", req.last_modified_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_STUDIO_CREATIVES, to, move call, move about)? {
@@ -5152,7 +5152,7 @@ pub fn insert_user_roles(req: InsertUserRolesRequest) -> UserRole
     w.field_opt("id", req.id)
     w.field_opt("subaccountId", req.subaccount_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_USER_ROLES, to, move call, move about)? {
@@ -9173,7 +9173,7 @@ pub fn patch_accounts(req: PatchAccountsRequest) -> Account
     w.field_opt("availablePermissionIds", req.available_permission_ids)
     w.field_opt("currencyId", req.currency_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS, to, move call, move about)? {
@@ -9240,7 +9240,7 @@ pub fn patch_account_user_profiles(req: PatchAccountUserProfilesRequest) -> Acco
     w.field_opt("userAccessType", req.user_access_type)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNT_USER_PROFILES, to, move call, move about)? {
@@ -9444,7 +9444,7 @@ pub fn patch_advertiser_landing_pages(req: PatchAdvertiserLandingPagesRequest) -
     w.field_opt("deepLinks", req.deep_links)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ADVERTISER_LANDING_PAGES, to, move call, move about)? {
@@ -10813,7 +10813,7 @@ pub fn patch_user_roles(req: PatchUserRolesRequest) -> UserRole
     w.field_opt("kind", req.kind)
     w.field_opt("subaccountId", req.subaccount_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USER_ROLES, to, move call, move about)? {
@@ -11297,7 +11297,7 @@ pub fn update_accounts(req: UpdateAccountsRequest) -> Account
     w.field_opt("availablePermissionIds", req.available_permission_ids)
     w.field_opt("currencyId", req.currency_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS, to, move call, move about)? {
@@ -11364,7 +11364,7 @@ pub fn update_account_user_profiles(req: UpdateAccountUserProfilesRequest) -> Ac
     w.field_opt("userAccessType", req.user_access_type)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT_USER_PROFILES, to, move call, move about)? {
@@ -11568,7 +11568,7 @@ pub fn update_advertiser_landing_pages(req: UpdateAdvertiserLandingPagesRequest)
     w.field_opt("deepLinks", req.deep_links)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ADVERTISER_LANDING_PAGES, to, move call, move about)? {
@@ -11700,7 +11700,7 @@ pub fn update_billing_profiles(req: UpdateBillingProfilesRequest) -> BillingProf
     w.field_opt("invoiceLevel", req.invoice_level)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BILLING_PROFILES, to, move call, move about)? {
@@ -12183,7 +12183,7 @@ pub fn update_dynamic_feeds(req: UpdateDynamicFeedsRequest) -> DynamicFeed
     w.field_opt("hasPublished", req.has_published)
     w.field_opt("dynamicFeedName", req.dynamic_feed_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DYNAMIC_FEEDS, to, move call, move about)? {
@@ -13189,7 +13189,7 @@ pub fn update_user_roles(req: UpdateUserRolesRequest) -> UserRole
     w.field_opt("id", req.id)
     w.field_opt("subaccountId", req.subaccount_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER_ROLES, to, move call, move about)? {

@@ -200,7 +200,7 @@ pub fn lookup_projects(req: LookupProjectsRequest) -> LookupResponse
     w.field_opt("propertyMask", req.property_mask)
     w.field_opt("keys", req.keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_PROJECTS, to, move call, move about)? {

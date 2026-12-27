@@ -43,7 +43,7 @@ pub fn associate_resource_types(req: AssociateResourceTypesRequest) -> Associate
     w.field_str("ConfigurationRecorderArn", req.configuration_recorder_arn)
     w.field("ResourceTypes", req.resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_RESOURCE_TYPES, to, move call, move about)? {
@@ -87,7 +87,7 @@ pub fn batch_get_aggregate_resource_config(req: BatchGetAggregateResourceConfigR
     w.field_str("ConfigurationAggregatorName", req.configuration_aggregator_name)
     w.field("ResourceIdentifiers", req.resource_identifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_AGGREGATE_RESOURCE_CONFIG, to, move call, move about)? {
@@ -129,7 +129,7 @@ pub fn batch_get_resource_config(req: BatchGetResourceConfigRequest) -> BatchGet
     w.begin_object()
     w.field("resourceKeys", req.resource_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_RESOURCE_CONFIG, to, move call, move about)? {
@@ -944,7 +944,7 @@ pub fn describe_aggregate_compliance_by_config_rules(req: DescribeAggregateCompl
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_AGGREGATE_COMPLIANCE_BY_CONFIG_RULES, to, move call, move about)? {
@@ -1009,7 +1009,7 @@ pub fn describe_aggregate_compliance_by_conformance_packs(req: DescribeAggregate
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_AGGREGATE_COMPLIANCE_BY_CONFORMANCE_PACKS, to, move call, move about)? {
@@ -1173,7 +1173,7 @@ pub fn describe_compliance_by_config_rule(req: DescribeComplianceByConfigRuleReq
     w.field_opt("ComplianceTypes", req.compliance_types)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_COMPLIANCE_BY_CONFIG_RULE, to, move call, move about)? {
@@ -1264,7 +1264,7 @@ pub fn describe_compliance_by_resource(req: DescribeComplianceByResourceRequest)
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_COMPLIANCE_BY_RESOURCE, to, move call, move about)? {
@@ -1415,7 +1415,7 @@ pub fn describe_config_rules(req: DescribeConfigRulesRequest) -> DescribeConfigR
     w.field_opt("Filters", req.filters)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONFIG_RULES, to, move call, move about)? {
@@ -1573,7 +1573,7 @@ pub fn describe_configuration_aggregator_sources_status(req: DescribeConfigurati
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONFIGURATION_AGGREGATOR_SOURCES_STATUS, to, move call, move about)? {
@@ -1740,7 +1740,7 @@ pub fn describe_conformance_pack_compliance(req: DescribeConformancePackComplian
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONFORMANCE_PACK_COMPLIANCE, to, move call, move about)? {
@@ -1819,7 +1819,7 @@ pub fn describe_conformance_packs(req: DescribeConformancePacksRequest) -> Descr
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONFORMANCE_PACKS, to, move call, move about)? {
@@ -1897,7 +1897,7 @@ pub fn describe_conformance_pack_status(req: DescribeConformancePackStatusReques
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONFORMANCE_PACK_STATUS, to, move call, move about)? {
@@ -2562,7 +2562,7 @@ pub fn describe_remediation_execution_status(req: DescribeRemediationExecutionSt
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_REMEDIATION_EXECUTION_STATUS, to, move call, move about)? {
@@ -2719,7 +2719,7 @@ pub fn disassociate_resource_types(req: DisassociateResourceTypesRequest) -> Dis
     w.field_str("ConfigurationRecorderArn", req.configuration_recorder_arn)
     w.field("ResourceTypes", req.resource_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_RESOURCE_TYPES, to, move call, move about)? {
@@ -2769,7 +2769,7 @@ pub fn get_aggregate_compliance_details_by_config_rule(req: GetAggregateComplian
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_AGGREGATE_COMPLIANCE_DETAILS_BY_CONFIG_RULE, to, move call, move about)? {
@@ -2850,7 +2850,7 @@ pub fn get_aggregate_config_rule_compliance_summary(req: GetAggregateConfigRuleC
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_AGGREGATE_CONFIG_RULE_COMPLIANCE_SUMMARY, to, move call, move about)? {
@@ -2915,7 +2915,7 @@ pub fn get_aggregate_conformance_pack_compliance_summary(req: GetAggregateConfor
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_AGGREGATE_CONFORMANCE_PACK_COMPLIANCE_SUMMARY, to, move call, move about)? {
@@ -2981,7 +2981,7 @@ pub fn get_aggregate_discovered_resource_counts(req: GetAggregateDiscoveredResou
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_AGGREGATE_DISCOVERED_RESOURCE_COUNTS, to, move call, move about)? {
@@ -3041,7 +3041,7 @@ pub fn get_aggregate_resource_config(req: GetAggregateResourceConfigRequest) -> 
     w.field_str("ConfigurationAggregatorName", req.configuration_aggregator_name)
     w.field("ResourceIdentifier", req.resource_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_AGGREGATE_RESOURCE_CONFIG, to, move call, move about)? {
@@ -3086,7 +3086,7 @@ pub fn get_compliance_details_by_config_rule(req: GetComplianceDetailsByConfigRu
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_COMPLIANCE_DETAILS_BY_CONFIG_RULE, to, move call, move about)? {
@@ -3163,7 +3163,7 @@ pub fn get_compliance_details_by_resource(req: GetComplianceDetailsByResourceReq
     w.field_opt("NextToken", req.next_token)
     w.field_opt("ResourceEvaluationId", req.resource_evaluation_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_COMPLIANCE_DETAILS_BY_RESOURCE, to, move call, move about)? {
@@ -3302,7 +3302,7 @@ pub fn get_conformance_pack_compliance_details(req: GetConformancePackCompliance
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_CONFORMANCE_PACK_COMPLIANCE_DETAILS, to, move call, move about)? {
@@ -3586,7 +3586,7 @@ pub fn get_organization_config_rule_detailed_status(req: GetOrganizationConfigRu
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ORGANIZATION_CONFIG_RULE_DETAILED_STATUS, to, move call, move about)? {
@@ -3665,7 +3665,7 @@ pub fn get_organization_conformance_pack_detailed_status(req: GetOrganizationCon
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ORGANIZATION_CONFORMANCE_PACK_DETAILED_STATUS, to, move call, move about)? {
@@ -3970,7 +3970,7 @@ pub fn list_aggregate_discovered_resources(req: ListAggregateDiscoveredResources
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGGREGATE_DISCOVERED_RESOURCES, to, move call, move about)? {
@@ -4044,7 +4044,7 @@ pub fn list_configuration_recorders(req: ListConfigurationRecordersRequest) -> L
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONFIGURATION_RECORDERS, to, move call, move about)? {
@@ -4125,7 +4125,7 @@ pub fn list_conformance_pack_compliance_scores(req: ListConformancePackComplianc
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONFORMANCE_PACK_COMPLIANCE_SCORES, to, move call, move about)? {
@@ -4180,7 +4180,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONNECTORS, to, move call, move about)? {
@@ -4273,7 +4273,7 @@ pub fn list_discovered_resources(req: ListDiscoveredResourcesRequest) -> ListDis
     w.field_opt("includeDeletedResources", req.include_deleted_resources)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DISCOVERED_RESOURCES, to, move call, move about)? {
@@ -4645,7 +4645,7 @@ pub fn put_config_rule(req: PutConfigRuleRequest) -> ()
     w.field("ConfigRule", req.config_rule)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_CONFIG_RULE, to, move call, move about)? {
@@ -4716,7 +4716,7 @@ pub fn put_configuration_aggregator(req: PutConfigurationAggregatorRequest) -> P
     w.field_opt("Tags", req.tags)
     w.field_opt("AggregatorFilters", req.aggregator_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_CONFIGURATION_AGGREGATOR, to, move call, move about)? {
@@ -4786,7 +4786,7 @@ pub fn put_configuration_recorder(req: PutConfigurationRecorderRequest) -> ()
     w.field("ConfigurationRecorder", req.configuration_recorder)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_CONFIGURATION_RECORDER, to, move call, move about)? {
@@ -4975,7 +4975,7 @@ pub fn put_delivery_channel(req: PutDeliveryChannelRequest) -> ()
     w.begin_object()
     w.field("DeliveryChannel", req.delivery_channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_DELIVERY_CHANNEL, to, move call, move about)? {
@@ -5150,7 +5150,7 @@ pub fn put_organization_config_rule(req: PutOrganizationConfigRuleRequest) -> Pu
     w.field_opt("OrganizationCustomPolicyRuleMetadata", req.organization_custom_policy_rule_metadata)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ORGANIZATION_CONFIG_RULE, to, move call, move about)? {
@@ -5949,7 +5949,7 @@ pub fn start_remediation_execution(req: StartRemediationExecutionRequest) -> Sta
     w.field_str("ConfigRuleName", req.config_rule_name)
     w.field("ResourceKeys", req.resource_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_REMEDIATION_EXECUTION, to, move call, move about)? {
@@ -6005,7 +6005,7 @@ pub fn start_resource_evaluation(req: StartResourceEvaluationRequest) -> StartRe
     w.field_opt("EvaluationTimeout", req.evaluation_timeout)
     w.field_opt("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_RESOURCE_EVALUATION, to, move call, move about)? {

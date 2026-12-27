@@ -506,7 +506,7 @@ pub fn describe_slow_log(req: DescribeSlowLogRequest) -> DescribeSlowLogResponse
     w.field_opt("UserName", req.user_name)
     w.field_opt("QueryString", req.query_string)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

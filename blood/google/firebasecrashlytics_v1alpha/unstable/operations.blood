@@ -99,7 +99,7 @@ pub fn batch_update_projects_apps_issues(req: BatchUpdateProjectsAppsIssuesReque
     w.field_opt("requests", req.requests)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_PROJECTS_APPS_ISSUES, to, move call, move about)? {
@@ -292,7 +292,7 @@ pub fn generate_alert_policy_projects_apps(req: GenerateAlertPolicyProjectsAppsR
     w.field_opt("channelFormat", req.channel_format)
     w.field_opt("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ALERT_POLICY_PROJECTS_APPS, to, move call, move about)? {
@@ -783,7 +783,7 @@ pub fn patch_projects_apps_issues(req: PatchProjectsAppsIssuesRequest) -> Issue
     w.field_opt("signals", req.signals)
     w.field_opt("firstSeenVersion", req.first_seen_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_APPS_ISSUES, to, move call, move about)? {

@@ -86,7 +86,7 @@ pub fn create_certificate_profile(req: CreateCertificateProfileRequest) -> Creat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CERTIFICATE_PROFILE, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn create_code_signing_account(req: CreateCodeSigningAccountRequest) -> Crea
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CODE_SIGNING_ACCOUNT, to, move call, move about)? {
@@ -643,7 +643,7 @@ pub fn update_code_signing_account(req: UpdateCodeSigningAccountRequest) -> Upda
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CODE_SIGNING_ACCOUNT, to, move call, move about)? {

@@ -59,7 +59,7 @@ pub fn create_projects_locations_parameters(req: CreateProjectsLocationsParamete
     w.field_opt("name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PARAMETERS, to, move call, move about)? {
@@ -122,7 +122,7 @@ pub fn create_projects_locations_parameters_versions(req: CreateProjectsLocation
     w.field_opt("payload", req.payload)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PARAMETERS_VERSIONS, to, move call, move about)? {
@@ -182,7 +182,7 @@ pub fn create_projects_locations_templates(req: CreateProjectsLocationsTemplates
     w.field_opt("name", req.name)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_TEMPLATES, to, move call, move about)? {
@@ -1039,7 +1039,7 @@ pub fn patch_projects_locations_parameters(req: PatchProjectsLocationsParameters
     w.field_opt("format", req.format)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PARAMETERS, to, move call, move about)? {
@@ -1100,7 +1100,7 @@ pub fn patch_projects_locations_parameters_versions(req: PatchProjectsLocationsP
     w.field_opt("payload", req.payload)
     w.field_opt("disabled", req.disabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_PARAMETERS_VERSIONS, to, move call, move about)? {
@@ -1158,7 +1158,7 @@ pub fn patch_projects_locations_templates(req: PatchProjectsLocationsTemplatesRe
     w.field_opt("createTime", req.create_time)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_TEMPLATES, to, move call, move about)? {

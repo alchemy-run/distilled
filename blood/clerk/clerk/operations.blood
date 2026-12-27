@@ -149,7 +149,7 @@ pub fn adjust_organization_billing_credit_balance(req: AdjustOrganizationBilling
     w.field_str("idempotency_key", req.idempotency_key)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADJUST_ORGANIZATION_BILLING_CREDIT_BALANCE, to, move call, move about)? {
@@ -204,7 +204,7 @@ pub fn adjust_user_billing_credit_balance(req: AdjustUserBillingCreditBalanceReq
     w.field_str("idempotency_key", req.idempotency_key)
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADJUST_USER_BILLING_CREDIT_BALANCE, to, move call, move about)? {
@@ -661,7 +661,7 @@ pub fn create_agent_task(req: CreateAgentTaskRequest) -> AgentTask
     w.field_opt("session_restricted", req.session_restricted)
     w.field_opt("session_organization_id", req.session_organization_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_TASK, to, move call, move about)? {
@@ -744,7 +744,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> CreateApiKeyResponse
     w.field_patch("created_by", req.created_by)
     w.field_patch("seconds_until_expiration", req.seconds_until_expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_API_KEY, to, move call, move about)? {
@@ -788,7 +788,7 @@ pub fn create_billing_price(req: CreateBillingPriceRequest) -> BillingPriceRespo
     w.field_opt("description", req.description)
     w.field_opt("supported_billing_periods", req.supported_billing_periods)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_PRICE, to, move call, move about)? {
@@ -1151,7 +1151,7 @@ pub fn create_enterprise_connection(req: CreateEnterpriseConnectionRequest) -> E
     w.field_patch("oidc", req.oidc)
     w.field_opt("custom_attributes", req.custom_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTERPRISE_CONNECTION, to, move call, move about)? {
@@ -1281,7 +1281,7 @@ pub fn create_jwt_template(req: CreateJWTTemplateRequest) -> JWTTemplate
     w.field_patch("signing_algorithm", req.signing_algorithm)
     w.field_patch("signing_key", req.signing_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JWT_TEMPLATE, to, move call, move about)? {
@@ -1321,7 +1321,7 @@ pub fn create_m2_m_token(req: CreateM2MTokenRequest) -> CreateM2MTokenResponse
     w.field_patch("claims", req.claims)
     w.field_opt("min_remaining_ttl_seconds", req.min_remaining_ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_M2_M_TOKEN, to, move call, move about)? {
@@ -1981,7 +1981,7 @@ pub fn create_role_set(req: CreateRoleSetRequest) -> RoleSet
     w.field_opt("type", req.r#type)
     w.field("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLE_SET, to, move call, move about)? {
@@ -2252,7 +2252,7 @@ pub fn create_sign_in_token(req: CreateSignInTokenRequest) -> SignInToken
     w.field_patch("second_factor_verification", req.second_factor_verification)
     w.field_opt("honor_lockout", req.honor_lockout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGN_IN_TOKEN, to, move call, move about)? {
@@ -8343,7 +8343,7 @@ pub fn replace_user_email_address(req: ReplaceUserEmailAddressRequest) -> EmailA
     w.field_opt("identification_status", req.identification_status)
     w.field_patch("notify_primary_email_address_changed", req.notify_primary_email_address_changed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_USER_EMAIL_ADDRESS, to, move call, move about)? {
@@ -8452,7 +8452,7 @@ pub fn replace_user_phone_number(req: ReplaceUserPhoneNumberRequest) -> PhoneNum
     w.field_str("phone_number", req.phone_number)
     w.field_opt("identification_status", req.identification_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_USER_PHONE_NUMBER, to, move call, move about)? {
@@ -9521,7 +9521,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> UpdateApiKeyResponse
     w.field_opt("subject", req.subject)
     w.field_patch("seconds_until_expiration", req.seconds_until_expiration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_API_KEY, to, move call, move about)? {
@@ -9735,7 +9735,7 @@ pub fn update_enterprise_connection(req: UpdateEnterpriseConnectionRequest) -> E
     w.field_patch("oidc", req.oidc)
     w.field_patch("custom_attributes", req.custom_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ENTERPRISE_CONNECTION, to, move call, move about)? {
@@ -9784,7 +9784,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     w.field_patch("url_based_session_syncing", req.url_based_session_syncing)
     w.field_patch("preferred_sign_in_strategy_when_password_required", req.preferred_sign_in_strategy_when_password_required)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {
@@ -10040,7 +10040,7 @@ pub fn update_jwt_template(req: UpdateJWTTemplateRequest) -> JWTTemplate
     w.field_patch("signing_algorithm", req.signing_algorithm)
     w.field_patch("signing_key", req.signing_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JWT_TEMPLATE, to, move call, move about)? {
@@ -10546,7 +10546,7 @@ pub fn update_role_set(req: UpdateRoleSetRequest) -> RoleSet
     w.field_patch("default_role_key", req.default_role_key)
     w.field_patch("creator_role_key", req.creator_role_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROLE_SET, to, move call, move about)? {

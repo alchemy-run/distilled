@@ -36,7 +36,7 @@ pub fn ai_observability_instrumentation_checklist_restore_create(req: AiObservab
     w.begin_object()
     w.field("check", req.check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AI_OBSERVABILITY_INSTRUMENTATION_CHECKLIST_RESTORE_CREATE, to, move call, move about)? {
@@ -474,7 +474,7 @@ pub fn create_ai_observability_instrumentation_checklist_dismiss(req: CreateAiOb
     w.begin_object()
     w.field("check", req.check)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_OBSERVABILITY_INSTRUMENTATION_CHECKLIST_DISMISS, to, move call, move about)? {
@@ -528,7 +528,7 @@ pub fn create_ai_observability_offline_experiment(req: CreateAiObservabilityOffl
     w.field_patch("model_version", req.model_version)
     w.field_patch("prompt_version", req.prompt_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_OBSERVABILITY_OFFLINE_EXPERIMENT, to, move call, move about)? {
@@ -662,7 +662,7 @@ pub fn create_ai_observability_offline_experiments_score_preview(req: CreateAiOb
     w.field("composition", req.composition)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_OBSERVABILITY_OFFLINE_EXPERIMENTS_SCORE_PREVIEW, to, move call, move about)? {
@@ -1632,7 +1632,7 @@ pub fn create_llm_analytics_text_repr(req: CreateLlmAnalyticsTextReprRequest) ->
     w.field_opt("data", req.data)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LLM_ANALYTICS_TEXT_REPR, to, move call, move about)? {

@@ -38,7 +38,7 @@ pub fn create_admin_migration_mark(req: CreateAdminMigrationMarkRequest) -> ()
     w.begin_object()
     w.field_patch("database", req.database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMIN_MIGRATION_MARK, to, move call, move about)? {

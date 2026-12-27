@@ -42,7 +42,7 @@ pub fn create_access_assignments(req: CreateAccessAssignmentsRequest) -> CreateA
     w.field_patch("lastModifiedDateTime", req.last_modified_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_ASSIGNMENTS, to, move call, move about)? {
@@ -114,7 +114,7 @@ pub fn create_delegated_admin_relationships(req: CreateDelegatedAdminRelationshi
     w.field_patch("lastModifiedDateTime", req.last_modified_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DELEGATED_ADMIN_RELATIONSHIPS, to, move call, move about)? {
@@ -155,7 +155,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     w.field_opt("operationType", req.operation_type)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATIONS, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn create_requests(req: CreateRequestsRequest) -> CreateRequestsResponse
     w.field_patch("lastModifiedDateTime", req.last_modified_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REQUESTS, to, move call, move about)? {
@@ -276,7 +276,7 @@ pub fn create_tenants(req: CreateTenantsRequest) -> CreateTenantsResponse
     w.field_opt("tenantId", req.tenant_id)
     w.field_patch("transitionDetails", req.transition_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TENANTS, to, move call, move about)? {
@@ -1894,7 +1894,7 @@ pub fn update_access_assignments(req: UpdateAccessAssignmentsRequest) -> UpdateA
     w.field_patch("lastModifiedDateTime", req.last_modified_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_ASSIGNMENTS, to, move call, move about)? {
@@ -1980,7 +1980,7 @@ pub fn update_delegated_admin_relationships(req: UpdateDelegatedAdminRelationshi
     w.field_patch("lastModifiedDateTime", req.last_modified_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DELEGATED_ADMIN_RELATIONSHIPS, to, move call, move about)? {
@@ -2019,7 +2019,7 @@ pub fn update_join_request(req: UpdateJoinRequestRequest) -> UpdateJoinRequestRe
     w.field_patch("role", req.role)
     w.field_patch("transitionDetails", req.transition_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOIN_REQUEST, to, move call, move about)? {
@@ -2053,7 +2053,7 @@ pub fn update_multi_tenant_organization(req: UpdateMultiTenantOrganizationReques
     w.field_patch("displayName", req.display_name)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MULTI_TENANT_ORGANIZATION, to, move call, move about)? {
@@ -2095,7 +2095,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     w.field_opt("operationType", req.operation_type)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPERATIONS, to, move call, move about)? {
@@ -2136,7 +2136,7 @@ pub fn update_requests(req: UpdateRequestsRequest) -> UpdateRequestsResponse
     w.field_patch("lastModifiedDateTime", req.last_modified_date_time)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REQUESTS, to, move call, move about)? {
@@ -2249,7 +2249,7 @@ pub fn update_tenants(req: UpdateTenantsRequest) -> UpdateTenantsResponse
     w.field_opt("tenantId", req.tenant_id)
     w.field_patch("transitionDetails", req.transition_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TENANTS, to, move call, move about)? {

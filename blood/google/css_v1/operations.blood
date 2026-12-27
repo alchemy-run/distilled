@@ -51,7 +51,7 @@ pub fn create_accounts_labels(req: CreateAccountsLabelsRequest) -> AccountLabel
     w.field_opt("displayName", req.display_name)
     w.field_opt("labelId", req.label_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_LABELS, to, move call, move about)? {
@@ -290,7 +290,7 @@ pub fn insert_accounts_css_product_inputs(req: InsertAccountsCssProductInputsReq
     w.field_opt("customAttributes", req.custom_attributes)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ACCOUNTS_CSS_PRODUCT_INPUTS, to, move call, move about)? {
@@ -609,7 +609,7 @@ pub fn patch_accounts_css_product_inputs(req: PatchAccountsCssProductInputsReque
     w.field_opt("finalName", req.final_name)
     w.field_opt("customAttributes", req.custom_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CSS_PRODUCT_INPUTS, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn patch_accounts_labels(req: PatchAccountsLabelsRequest) -> AccountLabel
     w.field_opt("displayName", req.display_name)
     w.field_opt("labelId", req.label_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_LABELS, to, move call, move about)? {

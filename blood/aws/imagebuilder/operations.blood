@@ -186,7 +186,7 @@ pub fn create_component(req: CreateComponentRequest) -> CreateComponentResponse
     w.field_str("clientToken", req.client_token)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_COMPONENT, to, move call, move about)? {
@@ -266,7 +266,7 @@ pub fn create_container_recipe(req: CreateContainerRecipeRequest) -> CreateConta
     w.field_str("clientToken", req.client_token)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTAINER_RECIPE, to, move call, move about)? {
@@ -336,7 +336,7 @@ pub fn create_distribution_configuration(req: CreateDistributionConfigurationReq
     w.field_str("clientToken", req.client_token)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_DISTRIBUTION_CONFIGURATION, to, move call, move about)? {
@@ -412,7 +412,7 @@ pub fn create_image(req: CreateImageRequest) -> CreateImageResponse
     w.field_opt("executionRole", req.execution_role)
     w.field_opt("loggingConfiguration", req.logging_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_IMAGE, to, move call, move about)? {
@@ -490,7 +490,7 @@ pub fn create_image_pipeline(req: CreateImagePipelineRequest) -> CreateImagePipe
     w.field_opt("loggingConfiguration", req.logging_configuration)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_IMAGE_PIPELINE, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn create_image_recipe(req: CreateImageRecipeRequest) -> CreateImageRecipeRe
     w.field_str("clientToken", req.client_token)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_IMAGE_RECIPE, to, move call, move about)? {
@@ -646,7 +646,7 @@ pub fn create_infrastructure_configuration(req: CreateInfrastructureConfiguratio
     w.field_str("clientToken", req.client_token)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_INFRASTRUCTURE_CONFIGURATION, to, move call, move about)? {
@@ -717,7 +717,7 @@ pub fn create_lifecycle_policy(req: CreateLifecyclePolicyRequest) -> CreateLifec
     w.field_str("clientToken", req.client_token)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_LIFECYCLE_POLICY, to, move call, move about)? {
@@ -792,7 +792,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     w.field("type", req.r#type)
     w.field_opt("dryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKFLOW, to, move call, move about)? {
@@ -2046,7 +2046,7 @@ pub fn get_marketplace_resource(req: GetMarketplaceResourceRequest) -> GetMarket
     w.field_str("resourceArn", req.resource_arn)
     w.field_opt("resourceLocation", req.resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_MARKETPLACE_RESOURCE, to, move call, move about)? {
@@ -2253,7 +2253,7 @@ pub fn import_component(req: ImportComponentRequest) -> ImportComponentResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(IMPORT_COMPONENT, to, move call, move about)? {
@@ -2383,7 +2383,7 @@ pub fn import_vm_image(req: ImportVmImageRequest) -> ImportVmImageResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(IMPORT_VM_IMAGE, to, move call, move about)? {
@@ -2533,7 +2533,7 @@ pub fn list_components(req: ListComponentsRequest) -> ListComponentsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMPONENTS, to, move call, move about)? {
@@ -2621,7 +2621,7 @@ pub fn list_container_recipes(req: ListContainerRecipesRequest) -> ListContainer
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTAINER_RECIPES, to, move call, move about)? {
@@ -3153,7 +3153,7 @@ pub fn list_image_recipes(req: ListImageRecipesRequest) -> ListImageRecipesRespo
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IMAGE_RECIPES, to, move call, move about)? {
@@ -3243,7 +3243,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("includeDeprecated", req.include_deprecated)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IMAGES, to, move call, move about)? {
@@ -4166,7 +4166,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_WORKFLOWS, to, move call, move about)? {
@@ -4644,7 +4644,7 @@ pub fn send_workflow_step_action(req: SendWorkflowStepActionRequest) -> SendWork
     w.field_opt("reason", req.reason)
     w.field_str("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(SEND_WORKFLOW_STEP_ACTION, to, move call, move about)? {
@@ -4925,7 +4925,7 @@ pub fn update_distribution_configuration(req: UpdateDistributionConfigurationReq
     w.field("distributions", req.distributions)
     w.field_str("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DISTRIBUTION_CONFIGURATION, to, move call, move about)? {
@@ -5003,7 +5003,7 @@ pub fn update_image_pipeline(req: UpdateImagePipelineRequest) -> UpdateImagePipe
     w.field_opt("executionRole", req.execution_role)
     w.field_opt("imageTags", req.image_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IMAGE_PIPELINE, to, move call, move about)? {
@@ -5079,7 +5079,7 @@ pub fn update_infrastructure_configuration(req: UpdateInfrastructureConfiguratio
     w.field_opt("parentInstance", req.parent_instance)
     w.field_str("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INFRASTRUCTURE_CONFIGURATION, to, move call, move about)? {
@@ -5145,7 +5145,7 @@ pub fn update_lifecycle_policy(req: UpdateLifecyclePolicyRequest) -> UpdateLifec
     w.field("resourceSelection", req.resource_selection)
     w.field_str("clientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LIFECYCLE_POLICY, to, move call, move about)? {

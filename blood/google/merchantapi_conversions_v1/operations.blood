@@ -50,7 +50,7 @@ pub fn create_accounts_conversion_sources(req: CreateAccountsConversionSourcesRe
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("googleAnalyticsLink", req.google_analytics_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CONVERSION_SOURCES, to, move call, move about)? {
@@ -256,7 +256,7 @@ pub fn patch_accounts_conversion_sources(req: PatchAccountsConversionSourcesRequ
     w.field_opt("expireTime", req.expire_time)
     w.field_opt("googleAnalyticsLink", req.google_analytics_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CONVERSION_SOURCES, to, move call, move about)? {

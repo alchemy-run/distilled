@@ -83,7 +83,7 @@ pub fn create_or_update_org_secret(req: CreateOrUpdateOrgSecretRequest) -> std.j
     w.field("visibility", req.visibility)
     w.field_opt("selected_repository_ids", req.selected_repository_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_ORG_SECRET, to, move call, move about)? {
@@ -1166,7 +1166,7 @@ pub fn set_repository_access_default_level(req: SetRepositoryAccessDefaultLevelR
     w.begin_object()
     w.field("default_level", req.default_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_REPOSITORY_ACCESS_DEFAULT_LEVEL, to, move call, move about)? {
@@ -1207,7 +1207,7 @@ pub fn set_repository_access_default_level_for_enterprise(req: SetRepositoryAcce
     w.begin_object()
     w.field("default_level", req.default_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_REPOSITORY_ACCESS_DEFAULT_LEVEL_FOR_ENTERPRISE, to, move call, move about)? {
@@ -1255,7 +1255,7 @@ pub fn set_repository_runner_settings(req: SetRepositoryRunnerSettingsRequest) -
     w.field_opt("runner_labels", req.runner_labels)
     w.field_patch("runner_group", req.runner_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_REPOSITORY_RUNNER_SETTINGS, to, move call, move about)? {
@@ -1429,7 +1429,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> DependabotAlert
     w.field_opt("assignees", req.assignees)
     w.field_opt("agent_assignment", req.agent_assignment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ALERT, to, move call, move about)? {

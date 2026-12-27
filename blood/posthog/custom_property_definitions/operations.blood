@@ -41,7 +41,7 @@ pub fn create_custom_property_definition(req: CreateCustomPropertyDefinitionRequ
     w.field_opt("is_big_number", req.is_big_number)
     w.field_patch("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_PROPERTY_DEFINITION, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn update_custom_property_definition(req: UpdateCustomPropertyDefinitionRequ
     w.field_opt("is_big_number", req.is_big_number)
     w.field_patch("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_PROPERTY_DEFINITION, to, move call, move about)? {
@@ -254,7 +254,7 @@ pub fn update_custom_property_definitions_partial(req: UpdateCustomPropertyDefin
     w.field_opt("is_big_number", req.is_big_number)
     w.field_patch("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_PROPERTY_DEFINITIONS_PARTIAL, to, move call, move about)? {

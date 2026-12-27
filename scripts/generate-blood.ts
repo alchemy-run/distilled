@@ -1040,7 +1040,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
   const ownClient = path.join(out, "client.blood");
   const sends =
     existsSync(ownClient) &&
-    /^pub fn send<T>\(op: distilled\.Operation/m.test(readFileSync(ownClient, "utf8"));
+    /^pub fn send\(op: Vec<distilled\.Spec>/m.test(readFileSync(ownClient, "utf8"));
   const awsRegions = pkg === "aws" ? await awsRules() : undefined;
   if (!manualClient) {
     try {

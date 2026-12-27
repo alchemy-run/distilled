@@ -160,7 +160,7 @@ pub fn create_projects_client_events(req: CreateProjectsClientEventsRequest) -> 
     w.begin_object()
     w.field_opt("clientEvent", req.client_event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_CLIENT_EVENTS, to, move call, move about)? {
@@ -210,7 +210,7 @@ pub fn create_projects_companies(req: CreateProjectsCompaniesRequest) -> Company
     w.begin_object()
     w.field_opt("company", req.company)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_COMPANIES, to, move call, move about)? {
@@ -261,7 +261,7 @@ pub fn create_projects_jobs(req: CreateProjectsJobsRequest) -> Job
     w.begin_object()
     w.field_opt("job", req.job)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_JOBS, to, move call, move about)? {
@@ -650,7 +650,7 @@ pub fn patch_projects_companies(req: PatchProjectsCompaniesRequest) -> Company
     w.field_opt("company", req.company)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_COMPANIES, to, move call, move about)? {
@@ -701,7 +701,7 @@ pub fn patch_projects_jobs(req: PatchProjectsJobsRequest) -> Job
     w.field_opt("job", req.job)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_JOBS, to, move call, move about)? {

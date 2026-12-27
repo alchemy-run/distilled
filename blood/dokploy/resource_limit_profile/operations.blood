@@ -71,7 +71,7 @@ pub fn create_resource_limit_profile(req: CreateResourceLimitProfileRequest) -> 
     w.field_str("name", req.name)
     w.field("limits", req.limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE_LIMIT_PROFILE, to, move call, move about)? {
@@ -248,7 +248,7 @@ pub fn set_resource_limit_profile_override(req: SetResourceLimitProfileOverrideR
     w.field_patch("memoryLimit", req.memory_limit)
     w.field_patch("cpuLimit", req.cpu_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_RESOURCE_LIMIT_PROFILE_OVERRIDE, to, move call, move about)? {
@@ -286,7 +286,7 @@ pub fn update_resource_limit_profile(req: UpdateResourceLimitProfileRequest) -> 
     w.field("limits", req.limits)
     w.field_str("resourceLimitProfileId", req.resource_limit_profile_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RESOURCE_LIMIT_PROFILE, to, move call, move about)? {

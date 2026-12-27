@@ -177,7 +177,7 @@ pub fn create_procurement_portal_preference(req: CreateProcurementPortalPreferen
     w.field_opt("ResourceTags", req.resource_tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROCUREMENT_PORTAL_PREFERENCE, to, move call, move about)? {
@@ -347,7 +347,7 @@ pub fn get_einvoice_document(req: GetEinvoiceDocumentRequest) -> GetEinvoiceDocu
     w.field_str("EinvoiceId", req.einvoice_id)
     w.field("DocumentFormat", req.document_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_EINVOICE_DOCUMENT, to, move call, move about)? {
@@ -557,7 +557,7 @@ pub fn list_invoice_summaries(req: ListInvoiceSummariesRequest) -> ListInvoiceSu
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INVOICE_SUMMARIES, to, move call, move about)? {
@@ -1047,7 +1047,7 @@ pub fn put_procurement_portal_preference(req: PutProcurementPortalPreferenceRequ
     w.field_opt("Contacts", req.contacts)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PROCUREMENT_PORTAL_PREFERENCE, to, move call, move about)? {
@@ -1321,7 +1321,7 @@ pub fn update_procurement_portal_preference_status(req: UpdateProcurementPortalP
     w.field_opt("PurchaseOrderRetrievalPreferenceStatusReason", req.purchase_order_retrieval_preference_status_reason)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROCUREMENT_PORTAL_PREFERENCE_STATUS, to, move call, move about)? {

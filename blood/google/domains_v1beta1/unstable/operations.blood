@@ -56,7 +56,7 @@ pub fn configure_contact_settings_projects_locations_registrations(req: Configur
     w.field_opt("contactNotices", req.contact_notices)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONFIGURE_CONTACT_SETTINGS_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn configure_dns_settings_projects_locations_registrations(req: ConfigureDns
     w.field_opt("dnsSettings", req.dns_settings)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONFIGURE_DNS_SETTINGS_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {
@@ -160,7 +160,7 @@ pub fn configure_management_settings_projects_locations_registrations(req: Confi
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONFIGURE_MANAGEMENT_SETTINGS_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {
@@ -1133,7 +1133,7 @@ pub fn patch_projects_locations_registrations(req: PatchProjectsLocationsRegistr
     w.field_opt("pendingContactSettings", req.pending_contact_settings)
     w.field_opt("supportedPrivacy", req.supported_privacy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {
@@ -1193,7 +1193,7 @@ pub fn register_projects_locations_registrations(req: RegisterProjectsLocationsR
     w.field_opt("domainNotices", req.domain_notices)
     w.field_opt("yearlyPrice", req.yearly_price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {
@@ -1396,7 +1396,7 @@ pub fn set_iam_policy_projects_locations_registrations(req: SetIamPolicyProjects
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {
@@ -1516,7 +1516,7 @@ pub fn transfer_projects_locations_registrations(req: TransferProjectsLocationsR
     w.field_opt("yearlyPrice", req.yearly_price)
     w.field_opt("authorizationCode", req.authorization_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_PROJECTS_LOCATIONS_REGISTRATIONS, to, move call, move about)? {

@@ -120,7 +120,7 @@ pub fn create_offer(req: CreateOfferRequest) -> OffersCampaign
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OFFER, to, move call, move about)? {
@@ -166,7 +166,7 @@ pub fn create_reminder(req: CreateReminderRequest) -> OffersReminder
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REMINDER, to, move call, move about)? {
@@ -826,7 +826,7 @@ pub fn replace_product_mappings(req: ReplaceProductMappingsRequest) -> OffersPro
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_PRODUCT_MAPPINGS, to, move call, move about)? {
@@ -875,7 +875,7 @@ pub fn replace_scope(req: ReplaceScopeRequest) -> OfferScopeRows
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_SCOPE, to, move call, move about)? {
@@ -1143,7 +1143,7 @@ pub fn update_offer(req: UpdateOfferRequest) -> OffersCampaign
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OFFER, to, move call, move about)? {
@@ -1205,7 +1205,7 @@ pub fn update_recipients(req: UpdateRecipientsRequest) -> UpdateRecipientsRespon
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RECIPIENTS, to, move call, move about)? {
@@ -1252,7 +1252,7 @@ pub fn update_reminder(req: UpdateReminderRequest) -> OffersReminder
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REMINDER, to, move call, move about)? {
@@ -1302,7 +1302,7 @@ pub fn update_reminder_recipients(req: UpdateReminderRecipientsRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REMINDER_RECIPIENTS, to, move call, move about)? {

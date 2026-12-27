@@ -661,7 +661,7 @@ pub fn list_listing_attributes(req: ListListingAttributesInput) -> ListListingAt
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LISTING_ATTRIBUTES, to, move call, move about)? {
@@ -750,7 +750,7 @@ pub fn list_purchase_options(req: ListPurchaseOptionsInput) -> ListPurchaseOptio
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PURCHASE_OPTIONS, to, move call, move about)? {
@@ -835,7 +835,7 @@ pub fn search_facets(req: SearchFacetsInput) -> SearchFacetsOutput
     w.field_opt("facetTypes", req.facet_types)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_FACETS, to, move call, move about)? {
@@ -905,7 +905,7 @@ pub fn search_listings(req: SearchListingsInput) -> SearchListingsOutput
     w.field_opt("sortOrder", req.sort_order)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_LISTINGS, to, move call, move about)? {

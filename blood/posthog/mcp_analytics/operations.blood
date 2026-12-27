@@ -82,7 +82,7 @@ pub fn create_mcp_analytics_feedback(req: CreateMcpAnalyticsFeedbackRequest) -> 
     w.field_str("feedback", req.feedback)
     w.field_opt("category", req.category)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_ANALYTICS_FEEDBACK, to, move call, move about)? {

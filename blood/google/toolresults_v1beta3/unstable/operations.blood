@@ -164,7 +164,7 @@ pub fn create_projects_histories(req: CreateProjectsHistoriesRequest) -> History
     w.field_opt("name", req.name)
     w.field_opt("historyId", req.history_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_HISTORIES, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn create_projects_histories_executions(req: CreateProjectsHistoriesExecutio
     w.field_opt("creationTime", req.creation_time)
     w.field_opt("outcome", req.outcome)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_HISTORIES_EXECUTIONS, to, move call, move about)? {
@@ -363,7 +363,7 @@ pub fn create_projects_histories_executions_steps_perf_metrics_summary(req: Crea
     w.field_opt("perfMetrics", req.perf_metrics)
     w.field_opt("perfEnvironment", req.perf_environment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_HISTORIES_EXECUTIONS_STEPS_PERF_METRICS_SUMMARY, to, move call, move about)? {
@@ -422,7 +422,7 @@ pub fn create_projects_histories_executions_steps_perf_sample_series(req: Create
     w.field_opt("sampleSeriesId", req.sample_series_id)
     w.field_opt("basicPerfSampleSeries", req.basic_perf_sample_series)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_HISTORIES_EXECUTIONS_STEPS_PERF_SAMPLE_SERIES, to, move call, move about)? {
@@ -1553,7 +1553,7 @@ pub fn patch_projects_histories_executions(req: PatchProjectsHistoriesExecutions
     w.field_opt("creationTime", req.creation_time)
     w.field_opt("outcome", req.outcome)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_HISTORIES_EXECUTIONS, to, move call, move about)? {

@@ -397,7 +397,7 @@ pub fn update_observability_metric_metadata(req: UpdateObservabilityMetricMetada
     w.field_opt("description", req.description)
     w.field("unit", req.unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OBSERVABILITY_METRIC_METADATA, to, move call, move about)? {

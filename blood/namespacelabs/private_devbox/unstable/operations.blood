@@ -261,7 +261,7 @@ pub fn create_blueprint(req: CreateBlueprintRequest) -> CreateBlueprintResponse
     w.field_opt("spec", req.spec)
     w.field_opt("experimental", req.experimental)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BLUEPRINT, to, move call, move about)? {
@@ -313,7 +313,7 @@ pub fn create_from_blueprint(req: CreateFromBlueprintRequest) -> CreateFromBluep
     w.field_opt("overrides", req.overrides)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FROM_BLUEPRINT, to, move call, move about)? {
@@ -419,7 +419,7 @@ pub fn create_from_template(req: CreateFromTemplateRequest) -> CreateFromTemplat
     w.field_opt("overrides", req.overrides)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FROM_TEMPLATE, to, move call, move about)? {
@@ -559,7 +559,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     w.field_opt("spec", req.spec)
     w.field_opt("experimental", req.experimental)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATE, to, move call, move about)? {
@@ -703,7 +703,7 @@ pub fn ensure_blueprint(req: EnsureBlueprintRequest) -> EnsureBlueprintResponse
     w.field_opt("spec", req.spec)
     w.field_opt("experimental", req.experimental)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENSURE_BLUEPRINT, to, move call, move about)? {
@@ -1221,7 +1221,7 @@ pub fn list(req: ListRequest) -> ListResponse
     w.field_opt("maxEntries", req.max_entries)
     w.field_opt("matchLabels", req.match_labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST, to, move call, move about)? {
@@ -1303,7 +1303,7 @@ pub fn list_blueprints(req: ListBlueprintsRequest) -> ListBlueprintsResponse
     w.field_opt("orderBy", req.order_by)
     w.field_opt("maxEntries", req.max_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_BLUEPRINTS, to, move call, move about)? {
@@ -1547,7 +1547,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     w.field_opt("idOrName", req.id_or_name)
     w.field_opt("orderBy", req.order_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_SNAPSHOTS, to, move call, move about)? {
@@ -1596,7 +1596,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     w.field_opt("orderBy", req.order_by)
     w.field_opt("maxEntries", req.max_entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_TEMPLATES, to, move call, move about)? {
@@ -1999,7 +1999,7 @@ pub fn update_blueprint(req: UpdateBlueprintRequest) -> UpdateBlueprintResponse
     w.field_opt("spec", req.spec)
     w.field_opt("experimental", req.experimental)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BLUEPRINT, to, move call, move about)? {
@@ -2046,7 +2046,7 @@ pub fn update_defaults(req: UpdateDefaultsRequest) -> UpdateDefaultsResponse
     w.field_opt("defaults", req.defaults)
     w.field_opt("matchMetadataVersion", req.match_metadata_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DEFAULTS, to, move call, move about)? {
@@ -2095,7 +2095,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> UpdateTemplateResponse
     w.field_opt("spec", req.spec)
     w.field_opt("experimental", req.experimental)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TEMPLATE, to, move call, move about)? {
@@ -2145,7 +2145,7 @@ pub fn wire_image(req: WireImageRequest) -> WireImageResponse
     w.field_opt("name", req.name)
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WIRE_IMAGE, to, move call, move about)? {

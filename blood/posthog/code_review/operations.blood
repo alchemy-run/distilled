@@ -126,7 +126,7 @@ pub fn code_review_reviews_trigger_create(req: CodeReviewReviewsTriggerCreateReq
     w.field_str("pr_url", req.pr_url)
     w.field_opt("run_mode", req.run_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CODE_REVIEW_REVIEWS_TRIGGER_CREATE, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_code_review_approvals_repository(req: CreateCodeReviewApprovalsRep
     w.field_opt("broadcast_slack_channel_id", req.broadcast_slack_channel_id)
     w.field_opt("broadcast_slack_channel_name", req.broadcast_slack_channel_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CODE_REVIEW_APPROVALS_REPOSITORY, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn create_code_review_installation_claim(req: CreateCodeReviewInstallationCl
     w.field_str("installation_id", req.installation_id)
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CODE_REVIEW_INSTALLATION_CLAIM, to, move call, move about)? {
@@ -343,7 +343,7 @@ pub fn create_code_review_project_settings_person(req: CreateCodeReviewProjectSe
     w.field("user_id", req.user_id)
     w.field("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CODE_REVIEW_PROJECT_SETTINGS_PERSON, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_code_review_repositories_person(req: CreateCodeReviewRepositoriesP
     w.field("user_id", req.user_id)
     w.field("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CODE_REVIEW_REPOSITORIES_PERSON, to, move call, move about)? {
@@ -446,7 +446,7 @@ pub fn create_code_review_repository(req: CreateCodeReviewRepositoryRequest) -> 
     w.field_opt("deep_review_gated_prs", req.deep_review_gated_prs)
     w.field_opt("review_pushes", req.review_pushes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CODE_REVIEW_REPOSITORY, to, move call, move about)? {
@@ -494,7 +494,7 @@ pub fn create_code_review_repository_choice(req: CreateCodeReviewRepositoryChoic
     w.field_opt("github_repo_id", req.github_repo_id)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CODE_REVIEW_REPOSITORY_CHOICE, to, move call, move about)? {
@@ -1948,7 +1948,7 @@ pub fn update_code_review_approvals_repository(req: UpdateCodeReviewApprovalsRep
     w.field_opt("broadcast_slack_channel_id", req.broadcast_slack_channel_id)
     w.field_opt("broadcast_slack_channel_name", req.broadcast_slack_channel_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CODE_REVIEW_APPROVALS_REPOSITORY, to, move call, move about)? {
@@ -2000,7 +2000,7 @@ pub fn update_code_review_approvals_repository_partial(req: UpdateCodeReviewAppr
     w.field_opt("broadcast_slack_channel_id", req.broadcast_slack_channel_id)
     w.field_opt("broadcast_slack_channel_name", req.broadcast_slack_channel_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CODE_REVIEW_APPROVALS_REPOSITORY_PARTIAL, to, move call, move about)? {
@@ -2091,7 +2091,7 @@ pub fn update_code_review_installation_claim_partial(req: UpdateCodeReviewInstal
     w.begin_object()
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CODE_REVIEW_INSTALLATION_CLAIM_PARTIAL, to, move call, move about)? {
@@ -2186,7 +2186,7 @@ pub fn update_code_review_project_settings_partial(req: UpdateCodeReviewProjectS
     w.field_opt("urgency_threshold", req.urgency_threshold)
     w.field_opt("celebrate_clean_reviews", req.celebrate_clean_reviews)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CODE_REVIEW_PROJECT_SETTINGS_PARTIAL, to, move call, move about)? {

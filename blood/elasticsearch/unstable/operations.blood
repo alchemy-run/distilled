@@ -225,7 +225,7 @@ pub fn claim_connector_sync_job(req: ClaimConnectorSyncJobRequest) -> std.json.V
     w.field_opt("sync_cursor", req.sync_cursor)
     w.field_str("worker_hostname", req.worker_hostname)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLAIM_CONNECTOR_SYNC_JOB, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn connector_update_filtering(req: ConnectorUpdateFilteringRequest) -> Conne
     w.field_opt("rules", req.rules)
     w.field_opt("advanced_snippet", req.advanced_snippet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTOR_UPDATE_FILTERING, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn connector_update_filtering_validation(req: ConnectorUpdateFilteringValida
     w.begin_object()
     w.field("validation", req.validation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTOR_UPDATE_FILTERING_VALIDATION, to, move call, move about)? {
@@ -911,7 +911,7 @@ pub fn connector_update_status(req: ConnectorUpdateStatusRequest) -> ConnectorUp
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTOR_UPDATE_STATUS, to, move call, move about)? {
@@ -2158,7 +2158,7 @@ pub fn inference_decision(req: InferenceDecisionRequest) -> InferenceTypesDecisi
     w.field("input", req.input)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_DECISION, to, move call, move about)? {
@@ -2238,7 +2238,7 @@ pub fn inference_embedding(req: InferenceEmbeddingRequest) -> InferenceTypesEmbe
     w.field_opt("input_type", req.input_type)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_EMBEDDING, to, move call, move about)? {
@@ -2627,7 +2627,7 @@ pub fn post_connector_sync_job(req: PostConnectorSyncJobRequest) -> PostConnecto
     w.field_opt("job_type", req.job_type)
     w.field_opt("trigger_method", req.trigger_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CONNECTOR_SYNC_JOB, to, move call, move about)? {

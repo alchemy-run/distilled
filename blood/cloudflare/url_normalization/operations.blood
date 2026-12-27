@@ -115,7 +115,7 @@ pub fn update_url_normalization(req: UpdateUrlNormalizationRequest) -> UpdateUrl
     w.field("scope", req.r#scope)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_URL_NORMALIZATION, to, move call, move about)? {

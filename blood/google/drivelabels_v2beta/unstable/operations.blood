@@ -152,7 +152,7 @@ pub fn batch_update_labels_permissions(req: BatchUpdateLabelsPermissionsRequest)
     w.field_opt("useAdminAccess", req.use_admin_access)
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_LABELS_PERMISSIONS, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn batch_update_labels_revisions_permissions(req: BatchUpdateLabelsRevisions
     w.field_opt("useAdminAccess", req.use_admin_access)
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_LABELS_REVISIONS_PERMISSIONS, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn create_labels(req: CreateLabelsRequest) -> GoogleAppsDriveLabelsV2betaLab
     w.field_opt("name", req.name)
     w.field_opt("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LABELS, to, move call, move about)? {
@@ -338,7 +338,7 @@ pub fn create_labels_permissions(req: CreateLabelsPermissionsRequest) -> GoogleA
     w.field_opt("audience", req.audience)
     w.field_opt("group", req.group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LABELS_PERMISSIONS, to, move call, move about)? {
@@ -398,7 +398,7 @@ pub fn create_labels_revisions_permissions(req: CreateLabelsRevisionsPermissions
     w.field_opt("audience", req.audience)
     w.field_opt("group", req.group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LABELS_REVISIONS_PERMISSIONS, to, move call, move about)? {
@@ -603,7 +603,7 @@ pub fn delta_labels(req: DeltaLabelsRequest) -> GoogleAppsDriveLabelsV2betaDelta
     w.field_opt("writeControl", req.write_control)
     w.field_opt("languageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELTA_LABELS, to, move call, move about)? {
@@ -1304,7 +1304,7 @@ pub fn update_label_copy_mode_labels(req: UpdateLabelCopyModeLabelsRequest) -> G
     w.field_opt("view", req.r#view)
     w.field_opt("useAdminAccess", req.use_admin_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LABEL_COPY_MODE_LABELS, to, move call, move about)? {
@@ -1359,7 +1359,7 @@ pub fn update_label_enabled_app_settings_labels(req: UpdateLabelEnabledAppSettin
     w.field_opt("useAdminAccess", req.use_admin_access)
     w.field_opt("view", req.r#view)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LABEL_ENABLED_APP_SETTINGS_LABELS, to, move call, move about)? {
@@ -1419,7 +1419,7 @@ pub fn update_permissions_labels(req: UpdatePermissionsLabelsRequest) -> GoogleA
     w.field_opt("audience", req.audience)
     w.field_opt("group", req.group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PERMISSIONS_LABELS, to, move call, move about)? {
@@ -1479,7 +1479,7 @@ pub fn update_permissions_labels_revisions(req: UpdatePermissionsLabelsRevisions
     w.field_opt("audience", req.audience)
     w.field_opt("group", req.group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PERMISSIONS_LABELS_REVISIONS, to, move call, move about)? {

@@ -84,7 +84,7 @@ pub fn create_asset(req: CreateAssetRequest) -> AssetResponse
     w.field_opt("directives", req.directives)
     w.field_opt("generate_shots", req.generate_shots)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET, to, move call, move about)? {
@@ -120,7 +120,7 @@ pub fn create_asset_playback_id(req: CreateAssetPlaybackIdRequest) -> CreatePlay
     w.field_opt("policy", req.policy)
     w.field_opt("drm_configuration_id", req.drm_configuration_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET_PLAYBACK_ID, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn create_asset_static_rendition(req: CreateAssetStaticRenditionRequest) -> 
     w.field("resolution", req.resolution)
     w.field_opt("passthrough", req.passthrough)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET_STATIC_RENDITION, to, move call, move about)? {
@@ -198,7 +198,7 @@ pub fn create_asset_track(req: CreateAssetTrackRequest) -> CreateTrackResponse
     w.field_opt("closed_captions", req.closed_captions)
     w.field_opt("passthrough", req.passthrough)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSET_TRACK, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn create_direct_upload(req: CreateDirectUploadRequest) -> UploadResponse
     w.field_opt("new_asset_settings", req.new_asset_settings)
     w.field_opt("test", req.r#test)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DIRECT_UPLOAD, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn create_live_stream(req: CreateLiveStreamRequest) -> LiveStreamResponse
     w.field_opt("max_continuous_duration", req.max_continuous_duration)
     w.field_opt("meta", req.meta)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIVE_STREAM, to, move call, move about)? {
@@ -315,7 +315,7 @@ pub fn create_live_stream_playback_id(req: CreateLiveStreamPlaybackIdRequest) ->
     w.field_opt("policy", req.policy)
     w.field_opt("drm_configuration_id", req.drm_configuration_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIVE_STREAM_PLAYBACK_ID, to, move call, move about)? {
@@ -911,7 +911,7 @@ pub fn generate_asset_track_subtitles(req: GenerateAssetTrackSubtitlesRequest) -
     w.begin_object()
     w.field("generated_subtitles", req.generated_subtitles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ASSET_TRACK_SUBTITLES, to, move call, move about)? {
@@ -1862,7 +1862,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> AssetResponse
     w.field_opt("meta", req.meta)
     w.field_opt("thumbnail_time", req.thumbnail_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSET, to, move call, move about)? {
@@ -1901,7 +1901,7 @@ pub fn update_asset_master_access(req: UpdateAssetMasterAccessRequest) -> AssetR
     w.begin_object()
     w.field("master_access", req.master_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ASSET_MASTER_ACCESS, to, move call, move about)? {
@@ -1985,7 +1985,7 @@ pub fn update_live_stream(req: UpdateLiveStreamRequest) -> LiveStreamResponse
     w.field_opt("new_asset_settings", req.new_asset_settings)
     w.field_opt("meta", req.meta)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIVE_STREAM, to, move call, move about)? {
@@ -2021,7 +2021,7 @@ pub fn update_live_stream_embedded_subtitles(req: UpdateLiveStreamEmbeddedSubtit
     w.begin_object()
     w.field_opt("embedded_subtitles", req.embedded_subtitles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_STREAM_EMBEDDED_SUBTITLES, to, move call, move about)? {
@@ -2058,7 +2058,7 @@ pub fn update_live_stream_generated_subtitles(req: UpdateLiveStreamGeneratedSubt
     w.begin_object()
     w.field_opt("generated_subtitles", req.generated_subtitles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_STREAM_GENERATED_SUBTITLES, to, move call, move about)? {
@@ -2095,7 +2095,7 @@ pub fn update_live_stream_new_asset_settings_static_renditions(req: UpdateLiveSt
     w.begin_object()
     w.field("static_renditions", req.static_renditions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_STREAM_NEW_ASSET_SETTINGS_STATIC_RENDITIONS, to, move call, move about)? {

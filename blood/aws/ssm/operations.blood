@@ -58,7 +58,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_TAGS_TO_RESOURCE, to, move call, move about)? {
@@ -325,7 +325,7 @@ pub fn create_association(req: CreateAssociationRequest) -> CreateAssociationRes
     w.field_opt("AlarmConfiguration", req.alarm_configuration)
     w.field_opt("AssociationDispatchAssumeRole", req.association_dispatch_assume_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ASSOCIATION, to, move call, move about)? {
@@ -389,7 +389,7 @@ pub fn create_association_batch(req: CreateAssociationBatchRequest) -> CreateAss
     w.field("Entries", req.entries)
     w.field_opt("AssociationDispatchAssumeRole", req.association_dispatch_assume_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ASSOCIATION_BATCH, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn create_document(req: CreateDocumentRequest) -> CreateDocumentResult
     w.field_opt("Tags", req.tags)
     w.field_opt("CloudProviders", req.cloud_providers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DOCUMENT, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn create_patch_baseline(req: CreatePatchBaselineRequest) -> CreatePatchBase
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PATCH_BASELINE, to, move call, move about)? {
@@ -797,7 +797,7 @@ pub fn create_resource_data_sync(req: CreateResourceDataSyncRequest) -> ()
     w.field_opt("SyncType", req.sync_type)
     w.field_opt("SyncSource", req.sync_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE_DATA_SYNC, to, move call, move about)? {
@@ -1025,7 +1025,7 @@ pub fn delete_inventory(req: DeleteInventoryRequest) -> DeleteInventoryResult
     w.field_opt("DryRun", req.dry_run)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_INVENTORY, to, move call, move about)? {
@@ -1376,7 +1376,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     w.field_str("PolicyHash", req.policy_hash)
     w.field_opt("DeletionMode", req.deletion_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_RESOURCE_POLICY, to, move call, move about)? {
@@ -1621,7 +1621,7 @@ pub fn describe_activations(req: DescribeActivationsRequest) -> DescribeActivati
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ACTIVATIONS, to, move call, move about)? {
@@ -1745,7 +1745,7 @@ pub fn describe_association_executions(req: DescribeAssociationExecutionsRequest
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ASSOCIATION_EXECUTIONS, to, move call, move about)? {
@@ -1823,7 +1823,7 @@ pub fn describe_association_execution_targets(req: DescribeAssociationExecutionT
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ASSOCIATION_EXECUTION_TARGETS, to, move call, move about)? {
@@ -1900,7 +1900,7 @@ pub fn describe_automation_executions(req: DescribeAutomationExecutionsRequest) 
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_AUTOMATION_EXECUTIONS, to, move call, move about)? {
@@ -1980,7 +1980,7 @@ pub fn describe_automation_step_executions(req: DescribeAutomationStepExecutions
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("ReverseOrder", req.reverse_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_AUTOMATION_STEP_EXECUTIONS, to, move call, move about)? {
@@ -2176,7 +2176,7 @@ pub fn describe_document_permission(req: DescribeDocumentPermissionRequest) -> D
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_DOCUMENT_PERMISSION, to, move call, move about)? {
@@ -2458,7 +2458,7 @@ pub fn describe_instance_information(req: DescribeInstanceInformationRequest) ->
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_INSTANCE_INFORMATION, to, move call, move about)? {
@@ -2688,7 +2688,7 @@ pub fn describe_instance_patch_states_for_patch_group(req: DescribeInstancePatch
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_INSTANCE_PATCH_STATES_FOR_PATCH_GROUP, to, move call, move about)? {
@@ -2769,7 +2769,7 @@ pub fn describe_instance_properties(req: DescribeInstancePropertiesRequest) -> D
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_INSTANCE_PROPERTIES, to, move call, move about)? {
@@ -3220,7 +3220,7 @@ pub fn describe_maintenance_window_schedule(req: DescribeMaintenanceWindowSchedu
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MAINTENANCE_WINDOW_SCHEDULE, to, move call, move about)? {
@@ -3294,7 +3294,7 @@ pub fn describe_maintenance_windows_for_target(req: DescribeMaintenanceWindowsFo
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_MAINTENANCE_WINDOWS_FOR_TARGET, to, move call, move about)? {
@@ -3526,7 +3526,7 @@ pub fn describe_ops_items(req: DescribeOpsItemsRequest) -> DescribeOpsItemsRespo
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_OPS_ITEMS, to, move call, move about)? {
@@ -3618,7 +3618,7 @@ pub fn describe_parameters(req: DescribeParametersRequest) -> DescribeParameters
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Shared", req.shared)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PARAMETERS, to, move call, move about)? {
@@ -3877,7 +3877,7 @@ pub fn describe_patch_properties(req: DescribePatchPropertiesRequest) -> Describ
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PATCH_PROPERTIES, to, move call, move about)? {
@@ -3952,7 +3952,7 @@ pub fn describe_sessions(req: DescribeSessionsRequest) -> DescribeSessionsRespon
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_SESSIONS, to, move call, move about)? {
@@ -4331,7 +4331,7 @@ pub fn get_default_patch_baseline(req: GetDefaultPatchBaselineRequest) -> GetDef
     w.begin_object()
     w.field_opt("OperatingSystem", req.operating_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DEFAULT_PATCH_BASELINE, to, move call, move about)? {
@@ -4379,7 +4379,7 @@ pub fn get_deployable_patch_snapshot_for_instance(req: GetDeployablePatchSnapsho
     w.field_opt("BaselineOverride", req.baseline_override)
     w.field_opt("UseS3DualStackEndpoint", req.use_s3_dual_stack_endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DEPLOYABLE_PATCH_SNAPSHOT_FOR_INSTANCE, to, move call, move about)? {
@@ -4422,7 +4422,7 @@ pub fn get_document(req: GetDocumentRequest) -> GetDocumentResult
     w.field_opt("DocumentVersion", req.document_version)
     w.field_opt("DocumentFormat", req.document_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DOCUMENT, to, move call, move about)? {
@@ -4508,7 +4508,7 @@ pub fn get_inventory(req: GetInventoryRequest) -> GetInventoryResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_INVENTORY, to, move call, move about)? {
@@ -4959,7 +4959,7 @@ pub fn get_ops_summary(req: GetOpsSummaryRequest) -> GetOpsSummaryResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_OPS_SUMMARY, to, move call, move about)? {
@@ -5362,7 +5362,7 @@ pub fn get_patch_baseline_for_patch_group(req: GetPatchBaselineForPatchGroupRequ
     w.field_str("PatchGroup", req.patch_group)
     w.field_opt("OperatingSystem", req.operating_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PATCH_BASELINE_FOR_PATCH_GROUP, to, move call, move about)? {
@@ -5591,7 +5591,7 @@ pub fn list_associations(req: ListAssociationsRequest) -> ListAssociationsResult
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ASSOCIATIONS, to, move call, move about)? {
@@ -5739,7 +5739,7 @@ pub fn list_cloud_connectors(req: ListCloudConnectorsRequest) -> ListCloudConnec
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CLOUD_CONNECTORS, to, move call, move about)? {
@@ -5821,7 +5821,7 @@ pub fn list_command_invocations(req: ListCommandInvocationsRequest) -> ListComma
     w.field_opt("Filters", req.filters)
     w.field_opt("Details", req.details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMMAND_INVOCATIONS, to, move call, move about)? {
@@ -5902,7 +5902,7 @@ pub fn list_commands(req: ListCommandsRequest) -> ListCommandsResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMMANDS, to, move call, move about)? {
@@ -5985,7 +5985,7 @@ pub fn list_compliance_items(req: ListComplianceItemsRequest) -> ListComplianceI
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMPLIANCE_ITEMS, to, move call, move about)? {
@@ -6064,7 +6064,7 @@ pub fn list_compliance_summaries(req: ListComplianceSummariesRequest) -> ListCom
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_COMPLIANCE_SUMMARIES, to, move call, move about)? {
@@ -6147,7 +6147,7 @@ pub fn list_document_metadata_history(req: ListDocumentMetadataHistoryRequest) -
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DOCUMENT_METADATA_HISTORY, to, move call, move about)? {
@@ -6345,7 +6345,7 @@ pub fn list_inventory_entries(req: ListInventoryEntriesRequest) -> ListInventory
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INVENTORY_ENTRIES, to, move call, move about)? {
@@ -6391,7 +6391,7 @@ pub fn list_nodes(req: ListNodesRequest) -> ListNodesResult
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_NODES, to, move call, move about)? {
@@ -6474,7 +6474,7 @@ pub fn list_nodes_summary(req: ListNodesSummaryRequest) -> ListNodesSummaryResul
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_NODES_SUMMARY, to, move call, move about)? {
@@ -6555,7 +6555,7 @@ pub fn list_ops_item_events(req: ListOpsItemEventsRequest) -> ListOpsItemEventsR
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPS_ITEM_EVENTS, to, move call, move about)? {
@@ -6632,7 +6632,7 @@ pub fn list_ops_item_related_items(req: ListOpsItemRelatedItemsRequest) -> ListO
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_OPS_ITEM_RELATED_ITEMS, to, move call, move about)? {
@@ -6782,7 +6782,7 @@ pub fn list_resource_compliance_summaries(req: ListResourceComplianceSummariesRe
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCE_COMPLIANCE_SUMMARIES, to, move call, move about)? {
@@ -6939,7 +6939,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     w.field("ResourceType", req.resource_type)
     w.field_str("ResourceId", req.resource_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TAGS_FOR_RESOURCE, to, move call, move about)? {
@@ -6987,7 +6987,7 @@ pub fn modify_document_permission(req: ModifyDocumentPermissionRequest) -> ()
     w.field_opt("AccountIdsToRemove", req.account_ids_to_remove)
     w.field_opt("SharedDocumentVersion", req.shared_document_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_DOCUMENT_PERMISSION, to, move call, move about)? {
@@ -7199,7 +7199,7 @@ pub fn put_parameter(req: PutParameterRequest) -> PutParameterResult
     w.field_opt("Policies", req.policies)
     w.field_opt("DataType", req.data_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PARAMETER, to, move call, move about)? {
@@ -7354,7 +7354,7 @@ pub fn register_default_host_management_configuration(req: RegisterDefaultHostMa
     w.field_opt("RoleArn", req.role_arn)
     w.field_opt("Overwrite", req.overwrite)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_DEFAULT_HOST_MANAGEMENT_CONFIGURATION, to, move call, move about)? {
@@ -7486,7 +7486,7 @@ pub fn register_target_with_maintenance_window(req: RegisterTargetWithMaintenanc
     w.field_opt("Description", req.description)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REGISTER_TARGET_WITH_MAINTENANCE_WINDOW, to, move call, move about)? {
@@ -7588,7 +7588,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceRequest) -> ()
     w.field_str("ResourceId", req.resource_id)
     w.field("TagKeys", req.tag_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REMOVE_TAGS_FROM_RESOURCE, to, move call, move about)? {
@@ -7723,7 +7723,7 @@ pub fn send_automation_signal(req: SendAutomationSignalRequest) -> ()
     w.field("SignalType", req.signal_type)
     w.field_opt("Payload", req.payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_AUTOMATION_SIGNAL, to, move call, move about)? {
@@ -7788,7 +7788,7 @@ pub fn send_command(req: SendCommandRequest) -> SendCommandResult
     w.field_opt("CloudWatchOutputConfig", req.cloud_watch_output_config)
     w.field_opt("AlarmConfiguration", req.alarm_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_COMMAND, to, move call, move about)? {
@@ -7937,7 +7937,7 @@ pub fn start_automation_execution(req: StartAutomationExecutionRequest) -> Start
     w.field_opt("AlarmConfiguration", req.alarm_configuration)
     w.field_opt("TargetLocationsURL", req.target_locations_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_AUTOMATION_EXECUTION, to, move call, move about)? {
@@ -8137,7 +8137,7 @@ pub fn stop_automation_execution(req: StopAutomationExecutionRequest) -> ()
     w.field_str("AutomationExecutionId", req.automation_execution_id)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(STOP_AUTOMATION_EXECUTION, to, move call, move about)? {
@@ -8304,7 +8304,7 @@ pub fn update_association(req: UpdateAssociationRequest) -> UpdateAssociationRes
     w.field_opt("AlarmConfiguration", req.alarm_configuration)
     w.field_opt("AssociationDispatchAssumeRole", req.association_dispatch_assume_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSOCIATION, to, move call, move about)? {
@@ -8463,7 +8463,7 @@ pub fn update_document(req: UpdateDocumentRequest) -> UpdateDocumentResult
     w.field_opt("TargetType", req.target_type)
     w.field_opt("CloudProviders", req.cloud_providers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DOCUMENT, to, move call, move about)? {
@@ -8563,7 +8563,7 @@ pub fn update_document_metadata(req: UpdateDocumentMetadataRequest) -> ()
     w.field_opt("DocumentVersion", req.document_version)
     w.field("DocumentReviews", req.document_reviews)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DOCUMENT_METADATA, to, move call, move about)? {
@@ -8954,7 +8954,7 @@ pub fn update_patch_baseline(req: UpdatePatchBaselineRequest) -> UpdatePatchBase
     w.field_opt("AvailableSecurityUpdatesComplianceStatus", req.available_security_updates_compliance_status)
     w.field_opt("Replace", req.replace)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PATCH_BASELINE, to, move call, move about)? {

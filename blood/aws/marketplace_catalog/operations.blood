@@ -515,7 +515,7 @@ pub fn list_change_sets(req: ListChangeSetsRequest) -> ListChangeSetsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CHANGE_SETS, to, move call, move about)? {
@@ -604,7 +604,7 @@ pub fn list_entities(req: ListEntitiesRequest) -> ListEntitiesResponse
     w.field_opt("EntityTypeFilters", req.entity_type_filters)
     w.field_opt("EntityTypeSort", req.entity_type_sort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENTITIES, to, move call, move about)? {

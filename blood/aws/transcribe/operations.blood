@@ -107,7 +107,7 @@ pub fn create_language_model(req: CreateLanguageModelRequest) -> CreateLanguageM
     w.field_opt("EncryptionConfiguration", req.encryption_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LANGUAGE_MODEL, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn create_medical_vocabulary(req: CreateMedicalVocabularyRequest) -> CreateM
     w.field_str("VocabularyFileUri", req.vocabulary_file_uri)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEDICAL_VOCABULARY, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_vocabulary(req: CreateVocabularyRequest) -> CreateVocabularyRespon
     w.field_opt("DataAccessRoleArn", req.data_access_role_arn)
     w.field_opt("EncryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOCABULARY, to, move call, move about)? {
@@ -275,7 +275,7 @@ pub fn create_vocabulary_filter(req: CreateVocabularyFilterRequest) -> CreateVoc
     w.field_opt("DataAccessRoleArn", req.data_access_role_arn)
     w.field_opt("EncryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_VOCABULARY_FILTER, to, move call, move about)? {
@@ -1180,7 +1180,7 @@ pub fn list_call_analytics_jobs(req: ListCallAnalyticsJobsRequest) -> ListCallAn
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CALL_ANALYTICS_JOBS, to, move call, move about)? {
@@ -1241,7 +1241,7 @@ pub fn list_language_models(req: ListLanguageModelsRequest) -> ListLanguageModel
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LANGUAGE_MODELS, to, move call, move about)? {
@@ -1302,7 +1302,7 @@ pub fn list_medical_scribe_jobs(req: ListMedicalScribeJobsRequest) -> ListMedica
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MEDICAL_SCRIBE_JOBS, to, move call, move about)? {
@@ -1363,7 +1363,7 @@ pub fn list_medical_transcription_jobs(req: ListMedicalTranscriptionJobsRequest)
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MEDICAL_TRANSCRIPTION_JOBS, to, move call, move about)? {
@@ -1424,7 +1424,7 @@ pub fn list_medical_vocabularies(req: ListMedicalVocabulariesRequest) -> ListMed
     w.field_opt("StateEquals", req.state_equals)
     w.field_opt("NameContains", req.name_contains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_MEDICAL_VOCABULARIES, to, move call, move about)? {
@@ -1529,7 +1529,7 @@ pub fn list_transcription_jobs(req: ListTranscriptionJobsRequest) -> ListTranscr
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TRANSCRIPTION_JOBS, to, move call, move about)? {
@@ -1590,7 +1590,7 @@ pub fn list_vocabularies(req: ListVocabulariesRequest) -> ListVocabulariesRespon
     w.field_opt("StateEquals", req.state_equals)
     w.field_opt("NameContains", req.name_contains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_VOCABULARIES, to, move call, move about)? {
@@ -1746,7 +1746,7 @@ pub fn start_call_analytics_job(req: StartCallAnalyticsJobRequest) -> StartCallA
     w.field_opt("Tags", req.tags)
     w.field_opt("ChannelDefinitions", req.channel_definitions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_CALL_ANALYTICS_JOB, to, move call, move about)? {
@@ -1820,7 +1820,7 @@ pub fn start_medical_scribe_job(req: StartMedicalScribeJobRequest) -> StartMedic
     w.field_opt("Tags", req.tags)
     w.field_opt("MedicalScribeContext", req.medical_scribe_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_MEDICAL_SCRIBE_JOB, to, move call, move about)? {
@@ -1896,7 +1896,7 @@ pub fn start_medical_transcription_job(req: StartMedicalTranscriptionJobRequest)
     w.field("Type", req.r#type)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_MEDICAL_TRANSCRIPTION_JOB, to, move call, move about)? {
@@ -1974,7 +1974,7 @@ pub fn start_transcription_job(req: StartTranscriptionJobRequest) -> StartTransc
     w.field_opt("LanguageIdSettings", req.language_id_settings)
     w.field_opt("ToxicityDetection", req.toxicity_detection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TRANSCRIPTION_JOB, to, move call, move about)? {
@@ -2089,7 +2089,7 @@ pub fn transcribe_audio(req: TranscribeAudioRequest) -> TranscribeAudioResponse
     w.field_opt("ContentRedaction", req.content_redaction)
     w.field_opt("OutputConfiguration", req.output_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TRANSCRIBE_AUDIO, to, move call, move about)? {
@@ -2283,7 +2283,7 @@ pub fn update_medical_vocabulary(req: UpdateMedicalVocabularyRequest) -> UpdateM
     w.field("LanguageCode", req.language_code)
     w.field_str("VocabularyFileUri", req.vocabulary_file_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEDICAL_VOCABULARY, to, move call, move about)? {
@@ -2336,7 +2336,7 @@ pub fn update_vocabulary(req: UpdateVocabularyRequest) -> UpdateVocabularyRespon
     w.field_opt("DataAccessRoleArn", req.data_access_role_arn)
     w.field_opt("EncryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_VOCABULARY, to, move call, move about)? {

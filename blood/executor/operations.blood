@@ -51,7 +51,7 @@ pub fn accounts_check_credentials(req: AccountsCheckCredentialsRequest) -> Optio
     w.field_str("method", req.method)
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACCOUNTS_CHECK_CREDENTIALS, to, move call, move about)? {
@@ -518,7 +518,7 @@ pub fn app_data_query(req: AppDataQueryRequest) -> std.json.Value
     w.field_str("name", req.name)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APP_DATA_QUERY, to, move call, move about)? {
@@ -722,7 +722,7 @@ pub fn app_management_label_package_version(req: AppManagementLabelPackageVersio
     w.field_patch("severity", req.severity)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APP_MANAGEMENT_LABEL_PACKAGE_VERSION, to, move call, move about)? {
@@ -1114,7 +1114,7 @@ pub fn app_management_publish_version(req: AppManagementPublishVersionRequest) -
     w.field_str("commit", req.commit)
     w.field_patch("visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APP_MANAGEMENT_PUBLISH_VERSION, to, move call, move about)? {
@@ -1505,7 +1505,7 @@ pub fn app_records_database(req: AppRecordsDatabaseRequest) -> AppRecordsDatabas
     w.field_str("sql", req.sql)
     w.field_patch("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APP_RECORDS_DATABASE, to, move call, move about)? {
@@ -1595,7 +1595,7 @@ pub fn app_records_query(req: AppRecordsQueryRequest) -> AppRecordsQueryResponse
     w.field_str("sql", req.sql)
     w.field_patch("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APP_RECORDS_QUERY, to, move call, move about)? {
@@ -2229,7 +2229,7 @@ pub fn commit_app(req: CommitAppRequest) -> CommitAppResponse
     w.field("files", req.files)
     w.field_str("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_APP, to, move call, move about)? {
@@ -2326,7 +2326,7 @@ pub fn complete_webhook_setup(req: CompleteWebhookSetupRequest) -> CompleteWebho
     w.field("state", req.state)
     w.field_patch("secret", req.secret)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_WEBHOOK_SETUP, to, move call, move about)? {
@@ -2765,7 +2765,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     w.field_str("name", req.name)
     w.field("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APP, to, move call, move about)? {
@@ -2901,7 +2901,7 @@ pub fn create_mcp_connection(req: CreateMcpConnectionRequest) -> CreateMcpConnec
     w.field("apps", req.apps)
     w.field_opt("toolMode", req.tool_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MCP_CONNECTION, to, move call, move about)? {
@@ -2985,7 +2985,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     w.field_str("sourceAccount", req.source_account)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WEBHOOK, to, move call, move about)? {
@@ -3231,7 +3231,7 @@ pub fn deploy_new_app(req: DeployNewAppRequest) -> DeployNewAppResponse
     w.field_str("name", req.name)
     w.field("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPLOY_NEW_APP, to, move call, move about)? {
@@ -4966,7 +4966,7 @@ pub fn import_app(req: ImportAppRequest) -> ImportAppResponse
     w.begin_object()
     w.field("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_APP, to, move call, move about)? {
@@ -6718,7 +6718,7 @@ pub fn mutate_app_data(req: MutateAppDataRequest) -> std.json.Value
     w.field_str("name", req.name)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATE_APP_DATA, to, move call, move about)? {
@@ -7139,7 +7139,7 @@ pub fn register_oauth_client(req: RegisterOauthClientRequest) -> RegisterOauthCl
     w.field_patch("clientSecret", req.client_secret)
     w.field_patch("audience", req.audience)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_OAUTH_CLIENT, to, move call, move about)? {
@@ -7761,7 +7761,7 @@ pub fn resource_access_share_app(req: ResourceAccessShareAppRequest) -> Resource
     w.field("audience", req.audience)
     w.field_str("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(RESOURCE_ACCESS_SHARE_APP, to, move call, move about)? {
@@ -7938,7 +7938,7 @@ pub fn run_tool(req: RunToolRequest) -> RunToolResponseBody
     w.field_patch("version", req.version)
     w.field_patch("deployment", req.deployment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_TOOL, to, move call, move about)? {
@@ -8214,7 +8214,7 @@ pub fn schedules_configure(req: SchedulesConfigureRequest) -> SchedulesConfigure
     w.field_patch("approvalMode", req.approval_mode)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SCHEDULES_CONFIGURE, to, move call, move about)? {
@@ -8774,7 +8774,7 @@ pub fn start_workflow(req: StartWorkflowRequest) -> StartWorkflowResponseBody
     w.field("input", req.input)
     w.field_patch("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_WORKFLOW, to, move call, move about)? {
@@ -8853,7 +8853,7 @@ pub fn submit_account(req: SubmitAccountRequest) -> SubmitAccountResponse
     w.field_patch("label", req.label)
     w.field("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_ACCOUNT, to, move call, move about)? {
@@ -8996,7 +8996,7 @@ pub fn subscribe_app_data(req: SubscribeAppDataRequest) -> ()
     w.field_str("name", req.name)
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBSCRIBE_APP_DATA, to, move call, move about)? {
@@ -9408,7 +9408,7 @@ pub fn tools_call(req: ToolsCallRequest) -> std.json.Value
     w.field_patch("version", req.version)
     w.field_patch("deployment", req.deployment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TOOLS_CALL, to, move call, move about)? {
@@ -9908,7 +9908,7 @@ pub fn update_mcp_connection(req: UpdateMcpConnectionRequest) -> UpdateMcpConnec
     w.field("apps", req.apps)
     w.field_opt("toolMode", req.tool_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MCP_CONNECTION, to, move call, move about)? {
@@ -9981,7 +9981,7 @@ pub fn update_oauth_client(req: UpdateOauthClientRequest) -> UpdateOauthClientRe
     w.field_patch("audience", req.audience)
     w.field_str("revision", req.revision)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OAUTH_CLIENT, to, move call, move about)? {
@@ -10068,7 +10068,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> UpdateScheduleResponse
     w.field("enabled", req.enabled)
     w.field_patch("approvalMode", req.approval_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEDULE, to, move call, move about)? {
@@ -10212,7 +10212,7 @@ pub fn webhooks_configure_source(req: WebhooksConfigureSourceRequest) -> Webhook
     w.begin_object()
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEBHOOKS_CONFIGURE_SOURCE, to, move call, move about)? {

@@ -925,7 +925,7 @@ pub fn create_gre_tunnel(req: CreateGreTunnelRequest) -> CreateGreTunnelResponse
     w.field_str("name", req.name)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_magic_new_hc_target is .Some(v) {
@@ -985,7 +985,7 @@ pub fn create_ipsec_tunnel(req: CreateIpsecTunnelRequest) -> CreateIpsecTunnelRe
     w.field_opt("psk", req.psk)
     w.field_opt("replay_protection", req.replay_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_magic_new_hc_target is .Some(v) {
@@ -1036,7 +1036,7 @@ pub fn create_pcap(req: CreatePcapRequest) -> Option<CreatePcapResponseResult>
     w.field_opt("colo_name", req.colo_name)
     w.field_opt("destination_conf", req.destination_conf)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PCAP, to, move call, move about)? {
@@ -1108,7 +1108,7 @@ pub fn create_redundancy_group(req: CreateRedundancyGroupRequest) -> CreateRedun
     w.field_opt("members", req.members)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REDUNDANCY_GROUP, to, move call, move about)? {
@@ -1255,7 +1255,7 @@ pub fn create_site_acl(req: CreateSiteAclRequest) -> CreateSiteAclResponse
     w.field_opt("protocols", req.protocols)
     w.field_opt("unidirectional", req.unidirectional)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_ACL, to, move call, move about)? {
@@ -1450,7 +1450,7 @@ pub fn create_site_wan(req: CreateSiteWanRequest) -> Option<Vec<MagicWan>>
     w.field_opt("static_addressing", req.static_addressing)
     w.field_opt("vlan_tag", req.vlan_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITE_WAN, to, move call, move about)? {
@@ -2404,7 +2404,7 @@ pub fn edit_site_acl(req: EditSiteAclRequest) -> EditSiteAclResponse
     w.field_opt("protocols", req.protocols)
     w.field_opt("unidirectional", req.unidirectional)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SITE_ACL, to, move call, move about)? {
@@ -2605,7 +2605,7 @@ pub fn edit_site_wan(req: EditSiteWanRequest) -> EditSiteWanResponse
     w.field_opt("static_addressing", req.static_addressing)
     w.field_opt("vlan_tag", req.vlan_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_SITE_WAN, to, move call, move about)? {
@@ -5104,7 +5104,7 @@ pub fn update_cf1_site(req: UpdateCf1SiteRequest) -> UpdateCf1SiteResponse
     w.field_opt("location", req.location)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CF1_SITE, to, move call, move about)? {
@@ -5150,7 +5150,7 @@ pub fn update_cf_interconnect(req: UpdateCfInterconnectRequest) -> UpdateCfInter
     w.field_opt("mtu", req.mtu)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_magic_new_hc_target is .Some(v) {
@@ -5205,7 +5205,7 @@ pub fn update_gre_tunnel(req: UpdateGreTunnelRequest) -> UpdateGreTunnelResponse
     w.field_str("name", req.name)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_magic_new_hc_target is .Some(v) {
@@ -5268,7 +5268,7 @@ pub fn update_ipsec_tunnel(req: UpdateIpsecTunnelRequest) -> UpdateIpsecTunnelRe
     w.field_opt("psk", req.psk)
     w.field_opt("replay_protection", req.replay_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_magic_new_hc_target is .Some(v) {
@@ -5316,7 +5316,7 @@ pub fn update_redundancy_group(req: UpdateRedundancyGroupRequest) -> UpdateRedun
     w.field_opt("members", req.members)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REDUNDANCY_GROUP, to, move call, move about)? {
@@ -5471,7 +5471,7 @@ pub fn update_site_acl(req: UpdateSiteAclRequest) -> UpdateSiteAclResponse
     w.field_opt("protocols", req.protocols)
     w.field_opt("unidirectional", req.unidirectional)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SITE_ACL, to, move call, move about)? {
@@ -5672,7 +5672,7 @@ pub fn update_site_wan(req: UpdateSiteWanRequest) -> UpdateSiteWanResponse
     w.field_opt("static_addressing", req.static_addressing)
     w.field_opt("vlan_tag", req.vlan_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SITE_WAN, to, move call, move about)? {

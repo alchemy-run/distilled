@@ -328,7 +328,7 @@ pub fn create_request_asset_multipart(req: CreateRequestAssetMultipartRequest) -
     w.field_str("file_name", req.file_name)
     w.field("file_size", req.file_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REQUEST_ASSET_MULTIPART, to, move call, move about)? {
@@ -912,7 +912,7 @@ pub fn replace_priority_intelligence_profile(req: ReplacePriorityIntelligencePro
     w.field_opt("revision", req.revision)
     w.field_opt("profile", req.profile)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_PRIORITY_INTELLIGENCE_PROFILE, to, move call, move about)? {
@@ -1032,7 +1032,7 @@ pub fn search_threat_intel(req: SearchThreatIntelRequest) -> SearchThreatIntelRe
     w.field_opt("limit", req.limit)
     w.field_str("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_THREAT_INTEL, to, move call, move about)? {
@@ -1073,7 +1073,7 @@ pub fn triage_priority_intelligence_match(req: TriagePriorityIntelligenceMatchRe
     w.field("matches", req.matches)
     w.field("triage_state", req.triage_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(TRIAGE_PRIORITY_INTELLIGENCE_MATCH, to, move call, move about)? {
@@ -1173,7 +1173,7 @@ pub fn update_threat_intel_dataset_preference(req: UpdateThreatIntelDatasetPrefe
     w.field("datasetIds", req.dataset_ids)
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_THREAT_INTEL_DATASET_PREFERENCE, to, move call, move about)? {

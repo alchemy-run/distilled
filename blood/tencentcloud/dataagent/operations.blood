@@ -77,7 +77,7 @@ pub fn append_knowledge_task(req: AppendKnowledgeTaskRequest) -> AppendKnowledge
     w.field_opt("FileId", req.file_id)
     w.field_opt("Documents", req.documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

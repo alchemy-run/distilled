@@ -166,7 +166,7 @@ pub fn add_assigned_user(req: AddAssignedUserRequest) -> SuccessResponse
     w.field_str("user", req.user)
     w.field("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ASSIGNED_USER, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn add_group_participants(req: AddGroupParticipantsRequest) -> ()
     w.field("messaging_product", req.messaging_product)
     w.field("participants", req.participants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_GROUP_PARTICIPANTS, to, move call, move about)? {
@@ -308,7 +308,7 @@ pub fn approve_join_requests(req: ApproveJoinRequestsRequest) -> ApproveJoinRequ
     w.field("messaging_product", req.messaging_product)
     w.field("join_requests", req.join_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_JOIN_REQUESTS, to, move call, move about)? {
@@ -553,7 +553,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     w.field_opt("description", req.description)
     w.field_opt("join_approval_mode", req.join_approval_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -594,7 +594,7 @@ pub fn create_group_invite_link(req: CreateGroupInviteLinkRequest) -> CreateGrou
     w.begin_object()
     w.field("messaging_product", req.messaging_product)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_INVITE_LINK, to, move call, move about)? {
@@ -646,7 +646,7 @@ pub fn create_message_template(req: CreateMessageTemplateRequest) -> CreateMessa
     w.field_opt("language", req.language)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGE_TEMPLATE, to, move call, move about)? {
@@ -885,7 +885,7 @@ pub fn create_whats_app_business_account_schedule(req: CreateWhatsAppBusinessAcc
     w.field_opt("is_active", req.is_active)
     w.field_opt("recurrence_pattern", req.recurrence_pattern)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHATS_APP_BUSINESS_ACCOUNT_SCHEDULE, to, move call, move about)? {
@@ -947,7 +947,7 @@ pub fn create_whats_app_business_solution(req: CreateWhatsAppBusinessSolutionReq
     w.field("partner_permissions", req.partner_permissions)
     w.field_str("solution_name", req.solution_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WHATS_APP_BUSINESS_SOLUTION, to, move call, move about)? {
@@ -1060,7 +1060,7 @@ pub fn delete_group_invite_link(req: DeleteGroupInviteLinkRequest) -> DeleteGrou
     w.begin_object()
     w.field("messaging_product", req.messaging_product)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_GROUP_INVITE_LINK, to, move call, move about)? {
@@ -4541,7 +4541,7 @@ pub fn register_whats_app_business_phone_number(req: RegisterWhatsAppBusinessPho
     w.field_opt("data_localization_region", req.data_localization_region)
     w.field_opt("meta_store_retention_minutes", req.meta_store_retention_minutes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_WHATS_APP_BUSINESS_PHONE_NUMBER, to, move call, move about)? {
@@ -4586,7 +4586,7 @@ pub fn reject_join_requests(req: RejectJoinRequestsRequest) -> RejectJoinRequest
     w.field("messaging_product", req.messaging_product)
     w.field("join_requests", req.join_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(REJECT_JOIN_REQUESTS, to, move call, move about)? {
@@ -4704,7 +4704,7 @@ pub fn reject_solution_request(req: RejectSolutionRequestRequest) -> SolutionRej
     w.field_opt("rejection_reason", req.rejection_reason)
     w.field_opt("partner_app_id", req.partner_app_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REJECT_SOLUTION_REQUEST, to, move call, move about)? {
@@ -4804,7 +4804,7 @@ pub fn remove_group_participants(req: RemoveGroupParticipantsRequest) -> ()
     w.field("messaging_product", req.messaging_product)
     w.field("participants", req.participants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(REMOVE_GROUP_PARTICIPANTS, to, move call, move about)? {
@@ -4860,7 +4860,7 @@ pub fn request_pre_verified_phone_number_code(req: RequestPreVerifiedPhoneNumber
     w.field("code_method", req.code_method)
     w.field_str("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_PRE_VERIFIED_PHONE_NUMBER_CODE, to, move call, move about)? {
@@ -4915,7 +4915,7 @@ pub fn request_verification_code(req: RequestVerificationCodeRequest) -> Request
     w.field("code_method", req.code_method)
     w.field_str("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_VERIFICATION_CODE, to, move call, move about)? {
@@ -4971,7 +4971,7 @@ pub fn send_encrypted_message(req: SendEncryptedMessageRequest) -> EncryptedMess
     w.field("messaging_product", req.messaging_product)
     w.field_str("encrypted_contents", req.encrypted_contents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_ENCRYPTED_MESSAGE, to, move call, move about)? {
@@ -5344,7 +5344,7 @@ pub fn set_solution_migration_intent(req: SetSolutionMigrationIntentRequest) -> 
     w.field_opt("migration_reason", req.migration_reason)
     w.field_opt("scheduled_migration_time", req.scheduled_migration_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_SOLUTION_MIGRATION_INTENT, to, move call, move about)? {
@@ -5622,7 +5622,7 @@ pub fn update_business_compliance_info(req: UpdateBusinessComplianceInfoRequest)
     w.field("grievance_officer_details", req.grievance_officer_details)
     w.field("customer_care_details", req.customer_care_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_COMPLIANCE_INFO, to, move call, move about)? {
@@ -5769,7 +5769,7 @@ pub fn update_group_settings(req: UpdateGroupSettingsRequest) -> ()
     w.field_opt("description", req.description)
     w.field_opt("profile_picture_file", req.profile_picture_file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_GROUP_SETTINGS, to, move call, move about)? {
@@ -5946,7 +5946,7 @@ pub fn update_phone_number(req: UpdatePhoneNumberRequest) -> UpdatePhoneNumberRe
     w.field_opt("new_display_name", req.new_display_name)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PHONE_NUMBER, to, move call, move about)? {
@@ -6102,7 +6102,7 @@ pub fn update_whats_app_business_profile(req: UpdateWhatsAppBusinessProfileReque
     w.field_opt("websites", req.websites)
     w.field_opt("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WHATS_APP_BUSINESS_PROFILE, to, move call, move about)? {
@@ -6163,7 +6163,7 @@ pub fn update_whats_app_business_profile_information(req: UpdateWhatsAppBusiness
     w.field_opt("websites", req.websites)
     w.field_opt("vertical", req.vertical)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WHATS_APP_BUSINESS_PROFILE_INFORMATION, to, move call, move about)? {

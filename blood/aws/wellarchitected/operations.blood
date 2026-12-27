@@ -228,7 +228,7 @@ pub fn create_agent_context(req: CreateAgentContextRequest) -> CreateAgentContex
     w.field("contextType", req.context_type)
     w.field("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT_CONTEXT, to, move call, move about)? {
@@ -292,7 +292,7 @@ pub fn create_agent_goal(req: CreateAgentGoalRequest) -> CreateAgentGoalResponse
     w.field("title", req.title)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT_GOAL, to, move call, move about)? {
@@ -357,7 +357,7 @@ pub fn create_agent_organizational_profile(req: CreateAgentOrganizationalProfile
     w.field_opt("organizationalAggregationConfiguration", req.organizational_aggregation_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT_ORGANIZATIONAL_PROFILE, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn create_agent_organizational_report(req: CreateAgentOrganizationalReportRe
     w.field_opt("label", req.label)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT_ORGANIZATIONAL_REPORT, to, move call, move about)? {
@@ -480,7 +480,7 @@ pub fn create_agent_profile(req: CreateAgentProfileRequest) -> CreateAgentProfil
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AGENT_PROFILE, to, move call, move about)? {
@@ -1007,7 +1007,7 @@ pub fn create_workload(req: CreateWorkloadInput) -> CreateWorkloadOutput
     w.field_opt("ReviewTemplateArns", req.review_template_arns)
     w.field_opt("JiraConfiguration", req.jira_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKLOAD, to, move call, move about)? {
@@ -1074,7 +1074,7 @@ pub fn create_workload_share(req: CreateWorkloadShareInput) -> CreateWorkloadSha
     w.field("PermissionType", req.permission_type)
     w.field_str("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKLOAD_SHARE, to, move call, move about)? {
@@ -5246,7 +5246,7 @@ pub fn put_agent_preferences(req: PutAgentPreferencesRequest) -> ()
     w.begin_object()
     w.field("preferences", req.preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_AGENT_PREFERENCES, to, move call, move about)? {
@@ -5358,7 +5358,7 @@ pub fn put_agent_recommendation_feedback(req: PutAgentRecommendationFeedbackRequ
     w.field_opt("feedbackCategory", req.feedback_category)
     w.field_opt("comments", req.comments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_AGENT_RECOMMENDATION_FEEDBACK, to, move call, move about)? {
@@ -5474,7 +5474,7 @@ pub fn send_agent_organizational_report_data_to_s3(req: SendAgentOrganizationalR
     w.field_str("bucketArn", req.bucket_arn)
     w.field_str("objectKey", req.object_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_AGENT_ORGANIZATIONAL_REPORT_DATA_TO_S3, to, move call, move about)? {
@@ -5687,7 +5687,7 @@ pub fn update_agent_context(req: UpdateAgentContextRequest) -> UpdateAgentContex
     w.field_opt("title", req.title)
     w.field_opt("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_CONTEXT, to, move call, move about)? {
@@ -5745,7 +5745,7 @@ pub fn update_agent_goal(req: UpdateAgentGoalRequest) -> UpdateAgentGoalResponse
     w.field_opt("title", req.title)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_GOAL, to, move call, move about)? {
@@ -5817,7 +5817,7 @@ pub fn update_agent_organizational_profile(req: UpdateAgentOrganizationalProfile
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("organizationalAggregationConfiguration", req.organizational_aggregation_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_ORGANIZATIONAL_PROFILE, to, move call, move about)? {
@@ -5891,7 +5891,7 @@ pub fn update_agent_profile(req: UpdateAgentProfileRequest) -> UpdateAgentProfil
     w.field_opt("pillars", req.pillars)
     w.field_opt("deletionProtection", req.deletion_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_PROFILE, to, move call, move about)? {
@@ -5947,7 +5947,7 @@ pub fn update_agent_recommendation_status(req: UpdateAgentRecommendationStatusRe
     w.field("status", req.status)
     w.field_opt("updateReason", req.update_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AGENT_RECOMMENDATION_STATUS, to, move call, move about)? {
@@ -6009,7 +6009,7 @@ pub fn update_answer(req: UpdateAnswerInput) -> UpdateAnswerOutput
     w.field_opt("IsApplicable", req.is_applicable)
     w.field_opt("Reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ANSWER, to, move call, move about)? {
@@ -6061,7 +6061,7 @@ pub fn update_global_settings(req: UpdateGlobalSettingsInput) -> ()
     w.field_opt("DiscoveryIntegrationStatus", req.discovery_integration_status)
     w.field_opt("JiraConfiguration", req.jira_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GLOBAL_SETTINGS, to, move call, move about)? {
@@ -6117,7 +6117,7 @@ pub fn update_integration(req: UpdateIntegrationInput) -> ()
     w.field_str("ClientRequestToken", req.client_request_token)
     w.field("IntegratingService", req.integrating_service)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_INTEGRATION, to, move call, move about)? {
@@ -6354,7 +6354,7 @@ pub fn update_review_template_answer(req: UpdateReviewTemplateAnswerInput) -> Up
     w.field_opt("IsApplicable", req.is_applicable)
     w.field_opt("Reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REVIEW_TEMPLATE_ANSWER, to, move call, move about)? {
@@ -6469,7 +6469,7 @@ pub fn update_share_invitation(req: UpdateShareInvitationInput) -> UpdateShareIn
     w.begin_object()
     w.field("ShareInvitationAction", req.share_invitation_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SHARE_INVITATION, to, move call, move about)? {
@@ -6540,7 +6540,7 @@ pub fn update_workload(req: UpdateWorkloadInput) -> UpdateWorkloadOutput
     w.field_opt("Applications", req.applications)
     w.field_opt("JiraConfiguration", req.jira_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKLOAD, to, move call, move about)? {
@@ -6597,7 +6597,7 @@ pub fn update_workload_share(req: UpdateWorkloadShareInput) -> UpdateWorkloadSha
     w.begin_object()
     w.field("PermissionType", req.permission_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKLOAD_SHARE, to, move call, move about)? {

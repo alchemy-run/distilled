@@ -551,7 +551,7 @@ pub fn submit_glam_pic_job(req: SubmitGlamPicJobRequest) -> SubmitGlamPicJobResp
     w.field_opt("LogoAdd", req.logo_add)
     w.field_opt("LogoParam", req.logo_param)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

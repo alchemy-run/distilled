@@ -57,7 +57,7 @@ pub fn apply_guardrail(req: ApplyGuardrailRequest) -> ApplyGuardrailResponse
     w.field("content", req.content)
     w.field_opt("outputScope", req.output_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(APPLY_GUARDRAIL, to, move call, move about)? {
@@ -407,7 +407,7 @@ pub fn count_tokens(req: CountTokensRequest) -> CountTokensResponse
     w.begin_object()
     w.field("input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(COUNT_TOKENS, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn invoke_guardrail_checks(req: InvokeGuardrailChecksRequest) -> InvokeGuard
     w.field("messages", req.messages)
     w.field("checks", req.checks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INVOKE_GUARDRAIL_CHECKS, to, move call, move about)? {

@@ -61,7 +61,7 @@ pub fn create_projects_scan_configs(req: CreateProjectsScanConfigsRequest) -> Sc
     w.field_opt("blacklistPatterns", req.blacklist_patterns)
     w.field_opt("schedule", req.schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SCAN_CONFIGS, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn patch_projects_scan_configs(req: PatchProjectsScanConfigsRequest) -> Scan
     w.field_opt("blacklistPatterns", req.blacklist_patterns)
     w.field_opt("schedule", req.schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SCAN_CONFIGS, to, move call, move about)? {

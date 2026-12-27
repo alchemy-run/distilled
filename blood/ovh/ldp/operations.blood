@@ -355,7 +355,7 @@ pub fn create_dbaas_log_output_graylog_stream(req: CreateDbaasLogOutputGraylogSt
     w.field_str("title", req.title)
     w.field_patch("webSocketEnabled", req.web_socket_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DBAAS_LOG_OUTPUT_GRAYLOG_STREAM, to, move call, move about)? {
@@ -413,7 +413,7 @@ pub fn create_dbaas_log_output_graylog_stream_alert(req: CreateDbaasLogOutputGra
     w.field_str("title", req.title)
     w.field_patch("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DBAAS_LOG_OUTPUT_GRAYLOG_STREAM_ALERT, to, move call, move about)? {
@@ -502,7 +502,7 @@ pub fn create_dbaas_log_output_graylog_stream_rule(req: CreateDbaasLogOutputGray
     w.field("operator", req.operator)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DBAAS_LOG_OUTPUT_GRAYLOG_STREAM_RULE, to, move call, move about)? {
@@ -964,7 +964,7 @@ pub fn create_dbaas_log_role_permission_dashboard(req: CreateDbaasLogRolePermiss
     w.field_str("dashboardId", req.dashboard_id)
     w.field_patch("permissionType", req.permission_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DBAAS_LOG_ROLE_PERMISSION_DASHBOARD, to, move call, move about)? {
@@ -1012,7 +1012,7 @@ pub fn create_dbaas_log_role_permission_index(req: CreateDbaasLogRolePermissionI
     w.field_str("indexId", req.index_id)
     w.field_patch("permissionType", req.permission_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DBAAS_LOG_ROLE_PERMISSION_INDEX, to, move call, move about)? {
@@ -1060,7 +1060,7 @@ pub fn create_dbaas_log_role_permission_osd(req: CreateDbaasLogRolePermissionOsd
     w.field_str("osdId", req.osd_id)
     w.field_patch("permissionType", req.permission_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DBAAS_LOG_ROLE_PERMISSION_OSD, to, move call, move about)? {
@@ -4462,7 +4462,7 @@ pub fn put_dbaas_log_input_configuration_flowgger(req: PutDbaasLogInputConfigura
     w.field("logFormat", req.log_format)
     w.field("logFraming", req.log_framing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DBAAS_LOG_INPUT_CONFIGURATION_FLOWGGER, to, move call, move about)? {
@@ -4611,7 +4611,7 @@ pub fn put_dbaas_log_output_graylog_stream(req: PutDbaasLogOutputGraylogStreamRe
     w.field_str("title", req.title)
     w.field_patch("webSocketEnabled", req.web_socket_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DBAAS_LOG_OUTPUT_GRAYLOG_STREAM, to, move call, move about)? {
@@ -4670,7 +4670,7 @@ pub fn put_dbaas_log_output_graylog_stream_alert(req: PutDbaasLogOutputGraylogSt
     w.field_str("title", req.title)
     w.field_patch("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DBAAS_LOG_OUTPUT_GRAYLOG_STREAM_ALERT, to, move call, move about)? {

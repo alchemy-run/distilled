@@ -50,7 +50,7 @@ pub fn get_estimated_carbon_emissions(req: GetEstimatedCarbonEmissionsRequest) -
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ESTIMATED_CARBON_EMISSIONS, to, move call, move about)? {
@@ -133,7 +133,7 @@ pub fn get_estimated_carbon_emissions_dimension_values(req: GetEstimatedCarbonEm
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ESTIMATED_CARBON_EMISSIONS_DIMENSION_VALUES, to, move call, move about)? {
@@ -220,7 +220,7 @@ pub fn get_estimated_water_allocation(req: GetEstimatedWaterAllocationRequest) -
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ESTIMATED_WATER_ALLOCATION, to, move call, move about)? {
@@ -303,7 +303,7 @@ pub fn get_estimated_water_allocation_dimension_values(req: GetEstimatedWaterAll
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ESTIMATED_WATER_ALLOCATION_DIMENSION_VALUES, to, move call, move about)? {

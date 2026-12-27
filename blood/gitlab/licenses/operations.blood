@@ -66,7 +66,7 @@ pub fn create_project_managed_license(req: CreateProjectManagedLicenseRequest) -
     w.field("name", req.name)
     w.field("approval_status", req.approval_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_MANAGED_LICENSE, to, move call, move about)? {
@@ -399,7 +399,7 @@ pub fn update_project_managed_license(req: UpdateProjectManagedLicenseRequest) -
     w.field_patch("name", req.name)
     w.field_patch("approval_status", req.approval_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_MANAGED_LICENSE, to, move call, move about)? {

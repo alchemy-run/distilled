@@ -38,7 +38,7 @@ pub fn add_one_to_one_nat(req: AddOneToOneNatRequest) -> AddOneToOneNatResponse
     w.field_opt("internalAddress", req.internal_address)
     w.field_opt("oneToOneNatSpec", req.one_to_one_nat_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ONE_TO_ONE_NAT, to, move call, move about)? {
@@ -73,7 +73,7 @@ pub fn attach_disk(req: AttachDiskRequest) -> AttachDiskResponse
     w.begin_object()
     w.field_opt("attachedDiskSpec", req.attached_disk_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_DISK, to, move call, move about)? {
@@ -110,7 +110,7 @@ pub fn attach_filesystem(req: AttachFilesystemRequest) -> AttachFilesystemRespon
     w.begin_object()
     w.field_opt("attachedFilesystemSpec", req.attached_filesystem_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_FILESYSTEM, to, move call, move about)? {
@@ -151,7 +151,7 @@ pub fn attach_network_interface(req: AttachNetworkInterfaceRequest) -> AttachNet
     w.field_opt("primaryV4AddressSpec", req.primary_v4_address_spec)
     w.field_opt("securityGroupIds", req.security_group_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_NETWORK_INTERFACE, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field_opt("application", req.application)
     w.field_opt("reservedInstancePoolId", req.reserved_instance_pool_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -697,7 +697,7 @@ pub fn relocate_instance(req: RelocateInstanceRequest) -> RelocateInstanceRespon
     w.field_opt("bootDiskPlacement", req.boot_disk_placement)
     w.field_opt("secondaryDiskPlacements", req.secondary_disk_placements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RELOCATE_INSTANCE, to, move call, move about)? {
@@ -919,7 +919,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -969,7 +969,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     w.field_opt("application", req.application)
     w.field_opt("reservedInstancePoolId", req.reserved_instance_pool_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {
@@ -1046,7 +1046,7 @@ pub fn update_network_interface(req: UpdateNetworkInterfaceRequest) -> UpdateNet
     w.field_opt("primaryV6AddressSpec", req.primary_v6_address_spec)
     w.field_opt("securityGroupIds", req.security_group_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_INTERFACE, to, move call, move about)? {

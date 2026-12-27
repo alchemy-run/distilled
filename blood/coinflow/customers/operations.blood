@@ -51,7 +51,7 @@ pub fn add_bank_account(req: AddBankAccountRequest) -> ()
     w.field_opt("plaidAccountType", req.plaid_account_type)
     w.field_opt("plaidAccountSubtype", req.plaid_account_subtype)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
@@ -153,7 +153,7 @@ pub fn create_card_for_customer(req: CreateCardForCustomerRequest) -> GetCustome
     w.begin_object()
     w.field("card", req.card)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))

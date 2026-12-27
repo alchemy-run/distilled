@@ -74,7 +74,7 @@ pub fn create_audio_transcription(req: CreateAudioTranscriptionRequest) -> Creat
     w.field_patch("stream", req.stream)
     w.field_patch("temperature", req.temperature)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUDIO_TRANSCRIPTION, to, move call, move about)? {
@@ -112,7 +112,7 @@ pub fn create_batch(req: CreateBatchRequest) -> Batch
     w.field("input_file_id", req.input_file_id)
     w.field_opt("output_expires_after", req.output_expires_after)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BATCH, to, move call, move about)? {
@@ -208,7 +208,7 @@ pub fn create_embedding(req: CreateEmbeddingRequest) -> CreateEmbeddingResponse
     w.field_opt("encoding_format", req.encoding_format)
     w.field_opt("dimensions", req.dimensions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMBEDDING, to, move call, move about)? {

@@ -130,7 +130,7 @@ pub fn add_error_tracking_issue_team_owner(req: AddErrorTrackingIssueTeamOwnerRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ERROR_TRACKING_ISSUE_TEAM_OWNER, to, move call, move about)? {
@@ -179,7 +179,7 @@ pub fn add_folder_item_parent(req: AddFolderItemParentRequest) -> FolderItemPare
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_FOLDER_ITEM_PARENT, to, move call, move about)? {
@@ -230,7 +230,7 @@ pub fn add_folder_items(req: AddFolderItemsRequest) -> FolderDetailResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_FOLDER_ITEMS, to, move call, move about)? {
@@ -322,7 +322,7 @@ pub fn add_role_to_restriction_query(req: AddRoleToRestrictionQueryRequest) -> (
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ROLE_TO_RESTRICTION_QUERY, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn add_security_agent_outreach_policy_domain(req: AddSecurityAgentOutreachPo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_SECURITY_AGENT_OUTREACH_POLICY_DOMAIN, to, move call, move about)? {
@@ -481,7 +481,7 @@ pub fn aggregate_cost_recommendations(req: AggregateCostRecommendationsRequest) 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AGGREGATE_COST_RECOMMENDATIONS, to, move call, move about)? {
@@ -519,7 +519,7 @@ pub fn anonymize_users(req: AnonymizeUsersRequest) -> AnonymizeUsersResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ANONYMIZE_USERS, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn bulk_create_ai_gateway_models(req: BulkCreateAiGatewayModelsRequest) -> A
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_CREATE_AI_GATEWAY_MODELS, to, move call, move about)? {
@@ -643,7 +643,7 @@ pub fn bulk_create_sample_log_generation_subscriptions(req: BulkCreateSampleLogG
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BULK_CREATE_SAMPLE_LOG_GENERATION_SUBSCRIPTIONS, to, move call, move about)? {
@@ -733,7 +733,7 @@ pub fn bulk_update_org_group_memberships(req: BulkUpdateOrgGroupMembershipsReque
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(BULK_UPDATE_ORG_GROUP_MEMBERSHIPS, to, move call, move about)? {
@@ -984,7 +984,7 @@ pub fn clone_form(req: CloneFormRequest) -> FormResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLONE_FORM, to, move call, move about)? {
@@ -1075,7 +1075,7 @@ pub fn complete_gpu_benchmark_dataset(req: CompleteGPUBenchmarkDatasetRequest) -
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_GPU_BENCHMARK_DATASET, to, move call, move about)? {
@@ -1206,7 +1206,7 @@ pub fn convert_job_result_to_signal(req: ConvertJobResultToSignalRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERT_JOB_RESULT_TO_SIGNAL, to, move call, move about)? {
@@ -1297,7 +1297,7 @@ pub fn create_agent_filtering_rule(req: CreateAgentFilteringRuleRequest) -> Metr
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_FILTERING_RULE, to, move call, move about)? {
@@ -1340,7 +1340,7 @@ pub fn create_ai_custom_rule(req: CreateAiCustomRuleRequest) -> AiCustomRuleResp
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_CUSTOM_RULE, to, move call, move about)? {
@@ -1385,7 +1385,7 @@ pub fn create_ai_custom_rule_revision(req: CreateAiCustomRuleRevisionRequest) ->
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_CUSTOM_RULE_REVISION, to, move call, move about)? {
@@ -1422,7 +1422,7 @@ pub fn create_ai_custom_ruleset(req: CreateAiCustomRulesetRequest) -> AiCustomRu
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_CUSTOM_RULESET, to, move call, move about)? {
@@ -1466,7 +1466,7 @@ pub fn create_ai_gateway_budget(req: CreateAiGatewayBudgetRequest) -> AiGatewayB
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_BUDGET, to, move call, move about)? {
@@ -1514,7 +1514,7 @@ pub fn create_ai_gateway_data_capture_override(req: CreateAiGatewayDataCaptureOv
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_DATA_CAPTURE_OVERRIDE, to, move call, move about)? {
@@ -1559,7 +1559,7 @@ pub fn create_ai_gateway_model(req: CreateAiGatewayModelRequest) -> AiGatewayMod
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_MODEL, to, move call, move about)? {
@@ -1600,7 +1600,7 @@ pub fn create_ai_gateway_model_group(req: CreateAiGatewayModelGroupRequest) -> A
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_MODEL_GROUP, to, move call, move about)? {
@@ -1644,7 +1644,7 @@ pub fn create_ai_gateway_provider(req: CreateAiGatewayProviderRequest) -> AiGate
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_PROVIDER, to, move call, move about)? {
@@ -1692,7 +1692,7 @@ pub fn create_ai_gateway_rate_limit(req: CreateAiGatewayRateLimitRequest) -> AiG
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_RATE_LIMIT, to, move call, move about)? {
@@ -1738,7 +1738,7 @@ pub fn create_ai_gateway_routing_rule(req: CreateAiGatewayRoutingRuleRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_GATEWAY_ROUTING_RULE, to, move call, move about)? {
@@ -1776,7 +1776,7 @@ pub fn create_ai_memory_violation_result(req: CreateAiMemoryViolationResultReque
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_MEMORY_VIOLATION_RESULT, to, move call, move about)? {
@@ -1851,7 +1851,7 @@ pub fn create_annotation(req: CreateAnnotationRequest) -> AnnotationResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANNOTATION, to, move call, move about)? {
@@ -1891,7 +1891,7 @@ pub fn create_anthropic_usage_and_costs_integration_account(req: CreateAnthropic
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANTHROPIC_USAGE_AND_COSTS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -1933,7 +1933,7 @@ pub fn create_application_security_data_scanner(req: CreateApplicationSecurityDa
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPLICATION_SECURITY_DATA_SCANNER, to, move call, move about)? {
@@ -1979,7 +1979,7 @@ pub fn create_archive_search(req: CreateArchiveSearchRequest) -> ArchiveSearchRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ARCHIVE_SEARCH, to, move call, move about)? {
@@ -2025,7 +2025,7 @@ pub fn create_aws_account_ccm_config(req: CreateAWSAccountCCMConfigRequest) -> A
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AWS_ACCOUNT_CCM_CONFIG, to, move call, move about)? {
@@ -2067,7 +2067,7 @@ pub fn create_aws_cloud_auth_intake_mapping(req: CreateAWSCloudAuthIntakeMapping
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AWS_CLOUD_AUTH_INTAKE_MAPPING, to, move call, move about)? {
@@ -2107,7 +2107,7 @@ pub fn create_aws_cloud_auth_persona_mapping(req: CreateAWSCloudAuthPersonaMappi
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AWS_CLOUD_AUTH_PERSONA_MAPPING, to, move call, move about)? {
@@ -2147,7 +2147,7 @@ pub fn create_azure_open_ai_integration_account(req: CreateAzureOpenAIIntegratio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AZURE_OPEN_AI_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -2196,7 +2196,7 @@ pub fn create_bandit(req: CreateBanditRequest) -> ExperimentsBanditV2DTO
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BANDIT, to, move call, move about)? {
@@ -2236,7 +2236,7 @@ pub fn create_chat_gpt_enterprise_integration_account(req: CreateChatGPTEnterpri
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHAT_GPT_ENTERPRISE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -2277,7 +2277,7 @@ pub fn create_claude_compliance_integration_account(req: CreateClaudeComplianceI
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLAUDE_COMPLIANCE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -2365,7 +2365,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTION, to, move call, move about)? {
@@ -2400,7 +2400,7 @@ pub fn create_core_weave_cloud_integration_account(req: CreateCoreWeaveCloudInte
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CORE_WEAVE_CLOUD_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -2446,7 +2446,7 @@ pub fn create_custom_rule(req: CreateCustomRuleRequest) -> CustomRuleResponse
     w.field_opt("_authentication_token", req.authentication_token)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CUSTOM_RULE, to, move call, move about)? {
@@ -2492,7 +2492,7 @@ pub fn create_custom_rule_revision(req: CreateCustomRuleRevisionRequest) -> ()
     w.field_opt("_authentication_token", req.authentication_token)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CUSTOM_RULE_REVISION, to, move call, move about)? {
@@ -2529,7 +2529,7 @@ pub fn create_custom_ruleset(req: CreateCustomRulesetRequest) -> CustomRulesetRe
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CUSTOM_RULESET, to, move call, move about)? {
@@ -2575,7 +2575,7 @@ pub fn create_dashboard_secure_embed(req: CreateDashboardSecureEmbedRequest) -> 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD_SECURE_EMBED, to, move call, move about)? {
@@ -2615,7 +2615,7 @@ pub fn create_databricks_integration_account(req: CreateDatabricksIntegrationAcc
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABRICKS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -2655,7 +2655,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> DatasetResponseSingle
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -2695,7 +2695,7 @@ pub fn create_elastic_cloud_integration_account(req: CreateElasticCloudIntegrati
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ELASTIC_CLOUD_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -2737,7 +2737,7 @@ pub fn create_event_pipeline(req: CreateEventPipelineRequest) -> EventPipelineRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT_PIPELINE, to, move call, move about)? {
@@ -2780,7 +2780,7 @@ pub fn create_fleet_access_scope_v2(req: CreateFleetAccessScopeV2Request) -> Fle
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLEET_ACCESS_SCOPE_V2, to, move call, move about)? {
@@ -2821,7 +2821,7 @@ pub fn create_fleet_config_policy_v2(req: CreateFleetConfigPolicyV2Request) -> F
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLEET_CONFIG_POLICY_V2, to, move call, move about)? {
@@ -2863,7 +2863,7 @@ pub fn create_fleet_schedule(req: CreateFleetScheduleRequest) -> FleetScheduleRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FLEET_SCHEDULE, to, move call, move about)? {
@@ -2904,7 +2904,7 @@ pub fn create_folder(req: CreateFolderRequest) -> FolderResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDER, to, move call, move about)? {
@@ -2982,7 +2982,7 @@ pub fn create_git_hub_cloud_auth_intake_mapping(req: CreateGitHubCloudAuthIntake
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GIT_HUB_CLOUD_AUTH_INTAKE_MAPPING, to, move call, move about)? {
@@ -3023,7 +3023,7 @@ pub fn create_git_hub_cloud_auth_persona_mapping(req: CreateGitHubCloudAuthPerso
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GIT_HUB_CLOUD_AUTH_PERSONA_MAPPING, to, move call, move about)? {
@@ -3063,7 +3063,7 @@ pub fn create_git_hub_costs_integration_account(req: CreateGitHubCostsIntegratio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GIT_HUB_COSTS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -3107,7 +3107,7 @@ pub fn create_global_incident_handle(req: CreateGlobalIncidentHandleRequest) -> 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GLOBAL_INCIDENT_HANDLE, to, move call, move about)? {
@@ -3185,7 +3185,7 @@ pub fn create_gpu_benchmark_dataset(req: CreateGPUBenchmarkDatasetRequest) -> Gp
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GPU_BENCHMARK_DATASET, to, move call, move about)? {
@@ -3276,7 +3276,7 @@ pub fn create_gpu_benchmark_sweep(req: CreateGPUBenchmarkSweepRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GPU_BENCHMARK_SWEEP, to, move call, move about)? {
@@ -3318,7 +3318,7 @@ pub fn create_hamr_org_connection(req: CreateHamrOrgConnectionRequest) -> HamrOr
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HAMR_ORG_CONNECTION, to, move call, move about)? {
@@ -3403,7 +3403,7 @@ pub fn create_incident_attachment(req: CreateIncidentAttachmentRequest) -> Attac
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_ATTACHMENT, to, move call, move about)? {
@@ -3447,7 +3447,7 @@ pub fn create_incident_configuration(req: CreateIncidentConfigurationRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_CONFIGURATION, to, move call, move about)? {
@@ -3485,7 +3485,7 @@ pub fn create_incident_google_chat_configuration(req: CreateIncidentGoogleChatCo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_GOOGLE_CHAT_CONFIGURATION, to, move call, move about)? {
@@ -3522,7 +3522,7 @@ pub fn create_incident_google_meet_configuration(req: CreateIncidentGoogleMeetCo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_GOOGLE_MEET_CONFIGURATION, to, move call, move about)? {
@@ -3603,7 +3603,7 @@ pub fn create_incident_integration(req: CreateIncidentIntegrationRequest) -> Inc
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_INTEGRATION, to, move call, move about)? {
@@ -3642,7 +3642,7 @@ pub fn create_incident_notification_rule(req: CreateIncidentNotificationRuleRequ
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_NOTIFICATION_RULE, to, move call, move about)? {
@@ -3681,7 +3681,7 @@ pub fn create_incident_notification_template(req: CreateIncidentNotificationTemp
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_NOTIFICATION_TEMPLATE, to, move call, move about)? {
@@ -3728,7 +3728,7 @@ pub fn create_incident_postmortem_attachment(req: CreateIncidentPostmortemAttach
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_POSTMORTEM_ATTACHMENT, to, move call, move about)? {
@@ -3764,7 +3764,7 @@ pub fn create_incident_postmortem_template(req: CreateIncidentPostmortemTemplate
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_POSTMORTEM_TEMPLATE, to, move call, move about)? {
@@ -3808,7 +3808,7 @@ pub fn create_incident_responder(req: CreateIncidentResponderRequest) -> Inciden
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_RESPONDER, to, move call, move about)? {
@@ -3846,7 +3846,7 @@ pub fn create_incident_rule(req: CreateIncidentRuleRequest) -> IncidentRuleRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_RULE, to, move call, move about)? {
@@ -3890,7 +3890,7 @@ pub fn create_incident_service_now_record(req: CreateIncidentServiceNowRecordReq
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_SERVICE_NOW_RECORD, to, move call, move about)? {
@@ -3935,7 +3935,7 @@ pub fn create_incident_todo(req: CreateIncidentTodoRequest) -> IncidentTodoRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_TODO, to, move call, move about)? {
@@ -3974,7 +3974,7 @@ pub fn create_incident_type(req: CreateIncidentTypeRequest) -> IncidentTypeRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_TYPE, to, move call, move about)? {
@@ -4063,7 +4063,7 @@ pub fn create_incident_user_defined_role(req: CreateIncidentUserDefinedRoleReque
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INCIDENT_USER_DEFINED_ROLE, to, move call, move about)? {
@@ -4101,7 +4101,7 @@ pub fn create_io_c_triage_state(req: CreateIoCTriageStateRequest) -> IoCTriageWr
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IO_C_TRIAGE_STATE, to, move call, move about)? {
@@ -4210,7 +4210,7 @@ pub fn create_nebius_cloud_integration_account(req: CreateNebiusCloudIntegration
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NEBIUS_CLOUD_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4252,7 +4252,7 @@ pub fn create_oidc_cloud_auth_intake_mapping(req: CreateOIDCCloudAuthIntakeMappi
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OIDC_CLOUD_AUTH_INTAKE_MAPPING, to, move call, move about)? {
@@ -4292,7 +4292,7 @@ pub fn create_oidc_cloud_auth_persona_mapping(req: CreateOIDCCloudAuthPersonaMap
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OIDC_CLOUD_AUTH_PERSONA_MAPPING, to, move call, move about)? {
@@ -4332,7 +4332,7 @@ pub fn create_oidc_cloud_auth_provider(req: CreateOIDCCloudAuthProviderRequest) 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OIDC_CLOUD_AUTH_PROVIDER, to, move call, move about)? {
@@ -4377,7 +4377,7 @@ pub fn create_on_call_page_from_incident(req: CreateOnCallPageFromIncidentReques
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ON_CALL_PAGE_FROM_INCIDENT, to, move call, move about)? {
@@ -4417,7 +4417,7 @@ pub fn create_open_ai_audit_logs_integration_account(req: CreateOpenAIAuditLogsI
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_AI_AUDIT_LOGS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4458,7 +4458,7 @@ pub fn create_open_ai_codex_integration_account(req: CreateOpenAICodexIntegratio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_AI_CODEX_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4499,7 +4499,7 @@ pub fn create_open_ai_compliance_integration_account(req: CreateOpenAICompliance
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_AI_COMPLIANCE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4540,7 +4540,7 @@ pub fn create_open_ai_model_inference_integration_account(req: CreateOpenAIModel
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_AI_MODEL_INFERENCE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4581,7 +4581,7 @@ pub fn create_open_ai_usage_and_costs_integration_account(req: CreateOpenAIUsage
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_AI_USAGE_AND_COSTS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -4621,7 +4621,7 @@ pub fn create_org_group(req: CreateOrgGroupRequest) -> OrgGroupResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_GROUP, to, move call, move about)? {
@@ -4665,7 +4665,7 @@ pub fn create_org_group_memberships(req: CreateOrgGroupMembershipsRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_GROUP_MEMBERSHIPS, to, move call, move about)? {
@@ -4744,7 +4744,7 @@ pub fn create_org_group_policy_override(req: CreateOrgGroupPolicyOverrideRequest
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_GROUP_POLICY_OVERRIDE, to, move call, move about)? {
@@ -4796,7 +4796,7 @@ pub fn create_ownership_feedback(req: CreateOwnershipFeedbackRequest) -> Ownersh
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OWNERSHIP_FEEDBACK, to, move call, move about)? {
@@ -4877,7 +4877,7 @@ pub fn create_quotas(req: CreateQuotasRequest) -> UsageQuotasBulkResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUOTAS, to, move call, move about)? {
@@ -4918,7 +4918,7 @@ pub fn create_report_schedule(req: CreateReportScheduleRequest) -> ReportSchedul
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPORT_SCHEDULE, to, move call, move about)? {
@@ -4956,7 +4956,7 @@ pub fn create_restriction_query(req: CreateRestrictionQueryRequest) -> Restricti
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESTRICTION_QUERY, to, move call, move about)? {
@@ -4994,7 +4994,7 @@ pub fn create_rum_config(req: CreateRUMConfigRequest) -> RUMConfigResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RUM_CONFIG, to, move call, move about)? {
@@ -5037,7 +5037,7 @@ pub fn create_sample_log_generation_subscription(req: CreateSampleLogGenerationS
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SAMPLE_LOG_GENERATION_SUBSCRIPTION, to, move call, move about)? {
@@ -5070,7 +5070,7 @@ pub fn create_sca_resolve_vulnerable_symbols(req: CreateSCAResolveVulnerableSymb
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCA_RESOLVE_VULNERABLE_SYMBOLS, to, move call, move about)? {
@@ -5099,7 +5099,7 @@ pub fn create_sca_result(req: CreateSCAResultRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCA_RESULT, to, move call, move about)? {
@@ -5131,7 +5131,7 @@ pub fn create_sca_scan(req: CreateSCAScanRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCA_SCAN, to, move call, move about)? {
@@ -5172,7 +5172,7 @@ pub fn create_security_findings_notification_rule(req: CreateSecurityFindingsNot
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_FINDINGS_NOTIFICATION_RULE, to, move call, move about)? {
@@ -5217,7 +5217,7 @@ pub fn create_security_ia_c_custom_rule(req: CreateSecurityIaCCustomRuleRequest)
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_IA_C_CUSTOM_RULE, to, move call, move about)? {
@@ -5261,7 +5261,7 @@ pub fn create_security_monitoring_batch_migration(req: CreateSecurityMonitoringB
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_MONITORING_BATCH_MIGRATION, to, move call, move about)? {
@@ -5308,7 +5308,7 @@ pub fn create_security_monitoring_batch_migration_resources(req: CreateSecurityM
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_MONITORING_BATCH_MIGRATION_RESOURCES, to, move call, move about)? {
@@ -5349,7 +5349,7 @@ pub fn create_security_monitoring_dataset(req: CreateSecurityMonitoringDatasetRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_MONITORING_DATASET, to, move call, move about)? {
@@ -5435,7 +5435,7 @@ pub fn create_server_filtering_rule(req: CreateServerFilteringRuleRequest) -> Me
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER_FILTERING_RULE, to, move call, move about)? {
@@ -5477,7 +5477,7 @@ pub fn create_signal_grouping_strategy(req: CreateSignalGroupingStrategyRequest)
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNAL_GROUPING_STRATEGY, to, move call, move about)? {
@@ -5557,7 +5557,7 @@ pub fn create_snowflake_integration_account(req: CreateSnowflakeIntegrationAccou
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SNOWFLAKE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -5597,7 +5597,7 @@ pub fn create_static_analysis_ast(req: CreateStaticAnalysisAstRequest) -> GetAst
     w.field_opt("_authentication_token", req.authentication_token)
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STATIC_ANALYSIS_AST, to, move call, move about)? {
@@ -5633,7 +5633,7 @@ pub fn create_static_analysis_server_analysis(req: CreateStaticAnalysisServerAna
     w.field_opt("_authentication_token", req.authentication_token)
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STATIC_ANALYSIS_SERVER_ANALYSIS, to, move call, move about)? {
@@ -5672,7 +5672,7 @@ pub fn create_tag_aggregation_rule(req: CreateTagAggregationRuleRequest) -> Metr
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG_AGGREGATION_RULE, to, move call, move about)? {
@@ -5716,7 +5716,7 @@ pub fn create_tag_indexing_rule_exemption(req: CreateTagIndexingRuleExemptionReq
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG_INDEXING_RULE_EXEMPTION, to, move call, move about)? {
@@ -5756,7 +5756,7 @@ pub fn create_tag_rule(req: CreateTagRuleRequest) -> TagRuleResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG_RULE, to, move call, move about)? {
@@ -5804,7 +5804,7 @@ pub fn create_telemetry_quota(req: CreateTelemetryQuotaRequest) -> TelemetryQuot
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TELEMETRY_QUOTA, to, move call, move about)? {
@@ -5847,7 +5847,7 @@ pub fn create_temporal_cloud_open_metrics_integration_account(req: CreateTempora
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPORAL_CLOUD_OPEN_METRICS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -5892,7 +5892,7 @@ pub fn create_temporary_grant_request(req: CreateTemporaryGrantRequestRequest) -
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPORARY_GRANT_REQUEST, to, move call, move about)? {
@@ -5937,7 +5937,7 @@ pub fn create_terraform_cloud_auth_persona_mapping(req: CreateTerraformCloudAuth
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERRAFORM_CLOUD_AUTH_PERSONA_MAPPING, to, move call, move about)? {
@@ -5979,7 +5979,7 @@ pub fn create_timeseries_anomaly_investigation(req: CreateTimeseriesAnomalyInves
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIMESERIES_ANOMALY_INVESTIGATION, to, move call, move about)? {
@@ -6024,7 +6024,7 @@ pub fn create_timestamp_override(req: CreateTimestampOverrideRequest) -> Inciden
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIMESTAMP_OVERRIDE, to, move call, move about)? {
@@ -6064,7 +6064,7 @@ pub fn create_twilio_integration_account(req: CreateTwilioIntegrationAccountRequ
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TWILIO_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -6277,7 +6277,7 @@ pub fn declare_gpu_benchmark_run_endpoint_config(req: DeclareGPUBenchmarkRunEndp
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DECLARE_GPU_BENCHMARK_RUN_ENDPOINT_CONFIG, to, move call, move about)? {
@@ -6482,7 +6482,7 @@ pub fn delete_ai_gateway_data_capture_override(req: DeleteAiGatewayDataCaptureOv
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_AI_GATEWAY_DATA_CAPTURE_OVERRIDE, to, move call, move about)? {
@@ -9271,7 +9271,7 @@ pub fn delete_org_group_memberships(req: DeleteOrgGroupMembershipsRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELETE_ORG_GROUP_MEMBERSHIPS, to, move call, move about)? {
@@ -9767,7 +9767,7 @@ pub fn delete_security_monitoring_batch_migration_resources(req: DeleteSecurityM
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_SECURITY_MONITORING_BATCH_MIGRATION_RESOURCES, to, move call, move about)? {
@@ -10532,7 +10532,7 @@ pub fn disable_customer_org(req: DisableCustomerOrgRequest) -> CustomerOrgDisabl
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISABLE_CUSTOMER_ORG, to, move call, move about)? {
@@ -10609,7 +10609,7 @@ pub fn get_account_facet_info(req: GetAccountFacetInfoRequest) -> FacetInfoRespo
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_ACCOUNT_FACET_INFO, to, move call, move about)? {
@@ -17670,7 +17670,7 @@ pub fn get_user_facet_info(req: GetUserFacetInfoRequest) -> FacetInfoResponse
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_USER_FACET_INFO, to, move call, move about)? {
@@ -17866,7 +17866,7 @@ pub fn import_security_vulnerabilities(req: ImportSecurityVulnerabilitiesRequest
     w.field_opt("version", req.version)
     w.field("vulnerabilities", req.vulnerabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_SECURITY_VULNERABILITIES, to, move call, move about)? {
@@ -17911,7 +17911,7 @@ pub fn link_page_to_incident(req: LinkPageToIncidentRequest) -> IncidentIntegrat
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LINK_PAGE_TO_INCIDENT, to, move call, move about)? {
@@ -21869,7 +21869,7 @@ pub fn list_multiple_rulesets(req: ListMultipleRulesetsRequest) -> GetMultipleRu
     w.field_opt("_authentication_token", req.authentication_token)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_MULTIPLE_RULESETS, to, move call, move about)? {
@@ -22724,7 +22724,7 @@ pub fn list_query_product_analytics_journey(req: ListQueryProductAnalyticsJourne
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_QUERY_PRODUCT_ANALYTICS_JOURNEY, to, move call, move about)? {
@@ -22765,7 +22765,7 @@ pub fn list_query_product_analytics_retention(req: ListQueryProductAnalyticsRete
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_QUERY_PRODUCT_ANALYTICS_RETENTION, to, move call, move about)? {
@@ -24348,7 +24348,7 @@ pub fn override_ai_gateway_budget_instance_capacity(req: OverrideAiGatewayBudget
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OVERRIDE_AI_GATEWAY_BUDGET_INSTANCE_CAPACITY, to, move call, move about)? {
@@ -24404,7 +24404,7 @@ pub fn patch_bandit(req: PatchBanditRequest) -> ExperimentsBanditV2DTO
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BANDIT, to, move call, move about)? {
@@ -24452,7 +24452,7 @@ pub fn patch_report_schedule(req: PatchReportScheduleRequest) -> ReportScheduleR
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_REPORT_SCHEDULE, to, move call, move about)? {
@@ -24571,7 +24571,7 @@ pub fn post_ownership_settings(req: PostOwnershipSettingsRequest) -> OwnershipSe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_OWNERSHIP_SETTINGS, to, move call, move about)? {
@@ -24697,7 +24697,7 @@ pub fn preview_aws_metric_name_filter(req: PreviewAWSMetricNameFilterRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_AWS_METRIC_NAME_FILTER, to, move call, move about)? {
@@ -24742,7 +24742,7 @@ pub fn publish_form(req: PublishFormRequest) -> FormPublicationResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUBLISH_FORM, to, move call, move about)? {
@@ -24796,7 +24796,7 @@ pub fn publish_security_ia_c_custom_rule(req: PublishSecurityIaCCustomRuleReques
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PUBLISH_SECURITY_IA_C_CUSTOM_RULE, to, move call, move about)? {
@@ -24852,7 +24852,7 @@ pub fn publish_security_monitoring_batch_migration(req: PublishSecurityMonitorin
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUBLISH_SECURITY_MONITORING_BATCH_MIGRATION, to, move call, move about)? {
@@ -24887,7 +24887,7 @@ pub fn query_accounts(req: QueryAccountsRequest) -> QueryResponse
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_ACCOUNTS, to, move call, move about)? {
@@ -24919,7 +24919,7 @@ pub fn query_event_filtered_users(req: QueryEventFilteredUsersRequest) -> QueryR
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_EVENT_FILTERED_USERS, to, move call, move about)? {
@@ -24954,7 +24954,7 @@ pub fn query_product_analytics_journey_funnel(req: QueryProductAnalyticsJourneyF
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_JOURNEY_FUNNEL, to, move call, move about)? {
@@ -24993,7 +24993,7 @@ pub fn query_product_analytics_journey_scalar(req: QueryProductAnalyticsJourneyS
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_JOURNEY_SCALAR, to, move call, move about)? {
@@ -25031,7 +25031,7 @@ pub fn query_product_analytics_journey_timeseries(req: QueryProductAnalyticsJour
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_JOURNEY_TIMESERIES, to, move call, move about)? {
@@ -25070,7 +25070,7 @@ pub fn query_product_analytics_retention_grid(req: QueryProductAnalyticsRetentio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_RETENTION_GRID, to, move call, move about)? {
@@ -25108,7 +25108,7 @@ pub fn query_product_analytics_retention_scalar(req: QueryProductAnalyticsRetent
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_RETENTION_SCALAR, to, move call, move about)? {
@@ -25146,7 +25146,7 @@ pub fn query_product_analytics_retention_timeseries(req: QueryProductAnalyticsRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_RETENTION_TIMESERIES, to, move call, move about)? {
@@ -25185,7 +25185,7 @@ pub fn query_product_analytics_sankey(req: QueryProductAnalyticsSankeyRequest) -
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_PRODUCT_ANALYTICS_SANKEY, to, move call, move about)? {
@@ -25219,7 +25219,7 @@ pub fn query_users(req: QueryUsersRequest) -> QueryResponse
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_USERS, to, move call, move about)? {
@@ -25310,7 +25310,7 @@ pub fn register_o_auth_client(req: RegisterOAuthClientRequest) -> OAuthClientReg
     w.field_opt("token_endpoint_auth_method", req.token_endpoint_auth_method)
     w.field_opt("tos_uri", req.tos_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_O_AUTH_CLIENT, to, move call, move about)? {
@@ -25354,7 +25354,7 @@ pub fn rehydrate_archive_search(req: RehydrateArchiveSearchRequest) -> ArchiveSe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(REHYDRATE_ARCHIVE_SEARCH, to, move call, move about)? {
@@ -25490,7 +25490,7 @@ pub fn remove_folder_items(req: RemoveFolderItemsRequest) -> FolderDetailRespons
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(REMOVE_FOLDER_ITEMS, to, move call, move about)? {
@@ -25580,7 +25580,7 @@ pub fn remove_role_from_restriction_query(req: RemoveRoleFromRestrictionQueryReq
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(REMOVE_ROLE_FROM_RESTRICTION_QUERY, to, move call, move about)? {
@@ -25664,7 +25664,7 @@ pub fn replace_restriction_query(req: ReplaceRestrictionQueryRequest) -> Restric
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_RESTRICTION_QUERY, to, move call, move about)? {
@@ -25714,7 +25714,7 @@ pub fn reset_ai_gateway_budget_instance_spend(req: ResetAiGatewayBudgetInstanceS
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESET_AI_GATEWAY_BUDGET_INSTANCE_SPEND, to, move call, move about)? {
@@ -25801,7 +25801,7 @@ pub fn revert_custom_rule_revision(req: RevertCustomRuleRevisionRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REVERT_CUSTOM_RULE_REVISION, to, move call, move about)? {
@@ -26001,7 +26001,7 @@ pub fn search_cost_recommendations(req: SearchCostRecommendationsRequest) -> Cos
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_COST_RECOMMENDATIONS, to, move call, move about)? {
@@ -26158,7 +26158,7 @@ pub fn search_security_monitoring_histsignals(req: SearchSecurityMonitoringHists
     w.field_opt("page", req.page)
     w.field_opt("sort", req.sort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_SECURITY_MONITORING_HISTSIGNALS, to, move call, move about)? {
@@ -26205,7 +26205,7 @@ pub fn send_security_findings_notification_preview(req: SendSecurityFindingsNoti
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_SECURITY_FINDINGS_NOTIFICATION_PREVIEW, to, move call, move about)? {
@@ -26255,7 +26255,7 @@ pub fn snooze_issue(req: SnoozeIssueRequest) -> IssueResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SNOOZE_ISSUE, to, move call, move about)? {
@@ -26439,7 +26439,7 @@ pub fn start_security_monitoring_rule_proposal(req: StartSecurityMonitoringRuleP
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_SECURITY_MONITORING_RULE_PROPOSAL, to, move call, move about)? {
@@ -26488,7 +26488,7 @@ pub fn stop_bandit(req: StopBanditRequest) -> ()
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(STOP_BANDIT, to, move call, move about)? {
@@ -26707,7 +26707,7 @@ pub fn update_agent_filtering_rule(req: UpdateAgentFilteringRuleRequest) -> Metr
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AGENT_FILTERING_RULE, to, move call, move about)? {
@@ -26761,7 +26761,7 @@ pub fn update_agent_filtering_rule_entries(req: UpdateAgentFilteringRuleEntriesR
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AGENT_FILTERING_RULE_ENTRIES, to, move call, move about)? {
@@ -26804,7 +26804,7 @@ pub fn update_ai_custom_ruleset(req: UpdateAiCustomRulesetRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_CUSTOM_RULESET, to, move call, move about)? {
@@ -26865,7 +26865,7 @@ pub fn update_ai_gateway_budget(req: UpdateAiGatewayBudgetRequest) -> AiGatewayB
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_BUDGET, to, move call, move about)? {
@@ -26918,7 +26918,7 @@ pub fn update_ai_gateway_data_capture_override(req: UpdateAiGatewayDataCaptureOv
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_DATA_CAPTURE_OVERRIDE, to, move call, move about)? {
@@ -26958,7 +26958,7 @@ pub fn update_ai_gateway_governance(req: UpdateAiGatewayGovernanceRequest) -> Ai
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_GOVERNANCE, to, move call, move about)? {
@@ -27007,7 +27007,7 @@ pub fn update_ai_gateway_model(req: UpdateAiGatewayModelRequest) -> AiGatewayMod
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_MODEL, to, move call, move about)? {
@@ -27057,7 +27057,7 @@ pub fn update_ai_gateway_model_by_canonical(req: UpdateAIGatewayModelByCanonical
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_MODEL_BY_CANONICAL, to, move call, move about)? {
@@ -27108,7 +27108,7 @@ pub fn update_ai_gateway_model_group(req: UpdateAiGatewayModelGroupRequest) -> A
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_MODEL_GROUP, to, move call, move about)? {
@@ -27160,7 +27160,7 @@ pub fn update_ai_gateway_model_pricing(req: UpdateAiGatewayModelPricingRequest) 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_MODEL_PRICING, to, move call, move about)? {
@@ -27209,7 +27209,7 @@ pub fn update_ai_gateway_model_pricing_by_canonical(req: UpdateAIGatewayModelPri
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_MODEL_PRICING_BY_CANONICAL, to, move call, move about)? {
@@ -27255,7 +27255,7 @@ pub fn update_ai_gateway_provider(req: UpdateAiGatewayProviderRequest) -> AiGate
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_PROVIDER, to, move call, move about)? {
@@ -27305,7 +27305,7 @@ pub fn update_ai_gateway_rate_limit(req: UpdateAiGatewayRateLimitRequest) -> AiG
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_RATE_LIMIT, to, move call, move about)? {
@@ -27358,7 +27358,7 @@ pub fn update_ai_gateway_routing_rule(req: UpdateAiGatewayRoutingRuleRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AI_GATEWAY_ROUTING_RULE, to, move call, move about)? {
@@ -27404,7 +27404,7 @@ pub fn update_annotation(req: UpdateAnnotationRequest) -> AnnotationResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ANNOTATION, to, move call, move about)? {
@@ -27450,7 +27450,7 @@ pub fn update_anthropic_usage_and_costs_integration_account(req: UpdateAnthropic
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ANTHROPIC_USAGE_AND_COSTS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -27501,7 +27501,7 @@ pub fn update_application_security_data_scanner(req: UpdateApplicationSecurityDa
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_SECURITY_DATA_SCANNER, to, move call, move about)? {
@@ -27547,7 +27547,7 @@ pub fn update_aws_account_ccm_config(req: UpdateAWSAccountCCMConfigRequest) -> A
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AWS_ACCOUNT_CCM_CONFIG, to, move call, move about)? {
@@ -27602,7 +27602,7 @@ pub fn update_aws_cloud_auth_intake_mapping(req: UpdateAWSCloudAuthIntakeMapping
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AWS_CLOUD_AUTH_INTAKE_MAPPING, to, move call, move about)? {
@@ -27649,7 +27649,7 @@ pub fn update_azure_open_ai_integration_account(req: UpdateAzureOpenAIIntegratio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AZURE_OPEN_AI_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -27696,7 +27696,7 @@ pub fn update_chat_gpt_enterprise_integration_account(req: UpdateChatGPTEnterpri
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHAT_GPT_ENTERPRISE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -27743,7 +27743,7 @@ pub fn update_claude_compliance_integration_account(req: UpdateClaudeComplianceI
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLAUDE_COMPLIANCE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -27831,7 +27831,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> ()
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONNECTION, to, move call, move about)? {
@@ -27872,7 +27872,7 @@ pub fn update_core_weave_cloud_integration_account(req: UpdateCoreWeaveCloudInte
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CORE_WEAVE_CLOUD_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -27915,7 +27915,7 @@ pub fn update_custom_ruleset(req: UpdateCustomRulesetRequest) -> CustomRulesetRe
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_RULESET, to, move call, move about)? {
@@ -27959,7 +27959,7 @@ pub fn update_dashboard_secure_embed(req: UpdateDashboardSecureEmbedRequest) -> 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD_SECURE_EMBED, to, move call, move about)? {
@@ -28004,7 +28004,7 @@ pub fn update_databricks_integration_account(req: UpdateDatabricksIntegrationAcc
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATABRICKS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -28049,7 +28049,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> DatasetResponseSingle
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATASET, to, move call, move about)? {
@@ -28095,7 +28095,7 @@ pub fn update_elastic_cloud_integration_account(req: UpdateElasticCloudIntegrati
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ELASTIC_CLOUD_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -28193,7 +28193,7 @@ pub fn update_event_pipeline(req: UpdateEventPipelineRequest) -> EventPipelineRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EVENT_PIPELINE, to, move call, move about)? {
@@ -28237,7 +28237,7 @@ pub fn update_event_pipeline_order(req: UpdateEventPipelineOrderRequest) -> Even
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EVENT_PIPELINE_ORDER, to, move call, move about)? {
@@ -28287,7 +28287,7 @@ pub fn update_fleet_access_scope_v2(req: UpdateFleetAccessScopeV2Request) -> Fle
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLEET_ACCESS_SCOPE_V2, to, move call, move about)? {
@@ -28339,7 +28339,7 @@ pub fn update_fleet_config_policy_v2(req: UpdateFleetConfigPolicyV2Request) -> F
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FLEET_CONFIG_POLICY_V2, to, move call, move about)? {
@@ -28389,7 +28389,7 @@ pub fn update_fleet_schedule(req: UpdateFleetScheduleRequest) -> FleetScheduleRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FLEET_SCHEDULE, to, move call, move about)? {
@@ -28435,7 +28435,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> FolderResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FOLDER, to, move call, move about)? {
@@ -28485,7 +28485,7 @@ pub fn update_folder_item_parent(req: UpdateFolderItemParentRequest) -> FolderIt
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FOLDER_ITEM_PARENT, to, move call, move about)? {
@@ -28531,7 +28531,7 @@ pub fn update_form(req: UpdateFormRequest) -> FormResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FORM, to, move call, move about)? {
@@ -28576,7 +28576,7 @@ pub fn update_git_hub_costs_integration_account(req: UpdateGitHubCostsIntegratio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GIT_HUB_COSTS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -28620,7 +28620,7 @@ pub fn update_global_incident_handle(req: UpdateGlobalIncidentHandleRequest) -> 
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GLOBAL_INCIDENT_HANDLE, to, move call, move about)? {
@@ -28655,7 +28655,7 @@ pub fn update_global_incident_settings(req: UpdateGlobalIncidentSettingsRequest)
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GLOBAL_INCIDENT_SETTINGS, to, move call, move about)? {
@@ -28745,7 +28745,7 @@ pub fn update_governance_control_notification_settings(req: UpdateGovernanceCont
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GOVERNANCE_CONTROL_NOTIFICATION_SETTINGS, to, move call, move about)? {
@@ -28790,7 +28790,7 @@ pub fn update_governance_detection(req: UpdateGovernanceDetectionRequest) -> Gov
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GOVERNANCE_DETECTION, to, move call, move about)? {
@@ -28829,7 +28829,7 @@ pub fn update_governance_notification_settings(req: UpdateGovernanceNotification
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GOVERNANCE_NOTIFICATION_SETTINGS, to, move call, move about)? {
@@ -28972,7 +28972,7 @@ pub fn update_incident_attachment(req: UpdateIncidentAttachmentRequest) -> Attac
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_ATTACHMENT, to, move call, move about)? {
@@ -29017,7 +29017,7 @@ pub fn update_incident_configuration(req: UpdateIncidentConfigurationRequest) ->
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_CONFIGURATION, to, move call, move about)? {
@@ -29061,7 +29061,7 @@ pub fn update_incident_google_chat_configuration(req: UpdateIncidentGoogleChatCo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_GOOGLE_CHAT_CONFIGURATION, to, move call, move about)? {
@@ -29105,7 +29105,7 @@ pub fn update_incident_google_meet_configuration(req: UpdateIncidentGoogleMeetCo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_GOOGLE_MEET_CONFIGURATION, to, move call, move about)? {
@@ -29247,7 +29247,7 @@ pub fn update_incident_integration(req: UpdateIncidentIntegrationRequest) -> Inc
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_INTEGRATION, to, move call, move about)? {
@@ -29295,7 +29295,7 @@ pub fn update_incident_notification_rule(req: UpdateIncidentNotificationRuleRequ
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_NOTIFICATION_RULE, to, move call, move about)? {
@@ -29342,7 +29342,7 @@ pub fn update_incident_notification_template(req: UpdateIncidentNotificationTemp
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_NOTIFICATION_TEMPLATE, to, move call, move about)? {
@@ -29385,7 +29385,7 @@ pub fn update_incident_postmortem_template(req: UpdateIncidentPostmortemTemplate
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_POSTMORTEM_TEMPLATE, to, move call, move about)? {
@@ -29428,7 +29428,7 @@ pub fn update_incident_rule(req: UpdateIncidentRuleRequest) -> IncidentRuleRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_RULE, to, move call, move about)? {
@@ -29474,7 +29474,7 @@ pub fn update_incident_todo(req: UpdateIncidentTodoRequest) -> IncidentTodoRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_TODO, to, move call, move about)? {
@@ -29518,7 +29518,7 @@ pub fn update_incident_type(req: UpdateIncidentTypeRequest) -> IncidentTypeRespo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_TYPE, to, move call, move about)? {
@@ -29611,7 +29611,7 @@ pub fn update_incident_user_defined_role(req: UpdateIncidentUserDefinedRoleReque
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INCIDENT_USER_DEFINED_ROLE, to, move call, move about)? {
@@ -29696,7 +29696,7 @@ pub fn update_model_lab_run(req: UpdateModelLabRunRequest) -> ModelLabRunRespons
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MODEL_LAB_RUN, to, move call, move about)? {
@@ -29786,7 +29786,7 @@ pub fn update_nebius_cloud_integration_account(req: UpdateNebiusCloudIntegration
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NEBIUS_CLOUD_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -29833,7 +29833,7 @@ pub fn update_open_ai_audit_logs_integration_account(req: UpdateOpenAIAuditLogsI
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_AI_AUDIT_LOGS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -29880,7 +29880,7 @@ pub fn update_open_ai_codex_integration_account(req: UpdateOpenAICodexIntegratio
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_AI_CODEX_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -29927,7 +29927,7 @@ pub fn update_open_ai_compliance_integration_account(req: UpdateOpenAICompliance
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_AI_COMPLIANCE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -29974,7 +29974,7 @@ pub fn update_open_ai_model_inference_integration_account(req: UpdateOpenAIModel
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_AI_MODEL_INFERENCE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -30021,7 +30021,7 @@ pub fn update_open_ai_usage_and_costs_integration_account(req: UpdateOpenAIUsage
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_AI_USAGE_AND_COSTS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -30066,7 +30066,7 @@ pub fn update_org_group(req: UpdateOrgGroupRequest) -> OrgGroupResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_GROUP, to, move call, move about)? {
@@ -30111,7 +30111,7 @@ pub fn update_org_group_membership(req: UpdateOrgGroupMembershipRequest) -> OrgG
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_GROUP_MEMBERSHIP, to, move call, move about)? {
@@ -30199,7 +30199,7 @@ pub fn update_org_group_policy_override(req: UpdateOrgGroupPolicyOverrideRequest
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_GROUP_POLICY_OVERRIDE, to, move call, move about)? {
@@ -30240,7 +30240,7 @@ pub fn update_org_saml_configurations(req: UpdateOrgSamlConfigurationsRequest) -
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_SAML_CONFIGURATIONS, to, move call, move about)? {
@@ -30294,7 +30294,7 @@ pub fn update_quota(req: UpdateQuotaRequest) -> UsageQuotaResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_QUOTA, to, move call, move about)? {
@@ -30338,7 +30338,7 @@ pub fn update_restriction_query(req: UpdateRestrictionQueryRequest) -> Restricti
     w.begin_object()
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESTRICTION_QUERY, to, move call, move about)? {
@@ -30377,7 +30377,7 @@ pub fn update_rum_config(req: UpdateRUMConfigRequest) -> RUMConfigResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RUM_CONFIG, to, move call, move about)? {
@@ -30421,7 +30421,7 @@ pub fn update_rum_sdk_config(req: UpdateRUMSdkConfigRequest) -> RUMSdkConfigResp
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RUM_SDK_CONFIG, to, move call, move about)? {
@@ -30462,7 +30462,7 @@ pub fn update_security_agent_outreach_mode(req: UpdateSecurityAgentOutreachModeR
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SECURITY_AGENT_OUTREACH_MODE, to, move call, move about)? {
@@ -30504,7 +30504,7 @@ pub fn update_security_agent_outreach_policy_rules(req: UpdateSecurityAgentOutre
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SECURITY_AGENT_OUTREACH_POLICY_RULES, to, move call, move about)? {
@@ -30554,7 +30554,7 @@ pub fn update_security_findings_notification_rule(req: UpdateSecurityFindingsNot
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SECURITY_FINDINGS_NOTIFICATION_RULE, to, move call, move about)? {
@@ -30613,7 +30613,7 @@ pub fn update_security_ia_c_custom_rule(req: UpdateSecurityIaCCustomRuleRequest)
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_IA_C_CUSTOM_RULE, to, move call, move about)? {
@@ -30660,7 +30660,7 @@ pub fn update_security_monitoring_batch_migration(req: UpdateSecurityMonitoringB
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_MONITORING_BATCH_MIGRATION, to, move call, move about)? {
@@ -30711,7 +30711,7 @@ pub fn update_security_monitoring_batch_migration_resource(req: UpdateSecurityMo
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_MONITORING_BATCH_MIGRATION_RESOURCE, to, move call, move about)? {
@@ -30758,7 +30758,7 @@ pub fn update_security_monitoring_dataset(req: UpdateSecurityMonitoringDatasetRe
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_MONITORING_DATASET, to, move call, move about)? {
@@ -30858,7 +30858,7 @@ pub fn update_server_filtering_rule(req: UpdateServerFilteringRuleRequest) -> Me
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_FILTERING_RULE, to, move call, move about)? {
@@ -30912,7 +30912,7 @@ pub fn update_server_filtering_rule_entries(req: UpdateServerFilteringRuleEntrie
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SERVER_FILTERING_RULE_ENTRIES, to, move call, move about)? {
@@ -30961,7 +30961,7 @@ pub fn update_signal_grouping_strategy(req: UpdateSignalGroupingStrategyRequest)
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SIGNAL_GROUPING_STRATEGY, to, move call, move about)? {
@@ -31058,7 +31058,7 @@ pub fn update_snowflake_integration_account(req: UpdateSnowflakeIntegrationAccou
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SNOWFLAKE_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -31106,7 +31106,7 @@ pub fn update_tag_aggregation_rule(req: UpdateTagAggregationRuleRequest) -> Metr
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TAG_AGGREGATION_RULE, to, move call, move about)? {
@@ -31155,7 +31155,7 @@ pub fn update_tag_indexing_rule_exemption(req: UpdateTagIndexingRuleExemptionReq
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TAG_INDEXING_RULE_EXEMPTION, to, move call, move about)? {
@@ -31203,7 +31203,7 @@ pub fn update_tag_rule(req: UpdateTagRuleRequest) -> TagRuleResponse
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TAG_RULE, to, move call, move about)? {
@@ -31254,7 +31254,7 @@ pub fn update_telemetry_quota(req: UpdateTelemetryQuotaRequest) -> TelemetryQuot
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TELEMETRY_QUOTA, to, move call, move about)? {
@@ -31301,7 +31301,7 @@ pub fn update_temporal_cloud_open_metrics_integration_account(req: UpdateTempora
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEMPORAL_CLOUD_OPEN_METRICS_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -31352,7 +31352,7 @@ pub fn update_temporary_grant_request(req: UpdateTemporaryGrantRequestRequest) -
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_TEMPORARY_GRANT_REQUEST, to, move call, move about)? {
@@ -31399,7 +31399,7 @@ pub fn update_timestamp_override(req: UpdateTimestampOverrideRequest) -> Inciden
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TIMESTAMP_OVERRIDE, to, move call, move about)? {
@@ -31445,7 +31445,7 @@ pub fn update_twilio_integration_account(req: UpdateTwilioIntegrationAccountRequ
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TWILIO_INTEGRATION_ACCOUNT, to, move call, move about)? {
@@ -31633,7 +31633,7 @@ pub fn upsert_ai_gateway_policy(req: UpsertAiGatewayPolicyRequest) -> AiGatewayP
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPSERT_AI_GATEWAY_POLICY, to, move call, move about)? {
@@ -31764,7 +31764,7 @@ pub fn upsert_scopes_restriction(req: UpsertScopesRestrictionRequest) -> OAuthSc
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPSERT_SCOPES_RESTRICTION, to, move call, move about)? {
@@ -31832,7 +31832,7 @@ pub fn validate_awsccm_config(req: ValidateAWSCCMConfigRequest) -> AWSCcmConfigV
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_AWSCCM_CONFIG, to, move call, move about)? {
@@ -31873,7 +31873,7 @@ pub fn validate_aws_managed_policy(req: ValidateAWSManagedPolicyRequest) -> AWSM
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_AWS_MANAGED_POLICY, to, move call, move about)? {
@@ -31996,7 +31996,7 @@ pub fn validate_security_ia_c_custom_rule(req: ValidateSecurityIaCCustomRuleRequ
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_SECURITY_IA_C_CUSTOM_RULE, to, move call, move about)? {
@@ -32077,7 +32077,7 @@ pub fn validate_security_monitoring_integration_credentials(req: ValidateSecurit
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_SECURITY_MONITORING_INTEGRATION_CREDENTIALS, to, move call, move about)? {

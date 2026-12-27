@@ -41,7 +41,7 @@ pub fn connect_external_account(req: ConnectExternalAccountRequest) -> ConnectEx
     w.field("platform", req.platform)
     w.field_str("redirect_url", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

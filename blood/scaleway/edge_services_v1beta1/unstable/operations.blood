@@ -38,7 +38,7 @@ pub fn add_route_rules(req: AddRouteRulesRequest) -> AddRouteRulesResponse
     w.field_patch("after_position", req.after_position)
     w.field_patch("before_position", req.before_position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ROUTE_RULES, to, move call, move about)? {
@@ -77,7 +77,7 @@ pub fn create_backend_stage(req: CreateBackendStageRequest) -> BackendStage
     w.field_patch("scaleway_serverless_container", req.scaleway_serverless_container)
     w.field_patch("scaleway_serverless_function", req.scaleway_serverless_function)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKEND_STAGE, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn create_waf_stage(req: CreateWafStageRequest) -> WafStage
     w.field_opt("exclusion_rules", req.exclusion_rules)
     w.field_patch("backend_stage_id", req.backend_stage_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAF_STAGE, to, move call, move about)? {
@@ -1842,7 +1842,7 @@ pub fn select_plan(req: SelectPlanRequest) -> Plan
     w.field_opt("project_id", req.project_id)
     w.field_opt("plan_name", req.plan_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SELECT_PLAN, to, move call, move about)? {
@@ -1956,7 +1956,7 @@ pub fn set_route_rules(req: SetRouteRulesRequest) -> SetRouteRulesResponse
     w.begin_object()
     w.field_opt("route_rules", req.route_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ROUTE_RULES, to, move call, move about)? {
@@ -1995,7 +1995,7 @@ pub fn update_backend_stage(req: UpdateBackendStageRequest) -> BackendStage
     w.field_patch("scaleway_serverless_function", req.scaleway_serverless_function)
     w.field_opt("pipeline_id", req.pipeline_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKEND_STAGE, to, move call, move about)? {
@@ -2224,7 +2224,7 @@ pub fn update_waf_stage(req: UpdateWafStageRequest) -> WafStage
     w.field_opt("exclusion_rules", req.exclusion_rules)
     w.field_patch("backend_stage_id", req.backend_stage_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WAF_STAGE, to, move call, move about)? {

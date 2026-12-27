@@ -284,7 +284,7 @@ pub fn init_envd(req: InitEnvdRequest) -> ()
     w.field_opt("thaw", req.thaw)
     w.field_opt("exposeLocalhostPorts", req.expose_localhost_ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INIT_ENVD, to, move call, move about)? {

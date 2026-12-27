@@ -51,7 +51,7 @@ pub fn addons_projects_zones_clusters(req: AddonsProjectsZonesClustersRequest) -
     w.field_opt("name", req.name)
     w.field_opt("addonsConfig", req.addons_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDONS_PROJECTS_ZONES_CLUSTERS, to, move call, move about)? {
@@ -109,7 +109,7 @@ pub fn autoscaling_projects_zones_clusters_node_pools(req: AutoscalingProjectsZo
     w.field_opt("name", req.name)
     w.field_opt("autoscaling", req.autoscaling)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AUTOSCALING_PROJECTS_ZONES_CLUSTERS_NODE_POOLS, to, move call, move about)? {
@@ -576,7 +576,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     w.field_opt("cluster", req.cluster)
     w.field_opt("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -631,7 +631,7 @@ pub fn create_projects_locations_clusters_node_pools(req: CreateProjectsLocation
     w.field_opt("nodePool", req.node_pool)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS_NODE_POOLS, to, move call, move about)? {
@@ -692,7 +692,7 @@ pub fn create_projects_zones_clusters(req: CreateProjectsZonesClustersRequest) -
     w.field_opt("parent", req.parent)
     w.field_opt("cluster", req.cluster)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_ZONES_CLUSTERS, to, move call, move about)? {
@@ -748,7 +748,7 @@ pub fn create_projects_zones_clusters_node_pools(req: CreateProjectsZonesCluster
     w.field_opt("parent", req.parent)
     w.field_opt("nodePool", req.node_pool)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_ZONES_CLUSTERS_NODE_POOLS, to, move call, move about)? {
@@ -2449,7 +2449,7 @@ pub fn set_addons_projects_locations_clusters(req: SetAddonsProjectsLocationsClu
     w.field_opt("clusterId", req.cluster_id)
     w.field_opt("addonsConfig", req.addons_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_ADDONS_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2504,7 +2504,7 @@ pub fn set_autoscaling_projects_locations_clusters_node_pools(req: SetAutoscalin
     w.field_opt("autoscaling", req.autoscaling)
     w.field_opt("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_AUTOSCALING_PROJECTS_LOCATIONS_CLUSTERS_NODE_POOLS, to, move call, move about)? {
@@ -2722,7 +2722,7 @@ pub fn set_maintenance_policy_projects_locations_clusters(req: SetMaintenancePol
     w.field_opt("maintenancePolicy", req.maintenance_policy)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MAINTENANCE_POLICY_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2778,7 +2778,7 @@ pub fn set_maintenance_policy_projects_zones_clusters(req: SetMaintenancePolicyP
     w.field_opt("name", req.name)
     w.field_opt("maintenancePolicy", req.maintenance_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MAINTENANCE_POLICY_PROJECTS_ZONES_CLUSTERS, to, move call, move about)? {
@@ -2947,7 +2947,7 @@ pub fn set_master_auth_projects_locations_clusters(req: SetMasterAuthProjectsLoc
     w.field_opt("action", req.action)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MASTER_AUTH_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -3005,7 +3005,7 @@ pub fn set_master_auth_projects_zones_clusters(req: SetMasterAuthProjectsZonesCl
     w.field_opt("name", req.name)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MASTER_AUTH_PROJECTS_ZONES_CLUSTERS, to, move call, move about)? {
@@ -3113,7 +3113,7 @@ pub fn set_network_policy_projects_locations_clusters(req: SetNetworkPolicyProje
     w.field_opt("zone", req.zone)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_NETWORK_POLICY_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -3169,7 +3169,7 @@ pub fn set_network_policy_projects_zones_clusters(req: SetNetworkPolicyProjectsZ
     w.field_opt("networkPolicy", req.network_policy)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_NETWORK_POLICY_PROJECTS_ZONES_CLUSTERS, to, move call, move about)? {
@@ -3556,7 +3556,7 @@ pub fn update_projects_locations_clusters(req: UpdateProjectsLocationsClustersRe
     w.field_opt("update", req.update)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -3647,7 +3647,7 @@ pub fn update_projects_locations_clusters_node_pools(req: UpdateProjectsLocation
     w.field_opt("nodeNetworkConfig", req.node_network_config)
     w.field_opt("nodeConfigUpdateMode", req.node_config_update_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_LOCATIONS_CLUSTERS_NODE_POOLS, to, move call, move about)? {
@@ -3703,7 +3703,7 @@ pub fn update_projects_zones_clusters(req: UpdateProjectsZonesClustersRequest) -
     w.field_opt("name", req.name)
     w.field_opt("update", req.update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_ZONES_CLUSTERS, to, move call, move about)? {
@@ -3797,7 +3797,7 @@ pub fn update_projects_zones_clusters_node_pools(req: UpdateProjectsZonesCluster
     w.field_opt("nodeNetworkConfig", req.node_network_config)
     w.field_opt("nodeConfigUpdateMode", req.node_config_update_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_ZONES_CLUSTERS_NODE_POOLS, to, move call, move about)? {

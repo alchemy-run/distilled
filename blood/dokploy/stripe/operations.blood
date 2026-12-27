@@ -69,7 +69,7 @@ pub fn create_stripe_checkout_session(req: CreateStripeCheckoutSessionRequest) -
     w.field("isAnnual", req.is_annual)
     w.field_opt("fromOnboarding", req.from_onboarding)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STRIPE_CHECKOUT_SESSION, to, move call, move about)? {
@@ -333,7 +333,7 @@ pub fn upgrade_stripe_subscription(req: UpgradeStripeSubscriptionRequest) -> std
     w.field("serverQuantity", req.server_quantity)
     w.field("isAnnual", req.is_annual)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPGRADE_STRIPE_SUBSCRIPTION, to, move call, move about)? {

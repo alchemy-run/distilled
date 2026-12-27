@@ -356,7 +356,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResponse
     w.field_opt("status", req.status)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_QUEUE, to, move call, move about)? {
@@ -673,7 +673,7 @@ pub fn describe_endpoints(req: DescribeEndpointsRequest) -> DescribeEndpointsRes
     w.field_opt("mode", req.mode)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_ENDPOINTS, to, move call, move about)? {
@@ -1736,7 +1736,7 @@ pub fn put_policy(req: PutPolicyRequest) -> PutPolicyResponse
     w.begin_object()
     w.field("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_POLICY, to, move call, move about)? {
@@ -1899,7 +1899,7 @@ pub fn start_jobs_query(req: StartJobsQueryRequest) -> StartJobsQueryResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("order", req.order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_JOBS_QUERY, to, move call, move about)? {
@@ -2204,7 +2204,7 @@ pub fn update_queue(req: UpdateQueueRequest) -> UpdateQueueResponse
     w.field_opt("reservationPlanSettings", req.reservation_plan_settings)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUEUE, to, move call, move about)? {

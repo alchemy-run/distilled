@@ -161,7 +161,7 @@ pub fn create_pool(req: CreatePoolRequest) -> Pool
     w.field_opt("user_data", req.user_data)
     w.field_patch("max_termination_grace_period", req.max_termination_grace_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POOL, to, move call, move about)? {
@@ -1442,7 +1442,7 @@ pub fn set_pool_startup_taints(req: SetPoolStartupTaintsRequest) -> Pool
     w.begin_object()
     w.field_opt("startup_taints", req.startup_taints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_POOL_STARTUP_TAINTS, to, move call, move about)? {
@@ -1484,7 +1484,7 @@ pub fn set_pool_taints(req: SetPoolTaintsRequest) -> Pool
     w.begin_object()
     w.field_opt("taints", req.taints)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_POOL_TAINTS, to, move call, move about)? {

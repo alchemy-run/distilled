@@ -1180,7 +1180,7 @@ pub fn patch_projects_apps_releases(req: PatchProjectsAppsReleasesRequest) -> Go
     w.field_opt("acceptedInvitationCount", req.accepted_invitation_count)
     w.field_opt("installationCount", req.installation_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_APPS_RELEASES, to, move call, move about)? {
@@ -1347,7 +1347,7 @@ pub fn upload_media(req: UploadMediaRequest) -> GoogleLongrunningOperation
     w.begin_object()
     w.field_opt("blob", req.blob)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/v1/"

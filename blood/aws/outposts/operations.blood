@@ -145,7 +145,7 @@ pub fn create_order(req: CreateOrderInput) -> CreateOrderOutput
     w.field("PaymentOption", req.payment_option)
     w.field_opt("PaymentTerm", req.payment_term)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ORDER, to, move call, move about)? {
@@ -202,7 +202,7 @@ pub fn create_outpost(req: CreateOutpostInput) -> CreateOutpostOutput
     w.field_opt("Tags", req.tags)
     w.field_opt("SupportedHardwareType", req.supported_hardware_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_OUTPOST, to, move call, move about)? {
@@ -362,7 +362,7 @@ pub fn create_renewal(req: CreateRenewalInput) -> CreateRenewalOutput
     w.field_str("OutpostIdentifier", req.outpost_identifier)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RENEWAL, to, move call, move about)? {
@@ -415,7 +415,7 @@ pub fn create_site(req: CreateSiteInput) -> CreateSiteOutput
     w.field_opt("ShippingAddress", req.shipping_address)
     w.field_opt("RackPhysicalProperties", req.rack_physical_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SITE, to, move call, move about)? {
@@ -2243,7 +2243,7 @@ pub fn start_capacity_task(req: StartCapacityTaskInput) -> StartCapacityTaskOutp
     w.field_opt("DryRun", req.dry_run)
     w.field_opt("TaskActionOnBlockingInstances", req.task_action_on_blocking_instances)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_CAPACITY_TASK, to, move call, move about)? {
@@ -2493,7 +2493,7 @@ pub fn update_outpost(req: UpdateOutpostInput) -> UpdateOutpostOutput
     w.field_opt("Description", req.description)
     w.field_opt("SupportedHardwareType", req.supported_hardware_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_OUTPOST, to, move call, move about)? {
@@ -2660,7 +2660,7 @@ pub fn update_site_address(req: UpdateSiteAddressInput) -> UpdateSiteAddressOutp
     w.field("AddressType", req.address_type)
     w.field("Address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SITE_ADDRESS, to, move call, move about)? {
@@ -2726,7 +2726,7 @@ pub fn update_site_rack_physical_properties(req: UpdateSiteRackPhysicalPropertie
     w.field_opt("OpticalStandard", req.optical_standard)
     w.field_opt("MaximumSupportedWeightLbs", req.maximum_supported_weight_lbs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SITE_RACK_PHYSICAL_PROPERTIES, to, move call, move about)? {

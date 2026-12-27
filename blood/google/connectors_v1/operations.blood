@@ -202,7 +202,7 @@ pub fn create_projects_locations_connections_end_user_authentications(req: Creat
     w.field_opt("status", req.status)
     w.field_opt("endUserAuthenticationConfig", req.end_user_authentication_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CONNECTIONS_END_USER_AUTHENTICATIONS, to, move call, move about)? {
@@ -265,7 +265,7 @@ pub fn create_projects_locations_connections_event_subscriptions(req: CreateProj
     w.field_opt("filter", req.filter)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CONNECTIONS_EVENT_SUBSCRIPTIONS, to, move call, move about)? {
@@ -326,7 +326,7 @@ pub fn create_projects_locations_endpoint_attachments(req: CreateProjectsLocatio
     w.field_opt("serviceAttachment", req.service_attachment)
     w.field_opt("endpointGlobalAccess", req.endpoint_global_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ENDPOINT_ATTACHMENTS, to, move call, move about)? {
@@ -390,7 +390,7 @@ pub fn create_projects_locations_global_custom_connectors(req: CreateProjectsLoc
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GLOBAL_CUSTOM_CONNECTORS, to, move call, move about)? {
@@ -1016,7 +1016,7 @@ pub fn fetch_toolspec_override_projects_locations_connections(req: FetchToolspec
     w.begin_object()
     w.field_opt("toolNames", req.tool_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FETCH_TOOLSPEC_OVERRIDE_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {
@@ -1067,7 +1067,7 @@ pub fn generate_toolspec_override_projects_locations_connections(req: GenerateTo
     w.begin_object()
     w.field_opt("toolNames", req.tool_names)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_TOOLSPEC_OVERRIDE_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {
@@ -3310,7 +3310,7 @@ pub fn patch_projects_locations_connections_end_user_authentications(req: PatchP
     w.field_opt("status", req.status)
     w.field_opt("endUserAuthenticationConfig", req.end_user_authentication_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONNECTIONS_END_USER_AUTHENTICATIONS, to, move call, move about)? {
@@ -3371,7 +3371,7 @@ pub fn patch_projects_locations_connections_event_subscriptions(req: PatchProjec
     w.field_opt("filter", req.filter)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONNECTIONS_EVENT_SUBSCRIPTIONS, to, move call, move about)? {
@@ -3430,7 +3430,7 @@ pub fn patch_projects_locations_endpoint_attachments(req: PatchProjectsLocations
     w.field_opt("serviceAttachment", req.service_attachment)
     w.field_opt("endpointGlobalAccess", req.endpoint_global_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ENDPOINT_ATTACHMENTS, to, move call, move about)? {
@@ -3492,7 +3492,7 @@ pub fn patch_projects_locations_global_custom_connectors(req: PatchProjectsLocat
     w.field_opt("displayName", req.display_name)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GLOBAL_CUSTOM_CONNECTORS, to, move call, move about)? {
@@ -3914,7 +3914,7 @@ pub fn set_iam_policy_projects_locations_connections(req: SetIamPolicyProjectsLo
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {
@@ -3966,7 +3966,7 @@ pub fn set_iam_policy_projects_locations_providers(req: SetIamPolicyProjectsLoca
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_PROVIDERS, to, move call, move about)? {
@@ -4127,7 +4127,7 @@ pub fn update_regional_settings_projects_locations(req: UpdateRegionalSettingsPr
     w.field_opt("encryptionConfig", req.encryption_config)
     w.field_opt("client", req.client)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGIONAL_SETTINGS_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -4233,7 +4233,7 @@ pub fn validate_custom_connector_spec_projects_locations_custom_connectors(req: 
     w.field_opt("specLocation", req.spec_location)
     w.field_opt("serviceAccount", req.service_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_CUSTOM_CONNECTOR_SPEC_PROJECTS_LOCATIONS_CUSTOM_CONNECTORS, to, move call, move about)? {

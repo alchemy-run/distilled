@@ -50,7 +50,7 @@ pub fn bulk_edit_pools(req: BulkEditPoolsRequest) -> Option<Vec<LoadBalancingPoo
     w.begin_object()
     w.field_opt("notification_email", req.notification_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(BULK_EDIT_POOLS, to, move call, move about)? {
@@ -220,7 +220,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn create_monitor_preview(req: CreateMonitorPreviewRequest) -> CreateMonitor
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MONITOR_PREVIEW, to, move call, move about)? {
@@ -375,7 +375,7 @@ pub fn create_pool(req: CreatePoolRequest) -> CreatePoolResponse
     w.field_patch("origin_steering", req.origin_steering)
     w.field("origins", req.origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POOL, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn create_pool_health(req: CreatePoolHealthRequest) -> CreatePoolHealthRespo
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POOL_HEALTH, to, move call, move about)? {
@@ -783,7 +783,7 @@ pub fn edit_monitor(req: EditMonitorRequest) -> EditMonitorResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_MONITOR, to, move call, move about)? {
@@ -872,7 +872,7 @@ pub fn edit_pool(req: EditPoolRequest) -> EditPoolResponse
     w.field_patch("origin_steering", req.origin_steering)
     w.field_opt("origins", req.origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_POOL, to, move call, move about)? {
@@ -1800,7 +1800,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONITOR, to, move call, move about)? {
@@ -1908,7 +1908,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResponse
     w.field_patch("origin_steering", req.origin_steering)
     w.field("origins", req.origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POOL, to, move call, move about)? {

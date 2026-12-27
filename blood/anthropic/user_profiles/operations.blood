@@ -39,7 +39,7 @@ pub fn create_user_profile(req: CreateUserProfileRequest) -> UserProfile
     w.field_opt("external_user_details", req.external_user_details)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {
@@ -290,7 +290,7 @@ pub fn update_user_profile(req: UpdateUserProfileRequest) -> UserProfile
     w.field_patch("access_type", req.access_type)
     w.field_opt("external_user_details", req.external_user_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {

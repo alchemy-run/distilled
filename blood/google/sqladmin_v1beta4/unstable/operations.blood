@@ -427,7 +427,7 @@ pub fn create_backup_backups(req: CreateBackupBackupsRequest) -> Operation
     w.field_opt("instance", req.instance)
     w.field_opt("backupKind", req.backup_kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKUP_BACKUPS, to, move call, move about)? {
@@ -494,7 +494,7 @@ pub fn create_blue_green_deployments(req: CreateBlueGreenDeploymentsRequest) -> 
     w.field_opt("deploymentMappings", req.deployment_mappings)
     w.field_opt("targetConfig", req.target_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BLUE_GREEN_DEPLOYMENTS, to, move call, move about)? {
@@ -1125,7 +1125,7 @@ pub fn execute_sql_instances(req: ExecuteSqlInstancesRequest) -> SqlInstancesExe
     w.field_opt("database", req.database)
     w.field_opt("application", req.application)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_SQL_INSTANCES, to, move call, move about)? {
@@ -1240,7 +1240,7 @@ pub fn export_instances(req: ExportInstancesRequest) -> Operation
     w.begin_object()
     w.field_opt("exportContext", req.export_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_INSTANCES, to, move call, move about)? {
@@ -1901,7 +1901,7 @@ pub fn import_instances(req: ImportInstancesRequest) -> Operation
     w.begin_object()
     w.field_opt("importContext", req.import_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_INSTANCES, to, move call, move about)? {
@@ -1970,7 +1970,7 @@ pub fn insert_backup_runs(req: InsertBackupRunsRequest) -> Operation
     w.field_opt("timeZone", req.time_zone)
     w.field_opt("startTime", req.start_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_BACKUP_RUNS, to, move call, move about)? {
@@ -2140,7 +2140,7 @@ pub fn insert_instances(req: InsertInstancesRequest) -> Operation
     w.field_opt("tags", req.tags)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_INSTANCES, to, move call, move about)? {
@@ -2260,7 +2260,7 @@ pub fn insert_users(req: InsertUsersRequest) -> Operation
     w.field_opt("etag", req.etag)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_USERS, to, move call, move about)? {
@@ -3272,7 +3272,7 @@ pub fn patch_instances(req: PatchInstancesRequest) -> Operation
     w.field_opt("tags", req.tags)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_INSTANCES, to, move call, move about)? {
@@ -3386,7 +3386,7 @@ pub fn point_in_time_restore_instances(req: PointInTimeRestoreInstancesRequest) 
     w.field_opt("region", req.r#region)
     w.field_opt("targetInstanceSettings", req.target_instance_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POINT_IN_TIME_RESTORE_INSTANCES, to, move call, move about)? {
@@ -3441,7 +3441,7 @@ pub fn pre_check_major_version_upgrade_instances(req: PreCheckMajorVersionUpgrad
     w.begin_object()
     w.field_opt("preCheckMajorVersionUpgradeContext", req.pre_check_major_version_upgrade_context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PRE_CHECK_MAJOR_VERSION_UPGRADE_INSTANCES, to, move call, move about)? {
@@ -3604,7 +3604,7 @@ pub fn reencrypt_instances(req: ReencryptInstancesRequest) -> Operation
     w.begin_object()
     w.field_opt("backupReencryptionConfig", req.backup_reencryption_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REENCRYPT_INSTANCES, to, move call, move about)? {
@@ -3708,7 +3708,7 @@ pub fn reschedule_maintenance_projects_instances(req: RescheduleMaintenanceProje
     w.begin_object()
     w.field_opt("reschedule", req.reschedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESCHEDULE_MAINTENANCE_PROJECTS_INSTANCES, to, move call, move about)? {
@@ -3922,7 +3922,7 @@ pub fn restore_backup_instances(req: RestoreBackupInstancesRequest) -> Operation
     w.field_opt("restoreInstanceClearOverridesFieldNames", req.restore_instance_clear_overrides_field_names)
     w.field_opt("ignoreMaintenanceVersion", req.ignore_maintenance_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_BACKUP_INSTANCES, to, move call, move about)? {
@@ -4151,7 +4151,7 @@ pub fn start_external_sync_projects_instances(req: StartExternalSyncProjectsInst
     w.field_opt("location", req.location)
     w.field_opt("syncMode", req.sync_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_EXTERNAL_SYNC_PROJECTS_INSTANCES, to, move call, move about)? {
@@ -4792,7 +4792,7 @@ pub fn update_backup_backups(req: UpdateBackupBackupsRequest) -> Operation
     w.field_opt("instance", req.instance)
     w.field_opt("backupKind", req.backup_kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BACKUP_BACKUPS, to, move call, move about)? {
@@ -4847,7 +4847,7 @@ pub fn update_customer_managed_certificates(req: UpdateCustomerManagedCertificat
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("allowMissing", req.allow_missing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CUSTOMER_MANAGED_CERTIFICATES, to, move call, move about)? {
@@ -5019,7 +5019,7 @@ pub fn update_instances(req: UpdateInstancesRequest) -> Operation
     w.field_opt("tags", req.tags)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSTANCES, to, move call, move about)? {
@@ -5100,7 +5100,7 @@ pub fn update_users(req: UpdateUsersRequest) -> Operation
     w.field_opt("etag", req.etag)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USERS, to, move call, move about)? {
@@ -5159,7 +5159,7 @@ pub fn verify_external_sync_settings_projects_instances(req: VerifyExternalSyncS
     w.field_opt("mysqlSyncConfig", req.mysql_sync_config)
     w.field_opt("migrationType", req.migration_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERIFY_EXTERNAL_SYNC_SETTINGS_PROJECTS_INSTANCES, to, move call, move about)? {

@@ -845,7 +845,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> ListRegistriesResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REGISTRIES, to, move call, move about)? {
@@ -936,7 +936,7 @@ pub fn list_registry_records(req: ListRegistryRecordsRequest) -> ListRegistryRec
     w.field_opt("nextToken", req.next_token)
     w.field_opt("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_REGISTRY_RECORDS, to, move call, move about)? {
@@ -1354,7 +1354,7 @@ pub fn update_publisher_association_approval_status(req: UpdatePublisherAssociat
     w.field("approvalStatus", req.approval_status)
     w.field("approvalStatusReason", req.approval_status_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PUBLISHER_ASSOCIATION_APPROVAL_STATUS, to, move call, move about)? {
@@ -1551,7 +1551,7 @@ pub fn update_registry_record_status(req: UpdateRegistryRecordStatusRequest) -> 
     w.field("status", req.status)
     w.field_str("statusReason", req.status_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGISTRY_RECORD_STATUS, to, move call, move about)? {

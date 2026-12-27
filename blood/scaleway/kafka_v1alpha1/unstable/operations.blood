@@ -50,7 +50,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> Cluster
     w.field_patch("multi_az", req.multi_az)
     w.field_patch("mono_az", req.mono_az)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLUSTER, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> Endpoint
     w.field_str("cluster_id", req.cluster_id)
     w.field("endpoint", req.endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENDPOINT, to, move call, move about)? {

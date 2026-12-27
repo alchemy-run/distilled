@@ -2596,7 +2596,7 @@ pub fn namespaces_create_or_update(req: NamespacesCreateOrUpdateRequest) -> Name
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2637,7 +2637,7 @@ pub fn namespaces_create_or_update_authorization_rule(req: NamespacesCreateOrUpd
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACES_CREATE_OR_UPDATE_AUTHORIZATION_RULE, to, move call, move about)? {
@@ -2677,7 +2677,7 @@ pub fn namespaces_create_or_update_network_rule_set(req: NamespacesCreateOrUpdat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACES_CREATE_OR_UPDATE_NETWORK_RULE_SET, to, move call, move about)? {
@@ -2803,7 +2803,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2844,7 +2844,7 @@ pub fn queues_create_or_update(req: QueuesCreateOrUpdateRequest) -> QueuesCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(QUEUES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2887,7 +2887,7 @@ pub fn queues_create_or_update_authorization_rule(req: QueuesCreateOrUpdateAutho
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(QUEUES_CREATE_OR_UPDATE_AUTHORIZATION_RULE, to, move call, move about)? {
@@ -2930,7 +2930,7 @@ pub fn regenerate_namespace_keys(req: RegenerateNamespaceKeysRequest) -> AccessK
     w.field("keyType", req.key_type)
     w.field_opt("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_NAMESPACE_KEYS, to, move call, move about)? {
@@ -2975,7 +2975,7 @@ pub fn regenerate_queue_keys(req: RegenerateQueueKeysRequest) -> AccessKeys
     w.field("keyType", req.key_type)
     w.field_opt("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_QUEUE_KEYS, to, move call, move about)? {
@@ -3020,7 +3020,7 @@ pub fn regenerate_topic_keys(req: RegenerateTopicKeysRequest) -> AccessKeys
     w.field("keyType", req.key_type)
     w.field_opt("key", req.key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_TOPIC_KEYS, to, move call, move about)? {
@@ -3065,7 +3065,7 @@ pub fn rules_create_or_update(req: RulesCreateOrUpdateRequest) -> RulesCreateOrU
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3108,7 +3108,7 @@ pub fn subscriptions_create_or_update(req: SubscriptionsCreateOrUpdateRequest) -
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SUBSCRIPTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3149,7 +3149,7 @@ pub fn topics_create_or_update(req: TopicsCreateOrUpdateRequest) -> TopicsCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TOPICS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3192,7 +3192,7 @@ pub fn topics_create_or_update_authorization_rule(req: TopicsCreateOrUpdateAutho
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TOPICS_CREATE_OR_UPDATE_AUTHORIZATION_RULE, to, move call, move about)? {
@@ -3236,7 +3236,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE, to, move call, move about)? {

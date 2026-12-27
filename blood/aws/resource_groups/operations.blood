@@ -114,7 +114,7 @@ pub fn create_group(req: CreateGroupInput) -> CreateGroupOutput
     w.field_opt("Owner", req.owner)
     w.field_opt("DisplayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -600,7 +600,7 @@ pub fn list_grouping_statuses(req: ListGroupingStatusesInput) -> ListGroupingSta
     w.field_opt("Filters", req.filters)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GROUPING_STATUSES, to, move call, move about)? {
@@ -697,7 +697,7 @@ pub fn list_group_resources(req: ListGroupResourcesInput) -> ListGroupResourcesO
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GROUP_RESOURCES, to, move call, move about)? {
@@ -792,7 +792,7 @@ pub fn list_groups(req: ListGroupsInput) -> ListGroupsOutput
     w.begin_object()
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GROUPS, to, move call, move about)? {
@@ -1031,7 +1031,7 @@ pub fn search_resources(req: SearchResourcesInput) -> SearchResourcesOutput
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_RESOURCES, to, move call, move about)? {
@@ -1135,7 +1135,7 @@ pub fn start_tag_sync_task(req: StartTagSyncTaskInput) -> StartTagSyncTaskOutput
     w.field_opt("ResourceQuery", req.resource_query)
     w.field_str("RoleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TAG_SYNC_TASK, to, move call, move about)? {
@@ -1365,7 +1365,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsInput) -> UpdateAccount
     w.begin_object()
     w.field_opt("GroupLifecycleEventsDesiredStatus", req.group_lifecycle_events_desired_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCOUNT_SETTINGS, to, move call, move about)? {
@@ -1480,7 +1480,7 @@ pub fn update_group_query(req: UpdateGroupQueryInput) -> UpdateGroupQueryOutput
     w.field_opt("Group", req.group)
     w.field("ResourceQuery", req.resource_query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GROUP_QUERY, to, move call, move about)? {

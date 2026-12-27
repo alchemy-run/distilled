@@ -4911,7 +4911,7 @@ pub fn post_cluster_acme_plugins(req: PostClusterAcmePluginsRequest) -> std.json
     w.field("type", req.r#type)
     w.field_opt("validation-delay", req.validation_delay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_ACME_PLUGINS, to, move call, move about)? {
@@ -4993,7 +4993,7 @@ pub fn post_cluster_backup(req: PostClusterBackupRequest) -> std.json.Value
     w.field_opt("vmid", req.vmid)
     w.field_opt("zstd", req.zstd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_BACKUP, to, move call, move about)? {
@@ -5172,7 +5172,7 @@ pub fn post_cluster_ceph_restart_bulk(req: PostClusterCephRestartBulkRequest) ->
     w.field("service-type", req.service_type)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(POST_CLUSTER_CEPH_RESTART_BULK, to, move call, move about)? {
@@ -5400,7 +5400,7 @@ pub fn post_cluster_firewall_groups_by_group(req: PostClusterFirewallGroupsByGro
     w.field_opt("sport", req.sport)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_FIREWALL_GROUPS_BY_GROUP, to, move call, move about)? {
@@ -5513,7 +5513,7 @@ pub fn post_cluster_firewall_rules(req: PostClusterFirewallRulesRequest) -> std.
     w.field_opt("sport", req.sport)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_FIREWALL_RULES, to, move call, move about)? {
@@ -5551,7 +5551,7 @@ pub fn post_cluster_ha_groups(req: PostClusterHaGroupsRequest) -> std.json.Value
     }
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_HA_GROUPS, to, move call, move about)? {
@@ -5592,7 +5592,7 @@ pub fn post_cluster_ha_resources(req: PostClusterHaResourcesRequest) -> std.json
     w.field_opt("state", req.state)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_HA_RESOURCES, to, move call, move about)? {
@@ -5730,7 +5730,7 @@ pub fn post_cluster_ha_status_disarm_ha(req: PostClusterHaStatusDisarmHaRequest)
     w.begin_object()
     w.field("resource-mode", req.resource_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_HA_STATUS_DISARM_HA, to, move call, move about)? {
@@ -5774,7 +5774,7 @@ pub fn post_cluster_jobs_realm_sync_by_id(req: PostClusterJobsRealmSyncByIdReque
     w.field_str("schedule", req.schedule)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_JOBS_REALM_SYNC_BY_ID, to, move call, move about)? {
@@ -5935,7 +5935,7 @@ pub fn post_cluster_metrics_server_by_id(req: PostClusterMetricsServerByIdReques
         w.field("verify-certificate", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_METRICS_SERVER_BY_ID, to, move call, move about)? {
@@ -6083,7 +6083,7 @@ pub fn post_cluster_notifications_endpoints_smtp(req: PostClusterNotificationsEn
     w.field_str("server", req.server)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_NOTIFICATIONS_ENDPOINTS_SMTP, to, move call, move about)? {
@@ -6121,7 +6121,7 @@ pub fn post_cluster_notifications_endpoints_webhook(req: PostClusterNotification
     w.field_opt("secret", req.secret)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_NOTIFICATIONS_ENDPOINTS_WEBHOOK, to, move call, move about)? {
@@ -6163,7 +6163,7 @@ pub fn post_cluster_notifications_matchers(req: PostClusterNotificationsMatchers
     w.field_str("name", req.name)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_NOTIFICATIONS_MATCHERS, to, move call, move about)? {
@@ -6230,7 +6230,7 @@ pub fn post_cluster_qemu_custom_cpu_models(req: PostClusterQemuCustomCpuModelsRe
     w.field_opt("phys-bits", req.phys_bits)
     w.field("reported-model", req.reported_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_QEMU_CUSTOM_CPU_MODELS, to, move call, move about)? {
@@ -6272,7 +6272,7 @@ pub fn post_cluster_replication(req: PostClusterReplicationRequest) -> std.json.
     w.field_str("target", req.target)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_REPLICATION, to, move call, move about)? {
@@ -6323,7 +6323,7 @@ pub fn post_cluster_sdn_controllers(req: PostClusterSdnControllersRequest) -> st
     w.field_opt("route-map-out", req.route_map_out)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_CONTROLLERS, to, move call, move about)? {
@@ -6360,7 +6360,7 @@ pub fn post_cluster_sdn_dns(req: PostClusterSdnDnsRequest) -> std.json.Value
     w.field("type", req.r#type)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_DNS, to, move call, move about)? {
@@ -6481,7 +6481,7 @@ pub fn post_cluster_sdn_ipams(req: PostClusterSdnIpamsRequest) -> std.json.Value
     w.field("type", req.r#type)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_IPAMS, to, move call, move about)? {
@@ -6584,7 +6584,7 @@ pub fn post_cluster_sdn_prefix_lists_by_id_entries(req: PostClusterSdnPrefixList
     w.field_str("prefix", req.prefix)
     w.field_opt("seq", req.seq)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_PREFIX_LISTS_BY_ID_ENTRIES, to, move call, move about)? {
@@ -6653,7 +6653,7 @@ pub fn post_cluster_sdn_route_maps_entries(req: PostClusterSdnRouteMapsEntriesRe
     w.field_str("route-map-id", req.route_map_id)
     w.field_opt("set", req.set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_ROUTE_MAPS_ENTRIES, to, move call, move about)? {
@@ -6693,7 +6693,7 @@ pub fn post_cluster_sdn_vnets(req: PostClusterSdnVnetsRequest) -> std.json.Value
     w.field_str("vnet", req.vnet)
     w.field_str("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_VNETS, to, move call, move about)? {
@@ -6742,7 +6742,7 @@ pub fn post_cluster_sdn_vnets_by_vnet_firewall_rules(req: PostClusterSdnVnetsByV
     w.field_opt("sport", req.sport)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_VNETS_BY_VNET_FIREWALL_RULES, to, move call, move about)? {
@@ -6823,7 +6823,7 @@ pub fn post_cluster_sdn_vnets_by_vnet_subnets(req: PostClusterSdnVnetsByVnetSubn
     w.field_str("subnet", req.subnet)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_VNETS_BY_VNET_SUBNETS, to, move call, move about)? {
@@ -6892,7 +6892,7 @@ pub fn post_cluster_sdn_zones(req: PostClusterSdnZonesRequest) -> std.json.Value
     w.field_opt("vxlan-port", req.vxlan_port)
     w.field_str("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_CLUSTER_SDN_ZONES, to, move call, move about)? {
@@ -6968,7 +6968,7 @@ pub fn put_cluster_acme_plugins_by_id(req: PutClusterAcmePluginsByIdRequest) -> 
     w.field_opt("nodes", req.nodes)
     w.field_opt("validation-delay", req.validation_delay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_ACME_PLUGINS_BY_ID, to, move call, move about)? {
@@ -7055,7 +7055,7 @@ pub fn put_cluster_backup_by_id(req: PutClusterBackupByIdRequest) -> std.json.Va
     w.field_opt("vmid", req.vmid)
     w.field_opt("zstd", req.zstd)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_BACKUP_BY_ID, to, move call, move about)? {
@@ -7280,7 +7280,7 @@ pub fn put_cluster_firewall_groups_by_group_by_pos(req: PutClusterFirewallGroups
     w.field_opt("sport", req.sport)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_FIREWALL_GROUPS_BY_GROUP_BY_POS, to, move call, move about)? {
@@ -7358,7 +7358,7 @@ pub fn put_cluster_firewall_options(req: PutClusterFirewallOptionsRequest) -> st
     w.field_opt("policy_in", req.policy_in)
     w.field_opt("policy_out", req.policy_out)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_FIREWALL_OPTIONS, to, move call, move about)? {
@@ -7407,7 +7407,7 @@ pub fn put_cluster_firewall_rules_by_pos(req: PutClusterFirewallRulesByPosReques
     w.field_opt("sport", req.sport)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_FIREWALL_RULES_BY_POS, to, move call, move about)? {
@@ -7496,7 +7496,7 @@ pub fn put_cluster_ha_resources_by_sid(req: PutClusterHaResourcesBySidRequest) -
     w.field_opt("max_restart", req.max_restart)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_HA_RESOURCES_BY_SID, to, move call, move about)? {
@@ -7567,7 +7567,7 @@ pub fn put_cluster_jobs_realm_sync_by_id(req: PutClusterJobsRealmSyncByIdRequest
     w.field_str("schedule", req.schedule)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_JOBS_REALM_SYNC_BY_ID, to, move call, move about)? {
@@ -7747,7 +7747,7 @@ pub fn put_cluster_metrics_server_by_id(req: PutClusterMetricsServerByIdRequest)
         w.field("verify-certificate", distilled.digit(v))
     }
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_METRICS_SERVER_BY_ID, to, move call, move about)? {
@@ -7948,7 +7948,7 @@ pub fn put_cluster_notifications_endpoints_smtp_by_name(req: PutClusterNotificat
     w.field_opt("server", req.server)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_NOTIFICATIONS_ENDPOINTS_SMTP_BY_NAME, to, move call, move about)? {
@@ -7992,7 +7992,7 @@ pub fn put_cluster_notifications_endpoints_webhook_by_name(req: PutClusterNotifi
     w.field_opt("secret", req.secret)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_NOTIFICATIONS_ENDPOINTS_WEBHOOK_BY_NAME, to, move call, move about)? {
@@ -8040,7 +8040,7 @@ pub fn put_cluster_notifications_matchers_by_name(req: PutClusterNotificationsMa
     w.field_opt("mode", req.mode)
     w.field_opt("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_NOTIFICATIONS_MATCHERS_BY_NAME, to, move call, move about)? {
@@ -8096,7 +8096,7 @@ pub fn put_cluster_options(req: PutClusterOptionsRequest) -> std.json.Value
     w.field_opt("user-tag-access", req.user_tag_access)
     w.field_opt("webauthn", req.webauthn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_OPTIONS, to, move call, move about)? {
@@ -8140,7 +8140,7 @@ pub fn put_cluster_qemu_custom_cpu_models_by_cputype(req: PutClusterQemuCustomCp
     w.field_opt("phys-bits", req.phys_bits)
     w.field_opt("reported-model", req.reported_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_QEMU_CUSTOM_CPU_MODELS_BY_CPUTYPE, to, move call, move about)? {
@@ -8186,7 +8186,7 @@ pub fn put_cluster_replication_by_id(req: PutClusterReplicationByIdRequest) -> s
     }
     w.field_opt("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_REPLICATION_BY_ID, to, move call, move about)? {
@@ -8274,7 +8274,7 @@ pub fn put_cluster_sdn_controllers_by_controller(req: PutClusterSdnControllersBy
     w.field_opt("route-map-in", req.route_map_in)
     w.field_opt("route-map-out", req.route_map_out)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_CONTROLLERS_BY_CONTROLLER, to, move call, move about)? {
@@ -8485,7 +8485,7 @@ pub fn put_cluster_sdn_prefix_lists_by_id(req: PutClusterSdnPrefixListsByIdReque
     w.field_opt("entries", req.entries)
     w.field_opt("lock-token", req.lock_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_PREFIX_LISTS_BY_ID, to, move call, move about)? {
@@ -8527,7 +8527,7 @@ pub fn put_cluster_sdn_prefix_lists_by_id_entries_by_url_seq(req: PutClusterSdnP
     w.field_opt("prefix", req.prefix)
     w.field_opt("seq", req.seq)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_PREFIX_LISTS_BY_ID_ENTRIES_BY_URL_SEQ, to, move call, move about)? {
@@ -8571,7 +8571,7 @@ pub fn put_cluster_sdn_route_maps_entries_by_route_map_id_entry_by_order(req: Pu
     w.field_opt("match", req.r#match)
     w.field_opt("set", req.set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_ROUTE_MAPS_ENTRIES_BY_ROUTE_MAP_ID_ENTRY_BY_ORDER, to, move call, move about)? {
@@ -8657,7 +8657,7 @@ pub fn put_cluster_sdn_vnets_by_vnet_firewall_options(req: PutClusterSdnVnetsByV
     w.field_opt("log_level_forward", req.log_level_forward)
     w.field_opt("policy_forward", req.policy_forward)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_VNETS_BY_VNET_FIREWALL_OPTIONS, to, move call, move about)? {
@@ -8709,7 +8709,7 @@ pub fn put_cluster_sdn_vnets_by_vnet_firewall_rules_by_pos(req: PutClusterSdnVne
     w.field_opt("sport", req.sport)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_VNETS_BY_VNET_FIREWALL_RULES_BY_POS, to, move call, move about)? {
@@ -8866,7 +8866,7 @@ pub fn put_cluster_sdn_zones_by_zone(req: PutClusterSdnZonesByZoneRequest) -> st
     w.field_opt("vrf-vxlan", req.vrf_vxlan)
     w.field_opt("vxlan-port", req.vxlan_port)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CLUSTER_SDN_ZONES_BY_ZONE, to, move call, move about)? {

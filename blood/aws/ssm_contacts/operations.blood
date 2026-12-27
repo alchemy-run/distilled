@@ -44,7 +44,7 @@ pub fn accept_page(req: AcceptPageRequest) -> ()
     w.field_str("AcceptCode", req.accept_code)
     w.field_opt("AcceptCodeValidation", req.accept_code_validation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ACCEPT_PAGE, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn create_contact(req: CreateContactRequest) -> CreateContactResult
     w.field_opt("Tags", req.tags)
     w.field_str("IdempotencyToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTACT, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn create_contact_channel(req: CreateContactChannelRequest) -> CreateContact
     w.field_opt("DeferActivation", req.defer_activation)
     w.field_str("IdempotencyToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONTACT_CHANNEL, to, move call, move about)? {
@@ -1010,7 +1010,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ListContactsResult
     w.field_opt("AliasPrefix", req.alias_prefix)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTACTS, to, move call, move about)? {

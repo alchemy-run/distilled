@@ -171,7 +171,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CommentOutput
     w.field_patch("item_id", req.item_id)
     w.field_patch("source_comment", req.source_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMENT, to, move call, move about)? {
@@ -510,7 +510,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> CommentOutput
     w.field_patch("item_id", req.item_id)
     w.field_patch("source_comment", req.source_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMMENT, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn update_comments_partial(req: UpdateCommentsPartialRequest) -> CommentOutp
     w.field_patch("item_id", req.item_id)
     w.field_patch("source_comment", req.source_comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMMENTS_PARTIAL, to, move call, move about)? {

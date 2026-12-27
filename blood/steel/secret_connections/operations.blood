@@ -41,7 +41,7 @@ pub fn create_secret_connection(req: CreateSecretConnectionRequest) -> CreateSec
     w.field("provider", req.provider)
     w.field_patch("tokenBudget", req.token_budget)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECRET_CONNECTION, to, move call, move about)? {
@@ -265,7 +265,7 @@ pub fn update_secret_connection(req: UpdateSecretConnectionRequest) -> UpdateSec
     w.field_opt("name", req.name)
     w.field_patch("tokenBudget", req.token_budget)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECRET_CONNECTION, to, move call, move about)? {

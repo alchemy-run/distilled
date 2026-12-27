@@ -41,7 +41,7 @@ pub fn create_broadcast_message(req: CreateBroadcastMessageRequest) -> APIEntiti
     w.field_patch("dismissable", req.dismissable)
     w.field_patch("theme", req.theme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BROADCAST_MESSAGE, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn put_broadcast_message(req: PutBroadcastMessageRequest) -> APIEntitiesSyst
     w.field_patch("dismissable", req.dismissable)
     w.field_patch("theme", req.theme)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BROADCAST_MESSAGE, to, move call, move about)? {

@@ -40,7 +40,7 @@ pub fn async_text_to_speech(req: AsyncTextToSpeechRequest) -> AsyncTextToSpeechR
     w.field_opt("AlignmentMode", req.alignment_mode)
     w.field_opt("LanguageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -375,7 +375,7 @@ pub fn create_cloud_transcription(req: CreateCloudTranscriptionRequest) -> Creat
     w.field_opt("TranslationParam", req.translation_param)
     w.field_opt("TTSParam", req.tts_param)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2648,7 +2648,7 @@ pub fn modify_cloud_transcription(req: ModifyCloudTranscriptionRequest) -> Modif
     w.field_opt("TranslationParam", req.translation_param)
     w.field_opt("TTSParam", req.tts_param)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -2968,7 +2968,7 @@ pub fn start_ai_conversation(req: StartAIConversationRequest) -> StartAIConversa
     w.field_opt("AvatarConfig", req.avatar_config)
     w.field_opt("ExperimentalParams", req.experimental_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3010,7 +3010,7 @@ pub fn start_ai_transcription(req: StartAITranscriptionRequest) -> StartAITransc
     w.field_opt("RecognizeConfig", req.recognize_config)
     w.field_opt("TranslationConfig", req.translation_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3189,7 +3189,7 @@ pub fn start_stream_ingest(req: StartStreamIngestRequest) -> StartStreamIngestRe
     w.field_opt("Tempo", req.tempo)
     w.field_opt("IdleTimeout", req.idle_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3534,7 +3534,7 @@ pub fn text_to_speech(req: TextToSpeechRequest) -> TextToSpeechResponse
     w.field_opt("AlignmentMode", req.alignment_mode)
     w.field_opt("ExtraParams", req.extra_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3578,7 +3578,7 @@ pub fn text_to_speech_sse(req: TextToSpeechSSERequest) -> TextToSpeechSSERespons
     w.field_opt("AlignmentMode", req.alignment_mode)
     w.field_opt("ExtraParams", req.extra_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3747,7 +3747,7 @@ pub fn update_stream_ingest(req: UpdateStreamIngestRequest) -> UpdateStreamInges
     w.field_opt("EnableProgress", req.enable_progress)
     w.field_opt("Tempo", req.tempo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -898,7 +898,7 @@ pub fn set_project_data_policy(req: SetProjectDataPolicyRequest) -> ProjectDataP
     w.begin_object()
     w.field("data_policy", req.data_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PROJECT_DATA_POLICY, to, move call, move about)? {
@@ -997,7 +997,7 @@ pub fn update_project_lifecycle_policy(req: UpdateProjectLifecyclePolicyRequest)
     w.field_patch("ephemeral", req.ephemeral)
     w.field_patch("persistent", req.persistent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_LIFECYCLE_POLICY, to, move call, move about)? {

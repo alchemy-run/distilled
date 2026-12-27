@@ -51,7 +51,7 @@ pub fn create_key(req: CreateKeyRequest) -> Key
     w.field_str("protection", req.protection)
     w.field("purpose", req.purpose)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_KEY, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn create_wrapping_key(req: CreateWrappingKeyRequest) -> WrappingKey
     w.field_str("protection", req.protection)
     w.field("purpose", req.purpose)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WRAPPING_KEY, to, move call, move about)? {

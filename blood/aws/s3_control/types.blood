@@ -16,8 +16,9 @@ impl aws.ToXml for AbortIncompleteMultipartUpload {
 
 impl aws.FromXml for AbortIncompleteMultipartUpload {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AbortIncompleteMultipartUpload {
-            days_after_initiation: aws.read_opt<i64>(d, at, "DaysAfterInitiation")?,
+            days_after_initiation: aws.read_opt<i64>(d, at, mut near, "DaysAfterInitiation")?,
         }
     }
 }
@@ -37,8 +38,9 @@ impl aws.ToXml for AccessControlTranslation {
 
 impl aws.FromXml for AccessControlTranslation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessControlTranslation {
-            owner: aws.read_need<OwnerOverride>(d, at, "Owner")?,
+            owner: aws.read_need<OwnerOverride>(d, at, mut near, "Owner")?,
         }
     }
 }
@@ -71,8 +73,9 @@ impl aws.ToXml for AccessGrantsLocationConfiguration {
 
 impl aws.FromXml for AccessGrantsLocationConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessGrantsLocationConfiguration {
-            s3_sub_prefix: aws.read_opt<str>(d, at, "S3SubPrefix")?,
+            s3_sub_prefix: aws.read_opt<str>(d, at, mut near, "S3SubPrefix")?,
         }
     }
 }
@@ -109,16 +112,17 @@ pub struct AccessPoint {
 
 impl aws.FromXml for AccessPoint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessPoint {
-            name: aws.read_need<str>(d, at, "Name")?,
-            network_origin: aws.read_need<NetworkOrigin>(d, at, "NetworkOrigin")?,
-            vpc_configuration: aws.read_opt<VpcConfiguration>(d, at, "VpcConfiguration")?,
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
-            access_point_arn: aws.read_opt<str>(d, at, "AccessPointArn")?,
-            alias: aws.read_opt<str>(d, at, "Alias")?,
-            bucket_account_id: aws.read_opt<str>(d, at, "BucketAccountId")?,
-            data_source_id: aws.read_opt<str>(d, at, "DataSourceId")?,
-            data_source_type: aws.read_opt<str>(d, at, "DataSourceType")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            network_origin: aws.read_need<NetworkOrigin>(d, at, mut near, "NetworkOrigin")?,
+            vpc_configuration: aws.read_opt<VpcConfiguration>(d, at, mut near, "VpcConfiguration")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
+            access_point_arn: aws.read_opt<str>(d, at, mut near, "AccessPointArn")?,
+            alias: aws.read_opt<str>(d, at, mut near, "Alias")?,
+            bucket_account_id: aws.read_opt<str>(d, at, mut near, "BucketAccountId")?,
+            data_source_id: aws.read_opt<str>(d, at, mut near, "DataSourceId")?,
+            data_source_type: aws.read_opt<str>(d, at, mut near, "DataSourceType")?,
         }
     }
 }
@@ -162,14 +166,15 @@ impl aws.ToXml for AccountLevel {
 
 impl aws.FromXml for AccountLevel {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccountLevel {
-            activity_metrics: aws.read_opt<ActivityMetrics>(d, at, "ActivityMetrics")?,
-            bucket_level: aws.read_opt<BucketLevel>(d, at, "BucketLevel")?,
-            advanced_cost_optimization_metrics: aws.read_opt<AdvancedCostOptimizationMetrics>(d, at, "AdvancedCostOptimizationMetrics")?,
-            advanced_data_protection_metrics: aws.read_opt<AdvancedDataProtectionMetrics>(d, at, "AdvancedDataProtectionMetrics")?,
-            detailed_status_codes_metrics: aws.read_opt<DetailedStatusCodesMetrics>(d, at, "DetailedStatusCodesMetrics")?,
-            advanced_performance_metrics: aws.read_opt<AdvancedPerformanceMetrics>(d, at, "AdvancedPerformanceMetrics")?,
-            storage_lens_group_level: aws.read_opt<StorageLensGroupLevel>(d, at, "StorageLensGroupLevel")?,
+            activity_metrics: aws.read_opt<ActivityMetrics>(d, at, mut near, "ActivityMetrics")?,
+            bucket_level: aws.read_opt<BucketLevel>(d, at, mut near, "BucketLevel")?,
+            advanced_cost_optimization_metrics: aws.read_opt<AdvancedCostOptimizationMetrics>(d, at, mut near, "AdvancedCostOptimizationMetrics")?,
+            advanced_data_protection_metrics: aws.read_opt<AdvancedDataProtectionMetrics>(d, at, mut near, "AdvancedDataProtectionMetrics")?,
+            detailed_status_codes_metrics: aws.read_opt<DetailedStatusCodesMetrics>(d, at, mut near, "DetailedStatusCodesMetrics")?,
+            advanced_performance_metrics: aws.read_opt<AdvancedPerformanceMetrics>(d, at, mut near, "AdvancedPerformanceMetrics")?,
+            storage_lens_group_level: aws.read_opt<StorageLensGroupLevel>(d, at, mut near, "StorageLensGroupLevel")?,
         }
     }
 }
@@ -196,8 +201,9 @@ impl aws.ToXml for ActivityMetrics {
 
 impl aws.FromXml for ActivityMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ActivityMetrics {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -224,8 +230,9 @@ impl aws.ToXml for AdvancedCostOptimizationMetrics {
 
 impl aws.FromXml for AdvancedCostOptimizationMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AdvancedCostOptimizationMetrics {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -252,8 +259,9 @@ impl aws.ToXml for AdvancedDataProtectionMetrics {
 
 impl aws.FromXml for AdvancedDataProtectionMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AdvancedDataProtectionMetrics {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -282,8 +290,9 @@ impl aws.ToXml for AdvancedPerformanceMetrics {
 
 impl aws.FromXml for AdvancedPerformanceMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AdvancedPerformanceMetrics {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -324,11 +333,12 @@ pub struct AsyncErrorDetails {
 
 impl aws.FromXml for AsyncErrorDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AsyncErrorDetails {
-            code: aws.read_opt<str>(d, at, "Code")?,
-            message: aws.read_opt<str>(d, at, "Message")?,
-            resource: aws.read_opt<str>(d, at, "Resource")?,
-            request_id: aws.read_opt<str>(d, at, "RequestId")?,
+            code: aws.read_opt<str>(d, at, mut near, "Code")?,
+            message: aws.read_opt<str>(d, at, mut near, "Message")?,
+            resource: aws.read_opt<str>(d, at, mut near, "Resource")?,
+            request_id: aws.read_opt<str>(d, at, mut near, "RequestId")?,
         }
     }
 }
@@ -351,13 +361,14 @@ pub struct AsyncOperation {
 
 impl aws.FromXml for AsyncOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AsyncOperation {
-            creation_time: aws.read_opt<str>(d, at, "CreationTime")?,
-            operation: aws.read_opt<AsyncOperationName>(d, at, "Operation")?,
-            request_token_arn: aws.read_opt<str>(d, at, "RequestTokenARN")?,
-            request_parameters: aws.read_opt<AsyncRequestParameters>(d, at, "RequestParameters")?,
-            request_status: aws.read_opt<str>(d, at, "RequestStatus")?,
-            response_details: aws.read_opt<AsyncResponseDetails>(d, at, "ResponseDetails")?,
+            creation_time: aws.read_opt<str>(d, at, mut near, "CreationTime")?,
+            operation: aws.read_opt<AsyncOperationName>(d, at, mut near, "Operation")?,
+            request_token_arn: aws.read_opt<str>(d, at, mut near, "RequestTokenARN")?,
+            request_parameters: aws.read_opt<AsyncRequestParameters>(d, at, mut near, "RequestParameters")?,
+            request_status: aws.read_opt<str>(d, at, mut near, "RequestStatus")?,
+            response_details: aws.read_opt<AsyncResponseDetails>(d, at, mut near, "ResponseDetails")?,
         }
     }
 }
@@ -391,10 +402,11 @@ pub struct AsyncRequestParameters {
 
 impl aws.FromXml for AsyncRequestParameters {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AsyncRequestParameters {
-            create_multi_region_access_point_request: aws.read_opt<CreateMultiRegionAccessPointInput>(d, at, "CreateMultiRegionAccessPointRequest")?,
-            delete_multi_region_access_point_request: aws.read_opt<DeleteMultiRegionAccessPointInput>(d, at, "DeleteMultiRegionAccessPointRequest")?,
-            put_multi_region_access_point_policy_request: aws.read_opt<PutMultiRegionAccessPointPolicyInput>(d, at, "PutMultiRegionAccessPointPolicyRequest")?,
+            create_multi_region_access_point_request: aws.read_opt<CreateMultiRegionAccessPointInput>(d, at, mut near, "CreateMultiRegionAccessPointRequest")?,
+            delete_multi_region_access_point_request: aws.read_opt<DeleteMultiRegionAccessPointInput>(d, at, mut near, "DeleteMultiRegionAccessPointRequest")?,
+            put_multi_region_access_point_policy_request: aws.read_opt<PutMultiRegionAccessPointPolicyInput>(d, at, mut near, "PutMultiRegionAccessPointPolicyRequest")?,
         }
     }
 }
@@ -410,9 +422,10 @@ pub struct AsyncResponseDetails {
 
 impl aws.FromXml for AsyncResponseDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AsyncResponseDetails {
-            multi_region_access_point_details: aws.read_opt<MultiRegionAccessPointsAsyncResponse>(d, at, "MultiRegionAccessPointDetails")?,
-            error_details: aws.read_opt<AsyncErrorDetails>(d, at, "ErrorDetails")?,
+            multi_region_access_point_details: aws.read_opt<MultiRegionAccessPointsAsyncResponse>(d, at, mut near, "MultiRegionAccessPointDetails")?,
+            error_details: aws.read_opt<AsyncErrorDetails>(d, at, mut near, "ErrorDetails")?,
         }
     }
 }
@@ -435,9 +448,10 @@ impl aws.ToXml for AwsLambdaTransformation {
 
 impl aws.FromXml for AwsLambdaTransformation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AwsLambdaTransformation {
-            function_arn: aws.read_need<str>(d, at, "FunctionArn")?,
-            function_payload: aws.read_opt<str>(d, at, "FunctionPayload")?,
+            function_arn: aws.read_need<str>(d, at, mut near, "FunctionArn")?,
+            function_payload: aws.read_opt<str>(d, at, mut near, "FunctionPayload")?,
         }
     }
 }
@@ -486,13 +500,14 @@ impl aws.ToXml for BucketLevel {
 
 impl aws.FromXml for BucketLevel {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         BucketLevel {
-            activity_metrics: aws.read_opt<ActivityMetrics>(d, at, "ActivityMetrics")?,
-            prefix_level: aws.read_opt<PrefixLevel>(d, at, "PrefixLevel")?,
-            advanced_cost_optimization_metrics: aws.read_opt<AdvancedCostOptimizationMetrics>(d, at, "AdvancedCostOptimizationMetrics")?,
-            advanced_data_protection_metrics: aws.read_opt<AdvancedDataProtectionMetrics>(d, at, "AdvancedDataProtectionMetrics")?,
-            detailed_status_codes_metrics: aws.read_opt<DetailedStatusCodesMetrics>(d, at, "DetailedStatusCodesMetrics")?,
-            advanced_performance_metrics: aws.read_opt<AdvancedPerformanceMetrics>(d, at, "AdvancedPerformanceMetrics")?,
+            activity_metrics: aws.read_opt<ActivityMetrics>(d, at, mut near, "ActivityMetrics")?,
+            prefix_level: aws.read_opt<PrefixLevel>(d, at, mut near, "PrefixLevel")?,
+            advanced_cost_optimization_metrics: aws.read_opt<AdvancedCostOptimizationMetrics>(d, at, mut near, "AdvancedCostOptimizationMetrics")?,
+            advanced_data_protection_metrics: aws.read_opt<AdvancedDataProtectionMetrics>(d, at, mut near, "AdvancedDataProtectionMetrics")?,
+            detailed_status_codes_metrics: aws.read_opt<DetailedStatusCodesMetrics>(d, at, mut near, "DetailedStatusCodesMetrics")?,
+            advanced_performance_metrics: aws.read_opt<AdvancedPerformanceMetrics>(d, at, mut near, "AdvancedPerformanceMetrics")?,
         }
     }
 }
@@ -547,8 +562,9 @@ impl aws.ToXml for CloudWatchMetrics {
 
 impl aws.FromXml for CloudWatchMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CloudWatchMetrics {
-            is_enabled: aws.read_need<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_need<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -683,16 +699,17 @@ pub struct CreateAccessGrantResult {
 
 impl aws.FromXml for CreateAccessGrantResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessGrantResult {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grant_id: aws.read_opt<str>(d, at, "AccessGrantId")?,
-            access_grant_arn: aws.read_opt<str>(d, at, "AccessGrantArn")?,
-            grantee: aws.read_opt<Grantee>(d, at, "Grantee")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_configuration: aws.read_opt<AccessGrantsLocationConfiguration>(d, at, "AccessGrantsLocationConfiguration")?,
-            permission: aws.read_opt<Permission>(d, at, "Permission")?,
-            application_arn: aws.read_opt<str>(d, at, "ApplicationArn")?,
-            grant_scope: aws.read_opt<str>(d, at, "GrantScope")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grant_id: aws.read_opt<str>(d, at, mut near, "AccessGrantId")?,
+            access_grant_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantArn")?,
+            grantee: aws.read_opt<Grantee>(d, at, mut near, "Grantee")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_configuration: aws.read_opt<AccessGrantsLocationConfiguration>(d, at, mut near, "AccessGrantsLocationConfiguration")?,
+            permission: aws.read_opt<Permission>(d, at, mut near, "Permission")?,
+            application_arn: aws.read_opt<str>(d, at, mut near, "ApplicationArn")?,
+            grant_scope: aws.read_opt<str>(d, at, mut near, "GrantScope")?,
         }
     }
 }
@@ -753,13 +770,14 @@ pub struct CreateAccessGrantsInstanceResult {
 
 impl aws.FromXml for CreateAccessGrantsInstanceResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessGrantsInstanceResult {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grants_instance_id: aws.read_opt<str>(d, at, "AccessGrantsInstanceId")?,
-            access_grants_instance_arn: aws.read_opt<str>(d, at, "AccessGrantsInstanceArn")?,
-            identity_center_arn: aws.read_opt<str>(d, at, "IdentityCenterArn")?,
-            identity_center_instance_arn: aws.read_opt<str>(d, at, "IdentityCenterInstanceArn")?,
-            identity_center_application_arn: aws.read_opt<str>(d, at, "IdentityCenterApplicationArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grants_instance_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceId")?,
+            access_grants_instance_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceArn")?,
+            identity_center_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterArn")?,
+            identity_center_instance_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterInstanceArn")?,
+            identity_center_application_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterApplicationArn")?,
         }
     }
 }
@@ -808,12 +826,13 @@ pub struct CreateAccessGrantsLocationResult {
 
 impl aws.FromXml for CreateAccessGrantsLocationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessGrantsLocationResult {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_arn: aws.read_opt<str>(d, at, "AccessGrantsLocationArn")?,
-            location_scope: aws.read_opt<str>(d, at, "LocationScope")?,
-            iam_role_arn: aws.read_opt<str>(d, at, "IAMRoleArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationArn")?,
+            location_scope: aws.read_opt<str>(d, at, mut near, "LocationScope")?,
+            iam_role_arn: aws.read_opt<str>(d, at, mut near, "IAMRoleArn")?,
         }
     }
 }
@@ -837,9 +856,10 @@ pub struct CreateAccessPointForObjectLambdaResult {
 
 impl aws.FromXml for CreateAccessPointForObjectLambdaResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessPointForObjectLambdaResult {
-            object_lambda_access_point_arn: aws.read_opt<str>(d, at, "ObjectLambdaAccessPointArn")?,
-            alias: aws.read_opt<ObjectLambdaAccessPointAlias>(d, at, "Alias")?,
+            object_lambda_access_point_arn: aws.read_opt<str>(d, at, mut near, "ObjectLambdaAccessPointArn")?,
+            alias: aws.read_opt<ObjectLambdaAccessPointAlias>(d, at, mut near, "Alias")?,
         }
     }
 }
@@ -907,9 +927,10 @@ pub struct CreateAccessPointResult {
 
 impl aws.FromXml for CreateAccessPointResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessPointResult {
-            access_point_arn: aws.read_opt<str>(d, at, "AccessPointArn")?,
-            alias: aws.read_opt<str>(d, at, "Alias")?,
+            access_point_arn: aws.read_opt<str>(d, at, mut near, "AccessPointArn")?,
+            alias: aws.read_opt<str>(d, at, mut near, "Alias")?,
         }
     }
 }
@@ -979,8 +1000,9 @@ pub struct CreateBucketResult {
 
 impl aws.FromXml for CreateBucketResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateBucketResult {
-            bucket_arn: aws.read_opt<str>(d, at, "BucketArn")?,
+            bucket_arn: aws.read_opt<str>(d, at, mut near, "BucketArn")?,
         }
     }
 }
@@ -1027,8 +1049,9 @@ pub struct CreateJobResult {
 
 impl aws.FromXml for CreateJobResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateJobResult {
-            job_id: aws.read_opt<str>(d, at, "JobId")?,
+            job_id: aws.read_opt<str>(d, at, mut near, "JobId")?,
         }
     }
 }
@@ -1055,10 +1078,11 @@ impl aws.ToXml for CreateMultiRegionAccessPointInput {
 
 impl aws.FromXml for CreateMultiRegionAccessPointInput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateMultiRegionAccessPointInput {
-            name: aws.read_need<str>(d, at, "Name")?,
-            public_access_block: aws.read_opt<PublicAccessBlockConfiguration>(d, at, "PublicAccessBlock")?,
-            regions: aws.read_list<Region>(d, at, "Regions", "Region")? ?? [],
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            public_access_block: aws.read_opt<PublicAccessBlockConfiguration>(d, at, mut near, "PublicAccessBlock")?,
+            regions: aws.read_list<Region>(d, at, mut near, "Regions", "Region")? ?? [],
         }
     }
 }
@@ -1083,8 +1107,9 @@ pub struct CreateMultiRegionAccessPointResult {
 
 impl aws.FromXml for CreateMultiRegionAccessPointResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateMultiRegionAccessPointResult {
-            request_token_arn: aws.read_opt<str>(d, at, "RequestTokenARN")?,
+            request_token_arn: aws.read_opt<str>(d, at, mut near, "RequestTokenARN")?,
         }
     }
 }
@@ -1129,11 +1154,12 @@ pub struct CredentialsShape {
 
 impl aws.FromXml for CredentialsShape {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CredentialsShape {
-            access_key_id: aws.read_opt<distilled.Secret>(d, at, "AccessKeyId")?,
-            secret_access_key: aws.read_opt<distilled.Secret>(d, at, "SecretAccessKey")?,
-            session_token: aws.read_opt<distilled.Secret>(d, at, "SessionToken")?,
-            expiration: aws.read_opt<str>(d, at, "Expiration")?,
+            access_key_id: aws.read_opt<distilled.Secret>(d, at, mut near, "AccessKeyId")?,
+            secret_access_key: aws.read_opt<distilled.Secret>(d, at, mut near, "SecretAccessKey")?,
+            session_token: aws.read_opt<distilled.Secret>(d, at, mut near, "SessionToken")?,
+            expiration: aws.read_opt<str>(d, at, mut near, "Expiration")?,
         }
     }
 }
@@ -1483,8 +1509,9 @@ impl aws.ToXml for DeleteMarkerReplication {
 
 impl aws.FromXml for DeleteMarkerReplication {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteMarkerReplication {
-            status: aws.read_need<DeleteMarkerReplicationStatus>(d, at, "Status")?,
+            status: aws.read_need<DeleteMarkerReplicationStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1517,8 +1544,9 @@ impl aws.ToXml for DeleteMultiRegionAccessPointInput {
 
 impl aws.FromXml for DeleteMultiRegionAccessPointInput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteMultiRegionAccessPointInput {
-            name: aws.read_need<str>(d, at, "Name")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
         }
     }
 }
@@ -1542,8 +1570,9 @@ pub struct DeleteMultiRegionAccessPointResult {
 
 impl aws.FromXml for DeleteMultiRegionAccessPointResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteMultiRegionAccessPointResult {
-            request_token_arn: aws.read_opt<str>(d, at, "RequestTokenARN")?,
+            request_token_arn: aws.read_opt<str>(d, at, mut near, "RequestTokenARN")?,
         }
     }
 }
@@ -1631,8 +1660,9 @@ pub struct DescribeJobResult {
 
 impl aws.FromXml for DescribeJobResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeJobResult {
-            job: aws.read_opt<JobDescriptor>(d, at, "Job")?,
+            job: aws.read_opt<JobDescriptor>(d, at, mut near, "Job")?,
         }
     }
 }
@@ -1653,8 +1683,9 @@ pub struct DescribeMultiRegionAccessPointOperationResult {
 
 impl aws.FromXml for DescribeMultiRegionAccessPointOperationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DescribeMultiRegionAccessPointOperationResult {
-            async_operation: aws.read_opt<AsyncOperation>(d, at, "AsyncOperation")?,
+            async_operation: aws.read_opt<AsyncOperation>(d, at, mut near, "AsyncOperation")?,
         }
     }
 }
@@ -1706,14 +1737,15 @@ impl aws.ToXml for Destination {
 
 impl aws.FromXml for Destination {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Destination {
-            account: aws.read_opt<str>(d, at, "Account")?,
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
-            replication_time: aws.read_opt<ReplicationTime>(d, at, "ReplicationTime")?,
-            access_control_translation: aws.read_opt<AccessControlTranslation>(d, at, "AccessControlTranslation")?,
-            encryption_configuration: aws.read_opt<EncryptionConfiguration>(d, at, "EncryptionConfiguration")?,
-            metrics: aws.read_opt<Metrics>(d, at, "Metrics")?,
-            storage_class: aws.read_opt<ReplicationStorageClass>(d, at, "StorageClass")?,
+            account: aws.read_opt<str>(d, at, mut near, "Account")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
+            replication_time: aws.read_opt<ReplicationTime>(d, at, mut near, "ReplicationTime")?,
+            access_control_translation: aws.read_opt<AccessControlTranslation>(d, at, mut near, "AccessControlTranslation")?,
+            encryption_configuration: aws.read_opt<EncryptionConfiguration>(d, at, mut near, "EncryptionConfiguration")?,
+            metrics: aws.read_opt<Metrics>(d, at, mut near, "Metrics")?,
+            storage_class: aws.read_opt<ReplicationStorageClass>(d, at, mut near, "StorageClass")?,
         }
     }
 }
@@ -1740,8 +1772,9 @@ impl aws.ToXml for DetailedStatusCodesMetrics {
 
 impl aws.FromXml for DetailedStatusCodesMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DetailedStatusCodesMetrics {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -1780,8 +1813,9 @@ impl aws.ToXml for DSSEKMSFilter {
 
 impl aws.FromXml for DSSEKMSFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DSSEKMSFilter {
-            kms_key_arn: aws.read_opt<str>(d, at, "KmsKeyArn")?,
+            kms_key_arn: aws.read_opt<str>(d, at, mut near, "KmsKeyArn")?,
         }
     }
 }
@@ -1811,8 +1845,9 @@ impl aws.ToXml for EncryptionConfiguration {
 
 impl aws.FromXml for EncryptionConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EncryptionConfiguration {
-            replica_kms_key_id: aws.read_opt<str>(d, at, "ReplicaKmsKeyID")?,
+            replica_kms_key_id: aws.read_opt<str>(d, at, mut near, "ReplicaKmsKeyID")?,
         }
     }
 }
@@ -1829,8 +1864,9 @@ pub struct EstablishedMultiRegionAccessPointPolicy {
 
 impl aws.FromXml for EstablishedMultiRegionAccessPointPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EstablishedMultiRegionAccessPointPolicy {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -1852,9 +1888,10 @@ impl aws.ToXml for Exclude {
 
 impl aws.FromXml for Exclude {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Exclude {
-            buckets: aws.read_list<str>(d, at, "Buckets", "Arn")?,
-            regions: aws.read_list<str>(d, at, "Regions", "Region")?,
+            buckets: aws.read_list<str>(d, at, mut near, "Buckets", "Arn")?,
+            regions: aws.read_list<str>(d, at, mut near, "Regions", "Region")?,
         }
     }
 }
@@ -1874,8 +1911,9 @@ impl aws.ToXml for ExistingObjectReplication {
 
 impl aws.FromXml for ExistingObjectReplication {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ExistingObjectReplication {
-            status: aws.read_need<ExistingObjectReplicationStatus>(d, at, "Status")?,
+            status: aws.read_need<ExistingObjectReplicationStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -1933,9 +1971,10 @@ impl aws.ToXml for GeneratedManifestEncryption {
 
 impl aws.FromXml for GeneratedManifestEncryption {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GeneratedManifestEncryption {
-            sses3: aws.read_opt<SSES3Encryption>(d, at, "SSE-S3")?,
-            ssekms: aws.read_opt<SSEKMSEncryption>(d, at, "SSE-KMS")?,
+            sses3: aws.read_opt<SSES3Encryption>(d, at, mut near, "SSE-S3")?,
+            ssekms: aws.read_opt<SSEKMSEncryption>(d, at, mut near, "SSE-KMS")?,
         }
     }
 }
@@ -2006,16 +2045,17 @@ pub struct GetAccessGrantResult {
 
 impl aws.FromXml for GetAccessGrantResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessGrantResult {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grant_id: aws.read_opt<str>(d, at, "AccessGrantId")?,
-            access_grant_arn: aws.read_opt<str>(d, at, "AccessGrantArn")?,
-            grantee: aws.read_opt<Grantee>(d, at, "Grantee")?,
-            permission: aws.read_opt<Permission>(d, at, "Permission")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_configuration: aws.read_opt<AccessGrantsLocationConfiguration>(d, at, "AccessGrantsLocationConfiguration")?,
-            grant_scope: aws.read_opt<str>(d, at, "GrantScope")?,
-            application_arn: aws.read_opt<str>(d, at, "ApplicationArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grant_id: aws.read_opt<str>(d, at, mut near, "AccessGrantId")?,
+            access_grant_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantArn")?,
+            grantee: aws.read_opt<Grantee>(d, at, mut near, "Grantee")?,
+            permission: aws.read_opt<Permission>(d, at, mut near, "Permission")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_configuration: aws.read_opt<AccessGrantsLocationConfiguration>(d, at, mut near, "AccessGrantsLocationConfiguration")?,
+            grant_scope: aws.read_opt<str>(d, at, mut near, "GrantScope")?,
+            application_arn: aws.read_opt<str>(d, at, mut near, "ApplicationArn")?,
         }
     }
 }
@@ -2037,9 +2077,10 @@ pub struct GetAccessGrantsInstanceForPrefixResult {
 
 impl aws.FromXml for GetAccessGrantsInstanceForPrefixResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessGrantsInstanceForPrefixResult {
-            access_grants_instance_arn: aws.read_opt<str>(d, at, "AccessGrantsInstanceArn")?,
-            access_grants_instance_id: aws.read_opt<str>(d, at, "AccessGrantsInstanceId")?,
+            access_grants_instance_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceArn")?,
+            access_grants_instance_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceId")?,
         }
     }
 }
@@ -2065,10 +2106,11 @@ pub struct GetAccessGrantsInstanceResourcePolicyResult {
 
 impl aws.FromXml for GetAccessGrantsInstanceResourcePolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessGrantsInstanceResourcePolicyResult {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
-            organization: aws.read_opt<str>(d, at, "Organization")?,
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
+            organization: aws.read_opt<str>(d, at, mut near, "Organization")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
         }
     }
 }
@@ -2104,13 +2146,14 @@ pub struct GetAccessGrantsInstanceResult {
 
 impl aws.FromXml for GetAccessGrantsInstanceResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessGrantsInstanceResult {
-            access_grants_instance_arn: aws.read_opt<str>(d, at, "AccessGrantsInstanceArn")?,
-            access_grants_instance_id: aws.read_opt<str>(d, at, "AccessGrantsInstanceId")?,
-            identity_center_arn: aws.read_opt<str>(d, at, "IdentityCenterArn")?,
-            identity_center_instance_arn: aws.read_opt<str>(d, at, "IdentityCenterInstanceArn")?,
-            identity_center_application_arn: aws.read_opt<str>(d, at, "IdentityCenterApplicationArn")?,
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
+            access_grants_instance_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceArn")?,
+            access_grants_instance_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceId")?,
+            identity_center_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterArn")?,
+            identity_center_instance_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterInstanceArn")?,
+            identity_center_application_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterApplicationArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
         }
     }
 }
@@ -2149,12 +2192,13 @@ pub struct GetAccessGrantsLocationResult {
 
 impl aws.FromXml for GetAccessGrantsLocationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessGrantsLocationResult {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_arn: aws.read_opt<str>(d, at, "AccessGrantsLocationArn")?,
-            location_scope: aws.read_opt<str>(d, at, "LocationScope")?,
-            iam_role_arn: aws.read_opt<str>(d, at, "IAMRoleArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationArn")?,
+            location_scope: aws.read_opt<str>(d, at, mut near, "LocationScope")?,
+            iam_role_arn: aws.read_opt<str>(d, at, mut near, "IAMRoleArn")?,
         }
     }
 }
@@ -2173,8 +2217,9 @@ pub struct GetAccessPointConfigurationForObjectLambdaResult {
 
 impl aws.FromXml for GetAccessPointConfigurationForObjectLambdaResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointConfigurationForObjectLambdaResult {
-            configuration: aws.read_opt<ObjectLambdaConfiguration>(d, at, "Configuration")?,
+            configuration: aws.read_opt<ObjectLambdaConfiguration>(d, at, mut near, "Configuration")?,
         }
     }
 }
@@ -2200,11 +2245,12 @@ pub struct GetAccessPointForObjectLambdaResult {
 
 impl aws.FromXml for GetAccessPointForObjectLambdaResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointForObjectLambdaResult {
-            name: aws.read_opt<str>(d, at, "Name")?,
-            public_access_block_configuration: aws.read_opt<PublicAccessBlockConfiguration>(d, at, "PublicAccessBlockConfiguration")?,
-            creation_date: aws.read_opt<str>(d, at, "CreationDate")?,
-            alias: aws.read_opt<ObjectLambdaAccessPointAlias>(d, at, "Alias")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            public_access_block_configuration: aws.read_opt<PublicAccessBlockConfiguration>(d, at, mut near, "PublicAccessBlockConfiguration")?,
+            creation_date: aws.read_opt<str>(d, at, mut near, "CreationDate")?,
+            alias: aws.read_opt<ObjectLambdaAccessPointAlias>(d, at, mut near, "Alias")?,
         }
     }
 }
@@ -2223,8 +2269,9 @@ pub struct GetAccessPointPolicyForObjectLambdaResult {
 
 impl aws.FromXml for GetAccessPointPolicyForObjectLambdaResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointPolicyForObjectLambdaResult {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -2253,8 +2300,9 @@ pub struct GetAccessPointPolicyResult {
 
 impl aws.FromXml for GetAccessPointPolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointPolicyResult {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -2272,8 +2320,9 @@ pub struct GetAccessPointPolicyStatusForObjectLambdaResult {
 
 impl aws.FromXml for GetAccessPointPolicyStatusForObjectLambdaResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointPolicyStatusForObjectLambdaResult {
-            policy_status: aws.read_opt<PolicyStatus>(d, at, "PolicyStatus")?,
+            policy_status: aws.read_opt<PolicyStatus>(d, at, mut near, "PolicyStatus")?,
         }
     }
 }
@@ -2292,8 +2341,9 @@ pub struct GetAccessPointPolicyStatusResult {
 
 impl aws.FromXml for GetAccessPointPolicyStatusResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointPolicyStatusResult {
-            policy_status: aws.read_opt<PolicyStatus>(d, at, "PolicyStatus")?,
+            policy_status: aws.read_opt<PolicyStatus>(d, at, mut near, "PolicyStatus")?,
         }
     }
 }
@@ -2353,19 +2403,20 @@ pub struct GetAccessPointResult {
 
 impl aws.FromXml for GetAccessPointResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointResult {
-            name: aws.read_opt<str>(d, at, "Name")?,
-            bucket: aws.read_opt<str>(d, at, "Bucket")?,
-            network_origin: aws.read_opt<NetworkOrigin>(d, at, "NetworkOrigin")?,
-            vpc_configuration: aws.read_opt<VpcConfiguration>(d, at, "VpcConfiguration")?,
-            public_access_block_configuration: aws.read_opt<PublicAccessBlockConfiguration>(d, at, "PublicAccessBlockConfiguration")?,
-            creation_date: aws.read_opt<str>(d, at, "CreationDate")?,
-            alias: aws.read_opt<str>(d, at, "Alias")?,
-            access_point_arn: aws.read_opt<str>(d, at, "AccessPointArn")?,
-            endpoints: aws.read_map<str>(d, at, "Endpoints", "entry", "key", "value")?,
-            bucket_account_id: aws.read_opt<str>(d, at, "BucketAccountId")?,
-            data_source_id: aws.read_opt<str>(d, at, "DataSourceId")?,
-            data_source_type: aws.read_opt<str>(d, at, "DataSourceType")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            bucket: aws.read_opt<str>(d, at, mut near, "Bucket")?,
+            network_origin: aws.read_opt<NetworkOrigin>(d, at, mut near, "NetworkOrigin")?,
+            vpc_configuration: aws.read_opt<VpcConfiguration>(d, at, mut near, "VpcConfiguration")?,
+            public_access_block_configuration: aws.read_opt<PublicAccessBlockConfiguration>(d, at, mut near, "PublicAccessBlockConfiguration")?,
+            creation_date: aws.read_opt<str>(d, at, mut near, "CreationDate")?,
+            alias: aws.read_opt<str>(d, at, mut near, "Alias")?,
+            access_point_arn: aws.read_opt<str>(d, at, mut near, "AccessPointArn")?,
+            endpoints: aws.read_map<str>(d, at, mut near, "Endpoints", "entry", "key", "value")?,
+            bucket_account_id: aws.read_opt<str>(d, at, mut near, "BucketAccountId")?,
+            data_source_id: aws.read_opt<str>(d, at, mut near, "DataSourceId")?,
+            data_source_type: aws.read_opt<str>(d, at, mut near, "DataSourceType")?,
         }
     }
 }
@@ -2385,8 +2436,9 @@ pub struct GetAccessPointScopeResult {
 
 impl aws.FromXml for GetAccessPointScopeResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessPointScopeResult {
-            r#scope: aws.read_opt<Scope>(d, at, "Scope")?,
+            r#scope: aws.read_opt<Scope>(d, at, mut near, "Scope")?,
         }
     }
 }
@@ -2414,8 +2466,9 @@ pub struct GetBucketLifecycleConfigurationResult {
 
 impl aws.FromXml for GetBucketLifecycleConfigurationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetBucketLifecycleConfigurationResult {
-            rules: aws.read_list<LifecycleRule>(d, at, "Rules", "Rule")?,
+            rules: aws.read_list<LifecycleRule>(d, at, mut near, "Rules", "Rule")?,
         }
     }
 }
@@ -2443,8 +2496,9 @@ pub struct GetBucketPolicyResult {
 
 impl aws.FromXml for GetBucketPolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetBucketPolicyResult {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -2475,8 +2529,9 @@ pub struct GetBucketReplicationResult {
 
 impl aws.FromXml for GetBucketReplicationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetBucketReplicationResult {
-            replication_configuration: aws.read_opt<ReplicationConfiguration>(d, at, "ReplicationConfiguration")?,
+            replication_configuration: aws.read_opt<ReplicationConfiguration>(d, at, mut near, "ReplicationConfiguration")?,
         }
     }
 }
@@ -2508,10 +2563,11 @@ pub struct GetBucketResult {
 
 impl aws.FromXml for GetBucketResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetBucketResult {
-            bucket: aws.read_opt<str>(d, at, "Bucket")?,
-            public_access_block_enabled: aws.read_opt<bool>(d, at, "PublicAccessBlockEnabled")?,
-            creation_date: aws.read_opt<str>(d, at, "CreationDate")?,
+            bucket: aws.read_opt<str>(d, at, mut near, "Bucket")?,
+            public_access_block_enabled: aws.read_opt<bool>(d, at, mut near, "PublicAccessBlockEnabled")?,
+            creation_date: aws.read_opt<str>(d, at, mut near, "CreationDate")?,
         }
     }
 }
@@ -2539,8 +2595,9 @@ pub struct GetBucketTaggingResult {
 
 impl aws.FromXml for GetBucketTaggingResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetBucketTaggingResult {
-            tag_set: aws.read_list<S3Tag>(d, at, "TagSet", "member")? ?? [],
+            tag_set: aws.read_list<S3Tag>(d, at, mut near, "TagSet", "member")? ?? [],
         }
     }
 }
@@ -2563,9 +2620,10 @@ pub struct GetBucketVersioningResult {
 
 impl aws.FromXml for GetBucketVersioningResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetBucketVersioningResult {
-            status: aws.read_opt<BucketVersioningStatus>(d, at, "Status")?,
-            mfa_delete: aws.read_opt<MFADeleteStatus>(d, at, "MfaDelete")?,
+            status: aws.read_opt<BucketVersioningStatus>(d, at, mut near, "Status")?,
+            mfa_delete: aws.read_opt<MFADeleteStatus>(d, at, mut near, "MfaDelete")?,
         }
     }
 }
@@ -2630,11 +2688,12 @@ pub struct GetDataAccessResult {
 
 impl aws.FromXml for GetDataAccessResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetDataAccessResult {
-            credentials: aws.read_opt<CredentialsShape>(d, at, "Credentials")?,
-            matched_grant_target: aws.read_opt<str>(d, at, "MatchedGrantTarget")?,
-            grantee: aws.read_opt<Grantee>(d, at, "Grantee")?,
-            matched_instance_arn: aws.read_opt<str>(d, at, "MatchedInstanceArn")?,
+            credentials: aws.read_opt<CredentialsShape>(d, at, mut near, "Credentials")?,
+            matched_grant_target: aws.read_opt<str>(d, at, mut near, "MatchedGrantTarget")?,
+            grantee: aws.read_opt<Grantee>(d, at, mut near, "Grantee")?,
+            matched_instance_arn: aws.read_opt<str>(d, at, mut near, "MatchedInstanceArn")?,
         }
     }
 }
@@ -2653,8 +2712,9 @@ pub struct GetJobTaggingResult {
 
 impl aws.FromXml for GetJobTaggingResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetJobTaggingResult {
-            tags: aws.read_list<S3Tag>(d, at, "Tags", "member")?,
+            tags: aws.read_list<S3Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -2677,8 +2737,9 @@ pub struct GetMultiRegionAccessPointPolicyResult {
 
 impl aws.FromXml for GetMultiRegionAccessPointPolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetMultiRegionAccessPointPolicyResult {
-            policy: aws.read_opt<MultiRegionAccessPointPolicyDocument>(d, at, "Policy")?,
+            policy: aws.read_opt<MultiRegionAccessPointPolicyDocument>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -2700,8 +2761,9 @@ pub struct GetMultiRegionAccessPointPolicyStatusResult {
 
 impl aws.FromXml for GetMultiRegionAccessPointPolicyStatusResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetMultiRegionAccessPointPolicyStatusResult {
-            established: aws.read_opt<PolicyStatus>(d, at, "Established")?,
+            established: aws.read_opt<PolicyStatus>(d, at, mut near, "Established")?,
         }
     }
 }
@@ -2726,8 +2788,9 @@ pub struct GetMultiRegionAccessPointResult {
 
 impl aws.FromXml for GetMultiRegionAccessPointResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetMultiRegionAccessPointResult {
-            access_point: aws.read_opt<MultiRegionAccessPointReport>(d, at, "AccessPoint")?,
+            access_point: aws.read_opt<MultiRegionAccessPointReport>(d, at, mut near, "AccessPoint")?,
         }
     }
 }
@@ -2749,9 +2812,10 @@ pub struct GetMultiRegionAccessPointRoutesResult {
 
 impl aws.FromXml for GetMultiRegionAccessPointRoutesResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetMultiRegionAccessPointRoutesResult {
-            mrap: aws.read_opt<str>(d, at, "Mrap")?,
-            routes: aws.read_list<MultiRegionAccessPointRoute>(d, at, "Routes", "Route")?,
+            mrap: aws.read_opt<str>(d, at, mut near, "Mrap")?,
+            routes: aws.read_list<MultiRegionAccessPointRoute>(d, at, mut near, "Routes", "Route")?,
         }
     }
 }
@@ -2794,8 +2858,9 @@ pub struct GetStorageLensConfigurationTaggingResult {
 
 impl aws.FromXml for GetStorageLensConfigurationTaggingResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetStorageLensConfigurationTaggingResult {
-            tags: aws.read_list<StorageLensTag>(d, at, "Tags", "Tag")?,
+            tags: aws.read_list<StorageLensTag>(d, at, mut near, "Tags", "Tag")?,
         }
     }
 }
@@ -2872,9 +2937,10 @@ impl aws.ToXml for Grantee {
 
 impl aws.FromXml for Grantee {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Grantee {
-            grantee_type: aws.read_opt<GranteeType>(d, at, "GranteeType")?,
-            grantee_identifier: aws.read_opt<str>(d, at, "GranteeIdentifier")?,
+            grantee_type: aws.read_opt<GranteeType>(d, at, mut near, "GranteeType")?,
+            grantee_identifier: aws.read_opt<str>(d, at, mut near, "GranteeIdentifier")?,
         }
     }
 }
@@ -2910,9 +2976,10 @@ impl aws.ToXml for Include {
 
 impl aws.FromXml for Include {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Include {
-            buckets: aws.read_list<str>(d, at, "Buckets", "Arn")?,
-            regions: aws.read_list<str>(d, at, "Regions", "Region")?,
+            buckets: aws.read_list<str>(d, at, mut near, "Buckets", "Arn")?,
+            regions: aws.read_list<str>(d, at, mut near, "Regions", "Region")?,
         }
     }
 }
@@ -2950,8 +3017,9 @@ impl aws.ToXml for IntAccessTiers {
 
 impl aws.FromXml for IntAccessTiers {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IntAccessTiers {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -3012,26 +3080,27 @@ pub struct JobDescriptor {
 
 impl aws.FromXml for JobDescriptor {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobDescriptor {
-            job_id: aws.read_opt<str>(d, at, "JobId")?,
-            confirmation_required: aws.read_opt<bool>(d, at, "ConfirmationRequired")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            job_arn: aws.read_opt<str>(d, at, "JobArn")?,
-            status: aws.read_opt<JobStatus>(d, at, "Status")?,
-            manifest: aws.read_opt<JobManifest>(d, at, "Manifest")?,
-            operation: aws.read_opt<JobOperation>(d, at, "Operation")?,
-            priority: aws.read_opt<i64>(d, at, "Priority")?,
-            progress_summary: aws.read_opt<JobProgressSummary>(d, at, "ProgressSummary")?,
-            status_update_reason: aws.read_opt<str>(d, at, "StatusUpdateReason")?,
-            failure_reasons: aws.read_list<JobFailure>(d, at, "FailureReasons", "member")?,
-            report: aws.read_opt<JobReport>(d, at, "Report")?,
-            creation_time: aws.read_opt<str>(d, at, "CreationTime")?,
-            termination_date: aws.read_opt<str>(d, at, "TerminationDate")?,
-            role_arn: aws.read_opt<str>(d, at, "RoleArn")?,
-            suspended_date: aws.read_opt<str>(d, at, "SuspendedDate")?,
-            suspended_cause: aws.read_opt<str>(d, at, "SuspendedCause")?,
-            manifest_generator: aws.read_opt<JobManifestGenerator>(d, at, "ManifestGenerator")?,
-            generated_manifest_descriptor: aws.read_opt<S3GeneratedManifestDescriptor>(d, at, "GeneratedManifestDescriptor")?,
+            job_id: aws.read_opt<str>(d, at, mut near, "JobId")?,
+            confirmation_required: aws.read_opt<bool>(d, at, mut near, "ConfirmationRequired")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            job_arn: aws.read_opt<str>(d, at, mut near, "JobArn")?,
+            status: aws.read_opt<JobStatus>(d, at, mut near, "Status")?,
+            manifest: aws.read_opt<JobManifest>(d, at, mut near, "Manifest")?,
+            operation: aws.read_opt<JobOperation>(d, at, mut near, "Operation")?,
+            priority: aws.read_opt<i64>(d, at, mut near, "Priority")?,
+            progress_summary: aws.read_opt<JobProgressSummary>(d, at, mut near, "ProgressSummary")?,
+            status_update_reason: aws.read_opt<str>(d, at, mut near, "StatusUpdateReason")?,
+            failure_reasons: aws.read_list<JobFailure>(d, at, mut near, "FailureReasons", "member")?,
+            report: aws.read_opt<JobReport>(d, at, mut near, "Report")?,
+            creation_time: aws.read_opt<str>(d, at, mut near, "CreationTime")?,
+            termination_date: aws.read_opt<str>(d, at, mut near, "TerminationDate")?,
+            role_arn: aws.read_opt<str>(d, at, mut near, "RoleArn")?,
+            suspended_date: aws.read_opt<str>(d, at, mut near, "SuspendedDate")?,
+            suspended_cause: aws.read_opt<str>(d, at, mut near, "SuspendedCause")?,
+            manifest_generator: aws.read_opt<JobManifestGenerator>(d, at, mut near, "ManifestGenerator")?,
+            generated_manifest_descriptor: aws.read_opt<S3GeneratedManifestDescriptor>(d, at, mut near, "GeneratedManifestDescriptor")?,
         }
     }
 }
@@ -3046,9 +3115,10 @@ pub struct JobFailure {
 
 impl aws.FromXml for JobFailure {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobFailure {
-            failure_code: aws.read_opt<str>(d, at, "FailureCode")?,
-            failure_reason: aws.read_opt<str>(d, at, "FailureReason")?,
+            failure_code: aws.read_opt<str>(d, at, mut near, "FailureCode")?,
+            failure_reason: aws.read_opt<str>(d, at, mut near, "FailureReason")?,
         }
     }
 }
@@ -3080,15 +3150,16 @@ pub struct JobListDescriptor {
 
 impl aws.FromXml for JobListDescriptor {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobListDescriptor {
-            job_id: aws.read_opt<str>(d, at, "JobId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            operation: aws.read_opt<OperationName>(d, at, "Operation")?,
-            priority: aws.read_opt<i64>(d, at, "Priority")?,
-            status: aws.read_opt<JobStatus>(d, at, "Status")?,
-            creation_time: aws.read_opt<str>(d, at, "CreationTime")?,
-            termination_date: aws.read_opt<str>(d, at, "TerminationDate")?,
-            progress_summary: aws.read_opt<JobProgressSummary>(d, at, "ProgressSummary")?,
+            job_id: aws.read_opt<str>(d, at, mut near, "JobId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            operation: aws.read_opt<OperationName>(d, at, mut near, "Operation")?,
+            priority: aws.read_opt<i64>(d, at, mut near, "Priority")?,
+            status: aws.read_opt<JobStatus>(d, at, mut near, "Status")?,
+            creation_time: aws.read_opt<str>(d, at, mut near, "CreationTime")?,
+            termination_date: aws.read_opt<str>(d, at, mut near, "TerminationDate")?,
+            progress_summary: aws.read_opt<JobProgressSummary>(d, at, mut near, "ProgressSummary")?,
         }
     }
 }
@@ -3114,9 +3185,10 @@ impl aws.ToXml for JobManifest {
 
 impl aws.FromXml for JobManifest {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobManifest {
-            spec: aws.read_need<JobManifestSpec>(d, at, "Spec")?,
-            location: aws.read_need<JobManifestLocation>(d, at, "Location")?,
+            spec: aws.read_need<JobManifestSpec>(d, at, mut near, "Spec")?,
+            location: aws.read_need<JobManifestLocation>(d, at, mut near, "Location")?,
         }
     }
 }
@@ -3163,7 +3235,8 @@ impl aws.ToXml for JobManifestGenerator {
 
 impl aws.FromXml for JobManifestGenerator {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
-        if aws.read_opt<S3JobManifestGenerator>(d, at, "S3JobManifestGenerator")? is .Some(x) { return .S3JobManifestGenerator(x) }
+        let near: u64 = 0
+        if aws.read_opt<S3JobManifestGenerator>(d, at, mut near, "S3JobManifestGenerator")? is .Some(x) { return .S3JobManifestGenerator(x) }
         .Other(d.value(at))
     }
 }
@@ -3216,16 +3289,17 @@ impl aws.ToXml for JobManifestGeneratorFilter {
 
 impl aws.FromXml for JobManifestGeneratorFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobManifestGeneratorFilter {
-            eligible_for_replication: aws.read_opt<bool>(d, at, "EligibleForReplication")?,
-            created_after: aws.read_opt<str>(d, at, "CreatedAfter")?,
-            created_before: aws.read_opt<str>(d, at, "CreatedBefore")?,
-            object_replication_statuses: aws.read_list<ReplicationStatus>(d, at, "ObjectReplicationStatuses", "member")?,
-            key_name_constraint: aws.read_opt<KeyNameConstraint>(d, at, "KeyNameConstraint")?,
-            object_size_greater_than_bytes: aws.read_opt<i64>(d, at, "ObjectSizeGreaterThanBytes")?,
-            object_size_less_than_bytes: aws.read_opt<i64>(d, at, "ObjectSizeLessThanBytes")?,
-            match_any_storage_class: aws.read_list<S3StorageClass>(d, at, "MatchAnyStorageClass", "member")?,
-            match_any_object_encryption: aws.read_list<ObjectEncryptionFilter>(d, at, "MatchAnyObjectEncryption", "ObjectEncryption")?,
+            eligible_for_replication: aws.read_opt<bool>(d, at, mut near, "EligibleForReplication")?,
+            created_after: aws.read_opt<str>(d, at, mut near, "CreatedAfter")?,
+            created_before: aws.read_opt<str>(d, at, mut near, "CreatedBefore")?,
+            object_replication_statuses: aws.read_list<ReplicationStatus>(d, at, mut near, "ObjectReplicationStatuses", "member")?,
+            key_name_constraint: aws.read_opt<KeyNameConstraint>(d, at, mut near, "KeyNameConstraint")?,
+            object_size_greater_than_bytes: aws.read_opt<i64>(d, at, mut near, "ObjectSizeGreaterThanBytes")?,
+            object_size_less_than_bytes: aws.read_opt<i64>(d, at, mut near, "ObjectSizeLessThanBytes")?,
+            match_any_storage_class: aws.read_list<S3StorageClass>(d, at, mut near, "MatchAnyStorageClass", "member")?,
+            match_any_object_encryption: aws.read_list<ObjectEncryptionFilter>(d, at, mut near, "MatchAnyObjectEncryption", "ObjectEncryption")?,
         }
     }
 }
@@ -3257,10 +3331,11 @@ impl aws.ToXml for JobManifestLocation {
 
 impl aws.FromXml for JobManifestLocation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobManifestLocation {
-            object_arn: aws.read_need<str>(d, at, "ObjectArn")?,
-            object_version_id: aws.read_opt<str>(d, at, "ObjectVersionId")?,
-            e_tag: aws.read_need<str>(d, at, "ETag")?,
+            object_arn: aws.read_need<str>(d, at, mut near, "ObjectArn")?,
+            object_version_id: aws.read_opt<str>(d, at, mut near, "ObjectVersionId")?,
+            e_tag: aws.read_need<str>(d, at, mut near, "ETag")?,
         }
     }
 }
@@ -3284,9 +3359,10 @@ impl aws.ToXml for JobManifestSpec {
 
 impl aws.FromXml for JobManifestSpec {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobManifestSpec {
-            format: aws.read_need<JobManifestFormat>(d, at, "Format")?,
-            fields: aws.read_list<JobManifestFieldName>(d, at, "Fields", "member")?,
+            format: aws.read_need<JobManifestFormat>(d, at, mut near, "Format")?,
+            fields: aws.read_list<JobManifestFieldName>(d, at, mut near, "Fields", "member")?,
         }
     }
 }
@@ -3355,18 +3431,19 @@ impl aws.ToXml for JobOperation {
 
 impl aws.FromXml for JobOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobOperation {
-            lambda_invoke: aws.read_opt<LambdaInvokeOperation>(d, at, "LambdaInvoke")?,
-            s3_put_object_copy: aws.read_opt<S3CopyObjectOperation>(d, at, "S3PutObjectCopy")?,
-            s3_put_object_acl: aws.read_opt<S3SetObjectAclOperation>(d, at, "S3PutObjectAcl")?,
-            s3_put_object_tagging: aws.read_opt<S3SetObjectTaggingOperation>(d, at, "S3PutObjectTagging")?,
-            s3_delete_object_tagging: aws.read_opt<S3DeleteObjectTaggingOperation>(d, at, "S3DeleteObjectTagging")?,
-            s3_initiate_restore_object: aws.read_opt<S3InitiateRestoreObjectOperation>(d, at, "S3InitiateRestoreObject")?,
-            s3_put_object_legal_hold: aws.read_opt<S3SetObjectLegalHoldOperation>(d, at, "S3PutObjectLegalHold")?,
-            s3_put_object_retention: aws.read_opt<S3SetObjectRetentionOperation>(d, at, "S3PutObjectRetention")?,
-            s3_replicate_object: aws.read_opt<S3ReplicateObjectOperation>(d, at, "S3ReplicateObject")?,
-            s3_compute_object_checksum: aws.read_opt<S3ComputeObjectChecksumOperation>(d, at, "S3ComputeObjectChecksum")?,
-            s3_update_object_encryption: aws.read_opt<S3UpdateObjectEncryptionOperation>(d, at, "S3UpdateObjectEncryption")?,
+            lambda_invoke: aws.read_opt<LambdaInvokeOperation>(d, at, mut near, "LambdaInvoke")?,
+            s3_put_object_copy: aws.read_opt<S3CopyObjectOperation>(d, at, mut near, "S3PutObjectCopy")?,
+            s3_put_object_acl: aws.read_opt<S3SetObjectAclOperation>(d, at, mut near, "S3PutObjectAcl")?,
+            s3_put_object_tagging: aws.read_opt<S3SetObjectTaggingOperation>(d, at, mut near, "S3PutObjectTagging")?,
+            s3_delete_object_tagging: aws.read_opt<S3DeleteObjectTaggingOperation>(d, at, mut near, "S3DeleteObjectTagging")?,
+            s3_initiate_restore_object: aws.read_opt<S3InitiateRestoreObjectOperation>(d, at, mut near, "S3InitiateRestoreObject")?,
+            s3_put_object_legal_hold: aws.read_opt<S3SetObjectLegalHoldOperation>(d, at, mut near, "S3PutObjectLegalHold")?,
+            s3_put_object_retention: aws.read_opt<S3SetObjectRetentionOperation>(d, at, mut near, "S3PutObjectRetention")?,
+            s3_replicate_object: aws.read_opt<S3ReplicateObjectOperation>(d, at, mut near, "S3ReplicateObject")?,
+            s3_compute_object_checksum: aws.read_opt<S3ComputeObjectChecksumOperation>(d, at, mut near, "S3ComputeObjectChecksum")?,
+            s3_update_object_encryption: aws.read_opt<S3UpdateObjectEncryptionOperation>(d, at, mut near, "S3UpdateObjectEncryption")?,
         }
     }
 }
@@ -3386,11 +3463,12 @@ pub struct JobProgressSummary {
 
 impl aws.FromXml for JobProgressSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobProgressSummary {
-            total_number_of_tasks: aws.read_opt<i64>(d, at, "TotalNumberOfTasks")?,
-            number_of_tasks_succeeded: aws.read_opt<i64>(d, at, "NumberOfTasksSucceeded")?,
-            number_of_tasks_failed: aws.read_opt<i64>(d, at, "NumberOfTasksFailed")?,
-            timers: aws.read_opt<JobTimers>(d, at, "Timers")?,
+            total_number_of_tasks: aws.read_opt<i64>(d, at, mut near, "TotalNumberOfTasks")?,
+            number_of_tasks_succeeded: aws.read_opt<i64>(d, at, mut near, "NumberOfTasksSucceeded")?,
+            number_of_tasks_failed: aws.read_opt<i64>(d, at, mut near, "NumberOfTasksFailed")?,
+            timers: aws.read_opt<JobTimers>(d, at, mut near, "Timers")?,
         }
     }
 }
@@ -3430,13 +3508,14 @@ impl aws.ToXml for JobReport {
 
 impl aws.FromXml for JobReport {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobReport {
-            bucket: aws.read_opt<str>(d, at, "Bucket")?,
-            format: aws.read_opt<JobReportFormat>(d, at, "Format")?,
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            report_scope: aws.read_opt<JobReportScope>(d, at, "ReportScope")?,
-            expected_bucket_owner: aws.read_opt<str>(d, at, "ExpectedBucketOwner")?,
+            bucket: aws.read_opt<str>(d, at, mut near, "Bucket")?,
+            format: aws.read_opt<JobReportFormat>(d, at, mut near, "Format")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            report_scope: aws.read_opt<JobReportScope>(d, at, mut near, "ReportScope")?,
+            expected_bucket_owner: aws.read_opt<str>(d, at, mut near, "ExpectedBucketOwner")?,
         }
     }
 }
@@ -3495,8 +3574,9 @@ pub struct JobTimers {
 
 impl aws.FromXml for JobTimers {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         JobTimers {
-            elapsed_time_in_active_seconds: aws.read_opt<i64>(d, at, "ElapsedTimeInActiveSeconds")?,
+            elapsed_time_in_active_seconds: aws.read_opt<i64>(d, at, mut near, "ElapsedTimeInActiveSeconds")?,
         }
     }
 }
@@ -3529,10 +3609,11 @@ impl aws.ToXml for KeyNameConstraint {
 
 impl aws.FromXml for KeyNameConstraint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyNameConstraint {
-            match_any_prefix: aws.read_list<str>(d, at, "MatchAnyPrefix", "member")?,
-            match_any_suffix: aws.read_list<str>(d, at, "MatchAnySuffix", "member")?,
-            match_any_substring: aws.read_list<str>(d, at, "MatchAnySubstring", "member")?,
+            match_any_prefix: aws.read_list<str>(d, at, mut near, "MatchAnyPrefix", "member")?,
+            match_any_suffix: aws.read_list<str>(d, at, mut near, "MatchAnySuffix", "member")?,
+            match_any_substring: aws.read_list<str>(d, at, mut near, "MatchAnySubstring", "member")?,
         }
     }
 }
@@ -3576,10 +3657,11 @@ impl aws.ToXml for LambdaInvokeOperation {
 
 impl aws.FromXml for LambdaInvokeOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LambdaInvokeOperation {
-            function_arn: aws.read_opt<str>(d, at, "FunctionArn")?,
-            invocation_schema_version: aws.read_opt<str>(d, at, "InvocationSchemaVersion")?,
-            user_arguments: aws.read_map<str>(d, at, "UserArguments", "entry", "key", "value")?,
+            function_arn: aws.read_opt<str>(d, at, mut near, "FunctionArn")?,
+            invocation_schema_version: aws.read_opt<str>(d, at, mut near, "InvocationSchemaVersion")?,
+            user_arguments: aws.read_map<str>(d, at, mut near, "UserArguments", "entry", "key", "value")?,
         }
     }
 }
@@ -3622,10 +3704,11 @@ impl aws.ToXml for LifecycleExpiration {
 
 impl aws.FromXml for LifecycleExpiration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LifecycleExpiration {
-            date: aws.read_opt<str>(d, at, "Date")?,
-            days: aws.read_opt<i64>(d, at, "Days")?,
-            expired_object_delete_marker: aws.read_opt<bool>(d, at, "ExpiredObjectDeleteMarker")?,
+            date: aws.read_opt<str>(d, at, mut near, "Date")?,
+            days: aws.read_opt<i64>(d, at, mut near, "Days")?,
+            expired_object_delete_marker: aws.read_opt<bool>(d, at, mut near, "ExpiredObjectDeleteMarker")?,
         }
     }
 }
@@ -3676,15 +3759,16 @@ impl aws.ToXml for LifecycleRule {
 
 impl aws.FromXml for LifecycleRule {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LifecycleRule {
-            expiration: aws.read_opt<LifecycleExpiration>(d, at, "Expiration")?,
-            id: aws.read_opt<str>(d, at, "ID")?,
-            filter: aws.read_opt<LifecycleRuleFilter>(d, at, "Filter")?,
-            status: aws.read_need<ExpirationStatus>(d, at, "Status")?,
-            transitions: aws.read_list<Transition>(d, at, "Transitions", "Transition")?,
-            noncurrent_version_transitions: aws.read_list<NoncurrentVersionTransition>(d, at, "NoncurrentVersionTransitions", "NoncurrentVersionTransition")?,
-            noncurrent_version_expiration: aws.read_opt<NoncurrentVersionExpiration>(d, at, "NoncurrentVersionExpiration")?,
-            abort_incomplete_multipart_upload: aws.read_opt<AbortIncompleteMultipartUpload>(d, at, "AbortIncompleteMultipartUpload")?,
+            expiration: aws.read_opt<LifecycleExpiration>(d, at, mut near, "Expiration")?,
+            id: aws.read_opt<str>(d, at, mut near, "ID")?,
+            filter: aws.read_opt<LifecycleRuleFilter>(d, at, mut near, "Filter")?,
+            status: aws.read_need<ExpirationStatus>(d, at, mut near, "Status")?,
+            transitions: aws.read_list<Transition>(d, at, mut near, "Transitions", "Transition")?,
+            noncurrent_version_transitions: aws.read_list<NoncurrentVersionTransition>(d, at, mut near, "NoncurrentVersionTransitions", "NoncurrentVersionTransition")?,
+            noncurrent_version_expiration: aws.read_opt<NoncurrentVersionExpiration>(d, at, mut near, "NoncurrentVersionExpiration")?,
+            abort_incomplete_multipart_upload: aws.read_opt<AbortIncompleteMultipartUpload>(d, at, mut near, "AbortIncompleteMultipartUpload")?,
         }
     }
 }
@@ -3714,11 +3798,12 @@ impl aws.ToXml for LifecycleRuleAndOperator {
 
 impl aws.FromXml for LifecycleRuleAndOperator {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LifecycleRuleAndOperator {
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            tags: aws.read_list<S3Tag>(d, at, "Tags", "member")?,
-            object_size_greater_than: aws.read_opt<i64>(d, at, "ObjectSizeGreaterThan")?,
-            object_size_less_than: aws.read_opt<i64>(d, at, "ObjectSizeLessThan")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            tags: aws.read_list<S3Tag>(d, at, mut near, "Tags", "member")?,
+            object_size_greater_than: aws.read_opt<i64>(d, at, mut near, "ObjectSizeGreaterThan")?,
+            object_size_less_than: aws.read_opt<i64>(d, at, mut near, "ObjectSizeLessThan")?,
         }
     }
 }
@@ -3752,12 +3837,13 @@ impl aws.ToXml for LifecycleRuleFilter {
 
 impl aws.FromXml for LifecycleRuleFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LifecycleRuleFilter {
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            tag: aws.read_opt<S3Tag>(d, at, "Tag")?,
-            and: aws.read_opt<LifecycleRuleAndOperator>(d, at, "And")?,
-            object_size_greater_than: aws.read_opt<i64>(d, at, "ObjectSizeGreaterThan")?,
-            object_size_less_than: aws.read_opt<i64>(d, at, "ObjectSizeLessThan")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            tag: aws.read_opt<S3Tag>(d, at, mut near, "Tag")?,
+            and: aws.read_opt<LifecycleRuleAndOperator>(d, at, mut near, "And")?,
+            object_size_greater_than: aws.read_opt<i64>(d, at, mut near, "ObjectSizeGreaterThan")?,
+            object_size_less_than: aws.read_opt<i64>(d, at, mut near, "ObjectSizeLessThan")?,
         }
     }
 }
@@ -3810,16 +3896,17 @@ pub struct ListAccessGrantEntry {
 
 impl aws.FromXml for ListAccessGrantEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessGrantEntry {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grant_id: aws.read_opt<str>(d, at, "AccessGrantId")?,
-            access_grant_arn: aws.read_opt<str>(d, at, "AccessGrantArn")?,
-            grantee: aws.read_opt<Grantee>(d, at, "Grantee")?,
-            permission: aws.read_opt<Permission>(d, at, "Permission")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_configuration: aws.read_opt<AccessGrantsLocationConfiguration>(d, at, "AccessGrantsLocationConfiguration")?,
-            grant_scope: aws.read_opt<str>(d, at, "GrantScope")?,
-            application_arn: aws.read_opt<str>(d, at, "ApplicationArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grant_id: aws.read_opt<str>(d, at, mut near, "AccessGrantId")?,
+            access_grant_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantArn")?,
+            grantee: aws.read_opt<Grantee>(d, at, mut near, "Grantee")?,
+            permission: aws.read_opt<Permission>(d, at, mut near, "Permission")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_configuration: aws.read_opt<AccessGrantsLocationConfiguration>(d, at, mut near, "AccessGrantsLocationConfiguration")?,
+            grant_scope: aws.read_opt<str>(d, at, mut near, "GrantScope")?,
+            application_arn: aws.read_opt<str>(d, at, mut near, "ApplicationArn")?,
         }
     }
 }
@@ -3856,13 +3943,14 @@ pub struct ListAccessGrantsInstanceEntry {
 
 impl aws.FromXml for ListAccessGrantsInstanceEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessGrantsInstanceEntry {
-            access_grants_instance_id: aws.read_opt<str>(d, at, "AccessGrantsInstanceId")?,
-            access_grants_instance_arn: aws.read_opt<str>(d, at, "AccessGrantsInstanceArn")?,
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            identity_center_arn: aws.read_opt<str>(d, at, "IdentityCenterArn")?,
-            identity_center_instance_arn: aws.read_opt<str>(d, at, "IdentityCenterInstanceArn")?,
-            identity_center_application_arn: aws.read_opt<str>(d, at, "IdentityCenterApplicationArn")?,
+            access_grants_instance_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceId")?,
+            access_grants_instance_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            identity_center_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterArn")?,
+            identity_center_instance_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterInstanceArn")?,
+            identity_center_application_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterApplicationArn")?,
         }
     }
 }
@@ -3892,9 +3980,10 @@ pub struct ListAccessGrantsInstancesResult {
 
 impl aws.FromXml for ListAccessGrantsInstancesResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessGrantsInstancesResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            access_grants_instances_list: aws.read_list<ListAccessGrantsInstanceEntry>(d, at, "AccessGrantsInstancesList", "AccessGrantsInstance")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            access_grants_instances_list: aws.read_list<ListAccessGrantsInstanceEntry>(d, at, mut near, "AccessGrantsInstancesList", "AccessGrantsInstance")?,
         }
     }
 }
@@ -3925,12 +4014,13 @@ pub struct ListAccessGrantsLocationsEntry {
 
 impl aws.FromXml for ListAccessGrantsLocationsEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessGrantsLocationsEntry {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_arn: aws.read_opt<str>(d, at, "AccessGrantsLocationArn")?,
-            location_scope: aws.read_opt<str>(d, at, "LocationScope")?,
-            iam_role_arn: aws.read_opt<str>(d, at, "IAMRoleArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationArn")?,
+            location_scope: aws.read_opt<str>(d, at, mut near, "LocationScope")?,
+            iam_role_arn: aws.read_opt<str>(d, at, mut near, "IAMRoleArn")?,
         }
     }
 }
@@ -3968,9 +4058,10 @@ pub struct ListAccessGrantsLocationsResult {
 
 impl aws.FromXml for ListAccessGrantsLocationsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessGrantsLocationsResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            access_grants_locations_list: aws.read_list<ListAccessGrantsLocationsEntry>(d, at, "AccessGrantsLocationsList", "AccessGrantsLocation")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            access_grants_locations_list: aws.read_list<ListAccessGrantsLocationsEntry>(d, at, mut near, "AccessGrantsLocationsList", "AccessGrantsLocation")?,
         }
     }
 }
@@ -4052,9 +4143,10 @@ pub struct ListAccessGrantsResult {
 
 impl aws.FromXml for ListAccessGrantsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessGrantsResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            access_grants_list: aws.read_list<ListAccessGrantEntry>(d, at, "AccessGrantsList", "AccessGrant")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            access_grants_list: aws.read_list<ListAccessGrantEntry>(d, at, mut near, "AccessGrantsList", "AccessGrant")?,
         }
     }
 }
@@ -4092,9 +4184,10 @@ pub struct ListAccessPointsForDirectoryBucketsResult {
 
 impl aws.FromXml for ListAccessPointsForDirectoryBucketsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessPointsForDirectoryBucketsResult {
-            access_point_list: aws.read_list<AccessPoint>(d, at, "AccessPointList", "AccessPoint")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            access_point_list: aws.read_list<AccessPoint>(d, at, mut near, "AccessPointList", "AccessPoint")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -4125,9 +4218,10 @@ pub struct ListAccessPointsForObjectLambdaResult {
 
 impl aws.FromXml for ListAccessPointsForObjectLambdaResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessPointsForObjectLambdaResult {
-            object_lambda_access_point_list: aws.read_list<ObjectLambdaAccessPoint>(d, at, "ObjectLambdaAccessPointList", "ObjectLambdaAccessPoint")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            object_lambda_access_point_list: aws.read_list<ObjectLambdaAccessPoint>(d, at, mut near, "ObjectLambdaAccessPointList", "ObjectLambdaAccessPoint")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -4177,9 +4271,10 @@ pub struct ListAccessPointsResult {
 
 impl aws.FromXml for ListAccessPointsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessPointsResult {
-            access_point_list: aws.read_list<AccessPoint>(d, at, "AccessPointList", "AccessPoint")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            access_point_list: aws.read_list<AccessPoint>(d, at, mut near, "AccessPointList", "AccessPoint")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -4211,11 +4306,12 @@ pub struct ListCallerAccessGrantsEntry {
 
 impl aws.FromXml for ListCallerAccessGrantsEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListCallerAccessGrantsEntry {
-            permission: aws.read_opt<Permission>(d, at, "Permission")?,
-            grant_scope: aws.read_opt<str>(d, at, "GrantScope")?,
-            application_arn: aws.read_opt<str>(d, at, "ApplicationArn")?,
-            access_grants_instance_arn: aws.read_opt<str>(d, at, "AccessGrantsInstanceArn")?,
+            permission: aws.read_opt<Permission>(d, at, mut near, "Permission")?,
+            grant_scope: aws.read_opt<str>(d, at, mut near, "GrantScope")?,
+            application_arn: aws.read_opt<str>(d, at, mut near, "ApplicationArn")?,
+            access_grants_instance_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsInstanceArn")?,
         }
     }
 }
@@ -4266,9 +4362,10 @@ pub struct ListCallerAccessGrantsResult {
 
 impl aws.FromXml for ListCallerAccessGrantsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListCallerAccessGrantsResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            caller_access_grants_list: aws.read_list<ListCallerAccessGrantsEntry>(d, at, "CallerAccessGrantsList", "AccessGrant")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            caller_access_grants_list: aws.read_list<ListCallerAccessGrantsEntry>(d, at, mut near, "CallerAccessGrantsList", "AccessGrant")?,
         }
     }
 }
@@ -4301,9 +4398,10 @@ pub struct ListJobsResult {
 
 impl aws.FromXml for ListJobsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListJobsResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            jobs: aws.read_list<JobListDescriptor>(d, at, "Jobs", "member")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            jobs: aws.read_list<JobListDescriptor>(d, at, mut near, "Jobs", "member")?,
         }
     }
 }
@@ -4328,9 +4426,10 @@ pub struct ListMultiRegionAccessPointsResult {
 
 impl aws.FromXml for ListMultiRegionAccessPointsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListMultiRegionAccessPointsResult {
-            access_points: aws.read_list<MultiRegionAccessPointReport>(d, at, "AccessPoints", "AccessPoint")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            access_points: aws.read_list<MultiRegionAccessPointReport>(d, at, mut near, "AccessPoints", "AccessPoint")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -4359,9 +4458,10 @@ pub struct ListRegionalBucketsResult {
 
 impl aws.FromXml for ListRegionalBucketsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListRegionalBucketsResult {
-            regional_bucket_list: aws.read_list<RegionalBucket>(d, at, "RegionalBucketList", "RegionalBucket")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            regional_bucket_list: aws.read_list<RegionalBucket>(d, at, mut near, "RegionalBucketList", "RegionalBucket")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -4384,11 +4484,12 @@ pub struct ListStorageLensConfigurationEntry {
 
 impl aws.FromXml for ListStorageLensConfigurationEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListStorageLensConfigurationEntry {
-            id: aws.read_need<str>(d, at, "Id")?,
-            storage_lens_arn: aws.read_need<str>(d, at, "StorageLensArn")?,
-            home_region: aws.read_need<str>(d, at, "HomeRegion")?,
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            storage_lens_arn: aws.read_need<str>(d, at, mut near, "StorageLensArn")?,
+            home_region: aws.read_need<str>(d, at, mut near, "HomeRegion")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
         }
     }
 }
@@ -4411,9 +4512,10 @@ pub struct ListStorageLensConfigurationsResult {
 
 impl aws.FromXml for ListStorageLensConfigurationsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListStorageLensConfigurationsResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            storage_lens_configuration_list: aws.read_list<ListStorageLensConfigurationEntry>(d, at, "StorageLensConfiguration", "")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            storage_lens_configuration_list: aws.read_list<ListStorageLensConfigurationEntry>(d, at, mut near, "StorageLensConfiguration", "")?,
         }
     }
 }
@@ -4432,10 +4534,11 @@ pub struct ListStorageLensGroupEntry {
 
 impl aws.FromXml for ListStorageLensGroupEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListStorageLensGroupEntry {
-            name: aws.read_need<str>(d, at, "Name")?,
-            storage_lens_group_arn: aws.read_need<str>(d, at, "StorageLensGroupArn")?,
-            home_region: aws.read_need<str>(d, at, "HomeRegion")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            storage_lens_group_arn: aws.read_need<str>(d, at, mut near, "StorageLensGroupArn")?,
+            home_region: aws.read_need<str>(d, at, mut near, "HomeRegion")?,
         }
     }
 }
@@ -4460,9 +4563,10 @@ pub struct ListStorageLensGroupsResult {
 
 impl aws.FromXml for ListStorageLensGroupsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListStorageLensGroupsResult {
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
-            storage_lens_group_list: aws.read_list<ListStorageLensGroupEntry>(d, at, "StorageLensGroup", "")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
+            storage_lens_group_list: aws.read_list<ListStorageLensGroupEntry>(d, at, mut near, "StorageLensGroup", "")?,
         }
     }
 }
@@ -4483,8 +4587,9 @@ pub struct ListTagsForResourceResult {
 
 impl aws.FromXml for ListTagsForResourceResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListTagsForResourceResult {
-            tags: aws.read_list<Tag>(d, at, "Tags", "Tag")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "Tag")?,
         }
     }
 }
@@ -4509,9 +4614,10 @@ impl aws.ToXml for MatchObjectAge {
 
 impl aws.FromXml for MatchObjectAge {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MatchObjectAge {
-            days_greater_than: aws.read_opt<i64>(d, at, "DaysGreaterThan")?,
-            days_less_than: aws.read_opt<i64>(d, at, "DaysLessThan")?,
+            days_greater_than: aws.read_opt<i64>(d, at, mut near, "DaysGreaterThan")?,
+            days_less_than: aws.read_opt<i64>(d, at, mut near, "DaysLessThan")?,
         }
     }
 }
@@ -4536,9 +4642,10 @@ impl aws.ToXml for MatchObjectSize {
 
 impl aws.FromXml for MatchObjectSize {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MatchObjectSize {
-            bytes_greater_than: aws.read_opt<i64>(d, at, "BytesGreaterThan")?,
-            bytes_less_than: aws.read_opt<i64>(d, at, "BytesLessThan")?,
+            bytes_greater_than: aws.read_opt<i64>(d, at, mut near, "BytesGreaterThan")?,
+            bytes_less_than: aws.read_opt<i64>(d, at, mut near, "BytesLessThan")?,
         }
     }
 }
@@ -4562,9 +4669,10 @@ impl aws.ToXml for Metrics {
 
 impl aws.FromXml for Metrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Metrics {
-            status: aws.read_need<MetricsStatus>(d, at, "Status")?,
-            event_threshold: aws.read_opt<ReplicationTimeValue>(d, at, "EventThreshold")?,
+            status: aws.read_need<MetricsStatus>(d, at, mut near, "Status")?,
+            event_threshold: aws.read_opt<ReplicationTimeValue>(d, at, mut near, "EventThreshold")?,
         }
     }
 }
@@ -4614,9 +4722,10 @@ pub struct MultiRegionAccessPointPolicyDocument {
 
 impl aws.FromXml for MultiRegionAccessPointPolicyDocument {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MultiRegionAccessPointPolicyDocument {
-            established: aws.read_opt<EstablishedMultiRegionAccessPointPolicy>(d, at, "Established")?,
-            proposed: aws.read_opt<ProposedMultiRegionAccessPointPolicy>(d, at, "Proposed")?,
+            established: aws.read_opt<EstablishedMultiRegionAccessPointPolicy>(d, at, mut near, "Established")?,
+            proposed: aws.read_opt<ProposedMultiRegionAccessPointPolicy>(d, at, mut near, "Proposed")?,
         }
     }
 }
@@ -4631,9 +4740,10 @@ pub struct MultiRegionAccessPointRegionalResponse {
 
 impl aws.FromXml for MultiRegionAccessPointRegionalResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MultiRegionAccessPointRegionalResponse {
-            name: aws.read_opt<str>(d, at, "Name")?,
-            request_status: aws.read_opt<str>(d, at, "RequestStatus")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            request_status: aws.read_opt<str>(d, at, mut near, "RequestStatus")?,
         }
     }
 }
@@ -4666,13 +4776,14 @@ pub struct MultiRegionAccessPointReport {
 
 impl aws.FromXml for MultiRegionAccessPointReport {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MultiRegionAccessPointReport {
-            name: aws.read_opt<str>(d, at, "Name")?,
-            alias: aws.read_opt<str>(d, at, "Alias")?,
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            public_access_block: aws.read_opt<PublicAccessBlockConfiguration>(d, at, "PublicAccessBlock")?,
-            status: aws.read_opt<MultiRegionAccessPointStatus>(d, at, "Status")?,
-            regions: aws.read_list<RegionReport>(d, at, "Regions", "Region")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            alias: aws.read_opt<str>(d, at, mut near, "Alias")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            public_access_block: aws.read_opt<PublicAccessBlockConfiguration>(d, at, mut near, "PublicAccessBlock")?,
+            status: aws.read_opt<MultiRegionAccessPointStatus>(d, at, mut near, "Status")?,
+            regions: aws.read_list<RegionReport>(d, at, mut near, "Regions", "Region")?,
         }
     }
 }
@@ -4715,10 +4826,11 @@ impl aws.ToXml for MultiRegionAccessPointRoute {
 
 impl aws.FromXml for MultiRegionAccessPointRoute {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MultiRegionAccessPointRoute {
-            bucket: aws.read_opt<str>(d, at, "Bucket")?,
-            r#region: aws.read_opt<str>(d, at, "Region")?,
-            traffic_dial_percentage: aws.read_need<i64>(d, at, "TrafficDialPercentage")?,
+            bucket: aws.read_opt<str>(d, at, mut near, "Bucket")?,
+            r#region: aws.read_opt<str>(d, at, mut near, "Region")?,
+            traffic_dial_percentage: aws.read_need<i64>(d, at, mut near, "TrafficDialPercentage")?,
         }
     }
 }
@@ -4733,8 +4845,9 @@ pub struct MultiRegionAccessPointsAsyncResponse {
 
 impl aws.FromXml for MultiRegionAccessPointsAsyncResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MultiRegionAccessPointsAsyncResponse {
-            regions: aws.read_list<MultiRegionAccessPointRegionalResponse>(d, at, "Regions", "Region")?,
+            regions: aws.read_list<MultiRegionAccessPointRegionalResponse>(d, at, mut near, "Regions", "Region")?,
         }
     }
 }
@@ -4788,9 +4901,10 @@ impl aws.ToXml for NoncurrentVersionExpiration {
 
 impl aws.FromXml for NoncurrentVersionExpiration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NoncurrentVersionExpiration {
-            noncurrent_days: aws.read_opt<i64>(d, at, "NoncurrentDays")?,
-            newer_noncurrent_versions: aws.read_opt<i64>(d, at, "NewerNoncurrentVersions")?,
+            noncurrent_days: aws.read_opt<i64>(d, at, mut near, "NoncurrentDays")?,
+            newer_noncurrent_versions: aws.read_opt<i64>(d, at, mut near, "NewerNoncurrentVersions")?,
         }
     }
 }
@@ -4816,9 +4930,10 @@ impl aws.ToXml for NoncurrentVersionTransition {
 
 impl aws.FromXml for NoncurrentVersionTransition {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         NoncurrentVersionTransition {
-            noncurrent_days: aws.read_opt<i64>(d, at, "NoncurrentDays")?,
-            storage_class: aws.read_opt<TransitionStorageClass>(d, at, "StorageClass")?,
+            noncurrent_days: aws.read_opt<i64>(d, at, mut near, "NoncurrentDays")?,
+            storage_class: aws.read_opt<TransitionStorageClass>(d, at, mut near, "StorageClass")?,
         }
     }
 }
@@ -4856,8 +4971,9 @@ impl aws.ToXml for ObjectEncryption {
 
 impl aws.FromXml for ObjectEncryption {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ObjectEncryption {
-            ssekms: aws.read_opt<S3UpdateObjectEncryptionSSEKMS>(d, at, "SSE-KMS")?,
+            ssekms: aws.read_opt<S3UpdateObjectEncryptionSSEKMS>(d, at, mut near, "SSE-KMS")?,
         }
     }
 }
@@ -4887,11 +5003,12 @@ impl aws.ToXml for ObjectEncryptionFilter {
 
 impl aws.FromXml for ObjectEncryptionFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
-        if aws.read_opt<SSES3Filter>(d, at, "SSE-S3")? is .Some(x) { return .Sses3(x) }
-        if aws.read_opt<SSEKMSFilter>(d, at, "SSE-KMS")? is .Some(x) { return .Ssekms(x) }
-        if aws.read_opt<DSSEKMSFilter>(d, at, "DSSE-KMS")? is .Some(x) { return .Dssekms(x) }
-        if aws.read_opt<SSECFilter>(d, at, "SSE-C")? is .Some(x) { return .Ssec(x) }
-        if aws.read_opt<NotSSEFilter>(d, at, "NOT-SSE")? is .Some(x) { return .Notsse(x) }
+        let near: u64 = 0
+        if aws.read_opt<SSES3Filter>(d, at, mut near, "SSE-S3")? is .Some(x) { return .Sses3(x) }
+        if aws.read_opt<SSEKMSFilter>(d, at, mut near, "SSE-KMS")? is .Some(x) { return .Ssekms(x) }
+        if aws.read_opt<DSSEKMSFilter>(d, at, mut near, "DSSE-KMS")? is .Some(x) { return .Dssekms(x) }
+        if aws.read_opt<SSECFilter>(d, at, mut near, "SSE-C")? is .Some(x) { return .Ssec(x) }
+        if aws.read_opt<NotSSEFilter>(d, at, mut near, "NOT-SSE")? is .Some(x) { return .Notsse(x) }
         .Other(d.value(at))
     }
 }
@@ -4909,10 +5026,11 @@ pub struct ObjectLambdaAccessPoint {
 
 impl aws.FromXml for ObjectLambdaAccessPoint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ObjectLambdaAccessPoint {
-            name: aws.read_need<str>(d, at, "Name")?,
-            object_lambda_access_point_arn: aws.read_opt<str>(d, at, "ObjectLambdaAccessPointArn")?,
-            alias: aws.read_opt<ObjectLambdaAccessPointAlias>(d, at, "Alias")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            object_lambda_access_point_arn: aws.read_opt<str>(d, at, mut near, "ObjectLambdaAccessPointArn")?,
+            alias: aws.read_opt<ObjectLambdaAccessPointAlias>(d, at, mut near, "Alias")?,
         }
     }
 }
@@ -4932,9 +5050,10 @@ pub struct ObjectLambdaAccessPointAlias {
 
 impl aws.FromXml for ObjectLambdaAccessPointAlias {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ObjectLambdaAccessPointAlias {
-            value: aws.read_opt<str>(d, at, "Value")?,
-            status: aws.read_opt<ObjectLambdaAccessPointAliasStatus>(d, at, "Status")?,
+            value: aws.read_opt<str>(d, at, mut near, "Value")?,
+            status: aws.read_opt<ObjectLambdaAccessPointAliasStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -4988,11 +5107,12 @@ impl aws.ToXml for ObjectLambdaConfiguration {
 
 impl aws.FromXml for ObjectLambdaConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ObjectLambdaConfiguration {
-            supporting_access_point: aws.read_need<str>(d, at, "SupportingAccessPoint")?,
-            cloud_watch_metrics_enabled: aws.read_opt<bool>(d, at, "CloudWatchMetricsEnabled")?,
-            allowed_features: aws.read_list<ObjectLambdaAllowedFeature>(d, at, "AllowedFeatures", "AllowedFeature")?,
-            transformation_configurations: aws.read_list<ObjectLambdaTransformationConfiguration>(d, at, "TransformationConfigurations", "TransformationConfiguration")? ?? [],
+            supporting_access_point: aws.read_need<str>(d, at, mut near, "SupportingAccessPoint")?,
+            cloud_watch_metrics_enabled: aws.read_opt<bool>(d, at, mut near, "CloudWatchMetricsEnabled")?,
+            allowed_features: aws.read_list<ObjectLambdaAllowedFeature>(d, at, mut near, "AllowedFeatures", "AllowedFeature")?,
+            transformation_configurations: aws.read_list<ObjectLambdaTransformationConfiguration>(d, at, mut near, "TransformationConfigurations", "TransformationConfiguration")? ?? [],
         }
     }
 }
@@ -5013,7 +5133,8 @@ impl aws.ToXml for ObjectLambdaContentTransformation {
 
 impl aws.FromXml for ObjectLambdaContentTransformation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
-        if aws.read_opt<AwsLambdaTransformation>(d, at, "AwsLambda")? is .Some(x) { return .AwsLambda(x) }
+        let near: u64 = 0
+        if aws.read_opt<AwsLambdaTransformation>(d, at, mut near, "AwsLambda")? is .Some(x) { return .AwsLambda(x) }
         .Other(d.value(at))
     }
 }
@@ -5038,9 +5159,10 @@ impl aws.ToXml for ObjectLambdaTransformationConfiguration {
 
 impl aws.FromXml for ObjectLambdaTransformationConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ObjectLambdaTransformationConfiguration {
-            actions: aws.read_list<ObjectLambdaTransformationConfigurationAction>(d, at, "Actions", "Action")? ?? [],
-            content_transformation: aws.read_need<ObjectLambdaContentTransformation>(d, at, "ContentTransformation")?,
+            actions: aws.read_list<ObjectLambdaTransformationConfigurationAction>(d, at, mut near, "Actions", "Action")? ?? [],
+            content_transformation: aws.read_need<ObjectLambdaContentTransformation>(d, at, mut near, "ContentTransformation")?,
         }
     }
 }
@@ -5124,8 +5246,9 @@ pub struct PolicyStatus {
 
 impl aws.FromXml for PolicyStatus {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyStatus {
-            is_public: aws.read_opt<bool>(d, at, "IsPublic")?,
+            is_public: aws.read_opt<bool>(d, at, mut near, "IsPublic")?,
         }
     }
 }
@@ -5144,8 +5267,9 @@ impl aws.ToXml for PrefixLevel {
 
 impl aws.FromXml for PrefixLevel {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PrefixLevel {
-            storage_metrics: aws.read_need<PrefixLevelStorageMetrics>(d, at, "StorageMetrics")?,
+            storage_metrics: aws.read_need<PrefixLevelStorageMetrics>(d, at, mut near, "StorageMetrics")?,
         }
     }
 }
@@ -5166,9 +5290,10 @@ impl aws.ToXml for PrefixLevelStorageMetrics {
 
 impl aws.FromXml for PrefixLevelStorageMetrics {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PrefixLevelStorageMetrics {
-            is_enabled: aws.read_opt<bool>(d, at, "IsEnabled")?,
-            selection_criteria: aws.read_opt<SelectionCriteria>(d, at, "SelectionCriteria")?,
+            is_enabled: aws.read_opt<bool>(d, at, mut near, "IsEnabled")?,
+            selection_criteria: aws.read_opt<SelectionCriteria>(d, at, mut near, "SelectionCriteria")?,
         }
     }
 }
@@ -5194,8 +5319,9 @@ pub struct ProposedMultiRegionAccessPointPolicy {
 
 impl aws.FromXml for ProposedMultiRegionAccessPointPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ProposedMultiRegionAccessPointPolicy {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -5248,11 +5374,12 @@ impl aws.ToXml for PublicAccessBlockConfiguration {
 
 impl aws.FromXml for PublicAccessBlockConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublicAccessBlockConfiguration {
-            block_public_acls: aws.read_opt<bool>(d, at, "BlockPublicAcls")?,
-            ignore_public_acls: aws.read_opt<bool>(d, at, "IgnorePublicAcls")?,
-            block_public_policy: aws.read_opt<bool>(d, at, "BlockPublicPolicy")?,
-            restrict_public_buckets: aws.read_opt<bool>(d, at, "RestrictPublicBuckets")?,
+            block_public_acls: aws.read_opt<bool>(d, at, mut near, "BlockPublicAcls")?,
+            ignore_public_acls: aws.read_opt<bool>(d, at, mut near, "IgnorePublicAcls")?,
+            block_public_policy: aws.read_opt<bool>(d, at, mut near, "BlockPublicPolicy")?,
+            restrict_public_buckets: aws.read_opt<bool>(d, at, mut near, "RestrictPublicBuckets")?,
         }
     }
 }
@@ -5277,10 +5404,11 @@ pub struct PutAccessGrantsInstanceResourcePolicyResult {
 
 impl aws.FromXml for PutAccessGrantsInstanceResourcePolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PutAccessGrantsInstanceResourcePolicyResult {
-            policy: aws.read_opt<str>(d, at, "Policy")?,
-            organization: aws.read_opt<str>(d, at, "Organization")?,
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
+            policy: aws.read_opt<str>(d, at, mut near, "Policy")?,
+            organization: aws.read_opt<str>(d, at, mut near, "Organization")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
         }
     }
 }
@@ -5547,9 +5675,10 @@ impl aws.ToXml for PutMultiRegionAccessPointPolicyInput {
 
 impl aws.FromXml for PutMultiRegionAccessPointPolicyInput {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PutMultiRegionAccessPointPolicyInput {
-            name: aws.read_need<str>(d, at, "Name")?,
-            policy: aws.read_need<str>(d, at, "Policy")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            policy: aws.read_need<str>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -5574,8 +5703,9 @@ pub struct PutMultiRegionAccessPointPolicyResult {
 
 impl aws.FromXml for PutMultiRegionAccessPointPolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PutMultiRegionAccessPointPolicyResult {
-            request_token_arn: aws.read_opt<str>(d, at, "RequestTokenARN")?,
+            request_token_arn: aws.read_opt<str>(d, at, mut near, "RequestTokenARN")?,
         }
     }
 }
@@ -5660,9 +5790,10 @@ impl aws.ToXml for Region {
 
 impl aws.FromXml for Region {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Region {
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
-            bucket_account_id: aws.read_opt<str>(d, at, "BucketAccountId")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
+            bucket_account_id: aws.read_opt<str>(d, at, mut near, "BucketAccountId")?,
         }
     }
 }
@@ -5683,12 +5814,13 @@ pub struct RegionalBucket {
 
 impl aws.FromXml for RegionalBucket {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RegionalBucket {
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
-            bucket_arn: aws.read_opt<str>(d, at, "BucketArn")?,
-            public_access_block_enabled: aws.read_need<bool>(d, at, "PublicAccessBlockEnabled")?,
-            creation_date: aws.read_need<str>(d, at, "CreationDate")?,
-            outpost_id: aws.read_opt<str>(d, at, "OutpostId")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
+            bucket_arn: aws.read_opt<str>(d, at, mut near, "BucketArn")?,
+            public_access_block_enabled: aws.read_need<bool>(d, at, mut near, "PublicAccessBlockEnabled")?,
+            creation_date: aws.read_need<str>(d, at, mut near, "CreationDate")?,
+            outpost_id: aws.read_opt<str>(d, at, mut near, "OutpostId")?,
         }
     }
 }
@@ -5706,10 +5838,11 @@ pub struct RegionReport {
 
 impl aws.FromXml for RegionReport {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RegionReport {
-            bucket: aws.read_opt<str>(d, at, "Bucket")?,
-            r#region: aws.read_opt<str>(d, at, "Region")?,
-            bucket_account_id: aws.read_opt<str>(d, at, "BucketAccountId")?,
+            bucket: aws.read_opt<str>(d, at, mut near, "Bucket")?,
+            r#region: aws.read_opt<str>(d, at, mut near, "Region")?,
+            bucket_account_id: aws.read_opt<str>(d, at, mut near, "BucketAccountId")?,
         }
     }
 }
@@ -5738,8 +5871,9 @@ impl aws.ToXml for ReplicaModifications {
 
 impl aws.FromXml for ReplicaModifications {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicaModifications {
-            status: aws.read_need<ReplicaModificationsStatus>(d, at, "Status")?,
+            status: aws.read_need<ReplicaModificationsStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -5780,9 +5914,10 @@ impl aws.ToXml for ReplicationConfiguration {
 
 impl aws.FromXml for ReplicationConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationConfiguration {
-            role: aws.read_need<str>(d, at, "Role")?,
-            rules: aws.read_list<ReplicationRule>(d, at, "Rules", "Rule")? ?? [],
+            role: aws.read_need<str>(d, at, mut near, "Role")?,
+            rules: aws.read_list<ReplicationRule>(d, at, mut near, "Rules", "Rule")? ?? [],
         }
     }
 }
@@ -5854,17 +5989,18 @@ impl aws.ToXml for ReplicationRule {
 
 impl aws.FromXml for ReplicationRule {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationRule {
-            id: aws.read_opt<str>(d, at, "ID")?,
-            priority: aws.read_opt<i64>(d, at, "Priority")?,
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            filter: aws.read_opt<ReplicationRuleFilter>(d, at, "Filter")?,
-            status: aws.read_need<ReplicationRuleStatus>(d, at, "Status")?,
-            source_selection_criteria: aws.read_opt<SourceSelectionCriteria>(d, at, "SourceSelectionCriteria")?,
-            existing_object_replication: aws.read_opt<ExistingObjectReplication>(d, at, "ExistingObjectReplication")?,
-            destination: aws.read_need<Destination>(d, at, "Destination")?,
-            delete_marker_replication: aws.read_opt<DeleteMarkerReplication>(d, at, "DeleteMarkerReplication")?,
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
+            id: aws.read_opt<str>(d, at, mut near, "ID")?,
+            priority: aws.read_opt<i64>(d, at, mut near, "Priority")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            filter: aws.read_opt<ReplicationRuleFilter>(d, at, mut near, "Filter")?,
+            status: aws.read_need<ReplicationRuleStatus>(d, at, mut near, "Status")?,
+            source_selection_criteria: aws.read_opt<SourceSelectionCriteria>(d, at, mut near, "SourceSelectionCriteria")?,
+            existing_object_replication: aws.read_opt<ExistingObjectReplication>(d, at, mut near, "ExistingObjectReplication")?,
+            destination: aws.read_need<Destination>(d, at, mut near, "Destination")?,
+            delete_marker_replication: aws.read_opt<DeleteMarkerReplication>(d, at, mut near, "DeleteMarkerReplication")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
         }
     }
 }
@@ -5892,9 +6028,10 @@ impl aws.ToXml for ReplicationRuleAndOperator {
 
 impl aws.FromXml for ReplicationRuleAndOperator {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationRuleAndOperator {
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            tags: aws.read_list<S3Tag>(d, at, "Tags", "member")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            tags: aws.read_list<S3Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -5930,10 +6067,11 @@ impl aws.ToXml for ReplicationRuleFilter {
 
 impl aws.FromXml for ReplicationRuleFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationRuleFilter {
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            tag: aws.read_opt<S3Tag>(d, at, "Tag")?,
-            and: aws.read_opt<ReplicationRuleAndOperator>(d, at, "And")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            tag: aws.read_opt<S3Tag>(d, at, mut near, "Tag")?,
+            and: aws.read_opt<ReplicationRuleAndOperator>(d, at, mut near, "And")?,
         }
     }
 }
@@ -6003,9 +6141,10 @@ impl aws.ToXml for ReplicationTime {
 
 impl aws.FromXml for ReplicationTime {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationTime {
-            status: aws.read_need<ReplicationTimeStatus>(d, at, "Status")?,
-            time: aws.read_need<ReplicationTimeValue>(d, at, "Time")?,
+            status: aws.read_need<ReplicationTimeStatus>(d, at, mut near, "Status")?,
+            time: aws.read_need<ReplicationTimeValue>(d, at, mut near, "Time")?,
         }
     }
 }
@@ -6039,8 +6178,9 @@ impl aws.ToXml for ReplicationTimeValue {
 
 impl aws.FromXml for ReplicationTimeValue {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ReplicationTimeValue {
-            minutes: aws.read_opt<i64>(d, at, "Minutes")?,
+            minutes: aws.read_opt<i64>(d, at, mut near, "Minutes")?,
         }
     }
 }
@@ -6072,9 +6212,10 @@ impl aws.ToXml for S3AccessControlList {
 
 impl aws.FromXml for S3AccessControlList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3AccessControlList {
-            owner: aws.read_need<S3ObjectOwner>(d, at, "Owner")?,
-            grants: aws.read_list<S3Grant>(d, at, "Grants", "member")?,
+            owner: aws.read_need<S3ObjectOwner>(d, at, mut near, "Owner")?,
+            grants: aws.read_list<S3Grant>(d, at, mut near, "Grants", "member")?,
         }
     }
 }
@@ -6096,9 +6237,10 @@ impl aws.ToXml for S3AccessControlPolicy {
 
 impl aws.FromXml for S3AccessControlPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3AccessControlPolicy {
-            access_control_list: aws.read_opt<S3AccessControlList>(d, at, "AccessControlList")?,
-            canned_access_control_list: aws.read_opt<S3CannedAccessControlList>(d, at, "CannedAccessControlList")?,
+            access_control_list: aws.read_opt<S3AccessControlList>(d, at, mut near, "AccessControlList")?,
+            canned_access_control_list: aws.read_opt<S3CannedAccessControlList>(d, at, mut near, "CannedAccessControlList")?,
         }
     }
 }
@@ -6148,13 +6290,14 @@ impl aws.ToXml for S3BucketDestination {
 
 impl aws.FromXml for S3BucketDestination {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3BucketDestination {
-            format: aws.read_need<Format>(d, at, "Format")?,
-            output_schema_version: aws.read_need<OutputSchemaVersion>(d, at, "OutputSchemaVersion")?,
-            account_id: aws.read_need<str>(d, at, "AccountId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
-            encryption: aws.read_opt<StorageLensDataExportEncryption>(d, at, "Encryption")?,
+            format: aws.read_need<Format>(d, at, mut near, "Format")?,
+            output_schema_version: aws.read_need<OutputSchemaVersion>(d, at, mut near, "OutputSchemaVersion")?,
+            account_id: aws.read_need<str>(d, at, mut near, "AccountId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
+            encryption: aws.read_opt<StorageLensDataExportEncryption>(d, at, mut near, "Encryption")?,
         }
     }
 }
@@ -6220,9 +6363,10 @@ impl aws.ToXml for S3ComputeObjectChecksumOperation {
 
 impl aws.FromXml for S3ComputeObjectChecksumOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ComputeObjectChecksumOperation {
-            checksum_algorithm: aws.read_opt<ComputeObjectChecksumAlgorithm>(d, at, "ChecksumAlgorithm")?,
-            checksum_type: aws.read_opt<ComputeObjectChecksumType>(d, at, "ChecksumType")?,
+            checksum_algorithm: aws.read_opt<ComputeObjectChecksumAlgorithm>(d, at, mut near, "ChecksumAlgorithm")?,
+            checksum_type: aws.read_opt<ComputeObjectChecksumType>(d, at, mut near, "ChecksumType")?,
         }
     }
 }
@@ -6376,28 +6520,29 @@ impl aws.ToXml for S3CopyObjectOperation {
 
 impl aws.FromXml for S3CopyObjectOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3CopyObjectOperation {
-            target_resource: aws.read_opt<str>(d, at, "TargetResource")?,
-            canned_access_control_list: aws.read_opt<S3CannedAccessControlList>(d, at, "CannedAccessControlList")?,
-            access_control_grants: aws.read_list<S3Grant>(d, at, "AccessControlGrants", "member")?,
-            metadata_directive: aws.read_opt<S3MetadataDirective>(d, at, "MetadataDirective")?,
-            annotation_directive: aws.read_opt<S3AnnotationDirective>(d, at, "AnnotationDirective")?,
-            modified_since_constraint: aws.read_opt<str>(d, at, "ModifiedSinceConstraint")?,
-            new_object_metadata: aws.read_opt<S3ObjectMetadata>(d, at, "NewObjectMetadata")?,
-            new_object_tagging: aws.read_list<S3Tag>(d, at, "NewObjectTagging", "member")?,
-            redirect_location: aws.read_opt<str>(d, at, "RedirectLocation")?,
-            requester_pays: aws.read_opt<bool>(d, at, "RequesterPays")?,
-            storage_class: aws.read_opt<S3StorageClass>(d, at, "StorageClass")?,
-            un_modified_since_constraint: aws.read_opt<str>(d, at, "UnModifiedSinceConstraint")?,
-            sse_aws_kms_key_id: aws.read_opt<str>(d, at, "SSEAwsKmsKeyId")?,
-            target_key_prefix: aws.read_opt<str>(d, at, "TargetKeyPrefix")?,
-            object_lock_legal_hold_status: aws.read_opt<S3ObjectLockLegalHoldStatus>(d, at, "ObjectLockLegalHoldStatus")?,
-            object_lock_mode: aws.read_opt<S3ObjectLockMode>(d, at, "ObjectLockMode")?,
-            object_lock_retain_until_date: aws.read_opt<str>(d, at, "ObjectLockRetainUntilDate")?,
-            bucket_key_enabled: aws.read_opt<bool>(d, at, "BucketKeyEnabled")?,
-            checksum_algorithm: aws.read_opt<S3ChecksumAlgorithm>(d, at, "ChecksumAlgorithm")?,
-            object_lock_event_hold: aws.read_opt<S3ObjectLockEventHold>(d, at, "ObjectLockEventHold")?,
-            object_lock_event_hold_duration: aws.read_opt<S3ObjectLockEventHoldDuration>(d, at, "ObjectLockEventHoldDuration")?,
+            target_resource: aws.read_opt<str>(d, at, mut near, "TargetResource")?,
+            canned_access_control_list: aws.read_opt<S3CannedAccessControlList>(d, at, mut near, "CannedAccessControlList")?,
+            access_control_grants: aws.read_list<S3Grant>(d, at, mut near, "AccessControlGrants", "member")?,
+            metadata_directive: aws.read_opt<S3MetadataDirective>(d, at, mut near, "MetadataDirective")?,
+            annotation_directive: aws.read_opt<S3AnnotationDirective>(d, at, mut near, "AnnotationDirective")?,
+            modified_since_constraint: aws.read_opt<str>(d, at, mut near, "ModifiedSinceConstraint")?,
+            new_object_metadata: aws.read_opt<S3ObjectMetadata>(d, at, mut near, "NewObjectMetadata")?,
+            new_object_tagging: aws.read_list<S3Tag>(d, at, mut near, "NewObjectTagging", "member")?,
+            redirect_location: aws.read_opt<str>(d, at, mut near, "RedirectLocation")?,
+            requester_pays: aws.read_opt<bool>(d, at, mut near, "RequesterPays")?,
+            storage_class: aws.read_opt<S3StorageClass>(d, at, mut near, "StorageClass")?,
+            un_modified_since_constraint: aws.read_opt<str>(d, at, mut near, "UnModifiedSinceConstraint")?,
+            sse_aws_kms_key_id: aws.read_opt<str>(d, at, mut near, "SSEAwsKmsKeyId")?,
+            target_key_prefix: aws.read_opt<str>(d, at, mut near, "TargetKeyPrefix")?,
+            object_lock_legal_hold_status: aws.read_opt<S3ObjectLockLegalHoldStatus>(d, at, mut near, "ObjectLockLegalHoldStatus")?,
+            object_lock_mode: aws.read_opt<S3ObjectLockMode>(d, at, mut near, "ObjectLockMode")?,
+            object_lock_retain_until_date: aws.read_opt<str>(d, at, mut near, "ObjectLockRetainUntilDate")?,
+            bucket_key_enabled: aws.read_opt<bool>(d, at, mut near, "BucketKeyEnabled")?,
+            checksum_algorithm: aws.read_opt<S3ChecksumAlgorithm>(d, at, mut near, "ChecksumAlgorithm")?,
+            object_lock_event_hold: aws.read_opt<S3ObjectLockEventHold>(d, at, mut near, "ObjectLockEventHold")?,
+            object_lock_event_hold_duration: aws.read_opt<S3ObjectLockEventHoldDuration>(d, at, mut near, "ObjectLockEventHoldDuration")?,
         }
     }
 }
@@ -6431,9 +6576,10 @@ pub struct S3GeneratedManifestDescriptor {
 
 impl aws.FromXml for S3GeneratedManifestDescriptor {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3GeneratedManifestDescriptor {
-            format: aws.read_opt<GeneratedManifestFormat>(d, at, "Format")?,
-            location: aws.read_opt<JobManifestLocation>(d, at, "Location")?,
+            format: aws.read_opt<GeneratedManifestFormat>(d, at, mut near, "Format")?,
+            location: aws.read_opt<JobManifestLocation>(d, at, mut near, "Location")?,
         }
     }
 }
@@ -6467,9 +6613,10 @@ impl aws.ToXml for S3Grant {
 
 impl aws.FromXml for S3Grant {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3Grant {
-            grantee: aws.read_opt<S3Grantee>(d, at, "Grantee")?,
-            permission: aws.read_opt<S3Permission>(d, at, "Permission")?,
+            grantee: aws.read_opt<S3Grantee>(d, at, mut near, "Grantee")?,
+            permission: aws.read_opt<S3Permission>(d, at, mut near, "Permission")?,
         }
     }
 }
@@ -6494,10 +6641,11 @@ impl aws.ToXml for S3Grantee {
 
 impl aws.FromXml for S3Grantee {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3Grantee {
-            type_identifier: aws.read_opt<S3GranteeTypeIdentifier>(d, at, "TypeIdentifier")?,
-            identifier: aws.read_opt<str>(d, at, "Identifier")?,
-            display_name: aws.read_opt<str>(d, at, "DisplayName")?,
+            type_identifier: aws.read_opt<S3GranteeTypeIdentifier>(d, at, mut near, "TypeIdentifier")?,
+            identifier: aws.read_opt<str>(d, at, mut near, "Identifier")?,
+            display_name: aws.read_opt<str>(d, at, mut near, "DisplayName")?,
         }
     }
 }
@@ -6546,9 +6694,10 @@ impl aws.ToXml for S3InitiateRestoreObjectOperation {
 
 impl aws.FromXml for S3InitiateRestoreObjectOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3InitiateRestoreObjectOperation {
-            expiration_in_days: aws.read_opt<i64>(d, at, "ExpirationInDays")?,
-            glacier_job_tier: aws.read_opt<S3GlacierJobTier>(d, at, "GlacierJobTier")?,
+            expiration_in_days: aws.read_opt<i64>(d, at, mut near, "ExpirationInDays")?,
+            glacier_job_tier: aws.read_opt<S3GlacierJobTier>(d, at, mut near, "GlacierJobTier")?,
         }
     }
 }
@@ -6587,12 +6736,13 @@ impl aws.ToXml for S3JobManifestGenerator {
 
 impl aws.FromXml for S3JobManifestGenerator {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3JobManifestGenerator {
-            expected_bucket_owner: aws.read_opt<str>(d, at, "ExpectedBucketOwner")?,
-            source_bucket: aws.read_need<str>(d, at, "SourceBucket")?,
-            manifest_output_location: aws.read_opt<S3ManifestOutputLocation>(d, at, "ManifestOutputLocation")?,
-            filter: aws.read_opt<JobManifestGeneratorFilter>(d, at, "Filter")?,
-            enable_manifest_output: aws.read_need<bool>(d, at, "EnableManifestOutput")?,
+            expected_bucket_owner: aws.read_opt<str>(d, at, mut near, "ExpectedBucketOwner")?,
+            source_bucket: aws.read_need<str>(d, at, mut near, "SourceBucket")?,
+            manifest_output_location: aws.read_opt<S3ManifestOutputLocation>(d, at, mut near, "ManifestOutputLocation")?,
+            filter: aws.read_opt<JobManifestGeneratorFilter>(d, at, mut near, "Filter")?,
+            enable_manifest_output: aws.read_need<bool>(d, at, mut near, "EnableManifestOutput")?,
         }
     }
 }
@@ -6626,12 +6776,13 @@ impl aws.ToXml for S3ManifestOutputLocation {
 
 impl aws.FromXml for S3ManifestOutputLocation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ManifestOutputLocation {
-            expected_manifest_bucket_owner: aws.read_opt<str>(d, at, "ExpectedManifestBucketOwner")?,
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
-            manifest_prefix: aws.read_opt<str>(d, at, "ManifestPrefix")?,
-            manifest_encryption: aws.read_opt<GeneratedManifestEncryption>(d, at, "ManifestEncryption")?,
-            manifest_format: aws.read_need<GeneratedManifestFormat>(d, at, "ManifestFormat")?,
+            expected_manifest_bucket_owner: aws.read_opt<str>(d, at, mut near, "ExpectedManifestBucketOwner")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
+            manifest_prefix: aws.read_opt<str>(d, at, mut near, "ManifestPrefix")?,
+            manifest_encryption: aws.read_opt<GeneratedManifestEncryption>(d, at, mut near, "ManifestEncryption")?,
+            manifest_format: aws.read_need<GeneratedManifestFormat>(d, at, mut near, "ManifestFormat")?,
         }
     }
 }
@@ -6679,9 +6830,10 @@ impl aws.ToXml for S3ObjectLockEventHoldDuration {
 
 impl aws.FromXml for S3ObjectLockEventHoldDuration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ObjectLockEventHoldDuration {
-            days: aws.read_opt<i64>(d, at, "Days")?,
-            years: aws.read_opt<i64>(d, at, "Years")?,
+            days: aws.read_opt<i64>(d, at, mut near, "Days")?,
+            years: aws.read_opt<i64>(d, at, mut near, "Years")?,
         }
     }
 }
@@ -6702,8 +6854,9 @@ impl aws.ToXml for S3ObjectLockLegalHold {
 
 impl aws.FromXml for S3ObjectLockLegalHold {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ObjectLockLegalHold {
-            status: aws.read_need<S3ObjectLockLegalHoldStatus>(d, at, "Status")?,
+            status: aws.read_need<S3ObjectLockLegalHoldStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -6763,9 +6916,10 @@ impl aws.ToXml for S3ObjectLockRetentionEventHoldDuration {
 
 impl aws.FromXml for S3ObjectLockRetentionEventHoldDuration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ObjectLockRetentionEventHoldDuration {
-            days: aws.read_opt<i64>(d, at, "Days")?,
-            years: aws.read_opt<i64>(d, at, "Years")?,
+            days: aws.read_opt<i64>(d, at, mut near, "Days")?,
+            years: aws.read_opt<i64>(d, at, mut near, "Years")?,
         }
     }
 }
@@ -6835,18 +6989,19 @@ impl aws.ToXml for S3ObjectMetadata {
 
 impl aws.FromXml for S3ObjectMetadata {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ObjectMetadata {
-            cache_control: aws.read_opt<str>(d, at, "CacheControl")?,
-            content_disposition: aws.read_opt<str>(d, at, "ContentDisposition")?,
-            content_encoding: aws.read_opt<str>(d, at, "ContentEncoding")?,
-            content_language: aws.read_opt<str>(d, at, "ContentLanguage")?,
-            user_metadata: aws.read_map<str>(d, at, "UserMetadata", "entry", "key", "value")?,
-            content_length: aws.read_opt<i64>(d, at, "ContentLength")?,
-            content_md5: aws.read_opt<str>(d, at, "ContentMD5")?,
-            content_type: aws.read_opt<str>(d, at, "ContentType")?,
-            http_expires_date: aws.read_opt<str>(d, at, "HttpExpiresDate")?,
-            requester_charged: aws.read_opt<bool>(d, at, "RequesterCharged")?,
-            sse_algorithm: aws.read_opt<S3SSEAlgorithm>(d, at, "SSEAlgorithm")?,
+            cache_control: aws.read_opt<str>(d, at, mut near, "CacheControl")?,
+            content_disposition: aws.read_opt<str>(d, at, mut near, "ContentDisposition")?,
+            content_encoding: aws.read_opt<str>(d, at, mut near, "ContentEncoding")?,
+            content_language: aws.read_opt<str>(d, at, mut near, "ContentLanguage")?,
+            user_metadata: aws.read_map<str>(d, at, mut near, "UserMetadata", "entry", "key", "value")?,
+            content_length: aws.read_opt<i64>(d, at, mut near, "ContentLength")?,
+            content_md5: aws.read_opt<str>(d, at, mut near, "ContentMD5")?,
+            content_type: aws.read_opt<str>(d, at, mut near, "ContentType")?,
+            http_expires_date: aws.read_opt<str>(d, at, mut near, "HttpExpiresDate")?,
+            requester_charged: aws.read_opt<bool>(d, at, mut near, "RequesterCharged")?,
+            sse_algorithm: aws.read_opt<S3SSEAlgorithm>(d, at, mut near, "SSEAlgorithm")?,
         }
     }
 }
@@ -6868,9 +7023,10 @@ impl aws.ToXml for S3ObjectOwner {
 
 impl aws.FromXml for S3ObjectOwner {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3ObjectOwner {
-            id: aws.read_opt<str>(d, at, "ID")?,
-            display_name: aws.read_opt<str>(d, at, "DisplayName")?,
+            id: aws.read_opt<str>(d, at, mut near, "ID")?,
+            display_name: aws.read_opt<str>(d, at, mut near, "DisplayName")?,
         }
     }
 }
@@ -6949,11 +7105,12 @@ impl aws.ToXml for S3Retention {
 
 impl aws.FromXml for S3Retention {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3Retention {
-            retain_until_date: aws.read_opt<str>(d, at, "RetainUntilDate")?,
-            mode: aws.read_opt<S3ObjectLockRetentionMode>(d, at, "Mode")?,
-            event_hold: aws.read_opt<S3ObjectLockRetentionEventHold>(d, at, "EventHold")?,
-            event_hold_duration: aws.read_opt<S3ObjectLockRetentionEventHoldDuration>(d, at, "EventHoldDuration")?,
+            retain_until_date: aws.read_opt<str>(d, at, mut near, "RetainUntilDate")?,
+            mode: aws.read_opt<S3ObjectLockRetentionMode>(d, at, mut near, "Mode")?,
+            event_hold: aws.read_opt<S3ObjectLockRetentionEventHold>(d, at, mut near, "EventHold")?,
+            event_hold_duration: aws.read_opt<S3ObjectLockRetentionEventHoldDuration>(d, at, mut near, "EventHoldDuration")?,
         }
     }
 }
@@ -6975,8 +7132,9 @@ impl aws.ToXml for S3SetObjectAclOperation {
 
 impl aws.FromXml for S3SetObjectAclOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3SetObjectAclOperation {
-            access_control_policy: aws.read_opt<S3AccessControlPolicy>(d, at, "AccessControlPolicy")?,
+            access_control_policy: aws.read_opt<S3AccessControlPolicy>(d, at, mut near, "AccessControlPolicy")?,
         }
     }
 }
@@ -7001,8 +7159,9 @@ impl aws.ToXml for S3SetObjectLegalHoldOperation {
 
 impl aws.FromXml for S3SetObjectLegalHoldOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3SetObjectLegalHoldOperation {
-            legal_hold: aws.read_need<S3ObjectLockLegalHold>(d, at, "LegalHold")?,
+            legal_hold: aws.read_need<S3ObjectLockLegalHold>(d, at, mut near, "LegalHold")?,
         }
     }
 }
@@ -7034,9 +7193,10 @@ impl aws.ToXml for S3SetObjectRetentionOperation {
 
 impl aws.FromXml for S3SetObjectRetentionOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3SetObjectRetentionOperation {
-            bypass_governance_retention: aws.read_opt<bool>(d, at, "BypassGovernanceRetention")?,
-            retention: aws.read_need<S3Retention>(d, at, "Retention")?,
+            bypass_governance_retention: aws.read_opt<bool>(d, at, mut near, "BypassGovernanceRetention")?,
+            retention: aws.read_need<S3Retention>(d, at, mut near, "Retention")?,
         }
     }
 }
@@ -7058,8 +7218,9 @@ impl aws.ToXml for S3SetObjectTaggingOperation {
 
 impl aws.FromXml for S3SetObjectTaggingOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3SetObjectTaggingOperation {
-            tag_set: aws.read_list<S3Tag>(d, at, "TagSet", "member")?,
+            tag_set: aws.read_list<S3Tag>(d, at, mut near, "TagSet", "member")?,
         }
     }
 }
@@ -7110,9 +7271,10 @@ impl aws.ToXml for S3Tag {
 
 impl aws.FromXml for S3Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3Tag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -7134,8 +7296,9 @@ impl aws.ToXml for S3UpdateObjectEncryptionOperation {
 
 impl aws.FromXml for S3UpdateObjectEncryptionOperation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3UpdateObjectEncryptionOperation {
-            object_encryption: aws.read_opt<ObjectEncryption>(d, at, "ObjectEncryption")?,
+            object_encryption: aws.read_opt<ObjectEncryption>(d, at, mut near, "ObjectEncryption")?,
         }
     }
 }
@@ -7165,9 +7328,10 @@ impl aws.ToXml for S3UpdateObjectEncryptionSSEKMS {
 
 impl aws.FromXml for S3UpdateObjectEncryptionSSEKMS {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3UpdateObjectEncryptionSSEKMS {
-            kms_key_arn: aws.read_need<str>(d, at, "KMSKeyArn")?,
-            bucket_key_enabled: aws.read_opt<bool>(d, at, "BucketKeyEnabled")?,
+            kms_key_arn: aws.read_need<str>(d, at, mut near, "KMSKeyArn")?,
+            bucket_key_enabled: aws.read_opt<bool>(d, at, mut near, "BucketKeyEnabled")?,
         }
     }
 }
@@ -7193,9 +7357,10 @@ impl aws.ToXml for Scope {
 
 impl aws.FromXml for Scope {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Scope {
-            prefixes: aws.read_list<str>(d, at, "Prefixes", "Prefix")?,
-            permissions: aws.read_list<ScopePermission>(d, at, "Permissions", "Permission")?,
+            prefixes: aws.read_list<str>(d, at, mut near, "Prefixes", "Prefix")?,
+            permissions: aws.read_list<ScopePermission>(d, at, mut near, "Permissions", "Permission")?,
         }
     }
 }
@@ -7239,10 +7404,11 @@ impl aws.ToXml for SelectionCriteria {
 
 impl aws.FromXml for SelectionCriteria {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SelectionCriteria {
-            delimiter: aws.read_opt<str>(d, at, "Delimiter")?,
-            max_depth: aws.read_opt<i64>(d, at, "MaxDepth")?,
-            min_storage_bytes_percentage: aws.read_opt<f64>(d, at, "MinStorageBytesPercentage")?,
+            delimiter: aws.read_opt<str>(d, at, mut near, "Delimiter")?,
+            max_depth: aws.read_opt<i64>(d, at, mut near, "MaxDepth")?,
+            min_storage_bytes_percentage: aws.read_opt<f64>(d, at, mut near, "MinStorageBytesPercentage")?,
         }
     }
 }
@@ -7277,9 +7443,10 @@ impl aws.ToXml for SourceSelectionCriteria {
 
 impl aws.FromXml for SourceSelectionCriteria {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SourceSelectionCriteria {
-            sse_kms_encrypted_objects: aws.read_opt<SseKmsEncryptedObjects>(d, at, "SseKmsEncryptedObjects")?,
-            replica_modifications: aws.read_opt<ReplicaModifications>(d, at, "ReplicaModifications")?,
+            sse_kms_encrypted_objects: aws.read_opt<SseKmsEncryptedObjects>(d, at, mut near, "SseKmsEncryptedObjects")?,
+            replica_modifications: aws.read_opt<ReplicaModifications>(d, at, mut near, "ReplicaModifications")?,
         }
     }
 }
@@ -7318,8 +7485,9 @@ impl aws.ToXml for SSEKMS {
 
 impl aws.FromXml for SSEKMS {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SSEKMS {
-            key_id: aws.read_need<str>(d, at, "KeyId")?,
+            key_id: aws.read_need<str>(d, at, mut near, "KeyId")?,
         }
     }
 }
@@ -7341,8 +7509,9 @@ impl aws.ToXml for SseKmsEncryptedObjects {
 
 impl aws.FromXml for SseKmsEncryptedObjects {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SseKmsEncryptedObjects {
-            status: aws.read_need<SseKmsEncryptedObjectsStatus>(d, at, "Status")?,
+            status: aws.read_need<SseKmsEncryptedObjectsStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -7375,8 +7544,9 @@ impl aws.ToXml for SSEKMSEncryption {
 
 impl aws.FromXml for SSEKMSEncryption {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SSEKMSEncryption {
-            key_id: aws.read_need<str>(d, at, "KeyId")?,
+            key_id: aws.read_need<str>(d, at, mut near, "KeyId")?,
         }
     }
 }
@@ -7404,9 +7574,10 @@ impl aws.ToXml for SSEKMSFilter {
 
 impl aws.FromXml for SSEKMSFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SSEKMSFilter {
-            kms_key_arn: aws.read_opt<str>(d, at, "KmsKeyArn")?,
-            bucket_key_enabled: aws.read_opt<bool>(d, at, "BucketKeyEnabled")?,
+            kms_key_arn: aws.read_opt<str>(d, at, mut near, "KmsKeyArn")?,
+            bucket_key_enabled: aws.read_opt<bool>(d, at, mut near, "BucketKeyEnabled")?,
         }
     }
 }
@@ -7477,8 +7648,9 @@ impl aws.ToXml for StorageLensAwsOrg {
 
 impl aws.FromXml for StorageLensAwsOrg {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensAwsOrg {
-            arn: aws.read_need<str>(d, at, "Arn")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
         }
     }
 }
@@ -7546,19 +7718,20 @@ impl aws.ToXml for StorageLensConfiguration {
 
 impl aws.FromXml for StorageLensConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensConfiguration {
-            id: aws.read_need<str>(d, at, "Id")?,
-            account_level: aws.read_need<AccountLevel>(d, at, "AccountLevel")?,
-            include: aws.read_opt<Include>(d, at, "Include")?,
-            exclude: aws.read_opt<Exclude>(d, at, "Exclude")?,
-            data_export: aws.read_opt<StorageLensDataExport>(d, at, "DataExport")?,
-            expanded_prefixes_data_export: aws.read_opt<StorageLensExpandedPrefixesDataExport>(d, at, "ExpandedPrefixesDataExport")?,
-            cost_and_usage_reports_publish: aws.read_opt<StorageLensCostAndUsageReportsPublish>(d, at, "CostAndUsageReportsPublish")?,
-            is_enabled: aws.read_need<bool>(d, at, "IsEnabled")?,
-            aws_org: aws.read_opt<StorageLensAwsOrg>(d, at, "AwsOrg")?,
-            storage_lens_arn: aws.read_opt<str>(d, at, "StorageLensArn")?,
-            prefix_delimiter: aws.read_opt<str>(d, at, "PrefixDelimiter")?,
-            int_access_tiers: aws.read_opt<IntAccessTiers>(d, at, "IntAccessTiers")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            account_level: aws.read_need<AccountLevel>(d, at, mut near, "AccountLevel")?,
+            include: aws.read_opt<Include>(d, at, mut near, "Include")?,
+            exclude: aws.read_opt<Exclude>(d, at, mut near, "Exclude")?,
+            data_export: aws.read_opt<StorageLensDataExport>(d, at, mut near, "DataExport")?,
+            expanded_prefixes_data_export: aws.read_opt<StorageLensExpandedPrefixesDataExport>(d, at, mut near, "ExpandedPrefixesDataExport")?,
+            cost_and_usage_reports_publish: aws.read_opt<StorageLensCostAndUsageReportsPublish>(d, at, mut near, "CostAndUsageReportsPublish")?,
+            is_enabled: aws.read_need<bool>(d, at, mut near, "IsEnabled")?,
+            aws_org: aws.read_opt<StorageLensAwsOrg>(d, at, mut near, "AwsOrg")?,
+            storage_lens_arn: aws.read_opt<str>(d, at, mut near, "StorageLensArn")?,
+            prefix_delimiter: aws.read_opt<str>(d, at, mut near, "PrefixDelimiter")?,
+            int_access_tiers: aws.read_opt<IntAccessTiers>(d, at, mut near, "IntAccessTiers")?,
         }
     }
 }
@@ -7584,9 +7757,10 @@ impl aws.ToXml for StorageLensCostAndUsageReportsPrefixLevel {
 
 impl aws.FromXml for StorageLensCostAndUsageReportsPrefixLevel {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensCostAndUsageReportsPrefixLevel {
-            is_enabled: aws.read_need<bool>(d, at, "IsEnabled")?,
-            selection_criteria: aws.read_opt<StorageLensCostAndUsageReportsSelectionCriteria>(d, at, "SelectionCriteria")?,
+            is_enabled: aws.read_need<bool>(d, at, mut near, "IsEnabled")?,
+            selection_criteria: aws.read_opt<StorageLensCostAndUsageReportsSelectionCriteria>(d, at, mut near, "SelectionCriteria")?,
         }
     }
 }
@@ -7607,8 +7781,9 @@ impl aws.ToXml for StorageLensCostAndUsageReportsPublish {
 
 impl aws.FromXml for StorageLensCostAndUsageReportsPublish {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensCostAndUsageReportsPublish {
-            prefix_level: aws.read_opt<StorageLensCostAndUsageReportsPrefixLevel>(d, at, "PrefixLevel")?,
+            prefix_level: aws.read_opt<StorageLensCostAndUsageReportsPrefixLevel>(d, at, mut near, "PrefixLevel")?,
         }
     }
 }
@@ -7643,9 +7818,10 @@ impl aws.ToXml for StorageLensCostAndUsageReportsSelectionCriteria {
 
 impl aws.FromXml for StorageLensCostAndUsageReportsSelectionCriteria {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensCostAndUsageReportsSelectionCriteria {
-            min_depth: aws.read_opt<i64>(d, at, "MinDepth")?,
-            max_depth: aws.read_opt<i64>(d, at, "MaxDepth")?,
+            min_depth: aws.read_opt<i64>(d, at, mut near, "MinDepth")?,
+            max_depth: aws.read_opt<i64>(d, at, mut near, "MaxDepth")?,
         }
     }
 }
@@ -7674,10 +7850,11 @@ impl aws.ToXml for StorageLensDataExport {
 
 impl aws.FromXml for StorageLensDataExport {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensDataExport {
-            s3_bucket_destination: aws.read_opt<S3BucketDestination>(d, at, "S3BucketDestination")?,
-            cloud_watch_metrics: aws.read_opt<CloudWatchMetrics>(d, at, "CloudWatchMetrics")?,
-            storage_lens_table_destination: aws.read_opt<StorageLensTableDestination>(d, at, "StorageLensTableDestination")?,
+            s3_bucket_destination: aws.read_opt<S3BucketDestination>(d, at, mut near, "S3BucketDestination")?,
+            cloud_watch_metrics: aws.read_opt<CloudWatchMetrics>(d, at, mut near, "CloudWatchMetrics")?,
+            storage_lens_table_destination: aws.read_opt<StorageLensTableDestination>(d, at, mut near, "StorageLensTableDestination")?,
         }
     }
 }
@@ -7699,9 +7876,10 @@ impl aws.ToXml for StorageLensDataExportEncryption {
 
 impl aws.FromXml for StorageLensDataExportEncryption {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensDataExportEncryption {
-            sses3: aws.read_opt<SSES3>(d, at, "SSE-S3")?,
-            ssekms: aws.read_opt<SSEKMS>(d, at, "SSE-KMS")?,
+            sses3: aws.read_opt<SSES3>(d, at, mut near, "SSE-S3")?,
+            ssekms: aws.read_opt<SSEKMS>(d, at, mut near, "SSE-KMS")?,
         }
     }
 }
@@ -7726,9 +7904,10 @@ impl aws.ToXml for StorageLensExpandedPrefixesDataExport {
 
 impl aws.FromXml for StorageLensExpandedPrefixesDataExport {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensExpandedPrefixesDataExport {
-            s3_bucket_destination: aws.read_opt<S3BucketDestination>(d, at, "S3BucketDestination")?,
-            storage_lens_table_destination: aws.read_opt<StorageLensTableDestination>(d, at, "StorageLensTableDestination")?,
+            s3_bucket_destination: aws.read_opt<S3BucketDestination>(d, at, mut near, "S3BucketDestination")?,
+            storage_lens_table_destination: aws.read_opt<StorageLensTableDestination>(d, at, mut near, "StorageLensTableDestination")?,
         }
     }
 }
@@ -7758,10 +7937,11 @@ impl aws.ToXml for StorageLensGroup {
 
 impl aws.FromXml for StorageLensGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensGroup {
-            name: aws.read_need<str>(d, at, "Name")?,
-            filter: aws.read_need<StorageLensGroupFilter>(d, at, "Filter")?,
-            storage_lens_group_arn: aws.read_opt<str>(d, at, "StorageLensGroupArn")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            filter: aws.read_need<StorageLensGroupFilter>(d, at, mut near, "Filter")?,
+            storage_lens_group_arn: aws.read_opt<str>(d, at, mut near, "StorageLensGroupArn")?,
         }
     }
 }
@@ -7798,12 +7978,13 @@ impl aws.ToXml for StorageLensGroupAndOperator {
 
 impl aws.FromXml for StorageLensGroupAndOperator {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensGroupAndOperator {
-            match_any_prefix: aws.read_list<str>(d, at, "MatchAnyPrefix", "Prefix")?,
-            match_any_suffix: aws.read_list<str>(d, at, "MatchAnySuffix", "Suffix")?,
-            match_any_tag: aws.read_list<S3Tag>(d, at, "MatchAnyTag", "Tag")?,
-            match_object_age: aws.read_opt<MatchObjectAge>(d, at, "MatchObjectAge")?,
-            match_object_size: aws.read_opt<MatchObjectSize>(d, at, "MatchObjectSize")?,
+            match_any_prefix: aws.read_list<str>(d, at, mut near, "MatchAnyPrefix", "Prefix")?,
+            match_any_suffix: aws.read_list<str>(d, at, mut near, "MatchAnySuffix", "Suffix")?,
+            match_any_tag: aws.read_list<S3Tag>(d, at, mut near, "MatchAnyTag", "Tag")?,
+            match_object_age: aws.read_opt<MatchObjectAge>(d, at, mut near, "MatchObjectAge")?,
+            match_object_size: aws.read_opt<MatchObjectSize>(d, at, mut near, "MatchObjectSize")?,
         }
     }
 }
@@ -7852,14 +8033,15 @@ impl aws.ToXml for StorageLensGroupFilter {
 
 impl aws.FromXml for StorageLensGroupFilter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensGroupFilter {
-            match_any_prefix: aws.read_list<str>(d, at, "MatchAnyPrefix", "Prefix")?,
-            match_any_suffix: aws.read_list<str>(d, at, "MatchAnySuffix", "Suffix")?,
-            match_any_tag: aws.read_list<S3Tag>(d, at, "MatchAnyTag", "Tag")?,
-            match_object_age: aws.read_opt<MatchObjectAge>(d, at, "MatchObjectAge")?,
-            match_object_size: aws.read_opt<MatchObjectSize>(d, at, "MatchObjectSize")?,
-            and: aws.read_opt<StorageLensGroupAndOperator>(d, at, "And")?,
-            or: aws.read_opt<StorageLensGroupOrOperator>(d, at, "Or")?,
+            match_any_prefix: aws.read_list<str>(d, at, mut near, "MatchAnyPrefix", "Prefix")?,
+            match_any_suffix: aws.read_list<str>(d, at, mut near, "MatchAnySuffix", "Suffix")?,
+            match_any_tag: aws.read_list<S3Tag>(d, at, mut near, "MatchAnyTag", "Tag")?,
+            match_object_age: aws.read_opt<MatchObjectAge>(d, at, mut near, "MatchObjectAge")?,
+            match_object_size: aws.read_opt<MatchObjectSize>(d, at, mut near, "MatchObjectSize")?,
+            and: aws.read_opt<StorageLensGroupAndOperator>(d, at, mut near, "And")?,
+            or: aws.read_opt<StorageLensGroupOrOperator>(d, at, mut near, "Or")?,
         }
     }
 }
@@ -7879,8 +8061,9 @@ impl aws.ToXml for StorageLensGroupLevel {
 
 impl aws.FromXml for StorageLensGroupLevel {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensGroupLevel {
-            selection_criteria: aws.read_opt<StorageLensGroupLevelSelectionCriteria>(d, at, "SelectionCriteria")?,
+            selection_criteria: aws.read_opt<StorageLensGroupLevelSelectionCriteria>(d, at, mut near, "SelectionCriteria")?,
         }
     }
 }
@@ -7907,9 +8090,10 @@ impl aws.ToXml for StorageLensGroupLevelSelectionCriteria {
 
 impl aws.FromXml for StorageLensGroupLevelSelectionCriteria {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensGroupLevelSelectionCriteria {
-            include: aws.read_list<str>(d, at, "Include", "Arn")?,
-            exclude: aws.read_list<str>(d, at, "Exclude", "Arn")?,
+            include: aws.read_list<str>(d, at, mut near, "Include", "Arn")?,
+            exclude: aws.read_list<str>(d, at, mut near, "Exclude", "Arn")?,
         }
     }
 }
@@ -7943,12 +8127,13 @@ impl aws.ToXml for StorageLensGroupOrOperator {
 
 impl aws.FromXml for StorageLensGroupOrOperator {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensGroupOrOperator {
-            match_any_prefix: aws.read_list<str>(d, at, "MatchAnyPrefix", "Prefix")?,
-            match_any_suffix: aws.read_list<str>(d, at, "MatchAnySuffix", "Suffix")?,
-            match_any_tag: aws.read_list<S3Tag>(d, at, "MatchAnyTag", "Tag")?,
-            match_object_age: aws.read_opt<MatchObjectAge>(d, at, "MatchObjectAge")?,
-            match_object_size: aws.read_opt<MatchObjectSize>(d, at, "MatchObjectSize")?,
+            match_any_prefix: aws.read_list<str>(d, at, mut near, "MatchAnyPrefix", "Prefix")?,
+            match_any_suffix: aws.read_list<str>(d, at, mut near, "MatchAnySuffix", "Suffix")?,
+            match_any_tag: aws.read_list<S3Tag>(d, at, mut near, "MatchAnyTag", "Tag")?,
+            match_object_age: aws.read_opt<MatchObjectAge>(d, at, mut near, "MatchObjectAge")?,
+            match_object_size: aws.read_opt<MatchObjectSize>(d, at, mut near, "MatchObjectSize")?,
         }
     }
 }
@@ -7975,9 +8160,10 @@ impl aws.ToXml for StorageLensTableDestination {
 
 impl aws.FromXml for StorageLensTableDestination {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensTableDestination {
-            is_enabled: aws.read_need<bool>(d, at, "IsEnabled")?,
-            encryption: aws.read_opt<StorageLensDataExportEncryption>(d, at, "Encryption")?,
+            is_enabled: aws.read_need<bool>(d, at, mut near, "IsEnabled")?,
+            encryption: aws.read_opt<StorageLensDataExportEncryption>(d, at, mut near, "Encryption")?,
         }
     }
 }
@@ -7999,9 +8185,10 @@ impl aws.ToXml for StorageLensTag {
 
 impl aws.FromXml for StorageLensTag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StorageLensTag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -8048,9 +8235,10 @@ impl aws.ToXml for Tag {
 
 impl aws.FromXml for Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -8115,10 +8303,11 @@ impl aws.ToXml for Transition {
 
 impl aws.FromXml for Transition {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Transition {
-            date: aws.read_opt<str>(d, at, "Date")?,
-            days: aws.read_opt<i64>(d, at, "Days")?,
-            storage_class: aws.read_opt<TransitionStorageClass>(d, at, "StorageClass")?,
+            date: aws.read_opt<str>(d, at, mut near, "Date")?,
+            days: aws.read_opt<i64>(d, at, mut near, "Days")?,
+            storage_class: aws.read_opt<TransitionStorageClass>(d, at, mut near, "StorageClass")?,
         }
     }
 }
@@ -8202,12 +8391,13 @@ pub struct UpdateAccessGrantsLocationResult {
 
 impl aws.FromXml for UpdateAccessGrantsLocationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateAccessGrantsLocationResult {
-            created_at: aws.read_opt<str>(d, at, "CreatedAt")?,
-            access_grants_location_id: aws.read_opt<str>(d, at, "AccessGrantsLocationId")?,
-            access_grants_location_arn: aws.read_opt<str>(d, at, "AccessGrantsLocationArn")?,
-            location_scope: aws.read_opt<str>(d, at, "LocationScope")?,
-            iam_role_arn: aws.read_opt<str>(d, at, "IAMRoleArn")?,
+            created_at: aws.read_opt<str>(d, at, mut near, "CreatedAt")?,
+            access_grants_location_id: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationId")?,
+            access_grants_location_arn: aws.read_opt<str>(d, at, mut near, "AccessGrantsLocationArn")?,
+            location_scope: aws.read_opt<str>(d, at, mut near, "LocationScope")?,
+            iam_role_arn: aws.read_opt<str>(d, at, mut near, "IAMRoleArn")?,
         }
     }
 }
@@ -8230,9 +8420,10 @@ pub struct UpdateJobPriorityResult {
 
 impl aws.FromXml for UpdateJobPriorityResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateJobPriorityResult {
-            job_id: aws.read_need<str>(d, at, "JobId")?,
-            priority: aws.read_need<i64>(d, at, "Priority")?,
+            job_id: aws.read_need<str>(d, at, mut near, "JobId")?,
+            priority: aws.read_need<i64>(d, at, mut near, "Priority")?,
         }
     }
 }
@@ -8260,10 +8451,11 @@ pub struct UpdateJobStatusResult {
 
 impl aws.FromXml for UpdateJobStatusResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateJobStatusResult {
-            job_id: aws.read_opt<str>(d, at, "JobId")?,
-            status: aws.read_opt<JobStatus>(d, at, "Status")?,
-            status_update_reason: aws.read_opt<str>(d, at, "StatusUpdateReason")?,
+            job_id: aws.read_opt<str>(d, at, mut near, "JobId")?,
+            status: aws.read_opt<JobStatus>(d, at, mut near, "Status")?,
+            status_update_reason: aws.read_opt<str>(d, at, mut near, "StatusUpdateReason")?,
         }
     }
 }
@@ -8320,8 +8512,9 @@ impl aws.ToXml for VpcConfiguration {
 
 impl aws.FromXml for VpcConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VpcConfiguration {
-            vpc_id: aws.read_need<str>(d, at, "VpcId")?,
+            vpc_id: aws.read_need<str>(d, at, mut near, "VpcId")?,
         }
     }
 }

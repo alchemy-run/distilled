@@ -427,7 +427,7 @@ pub fn create_impersonation_role(req: CreateImpersonationRoleRequest) -> CreateI
     w.field_opt("Description", req.description)
     w.field("Rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_IMPERSONATION_ROLE, to, move call, move about)? {
@@ -483,7 +483,7 @@ pub fn create_mobile_device_access_rule(req: CreateMobileDeviceAccessRuleRequest
     w.field_opt("DeviceUserAgents", req.device_user_agents)
     w.field_opt("NotDeviceUserAgents", req.not_device_user_agents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MOBILE_DEVICE_ACCESS_RULE, to, move call, move about)? {
@@ -597,7 +597,7 @@ pub fn create_resource(req: CreateResourceRequest) -> CreateResourceResponse
     w.field_opt("Description", req.description)
     w.field_opt("HiddenFromGlobalAddressList", req.hidden_from_global_address_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE, to, move call, move about)? {
@@ -656,7 +656,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_opt("HiddenFromGlobalAddressList", req.hidden_from_global_address_list)
     w.field_opt("IdentityProviderUserId", req.identity_provider_user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -2590,7 +2590,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_GROUPS, to, move call, move about)? {
@@ -3243,7 +3243,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCES, to, move call, move about)? {
@@ -3337,7 +3337,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("Filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_USERS, to, move call, move about)? {
@@ -3409,7 +3409,7 @@ pub fn put_access_control_rule(req: PutAccessControlRuleRequest) -> ()
     w.field_opt("ImpersonationRoleIds", req.impersonation_role_ids)
     w.field_opt("NotImpersonationRoleIds", req.not_impersonation_role_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCESS_CONTROL_RULE, to, move call, move about)? {
@@ -3501,7 +3501,7 @@ pub fn put_identity_provider_configuration(req: PutIdentityProviderConfiguration
     w.field("IdentityCenterConfiguration", req.identity_center_configuration)
     w.field("PersonalAccessTokenConfiguration", req.personal_access_token_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_IDENTITY_PROVIDER_CONFIGURATION, to, move call, move about)? {
@@ -3585,7 +3585,7 @@ pub fn put_mailbox_permissions(req: PutMailboxPermissionsRequest) -> ()
     w.field_str("GranteeId", req.grantee_id)
     w.field("PermissionValues", req.permission_values)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_MAILBOX_PERMISSIONS, to, move call, move about)? {
@@ -3633,7 +3633,7 @@ pub fn put_mobile_device_access_override(req: PutMobileDeviceAccessOverrideReque
     w.field("Effect", req.effect)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_MOBILE_DEVICE_ACCESS_OVERRIDE, to, move call, move about)? {
@@ -3679,7 +3679,7 @@ pub fn put_retention_policy(req: PutRetentionPolicyRequest) -> ()
     w.field_opt("Description", req.description)
     w.field("FolderConfigurations", req.folder_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_RETENTION_POLICY, to, move call, move about)? {
@@ -4216,7 +4216,7 @@ pub fn update_impersonation_role(req: UpdateImpersonationRoleRequest) -> ()
     w.field_opt("Description", req.description)
     w.field("Rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IMPERSONATION_ROLE, to, move call, move about)? {
@@ -4317,7 +4317,7 @@ pub fn update_mobile_device_access_rule(req: UpdateMobileDeviceAccessRuleRequest
     w.field_opt("DeviceUserAgents", req.device_user_agents)
     w.field_opt("NotDeviceUserAgents", req.not_device_user_agents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MOBILE_DEVICE_ACCESS_RULE, to, move call, move about)? {
@@ -4433,7 +4433,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> ()
     w.field_opt("Type", req.r#type)
     w.field_opt("HiddenFromGlobalAddressList", req.hidden_from_global_address_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOURCE, to, move call, move about)? {
@@ -4505,7 +4505,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     w.field_opt("Office", req.office)
     w.field_opt("IdentityProviderUserId", req.identity_provider_user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

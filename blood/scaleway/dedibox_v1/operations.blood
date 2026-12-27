@@ -83,7 +83,7 @@ pub fn attach_failover_ip_to_mac_address(req: AttachFailoverIPToMacAddressReques
     w.field_opt("type", req.r#type)
     w.field_patch("mac", req.mac)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_FAILOVER_IP_TO_MAC_ADDRESS, to, move call, move about)? {
@@ -886,7 +886,7 @@ pub fn install_server(req: InstallServerRequest) -> ServerInstall
     w.field_patch("license_offer_id", req.license_offer_id)
     w.field_patch("ip_id", req.ip_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_SERVER, to, move call, move about)? {
@@ -1930,7 +1930,7 @@ pub fn update_raid(req: UpdateRaidRequest) -> ()
     w.begin_object()
     w.field("raid_arrays", req.raid_arrays)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RAID, to, move call, move about)? {

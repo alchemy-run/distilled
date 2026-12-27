@@ -94,7 +94,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     w.field_opt("hasNotStarted", req.has_not_started)
     w.field_opt("hasNotFinished", req.has_not_finished)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_JOBS, to, move call, move about)? {

@@ -76,13 +76,14 @@ pub struct AccessDetail {
 
 impl aws.FromXml for AccessDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessDetail {
-            service_name: aws.read_need<str>(d, at, "ServiceName")?,
-            service_namespace: aws.read_need<str>(d, at, "ServiceNamespace")?,
-            r#region: aws.read_opt<str>(d, at, "Region")?,
-            entity_path: aws.read_opt<str>(d, at, "EntityPath")?,
-            last_authenticated_time: aws.read_opt<str>(d, at, "LastAuthenticatedTime")?,
-            total_authenticated_entities: aws.read_opt<i64>(d, at, "TotalAuthenticatedEntities")?,
+            service_name: aws.read_need<str>(d, at, mut near, "ServiceName")?,
+            service_namespace: aws.read_need<str>(d, at, mut near, "ServiceNamespace")?,
+            r#region: aws.read_opt<str>(d, at, mut near, "Region")?,
+            entity_path: aws.read_opt<str>(d, at, mut near, "EntityPath")?,
+            last_authenticated_time: aws.read_opt<str>(d, at, mut near, "LastAuthenticatedTime")?,
+            total_authenticated_entities: aws.read_opt<i64>(d, at, mut near, "TotalAuthenticatedEntities")?,
         }
     }
 }
@@ -114,12 +115,13 @@ pub struct AccessKey {
 
 impl aws.FromXml for AccessKey {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessKey {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            access_key_id: aws.read_need<str>(d, at, "AccessKeyId")?,
-            status: aws.read_need<StatusType>(d, at, "Status")?,
-            secret_access_key: aws.read_need<distilled.Secret>(d, at, "SecretAccessKey")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            access_key_id: aws.read_need<str>(d, at, mut near, "AccessKeyId")?,
+            status: aws.read_need<StatusType>(d, at, mut near, "Status")?,
+            secret_access_key: aws.read_need<distilled.Secret>(d, at, mut near, "SecretAccessKey")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -154,10 +156,11 @@ pub struct AccessKeyLastUsed {
 
 impl aws.FromXml for AccessKeyLastUsed {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessKeyLastUsed {
-            last_used_date: aws.read_opt<str>(d, at, "LastUsedDate")?,
-            service_name: aws.read_need<str>(d, at, "ServiceName")?,
-            r#region: aws.read_need<str>(d, at, "Region")?,
+            last_used_date: aws.read_opt<str>(d, at, mut near, "LastUsedDate")?,
+            service_name: aws.read_need<str>(d, at, mut near, "ServiceName")?,
+            r#region: aws.read_need<str>(d, at, mut near, "Region")?,
         }
     }
 }
@@ -180,11 +183,12 @@ pub struct AccessKeyMetadata {
 
 impl aws.FromXml for AccessKeyMetadata {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AccessKeyMetadata {
-            user_name: aws.read_opt<str>(d, at, "UserName")?,
-            access_key_id: aws.read_opt<str>(d, at, "AccessKeyId")?,
-            status: aws.read_opt<StatusType>(d, at, "Status")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
+            user_name: aws.read_opt<str>(d, at, mut near, "UserName")?,
+            access_key_id: aws.read_opt<str>(d, at, mut near, "AccessKeyId")?,
+            status: aws.read_opt<StatusType>(d, at, mut near, "Status")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -212,8 +216,9 @@ pub struct AcquireRoleResponse {
 
 impl aws.FromXml for AcquireRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AcquireRoleResponse {
-            role: aws.read_need<Role>(d, at, "Role")?,
+            role: aws.read_need<Role>(d, at, mut near, "Role")?,
         }
     }
 }
@@ -339,9 +344,10 @@ pub struct AttachedPermissionsBoundary {
 
 impl aws.FromXml for AttachedPermissionsBoundary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AttachedPermissionsBoundary {
-            permissions_boundary_type: aws.read_opt<PermissionsBoundaryAttachmentType>(d, at, "PermissionsBoundaryType")?,
-            permissions_boundary_arn: aws.read_opt<str>(d, at, "PermissionsBoundaryArn")?,
+            permissions_boundary_type: aws.read_opt<PermissionsBoundaryAttachmentType>(d, at, mut near, "PermissionsBoundaryType")?,
+            permissions_boundary_arn: aws.read_opt<str>(d, at, mut near, "PermissionsBoundaryArn")?,
         }
     }
 }
@@ -367,9 +373,10 @@ pub struct AttachedPolicy {
 
 impl aws.FromXml for AttachedPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AttachedPolicy {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            policy_arn: aws.read_opt<str>(d, at, "PolicyArn")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            policy_arn: aws.read_opt<str>(d, at, mut near, "PolicyArn")?,
         }
     }
 }
@@ -579,11 +586,12 @@ impl aws.Query for ContextProvider {
 
 impl aws.FromXml for ContextProvider {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContextProvider {
-            key_definition_list: aws.read_list<ContextProviderKeyDefinition>(d, at, "KeyDefinitionList", "member")?,
-            subject_source_key: aws.read_need<str>(d, at, "SubjectSourceKey")?,
-            subject_type_value: aws.read_opt<str>(d, at, "SubjectTypeValue")?,
-            subject_type_source_key: aws.read_opt<str>(d, at, "SubjectTypeSourceKey")?,
+            key_definition_list: aws.read_list<ContextProviderKeyDefinition>(d, at, mut near, "KeyDefinitionList", "member")?,
+            subject_source_key: aws.read_need<str>(d, at, mut near, "SubjectSourceKey")?,
+            subject_type_value: aws.read_opt<str>(d, at, mut near, "SubjectTypeValue")?,
+            subject_type_source_key: aws.read_opt<str>(d, at, mut near, "SubjectTypeSourceKey")?,
         }
     }
 }
@@ -614,9 +622,10 @@ impl aws.Query for ContextProviderKeyDefinition {
 
 impl aws.FromXml for ContextProviderKeyDefinition {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContextProviderKeyDefinition {
-            source_key: aws.read_need<str>(d, at, "SourceKey")?,
-            target_key: aws.read_opt<str>(d, at, "TargetKey")?,
+            source_key: aws.read_need<str>(d, at, mut near, "SourceKey")?,
+            target_key: aws.read_opt<str>(d, at, mut near, "TargetKey")?,
         }
     }
 }
@@ -639,8 +648,9 @@ pub struct CreateAccessKeyResponse {
 
 impl aws.FromXml for CreateAccessKeyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateAccessKeyResponse {
-            access_key: aws.read_need<AccessKey>(d, at, "AccessKey")?,
+            access_key: aws.read_need<AccessKey>(d, at, mut near, "AccessKey")?,
         }
     }
 }
@@ -721,9 +731,10 @@ pub struct CreateDelegationRequestResponse {
 
 impl aws.FromXml for CreateDelegationRequestResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateDelegationRequestResponse {
-            console_deep_link: aws.read_opt<str>(d, at, "ConsoleDeepLink")?,
-            delegation_request_id: aws.read_opt<str>(d, at, "DelegationRequestId")?,
+            console_deep_link: aws.read_opt<str>(d, at, mut near, "ConsoleDeepLink")?,
+            delegation_request_id: aws.read_opt<str>(d, at, mut near, "DelegationRequestId")?,
         }
     }
 }
@@ -756,8 +767,9 @@ pub struct CreateGroupResponse {
 
 impl aws.FromXml for CreateGroupResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateGroupResponse {
-            group: aws.read_need<Group>(d, at, "Group")?,
+            group: aws.read_need<Group>(d, at, mut near, "Group")?,
         }
     }
 }
@@ -797,8 +809,9 @@ pub struct CreateInstanceProfileResponse {
 
 impl aws.FromXml for CreateInstanceProfileResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateInstanceProfileResponse {
-            instance_profile: aws.read_need<InstanceProfile>(d, at, "InstanceProfile")?,
+            instance_profile: aws.read_need<InstanceProfile>(d, at, mut near, "InstanceProfile")?,
         }
     }
 }
@@ -850,8 +863,9 @@ pub struct CreateLoginProfileResponse {
 
 impl aws.FromXml for CreateLoginProfileResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateLoginProfileResponse {
-            login_profile: aws.read_need<LoginProfile>(d, at, "LoginProfile")?,
+            login_profile: aws.read_need<LoginProfile>(d, at, mut near, "LoginProfile")?,
         }
     }
 }
@@ -935,9 +949,10 @@ pub struct CreateOpenIDConnectProviderResponse {
 
 impl aws.FromXml for CreateOpenIDConnectProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateOpenIDConnectProviderResponse {
-            open_id_connect_provider_arn: aws.read_opt<str>(d, at, "OpenIDConnectProviderArn")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            open_id_connect_provider_arn: aws.read_opt<str>(d, at, mut near, "OpenIDConnectProviderArn")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -1000,8 +1015,9 @@ pub struct CreatePolicyResponse {
 
 impl aws.FromXml for CreatePolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreatePolicyResponse {
-            policy: aws.read_opt<Policy>(d, at, "Policy")?,
+            policy: aws.read_opt<Policy>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -1047,8 +1063,9 @@ pub struct CreatePolicyVersionResponse {
 
 impl aws.FromXml for CreatePolicyVersionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreatePolicyVersionResponse {
-            policy_version: aws.read_opt<PolicyVersion>(d, at, "PolicyVersion")?,
+            policy_version: aws.read_opt<PolicyVersion>(d, at, mut near, "PolicyVersion")?,
         }
     }
 }
@@ -1139,8 +1156,9 @@ pub struct CreateRoleResponse {
 
 impl aws.FromXml for CreateRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateRoleResponse {
-            role: aws.read_need<Role>(d, at, "Role")?,
+            role: aws.read_need<Role>(d, at, mut near, "Role")?,
         }
     }
 }
@@ -1200,9 +1218,10 @@ pub struct CreateSAMLProviderResponse {
 
 impl aws.FromXml for CreateSAMLProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateSAMLProviderResponse {
-            saml_provider_arn: aws.read_opt<str>(d, at, "SAMLProviderArn")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            saml_provider_arn: aws.read_opt<str>(d, at, mut near, "SAMLProviderArn")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -1237,8 +1256,9 @@ pub struct CreateServiceLinkedRoleResponse {
 
 impl aws.FromXml for CreateServiceLinkedRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateServiceLinkedRoleResponse {
-            role: aws.read_opt<Role>(d, at, "Role")?,
+            role: aws.read_opt<Role>(d, at, mut near, "Role")?,
         }
     }
 }
@@ -1275,8 +1295,9 @@ pub struct CreateServiceSpecificCredentialResponse {
 
 impl aws.FromXml for CreateServiceSpecificCredentialResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateServiceSpecificCredentialResponse {
-            service_specific_credential: aws.read_opt<ServiceSpecificCredential>(d, at, "ServiceSpecificCredential")?,
+            service_specific_credential: aws.read_opt<ServiceSpecificCredential>(d, at, mut near, "ServiceSpecificCredential")?,
         }
     }
 }
@@ -1326,8 +1347,9 @@ pub struct CreateUserResponse {
 
 impl aws.FromXml for CreateUserResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateUserResponse {
-            user: aws.read_opt<User>(d, at, "User")?,
+            user: aws.read_opt<User>(d, at, mut near, "User")?,
         }
     }
 }
@@ -1368,8 +1390,9 @@ pub struct CreateVirtualMFADeviceResponse {
 
 impl aws.FromXml for CreateVirtualMFADeviceResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateVirtualMFADeviceResponse {
-            virtual_mfa_device: aws.read_need<VirtualMFADevice>(d, at, "VirtualMFADevice")?,
+            virtual_mfa_device: aws.read_need<VirtualMFADevice>(d, at, mut near, "VirtualMFADevice")?,
         }
     }
 }
@@ -1473,17 +1496,18 @@ pub struct CreateWorkloadIdentityProviderResponse {
 
 impl aws.FromXml for CreateWorkloadIdentityProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateWorkloadIdentityProviderResponse {
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            resource_scope: aws.read_need<WorkloadIdentityProviderScopeType>(d, at, "ResourceScope")?,
-            provider_name: aws.read_need<str>(d, at, "ProviderName")?,
-            provider_id: aws.read_need<str>(d, at, "ProviderId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            scheme: aws.read_need<WorkloadIdentityProviderSchemeType>(d, at, "Scheme")?,
-            workload_identity_domain: aws.read_opt<str>(d, at, "WorkloadIdentityDomain")?,
-            outbound_signers: aws.read_opt<WorkloadIdentityOutboundSigners>(d, at, "OutboundSigners")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            resource_scope: aws.read_need<WorkloadIdentityProviderScopeType>(d, at, mut near, "ResourceScope")?,
+            provider_name: aws.read_need<str>(d, at, mut near, "ProviderName")?,
+            provider_id: aws.read_need<str>(d, at, mut near, "ProviderId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            scheme: aws.read_need<WorkloadIdentityProviderSchemeType>(d, at, mut near, "Scheme")?,
+            workload_identity_domain: aws.read_opt<str>(d, at, mut near, "WorkloadIdentityDomain")?,
+            outbound_signers: aws.read_opt<WorkloadIdentityOutboundSigners>(d, at, mut near, "OutboundSigners")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -1587,18 +1611,19 @@ pub struct CreateWorkloadIdentityTemplateResponse {
 
 impl aws.FromXml for CreateWorkloadIdentityTemplateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateWorkloadIdentityTemplateResponse {
-            name: aws.read_need<str>(d, at, "Name")?,
-            template_id: aws.read_need<str>(d, at, "TemplateId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            resource_scope: aws.read_need<WorkloadIdentityResourceScopeType>(d, at, "ResourceScope")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            workload_identity_provider_arn: aws.read_need<str>(d, at, "WorkloadIdentityProviderArn")?,
-            path_prefix: aws.read_opt<str>(d, at, "PathPrefix")?,
-            path_pattern: aws.read_need<str>(d, at, "PathPattern")?,
-            attestation_policy: aws.read_opt<str>(d, at, "AttestationPolicy")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            template_id: aws.read_need<str>(d, at, mut near, "TemplateId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            resource_scope: aws.read_need<WorkloadIdentityResourceScopeType>(d, at, mut near, "ResourceScope")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            workload_identity_provider_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityProviderArn")?,
+            path_prefix: aws.read_opt<str>(d, at, mut near, "PathPrefix")?,
+            path_pattern: aws.read_need<str>(d, at, mut near, "PathPattern")?,
+            attestation_policy: aws.read_opt<str>(d, at, mut near, "AttestationPolicy")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -1651,9 +1676,10 @@ impl aws.Query for DelegationPermission {
 
 impl aws.FromXml for DelegationPermission {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DelegationPermission {
-            policy_template_arn: aws.read_opt<str>(d, at, "PolicyTemplateArn")?,
-            parameters: aws.read_list<PolicyParameter>(d, at, "Parameters", "member")?,
+            policy_template_arn: aws.read_opt<str>(d, at, mut near, "PolicyTemplateArn")?,
+            parameters: aws.read_list<PolicyParameter>(d, at, mut near, "Parameters", "member")?,
         }
     }
 }
@@ -1725,27 +1751,28 @@ pub struct DelegationRequest {
 
 impl aws.FromXml for DelegationRequest {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DelegationRequest {
-            delegation_request_id: aws.read_opt<str>(d, at, "DelegationRequestId")?,
-            owner_account_id: aws.read_opt<str>(d, at, "OwnerAccountId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            request_message: aws.read_opt<str>(d, at, "RequestMessage")?,
-            permissions: aws.read_opt<DelegationPermission>(d, at, "Permissions")?,
-            permission_policy: aws.read_opt<str>(d, at, "PermissionPolicy")?,
-            role_permission_restriction_arns: aws.read_list<str>(d, at, "RolePermissionRestrictionArns", "member")?,
-            owner_id: aws.read_opt<str>(d, at, "OwnerId")?,
-            approver_id: aws.read_opt<str>(d, at, "ApproverId")?,
-            state: aws.read_opt<StateType>(d, at, "State")?,
-            expiration_time: aws.read_opt<str>(d, at, "ExpirationTime")?,
-            requestor_id: aws.read_opt<str>(d, at, "RequestorId")?,
-            requestor_name: aws.read_opt<str>(d, at, "RequestorName")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            session_duration: aws.read_opt<i64>(d, at, "SessionDuration")?,
-            redirect_url: aws.read_opt<str>(d, at, "RedirectUrl")?,
-            notes: aws.read_opt<str>(d, at, "Notes")?,
-            rejection_reason: aws.read_opt<str>(d, at, "RejectionReason")?,
-            only_send_by_owner: aws.read_opt<bool>(d, at, "OnlySendByOwner")?,
-            updated_time: aws.read_opt<str>(d, at, "UpdatedTime")?,
+            delegation_request_id: aws.read_opt<str>(d, at, mut near, "DelegationRequestId")?,
+            owner_account_id: aws.read_opt<str>(d, at, mut near, "OwnerAccountId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            request_message: aws.read_opt<str>(d, at, mut near, "RequestMessage")?,
+            permissions: aws.read_opt<DelegationPermission>(d, at, mut near, "Permissions")?,
+            permission_policy: aws.read_opt<str>(d, at, mut near, "PermissionPolicy")?,
+            role_permission_restriction_arns: aws.read_list<str>(d, at, mut near, "RolePermissionRestrictionArns", "member")?,
+            owner_id: aws.read_opt<str>(d, at, mut near, "OwnerId")?,
+            approver_id: aws.read_opt<str>(d, at, mut near, "ApproverId")?,
+            state: aws.read_opt<StateType>(d, at, mut near, "State")?,
+            expiration_time: aws.read_opt<str>(d, at, mut near, "ExpirationTime")?,
+            requestor_id: aws.read_opt<str>(d, at, mut near, "RequestorId")?,
+            requestor_name: aws.read_opt<str>(d, at, mut near, "RequestorName")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            session_duration: aws.read_opt<i64>(d, at, mut near, "SessionDuration")?,
+            redirect_url: aws.read_opt<str>(d, at, mut near, "RedirectUrl")?,
+            notes: aws.read_opt<str>(d, at, mut near, "Notes")?,
+            rejection_reason: aws.read_opt<str>(d, at, mut near, "RejectionReason")?,
+            only_send_by_owner: aws.read_opt<bool>(d, at, mut near, "OnlySendByOwner")?,
+            updated_time: aws.read_opt<str>(d, at, mut near, "UpdatedTime")?,
         }
     }
 }
@@ -2053,8 +2080,9 @@ pub struct DeleteServiceLinkedRoleResponse {
 
 impl aws.FromXml for DeleteServiceLinkedRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteServiceLinkedRoleResponse {
-            deletion_task_id: aws.read_need<str>(d, at, "DeletionTaskId")?,
+            deletion_task_id: aws.read_need<str>(d, at, mut near, "DeletionTaskId")?,
         }
     }
 }
@@ -2230,10 +2258,11 @@ pub struct DeleteWorkloadIdentityProviderOutboundSignerResponse {
 
 impl aws.FromXml for DeleteWorkloadIdentityProviderOutboundSignerResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteWorkloadIdentityProviderOutboundSignerResponse {
-            workload_identity_provider_arn: aws.read_need<str>(d, at, "WorkloadIdentityProviderArn")?,
-            outbound_signer: aws.read_need<WorkloadIdentityOutboundSignerConfiguration>(d, at, "OutboundSigner")?,
-            status: aws.read_need<WorkloadIdentityOutboundSignerDeletionStatusType>(d, at, "Status")?,
+            workload_identity_provider_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityProviderArn")?,
+            outbound_signer: aws.read_need<WorkloadIdentityOutboundSignerConfiguration>(d, at, mut near, "OutboundSigner")?,
+            status: aws.read_need<WorkloadIdentityOutboundSignerDeletionStatusType>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -2271,8 +2300,9 @@ pub struct DeleteWorkloadIdentityProviderResponse {
 
 impl aws.FromXml for DeleteWorkloadIdentityProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteWorkloadIdentityProviderResponse {
-            deletion_task_id: aws.read_opt<str>(d, at, "DeletionTaskId")?,
+            deletion_task_id: aws.read_opt<str>(d, at, mut near, "DeletionTaskId")?,
         }
     }
 }
@@ -2309,9 +2339,10 @@ pub struct DeleteWorkloadIdentityTemplateResponse {
 
 impl aws.FromXml for DeleteWorkloadIdentityTemplateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeleteWorkloadIdentityTemplateResponse {
-            workload_identity_template_arn: aws.read_need<str>(d, at, "WorkloadIdentityTemplateArn")?,
-            status: aws.read_need<WorkloadIdentityTemplateDeletionStatusType>(d, at, "Status")?,
+            workload_identity_template_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityTemplateArn")?,
+            status: aws.read_need<WorkloadIdentityTemplateDeletionStatusType>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -2333,9 +2364,10 @@ pub struct DeletionTaskFailureReasonType {
 
 impl aws.FromXml for DeletionTaskFailureReasonType {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DeletionTaskFailureReasonType {
-            reason: aws.read_opt<str>(d, at, "Reason")?,
-            role_usage_list: aws.read_list<RoleUsageType>(d, at, "RoleUsageList", "member")?,
+            reason: aws.read_opt<str>(d, at, mut near, "Reason")?,
+            role_usage_list: aws.read_list<RoleUsageType>(d, at, mut near, "RoleUsageList", "member")?,
         }
     }
 }
@@ -2435,9 +2467,10 @@ pub struct DisableOrganizationLevelResourcesResponse {
 
 impl aws.FromXml for DisableOrganizationLevelResourcesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DisableOrganizationLevelResourcesResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -2455,9 +2488,10 @@ pub struct DisableOrganizationsRootCredentialsManagementResponse {
 
 impl aws.FromXml for DisableOrganizationsRootCredentialsManagementResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DisableOrganizationsRootCredentialsManagementResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -2475,9 +2509,10 @@ pub struct DisableOrganizationsRootSessionsResponse {
 
 impl aws.FromXml for DisableOrganizationsRootSessionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DisableOrganizationsRootSessionsResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -2569,9 +2604,10 @@ pub struct EnableOrganizationLevelResourcesResponse {
 
 impl aws.FromXml for EnableOrganizationLevelResourcesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EnableOrganizationLevelResourcesResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -2588,9 +2624,10 @@ pub struct EnableOrganizationsRootCredentialsManagementResponse {
 
 impl aws.FromXml for EnableOrganizationsRootCredentialsManagementResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EnableOrganizationsRootCredentialsManagementResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -2607,9 +2644,10 @@ pub struct EnableOrganizationsRootSessionsResponse {
 
 impl aws.FromXml for EnableOrganizationsRootSessionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EnableOrganizationsRootSessionsResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -2627,8 +2665,9 @@ pub struct EnableOutboundWebIdentityFederationResponse {
 
 impl aws.FromXml for EnableOutboundWebIdentityFederationResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EnableOutboundWebIdentityFederationResponse {
-            issuer_identifier: aws.read_opt<str>(d, at, "IssuerIdentifier")?,
+            issuer_identifier: aws.read_opt<str>(d, at, mut near, "IssuerIdentifier")?,
         }
     }
 }
@@ -2684,9 +2723,10 @@ pub struct EntityDetails {
 
 impl aws.FromXml for EntityDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EntityDetails {
-            entity_info: aws.read_need<EntityInfo>(d, at, "EntityInfo")?,
-            last_authenticated: aws.read_opt<str>(d, at, "LastAuthenticated")?,
+            entity_info: aws.read_need<EntityInfo>(d, at, mut near, "EntityInfo")?,
+            last_authenticated: aws.read_opt<str>(d, at, mut near, "LastAuthenticated")?,
         }
     }
 }
@@ -2711,12 +2751,13 @@ pub struct EntityInfo {
 
 impl aws.FromXml for EntityInfo {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EntityInfo {
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            r#type: aws.read_need<PolicyOwnerEntityType>(d, at, "Type")?,
-            id: aws.read_need<str>(d, at, "Id")?,
-            path: aws.read_opt<str>(d, at, "Path")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            r#type: aws.read_need<PolicyOwnerEntityType>(d, at, mut near, "Type")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            path: aws.read_opt<str>(d, at, mut near, "Path")?,
         }
     }
 }
@@ -2751,9 +2792,10 @@ pub struct ErrorDetails {
 
 impl aws.FromXml for ErrorDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ErrorDetails {
-            message: aws.read_need<str>(d, at, "Message")?,
-            code: aws.read_need<str>(d, at, "Code")?,
+            message: aws.read_need<str>(d, at, mut near, "Message")?,
+            code: aws.read_need<str>(d, at, mut near, "Code")?,
         }
     }
 }
@@ -2844,16 +2886,17 @@ pub struct EvaluationResult {
 
 impl aws.FromXml for EvaluationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EvaluationResult {
-            eval_action_name: aws.read_need<str>(d, at, "EvalActionName")?,
-            eval_resource_name: aws.read_opt<str>(d, at, "EvalResourceName")?,
-            eval_decision: aws.read_need<PolicyEvaluationDecisionType>(d, at, "EvalDecision")?,
-            matched_statements: aws.read_list<Statement>(d, at, "MatchedStatements", "member")?,
-            missing_context_values: aws.read_list<str>(d, at, "MissingContextValues", "member")?,
-            organizations_decision_detail: aws.read_opt<OrganizationsDecisionDetail>(d, at, "OrganizationsDecisionDetail")?,
-            permissions_boundary_decision_detail: aws.read_opt<PermissionsBoundaryDecisionDetail>(d, at, "PermissionsBoundaryDecisionDetail")?,
-            eval_decision_details: aws.read_map<PolicyEvaluationDecisionType>(d, at, "EvalDecisionDetails", "entry", "key", "value")?,
-            resource_specific_results: aws.read_list<ResourceSpecificResult>(d, at, "ResourceSpecificResults", "member")?,
+            eval_action_name: aws.read_need<str>(d, at, mut near, "EvalActionName")?,
+            eval_resource_name: aws.read_opt<str>(d, at, mut near, "EvalResourceName")?,
+            eval_decision: aws.read_need<PolicyEvaluationDecisionType>(d, at, mut near, "EvalDecision")?,
+            matched_statements: aws.read_list<Statement>(d, at, mut near, "MatchedStatements", "member")?,
+            missing_context_values: aws.read_list<str>(d, at, mut near, "MissingContextValues", "member")?,
+            organizations_decision_detail: aws.read_opt<OrganizationsDecisionDetail>(d, at, mut near, "OrganizationsDecisionDetail")?,
+            permissions_boundary_decision_detail: aws.read_opt<PermissionsBoundaryDecisionDetail>(d, at, mut near, "PermissionsBoundaryDecisionDetail")?,
+            eval_decision_details: aws.read_map<PolicyEvaluationDecisionType>(d, at, mut near, "EvalDecisionDetails", "entry", "key", "value")?,
+            resource_specific_results: aws.read_list<ResourceSpecificResult>(d, at, mut near, "ResourceSpecificResults", "member")?,
         }
     }
 }
@@ -2884,9 +2927,10 @@ pub struct GenerateCredentialReportResponse {
 
 impl aws.FromXml for GenerateCredentialReportResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GenerateCredentialReportResponse {
-            state: aws.read_opt<ReportStateType>(d, at, "State")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
+            state: aws.read_opt<ReportStateType>(d, at, mut near, "State")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
         }
     }
 }
@@ -2914,8 +2958,9 @@ pub struct GenerateOrganizationsAccessReportResponse {
 
 impl aws.FromXml for GenerateOrganizationsAccessReportResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GenerateOrganizationsAccessReportResponse {
-            job_id: aws.read_opt<str>(d, at, "JobId")?,
+            job_id: aws.read_opt<str>(d, at, mut near, "JobId")?,
         }
     }
 }
@@ -2947,8 +2992,9 @@ pub struct GenerateServiceLastAccessedDetailsResponse {
 
 impl aws.FromXml for GenerateServiceLastAccessedDetailsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GenerateServiceLastAccessedDetailsResponse {
-            job_id: aws.read_opt<str>(d, at, "JobId")?,
+            job_id: aws.read_opt<str>(d, at, mut near, "JobId")?,
         }
     }
 }
@@ -2976,9 +3022,10 @@ pub struct GetAccessKeyLastUsedResponse {
 
 impl aws.FromXml for GetAccessKeyLastUsedResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccessKeyLastUsedResponse {
-            user_name: aws.read_opt<str>(d, at, "UserName")?,
-            access_key_last_used: aws.read_opt<AccessKeyLastUsed>(d, at, "AccessKeyLastUsed")?,
+            user_name: aws.read_opt<str>(d, at, mut near, "UserName")?,
+            access_key_last_used: aws.read_opt<AccessKeyLastUsed>(d, at, mut near, "AccessKeyLastUsed")?,
         }
     }
 }
@@ -3032,13 +3079,14 @@ pub struct GetAccountAuthorizationDetailsResponse {
 
 impl aws.FromXml for GetAccountAuthorizationDetailsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccountAuthorizationDetailsResponse {
-            user_detail_list: aws.read_list<UserDetail>(d, at, "UserDetailList", "member")?,
-            group_detail_list: aws.read_list<GroupDetail>(d, at, "GroupDetailList", "member")?,
-            role_detail_list: aws.read_list<RoleDetail>(d, at, "RoleDetailList", "member")?,
-            policies: aws.read_list<ManagedPolicyDetail>(d, at, "Policies", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            user_detail_list: aws.read_list<UserDetail>(d, at, mut near, "UserDetailList", "member")?,
+            group_detail_list: aws.read_list<GroupDetail>(d, at, mut near, "GroupDetailList", "member")?,
+            role_detail_list: aws.read_list<RoleDetail>(d, at, mut near, "RoleDetailList", "member")?,
+            policies: aws.read_list<ManagedPolicyDetail>(d, at, mut near, "Policies", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -3056,8 +3104,9 @@ pub struct GetAccountPasswordPolicyResponse {
 
 impl aws.FromXml for GetAccountPasswordPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccountPasswordPolicyResponse {
-            password_policy: aws.read_need<PasswordPolicy>(d, at, "PasswordPolicy")?,
+            password_policy: aws.read_need<PasswordPolicy>(d, at, mut near, "PasswordPolicy")?,
         }
     }
 }
@@ -3073,8 +3122,9 @@ pub struct GetAccountPropertiesResponse {
 
 impl aws.FromXml for GetAccountPropertiesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccountPropertiesResponse {
-            properties: aws.read_map<str>(d, at, "Properties", "entry", "key", "value")?,
+            properties: aws.read_map<str>(d, at, mut near, "Properties", "entry", "key", "value")?,
         }
     }
 }
@@ -3093,8 +3143,9 @@ pub struct GetAccountSummaryResponse {
 
 impl aws.FromXml for GetAccountSummaryResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAccountSummaryResponse {
-            summary_map: aws.read_map<i64>(d, at, "SummaryMap", "entry", "key", "value")?,
+            summary_map: aws.read_map<i64>(d, at, mut near, "SummaryMap", "entry", "key", "value")?,
         }
     }
 }
@@ -3124,8 +3175,9 @@ pub struct GetContextKeysForPolicyResponse {
 
 impl aws.FromXml for GetContextKeysForPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetContextKeysForPolicyResponse {
-            context_key_names: aws.read_list<str>(d, at, "ContextKeyNames", "member")?,
+            context_key_names: aws.read_list<str>(d, at, mut near, "ContextKeyNames", "member")?,
         }
     }
 }
@@ -3170,10 +3222,11 @@ pub struct GetCredentialReportResponse {
 
 impl aws.FromXml for GetCredentialReportResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetCredentialReportResponse {
-            content: aws.read_opt<distilled.Blob>(d, at, "Content")?,
-            report_format: aws.read_opt<ReportFormatType>(d, at, "ReportFormat")?,
-            generated_time: aws.read_opt<str>(d, at, "GeneratedTime")?,
+            content: aws.read_opt<distilled.Blob>(d, at, mut near, "Content")?,
+            report_format: aws.read_opt<ReportFormatType>(d, at, mut near, "ReportFormat")?,
+            generated_time: aws.read_opt<str>(d, at, mut near, "GeneratedTime")?,
         }
     }
 }
@@ -3215,10 +3268,11 @@ pub struct GetDelegationRequestResponse {
 
 impl aws.FromXml for GetDelegationRequestResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetDelegationRequestResponse {
-            delegation_request: aws.read_opt<DelegationRequest>(d, at, "DelegationRequest")?,
-            permission_check_status: aws.read_opt<PermissionCheckStatusType>(d, at, "PermissionCheckStatus")?,
-            permission_check_result: aws.read_opt<PermissionCheckResultType>(d, at, "PermissionCheckResult")?,
+            delegation_request: aws.read_opt<DelegationRequest>(d, at, mut near, "DelegationRequest")?,
+            permission_check_status: aws.read_opt<PermissionCheckStatusType>(d, at, mut near, "PermissionCheckStatus")?,
+            permission_check_result: aws.read_opt<PermissionCheckResultType>(d, at, mut near, "PermissionCheckResult")?,
         }
     }
 }
@@ -3252,10 +3306,11 @@ pub struct GetGroupPolicyResponse {
 
 impl aws.FromXml for GetGroupPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetGroupPolicyResponse {
-            group_name: aws.read_need<str>(d, at, "GroupName")?,
-            policy_name: aws.read_need<str>(d, at, "PolicyName")?,
-            policy_document: aws.read_need<str>(d, at, "PolicyDocument")?,
+            group_name: aws.read_need<str>(d, at, mut near, "GroupName")?,
+            policy_name: aws.read_need<str>(d, at, mut near, "PolicyName")?,
+            policy_document: aws.read_need<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -3304,11 +3359,12 @@ pub struct GetGroupResponse {
 
 impl aws.FromXml for GetGroupResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetGroupResponse {
-            group: aws.read_need<Group>(d, at, "Group")?,
-            users: aws.read_list<User>(d, at, "Users", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            group: aws.read_need<Group>(d, at, mut near, "Group")?,
+            users: aws.read_list<User>(d, at, mut near, "Users", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -3337,10 +3393,11 @@ pub struct GetHumanReadableSummaryResponse {
 
 impl aws.FromXml for GetHumanReadableSummaryResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetHumanReadableSummaryResponse {
-            summary_content: aws.read_opt<str>(d, at, "SummaryContent")?,
-            locale: aws.read_opt<str>(d, at, "Locale")?,
-            summary_state: aws.read_opt<SummaryStateType>(d, at, "SummaryState")?,
+            summary_content: aws.read_opt<str>(d, at, mut near, "SummaryContent")?,
+            locale: aws.read_opt<str>(d, at, mut near, "Locale")?,
+            summary_state: aws.read_opt<SummaryStateType>(d, at, mut near, "SummaryState")?,
         }
     }
 }
@@ -3363,8 +3420,9 @@ pub struct GetInstanceProfileResponse {
 
 impl aws.FromXml for GetInstanceProfileResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetInstanceProfileResponse {
-            instance_profile: aws.read_need<InstanceProfile>(d, at, "InstanceProfile")?,
+            instance_profile: aws.read_need<InstanceProfile>(d, at, mut near, "InstanceProfile")?,
         }
     }
 }
@@ -3391,8 +3449,9 @@ pub struct GetLoginProfileResponse {
 
 impl aws.FromXml for GetLoginProfileResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetLoginProfileResponse {
-            login_profile: aws.read_need<LoginProfile>(d, at, "LoginProfile")?,
+            login_profile: aws.read_need<LoginProfile>(d, at, mut near, "LoginProfile")?,
         }
     }
 }
@@ -3423,11 +3482,12 @@ pub struct GetMFADeviceResponse {
 
 impl aws.FromXml for GetMFADeviceResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetMFADeviceResponse {
-            user_name: aws.read_opt<str>(d, at, "UserName")?,
-            serial_number: aws.read_need<str>(d, at, "SerialNumber")?,
-            enable_date: aws.read_opt<str>(d, at, "EnableDate")?,
-            certifications: aws.read_map<str>(d, at, "Certifications", "entry", "key", "value")?,
+            user_name: aws.read_opt<str>(d, at, mut near, "UserName")?,
+            serial_number: aws.read_need<str>(d, at, mut near, "SerialNumber")?,
+            enable_date: aws.read_opt<str>(d, at, mut near, "EnableDate")?,
+            certifications: aws.read_map<str>(d, at, mut near, "Certifications", "entry", "key", "value")?,
         }
     }
 }
@@ -3489,15 +3549,16 @@ pub struct GetOpenIDConnectProviderResponse {
 
 impl aws.FromXml for GetOpenIDConnectProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetOpenIDConnectProviderResponse {
-            url: aws.read_opt<str>(d, at, "Url")?,
-            client_id_list: aws.read_list<str>(d, at, "ClientIDList", "member")?,
-            thumbprint_list: aws.read_list<str>(d, at, "ThumbprintList", "member")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            context_provider: aws.read_opt<ContextProvider>(d, at, "ContextProvider")?,
-            identity_center_instance_arn: aws.read_opt<str>(d, at, "IdentityCenterInstanceArn")?,
-            identity_store_arn: aws.read_opt<str>(d, at, "IdentityStoreArn")?,
+            url: aws.read_opt<str>(d, at, mut near, "Url")?,
+            client_id_list: aws.read_list<str>(d, at, mut near, "ClientIDList", "member")?,
+            thumbprint_list: aws.read_list<str>(d, at, mut near, "ThumbprintList", "member")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            context_provider: aws.read_opt<ContextProvider>(d, at, mut near, "ContextProvider")?,
+            identity_center_instance_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterInstanceArn")?,
+            identity_store_arn: aws.read_opt<str>(d, at, mut near, "IdentityStoreArn")?,
         }
     }
 }
@@ -3560,16 +3621,17 @@ pub struct GetOrganizationsAccessReportResponse {
 
 impl aws.FromXml for GetOrganizationsAccessReportResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetOrganizationsAccessReportResponse {
-            job_status: aws.read_need<JobStatusType>(d, at, "JobStatus")?,
-            job_creation_date: aws.read_need<str>(d, at, "JobCreationDate")?,
-            job_completion_date: aws.read_opt<str>(d, at, "JobCompletionDate")?,
-            number_of_services_accessible: aws.read_opt<i64>(d, at, "NumberOfServicesAccessible")?,
-            number_of_services_not_accessed: aws.read_opt<i64>(d, at, "NumberOfServicesNotAccessed")?,
-            access_details: aws.read_list<AccessDetail>(d, at, "AccessDetails", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            error_details: aws.read_opt<ErrorDetails>(d, at, "ErrorDetails")?,
+            job_status: aws.read_need<JobStatusType>(d, at, mut near, "JobStatus")?,
+            job_creation_date: aws.read_need<str>(d, at, mut near, "JobCreationDate")?,
+            job_completion_date: aws.read_opt<str>(d, at, mut near, "JobCompletionDate")?,
+            number_of_services_accessible: aws.read_opt<i64>(d, at, mut near, "NumberOfServicesAccessible")?,
+            number_of_services_not_accessed: aws.read_opt<i64>(d, at, mut near, "NumberOfServicesNotAccessed")?,
+            access_details: aws.read_list<AccessDetail>(d, at, mut near, "AccessDetails", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            error_details: aws.read_opt<ErrorDetails>(d, at, mut near, "ErrorDetails")?,
         }
     }
 }
@@ -3592,9 +3654,10 @@ pub struct GetOutboundWebIdentityFederationInfoResponse {
 
 impl aws.FromXml for GetOutboundWebIdentityFederationInfoResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetOutboundWebIdentityFederationInfoResponse {
-            issuer_identifier: aws.read_opt<str>(d, at, "IssuerIdentifier")?,
-            jwt_vending_enabled: aws.read_opt<bool>(d, at, "JwtVendingEnabled")?,
+            issuer_identifier: aws.read_opt<str>(d, at, mut near, "IssuerIdentifier")?,
+            jwt_vending_enabled: aws.read_opt<bool>(d, at, mut near, "JwtVendingEnabled")?,
         }
     }
 }
@@ -3617,8 +3680,9 @@ pub struct GetPolicyResponse {
 
 impl aws.FromXml for GetPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetPolicyResponse {
-            policy: aws.read_opt<Policy>(d, at, "Policy")?,
+            policy: aws.read_opt<Policy>(d, at, mut near, "Policy")?,
         }
     }
 }
@@ -3646,8 +3710,9 @@ pub struct GetPolicyVersionResponse {
 
 impl aws.FromXml for GetPolicyVersionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetPolicyVersionResponse {
-            policy_version: aws.read_opt<PolicyVersion>(d, at, "PolicyVersion")?,
+            policy_version: aws.read_opt<PolicyVersion>(d, at, mut near, "PolicyVersion")?,
         }
     }
 }
@@ -3681,10 +3746,11 @@ pub struct GetRolePolicyResponse {
 
 impl aws.FromXml for GetRolePolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetRolePolicyResponse {
-            role_name: aws.read_need<str>(d, at, "RoleName")?,
-            policy_name: aws.read_need<str>(d, at, "PolicyName")?,
-            policy_document: aws.read_need<str>(d, at, "PolicyDocument")?,
+            role_name: aws.read_need<str>(d, at, mut near, "RoleName")?,
+            policy_name: aws.read_need<str>(d, at, mut near, "PolicyName")?,
+            policy_document: aws.read_need<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -3707,8 +3773,9 @@ pub struct GetRoleResponse {
 
 impl aws.FromXml for GetRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetRoleResponse {
-            role: aws.read_need<Role>(d, at, "Role")?,
+            role: aws.read_need<Role>(d, at, mut near, "Role")?,
         }
     }
 }
@@ -3731,8 +3798,9 @@ pub struct GetRoleTemplateVersionResponse {
 
 impl aws.FromXml for GetRoleTemplateVersionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetRoleTemplateVersionResponse {
-            role_template_version: aws.read_need<RoleTemplateVersion>(d, at, "RoleTemplateVersion")?,
+            role_template_version: aws.read_need<RoleTemplateVersion>(d, at, mut near, "RoleTemplateVersion")?,
         }
     }
 }
@@ -3792,18 +3860,19 @@ pub struct GetSAMLProviderResponse {
 
 impl aws.FromXml for GetSAMLProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetSAMLProviderResponse {
-            saml_provider_uuid: aws.read_opt<str>(d, at, "SAMLProviderUUID")?,
-            saml_metadata_document: aws.read_opt<str>(d, at, "SAMLMetadataDocument")?,
-            context_provider: aws.read_opt<ContextProvider>(d, at, "ContextProvider")?,
-            saml_key_hashes: aws.read_list<SAMLKeyHashEntry>(d, at, "SAMLKeyHashes", "member")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            valid_until: aws.read_opt<str>(d, at, "ValidUntil")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            assertion_encryption_mode: aws.read_opt<AssertionEncryptionModeType>(d, at, "AssertionEncryptionMode")?,
-            private_key_list: aws.read_list<SAMLPrivateKey>(d, at, "PrivateKeyList", "member")?,
-            identity_center_instance_arn: aws.read_opt<str>(d, at, "IdentityCenterInstanceArn")?,
-            identity_store_arn: aws.read_opt<str>(d, at, "IdentityStoreArn")?,
+            saml_provider_uuid: aws.read_opt<str>(d, at, mut near, "SAMLProviderUUID")?,
+            saml_metadata_document: aws.read_opt<str>(d, at, mut near, "SAMLMetadataDocument")?,
+            context_provider: aws.read_opt<ContextProvider>(d, at, mut near, "ContextProvider")?,
+            saml_key_hashes: aws.read_list<SAMLKeyHashEntry>(d, at, mut near, "SAMLKeyHashes", "member")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            valid_until: aws.read_opt<str>(d, at, mut near, "ValidUntil")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            assertion_encryption_mode: aws.read_opt<AssertionEncryptionModeType>(d, at, mut near, "AssertionEncryptionMode")?,
+            private_key_list: aws.read_list<SAMLPrivateKey>(d, at, mut near, "PrivateKeyList", "member")?,
+            identity_center_instance_arn: aws.read_opt<str>(d, at, mut near, "IdentityCenterInstanceArn")?,
+            identity_store_arn: aws.read_opt<str>(d, at, mut near, "IdentityStoreArn")?,
         }
     }
 }
@@ -3826,8 +3895,9 @@ pub struct GetServerCertificateResponse {
 
 impl aws.FromXml for GetServerCertificateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetServerCertificateResponse {
-            server_certificate: aws.read_need<ServerCertificate>(d, at, "ServerCertificate")?,
+            server_certificate: aws.read_need<ServerCertificate>(d, at, mut near, "ServerCertificate")?,
         }
     }
 }
@@ -3889,15 +3959,16 @@ pub struct GetServiceLastAccessedDetailsResponse {
 
 impl aws.FromXml for GetServiceLastAccessedDetailsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetServiceLastAccessedDetailsResponse {
-            job_status: aws.read_need<JobStatusType>(d, at, "JobStatus")?,
-            job_type: aws.read_opt<AccessAdvisorUsageGranularityType>(d, at, "JobType")?,
-            job_creation_date: aws.read_need<str>(d, at, "JobCreationDate")?,
-            services_last_accessed: aws.read_list<ServiceLastAccessed>(d, at, "ServicesLastAccessed", "member")? ?? [],
-            job_completion_date: aws.read_need<str>(d, at, "JobCompletionDate")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            error: aws.read_opt<ErrorDetails>(d, at, "Error")?,
+            job_status: aws.read_need<JobStatusType>(d, at, mut near, "JobStatus")?,
+            job_type: aws.read_opt<AccessAdvisorUsageGranularityType>(d, at, mut near, "JobType")?,
+            job_creation_date: aws.read_need<str>(d, at, mut near, "JobCreationDate")?,
+            services_last_accessed: aws.read_list<ServiceLastAccessed>(d, at, mut near, "ServicesLastAccessed", "member")? ?? [],
+            job_completion_date: aws.read_need<str>(d, at, mut near, "JobCompletionDate")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            error: aws.read_opt<ErrorDetails>(d, at, mut near, "Error")?,
         }
     }
 }
@@ -3964,14 +4035,15 @@ pub struct GetServiceLastAccessedDetailsWithEntitiesResponse {
 
 impl aws.FromXml for GetServiceLastAccessedDetailsWithEntitiesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetServiceLastAccessedDetailsWithEntitiesResponse {
-            job_status: aws.read_need<JobStatusType>(d, at, "JobStatus")?,
-            job_creation_date: aws.read_need<str>(d, at, "JobCreationDate")?,
-            job_completion_date: aws.read_need<str>(d, at, "JobCompletionDate")?,
-            entity_details_list: aws.read_list<EntityDetails>(d, at, "EntityDetailsList", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            error: aws.read_opt<ErrorDetails>(d, at, "Error")?,
+            job_status: aws.read_need<JobStatusType>(d, at, mut near, "JobStatus")?,
+            job_creation_date: aws.read_need<str>(d, at, mut near, "JobCreationDate")?,
+            job_completion_date: aws.read_need<str>(d, at, mut near, "JobCompletionDate")?,
+            entity_details_list: aws.read_list<EntityDetails>(d, at, mut near, "EntityDetailsList", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            error: aws.read_opt<ErrorDetails>(d, at, mut near, "Error")?,
         }
     }
 }
@@ -3993,9 +4065,10 @@ pub struct GetServiceLinkedRoleDeletionStatusResponse {
 
 impl aws.FromXml for GetServiceLinkedRoleDeletionStatusResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetServiceLinkedRoleDeletionStatusResponse {
-            status: aws.read_need<DeletionTaskStatusType>(d, at, "Status")?,
-            reason: aws.read_opt<DeletionTaskFailureReasonType>(d, at, "Reason")?,
+            status: aws.read_need<DeletionTaskStatusType>(d, at, mut near, "Status")?,
+            reason: aws.read_opt<DeletionTaskFailureReasonType>(d, at, mut near, "Reason")?,
         }
     }
 }
@@ -4026,8 +4099,9 @@ pub struct GetSSHPublicKeyResponse {
 
 impl aws.FromXml for GetSSHPublicKeyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetSSHPublicKeyResponse {
-            ssh_public_key: aws.read_opt<SSHPublicKey>(d, at, "SSHPublicKey")?,
+            ssh_public_key: aws.read_opt<SSHPublicKey>(d, at, mut near, "SSHPublicKey")?,
         }
     }
 }
@@ -4061,10 +4135,11 @@ pub struct GetUserPolicyResponse {
 
 impl aws.FromXml for GetUserPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetUserPolicyResponse {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            policy_name: aws.read_need<str>(d, at, "PolicyName")?,
-            policy_document: aws.read_need<str>(d, at, "PolicyDocument")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            policy_name: aws.read_need<str>(d, at, mut near, "PolicyName")?,
+            policy_document: aws.read_need<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -4102,8 +4177,9 @@ pub struct GetUserResponse {
 
 impl aws.FromXml for GetUserResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetUserResponse {
-            user: aws.read_need<User>(d, at, "User")?,
+            user: aws.read_need<User>(d, at, mut near, "User")?,
         }
     }
 }
@@ -4126,9 +4202,10 @@ pub struct GetWorkloadIdentityProviderDeletionStatusResponse {
 
 impl aws.FromXml for GetWorkloadIdentityProviderDeletionStatusResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetWorkloadIdentityProviderDeletionStatusResponse {
-            workload_identity_provider_arn: aws.read_need<str>(d, at, "WorkloadIdentityProviderArn")?,
-            status: aws.read_need<DeletionTaskStatusType>(d, at, "Status")?,
+            workload_identity_provider_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityProviderArn")?,
+            status: aws.read_need<DeletionTaskStatusType>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -4157,9 +4234,10 @@ pub struct GetWorkloadIdentityProviderResourcePolicyResponse {
 
 impl aws.FromXml for GetWorkloadIdentityProviderResourcePolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetWorkloadIdentityProviderResourcePolicyResponse {
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            policy_document: aws.read_need<str>(d, at, "PolicyDocument")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            policy_document: aws.read_need<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -4205,17 +4283,18 @@ pub struct GetWorkloadIdentityProviderResponse {
 
 impl aws.FromXml for GetWorkloadIdentityProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetWorkloadIdentityProviderResponse {
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            resource_scope: aws.read_need<WorkloadIdentityProviderScopeType>(d, at, "ResourceScope")?,
-            provider_name: aws.read_need<str>(d, at, "ProviderName")?,
-            provider_id: aws.read_need<str>(d, at, "ProviderId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            scheme: aws.read_need<WorkloadIdentityProviderSchemeType>(d, at, "Scheme")?,
-            workload_identity_domain: aws.read_opt<str>(d, at, "WorkloadIdentityDomain")?,
-            outbound_signers: aws.read_opt<WorkloadIdentityOutboundSigners>(d, at, "OutboundSigners")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            resource_scope: aws.read_need<WorkloadIdentityProviderScopeType>(d, at, mut near, "ResourceScope")?,
+            provider_name: aws.read_need<str>(d, at, mut near, "ProviderName")?,
+            provider_id: aws.read_need<str>(d, at, mut near, "ProviderId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            scheme: aws.read_need<WorkloadIdentityProviderSchemeType>(d, at, mut near, "Scheme")?,
+            workload_identity_domain: aws.read_opt<str>(d, at, mut near, "WorkloadIdentityDomain")?,
+            outbound_signers: aws.read_opt<WorkloadIdentityOutboundSigners>(d, at, mut near, "OutboundSigners")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -4237,9 +4316,10 @@ pub struct GetWorkloadIdentityTemplateAttestationPolicyResponse {
 
 impl aws.FromXml for GetWorkloadIdentityTemplateAttestationPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetWorkloadIdentityTemplateAttestationPolicyResponse {
-            workload_identity_template_arn: aws.read_need<str>(d, at, "WorkloadIdentityTemplateArn")?,
-            attestation_policy: aws.read_need<str>(d, at, "AttestationPolicy")?,
+            workload_identity_template_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityTemplateArn")?,
+            attestation_policy: aws.read_need<str>(d, at, mut near, "AttestationPolicy")?,
         }
     }
 }
@@ -4288,17 +4368,18 @@ pub struct GetWorkloadIdentityTemplateResponse {
 
 impl aws.FromXml for GetWorkloadIdentityTemplateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetWorkloadIdentityTemplateResponse {
-            name: aws.read_need<str>(d, at, "Name")?,
-            template_id: aws.read_need<str>(d, at, "TemplateId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            resource_scope: aws.read_need<WorkloadIdentityResourceScopeType>(d, at, "ResourceScope")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            workload_identity_provider_arn: aws.read_need<str>(d, at, "WorkloadIdentityProviderArn")?,
-            path_prefix: aws.read_opt<str>(d, at, "PathPrefix")?,
-            path_pattern: aws.read_need<str>(d, at, "PathPattern")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            template_id: aws.read_need<str>(d, at, mut near, "TemplateId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            resource_scope: aws.read_need<WorkloadIdentityResourceScopeType>(d, at, mut near, "ResourceScope")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            workload_identity_provider_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityProviderArn")?,
+            path_prefix: aws.read_opt<str>(d, at, mut near, "PathPrefix")?,
+            path_pattern: aws.read_need<str>(d, at, mut near, "PathPattern")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -4344,12 +4425,13 @@ pub struct Group {
 
 impl aws.FromXml for Group {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Group {
-            path: aws.read_need<str>(d, at, "Path")?,
-            group_name: aws.read_need<str>(d, at, "GroupName")?,
-            group_id: aws.read_need<str>(d, at, "GroupId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            path: aws.read_need<str>(d, at, mut near, "Path")?,
+            group_name: aws.read_need<str>(d, at, mut near, "GroupName")?,
+            group_id: aws.read_need<str>(d, at, mut near, "GroupId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -4381,14 +4463,15 @@ pub struct GroupDetail {
 
 impl aws.FromXml for GroupDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GroupDetail {
-            path: aws.read_opt<str>(d, at, "Path")?,
-            group_name: aws.read_opt<str>(d, at, "GroupName")?,
-            group_id: aws.read_opt<str>(d, at, "GroupId")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            group_policy_list: aws.read_list<PolicyDetail>(d, at, "GroupPolicyList", "member")?,
-            attached_managed_policies: aws.read_list<AttachedPolicy>(d, at, "AttachedManagedPolicies", "member")?,
+            path: aws.read_opt<str>(d, at, mut near, "Path")?,
+            group_name: aws.read_opt<str>(d, at, mut near, "GroupName")?,
+            group_id: aws.read_opt<str>(d, at, mut near, "GroupId")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            group_policy_list: aws.read_list<PolicyDetail>(d, at, mut near, "GroupPolicyList", "member")?,
+            attached_managed_policies: aws.read_list<AttachedPolicy>(d, at, mut near, "AttachedManagedPolicies", "member")?,
         }
     }
 }
@@ -4404,9 +4487,10 @@ pub struct InlinePolicy {
 
 impl aws.FromXml for InlinePolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         InlinePolicy {
-            policy_name: aws.read_need<str>(d, at, "PolicyName")?,
-            policy_document: aws.read_need<str>(d, at, "PolicyDocument")?,
+            policy_name: aws.read_need<str>(d, at, mut near, "PolicyName")?,
+            policy_document: aws.read_need<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -4474,14 +4558,15 @@ pub struct InstanceProfile {
 
 impl aws.FromXml for InstanceProfile {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         InstanceProfile {
-            path: aws.read_need<str>(d, at, "Path")?,
-            instance_profile_name: aws.read_need<str>(d, at, "InstanceProfileName")?,
-            instance_profile_id: aws.read_need<str>(d, at, "InstanceProfileId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
-            roles: aws.read_list<Role>(d, at, "Roles", "member")? ?? [],
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            path: aws.read_need<str>(d, at, mut near, "Path")?,
+            instance_profile_name: aws.read_need<str>(d, at, mut near, "InstanceProfileName")?,
+            instance_profile_id: aws.read_need<str>(d, at, mut near, "InstanceProfileId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
+            roles: aws.read_list<Role>(d, at, mut near, "Roles", "member")? ?? [],
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -4539,10 +4624,11 @@ pub struct ListAccessKeysResponse {
 
 impl aws.FromXml for ListAccessKeysResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccessKeysResponse {
-            access_key_metadata: aws.read_list<AccessKeyMetadata>(d, at, "AccessKeyMetadata", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            access_key_metadata: aws.read_list<AccessKeyMetadata>(d, at, mut near, "AccessKeyMetadata", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4585,10 +4671,11 @@ pub struct ListAccountAliasesResponse {
 
 impl aws.FromXml for ListAccountAliasesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAccountAliasesResponse {
-            account_aliases: aws.read_list<str>(d, at, "AccountAliases", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            account_aliases: aws.read_list<str>(d, at, mut near, "AccountAliases", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4643,10 +4730,11 @@ pub struct ListAttachedGroupPoliciesResponse {
 
 impl aws.FromXml for ListAttachedGroupPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAttachedGroupPoliciesResponse {
-            attached_policies: aws.read_list<AttachedPolicy>(d, at, "AttachedPolicies", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            attached_policies: aws.read_list<AttachedPolicy>(d, at, mut near, "AttachedPolicies", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4701,10 +4789,11 @@ pub struct ListAttachedRolePoliciesResponse {
 
 impl aws.FromXml for ListAttachedRolePoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAttachedRolePoliciesResponse {
-            attached_policies: aws.read_list<AttachedPolicy>(d, at, "AttachedPolicies", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            attached_policies: aws.read_list<AttachedPolicy>(d, at, mut near, "AttachedPolicies", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4759,10 +4848,11 @@ pub struct ListAttachedUserPoliciesResponse {
 
 impl aws.FromXml for ListAttachedUserPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListAttachedUserPoliciesResponse {
-            attached_policies: aws.read_list<AttachedPolicy>(d, at, "AttachedPolicies", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            attached_policies: aws.read_list<AttachedPolicy>(d, at, mut near, "AttachedPolicies", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4800,10 +4890,11 @@ pub struct ListDelegationRequestsResponse {
 
 impl aws.FromXml for ListDelegationRequestsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListDelegationRequestsResponse {
-            delegation_requests: aws.read_list<DelegationRequest>(d, at, "DelegationRequests", "member")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            is_truncated: aws.read_opt<bool>(d, at, "isTruncated")?,
+            delegation_requests: aws.read_list<DelegationRequest>(d, at, mut near, "DelegationRequests", "member")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "isTruncated")?,
         }
     }
 }
@@ -4874,12 +4965,13 @@ pub struct ListEntitiesForPolicyResponse {
 
 impl aws.FromXml for ListEntitiesForPolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListEntitiesForPolicyResponse {
-            policy_groups: aws.read_list<PolicyGroup>(d, at, "PolicyGroups", "member")?,
-            policy_users: aws.read_list<PolicyUser>(d, at, "PolicyUsers", "member")?,
-            policy_roles: aws.read_list<PolicyRole>(d, at, "PolicyRoles", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            policy_groups: aws.read_list<PolicyGroup>(d, at, mut near, "PolicyGroups", "member")?,
+            policy_users: aws.read_list<PolicyUser>(d, at, mut near, "PolicyUsers", "member")?,
+            policy_roles: aws.read_list<PolicyRole>(d, at, mut near, "PolicyRoles", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4929,10 +5021,11 @@ pub struct ListGroupPoliciesResponse {
 
 impl aws.FromXml for ListGroupPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListGroupPoliciesResponse {
-            policy_names: aws.read_list<str>(d, at, "PolicyNames", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            policy_names: aws.read_list<str>(d, at, mut near, "PolicyNames", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -4979,10 +5072,11 @@ pub struct ListGroupsForUserResponse {
 
 impl aws.FromXml for ListGroupsForUserResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListGroupsForUserResponse {
-            groups: aws.read_list<Group>(d, at, "Groups", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            groups: aws.read_list<Group>(d, at, mut near, "Groups", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5034,10 +5128,11 @@ pub struct ListGroupsResponse {
 
 impl aws.FromXml for ListGroupsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListGroupsResponse {
-            groups: aws.read_list<Group>(d, at, "Groups", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            groups: aws.read_list<Group>(d, at, mut near, "Groups", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5084,10 +5179,11 @@ pub struct ListInstanceProfilesForRoleResponse {
 
 impl aws.FromXml for ListInstanceProfilesForRoleResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListInstanceProfilesForRoleResponse {
-            instance_profiles: aws.read_list<InstanceProfile>(d, at, "InstanceProfiles", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            instance_profiles: aws.read_list<InstanceProfile>(d, at, mut near, "InstanceProfiles", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5139,10 +5235,11 @@ pub struct ListInstanceProfilesResponse {
 
 impl aws.FromXml for ListInstanceProfilesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListInstanceProfilesResponse {
-            instance_profiles: aws.read_list<InstanceProfile>(d, at, "InstanceProfiles", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            instance_profiles: aws.read_list<InstanceProfile>(d, at, mut near, "InstanceProfiles", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5188,10 +5285,11 @@ pub struct ListInstanceProfileTagsResponse {
 
 impl aws.FromXml for ListInstanceProfileTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListInstanceProfileTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5238,10 +5336,11 @@ pub struct ListMFADevicesResponse {
 
 impl aws.FromXml for ListMFADevicesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListMFADevicesResponse {
-            mfa_devices: aws.read_list<MFADevice>(d, at, "MFADevices", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            mfa_devices: aws.read_list<MFADevice>(d, at, mut near, "MFADevices", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5288,10 +5387,11 @@ pub struct ListMFADeviceTagsResponse {
 
 impl aws.FromXml for ListMFADeviceTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListMFADeviceTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5310,8 +5410,9 @@ pub struct ListOpenIDConnectProvidersResponse {
 
 impl aws.FromXml for ListOpenIDConnectProvidersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListOpenIDConnectProvidersResponse {
-            open_id_connect_provider_list: aws.read_list<OpenIDConnectProviderListEntry>(d, at, "OpenIDConnectProviderList", "member")?,
+            open_id_connect_provider_list: aws.read_list<OpenIDConnectProviderListEntry>(d, at, mut near, "OpenIDConnectProviderList", "member")?,
         }
     }
 }
@@ -5357,10 +5458,11 @@ pub struct ListOpenIDConnectProviderTagsResponse {
 
 impl aws.FromXml for ListOpenIDConnectProviderTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListOpenIDConnectProviderTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5377,9 +5479,10 @@ pub struct ListOrganizationsFeaturesResponse {
 
 impl aws.FromXml for ListOrganizationsFeaturesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListOrganizationsFeaturesResponse {
-            organization_id: aws.read_opt<str>(d, at, "OrganizationId")?,
-            enabled_features: aws.read_list<FeatureType>(d, at, "EnabledFeatures", "member")?,
+            organization_id: aws.read_opt<str>(d, at, mut near, "OrganizationId")?,
+            enabled_features: aws.read_list<FeatureType>(d, at, mut near, "EnabledFeatures", "member")?,
         }
     }
 }
@@ -5406,9 +5509,10 @@ pub struct ListPoliciesGrantingServiceAccessEntry {
 
 impl aws.FromXml for ListPoliciesGrantingServiceAccessEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPoliciesGrantingServiceAccessEntry {
-            service_namespace: aws.read_opt<str>(d, at, "ServiceNamespace")?,
-            policies: aws.read_list<PolicyGrantingServiceAccess>(d, at, "Policies", "member")?,
+            service_namespace: aws.read_opt<str>(d, at, mut near, "ServiceNamespace")?,
+            policies: aws.read_list<PolicyGrantingServiceAccess>(d, at, mut near, "Policies", "member")?,
         }
     }
 }
@@ -5449,10 +5553,11 @@ pub struct ListPoliciesGrantingServiceAccessResponse {
 
 impl aws.FromXml for ListPoliciesGrantingServiceAccessResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPoliciesGrantingServiceAccessResponse {
-            policies_granting_service_access: aws.read_list<ListPoliciesGrantingServiceAccessEntry>(d, at, "PoliciesGrantingServiceAccess", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            policies_granting_service_access: aws.read_list<ListPoliciesGrantingServiceAccessEntry>(d, at, mut near, "PoliciesGrantingServiceAccess", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5519,10 +5624,11 @@ pub struct ListPoliciesResponse {
 
 impl aws.FromXml for ListPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPoliciesResponse {
-            policies: aws.read_list<Policy>(d, at, "Policies", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            policies: aws.read_list<Policy>(d, at, mut near, "Policies", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5568,10 +5674,11 @@ pub struct ListPolicyTagsResponse {
 
 impl aws.FromXml for ListPolicyTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPolicyTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5621,10 +5728,11 @@ pub struct ListPolicyVersionsResponse {
 
 impl aws.FromXml for ListPolicyVersionsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListPolicyVersionsResponse {
-            versions: aws.read_list<PolicyVersion>(d, at, "Versions", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            versions: aws.read_list<PolicyVersion>(d, at, mut near, "Versions", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5671,10 +5779,11 @@ pub struct ListRolePoliciesResponse {
 
 impl aws.FromXml for ListRolePoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListRolePoliciesResponse {
-            policy_names: aws.read_list<str>(d, at, "PolicyNames", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            policy_names: aws.read_list<str>(d, at, mut near, "PolicyNames", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5726,10 +5835,11 @@ pub struct ListRolesResponse {
 
 impl aws.FromXml for ListRolesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListRolesResponse {
-            roles: aws.read_list<Role>(d, at, "Roles", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            roles: aws.read_list<Role>(d, at, mut near, "Roles", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5775,10 +5885,11 @@ pub struct ListRoleTagsResponse {
 
 impl aws.FromXml for ListRoleTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListRoleTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5797,8 +5908,9 @@ pub struct ListSAMLProvidersResponse {
 
 impl aws.FromXml for ListSAMLProvidersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSAMLProvidersResponse {
-            saml_provider_list: aws.read_list<SAMLProviderListEntry>(d, at, "SAMLProviderList", "member")?,
+            saml_provider_list: aws.read_list<SAMLProviderListEntry>(d, at, mut near, "SAMLProviderList", "member")?,
         }
     }
 }
@@ -5845,10 +5957,11 @@ pub struct ListSAMLProviderTagsResponse {
 
 impl aws.FromXml for ListSAMLProviderTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSAMLProviderTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5900,10 +6013,11 @@ pub struct ListServerCertificatesResponse {
 
 impl aws.FromXml for ListServerCertificatesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListServerCertificatesResponse {
-            server_certificate_metadata_list: aws.read_list<ServerCertificateMetadata>(d, at, "ServerCertificateMetadataList", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            server_certificate_metadata_list: aws.read_list<ServerCertificateMetadata>(d, at, mut near, "ServerCertificateMetadataList", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5949,10 +6063,11 @@ pub struct ListServerCertificateTagsResponse {
 
 impl aws.FromXml for ListServerCertificateTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListServerCertificateTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -5997,10 +6112,11 @@ pub struct ListServiceSpecificCredentialsResponse {
 
 impl aws.FromXml for ListServiceSpecificCredentialsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListServiceSpecificCredentialsResponse {
-            service_specific_credentials: aws.read_list<ServiceSpecificCredentialMetadata>(d, at, "ServiceSpecificCredentials", "member")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
+            service_specific_credentials: aws.read_list<ServiceSpecificCredentialMetadata>(d, at, mut near, "ServiceSpecificCredentials", "member")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
         }
     }
 }
@@ -6047,10 +6163,11 @@ pub struct ListSigningCertificatesResponse {
 
 impl aws.FromXml for ListSigningCertificatesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSigningCertificatesResponse {
-            certificates: aws.read_list<SigningCertificate>(d, at, "Certificates", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            certificates: aws.read_list<SigningCertificate>(d, at, mut near, "Certificates", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6099,10 +6216,11 @@ pub struct ListSSHPublicKeysResponse {
 
 impl aws.FromXml for ListSSHPublicKeysResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListSSHPublicKeysResponse {
-            ssh_public_keys: aws.read_list<SSHPublicKeyMetadata>(d, at, "SSHPublicKeys", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            ssh_public_keys: aws.read_list<SSHPublicKeyMetadata>(d, at, mut near, "SSHPublicKeys", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6149,10 +6267,11 @@ pub struct ListUserPoliciesResponse {
 
 impl aws.FromXml for ListUserPoliciesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListUserPoliciesResponse {
-            policy_names: aws.read_list<str>(d, at, "PolicyNames", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            policy_names: aws.read_list<str>(d, at, mut near, "PolicyNames", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6204,10 +6323,11 @@ pub struct ListUsersResponse {
 
 impl aws.FromXml for ListUsersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListUsersResponse {
-            users: aws.read_list<User>(d, at, "Users", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            users: aws.read_list<User>(d, at, mut near, "Users", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6253,10 +6373,11 @@ pub struct ListUserTagsResponse {
 
 impl aws.FromXml for ListUserTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListUserTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6303,10 +6424,11 @@ pub struct ListVirtualMFADevicesResponse {
 
 impl aws.FromXml for ListVirtualMFADevicesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListVirtualMFADevicesResponse {
-            virtual_mfa_devices: aws.read_list<VirtualMFADevice>(d, at, "VirtualMFADevices", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            virtual_mfa_devices: aws.read_list<VirtualMFADevice>(d, at, mut near, "VirtualMFADevices", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6353,10 +6475,11 @@ pub struct ListWorkloadIdentityProviderOutboundSignersResponse {
 
 impl aws.FromXml for ListWorkloadIdentityProviderOutboundSignersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListWorkloadIdentityProviderOutboundSignersResponse {
-            outbound_signers: aws.read_list<WorkloadIdentityOutboundSignerSummary>(d, at, "OutboundSigners", "member")? ?? [],
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            outbound_signers: aws.read_list<WorkloadIdentityOutboundSignerSummary>(d, at, mut near, "OutboundSigners", "member")? ?? [],
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6401,10 +6524,11 @@ pub struct ListWorkloadIdentityProvidersResponse {
 
 impl aws.FromXml for ListWorkloadIdentityProvidersResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListWorkloadIdentityProvidersResponse {
-            workload_identity_providers: aws.read_list<WorkloadIdentityProviderListEntry>(d, at, "WorkloadIdentityProviders", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            workload_identity_providers: aws.read_list<WorkloadIdentityProviderListEntry>(d, at, mut near, "WorkloadIdentityProviders", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6452,10 +6576,11 @@ pub struct ListWorkloadIdentityProviderTagsResponse {
 
 impl aws.FromXml for ListWorkloadIdentityProviderTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListWorkloadIdentityProviderTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6511,10 +6636,11 @@ pub struct ListWorkloadIdentityTemplatesResponse {
 
 impl aws.FromXml for ListWorkloadIdentityTemplatesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListWorkloadIdentityTemplatesResponse {
-            workload_identity_templates: aws.read_list<WorkloadIdentityTemplateSummary>(d, at, "WorkloadIdentityTemplates", "member")? ?? [],
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            workload_identity_templates: aws.read_list<WorkloadIdentityTemplateSummary>(d, at, mut near, "WorkloadIdentityTemplates", "member")? ?? [],
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6562,10 +6688,11 @@ pub struct ListWorkloadIdentityTemplateTagsResponse {
 
 impl aws.FromXml for ListWorkloadIdentityTemplateTagsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListWorkloadIdentityTemplateTagsResponse {
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")? ?? [],
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")? ?? [],
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -6595,11 +6722,12 @@ pub struct LoginProfile {
 
 impl aws.FromXml for LoginProfile {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LoginProfile {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
-            password_reset_required: aws.read_opt<bool>(d, at, "PasswordResetRequired")?,
-            max_signin_session_duration: aws.read_opt<i64>(d, at, "MaxSigninSessionDuration")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
+            password_reset_required: aws.read_opt<bool>(d, at, mut near, "PasswordResetRequired")?,
+            max_signin_session_duration: aws.read_opt<i64>(d, at, mut near, "MaxSigninSessionDuration")?,
         }
     }
 }
@@ -6665,19 +6793,20 @@ pub struct ManagedPolicyDetail {
 
 impl aws.FromXml for ManagedPolicyDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ManagedPolicyDetail {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            policy_id: aws.read_opt<str>(d, at, "PolicyId")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            path: aws.read_opt<str>(d, at, "Path")?,
-            default_version_id: aws.read_opt<str>(d, at, "DefaultVersionId")?,
-            attachment_count: aws.read_opt<i64>(d, at, "AttachmentCount")?,
-            permissions_boundary_usage_count: aws.read_opt<i64>(d, at, "PermissionsBoundaryUsageCount")?,
-            is_attachable: aws.read_opt<bool>(d, at, "IsAttachable")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            update_date: aws.read_opt<str>(d, at, "UpdateDate")?,
-            policy_version_list: aws.read_list<PolicyVersion>(d, at, "PolicyVersionList", "member")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            policy_id: aws.read_opt<str>(d, at, mut near, "PolicyId")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            path: aws.read_opt<str>(d, at, mut near, "Path")?,
+            default_version_id: aws.read_opt<str>(d, at, mut near, "DefaultVersionId")?,
+            attachment_count: aws.read_opt<i64>(d, at, mut near, "AttachmentCount")?,
+            permissions_boundary_usage_count: aws.read_opt<i64>(d, at, mut near, "PermissionsBoundaryUsageCount")?,
+            is_attachable: aws.read_opt<bool>(d, at, mut near, "IsAttachable")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            update_date: aws.read_opt<str>(d, at, mut near, "UpdateDate")?,
+            policy_version_list: aws.read_list<PolicyVersion>(d, at, mut near, "PolicyVersionList", "member")?,
         }
     }
 }
@@ -6698,10 +6827,11 @@ pub struct MFADevice {
 
 impl aws.FromXml for MFADevice {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MFADevice {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            serial_number: aws.read_need<str>(d, at, "SerialNumber")?,
-            enable_date: aws.read_need<str>(d, at, "EnableDate")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            serial_number: aws.read_need<str>(d, at, mut near, "SerialNumber")?,
+            enable_date: aws.read_need<str>(d, at, mut near, "EnableDate")?,
         }
     }
 }
@@ -6717,9 +6847,10 @@ pub struct OpenIDConnectProviderListEntry {
 
 impl aws.FromXml for OpenIDConnectProviderListEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OpenIDConnectProviderListEntry {
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            is_trusted_identity_propagation_enabled: aws.read_opt<bool>(d, at, "IsTrustedIdentityPropagationEnabled")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            is_trusted_identity_propagation_enabled: aws.read_opt<bool>(d, at, mut near, "IsTrustedIdentityPropagationEnabled")?,
         }
     }
 }
@@ -6751,8 +6882,9 @@ pub struct OrganizationsDecisionDetail {
 
 impl aws.FromXml for OrganizationsDecisionDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OrganizationsDecisionDetail {
-            allowed_by_organizations: aws.read_opt<bool>(d, at, "AllowedByOrganizations")?,
+            allowed_by_organizations: aws.read_opt<bool>(d, at, mut near, "AllowedByOrganizations")?,
         }
     }
 }
@@ -6783,14 +6915,15 @@ pub struct ParameterDefinition {
 
 impl aws.FromXml for ParameterDefinition {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ParameterDefinition {
-            name: aws.read_need<str>(d, at, "Name")?,
-            r#type: aws.read_need<ParameterTypeType>(d, at, "Type")?,
-            sub_type: aws.read_opt<str>(d, at, "SubType")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            is_required: aws.read_opt<bool>(d, at, "IsRequired")?,
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            immutable: aws.read_opt<bool>(d, at, "Immutable")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            r#type: aws.read_need<ParameterTypeType>(d, at, mut near, "Type")?,
+            sub_type: aws.read_opt<str>(d, at, mut near, "SubType")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            is_required: aws.read_opt<bool>(d, at, mut near, "IsRequired")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            immutable: aws.read_opt<bool>(d, at, mut near, "Immutable")?,
         }
     }
 }
@@ -6852,17 +6985,18 @@ pub struct PasswordPolicy {
 
 impl aws.FromXml for PasswordPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PasswordPolicy {
-            minimum_password_length: aws.read_opt<i64>(d, at, "MinimumPasswordLength")?,
-            require_symbols: aws.read_opt<bool>(d, at, "RequireSymbols")?,
-            require_numbers: aws.read_opt<bool>(d, at, "RequireNumbers")?,
-            require_uppercase_characters: aws.read_opt<bool>(d, at, "RequireUppercaseCharacters")?,
-            require_lowercase_characters: aws.read_opt<bool>(d, at, "RequireLowercaseCharacters")?,
-            allow_users_to_change_password: aws.read_opt<bool>(d, at, "AllowUsersToChangePassword")?,
-            expire_passwords: aws.read_opt<bool>(d, at, "ExpirePasswords")?,
-            max_password_age: aws.read_opt<i64>(d, at, "MaxPasswordAge")?,
-            password_reuse_prevention: aws.read_opt<i64>(d, at, "PasswordReusePrevention")?,
-            hard_expiry: aws.read_opt<bool>(d, at, "HardExpiry")?,
+            minimum_password_length: aws.read_opt<i64>(d, at, mut near, "MinimumPasswordLength")?,
+            require_symbols: aws.read_opt<bool>(d, at, mut near, "RequireSymbols")?,
+            require_numbers: aws.read_opt<bool>(d, at, mut near, "RequireNumbers")?,
+            require_uppercase_characters: aws.read_opt<bool>(d, at, mut near, "RequireUppercaseCharacters")?,
+            require_lowercase_characters: aws.read_opt<bool>(d, at, mut near, "RequireLowercaseCharacters")?,
+            allow_users_to_change_password: aws.read_opt<bool>(d, at, mut near, "AllowUsersToChangePassword")?,
+            expire_passwords: aws.read_opt<bool>(d, at, mut near, "ExpirePasswords")?,
+            max_password_age: aws.read_opt<i64>(d, at, mut near, "MaxPasswordAge")?,
+            password_reuse_prevention: aws.read_opt<i64>(d, at, mut near, "PasswordReusePrevention")?,
+            hard_expiry: aws.read_opt<bool>(d, at, mut near, "HardExpiry")?,
         }
     }
 }
@@ -6914,8 +7048,9 @@ pub struct PermissionsBoundaryDecisionDetail {
 
 impl aws.FromXml for PermissionsBoundaryDecisionDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PermissionsBoundaryDecisionDetail {
-            allowed_by_permissions_boundary: aws.read_opt<bool>(d, at, "AllowedByPermissionsBoundary")?,
+            allowed_by_permissions_boundary: aws.read_opt<bool>(d, at, mut near, "AllowedByPermissionsBoundary")?,
         }
     }
 }
@@ -6977,19 +7112,20 @@ pub struct Policy {
 
 impl aws.FromXml for Policy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Policy {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            policy_id: aws.read_opt<str>(d, at, "PolicyId")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            path: aws.read_opt<str>(d, at, "Path")?,
-            default_version_id: aws.read_opt<str>(d, at, "DefaultVersionId")?,
-            attachment_count: aws.read_opt<i64>(d, at, "AttachmentCount")?,
-            permissions_boundary_usage_count: aws.read_opt<i64>(d, at, "PermissionsBoundaryUsageCount")?,
-            is_attachable: aws.read_opt<bool>(d, at, "IsAttachable")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            update_date: aws.read_opt<str>(d, at, "UpdateDate")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            policy_id: aws.read_opt<str>(d, at, mut near, "PolicyId")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            path: aws.read_opt<str>(d, at, mut near, "Path")?,
+            default_version_id: aws.read_opt<str>(d, at, mut near, "DefaultVersionId")?,
+            attachment_count: aws.read_opt<i64>(d, at, mut near, "AttachmentCount")?,
+            permissions_boundary_usage_count: aws.read_opt<i64>(d, at, mut near, "PermissionsBoundaryUsageCount")?,
+            is_attachable: aws.read_opt<bool>(d, at, mut near, "IsAttachable")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            update_date: aws.read_opt<str>(d, at, mut near, "UpdateDate")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -7007,9 +7143,10 @@ pub struct PolicyDetail {
 
 impl aws.FromXml for PolicyDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyDetail {
-            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
-            policy_document: aws.read_opt<str>(d, at, "PolicyDocument")?,
+            policy_name: aws.read_opt<str>(d, at, mut near, "PolicyName")?,
+            policy_document: aws.read_opt<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -7052,12 +7189,13 @@ pub struct PolicyGrantingServiceAccess {
 
 impl aws.FromXml for PolicyGrantingServiceAccess {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyGrantingServiceAccess {
-            policy_name: aws.read_need<str>(d, at, "PolicyName")?,
-            policy_type: aws.read_need<PolicyType>(d, at, "PolicyType")?,
-            policy_arn: aws.read_opt<str>(d, at, "PolicyArn")?,
-            entity_type: aws.read_opt<PolicyOwnerEntityType>(d, at, "EntityType")?,
-            entity_name: aws.read_opt<str>(d, at, "EntityName")?,
+            policy_name: aws.read_need<str>(d, at, mut near, "PolicyName")?,
+            policy_type: aws.read_need<PolicyType>(d, at, mut near, "PolicyType")?,
+            policy_arn: aws.read_opt<str>(d, at, mut near, "PolicyArn")?,
+            entity_type: aws.read_opt<PolicyOwnerEntityType>(d, at, mut near, "EntityType")?,
+            entity_name: aws.read_opt<str>(d, at, mut near, "EntityName")?,
         }
     }
 }
@@ -7079,9 +7217,10 @@ pub struct PolicyGroup {
 
 impl aws.FromXml for PolicyGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyGroup {
-            group_name: aws.read_opt<str>(d, at, "GroupName")?,
-            group_id: aws.read_opt<str>(d, at, "GroupId")?,
+            group_name: aws.read_opt<str>(d, at, mut near, "GroupName")?,
+            group_id: aws.read_opt<str>(d, at, mut near, "GroupId")?,
         }
     }
 }
@@ -7152,10 +7291,11 @@ impl aws.Query for PolicyParameter {
 
 impl aws.FromXml for PolicyParameter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyParameter {
-            name: aws.read_opt<str>(d, at, "Name")?,
-            values: aws.read_list<str>(d, at, "Values", "member")?,
-            r#type: aws.read_opt<PolicyParameterTypeEnum>(d, at, "Type")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            values: aws.read_list<str>(d, at, mut near, "Values", "member")?,
+            r#type: aws.read_opt<PolicyParameterTypeEnum>(d, at, mut near, "Type")?,
         }
     }
 }
@@ -7189,9 +7329,10 @@ pub struct PolicyRole {
 
 impl aws.FromXml for PolicyRole {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyRole {
-            role_name: aws.read_opt<str>(d, at, "RoleName")?,
-            role_id: aws.read_opt<str>(d, at, "RoleId")?,
+            role_name: aws.read_opt<str>(d, at, mut near, "RoleName")?,
+            role_id: aws.read_opt<str>(d, at, mut near, "RoleId")?,
         }
     }
 }
@@ -7264,9 +7405,10 @@ pub struct PolicyUser {
 
 impl aws.FromXml for PolicyUser {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyUser {
-            user_name: aws.read_opt<str>(d, at, "UserName")?,
-            user_id: aws.read_opt<str>(d, at, "UserId")?,
+            user_name: aws.read_opt<str>(d, at, mut near, "UserName")?,
+            user_id: aws.read_opt<str>(d, at, mut near, "UserId")?,
         }
     }
 }
@@ -7311,11 +7453,12 @@ pub struct PolicyVersion {
 
 impl aws.FromXml for PolicyVersion {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PolicyVersion {
-            document: aws.read_opt<str>(d, at, "Document")?,
-            version_id: aws.read_opt<str>(d, at, "VersionId")?,
-            is_default_version: aws.read_opt<bool>(d, at, "IsDefaultVersion")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
+            document: aws.read_opt<str>(d, at, mut near, "Document")?,
+            version_id: aws.read_opt<str>(d, at, mut near, "VersionId")?,
+            is_default_version: aws.read_opt<bool>(d, at, mut near, "IsDefaultVersion")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -7333,9 +7476,10 @@ pub struct Position {
 
 impl aws.FromXml for Position {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Position {
-            line: aws.read_opt<i64>(d, at, "Line")?,
-            column: aws.read_opt<i64>(d, at, "Column")?,
+            line: aws.read_opt<i64>(d, at, mut near, "Line")?,
+            column: aws.read_opt<i64>(d, at, mut near, "Column")?,
         }
     }
 }
@@ -7697,8 +7841,9 @@ pub struct ResetServiceSpecificCredentialResponse {
 
 impl aws.FromXml for ResetServiceSpecificCredentialResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResetServiceSpecificCredentialResponse {
-            service_specific_credential: aws.read_opt<ServiceSpecificCredential>(d, at, "ServiceSpecificCredential")?,
+            service_specific_credential: aws.read_opt<ServiceSpecificCredential>(d, at, mut near, "ServiceSpecificCredential")?,
         }
     }
 }
@@ -7740,13 +7885,14 @@ pub struct ResourceSpecificResult {
 
 impl aws.FromXml for ResourceSpecificResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResourceSpecificResult {
-            eval_resource_name: aws.read_need<str>(d, at, "EvalResourceName")?,
-            eval_resource_decision: aws.read_need<PolicyEvaluationDecisionType>(d, at, "EvalResourceDecision")?,
-            matched_statements: aws.read_list<Statement>(d, at, "MatchedStatements", "member")?,
-            missing_context_values: aws.read_list<str>(d, at, "MissingContextValues", "member")?,
-            eval_decision_details: aws.read_map<PolicyEvaluationDecisionType>(d, at, "EvalDecisionDetails", "entry", "key", "value")?,
-            permissions_boundary_decision_detail: aws.read_opt<PermissionsBoundaryDecisionDetail>(d, at, "PermissionsBoundaryDecisionDetail")?,
+            eval_resource_name: aws.read_need<str>(d, at, mut near, "EvalResourceName")?,
+            eval_resource_decision: aws.read_need<PolicyEvaluationDecisionType>(d, at, mut near, "EvalResourceDecision")?,
+            matched_statements: aws.read_list<Statement>(d, at, mut near, "MatchedStatements", "member")?,
+            missing_context_values: aws.read_list<str>(d, at, mut near, "MissingContextValues", "member")?,
+            eval_decision_details: aws.read_map<PolicyEvaluationDecisionType>(d, at, mut near, "EvalDecisionDetails", "entry", "key", "value")?,
+            permissions_boundary_decision_detail: aws.read_opt<PermissionsBoundaryDecisionDetail>(d, at, mut near, "PermissionsBoundaryDecisionDetail")?,
         }
     }
 }
@@ -7842,20 +7988,21 @@ pub struct Role {
 
 impl aws.FromXml for Role {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Role {
-            path: aws.read_need<str>(d, at, "Path")?,
-            role_name: aws.read_need<str>(d, at, "RoleName")?,
-            role_id: aws.read_need<str>(d, at, "RoleId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
-            assume_role_policy_document: aws.read_opt<str>(d, at, "AssumeRolePolicyDocument")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            max_session_duration: aws.read_opt<i64>(d, at, "MaxSessionDuration")?,
-            max_signin_session_duration: aws.read_opt<i64>(d, at, "MaxSigninSessionDuration")?,
-            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, "PermissionsBoundary")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            role_last_used: aws.read_opt<RoleLastUsed>(d, at, "RoleLastUsed")?,
-            source_role_template: aws.read_opt<SourceRoleTemplate>(d, at, "SourceRoleTemplate")?,
+            path: aws.read_need<str>(d, at, mut near, "Path")?,
+            role_name: aws.read_need<str>(d, at, mut near, "RoleName")?,
+            role_id: aws.read_need<str>(d, at, mut near, "RoleId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
+            assume_role_policy_document: aws.read_opt<str>(d, at, mut near, "AssumeRolePolicyDocument")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            max_session_duration: aws.read_opt<i64>(d, at, mut near, "MaxSessionDuration")?,
+            max_signin_session_duration: aws.read_opt<i64>(d, at, mut near, "MaxSigninSessionDuration")?,
+            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, mut near, "PermissionsBoundary")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            role_last_used: aws.read_opt<RoleLastUsed>(d, at, mut near, "RoleLastUsed")?,
+            source_role_template: aws.read_opt<SourceRoleTemplate>(d, at, mut near, "SourceRoleTemplate")?,
         }
     }
 }
@@ -7910,19 +8057,20 @@ pub struct RoleDetail {
 
 impl aws.FromXml for RoleDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RoleDetail {
-            path: aws.read_opt<str>(d, at, "Path")?,
-            role_name: aws.read_opt<str>(d, at, "RoleName")?,
-            role_id: aws.read_opt<str>(d, at, "RoleId")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            assume_role_policy_document: aws.read_opt<str>(d, at, "AssumeRolePolicyDocument")?,
-            instance_profile_list: aws.read_list<InstanceProfile>(d, at, "InstanceProfileList", "member")?,
-            role_policy_list: aws.read_list<PolicyDetail>(d, at, "RolePolicyList", "member")?,
-            attached_managed_policies: aws.read_list<AttachedPolicy>(d, at, "AttachedManagedPolicies", "member")?,
-            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, "PermissionsBoundary")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
-            role_last_used: aws.read_opt<RoleLastUsed>(d, at, "RoleLastUsed")?,
+            path: aws.read_opt<str>(d, at, mut near, "Path")?,
+            role_name: aws.read_opt<str>(d, at, mut near, "RoleName")?,
+            role_id: aws.read_opt<str>(d, at, mut near, "RoleId")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            assume_role_policy_document: aws.read_opt<str>(d, at, mut near, "AssumeRolePolicyDocument")?,
+            instance_profile_list: aws.read_list<InstanceProfile>(d, at, mut near, "InstanceProfileList", "member")?,
+            role_policy_list: aws.read_list<PolicyDetail>(d, at, mut near, "RolePolicyList", "member")?,
+            attached_managed_policies: aws.read_list<AttachedPolicy>(d, at, mut near, "AttachedManagedPolicies", "member")?,
+            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, mut near, "PermissionsBoundary")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
+            role_last_used: aws.read_opt<RoleLastUsed>(d, at, mut near, "RoleLastUsed")?,
         }
     }
 }
@@ -7951,9 +8099,10 @@ pub struct RoleLastUsed {
 
 impl aws.FromXml for RoleLastUsed {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RoleLastUsed {
-            last_used_date: aws.read_opt<str>(d, at, "LastUsedDate")?,
-            r#region: aws.read_opt<str>(d, at, "Region")?,
+            last_used_date: aws.read_opt<str>(d, at, mut near, "LastUsedDate")?,
+            r#region: aws.read_opt<str>(d, at, mut near, "Region")?,
         }
     }
 }
@@ -8037,30 +8186,31 @@ pub struct RoleTemplateVersion {
 
 impl aws.FromXml for RoleTemplateVersion {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RoleTemplateVersion {
-            template_arn: aws.read_opt<str>(d, at, "TemplateArn")?,
-            template_name: aws.read_opt<str>(d, at, "TemplateName")?,
-            template_version_id: aws.read_opt<str>(d, at, "TemplateVersionId")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            major_version: aws.read_opt<i64>(d, at, "MajorVersion")?,
-            default_minor_version: aws.read_opt<i64>(d, at, "DefaultMinorVersion")?,
-            managed_by_type: aws.read_opt<ManagedByTypeType>(d, at, "ManagedByType")?,
-            managed_by_value: aws.read_opt<str>(d, at, "ManagedByValue")?,
-            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
-            minor_version: aws.read_opt<i64>(d, at, "MinorVersion")?,
-            role_name_pattern: aws.read_opt<str>(d, at, "RoleNamePattern")?,
-            role_path_pattern: aws.read_opt<str>(d, at, "RolePathPattern")?,
-            role_description_pattern: aws.read_opt<str>(d, at, "RoleDescriptionPattern")?,
-            assume_role_policy_document_template: aws.read_opt<str>(d, at, "AssumeRolePolicyDocumentTemplate")?,
-            inline_policy_templates: aws.read_list<InlinePolicy>(d, at, "InlinePolicyTemplates", "member")?,
-            managed_policy_arns: aws.read_list<str>(d, at, "ManagedPolicyArns", "member")?,
-            permission_boundary_arn: aws.read_opt<str>(d, at, "PermissionBoundaryArn")?,
-            parameters_definition: aws.read_list<ParameterDefinition>(d, at, "ParametersDefinition", "member")?,
-            role_tags_template: aws.read_list<TagTemplate>(d, at, "RoleTagsTemplate", "member")?,
-            max_session_duration: aws.read_opt<i64>(d, at, "MaxSessionDuration")?,
-            version_enabled: aws.read_opt<bool>(d, at, "VersionEnabled")?,
-            create_timestamp: aws.read_opt<str>(d, at, "CreateTimestamp")?,
-            update_timestamp: aws.read_opt<str>(d, at, "UpdateTimestamp")?,
+            template_arn: aws.read_opt<str>(d, at, mut near, "TemplateArn")?,
+            template_name: aws.read_opt<str>(d, at, mut near, "TemplateName")?,
+            template_version_id: aws.read_opt<str>(d, at, mut near, "TemplateVersionId")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            major_version: aws.read_opt<i64>(d, at, mut near, "MajorVersion")?,
+            default_minor_version: aws.read_opt<i64>(d, at, mut near, "DefaultMinorVersion")?,
+            managed_by_type: aws.read_opt<ManagedByTypeType>(d, at, mut near, "ManagedByType")?,
+            managed_by_value: aws.read_opt<str>(d, at, mut near, "ManagedByValue")?,
+            enabled: aws.read_opt<bool>(d, at, mut near, "Enabled")?,
+            minor_version: aws.read_opt<i64>(d, at, mut near, "MinorVersion")?,
+            role_name_pattern: aws.read_opt<str>(d, at, mut near, "RoleNamePattern")?,
+            role_path_pattern: aws.read_opt<str>(d, at, mut near, "RolePathPattern")?,
+            role_description_pattern: aws.read_opt<str>(d, at, mut near, "RoleDescriptionPattern")?,
+            assume_role_policy_document_template: aws.read_opt<str>(d, at, mut near, "AssumeRolePolicyDocumentTemplate")?,
+            inline_policy_templates: aws.read_list<InlinePolicy>(d, at, mut near, "InlinePolicyTemplates", "member")?,
+            managed_policy_arns: aws.read_list<str>(d, at, mut near, "ManagedPolicyArns", "member")?,
+            permission_boundary_arn: aws.read_opt<str>(d, at, mut near, "PermissionBoundaryArn")?,
+            parameters_definition: aws.read_list<ParameterDefinition>(d, at, mut near, "ParametersDefinition", "member")?,
+            role_tags_template: aws.read_list<TagTemplate>(d, at, mut near, "RoleTagsTemplate", "member")?,
+            max_session_duration: aws.read_opt<i64>(d, at, mut near, "MaxSessionDuration")?,
+            version_enabled: aws.read_opt<bool>(d, at, mut near, "VersionEnabled")?,
+            create_timestamp: aws.read_opt<str>(d, at, mut near, "CreateTimestamp")?,
+            update_timestamp: aws.read_opt<str>(d, at, mut near, "UpdateTimestamp")?,
         }
     }
 }
@@ -8078,9 +8228,10 @@ pub struct RoleUsageType {
 
 impl aws.FromXml for RoleUsageType {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RoleUsageType {
-            r#region: aws.read_opt<str>(d, at, "Region")?,
-            resources: aws.read_list<str>(d, at, "Resources", "member")?,
+            r#region: aws.read_opt<str>(d, at, mut near, "Region")?,
+            resources: aws.read_list<str>(d, at, mut near, "Resources", "member")?,
         }
     }
 }
@@ -8098,9 +8249,10 @@ pub struct SAMLKeyHashEntry {
 
 impl aws.FromXml for SAMLKeyHashEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SAMLKeyHashEntry {
-            issuer_url: aws.read_opt<str>(d, at, "IssuerURL")?,
-            key_hashes: aws.read_list<str>(d, at, "KeyHashes", "member")?,
+            issuer_url: aws.read_opt<str>(d, at, mut near, "IssuerURL")?,
+            key_hashes: aws.read_list<str>(d, at, mut near, "KeyHashes", "member")?,
         }
     }
 }
@@ -8119,9 +8271,10 @@ pub struct SAMLPrivateKey {
 
 impl aws.FromXml for SAMLPrivateKey {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SAMLPrivateKey {
-            key_id: aws.read_opt<str>(d, at, "KeyId")?,
-            timestamp: aws.read_opt<str>(d, at, "Timestamp")?,
+            key_id: aws.read_opt<str>(d, at, mut near, "KeyId")?,
+            timestamp: aws.read_opt<str>(d, at, mut near, "Timestamp")?,
         }
     }
 }
@@ -8141,11 +8294,12 @@ pub struct SAMLProviderListEntry {
 
 impl aws.FromXml for SAMLProviderListEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SAMLProviderListEntry {
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            valid_until: aws.read_opt<str>(d, at, "ValidUntil")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            is_trusted_identity_propagation_enabled: aws.read_opt<bool>(d, at, "IsTrustedIdentityPropagationEnabled")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            valid_until: aws.read_opt<str>(d, at, mut near, "ValidUntil")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            is_trusted_identity_propagation_enabled: aws.read_opt<bool>(d, at, mut near, "IsTrustedIdentityPropagationEnabled")?,
         }
     }
 }
@@ -8184,11 +8338,12 @@ pub struct ServerCertificate {
 
 impl aws.FromXml for ServerCertificate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServerCertificate {
-            server_certificate_metadata: aws.read_need<ServerCertificateMetadata>(d, at, "ServerCertificateMetadata")?,
-            certificate_body: aws.read_need<str>(d, at, "CertificateBody")?,
-            certificate_chain: aws.read_opt<str>(d, at, "CertificateChain")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            server_certificate_metadata: aws.read_need<ServerCertificateMetadata>(d, at, mut near, "ServerCertificateMetadata")?,
+            certificate_body: aws.read_need<str>(d, at, mut near, "CertificateBody")?,
+            certificate_chain: aws.read_opt<str>(d, at, mut near, "CertificateChain")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -8224,13 +8379,14 @@ pub struct ServerCertificateMetadata {
 
 impl aws.FromXml for ServerCertificateMetadata {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServerCertificateMetadata {
-            path: aws.read_need<str>(d, at, "Path")?,
-            server_certificate_name: aws.read_need<str>(d, at, "ServerCertificateName")?,
-            server_certificate_id: aws.read_need<str>(d, at, "ServerCertificateId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            upload_date: aws.read_opt<str>(d, at, "UploadDate")?,
-            expiration: aws.read_opt<str>(d, at, "Expiration")?,
+            path: aws.read_need<str>(d, at, mut near, "Path")?,
+            server_certificate_name: aws.read_need<str>(d, at, mut near, "ServerCertificateName")?,
+            server_certificate_id: aws.read_need<str>(d, at, mut near, "ServerCertificateId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            upload_date: aws.read_opt<str>(d, at, mut near, "UploadDate")?,
+            expiration: aws.read_opt<str>(d, at, mut near, "Expiration")?,
         }
     }
 }
@@ -8289,14 +8445,15 @@ pub struct ServiceLastAccessed {
 
 impl aws.FromXml for ServiceLastAccessed {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServiceLastAccessed {
-            service_name: aws.read_need<str>(d, at, "ServiceName")?,
-            last_authenticated: aws.read_opt<str>(d, at, "LastAuthenticated")?,
-            service_namespace: aws.read_need<str>(d, at, "ServiceNamespace")?,
-            last_authenticated_entity: aws.read_opt<str>(d, at, "LastAuthenticatedEntity")?,
-            last_authenticated_region: aws.read_opt<str>(d, at, "LastAuthenticatedRegion")?,
-            total_authenticated_entities: aws.read_opt<i64>(d, at, "TotalAuthenticatedEntities")?,
-            tracked_actions_last_accessed: aws.read_list<TrackedActionLastAccessed>(d, at, "TrackedActionsLastAccessed", "member")?,
+            service_name: aws.read_need<str>(d, at, mut near, "ServiceName")?,
+            last_authenticated: aws.read_opt<str>(d, at, mut near, "LastAuthenticated")?,
+            service_namespace: aws.read_need<str>(d, at, mut near, "ServiceNamespace")?,
+            last_authenticated_entity: aws.read_opt<str>(d, at, mut near, "LastAuthenticatedEntity")?,
+            last_authenticated_region: aws.read_opt<str>(d, at, mut near, "LastAuthenticatedRegion")?,
+            total_authenticated_entities: aws.read_opt<i64>(d, at, mut near, "TotalAuthenticatedEntities")?,
+            tracked_actions_last_accessed: aws.read_list<TrackedActionLastAccessed>(d, at, mut near, "TrackedActionsLastAccessed", "member")?,
         }
     }
 }
@@ -8338,17 +8495,18 @@ pub struct ServiceSpecificCredential {
 
 impl aws.FromXml for ServiceSpecificCredential {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServiceSpecificCredential {
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
-            expiration_date: aws.read_opt<str>(d, at, "ExpirationDate")?,
-            service_name: aws.read_need<str>(d, at, "ServiceName")?,
-            service_user_name: aws.read_opt<str>(d, at, "ServiceUserName")?,
-            service_password: aws.read_opt<distilled.Secret>(d, at, "ServicePassword")?,
-            service_credential_alias: aws.read_opt<str>(d, at, "ServiceCredentialAlias")?,
-            service_credential_secret: aws.read_opt<distilled.Secret>(d, at, "ServiceCredentialSecret")?,
-            service_specific_credential_id: aws.read_need<str>(d, at, "ServiceSpecificCredentialId")?,
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            status: aws.read_need<StatusType>(d, at, "Status")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
+            expiration_date: aws.read_opt<str>(d, at, mut near, "ExpirationDate")?,
+            service_name: aws.read_need<str>(d, at, mut near, "ServiceName")?,
+            service_user_name: aws.read_opt<str>(d, at, mut near, "ServiceUserName")?,
+            service_password: aws.read_opt<distilled.Secret>(d, at, mut near, "ServicePassword")?,
+            service_credential_alias: aws.read_opt<str>(d, at, mut near, "ServiceCredentialAlias")?,
+            service_credential_secret: aws.read_opt<distilled.Secret>(d, at, mut near, "ServiceCredentialSecret")?,
+            service_specific_credential_id: aws.read_need<str>(d, at, mut near, "ServiceSpecificCredentialId")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            status: aws.read_need<StatusType>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -8381,15 +8539,16 @@ pub struct ServiceSpecificCredentialMetadata {
 
 impl aws.FromXml for ServiceSpecificCredentialMetadata {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ServiceSpecificCredentialMetadata {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            status: aws.read_need<StatusType>(d, at, "Status")?,
-            service_user_name: aws.read_opt<str>(d, at, "ServiceUserName")?,
-            service_credential_alias: aws.read_opt<str>(d, at, "ServiceCredentialAlias")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
-            expiration_date: aws.read_opt<str>(d, at, "ExpirationDate")?,
-            service_specific_credential_id: aws.read_need<str>(d, at, "ServiceSpecificCredentialId")?,
-            service_name: aws.read_need<str>(d, at, "ServiceName")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            status: aws.read_need<StatusType>(d, at, mut near, "Status")?,
+            service_user_name: aws.read_opt<str>(d, at, mut near, "ServiceUserName")?,
+            service_credential_alias: aws.read_opt<str>(d, at, mut near, "ServiceCredentialAlias")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
+            expiration_date: aws.read_opt<str>(d, at, mut near, "ExpirationDate")?,
+            service_specific_credential_id: aws.read_need<str>(d, at, mut near, "ServiceSpecificCredentialId")?,
+            service_name: aws.read_need<str>(d, at, mut near, "ServiceName")?,
         }
     }
 }
@@ -8460,12 +8619,13 @@ pub struct SigningCertificate {
 
 impl aws.FromXml for SigningCertificate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SigningCertificate {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            certificate_id: aws.read_need<str>(d, at, "CertificateId")?,
-            certificate_body: aws.read_need<str>(d, at, "CertificateBody")?,
-            status: aws.read_need<StatusType>(d, at, "Status")?,
-            upload_date: aws.read_opt<str>(d, at, "UploadDate")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            certificate_id: aws.read_need<str>(d, at, mut near, "CertificateId")?,
+            certificate_body: aws.read_need<str>(d, at, mut near, "CertificateBody")?,
+            status: aws.read_need<StatusType>(d, at, mut near, "Status")?,
+            upload_date: aws.read_opt<str>(d, at, mut near, "UploadDate")?,
         }
     }
 }
@@ -8635,10 +8795,11 @@ pub struct SimulatePolicyResponse {
 
 impl aws.FromXml for SimulatePolicyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SimulatePolicyResponse {
-            evaluation_results: aws.read_list<EvaluationResult>(d, at, "EvaluationResults", "member")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
+            evaluation_results: aws.read_list<EvaluationResult>(d, at, mut near, "EvaluationResults", "member")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
         }
     }
 }
@@ -8819,9 +8980,10 @@ pub struct SourceRoleTemplate {
 
 impl aws.FromXml for SourceRoleTemplate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SourceRoleTemplate {
-            template_arn: aws.read_need<str>(d, at, "TemplateArn")?,
-            template_minor_version: aws.read_need<i64>(d, at, "TemplateMinorVersion")?,
+            template_arn: aws.read_need<str>(d, at, mut near, "TemplateArn")?,
+            template_minor_version: aws.read_need<i64>(d, at, mut near, "TemplateMinorVersion")?,
         }
     }
 }
@@ -8852,13 +9014,14 @@ pub struct SSHPublicKey {
 
 impl aws.FromXml for SSHPublicKey {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SSHPublicKey {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            ssh_public_key_id: aws.read_need<str>(d, at, "SSHPublicKeyId")?,
-            fingerprint: aws.read_need<str>(d, at, "Fingerprint")?,
-            ssh_public_key_body: aws.read_need<str>(d, at, "SSHPublicKeyBody")?,
-            status: aws.read_need<StatusType>(d, at, "Status")?,
-            upload_date: aws.read_opt<str>(d, at, "UploadDate")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            ssh_public_key_id: aws.read_need<str>(d, at, mut near, "SSHPublicKeyId")?,
+            fingerprint: aws.read_need<str>(d, at, mut near, "Fingerprint")?,
+            ssh_public_key_body: aws.read_need<str>(d, at, mut near, "SSHPublicKeyBody")?,
+            status: aws.read_need<StatusType>(d, at, mut near, "Status")?,
+            upload_date: aws.read_opt<str>(d, at, mut near, "UploadDate")?,
         }
     }
 }
@@ -8883,11 +9046,12 @@ pub struct SSHPublicKeyMetadata {
 
 impl aws.FromXml for SSHPublicKeyMetadata {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SSHPublicKeyMetadata {
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            ssh_public_key_id: aws.read_need<str>(d, at, "SSHPublicKeyId")?,
-            status: aws.read_need<StatusType>(d, at, "Status")?,
-            upload_date: aws.read_need<str>(d, at, "UploadDate")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            ssh_public_key_id: aws.read_need<str>(d, at, mut near, "SSHPublicKeyId")?,
+            status: aws.read_need<StatusType>(d, at, mut near, "Status")?,
+            upload_date: aws.read_need<str>(d, at, mut near, "UploadDate")?,
         }
     }
 }
@@ -8910,11 +9074,12 @@ pub struct Statement {
 
 impl aws.FromXml for Statement {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Statement {
-            source_policy_id: aws.read_opt<str>(d, at, "SourcePolicyId")?,
-            source_policy_type: aws.read_opt<PolicySourceType>(d, at, "SourcePolicyType")?,
-            start_position: aws.read_opt<Position>(d, at, "StartPosition")?,
-            end_position: aws.read_opt<Position>(d, at, "EndPosition")?,
+            source_policy_id: aws.read_opt<str>(d, at, mut near, "SourcePolicyId")?,
+            source_policy_type: aws.read_opt<PolicySourceType>(d, at, mut near, "SourcePolicyType")?,
+            start_position: aws.read_opt<Position>(d, at, mut near, "StartPosition")?,
+            end_position: aws.read_opt<Position>(d, at, mut near, "EndPosition")?,
         }
     }
 }
@@ -9027,9 +9192,10 @@ impl aws.Query for Tag {
 
 impl aws.FromXml for Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -9194,9 +9360,10 @@ pub struct TagTemplate {
 
 impl aws.FromXml for TagTemplate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TagTemplate {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -9292,11 +9459,12 @@ pub struct TrackedActionLastAccessed {
 
 impl aws.FromXml for TrackedActionLastAccessed {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrackedActionLastAccessed {
-            action_name: aws.read_opt<str>(d, at, "ActionName")?,
-            last_accessed_entity: aws.read_opt<str>(d, at, "LastAccessedEntity")?,
-            last_accessed_time: aws.read_opt<str>(d, at, "LastAccessedTime")?,
-            last_accessed_region: aws.read_opt<str>(d, at, "LastAccessedRegion")?,
+            action_name: aws.read_opt<str>(d, at, mut near, "ActionName")?,
+            last_accessed_entity: aws.read_opt<str>(d, at, mut near, "LastAccessedEntity")?,
+            last_accessed_time: aws.read_opt<str>(d, at, mut near, "LastAccessedTime")?,
+            last_accessed_region: aws.read_opt<str>(d, at, mut near, "LastAccessedRegion")?,
         }
     }
 }
@@ -9821,8 +9989,9 @@ pub struct UpdateRoleDescriptionResponse {
 
 impl aws.FromXml for UpdateRoleDescriptionResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateRoleDescriptionResponse {
-            role: aws.read_opt<Role>(d, at, "Role")?,
+            role: aws.read_opt<Role>(d, at, mut near, "Role")?,
         }
     }
 }
@@ -9933,8 +10102,9 @@ pub struct UpdateSAMLProviderResponse {
 
 impl aws.FromXml for UpdateSAMLProviderResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateSAMLProviderResponse {
-            saml_provider_arn: aws.read_opt<str>(d, at, "SAMLProviderArn")?,
+            saml_provider_arn: aws.read_opt<str>(d, at, mut near, "SAMLProviderArn")?,
         }
     }
 }
@@ -10174,9 +10344,10 @@ pub struct UploadServerCertificateResponse {
 
 impl aws.FromXml for UploadServerCertificateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UploadServerCertificateResponse {
-            server_certificate_metadata: aws.read_opt<ServerCertificateMetadata>(d, at, "ServerCertificateMetadata")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            server_certificate_metadata: aws.read_opt<ServerCertificateMetadata>(d, at, mut near, "ServerCertificateMetadata")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -10208,8 +10379,9 @@ pub struct UploadSigningCertificateResponse {
 
 impl aws.FromXml for UploadSigningCertificateResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UploadSigningCertificateResponse {
-            certificate: aws.read_need<SigningCertificate>(d, at, "Certificate")?,
+            certificate: aws.read_need<SigningCertificate>(d, at, mut near, "Certificate")?,
         }
     }
 }
@@ -10243,8 +10415,9 @@ pub struct UploadSSHPublicKeyResponse {
 
 impl aws.FromXml for UploadSSHPublicKeyResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UploadSSHPublicKeyResponse {
-            ssh_public_key: aws.read_opt<SSHPublicKey>(d, at, "SSHPublicKey")?,
+            ssh_public_key: aws.read_opt<SSHPublicKey>(d, at, mut near, "SSHPublicKey")?,
         }
     }
 }
@@ -10308,15 +10481,16 @@ pub struct User {
 
 impl aws.FromXml for User {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         User {
-            path: aws.read_need<str>(d, at, "Path")?,
-            user_name: aws.read_need<str>(d, at, "UserName")?,
-            user_id: aws.read_need<str>(d, at, "UserId")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
-            password_last_used: aws.read_opt<str>(d, at, "PasswordLastUsed")?,
-            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, "PermissionsBoundary")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            path: aws.read_need<str>(d, at, mut near, "Path")?,
+            user_name: aws.read_need<str>(d, at, mut near, "UserName")?,
+            user_id: aws.read_need<str>(d, at, mut near, "UserId")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
+            password_last_used: aws.read_opt<str>(d, at, mut near, "PasswordLastUsed")?,
+            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, mut near, "PermissionsBoundary")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -10359,17 +10533,18 @@ pub struct UserDetail {
 
 impl aws.FromXml for UserDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UserDetail {
-            path: aws.read_opt<str>(d, at, "Path")?,
-            user_name: aws.read_opt<str>(d, at, "UserName")?,
-            user_id: aws.read_opt<str>(d, at, "UserId")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            create_date: aws.read_opt<str>(d, at, "CreateDate")?,
-            user_policy_list: aws.read_list<PolicyDetail>(d, at, "UserPolicyList", "member")?,
-            group_list: aws.read_list<str>(d, at, "GroupList", "member")?,
-            attached_managed_policies: aws.read_list<AttachedPolicy>(d, at, "AttachedManagedPolicies", "member")?,
-            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, "PermissionsBoundary")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            path: aws.read_opt<str>(d, at, mut near, "Path")?,
+            user_name: aws.read_opt<str>(d, at, mut near, "UserName")?,
+            user_id: aws.read_opt<str>(d, at, mut near, "UserId")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            create_date: aws.read_opt<str>(d, at, mut near, "CreateDate")?,
+            user_policy_list: aws.read_list<PolicyDetail>(d, at, mut near, "UserPolicyList", "member")?,
+            group_list: aws.read_list<str>(d, at, mut near, "GroupList", "member")?,
+            attached_managed_policies: aws.read_list<AttachedPolicy>(d, at, mut near, "AttachedManagedPolicies", "member")?,
+            permissions_boundary: aws.read_opt<AttachedPermissionsBoundary>(d, at, mut near, "PermissionsBoundary")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -10401,13 +10576,14 @@ pub struct VirtualMFADevice {
 
 impl aws.FromXml for VirtualMFADevice {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VirtualMFADevice {
-            serial_number: aws.read_need<str>(d, at, "SerialNumber")?,
-            base32_string_seed: aws.read_opt<distilled.Blob>(d, at, "Base32StringSeed")?,
-            qr_code_png: aws.read_opt<distilled.Blob>(d, at, "QRCodePNG")?,
-            user: aws.read_opt<User>(d, at, "User")?,
-            enable_date: aws.read_opt<str>(d, at, "EnableDate")?,
-            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
+            serial_number: aws.read_need<str>(d, at, mut near, "SerialNumber")?,
+            base32_string_seed: aws.read_opt<distilled.Blob>(d, at, mut near, "Base32StringSeed")?,
+            qr_code_png: aws.read_opt<distilled.Blob>(d, at, mut near, "QRCodePNG")?,
+            user: aws.read_opt<User>(d, at, mut near, "User")?,
+            enable_date: aws.read_opt<str>(d, at, mut near, "EnableDate")?,
+            tags: aws.read_list<Tag>(d, at, mut near, "Tags", "member")?,
         }
     }
 }
@@ -10434,10 +10610,11 @@ pub struct WorkloadIdentityJwtOutboundSignerDetail {
 
 impl aws.FromXml for WorkloadIdentityJwtOutboundSignerDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityJwtOutboundSignerDetail {
-            signing_algorithm: aws.read_opt<str>(d, at, "SigningAlgorithm")?,
-            configuration: aws.read_opt<WorkloadIdentityJwtSignerConfiguration>(d, at, "Configuration")?,
-            start_signing_time: aws.read_opt<str>(d, at, "StartSigningTime")?,
+            signing_algorithm: aws.read_opt<str>(d, at, mut near, "SigningAlgorithm")?,
+            configuration: aws.read_opt<WorkloadIdentityJwtSignerConfiguration>(d, at, mut near, "Configuration")?,
+            start_signing_time: aws.read_opt<str>(d, at, mut near, "StartSigningTime")?,
         }
     }
 }
@@ -10450,8 +10627,9 @@ pub struct WorkloadIdentityJwtSignerConfiguration {
 
 impl aws.FromXml for WorkloadIdentityJwtSignerConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityJwtSignerConfiguration {
-            key_algorithm: aws.read_need<str>(d, at, "KeyAlgorithm")?,
+            key_algorithm: aws.read_need<str>(d, at, mut near, "KeyAlgorithm")?,
         }
     }
 }
@@ -10479,7 +10657,8 @@ impl aws.Query for WorkloadIdentityOutboundSignerConfiguration {
 
 impl aws.FromXml for WorkloadIdentityOutboundSignerConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
-        if aws.read_opt<WorkloadIdentityPrivateCa>(d, at, "X509")? is .Some(x) { return .X509(x) }
+        let near: u64 = 0
+        if aws.read_opt<WorkloadIdentityPrivateCa>(d, at, mut near, "X509")? is .Some(x) { return .X509(x) }
         .Other(d.value(at))
     }
 }
@@ -10506,8 +10685,9 @@ pub enum WorkloadIdentityOutboundSignerDetailConfiguration {
 
 impl aws.FromXml for WorkloadIdentityOutboundSignerDetailConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
-        if aws.read_opt<WorkloadIdentityPrivateCa>(d, at, "X509")? is .Some(x) { return .X509(x) }
-        if aws.read_opt<WorkloadIdentityJwtSignerConfiguration>(d, at, "Jwt")? is .Some(x) { return .Jwt(x) }
+        let near: u64 = 0
+        if aws.read_opt<WorkloadIdentityPrivateCa>(d, at, mut near, "X509")? is .Some(x) { return .X509(x) }
+        if aws.read_opt<WorkloadIdentityJwtSignerConfiguration>(d, at, mut near, "Jwt")? is .Some(x) { return .Jwt(x) }
         .Other(d.value(at))
     }
 }
@@ -10541,11 +10721,12 @@ pub struct WorkloadIdentityOutboundSigners {
 
 impl aws.FromXml for WorkloadIdentityOutboundSigners {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityOutboundSigners {
-            x509: aws.read_list<WorkloadIdentityX509OutboundSignerDetail>(d, at, "X509", "member")?,
-            jwt: aws.read_list<WorkloadIdentityJwtOutboundSignerDetail>(d, at, "Jwt", "member")?,
-            oidc_issuer_uri: aws.read_opt<str>(d, at, "OidcIssuerUri")?,
-            bundle_endpoint_url: aws.read_opt<str>(d, at, "BundleEndpointUrl")?,
+            x509: aws.read_list<WorkloadIdentityX509OutboundSignerDetail>(d, at, mut near, "X509", "member")?,
+            jwt: aws.read_list<WorkloadIdentityJwtOutboundSignerDetail>(d, at, mut near, "Jwt", "member")?,
+            oidc_issuer_uri: aws.read_opt<str>(d, at, mut near, "OidcIssuerUri")?,
+            bundle_endpoint_url: aws.read_opt<str>(d, at, mut near, "BundleEndpointUrl")?,
         }
     }
 }
@@ -10607,14 +10788,15 @@ pub struct WorkloadIdentityOutboundSignerSummary {
 
 impl aws.FromXml for WorkloadIdentityOutboundSignerSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityOutboundSignerSummary {
-            signer_type: aws.read_need<WorkloadIdentityOutboundSignerTypeType>(d, at, "SignerType")?,
-            configuration: aws.read_opt<WorkloadIdentityOutboundSignerDetailConfiguration>(d, at, "Configuration")?,
-            status: aws.read_opt<WorkloadIdentityOutboundSignerStatusType>(d, at, "Status")?,
-            signing_algorithm: aws.read_opt<str>(d, at, "SigningAlgorithm")?,
-            start_signing_time: aws.read_need<str>(d, at, "StartSigningTime")?,
-            end_signing_time: aws.read_opt<str>(d, at, "EndSigningTime")?,
-            discovery_expiration_time: aws.read_opt<str>(d, at, "DiscoveryExpirationTime")?,
+            signer_type: aws.read_need<WorkloadIdentityOutboundSignerTypeType>(d, at, mut near, "SignerType")?,
+            configuration: aws.read_opt<WorkloadIdentityOutboundSignerDetailConfiguration>(d, at, mut near, "Configuration")?,
+            status: aws.read_opt<WorkloadIdentityOutboundSignerStatusType>(d, at, mut near, "Status")?,
+            signing_algorithm: aws.read_opt<str>(d, at, mut near, "SigningAlgorithm")?,
+            start_signing_time: aws.read_need<str>(d, at, mut near, "StartSigningTime")?,
+            end_signing_time: aws.read_opt<str>(d, at, mut near, "EndSigningTime")?,
+            discovery_expiration_time: aws.read_opt<str>(d, at, mut near, "DiscoveryExpirationTime")?,
         }
     }
 }
@@ -10652,9 +10834,10 @@ impl aws.Query for WorkloadIdentityPrivateCa {
 
 impl aws.FromXml for WorkloadIdentityPrivateCa {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityPrivateCa {
-            certificate_authority_id: aws.read_need<str>(d, at, "CertificateAuthorityId")?,
-            account_id: aws.read_need<str>(d, at, "AccountId")?,
+            certificate_authority_id: aws.read_need<str>(d, at, mut near, "CertificateAuthorityId")?,
+            account_id: aws.read_need<str>(d, at, mut near, "AccountId")?,
         }
     }
 }
@@ -10693,15 +10876,16 @@ pub struct WorkloadIdentityProviderListEntry {
 
 impl aws.FromXml for WorkloadIdentityProviderListEntry {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityProviderListEntry {
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            provider_name: aws.read_need<str>(d, at, "ProviderName")?,
-            provider_id: aws.read_need<str>(d, at, "ProviderId")?,
-            resource_scope: aws.read_need<WorkloadIdentityProviderScopeType>(d, at, "ResourceScope")?,
-            scheme: aws.read_need<WorkloadIdentityProviderSchemeType>(d, at, "Scheme")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            workload_identity_domain: aws.read_opt<str>(d, at, "WorkloadIdentityDomain")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            provider_name: aws.read_need<str>(d, at, mut near, "ProviderName")?,
+            provider_id: aws.read_need<str>(d, at, mut near, "ProviderId")?,
+            resource_scope: aws.read_need<WorkloadIdentityProviderScopeType>(d, at, mut near, "ResourceScope")?,
+            scheme: aws.read_need<WorkloadIdentityProviderSchemeType>(d, at, mut near, "Scheme")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            workload_identity_domain: aws.read_opt<str>(d, at, mut near, "WorkloadIdentityDomain")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -10836,15 +11020,16 @@ pub struct WorkloadIdentityTemplateSummary {
 
 impl aws.FromXml for WorkloadIdentityTemplateSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityTemplateSummary {
-            name: aws.read_need<str>(d, at, "Name")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            workload_identity_provider_arn: aws.read_need<str>(d, at, "WorkloadIdentityProviderArn")?,
-            resource_scope: aws.read_need<WorkloadIdentityResourceScopeType>(d, at, "ResourceScope")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            path_prefix: aws.read_opt<str>(d, at, "PathPrefix")?,
-            path_pattern: aws.read_need<str>(d, at, "PathPattern")?,
-            create_date: aws.read_need<str>(d, at, "CreateDate")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            workload_identity_provider_arn: aws.read_need<str>(d, at, mut near, "WorkloadIdentityProviderArn")?,
+            resource_scope: aws.read_need<WorkloadIdentityResourceScopeType>(d, at, mut near, "ResourceScope")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            path_prefix: aws.read_opt<str>(d, at, mut near, "PathPrefix")?,
+            path_pattern: aws.read_need<str>(d, at, mut near, "PathPattern")?,
+            create_date: aws.read_need<str>(d, at, mut near, "CreateDate")?,
         }
     }
 }
@@ -10879,12 +11064,13 @@ pub struct WorkloadIdentityX509OutboundSignerDetail {
 
 impl aws.FromXml for WorkloadIdentityX509OutboundSignerDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WorkloadIdentityX509OutboundSignerDetail {
-            configuration: aws.read_opt<WorkloadIdentityPrivateCa>(d, at, "Configuration")?,
-            status: aws.read_opt<WorkloadIdentityOutboundSignerStatusType>(d, at, "Status")?,
-            start_signing_time: aws.read_opt<str>(d, at, "StartSigningTime")?,
-            end_signing_time: aws.read_opt<str>(d, at, "EndSigningTime")?,
-            discovery_expiration_time: aws.read_opt<str>(d, at, "DiscoveryExpirationTime")?,
+            configuration: aws.read_opt<WorkloadIdentityPrivateCa>(d, at, mut near, "Configuration")?,
+            status: aws.read_opt<WorkloadIdentityOutboundSignerStatusType>(d, at, mut near, "Status")?,
+            start_signing_time: aws.read_opt<str>(d, at, mut near, "StartSigningTime")?,
+            end_signing_time: aws.read_opt<str>(d, at, mut near, "EndSigningTime")?,
+            discovery_expiration_time: aws.read_opt<str>(d, at, mut near, "DiscoveryExpirationTime")?,
         }
     }
 }

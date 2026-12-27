@@ -170,7 +170,7 @@ pub fn content_analyzers_create_or_replace(req: ContentAnalyzersCreateOrReplaceR
     w.field_opt("knowledgeSources", req.knowledge_sources)
     w.field_opt("models", req.models)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {

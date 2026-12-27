@@ -118,7 +118,7 @@ pub fn create_certificate_authority(req: CreateCertificateAuthorityRequest) -> C
     w.field_opt("UsageMode", req.usage_mode)
     w.field_opt("ServiceAffiliation", req.service_affiliation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CERTIFICATE_AUTHORITY, to, move call, move about)? {
@@ -225,7 +225,7 @@ pub fn create_certificate_authority_audit_report(req: CreateCertificateAuthority
     w.field_str("S3BucketName", req.s3_bucket_name)
     w.field("AuditReportResponseFormat", req.audit_report_response_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CERTIFICATE_AUTHORITY_AUDIT_REPORT, to, move call, move about)? {
@@ -353,7 +353,7 @@ pub fn create_permission(req: CreatePermissionRequest) -> ()
     w.field_opt("SourceAccount", req.source_account)
     w.field("Actions", req.actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PERMISSION, to, move call, move about)? {
@@ -1104,7 +1104,7 @@ pub fn list_certificate_authorities(req: ListCertificateAuthoritiesRequest) -> L
     w.field_opt("NextToken", req.next_token)
     w.field_opt("ResourceOwner", req.resource_owner)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CERTIFICATE_AUTHORITIES, to, move call, move about)? {
@@ -1666,7 +1666,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> ()
     w.field_str("CertificateSerial", req.certificate_serial)
     w.field("RevocationReason", req.revocation_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_CERTIFICATE, to, move call, move about)? {
@@ -1831,7 +1831,7 @@ pub fn update_certificate_authority(req: UpdateCertificateAuthorityRequest) -> (
     w.field_opt("RevocationConfiguration", req.revocation_configuration)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CERTIFICATE_AUTHORITY, to, move call, move about)? {

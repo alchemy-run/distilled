@@ -39,7 +39,7 @@ pub fn confirm_dedicated_nasha_termination(req: ConfirmDedicatedNashaTermination
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_DEDICATED_NASHA_TERMINATION, to, move call, move about)? {
@@ -114,7 +114,7 @@ pub fn create_dedicated_nasha_partition(req: CreateDedicatedNashaPartitionReques
     w.field("protocol", req.protocol)
     w.field("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_NASHA_PARTITION, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn create_dedicated_nasha_partition_access(req: CreateDedicatedNashaPartitio
     w.field_str("ip", req.ip)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_NASHA_PARTITION_ACCESS, to, move call, move about)? {
@@ -231,7 +231,7 @@ pub fn create_dedicated_nasha_partition_option(req: CreateDedicatedNashaPartitio
     w.field_opt("sync", req.sync)
     w.field_opt("templateName", req.template_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_NASHA_PARTITION_OPTION, to, move call, move about)? {
@@ -306,7 +306,7 @@ pub fn create_dedicated_nasha_partition_snapshot(req: CreateDedicatedNashaPartit
     w.begin_object()
     w.field("snapshotType", req.snapshot_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_NASHA_PARTITION_SNAPSHOT, to, move call, move about)? {

@@ -631,7 +631,7 @@ pub fn control_cloud_record(req: ControlCloudRecordRequest) -> ControlCloudRecor
     w.field_opt("Position", req.position)
     w.field_opt("Scale", req.scale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -825,7 +825,7 @@ pub fn control_record(req: ControlRecordRequest) -> ControlRecordResponse
     w.field_opt("Position", req.position)
     w.field_opt("Scale", req.scale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1992,7 +1992,7 @@ pub fn describe_record_playback_url(req: DescribeRecordPlaybackUrlRequest) -> De
     w.field_opt("CorrectTimestamp", req.correct_timestamp)
     w.field_opt("Scale", req.scale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

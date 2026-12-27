@@ -179,7 +179,7 @@ pub fn allocate_private_virtual_interface(req: AllocatePrivateVirtualInterfaceRe
     w.field_str("ownerAccount", req.owner_account)
     w.field("newPrivateVirtualInterfaceAllocation", req.new_private_virtual_interface_allocation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ALLOCATE_PRIVATE_VIRTUAL_INTERFACE, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn allocate_public_virtual_interface(req: AllocatePublicVirtualInterfaceRequ
     w.field_str("ownerAccount", req.owner_account)
     w.field("newPublicVirtualInterfaceAllocation", req.new_public_virtual_interface_allocation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ALLOCATE_PUBLIC_VIRTUAL_INTERFACE, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn allocate_transit_virtual_interface(req: AllocateTransitVirtualInterfaceRe
     w.field_str("ownerAccount", req.owner_account)
     w.field("newTransitVirtualInterfaceAllocation", req.new_transit_virtual_interface_allocation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ALLOCATE_TRANSIT_VIRTUAL_INTERFACE, to, move call, move about)? {
@@ -762,7 +762,7 @@ pub fn create_bgp_peer(req: CreateBGPPeerRequest) -> CreateBGPPeerResponse
     w.field_opt("virtualInterfaceId", req.virtual_interface_id)
     w.field_opt("newBGPPeer", req.new_bgp_peer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BGP_PEER, to, move call, move about)? {
@@ -816,7 +816,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> Connection
     w.field_opt("requestMACSec", req.request_mac_sec)
     w.field_opt("billingMode", req.billing_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTION, to, move call, move about)? {
@@ -1073,7 +1073,7 @@ pub fn create_lag(req: CreateLagRequest) -> Lag
     w.field_opt("requestMACSec", req.request_mac_sec)
     w.field_opt("billingMode", req.billing_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LAG, to, move call, move about)? {
@@ -1126,7 +1126,7 @@ pub fn create_private_virtual_interface(req: CreatePrivateVirtualInterfaceReques
     w.field_str("connectionId", req.connection_id)
     w.field("newPrivateVirtualInterface", req.new_private_virtual_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PRIVATE_VIRTUAL_INTERFACE, to, move call, move about)? {
@@ -1175,7 +1175,7 @@ pub fn create_public_virtual_interface(req: CreatePublicVirtualInterfaceRequest)
     w.field_str("connectionId", req.connection_id)
     w.field("newPublicVirtualInterface", req.new_public_virtual_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PUBLIC_VIRTUAL_INTERFACE, to, move call, move about)? {
@@ -1222,7 +1222,7 @@ pub fn create_resiliency_group(req: CreateResiliencyGroupRequest) -> CreateResil
     w.field_opt("clientToken", req.client_token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESILIENCY_GROUP, to, move call, move about)? {
@@ -1279,7 +1279,7 @@ pub fn create_transit_virtual_interface(req: CreateTransitVirtualInterfaceReques
     w.field_str("connectionId", req.connection_id)
     w.field("newTransitVirtualInterface", req.new_transit_virtual_interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TRANSIT_VIRTUAL_INTERFACE, to, move call, move about)? {
@@ -1680,7 +1680,7 @@ pub fn describe_connection_loa(req: DescribeConnectionLoaRequest) -> DescribeCon
     w.field_opt("providerName", req.provider_name)
     w.field_opt("loaContentType", req.loa_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_CONNECTION_LOA, to, move call, move about)? {
@@ -2058,7 +2058,7 @@ pub fn describe_interconnect_loa(req: DescribeInterconnectLoaRequest) -> Describ
     w.field_opt("providerName", req.provider_name)
     w.field_opt("loaContentType", req.loa_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_INTERCONNECT_LOA, to, move call, move about)? {
@@ -2181,7 +2181,7 @@ pub fn describe_loa(req: DescribeLoaRequest) -> Loa
     w.field_opt("providerName", req.provider_name)
     w.field_opt("loaContentType", req.loa_content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_LOA, to, move call, move about)? {
@@ -2660,7 +2660,7 @@ pub fn list_virtual_interface_routes(req: ListVirtualInterfaceRoutesRequest) -> 
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_VIRTUAL_INTERFACE_ROUTES, to, move call, move about)? {
@@ -2947,7 +2947,7 @@ pub fn update_connections_billing_mode(req: UpdateConnectionsBillingModeRequest)
     w.field("connectionIds", req.connection_ids)
     w.field("billingMode", req.billing_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTIONS_BILLING_MODE, to, move call, move about)? {

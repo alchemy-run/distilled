@@ -65,7 +65,7 @@ pub fn setup_admin_monitoring(req: SetupAdminMonitoringRequest) -> std.json.Valu
     w.begin_object()
     w.field_opt("agentConfig", req.agent_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SETUP_ADMIN_MONITORING, to, move call, move about)? {

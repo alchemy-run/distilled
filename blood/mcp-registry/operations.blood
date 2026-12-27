@@ -957,7 +957,7 @@ pub fn update_server_all_versions_status(req: UpdateServerAllVersionsStatusReque
     w.field("status", req.status)
     w.field_opt("statusMessage", req.status_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_ALL_VERSIONS_STATUS, to, move call, move about)? {
@@ -995,7 +995,7 @@ pub fn update_server_all_versions_status_v0(req: UpdateServerAllVersionsStatusV0
     w.field("status", req.status)
     w.field_opt("statusMessage", req.status_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_ALL_VERSIONS_STATUS_V0, to, move call, move about)? {
@@ -1035,7 +1035,7 @@ pub fn update_server_status(req: UpdateServerStatusRequest) -> ServerResponse
     w.field("status", req.status)
     w.field_opt("statusMessage", req.status_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_STATUS, to, move call, move about)? {
@@ -1075,7 +1075,7 @@ pub fn update_server_status_v0(req: UpdateServerStatusV0Request) -> ServerRespon
     w.field("status", req.status)
     w.field_opt("statusMessage", req.status_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER_STATUS_V0, to, move call, move about)? {

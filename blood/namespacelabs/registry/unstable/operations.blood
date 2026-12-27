@@ -182,7 +182,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     w.field_opt("expiresAt", req.expires_at)
     w.field_opt("deletionFilter", req.deletion_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_IMAGES, to, move call, move about)? {
@@ -346,7 +346,7 @@ pub fn list_shared_images(req: ListSharedImagesRequest) -> ListSharedImagesRespo
     w.field_opt("matchRepositories", req.match_repositories)
     w.field_opt("matchVisibility", req.match_visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_SHARED_IMAGES, to, move call, move about)? {
@@ -567,7 +567,7 @@ pub fn share_image(req: ShareImageRequest) -> ShareImageResponse
     w.field_opt("visibility", req.visibility)
     w.field_opt("suffix", req.suffix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SHARE_IMAGE, to, move call, move about)? {
@@ -665,7 +665,7 @@ pub fn update_default_policy(req: UpdateDefaultPolicyRequest) -> ()
     w.field_opt("defaultExpiration", req.default_expiration)
     w.field_opt("expirationEnforcement", req.expiration_enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DEFAULT_POLICY, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn update_repository_policy(req: UpdateRepositoryPolicyRequest) -> ()
     w.field_opt("expiration", req.expiration)
     w.field_opt("expirationEnforcement", req.expiration_enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_REPOSITORY_POLICY, to, move call, move about)? {

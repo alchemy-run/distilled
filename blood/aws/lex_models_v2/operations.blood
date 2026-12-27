@@ -279,7 +279,7 @@ pub fn create_bot(req: CreateBotRequest) -> CreateBotResponse
     w.field_opt("botMembers", req.bot_members)
     w.field_opt("errorLogSettings", req.error_log_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_BOT, to, move call, move about)? {
@@ -588,7 +588,7 @@ pub fn create_export(req: CreateExportRequest) -> CreateExportResponse
     w.field("fileFormat", req.file_format)
     w.field_opt("filePassword", req.file_password)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_EXPORT, to, move call, move about)? {
@@ -800,7 +800,7 @@ pub fn create_resource_policy_statement(req: CreateResourcePolicyStatementReques
     w.field("action", req.action)
     w.field_opt("condition", req.condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE_POLICY_STATEMENT, to, move call, move about)? {
@@ -3012,7 +3012,7 @@ pub fn list_aggregated_utterances(req: ListAggregatedUtterancesRequest) -> ListA
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AGGREGATED_UTTERANCES, to, move call, move about)? {
@@ -3311,7 +3311,7 @@ pub fn list_bot_locales(req: ListBotLocalesRequest) -> ListBotLocalesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BOT_LOCALES, to, move call, move about)? {
@@ -3498,7 +3498,7 @@ pub fn list_bot_resource_generations(req: ListBotResourceGenerationsRequest) -> 
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BOT_RESOURCE_GENERATIONS, to, move call, move about)? {
@@ -3562,7 +3562,7 @@ pub fn list_bots(req: ListBotsRequest) -> ListBotsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BOTS, to, move call, move about)? {
@@ -3633,7 +3633,7 @@ pub fn list_bot_version_replicas(req: ListBotVersionReplicasRequest) -> ListBotV
     w.field_opt("nextToken", req.next_token)
     w.field_opt("sortBy", req.sort_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BOT_VERSION_REPLICAS, to, move call, move about)? {
@@ -3706,7 +3706,7 @@ pub fn list_bot_versions(req: ListBotVersionsRequest) -> ListBotVersionsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BOT_VERSIONS, to, move call, move about)? {
@@ -3778,7 +3778,7 @@ pub fn list_built_in_intents(req: ListBuiltInIntentsRequest) -> ListBuiltInInten
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILT_IN_INTENTS, to, move call, move about)? {
@@ -3846,7 +3846,7 @@ pub fn list_built_in_slot_types(req: ListBuiltInSlotTypesRequest) -> ListBuiltIn
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUILT_IN_SLOT_TYPES, to, move call, move about)? {
@@ -3986,7 +3986,7 @@ pub fn list_exports(req: ListExportsRequest) -> ListExportsResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("localeId", req.locale_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EXPORTS, to, move call, move about)? {
@@ -4051,7 +4051,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("localeId", req.locale_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_IMPORTS, to, move call, move about)? {
@@ -4280,7 +4280,7 @@ pub fn list_intents(req: ListIntentsRequest) -> ListIntentsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_INTENTS, to, move call, move about)? {
@@ -4698,7 +4698,7 @@ pub fn list_slots(req: ListSlotsRequest) -> ListSlotsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SLOTS, to, move call, move about)? {
@@ -4773,7 +4773,7 @@ pub fn list_slot_types(req: ListSlotTypesRequest) -> ListSlotTypesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SLOT_TYPES, to, move call, move about)? {
@@ -4888,7 +4888,7 @@ pub fn list_test_execution_result_items(req: ListTestExecutionResultItemsRequest
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TEST_EXECUTION_RESULT_ITEMS, to, move call, move about)? {
@@ -4952,7 +4952,7 @@ pub fn list_test_executions(req: ListTestExecutionsRequest) -> ListTestExecution
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TEST_EXECUTIONS, to, move call, move about)? {
@@ -5085,7 +5085,7 @@ pub fn list_test_sets(req: ListTestSetsRequest) -> ListTestSetsResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TEST_SETS, to, move call, move about)? {
@@ -5346,7 +5346,7 @@ pub fn search_associated_transcripts(req: SearchAssociatedTranscriptsRequest) ->
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextIndex", req.next_index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_ASSOCIATED_TRANSCRIPTS, to, move call, move about)? {
@@ -5404,7 +5404,7 @@ pub fn start_bot_analyzer(req: StartBotAnalyzerRequest) -> StartBotAnalyzerRespo
     w.field_opt("localeId", req.locale_id)
     w.field_opt("botVersion", req.bot_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_BOT_ANALYZER, to, move call, move about)? {
@@ -5645,7 +5645,7 @@ pub fn start_test_execution(req: StartTestExecutionRequest) -> StartTestExecutio
     w.field("apiMode", req.api_mode)
     w.field_opt("testExecutionModality", req.test_execution_modality)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TEST_EXECUTION, to, move call, move about)? {
@@ -5963,7 +5963,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     w.field_opt("botMembers", req.bot_members)
     w.field_opt("errorLogSettings", req.error_log_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BOT, to, move call, move about)? {

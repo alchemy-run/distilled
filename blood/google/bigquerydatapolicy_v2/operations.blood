@@ -99,7 +99,7 @@ pub fn create_projects_locations_data_policies(req: CreateProjectsLocationsDataP
     w.field_opt("dataPolicy", req.data_policy)
     w.field_opt("dataPolicyId", req.data_policy_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DATA_POLICIES, to, move call, move about)? {
@@ -360,7 +360,7 @@ pub fn patch_projects_locations_data_policies(req: PatchProjectsLocationsDataPol
     w.field_opt("policyTag", req.policy_tag)
     w.field_opt("dataGovernanceTag", req.data_governance_tag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DATA_POLICIES, to, move call, move about)? {
@@ -462,7 +462,7 @@ pub fn set_iam_policy_projects_locations_data_policies(req: SetIamPolicyProjects
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DATA_POLICIES, to, move call, move about)? {

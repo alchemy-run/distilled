@@ -180,7 +180,7 @@ pub fn create_experiments_end(req: CreateExperimentsEndRequest) -> ExperimentOut
     w.field_patch("repository", req.repository)
     w.field_opt("set_repository_as_team_default", req.set_repository_as_team_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENTS_END, to, move call, move about)? {
@@ -319,7 +319,7 @@ pub fn create_experiments_metrics_recalculation(req: CreateExperimentsMetricsRec
     w.begin_object()
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENTS_METRICS_RECALCULATION, to, move call, move about)? {
@@ -496,7 +496,7 @@ pub fn create_experiments_session_bucket(req: CreateExperimentsSessionBucketRequ
     w.field_patch("variant", req.variant)
     w.field_opt("limit", req.limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENTS_SESSION_BUCKET, to, move call, move about)? {
@@ -652,7 +652,7 @@ pub fn create_experiments_ship_variant(req: CreateExperimentsShipVariantRequest)
     w.field_opt("feature_flag_version", req.feature_flag_version)
     w.field_opt("release_to_everyone", req.release_to_everyone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPERIMENTS_SHIP_VARIANT, to, move call, move about)? {
@@ -787,7 +787,7 @@ pub fn experiments_bulk_update_tags_create(req: ExperimentsBulkUpdateTagsCreateR
     w.field_opt("action", req.action)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTS_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {
@@ -964,7 +964,7 @@ pub fn experiments_create_from_prompt_create(req: ExperimentsCreateFromPromptCre
     w.field_opt("feature_flag_key", req.feature_flag_key)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPERIMENTS_CREATE_FROM_PROMPT_CREATE, to, move call, move about)? {

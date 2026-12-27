@@ -146,7 +146,7 @@ pub fn add_new_region_to_active_active_subscription(req: AddNewRegionToActiveAct
     w.field_opt("respVersion", req.resp_version)
     w.field_opt("customerManagedKeyResourceName", req.customer_managed_key_resource_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_NEW_REGION_TO_ACTIVE_ACTIVE_SUBSCRIPTION, to, move call, move about)? {
@@ -304,7 +304,7 @@ pub fn create_active_active_private_link(req: CreateActiveActivePrivateLinkReque
     w.field("type", req.r#type)
     w.field_opt("alias", req.alias)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTIVE_ACTIVE_PRIVATE_LINK, to, move call, move about)? {
@@ -359,7 +359,7 @@ pub fn create_active_active_private_link_principal(req: CreateActiveActivePrivat
     w.field_opt("type", req.r#type)
     w.field_opt("alias", req.alias)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACTIVE_ACTIVE_PRIVATE_LINK_PRINCIPAL, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn create_cloud_account(req: CreateCloudAccountRequest) -> ()
     w.field("consolePassword", req.console_password)
     w.field_str("signInLoginUrl", req.sign_in_login_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLOUD_ACCOUNT, to, move call, move about)? {
@@ -676,7 +676,7 @@ pub fn create_cost_report(req: CreateCostReportRequest) -> ()
     w.field_opt("regions", req.regions)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COST_REPORT, to, move call, move about)? {
@@ -807,7 +807,7 @@ pub fn create_endpoints_redirection(req: CreateEndpointsRedirectionRequest) -> E
     w.field_opt("duplicateACLs", req.duplicate_ac_ls)
     w.field("migrationProtection", req.migration_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENDPOINTS_REDIRECTION, to, move call, move about)? {
@@ -933,7 +933,7 @@ pub fn create_memory_store(req: CreateMemoryStoreRequest) -> ()
     w.field_opt("customMemoryTypes", req.custom_memory_types)
     w.field_opt("extractionCadence", req.extraction_cadence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEMORY_STORE, to, move call, move about)? {
@@ -1035,7 +1035,7 @@ pub fn create_private_link(req: CreatePrivateLinkRequest) -> TaskStateUpdate
     w.field("type", req.r#type)
     w.field_opt("alias", req.alias)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIVATE_LINK, to, move call, move about)? {
@@ -1086,7 +1086,7 @@ pub fn create_private_link_principal(req: CreatePrivateLinkPrincipalRequest) -> 
     w.field_opt("type", req.r#type)
     w.field_opt("alias", req.alias)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRIVATE_LINK_PRINCIPAL, to, move call, move about)? {
@@ -1373,7 +1373,7 @@ pub fn create_subscription1(req: CreateSubscription1Request) -> ()
     w.field_opt("paymentMethod", req.payment_method)
     w.field_opt("paymentMethodId", req.payment_method_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBSCRIPTION1, to, move call, move about)? {
@@ -2110,7 +2110,7 @@ pub fn delete_fixed_database_by_id(req: DeleteFixedDatabaseByIDRequest) -> TaskS
     w.field_opt("enableDefaultUser", req.enable_default_user)
     w.field_opt("alerts", req.alerts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DELETE_FIXED_DATABASE_BY_ID, to, move call, move about)? {
@@ -6084,7 +6084,7 @@ pub fn import_database(req: ImportDatabaseRequest) -> TaskStateUpdate
     w.field("sourceType", req.source_type)
     w.field("importFromUri", req.import_from_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_DATABASE, to, move call, move about)? {
@@ -6137,7 +6137,7 @@ pub fn import_database1(req: ImportDatabase1Request) -> TaskStateUpdate
     w.field("sourceType", req.source_type)
     w.field("importFromUri", req.import_from_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_DATABASE1, to, move call, move about)? {
@@ -6716,7 +6716,7 @@ pub fn update_active_active_psc_service_endpoint(req: UpdateActiveActivePscServi
     w.field_opt("endpointConnectionName", req.endpoint_connection_name)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACTIVE_ACTIVE_PSC_SERVICE_ENDPOINT, to, move call, move about)? {
@@ -6939,7 +6939,7 @@ pub fn update_crdb_local_properties(req: UpdateCrdbLocalPropertiesRequest) -> Ta
     w.field_opt("dataEvictionPolicy", req.data_eviction_policy)
     w.field_opt("autoMinorVersionUpgrade", req.auto_minor_version_upgrade)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CRDB_LOCAL_PROPERTIES, to, move call, move about)? {
@@ -7015,7 +7015,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> TaskStateUpdate
     w.field_opt("autoMinorVersionUpgrade", req.auto_minor_version_upgrade)
     w.field_opt("queryPerformanceFactor", req.query_performance_factor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATABASE, to, move call, move about)? {
@@ -7071,7 +7071,7 @@ pub fn update_memory_store(req: UpdateMemoryStoreRequest) -> ()
     w.field_opt("updateCustomMemoryTypeStrategies", req.update_custom_memory_type_strategies)
     w.field_opt("extractionCadence", req.extraction_cadence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMORY_STORE, to, move call, move about)? {
@@ -7128,7 +7128,7 @@ pub fn update_psc_service_endpoint(req: UpdatePscServiceEndpointRequest) -> ()
     w.field_opt("endpointConnectionName", req.endpoint_connection_name)
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PSC_SERVICE_ENDPOINT, to, move call, move about)? {
@@ -7274,7 +7274,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> TaskStateUpdate
     w.field_opt("deletionGracePeriod", req.deletion_grace_period)
     w.field_opt("customerManagedKeys", req.customer_managed_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIPTION, to, move call, move about)? {
@@ -7323,7 +7323,7 @@ pub fn update_subscription1(req: UpdateSubscription1Request) -> ()
     w.field_opt("paymentMethod", req.payment_method)
     w.field_opt("paymentMethodId", req.payment_method_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIPTION1, to, move call, move about)? {
@@ -7421,7 +7421,7 @@ pub fn update_subscription_maintenance_windows(req: UpdateSubscriptionMaintenanc
     w.field("mode", req.mode)
     w.field_opt("windows", req.windows)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIPTION_MAINTENANCE_WINDOWS, to, move call, move about)? {
@@ -7770,7 +7770,7 @@ pub fn update_user(req: UpdateUserRequest) -> TaskStateUpdate
     w.field_str("name", req.name)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USER, to, move call, move about)? {

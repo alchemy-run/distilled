@@ -168,7 +168,7 @@ pub fn update_job_status(req: UpdateJobStatusRequest) -> Job
     w.field_opt("errorMessage", req.error_message)
     w.field_opt("resultMetadata", req.result_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_JOB_STATUS, to, move call, move about)? {

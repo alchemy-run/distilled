@@ -110,7 +110,7 @@ pub fn create_organizations_custom_constraints(req: CreateOrganizationsCustomCon
     w.field_opt("resourceTypes", req.resource_types)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_CUSTOM_CONSTRAINTS, to, move call, move about)? {
@@ -1245,7 +1245,7 @@ pub fn patch_organizations_custom_constraints(req: PatchOrganizationsCustomConst
     w.field_opt("resourceTypes", req.resource_types)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_CUSTOM_CONSTRAINTS, to, move call, move about)? {

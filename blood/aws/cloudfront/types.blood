@@ -17,10 +17,11 @@ pub struct ActiveTrustedKeyGroups {
 
 impl aws.FromXml for ActiveTrustedKeyGroups {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ActiveTrustedKeyGroups {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<KGKeyPairIds>(d, at, "Items", "KeyGroup")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<KGKeyPairIds>(d, at, mut near, "Items", "KeyGroup")?,
         }
     }
 }
@@ -41,10 +42,11 @@ pub struct ActiveTrustedSigners {
 
 impl aws.FromXml for ActiveTrustedSigners {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ActiveTrustedSigners {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<Signer>(d, at, "Items", "Signer")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<Signer>(d, at, mut near, "Items", "Signer")?,
         }
     }
 }
@@ -69,9 +71,10 @@ impl aws.ToXml for Aliases {
 
 impl aws.FromXml for Aliases {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Aliases {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "CNAME")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "CNAME")?,
         }
     }
 }
@@ -104,9 +107,10 @@ pub struct AliasICPRecordal {
 
 impl aws.FromXml for AliasICPRecordal {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AliasICPRecordal {
-            cname: aws.read_opt<str>(d, at, "CNAME")?,
-            icp_recordal_status: aws.read_opt<ICPRecordalStatus>(d, at, "ICPRecordalStatus")?,
+            cname: aws.read_opt<str>(d, at, mut near, "CNAME")?,
+            icp_recordal_status: aws.read_opt<ICPRecordalStatus>(d, at, mut near, "ICPRecordalStatus")?,
         }
     }
 }
@@ -142,10 +146,11 @@ impl aws.ToXml for AllowedMethods {
 
 impl aws.FromXml for AllowedMethods {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AllowedMethods {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<Method>(d, at, "Items", "Method")? ?? [],
-            cached_methods: aws.read_opt<CachedMethods>(d, at, "CachedMethods")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<Method>(d, at, mut near, "Items", "Method")? ?? [],
+            cached_methods: aws.read_opt<CachedMethods>(d, at, mut near, "CachedMethods")?,
         }
     }
 }
@@ -179,16 +184,17 @@ pub struct AnycastIpList {
 
 impl aws.FromXml for AnycastIpList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AnycastIpList {
-            id: aws.read_need<str>(d, at, "Id")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            ip_address_type: aws.read_opt<IpAddressType>(d, at, "IpAddressType")?,
-            ipam_config: aws.read_opt<IpamConfig>(d, at, "IpamConfig")?,
-            anycast_ips: aws.read_list<str>(d, at, "AnycastIps", "AnycastIp")? ?? [],
-            ip_count: aws.read_need<i64>(d, at, "IpCount")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            ip_address_type: aws.read_opt<IpAddressType>(d, at, mut near, "IpAddressType")?,
+            ipam_config: aws.read_opt<IpamConfig>(d, at, mut near, "IpamConfig")?,
+            anycast_ips: aws.read_list<str>(d, at, mut near, "AnycastIps", "AnycastIp")? ?? [],
+            ip_count: aws.read_need<i64>(d, at, mut near, "IpCount")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
         }
     }
 }
@@ -218,13 +224,14 @@ pub struct AnycastIpListCollection {
 
 impl aws.FromXml for AnycastIpListCollection {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AnycastIpListCollection {
-            items: aws.read_list<AnycastIpListSummary>(d, at, "Items", "AnycastIpListSummary")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
+            items: aws.read_list<AnycastIpListSummary>(d, at, mut near, "Items", "AnycastIpListSummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
         }
     }
 }
@@ -256,16 +263,17 @@ pub struct AnycastIpListSummary {
 
 impl aws.FromXml for AnycastIpListSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AnycastIpListSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            ip_count: aws.read_need<i64>(d, at, "IpCount")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            ip_address_type: aws.read_opt<IpAddressType>(d, at, "IpAddressType")?,
-            e_tag: aws.read_opt<str>(d, at, "ETag")?,
-            ipam_config: aws.read_opt<IpamConfig>(d, at, "IpamConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            ip_count: aws.read_need<i64>(d, at, mut near, "IpCount")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            ip_address_type: aws.read_opt<IpAddressType>(d, at, mut near, "IpAddressType")?,
+            e_tag: aws.read_opt<str>(d, at, mut near, "ETag")?,
+            ipam_config: aws.read_opt<IpamConfig>(d, at, mut near, "IpamConfig")?,
         }
     }
 }
@@ -308,9 +316,10 @@ pub struct AssociateDistributionTenantWebACLResult {
 
 impl aws.FromXml for AssociateDistributionTenantWebACLResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssociateDistributionTenantWebACLResult {
-            id: aws.read_opt<str>(d, at, "Id")?,
-            web_acl_arn: aws.read_opt<str>(d, at, "WebACLArn")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
+            web_acl_arn: aws.read_opt<str>(d, at, mut near, "WebACLArn")?,
         }
     }
 }
@@ -336,9 +345,10 @@ pub struct AssociateDistributionWebACLResult {
 
 impl aws.FromXml for AssociateDistributionWebACLResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         AssociateDistributionWebACLResult {
-            id: aws.read_opt<str>(d, at, "Id")?,
-            web_acl_arn: aws.read_opt<str>(d, at, "WebACLArn")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
+            web_acl_arn: aws.read_opt<str>(d, at, mut near, "WebACLArn")?,
         }
     }
 }
@@ -625,27 +635,28 @@ impl aws.ToXml for CacheBehavior {
 
 impl aws.FromXml for CacheBehavior {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheBehavior {
-            path_pattern: aws.read_need<str>(d, at, "PathPattern")?,
-            target_origin_id: aws.read_need<str>(d, at, "TargetOriginId")?,
-            trusted_signers: aws.read_opt<TrustedSigners>(d, at, "TrustedSigners")?,
-            trusted_key_groups: aws.read_opt<TrustedKeyGroups>(d, at, "TrustedKeyGroups")?,
-            viewer_protocol_policy: aws.read_need<ViewerProtocolPolicy>(d, at, "ViewerProtocolPolicy")?,
-            allowed_methods: aws.read_opt<AllowedMethods>(d, at, "AllowedMethods")?,
-            smooth_streaming: aws.read_opt<bool>(d, at, "SmoothStreaming")?,
-            compress: aws.read_opt<bool>(d, at, "Compress")?,
-            lambda_function_associations: aws.read_opt<LambdaFunctionAssociations>(d, at, "LambdaFunctionAssociations")?,
-            function_associations: aws.read_opt<FunctionAssociations>(d, at, "FunctionAssociations")?,
-            field_level_encryption_id: aws.read_opt<str>(d, at, "FieldLevelEncryptionId")?,
-            realtime_log_config_arn: aws.read_opt<str>(d, at, "RealtimeLogConfigArn")?,
-            cache_policy_id: aws.read_opt<str>(d, at, "CachePolicyId")?,
-            origin_request_policy_id: aws.read_opt<str>(d, at, "OriginRequestPolicyId")?,
-            response_headers_policy_id: aws.read_opt<str>(d, at, "ResponseHeadersPolicyId")?,
-            grpc_config: aws.read_opt<GrpcConfig>(d, at, "GrpcConfig")?,
-            forwarded_values: aws.read_opt<ForwardedValues>(d, at, "ForwardedValues")?,
-            min_ttl: aws.read_opt<i64>(d, at, "MinTTL")?,
-            default_ttl: aws.read_opt<i64>(d, at, "DefaultTTL")?,
-            max_ttl: aws.read_opt<i64>(d, at, "MaxTTL")?,
+            path_pattern: aws.read_need<str>(d, at, mut near, "PathPattern")?,
+            target_origin_id: aws.read_need<str>(d, at, mut near, "TargetOriginId")?,
+            trusted_signers: aws.read_opt<TrustedSigners>(d, at, mut near, "TrustedSigners")?,
+            trusted_key_groups: aws.read_opt<TrustedKeyGroups>(d, at, mut near, "TrustedKeyGroups")?,
+            viewer_protocol_policy: aws.read_need<ViewerProtocolPolicy>(d, at, mut near, "ViewerProtocolPolicy")?,
+            allowed_methods: aws.read_opt<AllowedMethods>(d, at, mut near, "AllowedMethods")?,
+            smooth_streaming: aws.read_opt<bool>(d, at, mut near, "SmoothStreaming")?,
+            compress: aws.read_opt<bool>(d, at, mut near, "Compress")?,
+            lambda_function_associations: aws.read_opt<LambdaFunctionAssociations>(d, at, mut near, "LambdaFunctionAssociations")?,
+            function_associations: aws.read_opt<FunctionAssociations>(d, at, mut near, "FunctionAssociations")?,
+            field_level_encryption_id: aws.read_opt<str>(d, at, mut near, "FieldLevelEncryptionId")?,
+            realtime_log_config_arn: aws.read_opt<str>(d, at, mut near, "RealtimeLogConfigArn")?,
+            cache_policy_id: aws.read_opt<str>(d, at, mut near, "CachePolicyId")?,
+            origin_request_policy_id: aws.read_opt<str>(d, at, mut near, "OriginRequestPolicyId")?,
+            response_headers_policy_id: aws.read_opt<str>(d, at, mut near, "ResponseHeadersPolicyId")?,
+            grpc_config: aws.read_opt<GrpcConfig>(d, at, mut near, "GrpcConfig")?,
+            forwarded_values: aws.read_opt<ForwardedValues>(d, at, mut near, "ForwardedValues")?,
+            min_ttl: aws.read_opt<i64>(d, at, mut near, "MinTTL")?,
+            default_ttl: aws.read_opt<i64>(d, at, mut near, "DefaultTTL")?,
+            max_ttl: aws.read_opt<i64>(d, at, mut near, "MaxTTL")?,
         }
     }
 }
@@ -668,9 +679,10 @@ impl aws.ToXml for CacheBehaviors {
 
 impl aws.FromXml for CacheBehaviors {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheBehaviors {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<CacheBehavior>(d, at, "Items", "CacheBehavior")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<CacheBehavior>(d, at, mut near, "Items", "CacheBehavior")?,
         }
     }
 }
@@ -704,9 +716,10 @@ impl aws.ToXml for CachedMethods {
 
 impl aws.FromXml for CachedMethods {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachedMethods {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<Method>(d, at, "Items", "Method")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<Method>(d, at, mut near, "Items", "Method")? ?? [],
         }
     }
 }
@@ -732,10 +745,11 @@ pub struct CachePolicy {
 
 impl aws.FromXml for CachePolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicy {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            cache_policy_config: aws.read_need<CachePolicyConfig>(d, at, "CachePolicyConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            cache_policy_config: aws.read_need<CachePolicyConfig>(d, at, mut near, "CachePolicyConfig")?,
         }
     }
 }
@@ -807,13 +821,14 @@ impl aws.ToXml for CachePolicyConfig {
 
 impl aws.FromXml for CachePolicyConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicyConfig {
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            default_ttl: aws.read_opt<i64>(d, at, "DefaultTTL")?,
-            max_ttl: aws.read_opt<i64>(d, at, "MaxTTL")?,
-            min_ttl: aws.read_need<i64>(d, at, "MinTTL")?,
-            parameters_in_cache_key_and_forwarded_to_origin: aws.read_opt<ParametersInCacheKeyAndForwardedToOrigin>(d, at, "ParametersInCacheKeyAndForwardedToOrigin")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            default_ttl: aws.read_opt<i64>(d, at, mut near, "DefaultTTL")?,
+            max_ttl: aws.read_opt<i64>(d, at, mut near, "MaxTTL")?,
+            min_ttl: aws.read_need<i64>(d, at, mut near, "MinTTL")?,
+            parameters_in_cache_key_and_forwarded_to_origin: aws.read_opt<ParametersInCacheKeyAndForwardedToOrigin>(d, at, mut near, "ParametersInCacheKeyAndForwardedToOrigin")?,
         }
     }
 }
@@ -861,9 +876,10 @@ impl aws.ToXml for CachePolicyCookiesConfig {
 
 impl aws.FromXml for CachePolicyCookiesConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicyCookiesConfig {
-            cookie_behavior: aws.read_need<CachePolicyCookieBehavior>(d, at, "CookieBehavior")?,
-            cookies: aws.read_opt<CookieNames>(d, at, "Cookies")?,
+            cookie_behavior: aws.read_need<CachePolicyCookieBehavior>(d, at, mut near, "CookieBehavior")?,
+            cookies: aws.read_opt<CookieNames>(d, at, mut near, "Cookies")?,
         }
     }
 }
@@ -904,9 +920,10 @@ impl aws.ToXml for CachePolicyHeadersConfig {
 
 impl aws.FromXml for CachePolicyHeadersConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicyHeadersConfig {
-            header_behavior: aws.read_need<CachePolicyHeaderBehavior>(d, at, "HeaderBehavior")?,
-            headers: aws.read_opt<Headers>(d, at, "Headers")?,
+            header_behavior: aws.read_need<CachePolicyHeaderBehavior>(d, at, mut near, "HeaderBehavior")?,
+            headers: aws.read_opt<Headers>(d, at, mut near, "Headers")?,
         }
     }
 }
@@ -927,11 +944,12 @@ pub struct CachePolicyList {
 
 impl aws.FromXml for CachePolicyList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicyList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<CachePolicySummary>(d, at, "Items", "CachePolicySummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<CachePolicySummary>(d, at, mut near, "Items", "CachePolicySummary")?,
         }
     }
 }
@@ -986,9 +1004,10 @@ impl aws.ToXml for CachePolicyQueryStringsConfig {
 
 impl aws.FromXml for CachePolicyQueryStringsConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicyQueryStringsConfig {
-            query_string_behavior: aws.read_need<CachePolicyQueryStringBehavior>(d, at, "QueryStringBehavior")?,
-            query_strings: aws.read_opt<QueryStringNames>(d, at, "QueryStrings")?,
+            query_string_behavior: aws.read_need<CachePolicyQueryStringBehavior>(d, at, mut near, "QueryStringBehavior")?,
+            query_strings: aws.read_opt<QueryStringNames>(d, at, mut near, "QueryStrings")?,
         }
     }
 }
@@ -1004,9 +1023,10 @@ pub struct CachePolicySummary {
 
 impl aws.FromXml for CachePolicySummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CachePolicySummary {
-            r#type: aws.read_need<CachePolicyType>(d, at, "Type")?,
-            cache_policy: aws.read_need<CachePolicy>(d, at, "CachePolicy")?,
+            r#type: aws.read_need<CachePolicyType>(d, at, mut near, "Type")?,
+            cache_policy: aws.read_need<CachePolicy>(d, at, mut near, "CachePolicy")?,
         }
     }
 }
@@ -1043,8 +1063,9 @@ impl aws.ToXml for CacheTagConfig {
 
 impl aws.FromXml for CacheTagConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CacheTagConfig {
-            header_name: aws.read_need<str>(d, at, "HeaderName")?,
+            header_name: aws.read_need<str>(d, at, mut near, "HeaderName")?,
         }
     }
 }
@@ -1063,8 +1084,9 @@ impl aws.ToXml for Certificate {
 
 impl aws.FromXml for Certificate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Certificate {
-            arn: aws.read_need<str>(d, at, "Arn")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
         }
     }
 }
@@ -1105,10 +1127,11 @@ pub struct CloudFrontOriginAccessIdentity {
 
 impl aws.FromXml for CloudFrontOriginAccessIdentity {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CloudFrontOriginAccessIdentity {
-            id: aws.read_need<str>(d, at, "Id")?,
-            s3_canonical_user_id: aws.read_need<str>(d, at, "S3CanonicalUserId")?,
-            cloud_front_origin_access_identity_config: aws.read_opt<CloudFrontOriginAccessIdentityConfig>(d, at, "CloudFrontOriginAccessIdentityConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            s3_canonical_user_id: aws.read_need<str>(d, at, mut near, "S3CanonicalUserId")?,
+            cloud_front_origin_access_identity_config: aws.read_opt<CloudFrontOriginAccessIdentityConfig>(d, at, mut near, "CloudFrontOriginAccessIdentityConfig")?,
         }
     }
 }
@@ -1142,9 +1165,10 @@ impl aws.ToXml for CloudFrontOriginAccessIdentityConfig {
 
 impl aws.FromXml for CloudFrontOriginAccessIdentityConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CloudFrontOriginAccessIdentityConfig {
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
-            comment: aws.read_need<str>(d, at, "Comment")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
+            comment: aws.read_need<str>(d, at, mut near, "Comment")?,
         }
     }
 }
@@ -1183,13 +1207,14 @@ pub struct CloudFrontOriginAccessIdentityList {
 
 impl aws.FromXml for CloudFrontOriginAccessIdentityList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CloudFrontOriginAccessIdentityList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<CloudFrontOriginAccessIdentitySummary>(d, at, "Items", "CloudFrontOriginAccessIdentitySummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<CloudFrontOriginAccessIdentitySummary>(d, at, mut near, "Items", "CloudFrontOriginAccessIdentitySummary")?,
         }
     }
 }
@@ -1207,10 +1232,11 @@ pub struct CloudFrontOriginAccessIdentitySummary {
 
 impl aws.FromXml for CloudFrontOriginAccessIdentitySummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CloudFrontOriginAccessIdentitySummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            s3_canonical_user_id: aws.read_need<str>(d, at, "S3CanonicalUserId")?,
-            comment: aws.read_need<str>(d, at, "Comment")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            s3_canonical_user_id: aws.read_need<str>(d, at, mut near, "S3CanonicalUserId")?,
+            comment: aws.read_need<str>(d, at, mut near, "Comment")?,
         }
     }
 }
@@ -1232,10 +1258,11 @@ pub struct ConflictingAlias {
 
 impl aws.FromXml for ConflictingAlias {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConflictingAlias {
-            alias: aws.read_opt<str>(d, at, "Alias")?,
-            distribution_id: aws.read_opt<str>(d, at, "DistributionId")?,
-            account_id: aws.read_opt<str>(d, at, "AccountId")?,
+            alias: aws.read_opt<str>(d, at, mut near, "Alias")?,
+            distribution_id: aws.read_opt<str>(d, at, mut near, "DistributionId")?,
+            account_id: aws.read_opt<str>(d, at, mut near, "AccountId")?,
         }
     }
 }
@@ -1259,11 +1286,12 @@ pub struct ConflictingAliasesList {
 
 impl aws.FromXml for ConflictingAliasesList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConflictingAliasesList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_opt<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_opt<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ConflictingAlias>(d, at, "Items", "ConflictingAlias")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_opt<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_opt<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ConflictingAlias>(d, at, mut near, "Items", "ConflictingAlias")?,
         }
     }
 }
@@ -1282,8 +1310,9 @@ impl aws.ToXml for ConnectionFunctionAssociation {
 
 impl aws.FromXml for ConnectionFunctionAssociation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionFunctionAssociation {
-            id: aws.read_need<str>(d, at, "Id")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
         }
     }
 }
@@ -1309,15 +1338,16 @@ pub struct ConnectionFunctionSummary {
 
 impl aws.FromXml for ConnectionFunctionSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionFunctionSummary {
-            name: aws.read_need<str>(d, at, "Name")?,
-            id: aws.read_need<str>(d, at, "Id")?,
-            connection_function_config: aws.read_need<FunctionConfig>(d, at, "ConnectionFunctionConfig")?,
-            connection_function_arn: aws.read_need<str>(d, at, "ConnectionFunctionArn")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            stage: aws.read_need<FunctionStage>(d, at, "Stage")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            connection_function_config: aws.read_need<FunctionConfig>(d, at, mut near, "ConnectionFunctionConfig")?,
+            connection_function_arn: aws.read_need<str>(d, at, mut near, "ConnectionFunctionArn")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            stage: aws.read_need<FunctionStage>(d, at, mut near, "Stage")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
         }
     }
 }
@@ -1338,12 +1368,13 @@ pub struct ConnectionFunctionTestResult {
 
 impl aws.FromXml for ConnectionFunctionTestResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionFunctionTestResult {
-            connection_function_summary: aws.read_opt<ConnectionFunctionSummary>(d, at, "ConnectionFunctionSummary")?,
-            compute_utilization: aws.read_opt<str>(d, at, "ComputeUtilization")?,
-            connection_function_execution_logs: aws.read_list<str>(d, at, "ConnectionFunctionExecutionLogs", "member")?,
-            connection_function_error_message: aws.read_opt<distilled.Secret>(d, at, "ConnectionFunctionErrorMessage")?,
-            connection_function_output: aws.read_opt<distilled.Secret>(d, at, "ConnectionFunctionOutput")?,
+            connection_function_summary: aws.read_opt<ConnectionFunctionSummary>(d, at, mut near, "ConnectionFunctionSummary")?,
+            compute_utilization: aws.read_opt<str>(d, at, mut near, "ComputeUtilization")?,
+            connection_function_execution_logs: aws.read_list<str>(d, at, mut near, "ConnectionFunctionExecutionLogs", "member")?,
+            connection_function_error_message: aws.read_opt<distilled.Secret>(d, at, mut near, "ConnectionFunctionErrorMessage")?,
+            connection_function_output: aws.read_opt<distilled.Secret>(d, at, mut near, "ConnectionFunctionOutput")?,
         }
     }
 }
@@ -1385,20 +1416,21 @@ pub struct ConnectionGroup {
 
 impl aws.FromXml for ConnectionGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionGroup {
-            id: aws.read_opt<str>(d, at, "Id")?,
-            name: aws.read_opt<str>(d, at, "Name")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            created_time: aws.read_opt<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_opt<str>(d, at, "LastModifiedTime")?,
-            tags: aws.read_opt<Tags>(d, at, "Tags")?,
-            ipv6_enabled: aws.read_opt<bool>(d, at, "Ipv6Enabled")?,
-            routing_endpoint: aws.read_opt<str>(d, at, "RoutingEndpoint")?,
-            anycast_ip_list_id: aws.read_opt<str>(d, at, "AnycastIpListId")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
-            is_default: aws.read_opt<bool>(d, at, "IsDefault")?,
-            viewer_fallback: aws.read_opt<ViewerFallback>(d, at, "ViewerFallback")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            created_time: aws.read_opt<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_opt<str>(d, at, mut near, "LastModifiedTime")?,
+            tags: aws.read_opt<Tags>(d, at, mut near, "Tags")?,
+            ipv6_enabled: aws.read_opt<bool>(d, at, mut near, "Ipv6Enabled")?,
+            routing_endpoint: aws.read_opt<str>(d, at, mut near, "RoutingEndpoint")?,
+            anycast_ip_list_id: aws.read_opt<str>(d, at, mut near, "AnycastIpListId")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            enabled: aws.read_opt<bool>(d, at, mut near, "Enabled")?,
+            is_default: aws.read_opt<bool>(d, at, mut near, "IsDefault")?,
+            viewer_fallback: aws.read_opt<ViewerFallback>(d, at, mut near, "ViewerFallback")?,
         }
     }
 }
@@ -1449,19 +1481,20 @@ pub struct ConnectionGroupSummary {
 
 impl aws.FromXml for ConnectionGroupSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ConnectionGroupSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            routing_endpoint: aws.read_need<str>(d, at, "RoutingEndpoint")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            e_tag: aws.read_need<str>(d, at, "ETag")?,
-            anycast_ip_list_id: aws.read_opt<str>(d, at, "AnycastIpListId")?,
-            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            is_default: aws.read_opt<bool>(d, at, "IsDefault")?,
-            viewer_fallback: aws.read_opt<ViewerFallback>(d, at, "ViewerFallback")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            routing_endpoint: aws.read_need<str>(d, at, mut near, "RoutingEndpoint")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            e_tag: aws.read_need<str>(d, at, mut near, "ETag")?,
+            anycast_ip_list_id: aws.read_opt<str>(d, at, mut near, "AnycastIpListId")?,
+            enabled: aws.read_opt<bool>(d, at, mut near, "Enabled")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            is_default: aws.read_opt<bool>(d, at, mut near, "IsDefault")?,
+            viewer_fallback: aws.read_opt<ViewerFallback>(d, at, mut near, "ViewerFallback")?,
         }
     }
 }
@@ -1498,10 +1531,11 @@ impl aws.ToXml for ContentTypeProfile {
 
 impl aws.FromXml for ContentTypeProfile {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContentTypeProfile {
-            format: aws.read_need<Format>(d, at, "Format")?,
-            profile_id: aws.read_opt<str>(d, at, "ProfileId")?,
-            content_type: aws.read_need<str>(d, at, "ContentType")?,
+            format: aws.read_need<Format>(d, at, mut near, "Format")?,
+            profile_id: aws.read_opt<str>(d, at, mut near, "ProfileId")?,
+            content_type: aws.read_need<str>(d, at, mut near, "ContentType")?,
         }
     }
 }
@@ -1526,9 +1560,10 @@ impl aws.ToXml for ContentTypeProfileConfig {
 
 impl aws.FromXml for ContentTypeProfileConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContentTypeProfileConfig {
-            forward_when_content_type_is_unknown: aws.read_need<bool>(d, at, "ForwardWhenContentTypeIsUnknown")?,
-            content_type_profiles: aws.read_opt<ContentTypeProfiles>(d, at, "ContentTypeProfiles")?,
+            forward_when_content_type_is_unknown: aws.read_need<bool>(d, at, mut near, "ForwardWhenContentTypeIsUnknown")?,
+            content_type_profiles: aws.read_opt<ContentTypeProfiles>(d, at, mut near, "ContentTypeProfiles")?,
         }
     }
 }
@@ -1550,9 +1585,10 @@ impl aws.ToXml for ContentTypeProfiles {
 
 impl aws.FromXml for ContentTypeProfiles {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContentTypeProfiles {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ContentTypeProfile>(d, at, "Items", "ContentTypeProfile")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ContentTypeProfile>(d, at, mut near, "Items", "ContentTypeProfile")?,
         }
     }
 }
@@ -1568,10 +1604,11 @@ pub struct ContinuousDeploymentPolicy {
 
 impl aws.FromXml for ContinuousDeploymentPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContinuousDeploymentPolicy {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            continuous_deployment_policy_config: aws.read_need<ContinuousDeploymentPolicyConfig>(d, at, "ContinuousDeploymentPolicyConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            continuous_deployment_policy_config: aws.read_need<ContinuousDeploymentPolicyConfig>(d, at, mut near, "ContinuousDeploymentPolicyConfig")?,
         }
     }
 }
@@ -1600,10 +1637,11 @@ impl aws.ToXml for ContinuousDeploymentPolicyConfig {
 
 impl aws.FromXml for ContinuousDeploymentPolicyConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContinuousDeploymentPolicyConfig {
-            staging_distribution_dns_names: aws.read_need<StagingDistributionDnsNames>(d, at, "StagingDistributionDnsNames")?,
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            traffic_config: aws.read_opt<TrafficConfig>(d, at, "TrafficConfig")?,
+            staging_distribution_dns_names: aws.read_need<StagingDistributionDnsNames>(d, at, mut near, "StagingDistributionDnsNames")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            traffic_config: aws.read_opt<TrafficConfig>(d, at, mut near, "TrafficConfig")?,
         }
     }
 }
@@ -1625,11 +1663,12 @@ pub struct ContinuousDeploymentPolicyList {
 
 impl aws.FromXml for ContinuousDeploymentPolicyList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContinuousDeploymentPolicyList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ContinuousDeploymentPolicySummary>(d, at, "Items", "ContinuousDeploymentPolicySummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ContinuousDeploymentPolicySummary>(d, at, mut near, "Items", "ContinuousDeploymentPolicySummary")?,
         }
     }
 }
@@ -1642,8 +1681,9 @@ pub struct ContinuousDeploymentPolicySummary {
 
 impl aws.FromXml for ContinuousDeploymentPolicySummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContinuousDeploymentPolicySummary {
-            continuous_deployment_policy: aws.read_need<ContinuousDeploymentPolicy>(d, at, "ContinuousDeploymentPolicy")?,
+            continuous_deployment_policy: aws.read_need<ContinuousDeploymentPolicy>(d, at, mut near, "ContinuousDeploymentPolicy")?,
         }
     }
 }
@@ -1680,9 +1720,10 @@ impl aws.ToXml for ContinuousDeploymentSingleHeaderConfig {
 
 impl aws.FromXml for ContinuousDeploymentSingleHeaderConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContinuousDeploymentSingleHeaderConfig {
-            header: aws.read_need<str>(d, at, "Header")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            header: aws.read_need<str>(d, at, mut near, "Header")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -1705,9 +1746,10 @@ impl aws.ToXml for ContinuousDeploymentSingleWeightConfig {
 
 impl aws.FromXml for ContinuousDeploymentSingleWeightConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ContinuousDeploymentSingleWeightConfig {
-            weight: aws.read_need<f64>(d, at, "Weight")?,
-            session_stickiness_config: aws.read_opt<SessionStickinessConfig>(d, at, "SessionStickinessConfig")?,
+            weight: aws.read_need<f64>(d, at, mut near, "Weight")?,
+            session_stickiness_config: aws.read_opt<SessionStickinessConfig>(d, at, mut near, "SessionStickinessConfig")?,
         }
     }
 }
@@ -1729,9 +1771,10 @@ impl aws.ToXml for CookieNames {
 
 impl aws.FromXml for CookieNames {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CookieNames {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Name")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Name")?,
         }
     }
 }
@@ -1793,9 +1836,10 @@ impl aws.ToXml for CookiePreference {
 
 impl aws.FromXml for CookiePreference {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CookiePreference {
-            forward: aws.read_need<ItemSelection>(d, at, "Forward")?,
-            whitelisted_names: aws.read_opt<CookieNames>(d, at, "WhitelistedNames")?,
+            forward: aws.read_need<ItemSelection>(d, at, mut near, "Forward")?,
+            whitelisted_names: aws.read_opt<CookieNames>(d, at, mut near, "WhitelistedNames")?,
         }
     }
 }
@@ -2223,8 +2267,9 @@ pub struct CreateRealtimeLogConfigResult {
 
 impl aws.FromXml for CreateRealtimeLogConfigResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CreateRealtimeLogConfigResult {
-            realtime_log_config: aws.read_opt<RealtimeLogConfig>(d, at, "RealtimeLogConfig")?,
+            realtime_log_config: aws.read_opt<RealtimeLogConfig>(d, at, mut near, "RealtimeLogConfig")?,
         }
     }
 }
@@ -2370,11 +2415,12 @@ impl aws.ToXml for CustomErrorResponse {
 
 impl aws.FromXml for CustomErrorResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CustomErrorResponse {
-            error_code: aws.read_need<i64>(d, at, "ErrorCode")?,
-            response_page_path: aws.read_opt<str>(d, at, "ResponsePagePath")?,
-            response_code: aws.read_opt<str>(d, at, "ResponseCode")?,
-            error_caching_min_ttl: aws.read_opt<i64>(d, at, "ErrorCachingMinTTL")?,
+            error_code: aws.read_need<i64>(d, at, mut near, "ErrorCode")?,
+            response_page_path: aws.read_opt<str>(d, at, mut near, "ResponsePagePath")?,
+            response_code: aws.read_opt<str>(d, at, mut near, "ResponseCode")?,
+            error_caching_min_ttl: aws.read_opt<i64>(d, at, mut near, "ErrorCachingMinTTL")?,
         }
     }
 }
@@ -2405,9 +2451,10 @@ impl aws.ToXml for CustomErrorResponses {
 
 impl aws.FromXml for CustomErrorResponses {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CustomErrorResponses {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<CustomErrorResponse>(d, at, "Items", "CustomErrorResponse")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<CustomErrorResponse>(d, at, mut near, "Items", "CustomErrorResponse")?,
         }
     }
 }
@@ -2431,9 +2478,10 @@ impl aws.ToXml for CustomHeaders {
 
 impl aws.FromXml for CustomHeaders {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CustomHeaders {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<OriginCustomHeader>(d, at, "Items", "OriginCustomHeader")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<OriginCustomHeader>(d, at, mut near, "Items", "OriginCustomHeader")?,
         }
     }
 }
@@ -2473,10 +2521,11 @@ impl aws.ToXml for Customizations {
 
 impl aws.FromXml for Customizations {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Customizations {
-            web_acl: aws.read_opt<WebAclCustomization>(d, at, "WebAcl")?,
-            certificate: aws.read_opt<Certificate>(d, at, "Certificate")?,
-            geo_restrictions: aws.read_opt<GeoRestrictionCustomization>(d, at, "GeoRestrictions")?,
+            web_acl: aws.read_opt<WebAclCustomization>(d, at, mut near, "WebAcl")?,
+            certificate: aws.read_opt<Certificate>(d, at, mut near, "Certificate")?,
+            geo_restrictions: aws.read_opt<GeoRestrictionCustomization>(d, at, mut near, "GeoRestrictions")?,
         }
     }
 }
@@ -2548,16 +2597,17 @@ impl aws.ToXml for CustomOriginConfig {
 
 impl aws.FromXml for CustomOriginConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         CustomOriginConfig {
-            http_port: aws.read_need<i64>(d, at, "HTTPPort")?,
-            https_port: aws.read_need<i64>(d, at, "HTTPSPort")?,
-            origin_protocol_policy: aws.read_need<OriginProtocolPolicy>(d, at, "OriginProtocolPolicy")?,
-            origin_ssl_protocols: aws.read_opt<OriginSslProtocols>(d, at, "OriginSslProtocols")?,
-            origin_read_timeout: aws.read_opt<i64>(d, at, "OriginReadTimeout")?,
-            origin_keepalive_timeout: aws.read_opt<i64>(d, at, "OriginKeepaliveTimeout")?,
-            ip_address_type: aws.read_opt<IpAddressType>(d, at, "IpAddressType")?,
-            origin_mtls_config: aws.read_opt<OriginMtlsConfig>(d, at, "OriginMtlsConfig")?,
-            origin_http_version: aws.read_opt<OriginHttpVersion>(d, at, "OriginHttpVersion")?,
+            http_port: aws.read_need<i64>(d, at, mut near, "HTTPPort")?,
+            https_port: aws.read_need<i64>(d, at, mut near, "HTTPSPort")?,
+            origin_protocol_policy: aws.read_need<OriginProtocolPolicy>(d, at, mut near, "OriginProtocolPolicy")?,
+            origin_ssl_protocols: aws.read_opt<OriginSslProtocols>(d, at, mut near, "OriginSslProtocols")?,
+            origin_read_timeout: aws.read_opt<i64>(d, at, mut near, "OriginReadTimeout")?,
+            origin_keepalive_timeout: aws.read_opt<i64>(d, at, mut near, "OriginKeepaliveTimeout")?,
+            ip_address_type: aws.read_opt<IpAddressType>(d, at, mut near, "IpAddressType")?,
+            origin_mtls_config: aws.read_opt<OriginMtlsConfig>(d, at, mut near, "OriginMtlsConfig")?,
+            origin_http_version: aws.read_opt<OriginHttpVersion>(d, at, mut near, "OriginHttpVersion")?,
         }
     }
 }
@@ -2781,26 +2831,27 @@ impl aws.ToXml for DefaultCacheBehavior {
 
 impl aws.FromXml for DefaultCacheBehavior {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DefaultCacheBehavior {
-            target_origin_id: aws.read_need<str>(d, at, "TargetOriginId")?,
-            trusted_signers: aws.read_opt<TrustedSigners>(d, at, "TrustedSigners")?,
-            trusted_key_groups: aws.read_opt<TrustedKeyGroups>(d, at, "TrustedKeyGroups")?,
-            viewer_protocol_policy: aws.read_need<ViewerProtocolPolicy>(d, at, "ViewerProtocolPolicy")?,
-            allowed_methods: aws.read_opt<AllowedMethods>(d, at, "AllowedMethods")?,
-            smooth_streaming: aws.read_opt<bool>(d, at, "SmoothStreaming")?,
-            compress: aws.read_opt<bool>(d, at, "Compress")?,
-            lambda_function_associations: aws.read_opt<LambdaFunctionAssociations>(d, at, "LambdaFunctionAssociations")?,
-            function_associations: aws.read_opt<FunctionAssociations>(d, at, "FunctionAssociations")?,
-            field_level_encryption_id: aws.read_opt<str>(d, at, "FieldLevelEncryptionId")?,
-            realtime_log_config_arn: aws.read_opt<str>(d, at, "RealtimeLogConfigArn")?,
-            cache_policy_id: aws.read_opt<str>(d, at, "CachePolicyId")?,
-            origin_request_policy_id: aws.read_opt<str>(d, at, "OriginRequestPolicyId")?,
-            response_headers_policy_id: aws.read_opt<str>(d, at, "ResponseHeadersPolicyId")?,
-            grpc_config: aws.read_opt<GrpcConfig>(d, at, "GrpcConfig")?,
-            forwarded_values: aws.read_opt<ForwardedValues>(d, at, "ForwardedValues")?,
-            min_ttl: aws.read_opt<i64>(d, at, "MinTTL")?,
-            default_ttl: aws.read_opt<i64>(d, at, "DefaultTTL")?,
-            max_ttl: aws.read_opt<i64>(d, at, "MaxTTL")?,
+            target_origin_id: aws.read_need<str>(d, at, mut near, "TargetOriginId")?,
+            trusted_signers: aws.read_opt<TrustedSigners>(d, at, mut near, "TrustedSigners")?,
+            trusted_key_groups: aws.read_opt<TrustedKeyGroups>(d, at, mut near, "TrustedKeyGroups")?,
+            viewer_protocol_policy: aws.read_need<ViewerProtocolPolicy>(d, at, mut near, "ViewerProtocolPolicy")?,
+            allowed_methods: aws.read_opt<AllowedMethods>(d, at, mut near, "AllowedMethods")?,
+            smooth_streaming: aws.read_opt<bool>(d, at, mut near, "SmoothStreaming")?,
+            compress: aws.read_opt<bool>(d, at, mut near, "Compress")?,
+            lambda_function_associations: aws.read_opt<LambdaFunctionAssociations>(d, at, mut near, "LambdaFunctionAssociations")?,
+            function_associations: aws.read_opt<FunctionAssociations>(d, at, mut near, "FunctionAssociations")?,
+            field_level_encryption_id: aws.read_opt<str>(d, at, mut near, "FieldLevelEncryptionId")?,
+            realtime_log_config_arn: aws.read_opt<str>(d, at, mut near, "RealtimeLogConfigArn")?,
+            cache_policy_id: aws.read_opt<str>(d, at, mut near, "CachePolicyId")?,
+            origin_request_policy_id: aws.read_opt<str>(d, at, mut near, "OriginRequestPolicyId")?,
+            response_headers_policy_id: aws.read_opt<str>(d, at, mut near, "ResponseHeadersPolicyId")?,
+            grpc_config: aws.read_opt<GrpcConfig>(d, at, mut near, "GrpcConfig")?,
+            forwarded_values: aws.read_opt<ForwardedValues>(d, at, mut near, "ForwardedValues")?,
+            min_ttl: aws.read_opt<i64>(d, at, mut near, "MinTTL")?,
+            default_ttl: aws.read_opt<i64>(d, at, mut near, "DefaultTTL")?,
+            max_ttl: aws.read_opt<i64>(d, at, mut near, "MaxTTL")?,
         }
     }
 }
@@ -3302,8 +3353,9 @@ pub struct DisassociateDistributionTenantWebACLResult {
 
 impl aws.FromXml for DisassociateDistributionTenantWebACLResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DisassociateDistributionTenantWebACLResult {
-            id: aws.read_opt<str>(d, at, "Id")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
         }
     }
 }
@@ -3325,8 +3377,9 @@ pub struct DisassociateDistributionWebACLResult {
 
 impl aws.FromXml for DisassociateDistributionWebACLResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DisassociateDistributionWebACLResult {
-            id: aws.read_opt<str>(d, at, "Id")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
         }
     }
 }
@@ -3371,17 +3424,18 @@ pub struct Distribution {
 
 impl aws.FromXml for Distribution {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Distribution {
-            id: aws.read_need<str>(d, at, "Id")?,
-            arn: aws.read_need<str>(d, at, "ARN")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            in_progress_invalidation_batches: aws.read_need<i64>(d, at, "InProgressInvalidationBatches")?,
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            active_trusted_signers: aws.read_opt<ActiveTrustedSigners>(d, at, "ActiveTrustedSigners")?,
-            active_trusted_key_groups: aws.read_opt<ActiveTrustedKeyGroups>(d, at, "ActiveTrustedKeyGroups")?,
-            distribution_config: aws.read_need<DistributionConfig>(d, at, "DistributionConfig")?,
-            alias_icp_recordals: aws.read_list<AliasICPRecordal>(d, at, "AliasICPRecordals", "AliasICPRecordal")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            arn: aws.read_need<str>(d, at, mut near, "ARN")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            in_progress_invalidation_batches: aws.read_need<i64>(d, at, mut near, "InProgressInvalidationBatches")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            active_trusted_signers: aws.read_opt<ActiveTrustedSigners>(d, at, mut near, "ActiveTrustedSigners")?,
+            active_trusted_key_groups: aws.read_opt<ActiveTrustedKeyGroups>(d, at, mut near, "ActiveTrustedKeyGroups")?,
+            distribution_config: aws.read_need<DistributionConfig>(d, at, mut near, "DistributionConfig")?,
+            alias_icp_recordals: aws.read_list<AliasICPRecordal>(d, at, mut near, "AliasICPRecordals", "AliasICPRecordal")?,
         }
     }
 }
@@ -3608,32 +3662,33 @@ impl aws.ToXml for DistributionConfig {
 
 impl aws.FromXml for DistributionConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionConfig {
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
-            aliases: aws.read_opt<Aliases>(d, at, "Aliases")?,
-            default_root_object: aws.read_opt<str>(d, at, "DefaultRootObject")?,
-            origins: aws.read_need<Origins>(d, at, "Origins")?,
-            origin_groups: aws.read_opt<OriginGroups>(d, at, "OriginGroups")?,
-            default_cache_behavior: aws.read_need<DefaultCacheBehavior>(d, at, "DefaultCacheBehavior")?,
-            cache_behaviors: aws.read_opt<CacheBehaviors>(d, at, "CacheBehaviors")?,
-            custom_error_responses: aws.read_opt<CustomErrorResponses>(d, at, "CustomErrorResponses")?,
-            comment: aws.read_need<distilled.Secret>(d, at, "Comment")?,
-            logging: aws.read_opt<LoggingConfig>(d, at, "Logging")?,
-            price_class: aws.read_opt<PriceClass>(d, at, "PriceClass")?,
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            viewer_certificate: aws.read_opt<ViewerCertificate>(d, at, "ViewerCertificate")?,
-            restrictions: aws.read_opt<Restrictions>(d, at, "Restrictions")?,
-            web_acl_id: aws.read_opt<str>(d, at, "WebACLId")?,
-            http_version: aws.read_opt<HttpVersion>(d, at, "HttpVersion")?,
-            is_ipv6_enabled: aws.read_opt<bool>(d, at, "IsIPV6Enabled")?,
-            continuous_deployment_policy_id: aws.read_opt<str>(d, at, "ContinuousDeploymentPolicyId")?,
-            staging: aws.read_opt<bool>(d, at, "Staging")?,
-            anycast_ip_list_id: aws.read_opt<str>(d, at, "AnycastIpListId")?,
-            tenant_config: aws.read_opt<TenantConfig>(d, at, "TenantConfig")?,
-            connection_mode: aws.read_opt<ConnectionMode>(d, at, "ConnectionMode")?,
-            viewer_mtls_config: aws.read_opt<ViewerMtlsConfig>(d, at, "ViewerMtlsConfig")?,
-            connection_function_association: aws.read_opt<ConnectionFunctionAssociation>(d, at, "ConnectionFunctionAssociation")?,
-            cache_tag_config: aws.read_opt<CacheTagConfig>(d, at, "CacheTagConfig")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
+            aliases: aws.read_opt<Aliases>(d, at, mut near, "Aliases")?,
+            default_root_object: aws.read_opt<str>(d, at, mut near, "DefaultRootObject")?,
+            origins: aws.read_need<Origins>(d, at, mut near, "Origins")?,
+            origin_groups: aws.read_opt<OriginGroups>(d, at, mut near, "OriginGroups")?,
+            default_cache_behavior: aws.read_need<DefaultCacheBehavior>(d, at, mut near, "DefaultCacheBehavior")?,
+            cache_behaviors: aws.read_opt<CacheBehaviors>(d, at, mut near, "CacheBehaviors")?,
+            custom_error_responses: aws.read_opt<CustomErrorResponses>(d, at, mut near, "CustomErrorResponses")?,
+            comment: aws.read_need<distilled.Secret>(d, at, mut near, "Comment")?,
+            logging: aws.read_opt<LoggingConfig>(d, at, mut near, "Logging")?,
+            price_class: aws.read_opt<PriceClass>(d, at, mut near, "PriceClass")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            viewer_certificate: aws.read_opt<ViewerCertificate>(d, at, mut near, "ViewerCertificate")?,
+            restrictions: aws.read_opt<Restrictions>(d, at, mut near, "Restrictions")?,
+            web_acl_id: aws.read_opt<str>(d, at, mut near, "WebACLId")?,
+            http_version: aws.read_opt<HttpVersion>(d, at, mut near, "HttpVersion")?,
+            is_ipv6_enabled: aws.read_opt<bool>(d, at, mut near, "IsIPV6Enabled")?,
+            continuous_deployment_policy_id: aws.read_opt<str>(d, at, mut near, "ContinuousDeploymentPolicyId")?,
+            staging: aws.read_opt<bool>(d, at, mut near, "Staging")?,
+            anycast_ip_list_id: aws.read_opt<str>(d, at, mut near, "AnycastIpListId")?,
+            tenant_config: aws.read_opt<TenantConfig>(d, at, mut near, "TenantConfig")?,
+            connection_mode: aws.read_opt<ConnectionMode>(d, at, mut near, "ConnectionMode")?,
+            viewer_mtls_config: aws.read_opt<ViewerMtlsConfig>(d, at, mut near, "ViewerMtlsConfig")?,
+            connection_function_association: aws.read_opt<ConnectionFunctionAssociation>(d, at, mut near, "ConnectionFunctionAssociation")?,
+            cache_tag_config: aws.read_opt<CacheTagConfig>(d, at, mut near, "CacheTagConfig")?,
         }
     }
 }
@@ -3674,13 +3729,14 @@ pub struct DistributionIdList {
 
 impl aws.FromXml for DistributionIdList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionIdList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "DistributionId")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "DistributionId")?,
         }
     }
 }
@@ -3696,9 +3752,10 @@ pub struct DistributionIdOwner {
 
 impl aws.FromXml for DistributionIdOwner {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionIdOwner {
-            distribution_id: aws.read_need<str>(d, at, "DistributionId")?,
-            owner_account_id: aws.read_need<str>(d, at, "OwnerAccountId")?,
+            distribution_id: aws.read_need<str>(d, at, mut near, "DistributionId")?,
+            owner_account_id: aws.read_need<str>(d, at, mut near, "OwnerAccountId")?,
         }
     }
 }
@@ -3728,13 +3785,14 @@ pub struct DistributionIdOwnerList {
 
 impl aws.FromXml for DistributionIdOwnerList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionIdOwnerList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<DistributionIdOwner>(d, at, "Items", "DistributionIdOwner")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<DistributionIdOwner>(d, at, mut near, "Items", "DistributionIdOwner")?,
         }
     }
 }
@@ -3763,13 +3821,14 @@ pub struct DistributionList {
 
 impl aws.FromXml for DistributionList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<DistributionSummary>(d, at, "Items", "DistributionSummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<DistributionSummary>(d, at, mut near, "Items", "DistributionSummary")?,
         }
     }
 }
@@ -3885,33 +3944,34 @@ pub struct DistributionSummary {
 
 impl aws.FromXml for DistributionSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            arn: aws.read_need<str>(d, at, "ARN")?,
-            e_tag: aws.read_opt<str>(d, at, "ETag")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            aliases: aws.read_need<Aliases>(d, at, "Aliases")?,
-            origins: aws.read_need<Origins>(d, at, "Origins")?,
-            origin_groups: aws.read_opt<OriginGroups>(d, at, "OriginGroups")?,
-            default_cache_behavior: aws.read_need<DefaultCacheBehavior>(d, at, "DefaultCacheBehavior")?,
-            cache_behaviors: aws.read_need<CacheBehaviors>(d, at, "CacheBehaviors")?,
-            custom_error_responses: aws.read_need<CustomErrorResponses>(d, at, "CustomErrorResponses")?,
-            comment: aws.read_need<distilled.Secret>(d, at, "Comment")?,
-            price_class: aws.read_need<PriceClass>(d, at, "PriceClass")?,
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            viewer_certificate: aws.read_need<ViewerCertificate>(d, at, "ViewerCertificate")?,
-            restrictions: aws.read_need<Restrictions>(d, at, "Restrictions")?,
-            web_acl_id: aws.read_opt<str>(d, at, "WebACLId")?,
-            http_version: aws.read_need<HttpVersion>(d, at, "HttpVersion")?,
-            is_ipv6_enabled: aws.read_need<bool>(d, at, "IsIPV6Enabled")?,
-            alias_icp_recordals: aws.read_list<AliasICPRecordal>(d, at, "AliasICPRecordals", "AliasICPRecordal")?,
-            staging: aws.read_need<bool>(d, at, "Staging")?,
-            connection_mode: aws.read_opt<ConnectionMode>(d, at, "ConnectionMode")?,
-            anycast_ip_list_id: aws.read_opt<str>(d, at, "AnycastIpListId")?,
-            viewer_mtls_config: aws.read_opt<ViewerMtlsConfig>(d, at, "ViewerMtlsConfig")?,
-            connection_function_association: aws.read_opt<ConnectionFunctionAssociation>(d, at, "ConnectionFunctionAssociation")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            arn: aws.read_need<str>(d, at, mut near, "ARN")?,
+            e_tag: aws.read_opt<str>(d, at, mut near, "ETag")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            aliases: aws.read_need<Aliases>(d, at, mut near, "Aliases")?,
+            origins: aws.read_need<Origins>(d, at, mut near, "Origins")?,
+            origin_groups: aws.read_opt<OriginGroups>(d, at, mut near, "OriginGroups")?,
+            default_cache_behavior: aws.read_need<DefaultCacheBehavior>(d, at, mut near, "DefaultCacheBehavior")?,
+            cache_behaviors: aws.read_need<CacheBehaviors>(d, at, mut near, "CacheBehaviors")?,
+            custom_error_responses: aws.read_need<CustomErrorResponses>(d, at, mut near, "CustomErrorResponses")?,
+            comment: aws.read_need<distilled.Secret>(d, at, mut near, "Comment")?,
+            price_class: aws.read_need<PriceClass>(d, at, mut near, "PriceClass")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            viewer_certificate: aws.read_need<ViewerCertificate>(d, at, mut near, "ViewerCertificate")?,
+            restrictions: aws.read_need<Restrictions>(d, at, mut near, "Restrictions")?,
+            web_acl_id: aws.read_opt<str>(d, at, mut near, "WebACLId")?,
+            http_version: aws.read_need<HttpVersion>(d, at, mut near, "HttpVersion")?,
+            is_ipv6_enabled: aws.read_need<bool>(d, at, mut near, "IsIPV6Enabled")?,
+            alias_icp_recordals: aws.read_list<AliasICPRecordal>(d, at, mut near, "AliasICPRecordals", "AliasICPRecordal")?,
+            staging: aws.read_need<bool>(d, at, mut near, "Staging")?,
+            connection_mode: aws.read_opt<ConnectionMode>(d, at, mut near, "ConnectionMode")?,
+            anycast_ip_list_id: aws.read_opt<str>(d, at, mut near, "AnycastIpListId")?,
+            viewer_mtls_config: aws.read_opt<ViewerMtlsConfig>(d, at, mut near, "ViewerMtlsConfig")?,
+            connection_function_association: aws.read_opt<ConnectionFunctionAssociation>(d, at, mut near, "ConnectionFunctionAssociation")?,
         }
     }
 }
@@ -3954,20 +4014,21 @@ pub struct DistributionTenant {
 
 impl aws.FromXml for DistributionTenant {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionTenant {
-            id: aws.read_opt<str>(d, at, "Id")?,
-            distribution_id: aws.read_opt<str>(d, at, "DistributionId")?,
-            name: aws.read_opt<str>(d, at, "Name")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            domains: aws.read_list<DomainResult>(d, at, "Domains", "member")?,
-            tags: aws.read_opt<Tags>(d, at, "Tags")?,
-            customizations: aws.read_opt<Customizations>(d, at, "Customizations")?,
-            parameters: aws.read_list<Parameter>(d, at, "Parameters", "member")?,
-            connection_group_id: aws.read_opt<str>(d, at, "ConnectionGroupId")?,
-            created_time: aws.read_opt<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_opt<str>(d, at, "LastModifiedTime")?,
-            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
+            distribution_id: aws.read_opt<str>(d, at, mut near, "DistributionId")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            domains: aws.read_list<DomainResult>(d, at, mut near, "Domains", "member")?,
+            tags: aws.read_opt<Tags>(d, at, mut near, "Tags")?,
+            customizations: aws.read_opt<Customizations>(d, at, mut near, "Customizations")?,
+            parameters: aws.read_list<Parameter>(d, at, mut near, "Parameters", "member")?,
+            connection_group_id: aws.read_opt<str>(d, at, mut near, "ConnectionGroupId")?,
+            created_time: aws.read_opt<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_opt<str>(d, at, mut near, "LastModifiedTime")?,
+            enabled: aws.read_opt<bool>(d, at, mut near, "Enabled")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -4025,19 +4086,20 @@ pub struct DistributionTenantSummary {
 
 impl aws.FromXml for DistributionTenantSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DistributionTenantSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            distribution_id: aws.read_need<str>(d, at, "DistributionId")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            domains: aws.read_list<DomainResult>(d, at, "Domains", "member")? ?? [],
-            connection_group_id: aws.read_opt<str>(d, at, "ConnectionGroupId")?,
-            customizations: aws.read_opt<Customizations>(d, at, "Customizations")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            e_tag: aws.read_need<str>(d, at, "ETag")?,
-            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            distribution_id: aws.read_need<str>(d, at, mut near, "DistributionId")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            domains: aws.read_list<DomainResult>(d, at, mut near, "Domains", "member")? ?? [],
+            connection_group_id: aws.read_opt<str>(d, at, mut near, "ConnectionGroupId")?,
+            customizations: aws.read_opt<Customizations>(d, at, mut near, "Customizations")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            e_tag: aws.read_need<str>(d, at, mut near, "ETag")?,
+            enabled: aws.read_opt<bool>(d, at, mut near, "Enabled")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -4061,10 +4123,11 @@ pub struct DnsConfiguration {
 
 impl aws.FromXml for DnsConfiguration {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DnsConfiguration {
-            domain: aws.read_need<str>(d, at, "Domain")?,
-            status: aws.read_need<DnsConfigurationStatus>(d, at, "Status")?,
-            reason: aws.read_opt<str>(d, at, "Reason")?,
+            domain: aws.read_need<str>(d, at, mut near, "Domain")?,
+            status: aws.read_need<DnsConfigurationStatus>(d, at, mut near, "Status")?,
+            reason: aws.read_opt<str>(d, at, mut near, "Reason")?,
         }
     }
 }
@@ -4095,11 +4158,12 @@ pub struct DomainConflict {
 
 impl aws.FromXml for DomainConflict {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DomainConflict {
-            domain: aws.read_need<str>(d, at, "Domain")?,
-            resource_type: aws.read_need<DistributionResourceType>(d, at, "ResourceType")?,
-            resource_id: aws.read_need<str>(d, at, "ResourceId")?,
-            account_id: aws.read_need<str>(d, at, "AccountId")?,
+            domain: aws.read_need<str>(d, at, mut near, "Domain")?,
+            resource_type: aws.read_need<DistributionResourceType>(d, at, mut near, "ResourceType")?,
+            resource_id: aws.read_need<str>(d, at, mut near, "ResourceId")?,
+            account_id: aws.read_need<str>(d, at, mut near, "AccountId")?,
         }
     }
 }
@@ -4173,12 +4237,13 @@ pub struct DomainResult {
 
 impl aws.FromXml for DomainResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DomainResult {
-            domain: aws.read_need<str>(d, at, "Domain")?,
-            status: aws.read_opt<DomainStatus>(d, at, "Status")?,
-            status_reason_code: aws.read_opt<StatusReasonCode>(d, at, "StatusReasonCode")?,
-            status_reason: aws.read_opt<str>(d, at, "StatusReason")?,
-            serve_on: aws.read_opt<ServeOn>(d, at, "ServeOn")?,
+            domain: aws.read_need<str>(d, at, mut near, "Domain")?,
+            status: aws.read_opt<DomainStatus>(d, at, mut near, "Status")?,
+            status_reason_code: aws.read_opt<StatusReasonCode>(d, at, mut near, "StatusReasonCode")?,
+            status_reason: aws.read_opt<str>(d, at, mut near, "StatusReason")?,
+            serve_on: aws.read_opt<ServeOn>(d, at, mut near, "ServeOn")?,
         }
     }
 }
@@ -4212,9 +4277,10 @@ impl aws.ToXml for EncryptionEntities {
 
 impl aws.FromXml for EncryptionEntities {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EncryptionEntities {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<EncryptionEntity>(d, at, "Items", "EncryptionEntity")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<EncryptionEntity>(d, at, mut near, "Items", "EncryptionEntity")?,
         }
     }
 }
@@ -4245,10 +4311,11 @@ impl aws.ToXml for EncryptionEntity {
 
 impl aws.FromXml for EncryptionEntity {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EncryptionEntity {
-            public_key_id: aws.read_need<str>(d, at, "PublicKeyId")?,
-            provider_id: aws.read_need<str>(d, at, "ProviderId")?,
-            field_patterns: aws.read_need<FieldPatterns>(d, at, "FieldPatterns")?,
+            public_key_id: aws.read_need<str>(d, at, mut near, "PublicKeyId")?,
+            provider_id: aws.read_need<str>(d, at, mut near, "ProviderId")?,
+            field_patterns: aws.read_need<FieldPatterns>(d, at, mut near, "FieldPatterns")?,
         }
     }
 }
@@ -4273,9 +4340,10 @@ impl aws.ToXml for EndPoint {
 
 impl aws.FromXml for EndPoint {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         EndPoint {
-            stream_type: aws.read_need<str>(d, at, "StreamType")?,
-            kinesis_stream_config: aws.read_opt<KinesisStreamConfig>(d, at, "KinesisStreamConfig")?,
+            stream_type: aws.read_need<str>(d, at, mut near, "StreamType")?,
+            kinesis_stream_config: aws.read_opt<KinesisStreamConfig>(d, at, mut near, "KinesisStreamConfig")?,
         }
     }
 }
@@ -4310,10 +4378,11 @@ pub struct FieldLevelEncryption {
 
 impl aws.FromXml for FieldLevelEncryption {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryption {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            field_level_encryption_config: aws.read_need<FieldLevelEncryptionConfig>(d, at, "FieldLevelEncryptionConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            field_level_encryption_config: aws.read_need<FieldLevelEncryptionConfig>(d, at, mut near, "FieldLevelEncryptionConfig")?,
         }
     }
 }
@@ -4346,11 +4415,12 @@ impl aws.ToXml for FieldLevelEncryptionConfig {
 
 impl aws.FromXml for FieldLevelEncryptionConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionConfig {
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            query_arg_profile_config: aws.read_opt<QueryArgProfileConfig>(d, at, "QueryArgProfileConfig")?,
-            content_type_profile_config: aws.read_opt<ContentTypeProfileConfig>(d, at, "ContentTypeProfileConfig")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            query_arg_profile_config: aws.read_opt<QueryArgProfileConfig>(d, at, mut near, "QueryArgProfileConfig")?,
+            content_type_profile_config: aws.read_opt<ContentTypeProfileConfig>(d, at, mut near, "ContentTypeProfileConfig")?,
         }
     }
 }
@@ -4371,11 +4441,12 @@ pub struct FieldLevelEncryptionList {
 
 impl aws.FromXml for FieldLevelEncryptionList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<FieldLevelEncryptionSummary>(d, at, "Items", "FieldLevelEncryptionSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<FieldLevelEncryptionSummary>(d, at, mut near, "Items", "FieldLevelEncryptionSummary")?,
         }
     }
 }
@@ -4395,10 +4466,11 @@ pub struct FieldLevelEncryptionProfile {
 
 impl aws.FromXml for FieldLevelEncryptionProfile {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionProfile {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            field_level_encryption_profile_config: aws.read_need<FieldLevelEncryptionProfileConfig>(d, at, "FieldLevelEncryptionProfileConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            field_level_encryption_profile_config: aws.read_need<FieldLevelEncryptionProfileConfig>(d, at, mut near, "FieldLevelEncryptionProfileConfig")?,
         }
     }
 }
@@ -4429,11 +4501,12 @@ impl aws.ToXml for FieldLevelEncryptionProfileConfig {
 
 impl aws.FromXml for FieldLevelEncryptionProfileConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionProfileConfig {
-            name: aws.read_need<str>(d, at, "Name")?,
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            encryption_entities: aws.read_need<EncryptionEntities>(d, at, "EncryptionEntities")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            encryption_entities: aws.read_need<EncryptionEntities>(d, at, mut near, "EncryptionEntities")?,
         }
     }
 }
@@ -4454,11 +4527,12 @@ pub struct FieldLevelEncryptionProfileList {
 
 impl aws.FromXml for FieldLevelEncryptionProfileList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionProfileList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<FieldLevelEncryptionProfileSummary>(d, at, "Items", "FieldLevelEncryptionProfileSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<FieldLevelEncryptionProfileSummary>(d, at, mut near, "Items", "FieldLevelEncryptionProfileSummary")?,
         }
     }
 }
@@ -4482,12 +4556,13 @@ pub struct FieldLevelEncryptionProfileSummary {
 
 impl aws.FromXml for FieldLevelEncryptionProfileSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionProfileSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            encryption_entities: aws.read_need<EncryptionEntities>(d, at, "EncryptionEntities")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            encryption_entities: aws.read_need<EncryptionEntities>(d, at, mut near, "EncryptionEntities")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
         }
     }
 }
@@ -4509,12 +4584,13 @@ pub struct FieldLevelEncryptionSummary {
 
 impl aws.FromXml for FieldLevelEncryptionSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldLevelEncryptionSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            query_arg_profile_config: aws.read_opt<QueryArgProfileConfig>(d, at, "QueryArgProfileConfig")?,
-            content_type_profile_config: aws.read_opt<ContentTypeProfileConfig>(d, at, "ContentTypeProfileConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            query_arg_profile_config: aws.read_opt<QueryArgProfileConfig>(d, at, mut near, "QueryArgProfileConfig")?,
+            content_type_profile_config: aws.read_opt<ContentTypeProfileConfig>(d, at, mut near, "ContentTypeProfileConfig")?,
         }
     }
 }
@@ -4536,9 +4612,10 @@ impl aws.ToXml for FieldPatterns {
 
 impl aws.FromXml for FieldPatterns {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FieldPatterns {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "FieldPattern")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "FieldPattern")?,
         }
     }
 }
@@ -4654,11 +4731,12 @@ impl aws.ToXml for ForwardedValues {
 
 impl aws.FromXml for ForwardedValues {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ForwardedValues {
-            query_string: aws.read_need<bool>(d, at, "QueryString")?,
-            cookies: aws.read_need<CookiePreference>(d, at, "Cookies")?,
-            headers: aws.read_opt<Headers>(d, at, "Headers")?,
-            query_string_cache_keys: aws.read_opt<QueryStringCacheKeys>(d, at, "QueryStringCacheKeys")?,
+            query_string: aws.read_need<bool>(d, at, mut near, "QueryString")?,
+            cookies: aws.read_need<CookiePreference>(d, at, mut near, "Cookies")?,
+            headers: aws.read_opt<Headers>(d, at, mut near, "Headers")?,
+            query_string_cache_keys: aws.read_opt<QueryStringCacheKeys>(d, at, mut near, "QueryStringCacheKeys")?,
         }
     }
 }
@@ -4696,9 +4774,10 @@ impl aws.ToXml for FunctionAssociation {
 
 impl aws.FromXml for FunctionAssociation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FunctionAssociation {
-            function_arn: aws.read_need<str>(d, at, "FunctionARN")?,
-            event_type: aws.read_need<EventType>(d, at, "EventType")?,
+            function_arn: aws.read_need<str>(d, at, mut near, "FunctionARN")?,
+            event_type: aws.read_need<EventType>(d, at, mut near, "EventType")?,
         }
     }
 }
@@ -4724,9 +4803,10 @@ impl aws.ToXml for FunctionAssociations {
 
 impl aws.FromXml for FunctionAssociations {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FunctionAssociations {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<FunctionAssociation>(d, at, "Items", "FunctionAssociation")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<FunctionAssociation>(d, at, mut near, "Items", "FunctionAssociation")?,
         }
     }
 }
@@ -4751,10 +4831,11 @@ impl aws.ToXml for FunctionConfig {
 
 impl aws.FromXml for FunctionConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FunctionConfig {
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            runtime: aws.read_need<FunctionRuntime>(d, at, "Runtime")?,
-            key_value_store_associations: aws.read_opt<KeyValueStoreAssociations>(d, at, "KeyValueStoreAssociations")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            runtime: aws.read_need<FunctionRuntime>(d, at, mut near, "Runtime")?,
+            key_value_store_associations: aws.read_opt<KeyValueStoreAssociations>(d, at, mut near, "KeyValueStoreAssociations")?,
         }
     }
 }
@@ -4775,11 +4856,12 @@ pub struct FunctionList {
 
 impl aws.FromXml for FunctionList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FunctionList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<FunctionSummary>(d, at, "Items", "FunctionSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<FunctionSummary>(d, at, mut near, "Items", "FunctionSummary")?,
         }
     }
 }
@@ -4803,11 +4885,12 @@ pub struct FunctionMetadata {
 
 impl aws.FromXml for FunctionMetadata {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FunctionMetadata {
-            function_arn: aws.read_need<str>(d, at, "FunctionARN")?,
-            stage: aws.read_opt<FunctionStage>(d, at, "Stage")?,
-            created_time: aws.read_opt<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
+            function_arn: aws.read_need<str>(d, at, mut near, "FunctionARN")?,
+            stage: aws.read_opt<FunctionStage>(d, at, mut near, "Stage")?,
+            created_time: aws.read_opt<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
         }
     }
 }
@@ -4850,11 +4933,12 @@ pub struct FunctionSummary {
 
 impl aws.FromXml for FunctionSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         FunctionSummary {
-            name: aws.read_need<str>(d, at, "Name")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            function_config: aws.read_need<FunctionConfig>(d, at, "FunctionConfig")?,
-            function_metadata: aws.read_need<FunctionMetadata>(d, at, "FunctionMetadata")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            function_config: aws.read_need<FunctionConfig>(d, at, mut near, "FunctionConfig")?,
+            function_metadata: aws.read_need<FunctionMetadata>(d, at, mut near, "FunctionMetadata")?,
         }
     }
 }
@@ -4897,10 +4981,11 @@ impl aws.ToXml for GeoRestriction {
 
 impl aws.FromXml for GeoRestriction {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GeoRestriction {
-            restriction_type: aws.read_need<GeoRestrictionType>(d, at, "RestrictionType")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Location")?,
+            restriction_type: aws.read_need<GeoRestrictionType>(d, at, mut near, "RestrictionType")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Location")?,
         }
     }
 }
@@ -4929,9 +5014,10 @@ impl aws.ToXml for GeoRestrictionCustomization {
 
 impl aws.FromXml for GeoRestrictionCustomization {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GeoRestrictionCustomization {
-            restriction_type: aws.read_need<GeoRestrictionType>(d, at, "RestrictionType")?,
-            locations: aws.read_list<str>(d, at, "Locations", "Location")?,
+            restriction_type: aws.read_need<GeoRestrictionType>(d, at, mut near, "RestrictionType")?,
+            locations: aws.read_list<str>(d, at, mut near, "Locations", "Location")?,
         }
     }
 }
@@ -5380,8 +5466,9 @@ pub struct GetRealtimeLogConfigResult {
 
 impl aws.FromXml for GetRealtimeLogConfigResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetRealtimeLogConfigResult {
-            realtime_log_config: aws.read_opt<RealtimeLogConfig>(d, at, "RealtimeLogConfig")?,
+            realtime_log_config: aws.read_opt<RealtimeLogConfig>(d, at, mut near, "RealtimeLogConfig")?,
         }
     }
 }
@@ -5402,9 +5489,10 @@ pub struct GetResourcePolicyResult {
 
 impl aws.FromXml for GetResourcePolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetResourcePolicyResult {
-            resource_arn: aws.read_opt<str>(d, at, "ResourceArn")?,
-            policy_document: aws.read_opt<str>(d, at, "PolicyDocument")?,
+            resource_arn: aws.read_opt<str>(d, at, mut near, "ResourceArn")?,
+            policy_document: aws.read_opt<str>(d, at, mut near, "PolicyDocument")?,
         }
     }
 }
@@ -5516,8 +5604,9 @@ impl aws.ToXml for GrpcConfig {
 
 impl aws.FromXml for GrpcConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GrpcConfig {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
         }
     }
 }
@@ -5539,9 +5628,10 @@ impl aws.ToXml for Headers {
 
 impl aws.FromXml for Headers {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Headers {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Name")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Name")?,
         }
     }
 }
@@ -5615,11 +5705,12 @@ pub struct Invalidation {
 
 impl aws.FromXml for Invalidation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Invalidation {
-            id: aws.read_need<str>(d, at, "Id")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            create_time: aws.read_need<str>(d, at, "CreateTime")?,
-            invalidation_batch: aws.read_need<InvalidationBatch>(d, at, "InvalidationBatch")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            create_time: aws.read_need<str>(d, at, mut near, "CreateTime")?,
+            invalidation_batch: aws.read_need<InvalidationBatch>(d, at, mut near, "InvalidationBatch")?,
         }
     }
 }
@@ -5656,9 +5747,10 @@ impl aws.ToXml for InvalidationBatch {
 
 impl aws.FromXml for InvalidationBatch {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         InvalidationBatch {
-            paths: aws.read_need<Paths>(d, at, "Paths")?,
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
+            paths: aws.read_need<Paths>(d, at, mut near, "Paths")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
         }
     }
 }
@@ -5690,13 +5782,14 @@ pub struct InvalidationList {
 
 impl aws.FromXml for InvalidationList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         InvalidationList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<InvalidationSummary>(d, at, "Items", "InvalidationSummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<InvalidationSummary>(d, at, mut near, "Items", "InvalidationSummary")?,
         }
     }
 }
@@ -5713,10 +5806,11 @@ pub struct InvalidationSummary {
 
 impl aws.FromXml for InvalidationSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         InvalidationSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            create_time: aws.read_need<str>(d, at, "CreateTime")?,
-            status: aws.read_need<str>(d, at, "Status")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            create_time: aws.read_need<str>(d, at, mut near, "CreateTime")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -5759,11 +5853,12 @@ impl aws.ToXml for IpamCidrConfig {
 
 impl aws.FromXml for IpamCidrConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IpamCidrConfig {
-            cidr: aws.read_need<str>(d, at, "Cidr")?,
-            ipam_pool_arn: aws.read_need<str>(d, at, "IpamPoolArn")?,
-            anycast_ip: aws.read_opt<str>(d, at, "AnycastIp")?,
-            status: aws.read_opt<IpamCidrStatus>(d, at, "Status")?,
+            cidr: aws.read_need<str>(d, at, mut near, "Cidr")?,
+            ipam_pool_arn: aws.read_need<str>(d, at, mut near, "IpamPoolArn")?,
+            anycast_ip: aws.read_opt<str>(d, at, mut near, "AnycastIp")?,
+            status: aws.read_opt<IpamCidrStatus>(d, at, mut near, "Status")?,
         }
     }
 }
@@ -5802,9 +5897,10 @@ pub struct IpamConfig {
 
 impl aws.FromXml for IpamConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         IpamConfig {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            ipam_cidr_configs: aws.read_list<IpamCidrConfig>(d, at, "IpamCidrConfigs", "IpamCidrConfig")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            ipam_cidr_configs: aws.read_list<IpamCidrConfig>(d, at, mut near, "IpamCidrConfigs", "IpamCidrConfig")? ?? [],
         }
     }
 }
@@ -5836,10 +5932,11 @@ pub struct KeyGroup {
 
 impl aws.FromXml for KeyGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyGroup {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            key_group_config: aws.read_need<KeyGroupConfig>(d, at, "KeyGroupConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            key_group_config: aws.read_need<KeyGroupConfig>(d, at, mut near, "KeyGroupConfig")?,
         }
     }
 }
@@ -5868,10 +5965,11 @@ impl aws.ToXml for KeyGroupConfig {
 
 impl aws.FromXml for KeyGroupConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyGroupConfig {
-            name: aws.read_need<str>(d, at, "Name")?,
-            items: aws.read_list<str>(d, at, "Items", "PublicKey")? ?? [],
-            comment: aws.read_opt<str>(d, at, "Comment")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "PublicKey")? ?? [],
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
         }
     }
 }
@@ -5892,11 +5990,12 @@ pub struct KeyGroupList {
 
 impl aws.FromXml for KeyGroupList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyGroupList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<KeyGroupSummary>(d, at, "Items", "KeyGroupSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<KeyGroupSummary>(d, at, mut near, "Items", "KeyGroupSummary")?,
         }
     }
 }
@@ -5909,8 +6008,9 @@ pub struct KeyGroupSummary {
 
 impl aws.FromXml for KeyGroupSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyGroupSummary {
-            key_group: aws.read_need<KeyGroup>(d, at, "KeyGroup")?,
+            key_group: aws.read_need<KeyGroup>(d, at, mut near, "KeyGroup")?,
         }
     }
 }
@@ -5925,9 +6025,10 @@ pub struct KeyPairIds {
 
 impl aws.FromXml for KeyPairIds {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyPairIds {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "KeyPairId")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "KeyPairId")?,
         }
     }
 }
@@ -5952,13 +6053,14 @@ pub struct KeyValueStore {
 
 impl aws.FromXml for KeyValueStore {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyValueStore {
-            name: aws.read_need<str>(d, at, "Name")?,
-            id: aws.read_need<str>(d, at, "Id")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            arn: aws.read_need<str>(d, at, "ARN")?,
-            status: aws.read_opt<str>(d, at, "Status")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            arn: aws.read_need<str>(d, at, mut near, "ARN")?,
+            status: aws.read_opt<str>(d, at, mut near, "Status")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
         }
     }
 }
@@ -5977,8 +6079,9 @@ impl aws.ToXml for KeyValueStoreAssociation {
 
 impl aws.FromXml for KeyValueStoreAssociation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyValueStoreAssociation {
-            key_value_store_arn: aws.read_need<str>(d, at, "KeyValueStoreARN")?,
+            key_value_store_arn: aws.read_need<str>(d, at, mut near, "KeyValueStoreARN")?,
         }
     }
 }
@@ -6000,9 +6103,10 @@ impl aws.ToXml for KeyValueStoreAssociations {
 
 impl aws.FromXml for KeyValueStoreAssociations {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyValueStoreAssociations {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<KeyValueStoreAssociation>(d, at, "Items", "KeyValueStoreAssociation")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<KeyValueStoreAssociation>(d, at, mut near, "Items", "KeyValueStoreAssociation")?,
         }
     }
 }
@@ -6021,11 +6125,12 @@ pub struct KeyValueStoreList {
 
 impl aws.FromXml for KeyValueStoreList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KeyValueStoreList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<KeyValueStore>(d, at, "Items", "KeyValueStore")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<KeyValueStore>(d, at, mut near, "Items", "KeyValueStore")?,
         }
     }
 }
@@ -6040,9 +6145,10 @@ pub struct KGKeyPairIds {
 
 impl aws.FromXml for KGKeyPairIds {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KGKeyPairIds {
-            key_group_id: aws.read_opt<str>(d, at, "KeyGroupId")?,
-            key_pair_ids: aws.read_opt<KeyPairIds>(d, at, "KeyPairIds")?,
+            key_group_id: aws.read_opt<str>(d, at, mut near, "KeyGroupId")?,
+            key_pair_ids: aws.read_opt<KeyPairIds>(d, at, mut near, "KeyPairIds")?,
         }
     }
 }
@@ -6070,9 +6176,10 @@ impl aws.ToXml for KinesisStreamConfig {
 
 impl aws.FromXml for KinesisStreamConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         KinesisStreamConfig {
-            role_arn: aws.read_need<str>(d, at, "RoleARN")?,
-            stream_arn: aws.read_need<str>(d, at, "StreamARN")?,
+            role_arn: aws.read_need<str>(d, at, mut near, "RoleARN")?,
+            stream_arn: aws.read_need<str>(d, at, mut near, "StreamARN")?,
         }
     }
 }
@@ -6114,10 +6221,11 @@ impl aws.ToXml for LambdaFunctionAssociation {
 
 impl aws.FromXml for LambdaFunctionAssociation {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LambdaFunctionAssociation {
-            lambda_function_arn: aws.read_need<str>(d, at, "LambdaFunctionARN")?,
-            event_type: aws.read_need<EventType>(d, at, "EventType")?,
-            include_body: aws.read_opt<bool>(d, at, "IncludeBody")?,
+            lambda_function_arn: aws.read_need<str>(d, at, mut near, "LambdaFunctionARN")?,
+            event_type: aws.read_need<EventType>(d, at, mut near, "EventType")?,
+            include_body: aws.read_opt<bool>(d, at, mut near, "IncludeBody")?,
         }
     }
 }
@@ -6149,9 +6257,10 @@ impl aws.ToXml for LambdaFunctionAssociations {
 
 impl aws.FromXml for LambdaFunctionAssociations {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LambdaFunctionAssociations {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<LambdaFunctionAssociation>(d, at, "Items", "LambdaFunctionAssociation")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<LambdaFunctionAssociation>(d, at, mut near, "Items", "LambdaFunctionAssociation")?,
         }
     }
 }
@@ -6251,9 +6360,10 @@ pub struct ListConnectionFunctionsResult {
 
 impl aws.FromXml for ListConnectionFunctionsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListConnectionFunctionsResult {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            connection_functions: aws.read_list<ConnectionFunctionSummary>(d, at, "ConnectionFunctions", "ConnectionFunctionSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            connection_functions: aws.read_list<ConnectionFunctionSummary>(d, at, mut near, "ConnectionFunctions", "ConnectionFunctionSummary")?,
         }
     }
 }
@@ -6277,9 +6387,10 @@ pub struct ListConnectionGroupsResult {
 
 impl aws.FromXml for ListConnectionGroupsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListConnectionGroupsResult {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            connection_groups: aws.read_list<ConnectionGroupSummary>(d, at, "ConnectionGroups", "ConnectionGroupSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            connection_groups: aws.read_list<ConnectionGroupSummary>(d, at, mut near, "ConnectionGroups", "ConnectionGroupSummary")?,
         }
     }
 }
@@ -6548,9 +6659,10 @@ pub struct ListDistributionTenantsByCustomizationResult {
 
 impl aws.FromXml for ListDistributionTenantsByCustomizationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListDistributionTenantsByCustomizationResult {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            distribution_tenant_list: aws.read_list<DistributionTenantSummary>(d, at, "DistributionTenantList", "DistributionTenantSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            distribution_tenant_list: aws.read_list<DistributionTenantSummary>(d, at, mut near, "DistributionTenantList", "DistributionTenantSummary")?,
         }
     }
 }
@@ -6573,9 +6685,10 @@ pub struct ListDistributionTenantsResult {
 
 impl aws.FromXml for ListDistributionTenantsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListDistributionTenantsResult {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            distribution_tenant_list: aws.read_list<DistributionTenantSummary>(d, at, "DistributionTenantList", "DistributionTenantSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            distribution_tenant_list: aws.read_list<DistributionTenantSummary>(d, at, mut near, "DistributionTenantList", "DistributionTenantSummary")?,
         }
     }
 }
@@ -6603,9 +6716,10 @@ pub struct ListDomainConflictsResult {
 
 impl aws.FromXml for ListDomainConflictsResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListDomainConflictsResult {
-            domain_conflicts: aws.read_list<DomainConflict>(d, at, "DomainConflicts", "DomainConflicts")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            domain_conflicts: aws.read_list<DomainConflict>(d, at, mut near, "DomainConflicts", "DomainConflicts")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
         }
     }
 }
@@ -6863,9 +6977,10 @@ pub struct ListTrustStoresResult {
 
 impl aws.FromXml for ListTrustStoresResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListTrustStoresResult {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            trust_store_list: aws.read_list<TrustStoreSummary>(d, at, "TrustStoreList", "TrustStoreSummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            trust_store_list: aws.read_list<TrustStoreSummary>(d, at, mut near, "TrustStoreList", "TrustStoreSummary")?,
         }
     }
 }
@@ -6927,11 +7042,12 @@ impl aws.ToXml for LoggingConfig {
 
 impl aws.FromXml for LoggingConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         LoggingConfig {
-            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
-            include_cookies: aws.read_opt<bool>(d, at, "IncludeCookies")?,
-            bucket: aws.read_opt<str>(d, at, "Bucket")?,
-            prefix: aws.read_opt<str>(d, at, "Prefix")?,
+            enabled: aws.read_opt<bool>(d, at, mut near, "Enabled")?,
+            include_cookies: aws.read_opt<bool>(d, at, mut near, "IncludeCookies")?,
+            bucket: aws.read_opt<str>(d, at, mut near, "Bucket")?,
+            prefix: aws.read_opt<str>(d, at, mut near, "Prefix")?,
         }
     }
 }
@@ -6963,11 +7079,12 @@ pub struct ManagedCertificateDetails {
 
 impl aws.FromXml for ManagedCertificateDetails {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ManagedCertificateDetails {
-            certificate_arn: aws.read_opt<str>(d, at, "CertificateArn")?,
-            certificate_status: aws.read_opt<ManagedCertificateStatus>(d, at, "CertificateStatus")?,
-            validation_token_host: aws.read_opt<ValidationTokenHost>(d, at, "ValidationTokenHost")?,
-            validation_token_details: aws.read_list<ValidationTokenDetail>(d, at, "ValidationTokenDetails", "member")?,
+            certificate_arn: aws.read_opt<str>(d, at, mut near, "CertificateArn")?,
+            certificate_status: aws.read_opt<ManagedCertificateStatus>(d, at, mut near, "CertificateStatus")?,
+            validation_token_host: aws.read_opt<ValidationTokenHost>(d, at, mut near, "ValidationTokenHost")?,
+            validation_token_details: aws.read_list<ValidationTokenDetail>(d, at, mut near, "ValidationTokenDetails", "member")?,
         }
     }
 }
@@ -7068,8 +7185,9 @@ impl aws.ToXml for MonitoringSubscription {
 
 impl aws.FromXml for MonitoringSubscription {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         MonitoringSubscription {
-            realtime_metrics_subscription_config: aws.read_opt<RealtimeMetricsSubscriptionConfig>(d, at, "RealtimeMetricsSubscriptionConfig")?,
+            realtime_metrics_subscription_config: aws.read_opt<RealtimeMetricsSubscriptionConfig>(d, at, mut near, "RealtimeMetricsSubscriptionConfig")?,
         }
     }
 }
@@ -7185,19 +7303,20 @@ impl aws.ToXml for Origin {
 
 impl aws.FromXml for Origin {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Origin {
-            id: aws.read_need<str>(d, at, "Id")?,
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            origin_path: aws.read_opt<str>(d, at, "OriginPath")?,
-            custom_headers: aws.read_opt<CustomHeaders>(d, at, "CustomHeaders")?,
-            s3_origin_config: aws.read_opt<S3OriginConfig>(d, at, "S3OriginConfig")?,
-            custom_origin_config: aws.read_opt<CustomOriginConfig>(d, at, "CustomOriginConfig")?,
-            vpc_origin_config: aws.read_opt<VpcOriginConfig>(d, at, "VpcOriginConfig")?,
-            connection_attempts: aws.read_opt<i64>(d, at, "ConnectionAttempts")?,
-            connection_timeout: aws.read_opt<i64>(d, at, "ConnectionTimeout")?,
-            response_completion_timeout: aws.read_opt<i64>(d, at, "ResponseCompletionTimeout")?,
-            origin_shield: aws.read_opt<OriginShield>(d, at, "OriginShield")?,
-            origin_access_control_id: aws.read_opt<str>(d, at, "OriginAccessControlId")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            origin_path: aws.read_opt<str>(d, at, mut near, "OriginPath")?,
+            custom_headers: aws.read_opt<CustomHeaders>(d, at, mut near, "CustomHeaders")?,
+            s3_origin_config: aws.read_opt<S3OriginConfig>(d, at, mut near, "S3OriginConfig")?,
+            custom_origin_config: aws.read_opt<CustomOriginConfig>(d, at, mut near, "CustomOriginConfig")?,
+            vpc_origin_config: aws.read_opt<VpcOriginConfig>(d, at, mut near, "VpcOriginConfig")?,
+            connection_attempts: aws.read_opt<i64>(d, at, mut near, "ConnectionAttempts")?,
+            connection_timeout: aws.read_opt<i64>(d, at, mut near, "ConnectionTimeout")?,
+            response_completion_timeout: aws.read_opt<i64>(d, at, mut near, "ResponseCompletionTimeout")?,
+            origin_shield: aws.read_opt<OriginShield>(d, at, mut near, "OriginShield")?,
+            origin_access_control_id: aws.read_opt<str>(d, at, mut near, "OriginAccessControlId")?,
         }
     }
 }
@@ -7212,9 +7331,10 @@ pub struct OriginAccessControl {
 
 impl aws.FromXml for OriginAccessControl {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginAccessControl {
-            id: aws.read_need<str>(d, at, "Id")?,
-            origin_access_control_config: aws.read_opt<OriginAccessControlConfig>(d, at, "OriginAccessControlConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            origin_access_control_config: aws.read_opt<OriginAccessControlConfig>(d, at, mut near, "OriginAccessControlConfig")?,
         }
     }
 }
@@ -7272,12 +7392,13 @@ impl aws.ToXml for OriginAccessControlConfig {
 
 impl aws.FromXml for OriginAccessControlConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginAccessControlConfig {
-            name: aws.read_need<str>(d, at, "Name")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            signing_protocol: aws.read_need<OriginAccessControlSigningProtocols>(d, at, "SigningProtocol")?,
-            signing_behavior: aws.read_need<OriginAccessControlSigningBehaviors>(d, at, "SigningBehavior")?,
-            origin_access_control_origin_type: aws.read_need<OriginAccessControlOriginTypes>(d, at, "OriginAccessControlOriginType")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            signing_protocol: aws.read_need<OriginAccessControlSigningProtocols>(d, at, mut near, "SigningProtocol")?,
+            signing_behavior: aws.read_need<OriginAccessControlSigningBehaviors>(d, at, mut near, "SigningBehavior")?,
+            origin_access_control_origin_type: aws.read_need<OriginAccessControlOriginTypes>(d, at, mut near, "OriginAccessControlOriginType")?,
         }
     }
 }
@@ -7303,13 +7424,14 @@ pub struct OriginAccessControlList {
 
 impl aws.FromXml for OriginAccessControlList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginAccessControlList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<OriginAccessControlSummary>(d, at, "Items", "OriginAccessControlSummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<OriginAccessControlSummary>(d, at, mut near, "Items", "OriginAccessControlSummary")?,
         }
     }
 }
@@ -7385,13 +7507,14 @@ pub struct OriginAccessControlSummary {
 
 impl aws.FromXml for OriginAccessControlSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginAccessControlSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            description: aws.read_opt<str>(d, at, "Description")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            signing_protocol: aws.read_need<OriginAccessControlSigningProtocols>(d, at, "SigningProtocol")?,
-            signing_behavior: aws.read_need<OriginAccessControlSigningBehaviors>(d, at, "SigningBehavior")?,
-            origin_access_control_origin_type: aws.read_need<OriginAccessControlOriginTypes>(d, at, "OriginAccessControlOriginType")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            description: aws.read_opt<str>(d, at, mut near, "Description")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            signing_protocol: aws.read_need<OriginAccessControlSigningProtocols>(d, at, mut near, "SigningProtocol")?,
+            signing_behavior: aws.read_need<OriginAccessControlSigningBehaviors>(d, at, mut near, "SigningBehavior")?,
+            origin_access_control_origin_type: aws.read_need<OriginAccessControlOriginTypes>(d, at, mut near, "OriginAccessControlOriginType")?,
         }
     }
 }
@@ -7417,9 +7540,10 @@ impl aws.ToXml for OriginCustomHeader {
 
 impl aws.FromXml for OriginCustomHeader {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginCustomHeader {
-            header_name: aws.read_need<str>(d, at, "HeaderName")?,
-            header_value: aws.read_need<distilled.Secret>(d, at, "HeaderValue")?,
+            header_name: aws.read_need<str>(d, at, mut near, "HeaderName")?,
+            header_value: aws.read_need<distilled.Secret>(d, at, mut near, "HeaderValue")?,
         }
     }
 }
@@ -7456,11 +7580,12 @@ impl aws.ToXml for OriginGroup {
 
 impl aws.FromXml for OriginGroup {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginGroup {
-            id: aws.read_need<str>(d, at, "Id")?,
-            failover_criteria: aws.read_need<OriginGroupFailoverCriteria>(d, at, "FailoverCriteria")?,
-            members: aws.read_need<OriginGroupMembers>(d, at, "Members")?,
-            selection_criteria: aws.read_opt<OriginGroupSelectionCriteria>(d, at, "SelectionCriteria")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            failover_criteria: aws.read_need<OriginGroupFailoverCriteria>(d, at, mut near, "FailoverCriteria")?,
+            members: aws.read_need<OriginGroupMembers>(d, at, mut near, "Members")?,
+            selection_criteria: aws.read_opt<OriginGroupSelectionCriteria>(d, at, mut near, "SelectionCriteria")?,
         }
     }
 }
@@ -7482,8 +7607,9 @@ impl aws.ToXml for OriginGroupFailoverCriteria {
 
 impl aws.FromXml for OriginGroupFailoverCriteria {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginGroupFailoverCriteria {
-            status_codes: aws.read_need<StatusCodes>(d, at, "StatusCodes")?,
+            status_codes: aws.read_need<StatusCodes>(d, at, mut near, "StatusCodes")?,
         }
     }
 }
@@ -7502,8 +7628,9 @@ impl aws.ToXml for OriginGroupMember {
 
 impl aws.FromXml for OriginGroupMember {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginGroupMember {
-            origin_id: aws.read_need<str>(d, at, "OriginId")?,
+            origin_id: aws.read_need<str>(d, at, mut near, "OriginId")?,
         }
     }
 }
@@ -7525,9 +7652,10 @@ impl aws.ToXml for OriginGroupMembers {
 
 impl aws.FromXml for OriginGroupMembers {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginGroupMembers {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<OriginGroupMember>(d, at, "Items", "OriginGroupMember")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<OriginGroupMember>(d, at, mut near, "Items", "OriginGroupMember")? ?? [],
         }
     }
 }
@@ -7549,9 +7677,10 @@ impl aws.ToXml for OriginGroups {
 
 impl aws.FromXml for OriginGroups {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginGroups {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<OriginGroup>(d, at, "Items", "OriginGroup")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<OriginGroup>(d, at, mut near, "Items", "OriginGroup")?,
         }
     }
 }
@@ -7600,8 +7729,9 @@ impl aws.ToXml for OriginMtlsConfig {
 
 impl aws.FromXml for OriginMtlsConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginMtlsConfig {
-            client_certificate_arn: aws.read_need<str>(d, at, "ClientCertificateArn")?,
+            client_certificate_arn: aws.read_need<str>(d, at, mut near, "ClientCertificateArn")?,
         }
     }
 }
@@ -7641,10 +7771,11 @@ pub struct OriginRequestPolicy {
 
 impl aws.FromXml for OriginRequestPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicy {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            origin_request_policy_config: aws.read_need<OriginRequestPolicyConfig>(d, at, "OriginRequestPolicyConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            origin_request_policy_config: aws.read_need<OriginRequestPolicyConfig>(d, at, mut near, "OriginRequestPolicyConfig")?,
         }
     }
 }
@@ -7687,12 +7818,13 @@ impl aws.ToXml for OriginRequestPolicyConfig {
 
 impl aws.FromXml for OriginRequestPolicyConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicyConfig {
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            headers_config: aws.read_need<OriginRequestPolicyHeadersConfig>(d, at, "HeadersConfig")?,
-            cookies_config: aws.read_need<OriginRequestPolicyCookiesConfig>(d, at, "CookiesConfig")?,
-            query_strings_config: aws.read_need<OriginRequestPolicyQueryStringsConfig>(d, at, "QueryStringsConfig")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            headers_config: aws.read_need<OriginRequestPolicyHeadersConfig>(d, at, mut near, "HeadersConfig")?,
+            cookies_config: aws.read_need<OriginRequestPolicyCookiesConfig>(d, at, mut near, "CookiesConfig")?,
+            query_strings_config: aws.read_need<OriginRequestPolicyQueryStringsConfig>(d, at, mut near, "QueryStringsConfig")?,
         }
     }
 }
@@ -7738,9 +7870,10 @@ impl aws.ToXml for OriginRequestPolicyCookiesConfig {
 
 impl aws.FromXml for OriginRequestPolicyCookiesConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicyCookiesConfig {
-            cookie_behavior: aws.read_need<OriginRequestPolicyCookieBehavior>(d, at, "CookieBehavior")?,
-            cookies: aws.read_opt<CookieNames>(d, at, "Cookies")?,
+            cookie_behavior: aws.read_need<OriginRequestPolicyCookieBehavior>(d, at, mut near, "CookieBehavior")?,
+            cookies: aws.read_opt<CookieNames>(d, at, mut near, "Cookies")?,
         }
     }
 }
@@ -7791,9 +7924,10 @@ impl aws.ToXml for OriginRequestPolicyHeadersConfig {
 
 impl aws.FromXml for OriginRequestPolicyHeadersConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicyHeadersConfig {
-            header_behavior: aws.read_need<OriginRequestPolicyHeaderBehavior>(d, at, "HeaderBehavior")?,
-            headers: aws.read_opt<Headers>(d, at, "Headers")?,
+            header_behavior: aws.read_need<OriginRequestPolicyHeaderBehavior>(d, at, mut near, "HeaderBehavior")?,
+            headers: aws.read_opt<Headers>(d, at, mut near, "Headers")?,
         }
     }
 }
@@ -7814,11 +7948,12 @@ pub struct OriginRequestPolicyList {
 
 impl aws.FromXml for OriginRequestPolicyList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicyList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<OriginRequestPolicySummary>(d, at, "Items", "OriginRequestPolicySummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<OriginRequestPolicySummary>(d, at, mut near, "Items", "OriginRequestPolicySummary")?,
         }
     }
 }
@@ -7871,9 +8006,10 @@ impl aws.ToXml for OriginRequestPolicyQueryStringsConfig {
 
 impl aws.FromXml for OriginRequestPolicyQueryStringsConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicyQueryStringsConfig {
-            query_string_behavior: aws.read_need<OriginRequestPolicyQueryStringBehavior>(d, at, "QueryStringBehavior")?,
-            query_strings: aws.read_opt<QueryStringNames>(d, at, "QueryStrings")?,
+            query_string_behavior: aws.read_need<OriginRequestPolicyQueryStringBehavior>(d, at, mut near, "QueryStringBehavior")?,
+            query_strings: aws.read_opt<QueryStringNames>(d, at, mut near, "QueryStrings")?,
         }
     }
 }
@@ -7889,9 +8025,10 @@ pub struct OriginRequestPolicySummary {
 
 impl aws.FromXml for OriginRequestPolicySummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginRequestPolicySummary {
-            r#type: aws.read_need<OriginRequestPolicyType>(d, at, "Type")?,
-            origin_request_policy: aws.read_need<OriginRequestPolicy>(d, at, "OriginRequestPolicy")?,
+            r#type: aws.read_need<OriginRequestPolicyType>(d, at, mut near, "Type")?,
+            origin_request_policy: aws.read_need<OriginRequestPolicy>(d, at, mut near, "OriginRequestPolicy")?,
         }
     }
 }
@@ -7925,9 +8062,10 @@ impl aws.ToXml for Origins {
 
 impl aws.FromXml for Origins {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Origins {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<Origin>(d, at, "Items", "Origin")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<Origin>(d, at, mut near, "Items", "Origin")? ?? [],
         }
     }
 }
@@ -7963,9 +8101,10 @@ impl aws.ToXml for OriginShield {
 
 impl aws.FromXml for OriginShield {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginShield {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            origin_shield_region: aws.read_opt<str>(d, at, "OriginShieldRegion")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            origin_shield_region: aws.read_opt<str>(d, at, mut near, "OriginShieldRegion")?,
         }
     }
 }
@@ -7989,9 +8128,10 @@ impl aws.ToXml for OriginSslProtocols {
 
 impl aws.FromXml for OriginSslProtocols {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         OriginSslProtocols {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<SslProtocol>(d, at, "Items", "SslProtocol")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<SslProtocol>(d, at, mut near, "Items", "SslProtocol")? ?? [],
         }
     }
 }
@@ -8015,9 +8155,10 @@ impl aws.ToXml for Parameter {
 
 impl aws.FromXml for Parameter {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Parameter {
-            name: aws.read_need<str>(d, at, "Name")?,
-            value: aws.read_need<str>(d, at, "Value")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -8041,9 +8182,10 @@ impl aws.ToXml for ParameterDefinition {
 
 impl aws.FromXml for ParameterDefinition {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ParameterDefinition {
-            name: aws.read_need<str>(d, at, "Name")?,
-            definition: aws.read_need<ParameterDefinitionSchema>(d, at, "Definition")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            definition: aws.read_need<ParameterDefinitionSchema>(d, at, mut near, "Definition")?,
         }
     }
 }
@@ -8062,8 +8204,9 @@ impl aws.ToXml for ParameterDefinitionSchema {
 
 impl aws.FromXml for ParameterDefinitionSchema {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ParameterDefinitionSchema {
-            string_schema: aws.read_opt<StringSchemaConfig>(d, at, "StringSchema")?,
+            string_schema: aws.read_opt<StringSchemaConfig>(d, at, mut near, "StringSchema")?,
         }
     }
 }
@@ -8143,12 +8286,13 @@ impl aws.ToXml for ParametersInCacheKeyAndForwardedToOrigin {
 
 impl aws.FromXml for ParametersInCacheKeyAndForwardedToOrigin {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ParametersInCacheKeyAndForwardedToOrigin {
-            enable_accept_encoding_gzip: aws.read_need<bool>(d, at, "EnableAcceptEncodingGzip")?,
-            enable_accept_encoding_brotli: aws.read_opt<bool>(d, at, "EnableAcceptEncodingBrotli")?,
-            headers_config: aws.read_need<CachePolicyHeadersConfig>(d, at, "HeadersConfig")?,
-            cookies_config: aws.read_need<CachePolicyCookiesConfig>(d, at, "CookiesConfig")?,
-            query_strings_config: aws.read_need<CachePolicyQueryStringsConfig>(d, at, "QueryStringsConfig")?,
+            enable_accept_encoding_gzip: aws.read_need<bool>(d, at, mut near, "EnableAcceptEncodingGzip")?,
+            enable_accept_encoding_brotli: aws.read_opt<bool>(d, at, mut near, "EnableAcceptEncodingBrotli")?,
+            headers_config: aws.read_need<CachePolicyHeadersConfig>(d, at, mut near, "HeadersConfig")?,
+            cookies_config: aws.read_need<CachePolicyCookiesConfig>(d, at, mut near, "CookiesConfig")?,
+            query_strings_config: aws.read_need<CachePolicyQueryStringsConfig>(d, at, mut near, "QueryStringsConfig")?,
         }
     }
 }
@@ -8175,9 +8319,10 @@ impl aws.ToXml for Paths {
 
 impl aws.FromXml for Paths {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Paths {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Path")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Path")?,
         }
     }
 }
@@ -8217,10 +8362,11 @@ pub struct PublicKey {
 
 impl aws.FromXml for PublicKey {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublicKey {
-            id: aws.read_need<str>(d, at, "Id")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            public_key_config: aws.read_need<PublicKeyConfig>(d, at, "PublicKeyConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            public_key_config: aws.read_need<PublicKeyConfig>(d, at, mut near, "PublicKeyConfig")?,
         }
     }
 }
@@ -8259,11 +8405,12 @@ impl aws.ToXml for PublicKeyConfig {
 
 impl aws.FromXml for PublicKeyConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublicKeyConfig {
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            encoded_key: aws.read_need<str>(d, at, "EncodedKey")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            encoded_key: aws.read_need<str>(d, at, mut near, "EncodedKey")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
         }
     }
 }
@@ -8288,11 +8435,12 @@ pub struct PublicKeyList {
 
 impl aws.FromXml for PublicKeyList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublicKeyList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<PublicKeySummary>(d, at, "Items", "PublicKeySummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<PublicKeySummary>(d, at, mut near, "Items", "PublicKeySummary")?,
         }
     }
 }
@@ -8314,12 +8462,13 @@ pub struct PublicKeySummary {
 
 impl aws.FromXml for PublicKeySummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PublicKeySummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            encoded_key: aws.read_need<str>(d, at, "EncodedKey")?,
-            comment: aws.read_opt<str>(d, at, "Comment")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            encoded_key: aws.read_need<str>(d, at, mut near, "EncodedKey")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
         }
     }
 }
@@ -8365,8 +8514,9 @@ pub struct PutResourcePolicyResult {
 
 impl aws.FromXml for PutResourcePolicyResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         PutResourcePolicyResult {
-            resource_arn: aws.read_opt<str>(d, at, "ResourceArn")?,
+            resource_arn: aws.read_opt<str>(d, at, mut near, "ResourceArn")?,
         }
     }
 }
@@ -8388,9 +8538,10 @@ impl aws.ToXml for QueryArgProfile {
 
 impl aws.FromXml for QueryArgProfile {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         QueryArgProfile {
-            query_arg: aws.read_need<str>(d, at, "QueryArg")?,
-            profile_id: aws.read_need<str>(d, at, "ProfileId")?,
+            query_arg: aws.read_need<str>(d, at, mut near, "QueryArg")?,
+            profile_id: aws.read_need<str>(d, at, mut near, "ProfileId")?,
         }
     }
 }
@@ -8413,9 +8564,10 @@ impl aws.ToXml for QueryArgProfileConfig {
 
 impl aws.FromXml for QueryArgProfileConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         QueryArgProfileConfig {
-            forward_when_query_arg_profile_is_unknown: aws.read_need<bool>(d, at, "ForwardWhenQueryArgProfileIsUnknown")?,
-            query_arg_profiles: aws.read_opt<QueryArgProfiles>(d, at, "QueryArgProfiles")?,
+            forward_when_query_arg_profile_is_unknown: aws.read_need<bool>(d, at, mut near, "ForwardWhenQueryArgProfileIsUnknown")?,
+            query_arg_profiles: aws.read_opt<QueryArgProfiles>(d, at, mut near, "QueryArgProfiles")?,
         }
     }
 }
@@ -8437,9 +8589,10 @@ impl aws.ToXml for QueryArgProfiles {
 
 impl aws.FromXml for QueryArgProfiles {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         QueryArgProfiles {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<QueryArgProfile>(d, at, "Items", "QueryArgProfile")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<QueryArgProfile>(d, at, mut near, "Items", "QueryArgProfile")?,
         }
     }
 }
@@ -8469,9 +8622,10 @@ impl aws.ToXml for QueryStringCacheKeys {
 
 impl aws.FromXml for QueryStringCacheKeys {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         QueryStringCacheKeys {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Name")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Name")?,
         }
     }
 }
@@ -8493,9 +8647,10 @@ impl aws.ToXml for QueryStringNames {
 
 impl aws.FromXml for QueryStringNames {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         QueryStringNames {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Name")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Name")?,
         }
     }
 }
@@ -8523,12 +8678,13 @@ pub struct RealtimeLogConfig {
 
 impl aws.FromXml for RealtimeLogConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RealtimeLogConfig {
-            arn: aws.read_need<str>(d, at, "ARN")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            sampling_rate: aws.read_need<i64>(d, at, "SamplingRate")?,
-            end_points: aws.read_list<EndPoint>(d, at, "EndPoints", "member")? ?? [],
-            fields: aws.read_list<str>(d, at, "Fields", "Field")? ?? [],
+            arn: aws.read_need<str>(d, at, mut near, "ARN")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            sampling_rate: aws.read_need<i64>(d, at, mut near, "SamplingRate")?,
+            end_points: aws.read_list<EndPoint>(d, at, mut near, "EndPoints", "member")? ?? [],
+            fields: aws.read_list<str>(d, at, mut near, "Fields", "Field")? ?? [],
         }
     }
 }
@@ -8553,12 +8709,13 @@ pub struct RealtimeLogConfigs {
 
 impl aws.FromXml for RealtimeLogConfigs {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RealtimeLogConfigs {
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            items: aws.read_list<RealtimeLogConfig>(d, at, "Items", "member")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            items: aws.read_list<RealtimeLogConfig>(d, at, mut near, "Items", "member")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
         }
     }
 }
@@ -8578,8 +8735,9 @@ impl aws.ToXml for RealtimeMetricsSubscriptionConfig {
 
 impl aws.FromXml for RealtimeMetricsSubscriptionConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         RealtimeMetricsSubscriptionConfig {
-            realtime_metrics_subscription_status: aws.read_need<RealtimeMetricsSubscriptionStatus>(d, at, "RealtimeMetricsSubscriptionStatus")?,
+            realtime_metrics_subscription_status: aws.read_need<RealtimeMetricsSubscriptionStatus>(d, at, mut near, "RealtimeMetricsSubscriptionStatus")?,
         }
     }
 }
@@ -8635,10 +8793,11 @@ pub struct ResponseHeadersPolicy {
 
 impl aws.FromXml for ResponseHeadersPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicy {
-            id: aws.read_need<str>(d, at, "Id")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            response_headers_policy_config: aws.read_need<ResponseHeadersPolicyConfig>(d, at, "ResponseHeadersPolicyConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            response_headers_policy_config: aws.read_need<ResponseHeadersPolicyConfig>(d, at, mut near, "ResponseHeadersPolicyConfig")?,
         }
     }
 }
@@ -8664,9 +8823,10 @@ impl aws.ToXml for ResponseHeadersPolicyAccessControlAllowHeaders {
 
 impl aws.FromXml for ResponseHeadersPolicyAccessControlAllowHeaders {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyAccessControlAllowHeaders {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Header")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Header")? ?? [],
         }
     }
 }
@@ -8697,9 +8857,10 @@ impl aws.ToXml for ResponseHeadersPolicyAccessControlAllowMethods {
 
 impl aws.FromXml for ResponseHeadersPolicyAccessControlAllowMethods {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyAccessControlAllowMethods {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ResponseHeadersPolicyAccessControlAllowMethodsValues>(d, at, "Items", "Method")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ResponseHeadersPolicyAccessControlAllowMethodsValues>(d, at, mut near, "Items", "Method")? ?? [],
         }
     }
 }
@@ -8744,9 +8905,10 @@ impl aws.ToXml for ResponseHeadersPolicyAccessControlAllowOrigins {
 
 impl aws.FromXml for ResponseHeadersPolicyAccessControlAllowOrigins {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyAccessControlAllowOrigins {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Origin")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Origin")? ?? [],
         }
     }
 }
@@ -8772,9 +8934,10 @@ impl aws.ToXml for ResponseHeadersPolicyAccessControlExposeHeaders {
 
 impl aws.FromXml for ResponseHeadersPolicyAccessControlExposeHeaders {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyAccessControlExposeHeaders {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "Header")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "Header")?,
         }
     }
 }
@@ -8817,14 +8980,15 @@ impl aws.ToXml for ResponseHeadersPolicyConfig {
 
 impl aws.FromXml for ResponseHeadersPolicyConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyConfig {
-            comment: aws.read_opt<str>(d, at, "Comment")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            cors_config: aws.read_opt<ResponseHeadersPolicyCorsConfig>(d, at, "CorsConfig")?,
-            security_headers_config: aws.read_opt<ResponseHeadersPolicySecurityHeadersConfig>(d, at, "SecurityHeadersConfig")?,
-            server_timing_headers_config: aws.read_opt<ResponseHeadersPolicyServerTimingHeadersConfig>(d, at, "ServerTimingHeadersConfig")?,
-            custom_headers_config: aws.read_opt<ResponseHeadersPolicyCustomHeadersConfig>(d, at, "CustomHeadersConfig")?,
-            remove_headers_config: aws.read_opt<ResponseHeadersPolicyRemoveHeadersConfig>(d, at, "RemoveHeadersConfig")?,
+            comment: aws.read_opt<str>(d, at, mut near, "Comment")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            cors_config: aws.read_opt<ResponseHeadersPolicyCorsConfig>(d, at, mut near, "CorsConfig")?,
+            security_headers_config: aws.read_opt<ResponseHeadersPolicySecurityHeadersConfig>(d, at, mut near, "SecurityHeadersConfig")?,
+            server_timing_headers_config: aws.read_opt<ResponseHeadersPolicyServerTimingHeadersConfig>(d, at, mut near, "ServerTimingHeadersConfig")?,
+            custom_headers_config: aws.read_opt<ResponseHeadersPolicyCustomHeadersConfig>(d, at, mut near, "CustomHeadersConfig")?,
+            remove_headers_config: aws.read_opt<ResponseHeadersPolicyRemoveHeadersConfig>(d, at, mut near, "RemoveHeadersConfig")?,
         }
     }
 }
@@ -8853,9 +9017,10 @@ impl aws.ToXml for ResponseHeadersPolicyContentSecurityPolicy {
 
 impl aws.FromXml for ResponseHeadersPolicyContentSecurityPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyContentSecurityPolicy {
-            override: aws.read_need<bool>(d, at, "Override")?,
-            content_security_policy: aws.read_need<str>(d, at, "ContentSecurityPolicy")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
+            content_security_policy: aws.read_need<str>(d, at, mut near, "ContentSecurityPolicy")?,
         }
     }
 }
@@ -8880,8 +9045,9 @@ impl aws.ToXml for ResponseHeadersPolicyContentTypeOptions {
 
 impl aws.FromXml for ResponseHeadersPolicyContentTypeOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyContentTypeOptions {
-            override: aws.read_need<bool>(d, at, "Override")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
         }
     }
 }
@@ -8949,14 +9115,15 @@ impl aws.ToXml for ResponseHeadersPolicyCorsConfig {
 
 impl aws.FromXml for ResponseHeadersPolicyCorsConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyCorsConfig {
-            access_control_allow_origins: aws.read_need<ResponseHeadersPolicyAccessControlAllowOrigins>(d, at, "AccessControlAllowOrigins")?,
-            access_control_allow_headers: aws.read_need<ResponseHeadersPolicyAccessControlAllowHeaders>(d, at, "AccessControlAllowHeaders")?,
-            access_control_allow_methods: aws.read_need<ResponseHeadersPolicyAccessControlAllowMethods>(d, at, "AccessControlAllowMethods")?,
-            access_control_allow_credentials: aws.read_need<bool>(d, at, "AccessControlAllowCredentials")?,
-            access_control_expose_headers: aws.read_opt<ResponseHeadersPolicyAccessControlExposeHeaders>(d, at, "AccessControlExposeHeaders")?,
-            access_control_max_age_sec: aws.read_opt<i64>(d, at, "AccessControlMaxAgeSec")?,
-            origin_override: aws.read_need<bool>(d, at, "OriginOverride")?,
+            access_control_allow_origins: aws.read_need<ResponseHeadersPolicyAccessControlAllowOrigins>(d, at, mut near, "AccessControlAllowOrigins")?,
+            access_control_allow_headers: aws.read_need<ResponseHeadersPolicyAccessControlAllowHeaders>(d, at, mut near, "AccessControlAllowHeaders")?,
+            access_control_allow_methods: aws.read_need<ResponseHeadersPolicyAccessControlAllowMethods>(d, at, mut near, "AccessControlAllowMethods")?,
+            access_control_allow_credentials: aws.read_need<bool>(d, at, mut near, "AccessControlAllowCredentials")?,
+            access_control_expose_headers: aws.read_opt<ResponseHeadersPolicyAccessControlExposeHeaders>(d, at, mut near, "AccessControlExposeHeaders")?,
+            access_control_max_age_sec: aws.read_opt<i64>(d, at, mut near, "AccessControlMaxAgeSec")?,
+            origin_override: aws.read_need<bool>(d, at, mut near, "OriginOverride")?,
         }
     }
 }
@@ -8984,10 +9151,11 @@ impl aws.ToXml for ResponseHeadersPolicyCustomHeader {
 
 impl aws.FromXml for ResponseHeadersPolicyCustomHeader {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyCustomHeader {
-            header: aws.read_need<str>(d, at, "Header")?,
-            value: aws.read_need<str>(d, at, "Value")?,
-            override: aws.read_need<bool>(d, at, "Override")?,
+            header: aws.read_need<str>(d, at, mut near, "Header")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
         }
     }
 }
@@ -9011,9 +9179,10 @@ impl aws.ToXml for ResponseHeadersPolicyCustomHeadersConfig {
 
 impl aws.FromXml for ResponseHeadersPolicyCustomHeadersConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyCustomHeadersConfig {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ResponseHeadersPolicyCustomHeader>(d, at, "Items", "ResponseHeadersPolicyCustomHeader")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ResponseHeadersPolicyCustomHeader>(d, at, mut near, "Items", "ResponseHeadersPolicyCustomHeader")?,
         }
     }
 }
@@ -9045,9 +9214,10 @@ impl aws.ToXml for ResponseHeadersPolicyFrameOptions {
 
 impl aws.FromXml for ResponseHeadersPolicyFrameOptions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyFrameOptions {
-            override: aws.read_need<bool>(d, at, "Override")?,
-            frame_option: aws.read_need<FrameOptionsList>(d, at, "FrameOption")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
+            frame_option: aws.read_need<FrameOptionsList>(d, at, mut near, "FrameOption")?,
         }
     }
 }
@@ -9068,11 +9238,12 @@ pub struct ResponseHeadersPolicyList {
 
 impl aws.FromXml for ResponseHeadersPolicyList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyList {
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ResponseHeadersPolicySummary>(d, at, "Items", "ResponseHeadersPolicySummary")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ResponseHeadersPolicySummary>(d, at, mut near, "Items", "ResponseHeadersPolicySummary")?,
         }
     }
 }
@@ -9108,9 +9279,10 @@ impl aws.ToXml for ResponseHeadersPolicyReferrerPolicy {
 
 impl aws.FromXml for ResponseHeadersPolicyReferrerPolicy {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyReferrerPolicy {
-            override: aws.read_need<bool>(d, at, "Override")?,
-            referrer_policy: aws.read_need<ReferrerPolicyList>(d, at, "ReferrerPolicy")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
+            referrer_policy: aws.read_need<ReferrerPolicyList>(d, at, mut near, "ReferrerPolicy")?,
         }
     }
 }
@@ -9130,8 +9302,9 @@ impl aws.ToXml for ResponseHeadersPolicyRemoveHeader {
 
 impl aws.FromXml for ResponseHeadersPolicyRemoveHeader {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyRemoveHeader {
-            header: aws.read_need<str>(d, at, "Header")?,
+            header: aws.read_need<str>(d, at, mut near, "Header")?,
         }
     }
 }
@@ -9154,9 +9327,10 @@ impl aws.ToXml for ResponseHeadersPolicyRemoveHeadersConfig {
 
 impl aws.FromXml for ResponseHeadersPolicyRemoveHeadersConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyRemoveHeadersConfig {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<ResponseHeadersPolicyRemoveHeader>(d, at, "Items", "ResponseHeadersPolicyRemoveHeader")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<ResponseHeadersPolicyRemoveHeader>(d, at, mut near, "Items", "ResponseHeadersPolicyRemoveHeader")?,
         }
     }
 }
@@ -9218,13 +9392,14 @@ impl aws.ToXml for ResponseHeadersPolicySecurityHeadersConfig {
 
 impl aws.FromXml for ResponseHeadersPolicySecurityHeadersConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicySecurityHeadersConfig {
-            xss_protection: aws.read_opt<ResponseHeadersPolicyXSSProtection>(d, at, "XSSProtection")?,
-            frame_options: aws.read_opt<ResponseHeadersPolicyFrameOptions>(d, at, "FrameOptions")?,
-            referrer_policy: aws.read_opt<ResponseHeadersPolicyReferrerPolicy>(d, at, "ReferrerPolicy")?,
-            content_security_policy: aws.read_opt<ResponseHeadersPolicyContentSecurityPolicy>(d, at, "ContentSecurityPolicy")?,
-            content_type_options: aws.read_opt<ResponseHeadersPolicyContentTypeOptions>(d, at, "ContentTypeOptions")?,
-            strict_transport_security: aws.read_opt<ResponseHeadersPolicyStrictTransportSecurity>(d, at, "StrictTransportSecurity")?,
+            xss_protection: aws.read_opt<ResponseHeadersPolicyXSSProtection>(d, at, mut near, "XSSProtection")?,
+            frame_options: aws.read_opt<ResponseHeadersPolicyFrameOptions>(d, at, mut near, "FrameOptions")?,
+            referrer_policy: aws.read_opt<ResponseHeadersPolicyReferrerPolicy>(d, at, mut near, "ReferrerPolicy")?,
+            content_security_policy: aws.read_opt<ResponseHeadersPolicyContentSecurityPolicy>(d, at, mut near, "ContentSecurityPolicy")?,
+            content_type_options: aws.read_opt<ResponseHeadersPolicyContentTypeOptions>(d, at, mut near, "ContentTypeOptions")?,
+            strict_transport_security: aws.read_opt<ResponseHeadersPolicyStrictTransportSecurity>(d, at, mut near, "StrictTransportSecurity")?,
         }
     }
 }
@@ -9263,9 +9438,10 @@ impl aws.ToXml for ResponseHeadersPolicyServerTimingHeadersConfig {
 
 impl aws.FromXml for ResponseHeadersPolicyServerTimingHeadersConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyServerTimingHeadersConfig {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            sampling_rate: aws.read_opt<f64>(d, at, "SamplingRate")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            sampling_rate: aws.read_opt<f64>(d, at, mut near, "SamplingRate")?,
         }
     }
 }
@@ -9302,11 +9478,12 @@ impl aws.ToXml for ResponseHeadersPolicyStrictTransportSecurity {
 
 impl aws.FromXml for ResponseHeadersPolicyStrictTransportSecurity {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyStrictTransportSecurity {
-            override: aws.read_need<bool>(d, at, "Override")?,
-            include_subdomains: aws.read_opt<bool>(d, at, "IncludeSubdomains")?,
-            preload: aws.read_opt<bool>(d, at, "Preload")?,
-            access_control_max_age_sec: aws.read_need<i64>(d, at, "AccessControlMaxAgeSec")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
+            include_subdomains: aws.read_opt<bool>(d, at, mut near, "IncludeSubdomains")?,
+            preload: aws.read_opt<bool>(d, at, mut near, "Preload")?,
+            access_control_max_age_sec: aws.read_need<i64>(d, at, mut near, "AccessControlMaxAgeSec")?,
         }
     }
 }
@@ -9322,9 +9499,10 @@ pub struct ResponseHeadersPolicySummary {
 
 impl aws.FromXml for ResponseHeadersPolicySummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicySummary {
-            r#type: aws.read_need<ResponseHeadersPolicyType>(d, at, "Type")?,
-            response_headers_policy: aws.read_need<ResponseHeadersPolicy>(d, at, "ResponseHeadersPolicy")?,
+            r#type: aws.read_need<ResponseHeadersPolicyType>(d, at, mut near, "Type")?,
+            response_headers_policy: aws.read_need<ResponseHeadersPolicy>(d, at, mut near, "ResponseHeadersPolicy")?,
         }
     }
 }
@@ -9385,11 +9563,12 @@ impl aws.ToXml for ResponseHeadersPolicyXSSProtection {
 
 impl aws.FromXml for ResponseHeadersPolicyXSSProtection {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ResponseHeadersPolicyXSSProtection {
-            override: aws.read_need<bool>(d, at, "Override")?,
-            protection: aws.read_need<bool>(d, at, "Protection")?,
-            mode_block: aws.read_opt<bool>(d, at, "ModeBlock")?,
-            report_uri: aws.read_opt<str>(d, at, "ReportUri")?,
+            override: aws.read_need<bool>(d, at, mut near, "Override")?,
+            protection: aws.read_need<bool>(d, at, mut near, "Protection")?,
+            mode_block: aws.read_opt<bool>(d, at, mut near, "ModeBlock")?,
+            report_uri: aws.read_opt<str>(d, at, mut near, "ReportUri")?,
         }
     }
 }
@@ -9411,8 +9590,9 @@ impl aws.ToXml for Restrictions {
 
 impl aws.FromXml for Restrictions {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Restrictions {
-            geo_restriction: aws.read_need<GeoRestriction>(d, at, "GeoRestriction")?,
+            geo_restriction: aws.read_need<GeoRestriction>(d, at, mut near, "GeoRestriction")?,
         }
     }
 }
@@ -9446,9 +9626,10 @@ impl aws.ToXml for S3Origin {
 
 impl aws.FromXml for S3Origin {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3Origin {
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            origin_access_identity: aws.read_need<str>(d, at, "OriginAccessIdentity")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            origin_access_identity: aws.read_need<str>(d, at, mut near, "OriginAccessIdentity")?,
         }
     }
 }
@@ -9494,9 +9675,10 @@ impl aws.ToXml for S3OriginConfig {
 
 impl aws.FromXml for S3OriginConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         S3OriginConfig {
-            origin_access_identity: aws.read_opt<str>(d, at, "OriginAccessIdentity")?,
-            origin_read_timeout: aws.read_opt<i64>(d, at, "OriginReadTimeout")?,
+            origin_access_identity: aws.read_opt<str>(d, at, mut near, "OriginAccessIdentity")?,
+            origin_read_timeout: aws.read_opt<i64>(d, at, mut near, "OriginReadTimeout")?,
         }
     }
 }
@@ -9537,9 +9719,10 @@ impl aws.ToXml for SessionStickinessConfig {
 
 impl aws.FromXml for SessionStickinessConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SessionStickinessConfig {
-            idle_ttl: aws.read_need<i64>(d, at, "IdleTTL")?,
-            maximum_ttl: aws.read_need<i64>(d, at, "MaximumTTL")?,
+            idle_ttl: aws.read_need<i64>(d, at, mut near, "IdleTTL")?,
+            maximum_ttl: aws.read_need<i64>(d, at, mut near, "MaximumTTL")?,
         }
     }
 }
@@ -9558,9 +9741,10 @@ pub struct Signer {
 
 impl aws.FromXml for Signer {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Signer {
-            aws_account_number: aws.read_opt<str>(d, at, "AwsAccountNumber")?,
-            key_pair_ids: aws.read_opt<KeyPairIds>(d, at, "KeyPairIds")?,
+            aws_account_number: aws.read_opt<str>(d, at, mut near, "AwsAccountNumber")?,
+            key_pair_ids: aws.read_opt<KeyPairIds>(d, at, mut near, "KeyPairIds")?,
         }
     }
 }
@@ -9609,9 +9793,10 @@ impl aws.ToXml for StagingDistributionDnsNames {
 
 impl aws.FromXml for StagingDistributionDnsNames {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StagingDistributionDnsNames {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "DnsName")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "DnsName")?,
         }
     }
 }
@@ -9634,9 +9819,10 @@ impl aws.ToXml for StatusCodes {
 
 impl aws.FromXml for StatusCodes {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StatusCodes {
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<i64>(d, at, "Items", "StatusCode")? ?? [],
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<i64>(d, at, mut near, "Items", "StatusCode")? ?? [],
         }
     }
 }
@@ -9691,14 +9877,15 @@ pub struct StreamingDistribution {
 
 impl aws.FromXml for StreamingDistribution {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StreamingDistribution {
-            id: aws.read_need<str>(d, at, "Id")?,
-            arn: aws.read_need<str>(d, at, "ARN")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            last_modified_time: aws.read_opt<str>(d, at, "LastModifiedTime")?,
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            active_trusted_signers: aws.read_need<ActiveTrustedSigners>(d, at, "ActiveTrustedSigners")?,
-            streaming_distribution_config: aws.read_need<StreamingDistributionConfig>(d, at, "StreamingDistributionConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            arn: aws.read_need<str>(d, at, mut near, "ARN")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            last_modified_time: aws.read_opt<str>(d, at, mut near, "LastModifiedTime")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            active_trusted_signers: aws.read_need<ActiveTrustedSigners>(d, at, mut near, "ActiveTrustedSigners")?,
+            streaming_distribution_config: aws.read_need<StreamingDistributionConfig>(d, at, mut near, "StreamingDistributionConfig")?,
         }
     }
 }
@@ -9752,15 +9939,16 @@ impl aws.ToXml for StreamingDistributionConfig {
 
 impl aws.FromXml for StreamingDistributionConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StreamingDistributionConfig {
-            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
-            s3_origin: aws.read_need<S3Origin>(d, at, "S3Origin")?,
-            aliases: aws.read_opt<Aliases>(d, at, "Aliases")?,
-            comment: aws.read_need<str>(d, at, "Comment")?,
-            logging: aws.read_opt<StreamingLoggingConfig>(d, at, "Logging")?,
-            trusted_signers: aws.read_need<TrustedSigners>(d, at, "TrustedSigners")?,
-            price_class: aws.read_opt<PriceClass>(d, at, "PriceClass")?,
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
+            caller_reference: aws.read_need<str>(d, at, mut near, "CallerReference")?,
+            s3_origin: aws.read_need<S3Origin>(d, at, mut near, "S3Origin")?,
+            aliases: aws.read_opt<Aliases>(d, at, mut near, "Aliases")?,
+            comment: aws.read_need<str>(d, at, mut near, "Comment")?,
+            logging: aws.read_opt<StreamingLoggingConfig>(d, at, mut near, "Logging")?,
+            trusted_signers: aws.read_need<TrustedSigners>(d, at, mut near, "TrustedSigners")?,
+            price_class: aws.read_opt<PriceClass>(d, at, mut near, "PriceClass")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
         }
     }
 }
@@ -9805,13 +9993,14 @@ pub struct StreamingDistributionList {
 
 impl aws.FromXml for StreamingDistributionList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StreamingDistributionList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<StreamingDistributionSummary>(d, at, "Items", "StreamingDistributionSummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_need<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<StreamingDistributionSummary>(d, at, mut near, "Items", "StreamingDistributionSummary")?,
         }
     }
 }
@@ -9864,18 +10053,19 @@ pub struct StreamingDistributionSummary {
 
 impl aws.FromXml for StreamingDistributionSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StreamingDistributionSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            arn: aws.read_need<str>(d, at, "ARN")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            domain_name: aws.read_need<str>(d, at, "DomainName")?,
-            s3_origin: aws.read_need<S3Origin>(d, at, "S3Origin")?,
-            aliases: aws.read_need<Aliases>(d, at, "Aliases")?,
-            trusted_signers: aws.read_need<TrustedSigners>(d, at, "TrustedSigners")?,
-            comment: aws.read_need<str>(d, at, "Comment")?,
-            price_class: aws.read_need<PriceClass>(d, at, "PriceClass")?,
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            arn: aws.read_need<str>(d, at, mut near, "ARN")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            domain_name: aws.read_need<str>(d, at, mut near, "DomainName")?,
+            s3_origin: aws.read_need<S3Origin>(d, at, mut near, "S3Origin")?,
+            aliases: aws.read_need<Aliases>(d, at, mut near, "Aliases")?,
+            trusted_signers: aws.read_need<TrustedSigners>(d, at, mut near, "TrustedSigners")?,
+            comment: aws.read_need<str>(d, at, mut near, "Comment")?,
+            price_class: aws.read_need<PriceClass>(d, at, mut near, "PriceClass")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
         }
     }
 }
@@ -9910,10 +10100,11 @@ impl aws.ToXml for StreamingLoggingConfig {
 
 impl aws.FromXml for StreamingLoggingConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StreamingLoggingConfig {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            bucket: aws.read_need<str>(d, at, "Bucket")?,
-            prefix: aws.read_need<str>(d, at, "Prefix")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            bucket: aws.read_need<str>(d, at, mut near, "Bucket")?,
+            prefix: aws.read_need<str>(d, at, mut near, "Prefix")?,
         }
     }
 }
@@ -9938,10 +10129,11 @@ impl aws.ToXml for StringSchemaConfig {
 
 impl aws.FromXml for StringSchemaConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         StringSchemaConfig {
-            comment: aws.read_opt<distilled.Secret>(d, at, "Comment")?,
-            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
-            required: aws.read_need<bool>(d, at, "Required")?,
+            comment: aws.read_opt<distilled.Secret>(d, at, mut near, "Comment")?,
+            default_value: aws.read_opt<str>(d, at, mut near, "DefaultValue")?,
+            required: aws.read_need<bool>(d, at, mut near, "Required")?,
         }
     }
 }
@@ -9968,9 +10160,10 @@ impl aws.ToXml for Tag {
 
 impl aws.FromXml for Tag {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tag {
-            key: aws.read_need<str>(d, at, "Key")?,
-            value: aws.read_opt<str>(d, at, "Value")?,
+            key: aws.read_need<str>(d, at, mut near, "Key")?,
+            value: aws.read_opt<str>(d, at, mut near, "Value")?,
         }
     }
 }
@@ -10019,8 +10212,9 @@ impl aws.ToXml for Tags {
 
 impl aws.FromXml for Tags {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Tags {
-            items: aws.read_list<Tag>(d, at, "Items", "Tag")?,
+            items: aws.read_list<Tag>(d, at, mut near, "Items", "Tag")?,
         }
     }
 }
@@ -10043,8 +10237,9 @@ impl aws.ToXml for TenantConfig {
 
 impl aws.FromXml for TenantConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TenantConfig {
-            parameter_definitions: aws.read_list<ParameterDefinition>(d, at, "ParameterDefinitions", "member")?,
+            parameter_definitions: aws.read_list<ParameterDefinition>(d, at, mut near, "ParameterDefinitions", "member")?,
         }
     }
 }
@@ -10110,12 +10305,13 @@ pub struct TestResult {
 
 impl aws.FromXml for TestResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TestResult {
-            function_summary: aws.read_opt<FunctionSummary>(d, at, "FunctionSummary")?,
-            compute_utilization: aws.read_opt<str>(d, at, "ComputeUtilization")?,
-            function_execution_logs: aws.read_list<str>(d, at, "FunctionExecutionLogs", "member")?,
-            function_error_message: aws.read_opt<distilled.Secret>(d, at, "FunctionErrorMessage")?,
-            function_output: aws.read_opt<distilled.Secret>(d, at, "FunctionOutput")?,
+            function_summary: aws.read_opt<FunctionSummary>(d, at, mut near, "FunctionSummary")?,
+            compute_utilization: aws.read_opt<str>(d, at, mut near, "ComputeUtilization")?,
+            function_execution_logs: aws.read_list<str>(d, at, mut near, "FunctionExecutionLogs", "member")?,
+            function_error_message: aws.read_opt<distilled.Secret>(d, at, mut near, "FunctionErrorMessage")?,
+            function_output: aws.read_opt<distilled.Secret>(d, at, mut near, "FunctionOutput")?,
         }
     }
 }
@@ -10140,10 +10336,11 @@ impl aws.ToXml for TrafficConfig {
 
 impl aws.FromXml for TrafficConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrafficConfig {
-            single_weight_config: aws.read_opt<ContinuousDeploymentSingleWeightConfig>(d, at, "SingleWeightConfig")?,
-            single_header_config: aws.read_opt<ContinuousDeploymentSingleHeaderConfig>(d, at, "SingleHeaderConfig")?,
-            r#type: aws.read_need<ContinuousDeploymentPolicyType>(d, at, "Type")?,
+            single_weight_config: aws.read_opt<ContinuousDeploymentSingleWeightConfig>(d, at, mut near, "SingleWeightConfig")?,
+            single_header_config: aws.read_opt<ContinuousDeploymentSingleHeaderConfig>(d, at, mut near, "SingleHeaderConfig")?,
+            r#type: aws.read_need<ContinuousDeploymentPolicyType>(d, at, mut near, "Type")?,
         }
     }
 }
@@ -10171,10 +10368,11 @@ impl aws.ToXml for TrustedKeyGroups {
 
 impl aws.FromXml for TrustedKeyGroups {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustedKeyGroups {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "KeyGroup")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "KeyGroup")?,
         }
     }
 }
@@ -10201,10 +10399,11 @@ impl aws.ToXml for TrustedSigners {
 
 impl aws.FromXml for TrustedSigners {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustedSigners {
-            enabled: aws.read_need<bool>(d, at, "Enabled")?,
-            quantity: aws.read_need<i64>(d, at, "Quantity")?,
-            items: aws.read_list<str>(d, at, "Items", "AwsAccountNumber")?,
+            enabled: aws.read_need<bool>(d, at, mut near, "Enabled")?,
+            quantity: aws.read_need<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<str>(d, at, mut near, "Items", "AwsAccountNumber")?,
         }
     }
 }
@@ -10232,15 +10431,16 @@ pub struct TrustStore {
 
 impl aws.FromXml for TrustStore {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustStore {
-            id: aws.read_opt<str>(d, at, "Id")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
-            name: aws.read_opt<str>(d, at, "Name")?,
-            status: aws.read_opt<TrustStoreStatus>(d, at, "Status")?,
-            number_of_ca_certificates: aws.read_opt<i64>(d, at, "NumberOfCaCertificates")?,
-            last_modified_time: aws.read_opt<str>(d, at, "LastModifiedTime")?,
-            reason: aws.read_opt<str>(d, at, "Reason")?,
-            use_client_certificate_ocsp_endpoint: aws.read_opt<bool>(d, at, "UseClientCertificateOCSPEndpoint")?,
+            id: aws.read_opt<str>(d, at, mut near, "Id")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
+            name: aws.read_opt<str>(d, at, mut near, "Name")?,
+            status: aws.read_opt<TrustStoreStatus>(d, at, mut near, "Status")?,
+            number_of_ca_certificates: aws.read_opt<i64>(d, at, mut near, "NumberOfCaCertificates")?,
+            last_modified_time: aws.read_opt<str>(d, at, mut near, "LastModifiedTime")?,
+            reason: aws.read_opt<str>(d, at, mut near, "Reason")?,
+            use_client_certificate_ocsp_endpoint: aws.read_opt<bool>(d, at, mut near, "UseClientCertificateOCSPEndpoint")?,
         }
     }
 }
@@ -10265,10 +10465,11 @@ impl aws.ToXml for TrustStoreConfig {
 
 impl aws.FromXml for TrustStoreConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustStoreConfig {
-            trust_store_id: aws.read_need<str>(d, at, "TrustStoreId")?,
-            advertise_trust_store_ca_names: aws.read_opt<bool>(d, at, "AdvertiseTrustStoreCaNames")?,
-            ignore_certificate_expiry: aws.read_opt<bool>(d, at, "IgnoreCertificateExpiry")?,
+            trust_store_id: aws.read_need<str>(d, at, mut near, "TrustStoreId")?,
+            advertise_trust_store_ca_names: aws.read_opt<bool>(d, at, mut near, "AdvertiseTrustStoreCaNames")?,
+            ignore_certificate_expiry: aws.read_opt<bool>(d, at, mut near, "IgnoreCertificateExpiry")?,
         }
     }
 }
@@ -10306,15 +10507,16 @@ pub struct TrustStoreSummary {
 
 impl aws.FromXml for TrustStoreSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         TrustStoreSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            status: aws.read_need<TrustStoreStatus>(d, at, "Status")?,
-            number_of_ca_certificates: aws.read_need<i64>(d, at, "NumberOfCaCertificates")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            reason: aws.read_opt<str>(d, at, "Reason")?,
-            e_tag: aws.read_need<str>(d, at, "ETag")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            status: aws.read_need<TrustStoreStatus>(d, at, mut near, "Status")?,
+            number_of_ca_certificates: aws.read_need<i64>(d, at, mut near, "NumberOfCaCertificates")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            reason: aws.read_opt<str>(d, at, mut near, "Reason")?,
+            e_tag: aws.read_need<str>(d, at, mut near, "ETag")?,
         }
     }
 }
@@ -10567,9 +10769,10 @@ pub struct UpdateDomainAssociationResult {
 
 impl aws.FromXml for UpdateDomainAssociationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateDomainAssociationResult {
-            domain: aws.read_opt<str>(d, at, "Domain")?,
-            resource_id: aws.read_opt<str>(d, at, "ResourceId")?,
+            domain: aws.read_opt<str>(d, at, mut near, "Domain")?,
+            resource_id: aws.read_opt<str>(d, at, mut near, "ResourceId")?,
         }
     }
 }
@@ -10744,8 +10947,9 @@ pub struct UpdateRealtimeLogConfigResult {
 
 impl aws.FromXml for UpdateRealtimeLogConfigResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         UpdateRealtimeLogConfigResult {
-            realtime_log_config: aws.read_opt<RealtimeLogConfig>(d, at, "RealtimeLogConfig")?,
+            realtime_log_config: aws.read_opt<RealtimeLogConfig>(d, at, mut near, "RealtimeLogConfig")?,
         }
     }
 }
@@ -10834,10 +11038,11 @@ pub struct ValidationTokenDetail {
 
 impl aws.FromXml for ValidationTokenDetail {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ValidationTokenDetail {
-            domain: aws.read_need<str>(d, at, "Domain")?,
-            redirect_to: aws.read_opt<str>(d, at, "RedirectTo")?,
-            redirect_from: aws.read_opt<str>(d, at, "RedirectFrom")?,
+            domain: aws.read_need<str>(d, at, mut near, "Domain")?,
+            redirect_to: aws.read_opt<str>(d, at, mut near, "RedirectTo")?,
+            redirect_from: aws.read_opt<str>(d, at, mut near, "RedirectFrom")?,
         }
     }
 }
@@ -10869,8 +11074,9 @@ pub struct VerifyDnsConfigurationResult {
 
 impl aws.FromXml for VerifyDnsConfigurationResult {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VerifyDnsConfigurationResult {
-            dns_configuration_list: aws.read_list<DnsConfiguration>(d, at, "DnsConfigurationList", "DnsConfiguration")?,
+            dns_configuration_list: aws.read_list<DnsConfiguration>(d, at, mut near, "DnsConfigurationList", "DnsConfiguration")?,
         }
     }
 }
@@ -10997,14 +11203,15 @@ impl aws.ToXml for ViewerCertificate {
 
 impl aws.FromXml for ViewerCertificate {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ViewerCertificate {
-            cloud_front_default_certificate: aws.read_opt<bool>(d, at, "CloudFrontDefaultCertificate")?,
-            iam_certificate_id: aws.read_opt<str>(d, at, "IAMCertificateId")?,
-            acm_certificate_arn: aws.read_opt<str>(d, at, "ACMCertificateArn")?,
-            ssl_support_method: aws.read_opt<SSLSupportMethod>(d, at, "SSLSupportMethod")?,
-            minimum_protocol_version: aws.read_opt<MinimumProtocolVersion>(d, at, "MinimumProtocolVersion")?,
-            certificate: aws.read_opt<str>(d, at, "Certificate")?,
-            certificate_source: aws.read_opt<CertificateSource>(d, at, "CertificateSource")?,
+            cloud_front_default_certificate: aws.read_opt<bool>(d, at, mut near, "CloudFrontDefaultCertificate")?,
+            iam_certificate_id: aws.read_opt<str>(d, at, mut near, "IAMCertificateId")?,
+            acm_certificate_arn: aws.read_opt<str>(d, at, mut near, "ACMCertificateArn")?,
+            ssl_support_method: aws.read_opt<SSLSupportMethod>(d, at, mut near, "SSLSupportMethod")?,
+            minimum_protocol_version: aws.read_opt<MinimumProtocolVersion>(d, at, mut near, "MinimumProtocolVersion")?,
+            certificate: aws.read_opt<str>(d, at, mut near, "Certificate")?,
+            certificate_source: aws.read_opt<CertificateSource>(d, at, mut near, "CertificateSource")?,
         }
     }
 }
@@ -11026,8 +11233,9 @@ impl aws.ToXml for ViewerFallback {
 
 impl aws.FromXml for ViewerFallback {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ViewerFallback {
-            distribution_id: aws.read_opt<str>(d, at, "DistributionId")?,
+            distribution_id: aws.read_opt<str>(d, at, mut near, "DistributionId")?,
         }
     }
 }
@@ -11049,9 +11257,10 @@ impl aws.ToXml for ViewerMtlsConfig {
 
 impl aws.FromXml for ViewerMtlsConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ViewerMtlsConfig {
-            mode: aws.read_opt<ViewerMtlsMode>(d, at, "Mode")?,
-            trust_store_config: aws.read_opt<TrustStoreConfig>(d, at, "TrustStoreConfig")?,
+            mode: aws.read_opt<ViewerMtlsMode>(d, at, mut near, "Mode")?,
+            trust_store_config: aws.read_opt<TrustStoreConfig>(d, at, mut near, "TrustStoreConfig")?,
         }
     }
 }
@@ -11115,14 +11324,15 @@ pub struct VpcOrigin {
 
 impl aws.FromXml for VpcOrigin {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VpcOrigin {
-            id: aws.read_need<str>(d, at, "Id")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            account_id: aws.read_opt<str>(d, at, "AccountId")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            vpc_origin_endpoint_config: aws.read_need<VpcOriginEndpointConfig>(d, at, "VpcOriginEndpointConfig")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            account_id: aws.read_opt<str>(d, at, mut near, "AccountId")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            vpc_origin_endpoint_config: aws.read_need<VpcOriginEndpointConfig>(d, at, mut near, "VpcOriginEndpointConfig")?,
         }
     }
 }
@@ -11166,12 +11376,13 @@ impl aws.ToXml for VpcOriginConfig {
 
 impl aws.FromXml for VpcOriginConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VpcOriginConfig {
-            vpc_origin_id: aws.read_need<str>(d, at, "VpcOriginId")?,
-            owner_account_id: aws.read_opt<str>(d, at, "OwnerAccountId")?,
-            origin_read_timeout: aws.read_opt<i64>(d, at, "OriginReadTimeout")?,
-            origin_keepalive_timeout: aws.read_opt<i64>(d, at, "OriginKeepaliveTimeout")?,
-            origin_http_version: aws.read_opt<OriginHttpVersion>(d, at, "OriginHttpVersion")?,
+            vpc_origin_id: aws.read_need<str>(d, at, mut near, "VpcOriginId")?,
+            owner_account_id: aws.read_opt<str>(d, at, mut near, "OwnerAccountId")?,
+            origin_read_timeout: aws.read_opt<i64>(d, at, mut near, "OriginReadTimeout")?,
+            origin_keepalive_timeout: aws.read_opt<i64>(d, at, mut near, "OriginKeepaliveTimeout")?,
+            origin_http_version: aws.read_opt<OriginHttpVersion>(d, at, mut near, "OriginHttpVersion")?,
         }
     }
 }
@@ -11211,14 +11422,15 @@ impl aws.ToXml for VpcOriginEndpointConfig {
 
 impl aws.FromXml for VpcOriginEndpointConfig {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VpcOriginEndpointConfig {
-            name: aws.read_need<str>(d, at, "Name")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            http_port: aws.read_need<i64>(d, at, "HTTPPort")?,
-            https_port: aws.read_need<i64>(d, at, "HTTPSPort")?,
-            origin_protocol_policy: aws.read_need<OriginProtocolPolicy>(d, at, "OriginProtocolPolicy")?,
-            origin_ssl_protocols: aws.read_opt<OriginSslProtocols>(d, at, "OriginSslProtocols")?,
-            ip_address_type: aws.read_opt<VpcIpAddressType>(d, at, "IpAddressType")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            http_port: aws.read_need<i64>(d, at, mut near, "HTTPPort")?,
+            https_port: aws.read_need<i64>(d, at, mut near, "HTTPSPort")?,
+            origin_protocol_policy: aws.read_need<OriginProtocolPolicy>(d, at, mut near, "OriginProtocolPolicy")?,
+            origin_ssl_protocols: aws.read_opt<OriginSslProtocols>(d, at, mut near, "OriginSslProtocols")?,
+            ip_address_type: aws.read_opt<VpcIpAddressType>(d, at, mut near, "IpAddressType")?,
         }
     }
 }
@@ -11243,13 +11455,14 @@ pub struct VpcOriginList {
 
 impl aws.FromXml for VpcOriginList {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VpcOriginList {
-            marker: aws.read_opt<str>(d, at, "Marker")?,
-            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
-            max_items: aws.read_opt<i64>(d, at, "MaxItems")?,
-            is_truncated: aws.read_opt<bool>(d, at, "IsTruncated")?,
-            quantity: aws.read_opt<i64>(d, at, "Quantity")?,
-            items: aws.read_list<VpcOriginSummary>(d, at, "Items", "VpcOriginSummary")?,
+            marker: aws.read_opt<str>(d, at, mut near, "Marker")?,
+            next_marker: aws.read_opt<str>(d, at, mut near, "NextMarker")?,
+            max_items: aws.read_opt<i64>(d, at, mut near, "MaxItems")?,
+            is_truncated: aws.read_opt<bool>(d, at, mut near, "IsTruncated")?,
+            quantity: aws.read_opt<i64>(d, at, mut near, "Quantity")?,
+            items: aws.read_list<VpcOriginSummary>(d, at, mut near, "Items", "VpcOriginSummary")?,
         }
     }
 }
@@ -11279,16 +11492,17 @@ pub struct VpcOriginSummary {
 
 impl aws.FromXml for VpcOriginSummary {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         VpcOriginSummary {
-            id: aws.read_need<str>(d, at, "Id")?,
-            name: aws.read_need<str>(d, at, "Name")?,
-            status: aws.read_need<str>(d, at, "Status")?,
-            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
-            last_modified_time: aws.read_need<str>(d, at, "LastModifiedTime")?,
-            arn: aws.read_need<str>(d, at, "Arn")?,
-            account_id: aws.read_opt<str>(d, at, "AccountId")?,
-            origin_endpoint_arn: aws.read_need<str>(d, at, "OriginEndpointArn")?,
-            ip_address_type: aws.read_opt<VpcIpAddressType>(d, at, "IpAddressType")?,
+            id: aws.read_need<str>(d, at, mut near, "Id")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            status: aws.read_need<str>(d, at, mut near, "Status")?,
+            created_time: aws.read_need<str>(d, at, mut near, "CreatedTime")?,
+            last_modified_time: aws.read_need<str>(d, at, mut near, "LastModifiedTime")?,
+            arn: aws.read_need<str>(d, at, mut near, "Arn")?,
+            account_id: aws.read_opt<str>(d, at, mut near, "AccountId")?,
+            origin_endpoint_arn: aws.read_need<str>(d, at, mut near, "OriginEndpointArn")?,
+            ip_address_type: aws.read_opt<VpcIpAddressType>(d, at, mut near, "IpAddressType")?,
         }
     }
 }
@@ -11313,9 +11527,10 @@ impl aws.ToXml for WebAclCustomization {
 
 impl aws.FromXml for WebAclCustomization {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         WebAclCustomization {
-            action: aws.read_need<CustomizationActionType>(d, at, "Action")?,
-            arn: aws.read_opt<str>(d, at, "Arn")?,
+            action: aws.read_need<CustomizationActionType>(d, at, mut near, "Action")?,
+            arn: aws.read_opt<str>(d, at, mut near, "Arn")?,
         }
     }
 }

@@ -146,7 +146,7 @@ pub fn create_application(req: CreateApplicationRequest) -> std.json.Value
     w.field_patch("serverId", req.server_id)
     w.field_opt("sourceType", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -911,7 +911,7 @@ pub fn save_application_build_type(req: SaveApplicationBuildTypeRequest) -> std.
     w.field_patch("publishDirectory", req.publish_directory)
     w.field_patch("isStaticSpa", req.is_static_spa)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_APPLICATION_BUILD_TYPE, to, move call, move about)? {
@@ -1078,7 +1078,7 @@ pub fn save_application_github_provider(req: SaveApplicationGithubProviderReques
     w.field_opt("enableSubmodules", req.enable_submodules)
     w.field_patch("watchPaths", req.watch_paths)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_APPLICATION_GITHUB_PROVIDER, to, move call, move about)? {
@@ -1123,7 +1123,7 @@ pub fn save_application_gitlab_provider(req: SaveApplicationGitlabProviderReques
     w.field_opt("enableSubmodules", req.enable_submodules)
     w.field_patch("watchPaths", req.watch_paths)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_APPLICATION_GITLAB_PROVIDER, to, move call, move about)? {
@@ -1484,7 +1484,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> std.json.Value
     w.field_patch("networkIds", req.network_ids)
     w.field_opt("detachDokployNetwork", req.detach_dokploy_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {

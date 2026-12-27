@@ -51,7 +51,7 @@ pub fn batch_get_projects_databases_documents(req: BatchGetProjectsDatabasesDocu
     w.field_opt("readTime", req.read_time)
     w.field_opt("transaction", req.transaction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_GET_PROJECTS_DATABASES_DOCUMENTS, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn begin_transaction_projects_databases_documents(req: BeginTransactionProje
     w.field_opt("options", req.options)
     w.field_opt("requestOptions", req.request_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BEGIN_TRANSACTION_PROJECTS_DATABASES_DOCUMENTS, to, move call, move about)? {
@@ -519,7 +519,7 @@ pub fn create_projects_databases(req: CreateProjectsDatabasesRequest) -> GoogleL
     w.field_opt("sourceInfo", req.source_info)
     w.field_opt("keyPrefix", req.key_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DATABASES, to, move call, move about)? {
@@ -575,7 +575,7 @@ pub fn create_projects_databases_backup_schedules(req: CreateProjectsDatabasesBa
     w.field_opt("createTime", req.create_time)
     w.field_opt("dailyRecurrence", req.daily_recurrence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DATABASES_BACKUP_SCHEDULES, to, move call, move about)? {
@@ -694,7 +694,7 @@ pub fn create_projects_databases_collection_groups_indexes(req: CreateProjectsDa
     w.field_opt("fields", req.fields)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DATABASES_COLLECTION_GROUPS_INDEXES, to, move call, move about)? {
@@ -753,7 +753,7 @@ pub fn create_projects_databases_user_creds(req: CreateProjectsDatabasesUserCred
     w.field_opt("securePassword", req.secure_password)
     w.field_opt("resourceIdentity", req.resource_identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DATABASES_USER_CREDS, to, move call, move about)? {
@@ -2684,7 +2684,7 @@ pub fn patch_projects_databases(req: PatchProjectsDatabasesRequest) -> GoogleLon
     w.field_opt("sourceInfo", req.source_info)
     w.field_opt("keyPrefix", req.key_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_DATABASES, to, move call, move about)? {
@@ -2740,7 +2740,7 @@ pub fn patch_projects_databases_backup_schedules(req: PatchProjectsDatabasesBack
     w.field_opt("createTime", req.create_time)
     w.field_opt("dailyRecurrence", req.daily_recurrence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_DATABASES_BACKUP_SCHEDULES, to, move call, move about)? {
@@ -2801,7 +2801,7 @@ pub fn patch_projects_databases_collection_groups_fields(req: PatchProjectsDatab
     w.field_opt("ttlConfig", req.ttl_config)
     w.field_opt("indexConfig", req.index_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_DATABASES_COLLECTION_GROUPS_FIELDS, to, move call, move about)? {

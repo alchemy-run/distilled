@@ -363,7 +363,7 @@ pub fn create_database_migrations_mongo_to_cosmos_db_ru_mongo(req: CreateDatabas
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DATABASE_MIGRATIONS_MONGO_TO_COSMOS_DB_RU_MONGO, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn create_database_migrations_mongo_to_cosmos_dbv_core_mongo(req: CreateData
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DATABASE_MIGRATIONS_MONGO_TO_COSMOS_DBV_CORE_MONGO, to, move call, move about)? {
@@ -445,7 +445,7 @@ pub fn database_migrations_sql_db_create_or_update(req: DatabaseMigrationsSqlDbC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATABASE_MIGRATIONS_SQL_DB_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -486,7 +486,7 @@ pub fn database_migrations_sql_mi_create_or_update(req: DatabaseMigrationsSqlMiC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATABASE_MIGRATIONS_SQL_MI_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -569,7 +569,7 @@ pub fn database_migrations_sql_vm_create_or_update(req: DatabaseMigrationsSqlVmC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATABASE_MIGRATIONS_SQL_VM_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3008,7 +3008,7 @@ pub fn projects_create_or_update(req: ProjectsCreateOrUpdateRequest) -> Projects
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PROJECTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3266,7 +3266,7 @@ pub fn service_tasks_create_or_update(req: ServiceTasksCreateOrUpdateRequest) ->
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVICE_TASKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3424,7 +3424,7 @@ pub fn tasks_command(req: TasksCommandRequest) -> TasksCommandResponse
     w.begin_object()
     w.field("commandType", req.command_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TASKS_COMMAND, to, move call, move about)? {
@@ -3471,7 +3471,7 @@ pub fn tasks_create_or_update(req: TasksCreateOrUpdateRequest) -> TasksCreateOrU
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TASKS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3606,7 +3606,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -3699,7 +3699,7 @@ pub fn update_service_task(req: UpdateServiceTaskRequest) -> UpdateServiceTaskRe
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_TASK, to, move call, move about)? {
@@ -3784,7 +3784,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     w.field_opt("etag", req.etag)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {

@@ -46,7 +46,7 @@ pub fn create_custom_csr_for_account(req: CreateCustomCsrForAccountRequest) -> C
     w.field("sans", req.sans)
     w.field_str("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_CSR_FOR_ACCOUNT, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn create_custom_csr_for_zone(req: CreateCustomCsrForZoneRequest) -> CreateC
     w.field("sans", req.sans)
     w.field_str("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_CSR_FOR_ZONE, to, move call, move about)? {

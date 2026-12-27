@@ -174,7 +174,7 @@ pub fn create_tag(req: CreateTagRequest) -> GitTag
     w.field("type", req.r#type)
     w.field_opt("tagger", req.tagger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_tree(req: CreateTreeRequest) -> GitTree
     w.field("tree", req.tree)
     w.field_opt("base_tree", req.base_tree)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TREE, to, move call, move about)? {

@@ -294,7 +294,7 @@ pub fn create_connectors(req: CreateConnectorsRequest) -> CreateConnectorsRespon
     w.field_opt("operatingSystem", req.operating_system)
     w.field_opt("registeredDateTime", req.registered_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTORS, to, move call, move about)? {
@@ -337,7 +337,7 @@ pub fn create_documents(req: CreateDocumentsRequest) -> CreateDocumentsResponse
     w.field_opt("size", req.size)
     w.field_patch("uploadedDateTime", req.uploaded_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOCUMENTS, to, move call, move about)? {
@@ -380,7 +380,7 @@ pub fn create_documents_print_document_upload_session(req: CreateDocumentsPrintD
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOCUMENTS_PRINT_DOCUMENT_UPLOAD_SESSION, to, move call, move about)? {
@@ -465,7 +465,7 @@ pub fn create_jobs(req: CreateJobsRequest) -> CreateJobsResponse
     w.field_patch("releasedDateTime", req.released_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOBS, to, move call, move about)? {
@@ -508,7 +508,7 @@ pub fn create_jobs_documents(req: CreateJobsDocumentsRequest) -> CreateJobsDocum
     w.field_opt("size", req.size)
     w.field_patch("uploadedDateTime", req.uploaded_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOBS_DOCUMENTS, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_jobs_tasks(req: CreateJobsTasksRequest) -> CreateJobsTasksResponse
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_JOBS_TASKS, to, move call, move about)? {
@@ -582,7 +582,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     w.field_opt("createdDateTime", req.created_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATIONS, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn create_print_document_upload_session(req: CreatePrintDocumentUploadSessio
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PRINT_DOCUMENT_UPLOAD_SESSION, to, move call, move about)? {
@@ -754,7 +754,7 @@ pub fn create_pull_print_printers_jobs(req: CreatePullPrintPrintersJobsRequest) 
     w.field_patch("releasedDateTime", req.released_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULL_PRINT_PRINTERS_JOBS, to, move call, move about)? {
@@ -797,7 +797,7 @@ pub fn create_pull_print_printers_jobs_documents(req: CreatePullPrintPrintersJob
     w.field_opt("size", req.size)
     w.field_patch("uploadedDateTime", req.uploaded_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULL_PRINT_PRINTERS_JOBS_DOCUMENTS, to, move call, move about)? {
@@ -839,7 +839,7 @@ pub fn create_pull_print_printers_jobs_tasks(req: CreatePullPrintPrintersJobsTas
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PULL_PRINT_PRINTERS_JOBS_TASKS, to, move call, move about)? {
@@ -1030,7 +1030,7 @@ pub fn create_shares_jobs(req: CreateSharesJobsRequest) -> CreateSharesJobsRespo
     w.field_patch("releasedDateTime", req.released_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHARES_JOBS, to, move call, move about)? {
@@ -1072,7 +1072,7 @@ pub fn create_shares_jobs_tasks(req: CreateSharesJobsTasksRequest) -> CreateShar
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHARES_JOBS_TASKS, to, move call, move about)? {
@@ -1146,7 +1146,7 @@ pub fn create_task_definitions_tasks(req: CreateTaskDefinitionsTasksRequest) -> 
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK_DEFINITIONS_TASKS, to, move call, move about)? {
@@ -1185,7 +1185,7 @@ pub fn create_task_triggers(req: CreateTaskTriggersRequest) -> CreateTaskTrigger
     w.field_opt("event", req.event)
     w.field_opt("definition", req.definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASK_TRIGGERS, to, move call, move about)? {
@@ -1228,7 +1228,7 @@ pub fn create_upload_session(req: CreateUploadSessionRequest) -> Option<UploadSe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_UPLOAD_SESSION, to, move call, move about)? {
@@ -4757,7 +4757,7 @@ pub fn jobs_print_job_redirect(req: JobsPrintJobRedirectRequest) -> Option<Print
     w.field_opt("destinationPrinterId", req.destination_printer_id)
     w.field_patch("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(JOBS_PRINT_JOB_REDIRECT, to, move call, move about)? {
@@ -7748,7 +7748,7 @@ pub fn print_job_redirect(req: PrintJobRedirectRequest) -> Option<PrintJob>
     w.field_opt("destinationPrinterId", req.destination_printer_id)
     w.field_patch("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PRINT_JOB_REDIRECT, to, move call, move about)? {
@@ -7855,7 +7855,7 @@ pub fn redirect(req: RedirectRequest) -> Option<PrintJob>
     w.field_opt("destinationPrinterId", req.destination_printer_id)
     w.field_patch("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REDIRECT, to, move call, move about)? {
@@ -8155,7 +8155,7 @@ pub fn update_connectors(req: UpdateConnectorsRequest) -> UpdateConnectorsRespon
     w.field_opt("operatingSystem", req.operating_system)
     w.field_opt("registeredDateTime", req.registered_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONNECTORS, to, move call, move about)? {
@@ -8199,7 +8199,7 @@ pub fn update_documents(req: UpdateDocumentsRequest) -> UpdateDocumentsResponse
     w.field_opt("size", req.size)
     w.field_patch("uploadedDateTime", req.uploaded_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOCUMENTS, to, move call, move about)? {
@@ -8322,7 +8322,7 @@ pub fn update_jobs(req: UpdateJobsRequest) -> UpdateJobsResponse
     w.field_patch("releasedDateTime", req.released_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOBS, to, move call, move about)? {
@@ -8366,7 +8366,7 @@ pub fn update_jobs_documents(req: UpdateJobsDocumentsRequest) -> UpdateJobsDocum
     w.field_opt("size", req.size)
     w.field_patch("uploadedDateTime", req.uploaded_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOBS_DOCUMENTS, to, move call, move about)? {
@@ -8443,7 +8443,7 @@ pub fn update_jobs_tasks(req: UpdateJobsTasksRequest) -> UpdateJobsTasksResponse
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_JOBS_TASKS, to, move call, move about)? {
@@ -8489,7 +8489,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -8526,7 +8526,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     w.field_opt("createdDateTime", req.created_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPERATIONS, to, move call, move about)? {
@@ -8556,7 +8556,7 @@ pub fn update_print(req: UpdatePrintRequest) -> Print2
     w.field_patch("settings", req.settings)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRINT, to, move call, move about)? {
@@ -8696,7 +8696,7 @@ pub fn update_pull_print_printers_jobs(req: UpdatePullPrintPrintersJobsRequest) 
     w.field_patch("releasedDateTime", req.released_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PULL_PRINT_PRINTERS_JOBS, to, move call, move about)? {
@@ -8740,7 +8740,7 @@ pub fn update_pull_print_printers_jobs_documents(req: UpdatePullPrintPrintersJob
     w.field_opt("size", req.size)
     w.field_patch("uploadedDateTime", req.uploaded_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PULL_PRINT_PRINTERS_JOBS_DOCUMENTS, to, move call, move about)? {
@@ -8817,7 +8817,7 @@ pub fn update_pull_print_printers_jobs_tasks(req: UpdatePullPrintPrintersJobsTas
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PULL_PRINT_PRINTERS_JOBS_TASKS, to, move call, move about)? {
@@ -8949,7 +8949,7 @@ pub fn update_shares_jobs(req: UpdateSharesJobsRequest) -> UpdateSharesJobsRespo
     w.field_patch("releasedDateTime", req.released_date_time)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHARES_JOBS, to, move call, move about)? {
@@ -8992,7 +8992,7 @@ pub fn update_shares_jobs_tasks(req: UpdateSharesJobsTasksRequest) -> UpdateShar
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHARES_JOBS_TASKS, to, move call, move about)? {
@@ -9073,7 +9073,7 @@ pub fn update_task_definitions_tasks(req: UpdateTaskDefinitionsTasksRequest) -> 
     w.field_opt("definition", req.definition)
     w.field_opt("trigger", req.trigger)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK_DEFINITIONS_TASKS, to, move call, move about)? {
@@ -9112,7 +9112,7 @@ pub fn update_task_triggers(req: UpdateTaskTriggersRequest) -> UpdateTaskTrigger
     w.field_opt("event", req.event)
     w.field_opt("definition", req.definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASK_TRIGGERS, to, move call, move about)? {

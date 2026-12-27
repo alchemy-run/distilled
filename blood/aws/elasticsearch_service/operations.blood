@@ -447,7 +447,7 @@ pub fn create_package(req: CreatePackageRequest) -> CreatePackageResponse
     w.field_opt("PackageDescription", req.package_description)
     w.field("PackageSource", req.package_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PACKAGE, to, move call, move about)? {
@@ -1197,7 +1197,7 @@ pub fn describe_packages(req: DescribePackagesRequest) -> DescribePackagesRespon
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DESCRIBE_PACKAGES, to, move call, move about)? {
@@ -2419,7 +2419,7 @@ pub fn update_clone(req: UpdateCloneRequest) -> UpdateCloneResponse
     w.field_opt("CutoverOptions", req.cutover_options)
     w.field_opt("RetentionOptions", req.retention_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLONE, to, move call, move about)? {
@@ -2639,7 +2639,7 @@ pub fn upgrade_elasticsearch_domain(req: UpgradeElasticsearchDomainRequest) -> U
     w.field_opt("PerformCheckOnly", req.perform_check_only)
     w.field_opt("DeploymentStrategyOptions", req.deployment_strategy_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPGRADE_ELASTICSEARCH_DOMAIN, to, move call, move about)? {

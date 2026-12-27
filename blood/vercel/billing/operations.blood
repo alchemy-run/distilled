@@ -56,7 +56,7 @@ pub fn buy_credits(req: BuyCreditsRequest) -> BuyCreditsResponseBody
     w.begin_object()
     w.field("item", req.item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BUY_CREDITS, to, move call, move about)? {

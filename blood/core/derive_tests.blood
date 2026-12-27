@@ -94,3 +94,167 @@ test "a keyword's own name is its key" {
     assert encode(Raw { r#type: "a", r#move_to: .Some(1) }) == "{\"Type\":\"a\",\"MoveTo\":1}"
     assert encode(RawObject { r#type: "a" }) == "{\"type\":\"a\"}"
 }
+
+@derive(Object)
+pub struct Held { pub id: str, pub size: Option<i64> = .None, pub child: Option<Vec<Held>> = .None, pub ratio: f64, @Object(rest: true) pub extra: Map<str, std.json.Value> = Map.new() }
+
+fn went(text: str) -> str { match (try std.json.decode<Held>(text)) { .Ok(v) => encode(v), .Err(e) => "bad ${e.field ?? "-"}" } }
+
+test "an object is read in any order, and refused when it is not one" {
+    assert went("{\"id\":\"a\",\"ratio\":1.5}") == "{\"id\":\"a\",\"ratio\":1.5}"
+    assert went(" { \"ratio\" : 1.5 , \"z\":{\"id\":[1,{}]}, \"id\" : \"a\" , \"size\" : null } ") == "{\"id\":\"a\",\"ratio\":1.5,\"z\":{\"id\":[1,{}]}}"
+    assert went("{\"i\\u0064\":\"a\",\"ratio\":2,\"child\":[{\"id\":\"b\",\"ratio\":0.5,\"y\":[]}]}") == "{\"id\":\"a\",\"child\":[{\"id\":\"b\",\"ratio\":0.5,\"y\":[]}],\"ratio\":2}"
+    assert went("{\"id\":\"a\",\"id\":\"b\",\"ratio\":2}") == "{\"id\":\"b\",\"ratio\":2}"
+    assert went("{\"ratio\":1}") == "bad id" && went("{}") == "bad id"
+    assert went("{\"id\":3,\"ratio\":1}") == "bad id"
+    for t in ["", "[]", "null", "{", "{\"id\"", "{\"id\":\"a\"", "{\"id\":\"a\",}", "{\"id\":\"a\" \"ratio\":1}", "{\"id\":\"a\",\"ratio\":1}}", "{\"id\":\"a\",\"ratio\":1} x", "{id:1}", "{\"id\" \"a\"}", "{\"id\":\"a\",\"ratio\":1,\"q\":}"] { assert went(t).starts_with("bad") }
+    let deep = "{\"id\":\"a\",\"ratio\":1,\"q\":${"[".repeat(600)}${"]".repeat(600)}}"
+    assert went(deep).starts_with("bad")
+}
+
+@derive(Object)
+pub struct Wide {
+    pub id: str
+    pub parent: std.FieldPatch<str> = .Unchanged
+    pub f0: Option<i64> = .None
+    pub f1: Option<i64> = .None
+    pub f2: Option<i64> = .None
+    pub f3: Option<i64> = .None
+    pub f4: Option<i64> = .None
+    pub f5: Option<i64> = .None
+    pub f6: Option<i64> = .None
+    pub f7: Option<i64> = .None
+    pub f8: Option<i64> = .None
+    pub f9: Option<i64> = .None
+    pub f10: Option<i64> = .None
+    pub f11: Option<i64> = .None
+    pub f12: Option<i64> = .None
+    pub f13: Option<i64> = .None
+    pub f14: Option<i64> = .None
+    pub f15: Option<i64> = .None
+    pub f16: Option<i64> = .None
+    pub f17: Option<i64> = .None
+    pub f18: Option<i64> = .None
+    pub f19: Option<i64> = .None
+    pub f20: Option<i64> = .None
+    pub f21: Option<i64> = .None
+    pub f22: Option<i64> = .None
+    pub f23: Option<i64> = .None
+    pub f24: Option<i64> = .None
+    pub f25: Option<i64> = .None
+    pub f26: Option<i64> = .None
+    pub f27: Option<i64> = .None
+    pub f28: Option<i64> = .None
+    pub f29: Option<i64> = .None
+    pub f30: Option<i64> = .None
+    pub f31: Option<i64> = .None
+    pub f32: Option<i64> = .None
+    pub f33: Option<i64> = .None
+    pub f34: Option<i64> = .None
+    pub f35: Option<i64> = .None
+    pub f36: Option<i64> = .None
+    pub f37: Option<i64> = .None
+    pub f38: Option<i64> = .None
+    pub f39: Option<i64> = .None
+    pub f40: Option<i64> = .None
+    pub f41: Option<i64> = .None
+    pub f42: Option<i64> = .None
+    pub f43: Option<i64> = .None
+    pub f44: Option<i64> = .None
+    pub f45: Option<i64> = .None
+    pub f46: Option<i64> = .None
+    pub f47: Option<i64> = .None
+    pub f48: Option<i64> = .None
+    pub f49: Option<i64> = .None
+    pub f50: Option<i64> = .None
+    pub f51: Option<i64> = .None
+    pub f52: Option<i64> = .None
+    pub f53: Option<i64> = .None
+    pub f54: Option<i64> = .None
+    pub f55: Option<i64> = .None
+    pub f56: Option<i64> = .None
+    pub f57: Option<i64> = .None
+    pub f58: Option<i64> = .None
+    pub f59: Option<i64> = .None
+    pub f60: Option<i64> = .None
+    pub f61: Option<i64> = .None
+    pub f62: Option<i64> = .None
+    pub f63: Option<i64> = .None
+    pub f64: Option<i64> = .None
+    pub f65: Option<i64> = .None
+    pub f66: Option<i64> = .None
+    pub f67: Option<i64> = .None
+    pub f68: Option<i64> = .None
+    pub f69: Option<i64> = .None
+    pub f70: Option<i64> = .None
+    pub f71: Option<i64> = .None
+    pub f72: Option<i64> = .None
+    pub f73: Option<i64> = .None
+    pub f74: Option<i64> = .None
+    pub f75: Option<i64> = .None
+    pub f76: Option<i64> = .None
+    pub f77: Option<i64> = .None
+    pub f78: Option<i64> = .None
+    pub f79: Option<i64> = .None
+    pub f80: Option<i64> = .None
+    pub f81: Option<i64> = .None
+    pub f82: Option<i64> = .None
+    pub f83: Option<i64> = .None
+    pub f84: Option<i64> = .None
+    pub f85: Option<i64> = .None
+    pub f86: Option<i64> = .None
+    pub f87: Option<i64> = .None
+    pub f88: Option<i64> = .None
+    pub f89: Option<i64> = .None
+    pub f90: Option<i64> = .None
+    pub f91: Option<i64> = .None
+    pub f92: Option<i64> = .None
+    pub f93: Option<i64> = .None
+    pub f94: Option<i64> = .None
+    pub f95: Option<i64> = .None
+    pub f96: Option<i64> = .None
+    pub f97: Option<i64> = .None
+    pub f98: Option<i64> = .None
+    pub f99: Option<i64> = .None
+    pub f100: Option<i64> = .None
+    pub f101: Option<i64> = .None
+    pub f102: Option<i64> = .None
+    pub f103: Option<i64> = .None
+    pub f104: Option<i64> = .None
+    pub f105: Option<i64> = .None
+    pub f106: Option<i64> = .None
+    pub f107: Option<i64> = .None
+    pub f108: Option<i64> = .None
+    pub f109: Option<i64> = .None
+    pub f110: Option<i64> = .None
+    pub f111: Option<i64> = .None
+    pub f112: Option<i64> = .None
+    pub f113: Option<i64> = .None
+    pub f114: Option<i64> = .None
+    pub f115: Option<i64> = .None
+    pub f116: Option<i64> = .None
+    pub f117: Option<i64> = .None
+    pub f118: Option<i64> = .None
+    pub f119: Option<i64> = .None
+    pub f120: Option<i64> = .None
+    pub f121: Option<i64> = .None
+    pub f122: Option<i64> = .None
+    pub f123: Option<i64> = .None
+    pub f124: Option<i64> = .None
+    pub f125: Option<i64> = .None
+    pub f126: Option<i64> = .None
+    pub f127: Option<i64> = .None
+    pub f128: Option<i64> = .None
+    pub f129: Option<i64> = .None
+    @Object(numbered: true) pub net: Option<Map<str, str>> = .None
+    @Object(rest: true) pub extra: Map<str, std.json.Value> = Map.new()
+}
+
+fn wide(text: str) -> str { match (try std.json.decode<Wide>(text)) { .Ok(v) => encode(v), .Err(e) => "bad ${e.field ?? "-"}" } }
+
+test "an object with very many members is read as any other" {
+    assert wide("{\"f129\":3,\"z\":[1],\"f0\":null,\"parent\":null,\"id\":\"a\",\"f7\":1,\"f7\":2}") == "{\"id\":\"a\",\"parent\":null,\"f7\":2,\"f129\":3,\"z\":[1]}"
+    assert wide("{\"f1\":1}") == "bad id" && wide("{}") == "bad id" && wide("{\"id\":\"a\",\"f3\":\"x\"}") == "bad f3"
+    for t in ["", "[]", "null", "{\"id\":\"a\"", "{\"id\":\"a\",}", "{\"id\":\"a\"} x"] { assert wide(t).starts_with("bad") }
+    assert (try std.json.decode<Wide>("{\"id\":\"a\",\"net0\":\"x\",\"net1\":\"y\"}")).ok() is .Some(w) && w.net is .Some(n) && n.len() == 2
+}

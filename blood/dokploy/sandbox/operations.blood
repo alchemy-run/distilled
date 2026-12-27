@@ -45,7 +45,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> std.json.Value
     w.field_opt("workdir", req.workdir)
     w.field_opt("runtime", req.runtime)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX, to, move call, move about)? {
@@ -419,7 +419,7 @@ pub fn write_sandbox_file(req: WriteSandboxFileRequest) -> std.json.Value
     w.field_opt("encoding", req.encoding)
     w.field_opt("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(WRITE_SANDBOX_FILE, to, move call, move about)? {

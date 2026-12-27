@@ -40,7 +40,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> CreateLoadBalance
     w.field_opt("resourceUnits", req.resource_units)
     w.field_opt("routeOptions", req.route_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> UpdateLoadBalance
     w.field_opt("resourceUnits", req.resource_units)
     w.field_opt("routeOptions", req.route_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER, to, move call, move about)? {

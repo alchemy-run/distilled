@@ -43,7 +43,7 @@ pub fn change_org_membership(req: ChangeOrgMembershipRequest) -> ChangeOrgMember
     w.field_opt("user", req.user)
     w.field_opt("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CHANGE_ORG_MEMBERSHIP, to, move call, move about)? {

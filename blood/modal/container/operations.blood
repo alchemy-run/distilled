@@ -61,7 +61,7 @@ pub fn container_exec_get_output(req: ContainerExecGetOutputRequest, f: (move Ru
     w.field_opt("fileDescriptor", req.file_descriptor)
     w.field_opt("getRawBytes", req.get_raw_bytes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_stream<modal.Schema, RuntimeOutputBatch>(CONTAINER_EXEC_GET_OUTPUT, to, target, data, 137, 481, modal.options(), move about, { move item => f(move item) })? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -115,7 +115,7 @@ pub fn container_exec_wait(req: ContainerExecWaitRequest) -> ContainerExecWaitRe
     w.field_opt("execId", req.exec_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ContainerExecWaitResponse>(CONTAINER_EXEC_WAIT, to, target, data, 141, 142, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -189,7 +189,7 @@ pub fn container_log(req: ContainerLogRequest) -> ()
     w.begin_object()
     w.field_opt("logs", req.logs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(CONTAINER_LOG, to, target, data, 160, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -271,7 +271,7 @@ pub fn exec_container(req: ExecContainerRequest) -> ExecContainerResponse
     w.field_opt("workdir", req.workdir)
     w.field_opt("secretIds", req.secret_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ExecContainerResponse>(EXEC_CONTAINER, to, target, data, 139, 140, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -310,7 +310,7 @@ pub fn exec_container_filesystem(req: ExecContainerFilesystemRequest) -> ExecCon
     w.field_opt("fileWatchRequest", req.file_watch_request)
     w.field_opt("taskId", req.task_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ExecContainerFilesystemResponse>(EXEC_CONTAINER_FILESYSTEM, to, target, data, 156, 157, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

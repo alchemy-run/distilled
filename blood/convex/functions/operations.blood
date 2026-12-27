@@ -32,7 +32,7 @@ pub fn action(req: ActionRequest) -> UdfResponse
     w.field("args", req.args)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACTION, to, move call, move about)? {
@@ -86,7 +86,7 @@ pub fn mutation(req: MutationRequest) -> UdfResponse
     w.field("args", req.args)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MUTATION, to, move call, move about)? {
@@ -117,7 +117,7 @@ pub fn query(req: QueryRequest) -> UdfResponse
     w.field("args", req.args)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn query_at_timestamp(req: QueryAtTimestampRequest) -> UdfResponse
     w.field_str("ts", req.ts)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_AT_TIMESTAMP, to, move call, move about)? {
@@ -178,7 +178,7 @@ pub fn query_batch(req: QueryBatchRequest) -> QueryBatchResponse
     w.begin_object()
     w.field("queries", req.queries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_BATCH, to, move call, move about)? {
@@ -244,7 +244,7 @@ pub fn run_function_by_path(req: RunFunctionByPathRequest) -> UdfResponse
     w.field("args", req.args)
     w.field_patch("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_FUNCTION_BY_PATH, to, move call, move about)? {

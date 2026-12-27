@@ -37,7 +37,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     w.field_opt("properties", req.properties)
     w.field_opt("patternFilter", req.pattern_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REGISTRY, to, move call, move about)? {
@@ -444,7 +444,7 @@ pub fn set_ip_permissions(req: SetIpPermissionsRequest) -> SetIpPermissionsRespo
     w.begin_object()
     w.field_opt("ipPermissions", req.ip_permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IP_PERMISSIONS, to, move call, move about)? {
@@ -479,7 +479,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -514,7 +514,7 @@ pub fn update_ip_permissions(req: UpdateIpPermissionsRequest) -> UpdateIpPermiss
     w.begin_object()
     w.field_opt("ipPermissionDeltas", req.ip_permission_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_IP_PERMISSIONS, to, move call, move about)? {

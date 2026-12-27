@@ -35,7 +35,7 @@ pub fn create_security_group(req: CreateSecurityGroupRequest) -> CreateSecurityG
     w.field_opt("networkId", req.network_id)
     w.field_opt("ruleSpecs", req.rule_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_GROUP, to, move call, move about)? {
@@ -342,7 +342,7 @@ pub fn update_rules(req: UpdateRulesRequest) -> UpdateRulesResponse
     w.field_opt("deletionRuleIds", req.deletion_rule_ids)
     w.field_opt("additionRuleSpecs", req.addition_rule_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RULES, to, move call, move about)? {
@@ -381,7 +381,7 @@ pub fn update_security_group(req: UpdateSecurityGroupRequest) -> UpdateSecurityG
     w.field_opt("labels", req.labels)
     w.field_opt("ruleSpecs", req.rule_specs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_GROUP, to, move call, move about)? {

@@ -6345,7 +6345,7 @@ pub fn flow_framework_create(req: FlowFrameworkCreateRequest) -> FlowFrameworkCr
     w.field_opt("workflows", req.workflows)
     w.field_opt("ui_metadata", req.ui_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FLOW_FRAMEWORK_CREATE, to, move call, move about)? {
@@ -6854,7 +6854,7 @@ pub fn flow_framework_update(req: FlowFrameworkUpdateRequest) -> FlowFrameworkUp
     w.field_opt("ui_metadata", req.ui_metadata)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FLOW_FRAMEWORK_UPDATE, to, move call, move about)? {
@@ -13840,7 +13840,7 @@ pub fn ingestion_resume(req: IngestionResumeRequest) -> IngestionCommonResumeIng
     w.begin_object()
     w.field_opt("reset_settings", req.reset_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INGESTION_RESUME, to, move call, move about)? {
@@ -19103,7 +19103,7 @@ pub fn ml_create_connector(req: MlCreateConnectorRequest) -> MlCreateConnectorRe
     w.field("actions", req.actions)
     w.field_opt("provisioned_by", req.provisioned_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_CREATE_CONNECTOR, to, move call, move about)? {
@@ -19152,7 +19152,7 @@ pub fn ml_create_controller(req: MlCreateControllerRequest) -> MlCreateControlle
     w.begin_object()
     w.field_opt("user_rate_limiter", req.user_rate_limiter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_CREATE_CONTROLLER, to, move call, move about)? {
@@ -19248,7 +19248,7 @@ pub fn ml_create_memory_container(req: MlCreateMemoryContainerRequest) -> MlCrea
     w.field_opt("description", req.description)
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_CREATE_MEMORY_CONTAINER, to, move call, move about)? {
@@ -21370,7 +21370,7 @@ pub fn ml_predict_model(req: MlPredictModelRequest) -> MlCommonPredictModelRespo
     w.field_opt("question", req.question)
     w.field_opt("context", req.context)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_PREDICT_MODEL, to, move call, move about)? {
@@ -21422,7 +21422,7 @@ pub fn ml_predict_model_stream(req: MlPredictModelStreamRequest) -> ()
     w.field_opt("action_type", req.action_type)
     w.field_opt("dlq", req.dlq)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_PREDICT_MODEL_STREAM, to, move call, move about)? {
@@ -21534,7 +21534,7 @@ pub fn ml_register_model(req: MlRegisterModelRequest) -> MlRegisterModelResponse
     w.field_opt("connector_id", req.connector_id)
     w.field_opt("provisioned_by", req.provisioned_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_REGISTER_MODEL, to, move call, move about)? {
@@ -21585,7 +21585,7 @@ pub fn ml_register_model_group(req: MlRegisterModelGroupRequest) -> MlCommonMode
     w.field_opt("backend_roles", req.backend_roles)
     w.field_opt("add_all_backend_roles", req.add_all_backend_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_REGISTER_MODEL_GROUP, to, move call, move about)? {
@@ -21641,7 +21641,7 @@ pub fn ml_register_model_meta(req: MlRegisterModelMetaRequest) -> MlRegisterMode
     w.field_opt("url", req.url)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_REGISTER_MODEL_META, to, move call, move about)? {
@@ -22412,7 +22412,7 @@ pub fn ml_update_connector(req: MlUpdateConnectorRequest) -> CommonWriteResponse
     w.field_opt("access_mode", req.access_mode)
     w.field_opt("parameters.skip_validating_missing_parameters", req.parameters_skip_validating_missing_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ML_UPDATE_CONNECTOR, to, move call, move about)? {
@@ -22461,7 +22461,7 @@ pub fn ml_update_controller(req: MlUpdateControllerRequest) -> CommonWriteRespon
     w.begin_object()
     w.field_opt("user_rate_limiter", req.user_rate_limiter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ML_UPDATE_CONTROLLER, to, move call, move about)? {
@@ -22561,7 +22561,7 @@ pub fn ml_update_memory_container(req: MlUpdateMemoryContainerRequest) -> Common
     w.field_opt("description", req.description)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ML_UPDATE_MEMORY_CONTAINER, to, move call, move about)? {
@@ -22671,7 +22671,7 @@ pub fn ml_update_model(req: MlUpdateModelRequest) -> CommonWriteResponseBase
     w.field_opt("guardrails", req.guardrails)
     w.field_opt("interface", req.interface)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ML_UPDATE_MODEL, to, move call, move about)? {
@@ -23124,7 +23124,7 @@ pub fn mtermvectors(req: MtermvectorsRequest) -> MtermvectorsResponse
     w.begin_object()
     w.field_opt("docs", req.docs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MTERMVECTORS, to, move call, move about)? {
@@ -23210,7 +23210,7 @@ pub fn mtermvectors_by_index(req: MtermvectorsByIndexRequest) -> MtermvectorsByI
     w.begin_object()
     w.field_opt("docs", req.docs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MTERMVECTORS_BY_INDEX, to, move call, move about)? {
@@ -24456,7 +24456,7 @@ pub fn notifications_create_config(req: NotificationsCreateConfigRequest) -> Not
     w.field_opt("config_id", req.config_id)
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTIFICATIONS_CREATE_CONFIG, to, move call, move about)? {
@@ -24931,7 +24931,7 @@ pub fn notifications_update_config(req: NotificationsUpdateConfigRequest) -> Not
     w.begin_object()
     w.field("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NOTIFICATIONS_UPDATE_CONFIG, to, move call, move about)? {
@@ -25376,7 +25376,7 @@ pub fn ppl_explain(req: PplExplainRequest) -> SqlCommonExplainResponse
     w.field_opt("filter", req.filter)
     w.field_opt("fetch_size", req.fetch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PPL_EXPLAIN, to, move call, move about)? {
@@ -25482,7 +25482,7 @@ pub fn ppl_post_stats(req: PplPostStatsRequest) -> ()
     w.field_opt("user", req.user)
     w.field_opt("execution_time", req.execution_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PPL_POST_STATS, to, move call, move about)? {
@@ -25537,7 +25537,7 @@ pub fn ppl_query(req: PplQueryRequest) -> SqlCommonQueryResponse
     w.field_opt("filter", req.filter)
     w.field_opt("fetch_size", req.fetch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PPL_QUERY, to, move call, move about)? {
@@ -25598,7 +25598,7 @@ pub fn put_script(req: PutScriptRequest) -> CommonAcknowledgedResponseBase
     w.begin_object()
     w.field("script", req.script)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUT_SCRIPT, to, move call, move about)? {
@@ -25658,7 +25658,7 @@ pub fn put_script_by_context(req: PutScriptByContextRequest) -> CommonAcknowledg
     w.begin_object()
     w.field("script", req.script)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUT_SCRIPT_BY_CONTEXT, to, move call, move about)? {
@@ -34090,7 +34090,7 @@ pub fn security_update_audit_configuration(req: SecurityUpdateAuditConfiguration
     w.field_opt("enabled", req.enabled)
     w.field_opt("audit", req.audit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SECURITY_UPDATE_AUDIT_CONFIGURATION, to, move call, move about)? {
@@ -34141,7 +34141,7 @@ pub fn security_update_configuration(req: SecurityUpdateConfigurationRequest) ->
     w.begin_object()
     w.field_opt("dynamic", req.dynamic)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SECURITY_UPDATE_CONFIGURATION, to, move call, move about)? {
@@ -35700,7 +35700,7 @@ pub fn sql_explain(req: SqlExplainRequest) -> SqlCommonExplainResponse
     w.field_opt("filter", req.filter)
     w.field_opt("fetch_size", req.fetch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SQL_EXPLAIN, to, move call, move about)? {
@@ -35806,7 +35806,7 @@ pub fn sql_post_stats(req: SqlPostStatsRequest) -> ()
     w.field_opt("user", req.user)
     w.field_opt("execution_time", req.execution_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SQL_POST_STATS, to, move call, move about)? {
@@ -35861,7 +35861,7 @@ pub fn sql_query(req: SqlQueryRequest) -> SqlCommonQueryResponse
     w.field_opt("filter", req.filter)
     w.field_opt("fetch_size", req.fetch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SQL_QUERY, to, move call, move about)? {
@@ -36258,7 +36258,7 @@ pub fn termvectors(req: TermvectorsRequest) -> TermvectorsResponse
     w.field_opt("filter", req.filter)
     w.field_opt("per_field_analyzer", req.per_field_analyzer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TERMVECTORS, to, move call, move about)? {
@@ -36344,7 +36344,7 @@ pub fn termvectors_by_id(req: TermvectorsByIdRequest) -> TermvectorsByIdResponse
     w.field_opt("filter", req.filter)
     w.field_opt("per_field_analyzer", req.per_field_analyzer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TERMVECTORS_BY_ID, to, move call, move about)? {
@@ -37550,7 +37550,7 @@ pub fn wlm_create_query_group(req: WlmCreateQueryGroupRequest) -> WlmCommonQuery
     w.field("resiliency_mode", req.resiliency_mode)
     w.field("resource_limits", req.resource_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WLM_CREATE_QUERY_GROUP, to, move call, move about)? {
@@ -37600,7 +37600,7 @@ pub fn wlm_create_workload_group(req: WlmCreateWorkloadGroupRequest) -> WlmCommo
     w.field("resource_limits", req.resource_limits)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WLM_CREATE_WORKLOAD_GROUP, to, move call, move about)? {
@@ -38093,7 +38093,7 @@ pub fn wlm_update_query_group(req: WlmUpdateQueryGroupRequest) -> WlmCommonQuery
     w.field_opt("resiliency_mode", req.resiliency_mode)
     w.field_opt("resource_limits", req.resource_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WLM_UPDATE_QUERY_GROUP, to, move call, move about)? {
@@ -38144,7 +38144,7 @@ pub fn wlm_update_workload_group(req: WlmUpdateWorkloadGroupRequest) -> WlmCommo
     w.field_opt("resource_limits", req.resource_limits)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WLM_UPDATE_WORKLOAD_GROUP, to, move call, move about)? {

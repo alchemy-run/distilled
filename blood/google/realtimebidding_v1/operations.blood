@@ -149,7 +149,7 @@ pub fn add_targeted_apps_bidders_pretargeting_configs(req: AddTargetedAppsBidder
     w.field_opt("targetingMode", req.targeting_mode)
     w.field_opt("appIds", req.app_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_TARGETED_APPS_BIDDERS_PRETARGETING_CONFIGS, to, move call, move about)? {
@@ -202,7 +202,7 @@ pub fn add_targeted_publishers_bidders_pretargeting_configs(req: AddTargetedPubl
     w.field_opt("targetingMode", req.targeting_mode)
     w.field_opt("publisherIds", req.publisher_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_TARGETED_PUBLISHERS_BIDDERS_PRETARGETING_CONFIGS, to, move call, move about)? {
@@ -255,7 +255,7 @@ pub fn add_targeted_sites_bidders_pretargeting_configs(req: AddTargetedSitesBidd
     w.field_opt("targetingMode", req.targeting_mode)
     w.field_opt("sites", req.sites)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_TARGETED_SITES_BIDDERS_PRETARGETING_CONFIGS, to, move call, move about)? {
@@ -488,7 +488,7 @@ pub fn create_bidders_pretargeting_configs(req: CreateBiddersPretargetingConfigs
     w.field_opt("name", req.name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BIDDERS_PRETARGETING_CONFIGS, to, move call, move about)? {
@@ -560,7 +560,7 @@ pub fn create_buyers_creatives(req: CreateBuyersCreativesRequest) -> Creative
     w.field_opt("apiUpdateTime", req.api_update_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUYERS_CREATIVES, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn create_buyers_user_lists(req: CreateBuyersUserListsRequest) -> UserList
     w.field_opt("displayName", req.display_name)
     w.field_opt("urlRestriction", req.url_restriction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUYERS_USER_LISTS, to, move call, move about)? {
@@ -1696,7 +1696,7 @@ pub fn patch_bidders_endpoints(req: PatchBiddersEndpointsRequest) -> Endpoint
     w.field_opt("url", req.url)
     w.field_opt("bidProtocol", req.bid_protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BIDDERS_ENDPOINTS, to, move call, move about)? {
@@ -1771,7 +1771,7 @@ pub fn patch_bidders_pretargeting_configs(req: PatchBiddersPretargetingConfigsRe
     w.field_opt("publisherTargeting", req.publisher_targeting)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BIDDERS_PRETARGETING_CONFIGS, to, move call, move about)? {
@@ -1844,7 +1844,7 @@ pub fn patch_buyers_creatives(req: PatchBuyersCreativesRequest) -> Creative
     w.field_opt("impressionTrackingUrls", req.impression_tracking_urls)
     w.field_opt("apiUpdateTime", req.api_update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BUYERS_CREATIVES, to, move call, move about)? {
@@ -2106,7 +2106,7 @@ pub fn update_buyers_user_lists(req: UpdateBuyersUserListsRequest) -> UserList
     w.field_opt("displayName", req.display_name)
     w.field_opt("urlRestriction", req.url_restriction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BUYERS_USER_LISTS, to, move call, move about)? {

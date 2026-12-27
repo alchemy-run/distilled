@@ -540,7 +540,7 @@ pub fn v1_exchange_oauth_token(req: V1ExchangeOauthTokenRequest) -> OAuthTokenRe
     w.field_opt("resource", req.resource)
     w.field_opt("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_EXCHANGE_OAUTH_TOKEN, to, move call, move about)? {
@@ -1288,7 +1288,7 @@ pub fn v1_review_network_restrictions(req: V1ReviewNetworkRestrictionsRequest) -
     w.field("action", req.action)
     w.field_str("requested_at", req.requested_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_REVIEW_NETWORK_RESTRICTIONS, to, move call, move about)? {
@@ -1421,7 +1421,7 @@ pub fn v1_setup_a_read_replica(req: V1SetupAReadReplicaRequest) -> ()
     w.begin_object()
     w.field("read_replica_region", req.read_replica_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_SETUP_A_READ_REPLICA, to, move call, move about)? {
@@ -1649,7 +1649,7 @@ pub fn v1_upgrade_postgres_version(req: V1UpgradePostgresVersionRequest) -> Proj
     w.field_str("target_version", req.target_version)
     w.field_opt("release_channel", req.release_channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_UPGRADE_POSTGRES_VERSION, to, move call, move about)? {

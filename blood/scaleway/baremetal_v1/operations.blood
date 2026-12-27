@@ -83,7 +83,7 @@ pub fn batch_create_servers(req: BatchCreateServersRequest) -> BatchCreateServer
     w.field_opt("common_configuration", req.common_configuration)
     w.field_opt("servers", req.servers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_SERVERS, to, move call, move about)? {
@@ -132,7 +132,7 @@ pub fn create_server(req: CreateServerRequest2) -> Server
     w.field_patch("user_data", req.user_data)
     w.field_opt("commitment_period", req.commitment_period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -497,7 +497,7 @@ pub fn install_server(req: InstallServerRequest) -> Server
     w.field_patch("network_boot_url", req.network_boot_url)
     w.field_patch("network_boot_persistent", req.network_boot_persistent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_SERVER, to, move call, move about)? {
@@ -1056,7 +1056,7 @@ pub fn reboot_server(req: RebootServerRequest) -> Server
     w.field_opt("boot_type", req.boot_type)
     w.field_opt("ssh_key_ids", req.ssh_key_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REBOOT_SERVER, to, move call, move about)? {
@@ -1147,7 +1147,7 @@ pub fn start_server(req: StartServerRequest) -> Server
     w.field_opt("boot_type", req.boot_type)
     w.field_opt("ssh_key_ids", req.ssh_key_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_SERVER, to, move call, move about)? {
@@ -1430,7 +1430,7 @@ pub fn upgrade_server_commitment(req: UpgradeServerCommitmentRequest) -> Server
     w.begin_object()
     w.field_opt("period", req.period)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPGRADE_SERVER_COMMITMENT, to, move call, move about)? {
@@ -1471,7 +1471,7 @@ pub fn validate_partitioning_schema(req: ValidatePartitioningSchemaRequest) -> (
     w.field_opt("offer_id", req.offer_id)
     w.field_opt("os_id", req.os_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_PARTITIONING_SCHEMA, to, move call, move about)? {

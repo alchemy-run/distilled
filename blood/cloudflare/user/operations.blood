@@ -47,7 +47,7 @@ pub fn bulk_edit_load_balancer_pools(req: BulkEditLoadBalancerPoolsRequest) -> O
     w.begin_object()
     w.field_opt("notification_email", req.notification_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(BULK_EDIT_LOAD_BALANCER_POOLS, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn create_firewall_access_rule(req: CreateFirewallAccessRuleRequest) -> Crea
     w.field("mode", req.mode)
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FIREWALL_ACCESS_RULE, to, move call, move about)? {
@@ -124,7 +124,7 @@ pub fn create_load_balancer_monitor(req: CreateLoadBalancerMonitorRequest) -> Cr
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER_MONITOR, to, move call, move about)? {
@@ -175,7 +175,7 @@ pub fn create_load_balancer_monitor_preview(req: CreateLoadBalancerMonitorPrevie
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER_MONITOR_PREVIEW, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_load_balancer_pool(req: CreateLoadBalancerPoolRequest) -> CreateLo
     w.field_patch("origin_steering", req.origin_steering)
     w.field("origins", req.origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER_POOL, to, move call, move about)? {
@@ -270,7 +270,7 @@ pub fn create_load_balancer_pool_preview(req: CreateLoadBalancerPoolPreviewReque
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER_POOL_PREVIEW, to, move call, move about)? {
@@ -341,7 +341,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     w.field_opt("not_before", req.not_before)
     w.field("policies", req.policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TOKEN, to, move call, move about)? {
@@ -589,7 +589,7 @@ pub fn edit_firewall_access_rule(req: EditFirewallAccessRuleRequest) -> EditFire
     w.field_opt("mode", req.mode)
     w.field_opt("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_FIREWALL_ACCESS_RULE, to, move call, move about)? {
@@ -638,7 +638,7 @@ pub fn edit_load_balancer_monitor(req: EditLoadBalancerMonitorRequest) -> EditLo
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_LOAD_BALANCER_MONITOR, to, move call, move about)? {
@@ -687,7 +687,7 @@ pub fn edit_load_balancer_pool(req: EditLoadBalancerPoolRequest) -> EditLoadBala
     w.field_patch("origin_steering", req.origin_steering)
     w.field_opt("origins", req.origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_LOAD_BALANCER_POOL, to, move call, move about)? {
@@ -2149,7 +2149,7 @@ pub fn respond_invite(req: RespondInviteRequest) -> RespondInviteResponse
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(RESPOND_INVITE, to, move call, move about)? {
@@ -2235,7 +2235,7 @@ pub fn update_load_balancer_monitor(req: UpdateLoadBalancerMonitorRequest) -> Up
     w.field_opt("timeout", req.timeout)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER_MONITOR, to, move call, move about)? {
@@ -2284,7 +2284,7 @@ pub fn update_load_balancer_pool(req: UpdateLoadBalancerPoolRequest) -> UpdateLo
     w.field_patch("origin_steering", req.origin_steering)
     w.field("origins", req.origins)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER_POOL, to, move call, move about)? {
@@ -2318,7 +2318,7 @@ pub fn update_membership(req: UpdateMembershipRequest) -> UpdateMembershipRespon
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MEMBERSHIP, to, move call, move about)? {
@@ -2401,7 +2401,7 @@ pub fn update_token(req: UpdateTokenRequest) -> UpdateTokenResponse
     w.field("policies", req.policies)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TOKEN, to, move call, move about)? {

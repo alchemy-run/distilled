@@ -238,7 +238,7 @@ pub fn create_fine_tuning(req: CreateFineTuningRequest) -> CreateFineTuningRespo
     w.field_opt("suffix", req.suffix)
     w.field_opt("seed", req.seed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FINE_TUNING, to, move call, move about)? {
@@ -786,7 +786,7 @@ pub fn start_upload_file(req: StartUploadFileRequest) -> StartUploadFileResponse
     w.field_str("mime_type", req.mime_type)
     w.field("purpose", req.purpose)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_UPLOAD_FILE, to, move call, move about)? {

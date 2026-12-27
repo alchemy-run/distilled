@@ -68,7 +68,7 @@ pub fn create_data_warehouse_hoglake_credentials(req: CreateDataWarehouseHoglake
     w.field("scope", req.r#scope)
     w.field_opt("ttl_seconds", req.ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_WAREHOUSE_HOGLAKE_CREDENTIALS, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_data_warehouse_my_hoglake_credentials(req: CreateDataWarehouseMyHo
     w.field_opt("ttl_seconds", req.ttl_seconds)
     w.field("team_ids", req.team_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_WAREHOUSE_MY_HOGLAKE_CREDENTIALS, to, move call, move about)? {

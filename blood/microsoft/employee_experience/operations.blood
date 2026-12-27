@@ -35,7 +35,7 @@ pub fn create_communities(req: CreateCommunitiesRequest) -> CreateCommunitiesRes
     w.field_patch("groupId", req.group_id)
     w.field_opt("privacy", req.privacy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMMUNITIES, to, move call, move about)? {
@@ -90,7 +90,7 @@ pub fn create_learning_contents(req: CreateLearningContentsRequest) -> CreateLea
     w.field_patch("thumbnailWebUrl", req.thumbnail_web_url)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LEARNING_CONTENTS, to, move call, move about)? {
@@ -127,7 +127,7 @@ pub fn create_learning_course_activities(req: CreateLearningCourseActivitiesRequ
     w.field_patch("learningProviderId", req.learning_provider_id)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LEARNING_COURSE_ACTIVITIES, to, move call, move about)? {
@@ -210,7 +210,7 @@ pub fn create_learning_providers_learning_course_activities(req: CreateLearningP
     w.field_patch("learningProviderId", req.learning_provider_id2)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LEARNING_PROVIDERS_LEARNING_COURSE_ACTIVITIES, to, move call, move about)? {
@@ -2760,7 +2760,7 @@ pub fn update_by_externalcourse_activity_id(req: UpdateByExternalcourseActivityI
     w.field_patch("learningProviderId", req.learning_provider_id)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BY_EXTERNALCOURSE_ACTIVITY_ID, to, move call, move about)? {
@@ -2816,7 +2816,7 @@ pub fn update_by_external_id(req: UpdateByExternalIdRequest) -> UpdateByExternal
     w.field_patch("thumbnailWebUrl", req.thumbnail_web_url)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BY_EXTERNAL_ID, to, move call, move about)? {
@@ -2855,7 +2855,7 @@ pub fn update_communities(req: UpdateCommunitiesRequest) -> UpdateCommunitiesRes
     w.field_patch("groupId", req.group_id)
     w.field_opt("privacy", req.privacy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COMMUNITIES, to, move call, move about)? {
@@ -2940,7 +2940,7 @@ pub fn update_learning_contents(req: UpdateLearningContentsRequest) -> UpdateLea
     w.field_patch("thumbnailWebUrl", req.thumbnail_web_url)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LEARNING_CONTENTS, to, move call, move about)? {
@@ -2982,7 +2982,7 @@ pub fn update_learning_course_activities(req: UpdateLearningCourseActivitiesRequ
     w.field_patch("learningProviderId", req.learning_provider_id)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LEARNING_COURSE_ACTIVITIES, to, move call, move about)? {
@@ -3026,7 +3026,7 @@ pub fn update_learning_course_activities_by_externalcourse_activity_id(req: Upda
     w.field_patch("learningProviderId", req.learning_provider_id2)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LEARNING_COURSE_ACTIVITIES_BY_EXTERNALCOURSE_ACTIVITY_ID, to, move call, move about)? {
@@ -3112,7 +3112,7 @@ pub fn update_learning_providers_learning_course_activities(req: UpdateLearningP
     w.field_patch("learningProviderId", req.learning_provider_id2)
     w.field_patch("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LEARNING_PROVIDERS_LEARNING_COURSE_ACTIVITIES, to, move call, move about)? {
@@ -3158,7 +3158,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -3204,7 +3204,7 @@ pub fn update_user_mailbox_settings(req: UpdateUserMailboxSettingsRequest) -> Ma
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_MAILBOX_SETTINGS, to, move call, move about)? {

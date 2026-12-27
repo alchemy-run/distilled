@@ -49,7 +49,7 @@ pub fn append_stream_message_content_spaces_stream_messages(req: AppendStreamMes
     w.field_opt("streamContentChunks", req.stream_content_chunks)
     w.field_opt("progressText", req.progress_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPEND_STREAM_MESSAGE_CONTENT_SPACES_STREAM_MESSAGES, to, move call, move about)? {
@@ -102,7 +102,7 @@ pub fn commit_spaces_stream_messages(req: CommitSpacesStreamMessagesRequest) -> 
     w.field_opt("streamContentChunks", req.stream_content_chunks)
     w.field_opt("chunkToken", req.chunk_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMMIT_SPACES_STREAM_MESSAGES, to, move call, move about)? {
@@ -309,7 +309,7 @@ pub fn create_spaces(req: CreateSpacesRequest) -> Space
     w.field_opt("name", req.name)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACES, to, move call, move about)? {
@@ -393,7 +393,7 @@ pub fn create_spaces_members(req: CreateSpacesMembersRequest) -> Membership
     w.field_opt("state", req.state)
     w.field_opt("deleteTime", req.delete_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACES_MEMBERS, to, move call, move about)? {
@@ -634,7 +634,7 @@ pub fn create_spaces_messages_reactions(req: CreateSpacesMessagesReactionsReques
     w.field_opt("name", req.name)
     w.field_opt("emoji", req.emoji)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACES_MESSAGES_REACTIONS, to, move call, move about)? {
@@ -691,7 +691,7 @@ pub fn create_spaces_stream_messages(req: CreateSpacesStreamMessagesRequest) -> 
     w.field_opt("progressText", req.progress_text)
     w.field_opt("markupSyntax", req.markup_syntax)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACES_STREAM_MESSAGES, to, move call, move about)? {
@@ -751,7 +751,7 @@ pub fn create_users_sections(req: CreateUsersSectionsRequest) -> GoogleChatV1Sec
     w.field_opt("displayName", req.display_name)
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_SECTIONS, to, move call, move about)? {
@@ -3025,7 +3025,7 @@ pub fn patch_spaces(req: PatchSpacesRequest) -> Space
     w.field_opt("type", req.r#type)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SPACES, to, move call, move about)? {
@@ -3100,7 +3100,7 @@ pub fn patch_spaces_members(req: PatchSpacesMembersRequest) -> Membership
     w.field_opt("state", req.state)
     w.field_opt("deleteTime", req.delete_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SPACES_MEMBERS, to, move call, move about)? {
@@ -3252,7 +3252,7 @@ pub fn patch_spaces_stream_messages(req: PatchSpacesStreamMessagesRequest) -> St
     w.field_opt("progressText", req.progress_text)
     w.field_opt("markupSyntax", req.markup_syntax)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SPACES_STREAM_MESSAGES, to, move call, move about)? {
@@ -3369,7 +3369,7 @@ pub fn patch_users_availability(req: PatchUsersAvailabilityRequest) -> Availabil
     w.field_opt("state", req.state)
     w.field_opt("customStatus", req.custom_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS_AVAILABILITY, to, move call, move about)? {
@@ -3429,7 +3429,7 @@ pub fn patch_users_sections(req: PatchUsersSectionsRequest) -> GoogleChatV1Secti
     w.field_opt("displayName", req.display_name)
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS_SECTIONS, to, move call, move about)? {
@@ -3489,7 +3489,7 @@ pub fn patch_users_spaces_space_notification_setting(req: PatchUsersSpacesSpaceN
     w.field_opt("muteSetting", req.mute_setting)
     w.field_opt("notificationSetting", req.notification_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_USERS_SPACES_SPACE_NOTIFICATION_SETTING, to, move call, move about)? {
@@ -3545,7 +3545,7 @@ pub fn position_users_sections(req: PositionUsersSectionsRequest) -> PositionSec
     w.field_opt("relativePosition", req.relative_position)
     w.field_opt("sortOrder", req.sort_order)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POSITION_USERS_SECTIONS, to, move call, move about)? {
@@ -3602,7 +3602,7 @@ pub fn replace_cards_spaces_messages(req: ReplaceCardsSpacesMessagesRequest) -> 
     w.begin_object()
     w.field_opt("cardsV2", req.cards_v2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLACE_CARDS_SPACES_MESSAGES, to, move call, move about)? {
@@ -3752,7 +3752,7 @@ pub fn search_spaces_messages(req: SearchSpacesMessagesRequest) -> SearchMessage
     w.field_opt("pageToken", req.page_token)
     w.field_opt("view", req.r#view)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_SPACES_MESSAGES, to, move call, move about)? {
@@ -3836,7 +3836,7 @@ pub fn setup_spaces(req: SetupSpacesRequest) -> Space
     w.field_opt("space", req.space)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SETUP_SPACES, to, move call, move about)? {

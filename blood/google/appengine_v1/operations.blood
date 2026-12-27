@@ -48,7 +48,7 @@ pub fn batch_update_apps_firewall_ingress_rules(req: BatchUpdateAppsFirewallIngr
     w.begin_object()
     w.field_opt("ingressRules", req.ingress_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_APPS_FIREWALL_INGRESS_RULES, to, move call, move about)? {
@@ -177,7 +177,7 @@ pub fn create_apps_authorized_certificates(req: CreateAppsAuthorizedCertificates
     w.field_opt("domainMappingsCount", req.domain_mappings_count)
     w.field_opt("expireTime", req.expire_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_AUTHORIZED_CERTIFICATES, to, move call, move about)? {
@@ -237,7 +237,7 @@ pub fn create_apps_domain_mappings(req: CreateAppsDomainMappingsRequest) -> Oper
     w.field_opt("name", req.name)
     w.field_opt("resourceRecords", req.resource_records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_DOMAIN_MAPPINGS, to, move call, move about)? {
@@ -292,7 +292,7 @@ pub fn create_apps_firewall_ingress_rules(req: CreateAppsFirewallIngressRulesReq
     w.field_opt("sourceRange", req.source_range)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPS_FIREWALL_INGRESS_RULES, to, move call, move about)? {
@@ -453,7 +453,7 @@ pub fn create_projects_locations_applications_authorized_certificates(req: Creat
     w.field_opt("domainMappingsCount", req.domain_mappings_count)
     w.field_opt("expireTime", req.expire_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_APPLICATIONS_AUTHORIZED_CERTIFICATES, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn create_projects_locations_applications_domain_mappings(req: CreateProject
     w.field_opt("name", req.name)
     w.field_opt("resourceRecords", req.resource_records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_APPLICATIONS_DOMAIN_MAPPINGS, to, move call, move about)? {
@@ -2834,7 +2834,7 @@ pub fn patch_apps_authorized_certificates(req: PatchAppsAuthorizedCertificatesRe
     w.field_opt("domainMappingsCount", req.domain_mappings_count)
     w.field_opt("expireTime", req.expire_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_APPS_AUTHORIZED_CERTIFICATES, to, move call, move about)? {
@@ -2895,7 +2895,7 @@ pub fn patch_apps_domain_mappings(req: PatchAppsDomainMappingsRequest) -> Operat
     w.field_opt("name", req.name)
     w.field_opt("resourceRecords", req.resource_records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_APPS_DOMAIN_MAPPINGS, to, move call, move about)? {
@@ -2954,7 +2954,7 @@ pub fn patch_apps_firewall_ingress_rules(req: PatchAppsFirewallIngressRulesReque
     w.field_opt("sourceRange", req.source_range)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_APPS_FIREWALL_INGRESS_RULES, to, move call, move about)? {
@@ -3298,7 +3298,7 @@ pub fn patch_projects_locations_applications_authorized_certificates(req: PatchP
     w.field_opt("domainMappingsCount", req.domain_mappings_count)
     w.field_opt("expireTime", req.expire_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_APPLICATIONS_AUTHORIZED_CERTIFICATES, to, move call, move about)? {
@@ -3363,7 +3363,7 @@ pub fn patch_projects_locations_applications_domain_mappings(req: PatchProjectsL
     w.field_opt("name", req.name)
     w.field_opt("resourceRecords", req.resource_records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_APPLICATIONS_DOMAIN_MAPPINGS, to, move call, move about)? {

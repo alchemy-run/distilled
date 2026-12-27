@@ -53,7 +53,7 @@ pub fn create_hyperdrive(req: CreateHyperdriveRequest) -> CreateHyperdriveRespon
     w.field_patch("integration", req.integration)
     w.field_opt("origin", req.origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HYPERDRIVE, to, move call, move about)? {
@@ -159,7 +159,7 @@ pub fn edit_hyperdrive(req: EditHyperdriveRequest) -> EditHyperdriveResponse
     w.field_opt("origin", req.origin)
     w.field_opt("origin_connection_limit", req.origin_connection_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_HYPERDRIVE, to, move call, move about)? {
@@ -350,7 +350,7 @@ pub fn replace_hyperdrive(req: ReplaceHyperdriveRequest) -> ReplaceHyperdriveRes
     w.field("origin", req.origin)
     w.field_opt("origin_connection_limit", req.origin_connection_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_HYPERDRIVE, to, move call, move about)? {

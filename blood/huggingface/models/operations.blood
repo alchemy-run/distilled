@@ -81,7 +81,7 @@ pub fn batch_handle_access_requests(req: BatchHandleAccessRequestsRequest) -> Ve
     w.field_opt("resetReason", req.reset_reason)
     w.field("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_HANDLE_ACCESS_REQUESTS, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn check_upload_method(req: CheckUploadMethodRequest) -> CheckUploadMethodRe
     w.field_opt("gitIgnore", req.git_ignore)
     w.field_opt("supportsXetUploadMode", req.supports_xet_upload_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_UPLOAD_METHOD, to, move call, move about)? {
@@ -476,7 +476,7 @@ pub fn duplicate_xet_files(req: DuplicateXetFilesRequest) -> DuplicateXetFilesRe
     w.field("target", req.target)
     w.field("files", req.files)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DUPLICATE_XET_FILES, to, move call, move about)? {
@@ -1394,7 +1394,7 @@ pub fn update_repo_settings(req: UpdateRepoSettingsRequest) -> UpdateRepoSetting
     w.field_opt("gatedNotificationsEmail", req.gated_notifications_email)
     w.field_opt("gatedNotificationsMode", req.gated_notifications_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REPO_SETTINGS, to, move call, move about)? {

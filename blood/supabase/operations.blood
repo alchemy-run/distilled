@@ -123,7 +123,7 @@ pub fn v1_apply_project_addon(req: V1ApplyProjectAddonRequest) -> ()
     w.field("addon_variant", req.addon_variant)
     w.field("addon_type", req.addon_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_APPLY_PROJECT_ADDON, to, move call, move about)? {
@@ -420,7 +420,7 @@ pub fn v1_create_a_branch(req: V1CreateABranchRequest) -> BranchResponseOutput
     w.field_opt("with_data", req.with_data)
     w.field_opt("notify_url", req.notify_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_CREATE_A_BRANCH, to, move call, move about)? {
@@ -516,7 +516,7 @@ pub fn v1_create_a_project(req: V1CreateAProjectRequest) -> V1ProjectResponseOut
     w.field_opt("github_installation_id", req.github_installation_id)
     w.field_opt("github_repository_id", req.github_repository_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_CREATE_A_PROJECT, to, move call, move about)? {
@@ -736,7 +736,7 @@ pub fn v1_create_project_signing_key(req: V1CreateProjectSigningKeyRequest) -> S
     w.field_opt("status", req.status)
     w.field_opt("private_jwk", req.private_jwk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_CREATE_PROJECT_SIGNING_KEY, to, move call, move about)? {
@@ -781,7 +781,7 @@ pub fn v1_create_project_tpa_integration(req: V1CreateProjectTpaIntegrationReque
     w.field_opt("jwks_url", req.jwks_url)
     w.field_opt("custom_jwks", req.custom_jwks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_CREATE_PROJECT_TPA_INTEGRATION, to, move call, move about)? {
@@ -3143,7 +3143,7 @@ pub fn v1_invite_external_jit_access(req: V1InviteExternalJitAccessRequest) -> I
     w.field_str("email", req.email)
     w.field("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_INVITE_EXTERNAL_JIT_ACCESS, to, move call, move about)? {
@@ -3831,7 +3831,7 @@ pub fn v1_modify_database_disk(req: V1ModifyDatabaseDiskRequest) -> ()
     w.begin_object()
     w.field("attributes", req.attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(V1_MODIFY_DATABASE_DISK, to, move call, move about)? {
@@ -4012,7 +4012,7 @@ pub fn v1_patch_postgres_config(req: V1PatchPostgresConfigRequest) -> PostgresCo
     w.field_opt("hot_standby_feedback", req.hot_standby_feedback)
     w.field_opt("restart_database", req.restart_database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_PATCH_POSTGRES_CONFIG, to, move call, move about)? {
@@ -4699,7 +4699,7 @@ pub fn v1_update_a_branch_config(req: V1UpdateABranchConfigRequest) -> BranchRes
     w.field_opt("request_review", req.request_review)
     w.field_opt("notify_url", req.notify_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_UPDATE_A_BRANCH_CONFIG, to, move call, move about)? {
@@ -4753,7 +4753,7 @@ pub fn v1_update_action_run_status(req: V1UpdateActionRunStatusRequest) -> Updat
     w.field_opt("deploy", req.deploy)
     w.field_opt("api_errors", req.api_errors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_UPDATE_ACTION_RUN_STATUS, to, move call, move about)? {
@@ -5194,7 +5194,7 @@ pub fn v1_update_auth_service_config(req: V1UpdateAuthServiceConfigRequest) -> A
     w.field_patch("oauth_server_authorization_path", req.oauth_server_authorization_path)
     w.field_opt("custom_oauth_enabled", req.custom_oauth_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_UPDATE_AUTH_SERVICE_CONFIG, to, move call, move about)? {
@@ -5329,7 +5329,7 @@ pub fn v1_update_jit_access(req: V1UpdateJitAccessRequest) -> JitAccessResponseO
     w.field_str("user_id", req.user_id)
     w.field("roles", req.roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(V1_UPDATE_JIT_ACCESS, to, move call, move about)? {
@@ -5372,7 +5372,7 @@ pub fn v1_update_jit_access_config(req: V1UpdateJitAccessConfigRequest) -> V1Upd
     w.begin_object()
     w.field("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(V1_UPDATE_JIT_ACCESS_CONFIG, to, move call, move about)? {
@@ -5416,7 +5416,7 @@ pub fn v1_update_pooler_config(req: V1UpdatePoolerConfigRequest) -> UpdateSupavi
     w.field_patch("default_pool_size", req.default_pool_size)
     w.field_opt("pool_mode", req.pool_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_UPDATE_POOLER_CONFIG, to, move call, move about)? {
@@ -5501,7 +5501,7 @@ pub fn v1_update_postgres_config(req: V1UpdatePostgresConfigRequest) -> Postgres
     w.field_opt("hot_standby_feedback", req.hot_standby_feedback)
     w.field_opt("restart_database", req.restart_database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(V1_UPDATE_POSTGRES_CONFIG, to, move call, move about)? {
@@ -5685,7 +5685,7 @@ pub fn v1_update_project_signing_key(req: V1UpdateProjectSigningKeyRequest) -> S
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_UPDATE_PROJECT_SIGNING_KEY, to, move call, move about)? {
@@ -5785,7 +5785,7 @@ pub fn v1_update_storage_config(req: V1UpdateStorageConfigRequest) -> ()
     w.field_opt("features", req.features)
     w.field_opt("external", req.external)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(V1_UPDATE_STORAGE_CONFIG, to, move call, move about)? {

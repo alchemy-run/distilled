@@ -53,7 +53,7 @@ pub fn akri_connector_create_or_update(req: AkriConnectorCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AKRI_CONNECTOR_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn akri_service_create_or_update(req: AkriServiceCreateOrUpdateRequest) -> A
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AKRI_SERVICE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -205,7 +205,7 @@ pub fn broker_authentication_create_or_update(req: BrokerAuthenticationCreateOrU
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BROKER_AUTHENTICATION_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -257,7 +257,7 @@ pub fn broker_authorization_create_or_update(req: BrokerAuthorizationCreateOrUpd
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BROKER_AUTHORIZATION_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -359,7 +359,7 @@ pub fn broker_listener_create_or_update(req: BrokerListenerCreateOrUpdateRequest
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BROKER_LISTENER_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -411,7 +411,7 @@ pub fn dataflow_create_or_update(req: DataflowCreateOrUpdateRequest) -> Dataflow
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATAFLOW_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -461,7 +461,7 @@ pub fn dataflow_endpoint_create_or_update(req: DataflowEndpointCreateOrUpdateReq
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATAFLOW_ENDPOINT_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -513,7 +513,7 @@ pub fn dataflow_graph_create_or_update(req: DataflowGraphCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATAFLOW_GRAPH_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -563,7 +563,7 @@ pub fn dataflow_profile_create_or_update(req: DataflowProfileCreateOrUpdateReque
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATAFLOW_PROFILE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1649,7 +1649,7 @@ pub fn instance_create_or_update(req: InstanceCreateOrUpdateRequest) -> Instance
     w.field_opt("identity", req.identity)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INSTANCE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2733,7 +2733,7 @@ pub fn registry_endpoint_create_or_update(req: RegistryEndpointCreateOrUpdateReq
     w.field_opt("properties", req.properties)
     w.field_opt("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRY_ENDPOINT_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2773,7 +2773,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {

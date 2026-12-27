@@ -88,7 +88,7 @@ pub fn create_vault_certificate(req: CreateVaultCertificateRequest) -> VaultCert
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VAULT_CERTIFICATE, to, move call, move about)? {
@@ -912,7 +912,7 @@ pub fn recovery_services_capabilities(req: RecoveryServicesCapabilitiesRequest) 
     w.field_str("type", req.r#type)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RECOVERY_SERVICES_CAPABILITIES, to, move call, move about)? {
@@ -1012,7 +1012,7 @@ pub fn update_vault(req: UpdateVaultRequest) -> UpdateVaultResponse
     w.field_opt("sku", req.sku)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VAULT, to, move call, move about)? {
@@ -1166,7 +1166,7 @@ pub fn vaults_create_or_update(req: VaultsCreateOrUpdateRequest) -> VaultsCreate
     w.field_opt("sku", req.sku)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VAULTS_CREATE_OR_UPDATE, to, move call, move about)? {

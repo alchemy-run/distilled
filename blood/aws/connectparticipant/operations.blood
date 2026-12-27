@@ -211,7 +211,7 @@ pub fn create_participant_connection(req: CreateParticipantConnectionRequest) ->
     w.field_opt("Type", req.r#type)
     w.field_opt("ConnectParticipant", req.connect_participant)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Bearer", req.participant_token.clone()))
@@ -380,7 +380,7 @@ pub fn get_attachment(req: GetAttachmentRequest) -> GetAttachmentResponse
     w.field_opt("UrlExpiryInSeconds", req.url_expiry_in_seconds)
     w.field_opt("UrlContentDisposition", req.url_content_disposition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
@@ -513,7 +513,7 @@ pub fn get_transcript(req: GetTranscriptRequest) -> GetTranscriptResponse
     w.field_opt("SortOrder", req.sort_order)
     w.field_opt("StartPosition", req.start_position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))

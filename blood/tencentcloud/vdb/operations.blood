@@ -667,7 +667,7 @@ pub fn scale_up_instance(req: ScaleUpInstanceRequest) -> ScaleUpInstanceResponse
     w.field_opt("StorageSize", req.storage_size)
     w.field_opt("RunNow", req.run_now)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

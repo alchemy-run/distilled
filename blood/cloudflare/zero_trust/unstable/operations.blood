@@ -122,7 +122,7 @@ pub fn create_access_application_for_account(req: CreateAccessApplicationForAcco
     w.field_opt("skip_app_launcher_login_page", req.skip_app_launcher_login_page)
     w.field_opt("target_criteria", req.target_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_APPLICATION_FOR_ACCOUNT, to, move call, move about)? {
@@ -189,7 +189,7 @@ pub fn create_access_application_for_zone(req: CreateAccessApplicationForZoneReq
     w.field_opt("use_clientless_isolation_app_launcher_url", req.use_clientless_isolation_app_launcher_url)
     w.field_opt("saas_app", req.saas_app)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_APPLICATION_FOR_ZONE, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn create_access_identity_provider_for_zone(req: CreateAccessIdentityProvide
     w.field_opt("type", req.r#type)
     w.field_opt("saml_certificate_set_id", req.saml_certificate_set_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCESS_IDENTITY_PROVIDER_FOR_ZONE, to, move call, move about)? {
@@ -392,7 +392,7 @@ pub fn create_cws_deployment(req: CreateCwsDeploymentRequest) -> CreateCwsDeploy
     w.field_opt("rego_raise_error", req.rego_raise_error)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CWS_DEPLOYMENT, to, move call, move about)? {
@@ -430,7 +430,7 @@ pub fn create_cws_domain_acl(req: CreateCwsDomainAclRequest) -> CreateCwsDomainA
     w.field("entries", req.entries)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CWS_DOMAIN_ACL, to, move call, move about)? {
@@ -624,7 +624,7 @@ pub fn create_cws_tenant_structure(req: CreateCwsTenantStructureRequest) -> Crea
     w.field_opt("import_path", req.import_path)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CWS_TENANT_STRUCTURE, to, move call, move about)? {
@@ -4397,7 +4397,7 @@ pub fn update_access_application_for_account(req: UpdateAccessApplicationForAcco
     w.field_opt("skip_app_launcher_login_page", req.skip_app_launcher_login_page)
     w.field_opt("target_criteria", req.target_criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPLICATION_FOR_ACCOUNT, to, move call, move about)? {
@@ -4464,7 +4464,7 @@ pub fn update_access_application_for_zone(req: UpdateAccessApplicationForZoneReq
     w.field_opt("use_clientless_isolation_app_launcher_url", req.use_clientless_isolation_app_launcher_url)
     w.field_opt("saas_app", req.saas_app)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_APPLICATION_FOR_ZONE, to, move call, move about)? {
@@ -4511,7 +4511,7 @@ pub fn update_access_identity_provider_for_zone(req: UpdateAccessIdentityProvide
     w.field_opt("type", req.r#type)
     w.field_opt("saml_certificate_set_id", req.saml_certificate_set_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCESS_IDENTITY_PROVIDER_FOR_ZONE, to, move call, move about)? {
@@ -4600,7 +4600,7 @@ pub fn update_cws_deployment(req: UpdateCwsDeploymentRequest) -> UpdateCwsDeploy
     w.field_opt("rego_raise_error", req.rego_raise_error)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CWS_DEPLOYMENT, to, move call, move about)? {
@@ -4639,7 +4639,7 @@ pub fn update_cws_domain_acl(req: UpdateCwsDomainAclRequest) -> UpdateCwsDomainA
     w.field("entries", req.entries)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CWS_DOMAIN_ACL, to, move call, move about)? {
@@ -4836,7 +4836,7 @@ pub fn update_cws_tenant_structure(req: UpdateCwsTenantStructureRequest) -> Upda
     w.field_opt("import_path", req.import_path)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CWS_TENANT_STRUCTURE, to, move call, move about)? {

@@ -43,7 +43,7 @@ pub fn accounts_create_or_update(req: AccountsCreateOrUpdateRequest) -> Accounts
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn check_account_name_availability(req: CheckAccountNameAvailabilityRequest)
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_ACCOUNT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn generate_access_token(req: GenerateAccessTokenRequest) -> AccessToken
     w.field_opt("videoId", req.video_id)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_ACCESS_TOKEN, to, move call, move about)? {
@@ -243,7 +243,7 @@ pub fn generate_extension_access_token(req: GenerateExtensionAccessTokenRequest)
     w.field_opt("videoId", req.video_id)
     w.field_opt("tokenLifetimeInSeconds", req.token_lifetime_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_EXTENSION_ACCESS_TOKEN, to, move call, move about)? {
@@ -286,7 +286,7 @@ pub fn generate_extension_restricted_viewer_access_token(req: GenerateExtensionR
     w.field_opt("videoId", req.video_id)
     w.field_opt("tokenLifetimeInSeconds", req.token_lifetime_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_EXTENSION_RESTRICTED_VIEWER_ACCESS_TOKEN, to, move call, move about)? {
@@ -328,7 +328,7 @@ pub fn generate_restricted_viewer_access_token(req: GenerateRestrictedViewerAcce
     w.field_opt("videoId", req.video_id)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_RESTRICTED_VIEWER_ACCESS_TOKEN, to, move call, move about)? {
@@ -806,7 +806,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -847,7 +847,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {

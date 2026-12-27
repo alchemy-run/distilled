@@ -36,7 +36,7 @@ pub fn create_export(req: CreateExportRequest) -> CreateExportResponse
     w.field_opt("sinkId", req.sink_id)
     w.field_opt("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPORT, to, move call, move about)? {
@@ -98,7 +98,7 @@ pub fn export_run(req: ExportRunRequest) -> ExportRunResponse
     w.field_opt("since", req.since)
     w.field_opt("until", req.until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_RUN, to, move call, move about)? {
@@ -409,7 +409,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -449,7 +449,7 @@ pub fn update_export(req: UpdateExportRequest) -> UpdateExportResponse
     w.field_opt("sinkId", req.sink_id)
     w.field_opt("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPORT, to, move call, move about)? {

@@ -79,7 +79,7 @@ pub fn datasets_start_pending_upload_version(req: DatasetsStartPendingUploadVers
     w.field_opt("connectionName", req.connection_name)
     w.field("pendingUploadType", req.pending_upload_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DATASETS_START_PENDING_UPLOAD_VERSION, to, move call, move about)? {

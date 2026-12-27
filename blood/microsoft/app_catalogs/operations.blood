@@ -49,7 +49,7 @@ pub fn create_app_definitions(req: CreateAppDefinitionsRequest) -> CreateAppDefi
     w.field_patch("teamsAppId", req.teams_app_id2)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APP_DEFINITIONS, to, move call, move about)? {
@@ -86,7 +86,7 @@ pub fn create_teams_apps(req: CreateTeamsAppsRequest) -> CreateTeamsAppsResponse
     w.field_patch("distributionMethod", req.distribution_method)
     w.field_patch("externalId", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEAMS_APPS, to, move call, move about)? {
@@ -679,7 +679,7 @@ pub fn update_app_definitions(req: UpdateAppDefinitionsRequest) -> UpdateAppDefi
     w.field_patch("teamsAppId", req.teams_app_id2)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP_DEFINITIONS, to, move call, move about)? {
@@ -755,7 +755,7 @@ pub fn update_teams_apps(req: UpdateTeamsAppsRequest) -> UpdateTeamsAppsResponse
     w.field_patch("distributionMethod", req.distribution_method)
     w.field_patch("externalId", req.external_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEAMS_APPS, to, move call, move about)? {

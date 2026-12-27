@@ -44,7 +44,7 @@ pub fn create_custom_rule_group(req: CreateCustomRuleGroupRequest) -> GetCustomR
     w.field_str("name", req.name)
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CUSTOM_RULE_GROUP, to, move call, move about)? {
@@ -93,7 +93,7 @@ pub fn create_managed_rule_set(req: CreateManagedRuleSetRequest) -> GetManagedRu
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_RULE_SET, to, move call, move about)? {
@@ -623,7 +623,7 @@ pub fn patch_managed_rule_set(req: PatchManagedRuleSetRequest) -> GetManagedRule
     w.begin_object()
     w.field("groups", req.groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_MANAGED_RULE_SET, to, move call, move about)? {
@@ -672,7 +672,7 @@ pub fn update_custom_rule_group(req: UpdateCustomRuleGroupRequest) -> GetCustomR
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CUSTOM_RULE_GROUP, to, move call, move about)? {

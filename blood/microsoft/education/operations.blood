@@ -653,7 +653,7 @@ pub fn create_assignments(req: CreateAssignmentsRequest) -> CreateAssignmentsRes
     w.field_patch("moduleUrl", req.module_url)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSIGNMENTS, to, move call, move about)? {
@@ -1146,7 +1146,7 @@ pub fn create_classes(req: CreateClassesRequest) -> CreateClassesResponse
     w.field_opt("mailNickname", req.mail_nickname)
     w.field_patch("term", req.term)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLASSES, to, move call, move about)? {
@@ -1198,7 +1198,7 @@ pub fn create_classes_assignments(req: CreateClassesAssignmentsRequest) -> Creat
     w.field_patch("moduleUrl", req.module_url)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLASSES_ASSIGNMENTS, to, move call, move about)? {
@@ -1525,7 +1525,7 @@ pub fn create_grading_categories(req: CreateGradingCategoriesRequest) -> CreateG
     w.field_opt("displayName", req.display_name)
     w.field_opt("percentageWeight", req.percentage_weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRADING_CATEGORIES, to, move call, move about)? {
@@ -1565,7 +1565,7 @@ pub fn create_grading_schemes(req: CreateGradingSchemesRequest) -> CreateGrading
     w.field_opt("grades", req.grades)
     w.field_opt("hidePointsDuringGrading", req.hide_points_during_grading)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRADING_SCHEMES, to, move call, move about)? {
@@ -1738,7 +1738,7 @@ pub fn create_reading_assignment_submissions(req: CreateReadingAssignmentSubmiss
     w.field_opt("wordCount", req.word_count)
     w.field_opt("wordsPerMinute", req.words_per_minute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_READING_ASSIGNMENT_SUBMISSIONS, to, move call, move about)? {
@@ -1777,7 +1777,7 @@ pub fn create_reading_coach_passages(req: CreateReadingCoachPassagesRequest) -> 
     w.field_opt("wordsAccuracyPercentage", req.words_accuracy_percentage)
     w.field_opt("wordsPerMinute", req.words_per_minute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_READING_COACH_PASSAGES, to, move call, move about)? {
@@ -1887,7 +1887,7 @@ pub fn create_reflect_check_in_responses(req: CreateReflectCheckInResponsesReque
     w.field_opt("responseFeedback", req.response_feedback)
     w.field_opt("submitDateTime", req.submit_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REFLECT_CHECK_IN_RESPONSES, to, move call, move about)? {
@@ -2107,7 +2107,7 @@ pub fn create_rubrics(req: CreateRubricsRequest) -> CreateRubricsResponse
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RUBRICS, to, move call, move about)? {
@@ -2152,7 +2152,7 @@ pub fn create_schools(req: CreateSchoolsRequest) -> CreateSchoolsResponse
     w.field_patch("principalName", req.principal_name)
     w.field_patch("schoolNumber", req.school_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCHOOLS, to, move call, move about)? {
@@ -2201,7 +2201,7 @@ pub fn create_speaker_assignment_submissions(req: CreateSpeakerAssignmentSubmiss
     w.field_opt("topRepetitiveWordsAndPhrases", req.top_repetitive_words_and_phrases)
     w.field_opt("wordsSpokenCount", req.words_spoken_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPEAKER_ASSIGNMENT_SUBMISSIONS, to, move call, move about)? {
@@ -2592,7 +2592,7 @@ pub fn create_users(req: CreateUsersRequest) -> CreateUsersResponse
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.field_patch("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS, to, move call, move about)? {
@@ -2642,7 +2642,7 @@ pub fn create_users_assignments(req: CreateUsersAssignmentsRequest) -> CreateUse
     w.field_patch("moduleUrl", req.module_url)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_ASSIGNMENTS, to, move call, move about)? {
@@ -2683,7 +2683,7 @@ pub fn create_users_rubrics(req: CreateUsersRubricsRequest) -> CreateUsersRubric
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_RUBRICS, to, move call, move about)? {
@@ -18080,7 +18080,7 @@ pub fn update_assignment_defaults(req: UpdateAssignmentDefaultsRequest) -> Updat
     w.field_patch("dueTime", req.due_time)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSIGNMENT_DEFAULTS, to, move call, move about)? {
@@ -18129,7 +18129,7 @@ pub fn update_assignments(req: UpdateAssignmentsRequest) -> UpdateAssignmentsRes
     w.field_patch("moduleUrl", req.module_url)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSIGNMENTS, to, move call, move about)? {
@@ -18332,7 +18332,7 @@ pub fn update_assignments_rubric(req: UpdateAssignmentsRubricRequest) -> UpdateA
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSIGNMENTS_RUBRIC, to, move call, move about)? {
@@ -18639,7 +18639,7 @@ pub fn update_classes(req: UpdateClassesRequest) -> UpdateClassesResponse
     w.field_opt("mailNickname", req.mail_nickname)
     w.field_patch("term", req.term)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLASSES, to, move call, move about)? {
@@ -18692,7 +18692,7 @@ pub fn update_classes_assignments(req: UpdateClassesAssignmentsRequest) -> Updat
     w.field_patch("moduleUrl", req.module_url)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLASSES_ASSIGNMENTS, to, move call, move about)? {
@@ -18816,7 +18816,7 @@ pub fn update_classes_assignments_rubric(req: UpdateClassesAssignmentsRubricRequ
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLASSES_ASSIGNMENTS_RUBRIC, to, move call, move about)? {
@@ -19054,7 +19054,7 @@ pub fn update_grading_categories(req: UpdateGradingCategoriesRequest) -> UpdateG
     w.field_opt("displayName", req.display_name)
     w.field_opt("percentageWeight", req.percentage_weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GRADING_CATEGORIES, to, move call, move about)? {
@@ -19094,7 +19094,7 @@ pub fn update_grading_schemes(req: UpdateGradingSchemesRequest) -> UpdateGrading
     w.field_opt("grades", req.grades)
     w.field_opt("hidePointsDuringGrading", req.hide_points_during_grading)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GRADING_SCHEMES, to, move call, move about)? {
@@ -19132,7 +19132,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -19194,7 +19194,7 @@ pub fn update_me(req: UpdateMeRequest) -> UpdateMeResponse
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.field_patch("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ME, to, move call, move about)? {
@@ -19374,7 +19374,7 @@ pub fn update_reading_assignment_submissions(req: UpdateReadingAssignmentSubmiss
     w.field_opt("wordCount", req.word_count)
     w.field_opt("wordsPerMinute", req.words_per_minute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_READING_ASSIGNMENT_SUBMISSIONS, to, move call, move about)? {
@@ -19418,7 +19418,7 @@ pub fn update_reading_coach_passages(req: UpdateReadingCoachPassagesRequest) -> 
     w.field_opt("wordsAccuracyPercentage", req.words_accuracy_percentage)
     w.field_opt("wordsPerMinute", req.words_per_minute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_READING_COACH_PASSAGES, to, move call, move about)? {
@@ -19463,7 +19463,7 @@ pub fn update_reflect_check_in_responses(req: UpdateReflectCheckInResponsesReque
     w.field_opt("responseFeedback", req.response_feedback)
     w.field_opt("submitDateTime", req.submit_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REFLECT_CHECK_IN_RESPONSES, to, move call, move about)? {
@@ -19652,7 +19652,7 @@ pub fn update_rubric(req: UpdateRubricRequest) -> UpdateRubricResponse
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RUBRIC, to, move call, move about)? {
@@ -19698,7 +19698,7 @@ pub fn update_rubrics(req: UpdateRubricsRequest) -> UpdateRubricsResponse
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RUBRICS, to, move call, move about)? {
@@ -19748,7 +19748,7 @@ pub fn update_schools(req: UpdateSchoolsRequest) -> UpdateSchoolsResponse
     w.field_patch("principalName", req.principal_name)
     w.field_patch("schoolNumber", req.school_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHOOLS, to, move call, move about)? {
@@ -19802,7 +19802,7 @@ pub fn update_speaker_assignment_submissions(req: UpdateSpeakerAssignmentSubmiss
     w.field_opt("topRepetitiveWordsAndPhrases", req.top_repetitive_words_and_phrases)
     w.field_opt("wordsSpokenCount", req.words_spoken_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SPEAKER_ASSIGNMENT_SUBMISSIONS, to, move call, move about)? {
@@ -20183,7 +20183,7 @@ pub fn update_user_mailbox_settings(req: UpdateUserMailboxSettingsRequest) -> Ma
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -20250,7 +20250,7 @@ pub fn update_users(req: UpdateUsersRequest) -> UpdateUsersResponse
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.field_patch("userType", req.user_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USERS, to, move call, move about)? {
@@ -20301,7 +20301,7 @@ pub fn update_users_assignments(req: UpdateUsersAssignmentsRequest) -> UpdateUse
     w.field_patch("moduleUrl", req.module_url)
     w.field_patch("notificationChannelUrl", req.notification_channel_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USERS_ASSIGNMENTS, to, move call, move about)? {
@@ -20343,7 +20343,7 @@ pub fn update_users_rubrics(req: UpdateUsersRubricsRequest) -> UpdateUsersRubric
     w.field_opt("levels", req.levels)
     w.field_opt("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USERS_RUBRICS, to, move call, move about)? {

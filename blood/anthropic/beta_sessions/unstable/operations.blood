@@ -880,7 +880,7 @@ pub fn send_session_events(req: SendSessionEventsRequest) -> BetaManagedAgentsSe
     w.begin_object()
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.anthropic_version is .Some(v) {

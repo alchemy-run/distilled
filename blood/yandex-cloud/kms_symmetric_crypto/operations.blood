@@ -152,7 +152,7 @@ pub fn generate_data_key(req: GenerateDataKeyRequest) -> GenerateDataKeyResponse
     w.field_opt("dataKeySpec", req.data_key_spec)
     w.field_opt("skipPlaintext", req.skip_plaintext)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_DATA_KEY, to, move call, move about)? {

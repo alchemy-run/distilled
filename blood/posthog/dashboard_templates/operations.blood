@@ -51,7 +51,7 @@ pub fn create_dashboard_template(req: CreateDashboardTemplateRequest) -> Dashboa
     w.field_patch("availability_contexts", req.availability_contexts)
     w.field_opt("is_featured", req.is_featured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD_TEMPLATE, to, move call, move about)? {
@@ -290,7 +290,7 @@ pub fn update_dashboard_template(req: UpdateDashboardTemplateRequest) -> Dashboa
     w.field_patch("availability_contexts", req.availability_contexts)
     w.field_opt("is_featured", req.is_featured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD_TEMPLATE, to, move call, move about)? {
@@ -347,7 +347,7 @@ pub fn update_dashboard_templates_partial(req: UpdateDashboardTemplatesPartialRe
     w.field_patch("availability_contexts", req.availability_contexts)
     w.field_opt("is_featured", req.is_featured)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD_TEMPLATES_PARTIAL, to, move call, move about)? {

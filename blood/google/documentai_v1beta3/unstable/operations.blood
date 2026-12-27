@@ -45,7 +45,7 @@ pub fn batch_delete_documents_projects_locations_processors_dataset(req: BatchDe
     w.begin_object()
     w.field_opt("datasetDocuments", req.dataset_documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_DELETE_DOCUMENTS_PROJECTS_LOCATIONS_PROCESSORS_DATASET, to, move call, move about)? {
@@ -275,7 +275,7 @@ pub fn create_projects_locations_processors(req: CreateProjectsLocationsProcesso
     w.field_opt("state", req.state)
     w.field_opt("defaultProcessorVersion", req.default_processor_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PROCESSORS, to, move call, move about)? {
@@ -1324,7 +1324,7 @@ pub fn import_documents_projects_locations_processors_dataset(req: ImportDocumen
     w.begin_object()
     w.field_opt("batchDocumentsImportConfigs", req.batch_documents_import_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_DOCUMENTS_PROJECTS_LOCATIONS_PROCESSORS_DATASET, to, move call, move about)? {
@@ -2445,7 +2445,7 @@ pub fn update_dataset_projects_locations_processors(req: UpdateDatasetProjectsLo
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.field_opt("documentWarehouseConfig", req.document_warehouse_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATASET_PROJECTS_LOCATIONS_PROCESSORS, to, move call, move about)? {

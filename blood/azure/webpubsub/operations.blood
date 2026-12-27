@@ -1530,7 +1530,7 @@ pub fn regenerate_web_pub_sub_key(req: RegenerateWebPubSubKeyRequest) -> Regener
     w.begin_object()
     w.field_opt("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_WEB_PUB_SUB_KEY, to, move call, move about)? {
@@ -1665,7 +1665,7 @@ pub fn update_web_pub_sub(req: UpdateWebPubSubRequest) -> UpdateWebPubSubRespons
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEB_PUB_SUB, to, move call, move about)? {
@@ -1706,7 +1706,7 @@ pub fn update_web_pub_sub_private_endpoint_connection(req: UpdateWebPubSubPrivat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WEB_PUB_SUB_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -1757,7 +1757,7 @@ pub fn update_web_pub_sub_replicas(req: UpdateWebPubSubReplicasRequest) -> Updat
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEB_PUB_SUB_REPLICAS, to, move call, move about)? {
@@ -1801,7 +1801,7 @@ pub fn web_pub_sub_create_or_update(req: WebPubSubCreateOrUpdateRequest) -> WebP
     w.field_opt("kind", req.kind)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_PUB_SUB_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1924,7 +1924,7 @@ pub fn web_pub_sub_hubs_create_or_update(req: WebPubSubHubsCreateOrUpdateRequest
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_PUB_SUB_HUBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1968,7 +1968,7 @@ pub fn web_pub_sub_replicas_create_or_update(req: WebPubSubReplicasCreateOrUpdat
     w.field_opt("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WEB_PUB_SUB_REPLICAS_CREATE_OR_UPDATE, to, move call, move about)? {

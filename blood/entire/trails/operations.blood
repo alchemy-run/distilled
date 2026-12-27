@@ -143,7 +143,7 @@ pub fn create_change(req: CreateChangeRequest) -> TrailCreateResponseBody
     w.field_opt("status", req.status)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHANGE, to, move call, move about)? {
@@ -227,7 +227,7 @@ pub fn create_trail_by_slug(req: CreateTrailBySlugRequest) -> TrailCreateRespons
     w.field_opt("status", req.status)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRAIL_BY_SLUG, to, move call, move about)? {
@@ -798,7 +798,7 @@ pub fn update_change(req: UpdateChangeRequest) -> TrailUpdateResponseBody
     w.field_opt("status", req.status)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -896,7 +896,7 @@ pub fn update_trail_by_slug(req: UpdateTrailBySlugRequest) -> TrailUpdateRespons
     w.field_opt("status", req.status)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {

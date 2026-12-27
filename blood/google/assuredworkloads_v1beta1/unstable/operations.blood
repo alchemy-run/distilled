@@ -50,7 +50,7 @@ pub fn acknowledge_organizations_locations_workloads_violations(req: Acknowledge
     w.field_opt("nonCompliantOrgPolicy", req.non_compliant_org_policy)
     w.field_opt("acknowledgeType", req.acknowledge_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACKNOWLEDGE_ORGANIZATIONS_LOCATIONS_WORKLOADS_VIOLATIONS, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn apply_organizations_locations_workloads_updates(req: ApplyOrganizationsLo
     w.begin_object()
     w.field_opt("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_ORGANIZATIONS_LOCATIONS_WORKLOADS_UPDATES, to, move call, move about)? {
@@ -251,7 +251,7 @@ pub fn create_organizations_locations_workloads(req: CreateOrganizationsLocation
     w.field_opt("name", req.name)
     w.field_opt("compliantButDisallowedServices", req.compliant_but_disallowed_services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_LOCATIONS_WORKLOADS, to, move call, move about)? {
@@ -871,7 +871,7 @@ pub fn patch_organizations_locations_workloads(req: PatchOrganizationsLocationsW
     w.field_opt("availableUpdates", req.available_updates)
     w.field_opt("compliantButDisallowedServices", req.compliant_but_disallowed_services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_LOCATIONS_WORKLOADS, to, move call, move about)? {
@@ -924,7 +924,7 @@ pub fn restrict_allowed_resources_organizations_locations_workloads(req: Restric
     w.begin_object()
     w.field_opt("restrictionType", req.restriction_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTRICT_ALLOWED_RESOURCES_ORGANIZATIONS_LOCATIONS_WORKLOADS, to, move call, move about)? {

@@ -214,7 +214,7 @@ pub fn create_current_user_repo(req: CreateCurrentUserRepoRequest) -> Repository
     w.field_opt("template", req.template)
     w.field_opt("trust_model", req.trust_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CURRENT_USER_REPO, to, move call, move about)? {
@@ -1613,7 +1613,7 @@ pub fn migrate_repo(req: MigrateRepoRequest) -> Repository
     w.field_opt("uid", req.uid)
     w.field_opt("wiki", req.wiki)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATE_REPO, to, move call, move about)? {
@@ -1747,7 +1747,7 @@ pub fn repo_add_collaborator(req: RepoAddCollaboratorRequest) -> ()
     w.begin_object()
     w.field_opt("permission", req.permission)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPO_ADD_COLLABORATOR, to, move call, move about)? {
@@ -2076,7 +2076,7 @@ pub fn repo_change_files(req: RepoChangeFilesRequest) -> FilesResponse
     w.field_opt("new_branch", req.new_branch)
     w.field_opt("signoff", req.signoff)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPO_CHANGE_FILES, to, move call, move about)? {
@@ -2469,7 +2469,7 @@ pub fn repo_create_hook(req: RepoCreateHookRequest) -> Hook
     w.field_opt("events", req.events)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPO_CREATE_HOOK, to, move call, move about)? {
@@ -7347,7 +7347,7 @@ pub fn repo_merge_pull_request(req: RepoMergePullRequestRequest) -> ()
     w.field_opt("head_commit_id", req.head_commit_id)
     w.field_opt("merge_when_checks_succeed", req.merge_when_checks_succeed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPO_MERGE_PULL_REQUEST, to, move call, move about)? {

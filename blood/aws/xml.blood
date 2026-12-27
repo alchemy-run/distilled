@@ -52,38 +52,49 @@ priv fn read_child<T: FromXml>(d: distilled.Xml, c: u64, name: str) -> T fails {
     try { FromXml.read<T>(d, c)? } catch { BadXml { at } => fail BadXml { at: "$name/$at" } }
 }
 
-pub fn read_need<T: FromXml>(d: distilled.Xml, at: u64, name: str) -> T fails { BadXml } {
-    let c = d.find(at, name)
+pub fn read_need<T: FromXml>(d: distilled.Xml, at: u64, mut near: u64, name: str) -> T fails { BadXml } {
+    let c = d.next(at, name, mut near)
     if c == 0 { fail BadXml { at: name.clone() } }
     read_child<T>(d, c, name)?
 }
 
-pub fn read_opt<T: FromXml>(d: distilled.Xml, at: u64, name: str) -> Option<T> fails { BadXml } {
-    let c = d.find(at, name)
+pub fn read_opt<T: FromXml>(d: distilled.Xml, at: u64, mut near: u64, name: str) -> Option<T> fails { BadXml } {
+    let c = d.next(at, name, mut near)
     if c == 0 { .None } else { .Some(read_child<T>(d, c, name)?) }
 }
 
 /// The list at `name`, each item an `item` element, or the repeated `name` itself when `item` is "".
-pub fn read_list<T: FromXml>(d: distilled.Xml, at: u64, name: str, item: str) -> Option<Vec<T>> fails { BadXml } {
+pub fn read_list<T: FromXml>(d: distilled.Xml, at: u64, mut near: u64, name: str, item: str) -> Option<Vec<T>> fails { BadXml } {
+    // They can be anywhere, among others: an S3 listing mixes versions and delete markers.
     let first = d.find(at, name)
     if first == 0 { return .None }
+    near = std.num.max(near, first)
     let holder = if item == "" { at } else { first }
     let each: view str = if item == "" { name } else { item }
-    let c = d.find(holder, each)
+    let c = if item == "" { first } else { d.find(holder, each) }
     let out: Vec<T> = []
-    while c != 0 { out.push(read_child<T>(d, c, name)?); c = d.find(holder, each, c) }
+    while c != 0 {
+        out.push(read_child<T>(d, c, name)?)
+        c = d.find(holder, each, c)
+    }
     .Some(out)
 }
 
 /// The map at `name`, each entry an `entry` element, or the repeated `name` itself when it is "".
-pub fn read_map<T: FromXml>(d: distilled.Xml, at: u64, name: str, entry: str, key: str, value: str) -> Option<Map<str, T>> fails { BadXml } {
+pub fn read_map<T: FromXml>(d: distilled.Xml, at: u64, mut near: u64, name: str, entry: str, key: str, value: str) -> Option<Map<str, T>> fails { BadXml } {
+    // They can be anywhere, among others: an S3 listing mixes versions and delete markers.
     let first = d.find(at, name)
     if first == 0 { return .None }
+    near = std.num.max(near, first)
     let holder = if entry == "" { at } else { first }
     let each: view str = if entry == "" { name } else { entry }
-    let c = d.find(holder, each)
+    let c = if entry == "" { first } else { d.find(holder, each) }
     let out: Map<str, T> = Map.new()
-    while c != 0 { out.insert(read_need<str>(d, c, key)?, read_need<T>(d, c, value)?); c = d.find(holder, each, c) }
+    while c != 0 {
+        let inside: u64 = 0
+        out.insert(read_need<str>(d, c, mut inside, key)?, read_need<T>(d, c, mut inside, value)?)
+        c = d.find(holder, each, c)
+    }
     .Some(out)
 }
 

@@ -49,7 +49,7 @@ pub fn create_vision_alert(req: CreateVisionAlertRequest) -> VisionAlertConfigur
     w.field_patch("schedule_restriction", req.schedule_restriction)
     w.field_patch("snooze_until", req.snooze_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_ALERT, to, move call, move about)? {
@@ -91,7 +91,7 @@ pub fn create_vision_alerts_destination(req: CreateVisionAlertsDestinationReques
     w.field_opt("slack_channel_name", req.slack_channel_name)
     w.field_opt("webhook_url", req.webhook_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_ALERTS_DESTINATION, to, move call, move about)? {
@@ -129,7 +129,7 @@ pub fn create_vision_observations_feed_dismissal(req: CreateVisionObservationsFe
     w.begin_object()
     w.field_patch("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_OBSERVATIONS_FEED_DISMISSAL, to, move call, move about)? {
@@ -243,7 +243,7 @@ pub fn create_vision_request(req: CreateVisionRequestRequest) -> ObservationRequ
     w.field_opt("reference", req.reference)
     w.field_opt("wait_for_session_end", req.wait_for_session_end)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_REQUEST, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn create_vision_scanner(req: CreateVisionScannerRequest) -> ReplayScannerOu
     w.field_opt("emits_signals", req.emits_signals)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_SCANNER, to, move call, move about)? {
@@ -340,7 +340,7 @@ pub fn create_vision_scanners_affected_cohort(req: CreateVisionScannersAffectedC
     w.field_patch("min_score", req.min_score)
     w.field_patch("max_score", req.max_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_SCANNERS_AFFECTED_COHORT, to, move call, move about)? {
@@ -463,7 +463,7 @@ pub fn create_vision_scanners_draft(req: CreateVisionScannersDraftRequest) -> Dr
     w.field_opt("experiment_id", req.experiment_id)
     w.field_opt("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_SCANNERS_DRAFT, to, move call, move about)? {
@@ -507,7 +507,7 @@ pub fn create_vision_scanners_estimate(req: CreateVisionScannersEstimateRequest)
     w.field_opt("model", req.model)
     w.field_patch("experiment", req.experiment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_SCANNERS_ESTIMATE, to, move call, move about)? {
@@ -589,7 +589,7 @@ pub fn create_vision_scanners_inline_scan(req: CreateVisionScannersInlineScanReq
     w.field_opt("model", req.model)
     w.field("session_ids", req.session_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_SCANNERS_INLINE_SCAN, to, move call, move about)? {
@@ -629,7 +629,7 @@ pub fn create_vision_scanners_observations_feed_dismissal(req: CreateVisionScann
     w.begin_object()
     w.field_patch("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VISION_SCANNERS_OBSERVATIONS_FEED_DISMISSAL, to, move call, move about)? {
@@ -2417,7 +2417,7 @@ pub fn update_vision_alert(req: UpdateVisionAlertRequest) -> VisionAlertConfigur
     w.field_patch("schedule_restriction", req.schedule_restriction)
     w.field_patch("snooze_until", req.snooze_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VISION_ALERT, to, move call, move about)? {
@@ -2467,7 +2467,7 @@ pub fn update_vision_alerts_partial(req: UpdateVisionAlertsPartialRequest) -> Vi
     w.field_patch("schedule_restriction", req.schedule_restriction)
     w.field_patch("snooze_until", req.snooze_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VISION_ALERTS_PARTIAL, to, move call, move about)? {
@@ -2521,7 +2521,7 @@ pub fn update_vision_scanners_partial(req: UpdateVisionScannersPartialRequest) -
     w.field_opt("emits_signals", req.emits_signals)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VISION_SCANNERS_PARTIAL, to, move call, move about)? {

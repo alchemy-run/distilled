@@ -83,7 +83,7 @@ pub fn create_workspace_collection(req: CreateWorkspaceCollectionRequest) -> Wor
     w.field_opt("tags", req.tags)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_WORKSPACE_COLLECTION, to, move call, move about)? {
@@ -383,7 +383,7 @@ pub fn regenerate_workspace_collection_key(req: RegenerateWorkspaceCollectionKey
     w.begin_object()
     w.field_opt("keyName", req.key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_WORKSPACE_COLLECTION_KEY, to, move call, move about)? {
@@ -423,7 +423,7 @@ pub fn update_workspace_collection(req: UpdateWorkspaceCollectionRequest) -> Wor
     w.field_opt("tags", req.tags)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKSPACE_COLLECTION, to, move call, move about)? {

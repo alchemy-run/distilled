@@ -210,7 +210,7 @@ pub fn search_customers_search_ads360(req: SearchCustomersSearchAds360Request) -
     w.field_opt("query", req.query)
     w.field_opt("summaryRowSetting", req.summary_row_setting)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_CUSTOMERS_SEARCH_ADS360, to, move call, move about)? {

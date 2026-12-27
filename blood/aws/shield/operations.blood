@@ -340,7 +340,7 @@ pub fn create_protection_group(req: CreateProtectionGroupRequest) -> ()
     w.field_opt("Members", req.members)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROTECTION_GROUP, to, move call, move about)? {
@@ -1228,7 +1228,7 @@ pub fn list_protection_groups(req: ListProtectionGroupsRequest) -> ListProtectio
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("InclusionFilters", req.inclusion_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROTECTION_GROUPS, to, move call, move about)? {
@@ -1289,7 +1289,7 @@ pub fn list_protections(req: ListProtectionsRequest) -> ListProtectionsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("InclusionFilters", req.inclusion_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROTECTIONS, to, move call, move about)? {
@@ -1646,7 +1646,7 @@ pub fn update_protection_group(req: UpdateProtectionGroupRequest) -> ()
     w.field_opt("ResourceType", req.resource_type)
     w.field_opt("Members", req.members)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROTECTION_GROUP, to, move call, move about)? {
@@ -1693,7 +1693,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> ()
     w.begin_object()
     w.field_opt("AutoRenew", req.auto_renew)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SUBSCRIPTION, to, move call, move about)? {

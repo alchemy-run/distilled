@@ -2042,7 +2042,7 @@ pub fn insert_buckets(req: InsertBucketsRequest) -> Bucket
     w.field_opt("satisfiesPZS", req.satisfies_pzs)
     w.field_opt("satisfiesPZI", req.satisfies_pzi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_BUCKETS, to, move call, move about)? {
@@ -2223,7 +2223,7 @@ pub fn insert_managed_folders(req: InsertManagedFoldersRequest) -> ManagedFolder
     w.field_opt("updateTime", req.update_time)
     w.field_opt("rapidCacheConfig", req.rapid_cache_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_MANAGED_FOLDERS, to, move call, move about)? {
@@ -3834,7 +3834,7 @@ pub fn patch_buckets(req: PatchBucketsRequest) -> Bucket
     w.field_opt("satisfiesPZS", req.satisfies_pzs)
     w.field_opt("satisfiesPZI", req.satisfies_pzi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BUCKETS, to, move call, move about)? {
@@ -5045,7 +5045,7 @@ pub fn update_buckets(req: UpdateBucketsRequest) -> Bucket
     w.field_opt("satisfiesPZS", req.satisfies_pzs)
     w.field_opt("satisfiesPZI", req.satisfies_pzi)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BUCKETS, to, move call, move about)? {
@@ -5173,7 +5173,7 @@ pub fn update_managed_folders(req: UpdateManagedFoldersRequest) -> ManagedFolder
     w.field_opt("updateTime", req.update_time)
     w.field_opt("rapidCacheConfig", req.rapid_cache_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_FOLDERS, to, move call, move about)? {

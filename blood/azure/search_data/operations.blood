@@ -138,7 +138,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> SearchIndexerDataSour
     w.field_opt("@odata.etag", req.odata_etag)
     w.field_patch("encryptionKey", req.encryption_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -294,7 +294,7 @@ pub fn create_knowledge_base(req: CreateKnowledgeBaseRequest) -> KnowledgeBase
     w.field_opt("answerInstructions", req.answer_instructions)
     w.field_opt("corsOptions", req.cors_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -419,7 +419,7 @@ pub fn create_synonym_map(req: CreateSynonymMapRequest) -> SynonymMap
     w.field_patch("encryptionKey", req.encryption_key)
     w.field_opt("@odata.etag", req.odata_etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -472,7 +472,7 @@ pub fn data_sources_create_or_update(req: DataSourcesCreateOrUpdateRequest) -> S
     w.field_opt("@odata.etag", req.odata_etag)
     w.field_patch("encryptionKey", req.encryption_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -1661,7 +1661,7 @@ pub fn get_knowledge_retrieval(req: GetKnowledgeRetrievalRequest) -> KnowledgeBa
     w.field_opt("outputMode", req.output_mode)
     w.field_opt("knowledgeSourceParams", req.knowledge_source_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_query_source_authorization is .Some(v) {
@@ -1720,7 +1720,7 @@ pub fn get_knowledge_retrieval_stream(req: GetKnowledgeRetrievalStreamRequest) -
     w.field_opt("outputMode", req.output_mode)
     w.field_opt("knowledgeSourceParams", req.knowledge_source_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_query_source_authorization is .Some(v) {
@@ -2002,7 +2002,7 @@ pub fn indexers_resync(req: IndexersResyncRequest) -> ()
     w.begin_object()
     w.field_patch("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -2049,7 +2049,7 @@ pub fn indexes_analyze(req: IndexesAnalyzeRequest) -> AnalyzeResult
     w.field_opt("tokenFilters", req.token_filters)
     w.field_opt("charFilters", req.char_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -2172,7 +2172,7 @@ pub fn knowledge_bases_create_or_update(req: KnowledgeBasesCreateOrUpdateRequest
     w.field_opt("answerInstructions", req.answer_instructions)
     w.field_opt("corsOptions", req.cors_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -2425,7 +2425,7 @@ pub fn list_documents(req: ListDocumentsRequest) -> IndexDocumentsResult
     w.begin_object()
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -3118,7 +3118,7 @@ pub fn post_documents_autocomplete(req: PostDocumentsAutocompleteRequest) -> Aut
     w.field_str("suggesterName", req.suggester_name)
     w.field_opt("top", req.top)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -3170,7 +3170,7 @@ pub fn post_documents_suggest(req: PostDocumentsSuggestRequest) -> SuggestDocume
     w.field_str("suggesterName", req.suggester_name)
     w.field_opt("top", req.top)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {
@@ -3347,7 +3347,7 @@ pub fn synonym_maps_create_or_update(req: SynonymMapsCreateOrUpdateRequest) -> S
     w.field_patch("encryptionKey", req.encryption_key)
     w.field_opt("@odata.etag", req.odata_etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_ms_client_request_id is .Some(v) {

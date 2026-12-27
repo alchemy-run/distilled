@@ -38,7 +38,7 @@ pub fn create_invitation(req: CreateInvitationRequest) -> Invitation
     w.field_opt("role", req.role)
     w.field_opt("assignedRoleIds", req.assigned_role_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INVITATION, to, move call, move about)? {
@@ -253,7 +253,7 @@ pub fn update_member(req: UpdateMemberRequest) -> Member
     w.field_opt("role", req.role)
     w.field_opt("assignedRoleIds", req.assigned_role_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MEMBER, to, move call, move about)? {

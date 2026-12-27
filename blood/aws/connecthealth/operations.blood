@@ -959,7 +959,7 @@ pub fn start_medical_coding_job(req: StartMedicalCodingJobRequest) -> StartMedic
     w.field_opt("datasetId", req.dataset_id)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_MEDICAL_CODING_JOB, to, move call, move about)? {
@@ -1091,7 +1091,7 @@ pub fn start_patient_insights_job(req: StartPatientInsightsJobRequest) -> StartP
     w.field("outputDataConfig", req.output_data_config)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PATIENT_INSIGHTS_JOB, to, move call, move about)? {
@@ -1155,7 +1155,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> ()
     w.field_opt("comments", req.comments)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SUBMIT_FEEDBACK, to, move call, move about)? {

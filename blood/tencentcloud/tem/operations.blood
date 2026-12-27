@@ -84,7 +84,7 @@ pub fn create_application_autoscaler(req: CreateApplicationAutoscalerRequest) ->
     w.field("Autoscaler", req.autoscaler)
     w.field_opt("SourceChannel", req.source_channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -576,7 +576,7 @@ pub fn deploy_application(req: DeployApplicationRequest) -> DeployApplicationRes
     w.field_opt("PostStartEncoded", req.post_start_encoded)
     w.field_opt("PreStopEncoded", req.pre_stop_encoded)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1508,7 +1508,7 @@ pub fn modify_application_autoscaler(req: ModifyApplicationAutoscalerRequest) ->
     w.field("Autoscaler", req.autoscaler)
     w.field_opt("SourceChannel", req.source_channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

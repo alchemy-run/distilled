@@ -42,7 +42,7 @@ pub fn activate_relay_output(req: ActivateRelayOutputRequest) -> ()
     w.field_opt("state", req.state)
     w.field_opt("pulseDuration", req.pulse_duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ACTIVATE_RELAY_OUTPUT, to, move call, move about)? {
@@ -106,7 +106,7 @@ pub fn create_arm_profile(req: CreateArmProfileRequest) -> ArmProfile
     w.field("recordEverything", req.record_everything)
     w.field("activationDelay", req.activation_delay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ARM_PROFILE, to, move call, move about)? {
@@ -141,7 +141,7 @@ pub fn create_camera_rtsps_stream(req: CreateCameraRtspsStreamRequest) -> Create
     w.begin_object()
     w.field("qualities", req.qualities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CAMERA_RTSPS_STREAM, to, move call, move about)? {
@@ -213,7 +213,7 @@ pub fn create_external_arm_profile(req: CreateExternalArmProfileRequest) -> Exte
     w.field_opt("alarm_ids", req.alarm_ids)
     w.field_patch("pin_code", req.pin_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXTERNAL_ARM_PROFILE, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn create_liveview(req: CreateLiveviewRequest) -> Liveview
     w.field("layout", req.layout)
     w.field("slots", req.slots)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LIVEVIEW, to, move call, move about)? {
@@ -299,7 +299,7 @@ pub fn create_pos_transaction(req: CreatePosTransactionRequest) -> PosTransactio
     w.field_opt("paymentTypes", req.payment_types)
     w.field_opt("timestamp", req.timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POS_TRANSACTION, to, move call, move about)? {
@@ -1552,7 +1552,7 @@ pub fn play_siren(req: PlaySirenRequest) -> ()
     w.begin_object()
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PLAY_SIREN, to, move call, move about)? {
@@ -1929,7 +1929,7 @@ pub fn update_arm_profile(req: UpdateArmProfileRequest) -> ArmProfile
     w.field_opt("recordEverything", req.record_everything)
     w.field_opt("activationDelay", req.activation_delay)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ARM_PROFILE, to, move call, move about)? {
@@ -2004,7 +2004,7 @@ pub fn update_camera(req: UpdateCameraRequest) -> Camera
     w.field_opt("hdrType", req.hdr_type)
     w.field_opt("smartDetectSettings", req.smart_detect_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CAMERA, to, move call, move about)? {
@@ -2040,7 +2040,7 @@ pub fn update_chime(req: UpdateChimeRequest) -> Chime
     w.field_opt("cameraIds", req.camera_ids)
     w.field_opt("ringSettings", req.ring_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHIME, to, move call, move about)? {
@@ -2081,7 +2081,7 @@ pub fn update_external_arm_profile(req: UpdateExternalArmProfileRequest) -> Exte
     w.field_patch("alarm_ids", req.alarm_ids)
     w.field_patch("pin_code", req.pin_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXTERNAL_ARM_PROFILE, to, move call, move about)? {
@@ -2152,7 +2152,7 @@ pub fn update_light(req: UpdateLightRequest) -> Light
     w.field_opt("lightModeSettings", req.light_mode_settings)
     w.field_opt("lightDeviceSettings", req.light_device_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIGHT, to, move call, move about)? {
@@ -2226,7 +2226,7 @@ pub fn update_liveview(req: UpdateLiveviewRequest) -> Liveview
     w.field("layout", req.layout)
     w.field("slots", req.slots)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LIVEVIEW, to, move call, move about)? {
@@ -2307,7 +2307,7 @@ pub fn update_sensor(req: UpdateSensorRequest) -> Sensor
     w.field_opt("hasCustomSensitivityWhenArmed", req.has_custom_sensitivity_when_armed)
     w.field_opt("alarmSettings", req.alarm_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SENSOR, to, move call, move about)? {

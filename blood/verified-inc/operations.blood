@@ -31,7 +31,7 @@ pub fn create_health_batch(req: CreateHealthBatchRequest) -> CreateHealthBatchRe
     w.field_opt("autofill", req.autofill)
     w.field("patients", req.patients)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HEALTH_BATCH, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn create_signup(req: CreateSignupRequest) -> CreateSignupResponse
     w.field_opt("address", req.address)
     w.field_opt("credentialRequests", req.credential_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGNUP, to, move call, move about)? {
@@ -280,7 +280,7 @@ pub fn create_verification(req: CreateVerificationRequest) -> OneClickVerificati
     w.field_opt("deviceIp", req.device_ip)
     w.field_opt("phone", req.phone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VERIFICATION, to, move call, move about)? {
@@ -371,7 +371,7 @@ pub fn deliver_verification(req: DeliverVerificationRequest) -> OneClickVerifica
     w.field_opt("redirectUrl", req.redirect_url)
     w.field_opt("redirectUserAfter", req.redirect_user_after)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DELIVER_VERIFICATION, to, move call, move about)? {

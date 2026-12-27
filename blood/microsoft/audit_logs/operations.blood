@@ -153,7 +153,7 @@ pub fn create_provisioning(req: CreateProvisioningRequest) -> CreateProvisioning
     w.field_patch("targetSystem", req.target_system)
     w.field_patch("tenantId", req.tenant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROVISIONING, to, move call, move about)? {
@@ -212,7 +212,7 @@ pub fn create_sign_ins(req: CreateSignInsRequest) -> CreateSignInsResponse
     w.field_opt("userId", req.user_id)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SIGN_INS, to, move call, move about)? {
@@ -1000,7 +1000,7 @@ pub fn update_provisioning(req: UpdateProvisioningRequest) -> UpdateProvisioning
     w.field_patch("targetSystem", req.target_system)
     w.field_patch("tenantId", req.tenant_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROVISIONING, to, move call, move about)? {
@@ -1064,7 +1064,7 @@ pub fn update_sign_ins(req: UpdateSignInsRequest) -> UpdateSignInsResponse
     w.field_opt("userId", req.user_id)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SIGN_INS, to, move call, move about)? {

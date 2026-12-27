@@ -46,7 +46,7 @@ pub fn create_queries(req: CreateQueriesRequest) -> Query
     w.field_opt("queryId", req.query_id)
     w.field_opt("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUERIES, to, move call, move about)? {
@@ -361,7 +361,7 @@ pub fn run_queries(req: RunQueriesRequest) -> Report
     w.begin_object()
     w.field_opt("dataRange", req.data_range)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_QUERIES, to, move call, move about)? {

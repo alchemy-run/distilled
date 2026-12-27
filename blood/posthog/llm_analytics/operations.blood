@@ -203,7 +203,7 @@ pub fn create_llm_analytics_evaluation_report(req: CreateLlmAnalyticsEvaluationR
     w.field_opt("cooldown_minutes", req.cooldown_minutes)
     w.field_opt("daily_run_cap", req.daily_run_cap)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LLM_ANALYTICS_EVALUATION_REPORT, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_llm_analytics_provider_key(req: CreateLlmAnalyticsProviderKeyReque
     w.field_opt("azure_endpoint", req.azure_endpoint)
     w.field_opt("api_version", req.api_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LLM_ANALYTICS_PROVIDER_KEY, to, move call, move about)? {
@@ -426,7 +426,7 @@ pub fn create_llm_analytics_score_definition(req: CreateLlmAnalyticsScoreDefinit
     w.field_opt("archived", req.archived)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LLM_ANALYTICS_SCORE_DEFINITION, to, move call, move about)? {
@@ -468,7 +468,7 @@ pub fn create_llm_analytics_score_definitions_new_version(req: CreateLlmAnalytic
     w.field_opt("config", req.config)
     w.field_opt("base_version", req.base_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LLM_ANALYTICS_SCORE_DEFINITIONS_NEW_VERSION, to, move call, move about)? {
@@ -1572,7 +1572,7 @@ pub fn llm_analytics_provider_keys_validate_create(req: LlmAnalyticsProviderKeys
     w.field_opt("azure_endpoint", req.azure_endpoint)
     w.field_opt("api_version", req.api_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LLM_ANALYTICS_PROVIDER_KEYS_VALIDATE_CREATE, to, move call, move about)? {
@@ -1609,7 +1609,7 @@ pub fn llm_analytics_score_definitions_validate_composition_create(req: LlmAnaly
     w.field("composition", req.composition)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LLM_ANALYTICS_SCORE_DEFINITIONS_VALIDATE_COMPOSITION_CREATE, to, move call, move about)? {
@@ -1826,7 +1826,7 @@ pub fn update_llm_analytics_evaluation_report(req: UpdateLlmAnalyticsEvaluationR
     w.field_opt("cooldown_minutes", req.cooldown_minutes)
     w.field_opt("daily_run_cap", req.daily_run_cap)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LLM_ANALYTICS_EVALUATION_REPORT, to, move call, move about)? {
@@ -1871,7 +1871,7 @@ pub fn update_llm_analytics_evaluation_reports_partial(req: UpdateLlmAnalyticsEv
     w.field_opt("cooldown_minutes", req.cooldown_minutes)
     w.field_opt("daily_run_cap", req.daily_run_cap)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LLM_ANALYTICS_EVALUATION_REPORTS_PARTIAL, to, move call, move about)? {
@@ -1958,7 +1958,7 @@ pub fn update_llm_analytics_provider_key(req: UpdateLlmAnalyticsProviderKeyReque
     w.field_opt("azure_endpoint", req.azure_endpoint)
     w.field_opt("api_version", req.api_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LLM_ANALYTICS_PROVIDER_KEY, to, move call, move about)? {
@@ -2000,7 +2000,7 @@ pub fn update_llm_analytics_provider_keys_partial(req: UpdateLlmAnalyticsProvide
     w.field_opt("azure_endpoint", req.azure_endpoint)
     w.field_opt("api_version", req.api_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LLM_ANALYTICS_PROVIDER_KEYS_PARTIAL, to, move call, move about)? {

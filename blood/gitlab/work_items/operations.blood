@@ -3657,7 +3657,7 @@ pub fn patch_api_v4_groups_id_dash_work_items_work_item_iid(req: PatchApiV4Group
     w.field_patch("features", req.features)
     w.field_patch("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_API_V4_GROUPS_ID_DASH_WORK_ITEMS_WORK_ITEM_IID, to, move call, move about)? {
@@ -3702,7 +3702,7 @@ pub fn patch_api_v4_namespaces_id_dash_work_items_work_item_iid(req: PatchApiV4N
     w.field_patch("features", req.features)
     w.field_patch("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_API_V4_NAMESPACES_ID_DASH_WORK_ITEMS_WORK_ITEM_IID, to, move call, move about)? {
@@ -3747,7 +3747,7 @@ pub fn patch_api_v4_projects_id_dash_work_items_work_item_iid(req: PatchApiV4Pro
     w.field_patch("features", req.features)
     w.field_patch("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_API_V4_PROJECTS_ID_DASH_WORK_ITEMS_WORK_ITEM_IID, to, move call, move about)? {
@@ -3789,7 +3789,7 @@ pub fn post_api_v4_groups_id_dash_work_items(req: PostApiV4GroupsIdDashWorkItems
     w.field_patch("features", req.features)
     w.field_patch("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_API_V4_GROUPS_ID_DASH_WORK_ITEMS, to, move call, move about)? {
@@ -3995,7 +3995,7 @@ pub fn post_api_v4_namespaces_id_dash_work_items(req: PostApiV4NamespacesIdDashW
     w.field_patch("features", req.features)
     w.field_patch("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_API_V4_NAMESPACES_ID_DASH_WORK_ITEMS, to, move call, move about)? {
@@ -4202,7 +4202,7 @@ pub fn post_api_v4_projects_id_dash_work_items(req: PostApiV4ProjectsIdDashWorkI
     w.field_patch("features", req.features)
     w.field_patch("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_API_V4_PROJECTS_ID_DASH_WORK_ITEMS, to, move call, move about)? {

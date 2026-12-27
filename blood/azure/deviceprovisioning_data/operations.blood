@@ -202,7 +202,7 @@ pub fn enrollment_group_create_or_update(req: EnrollmentGroupCreateOrUpdateReque
     w.field_opt("iotHubs", req.iot_hubs)
     w.field_opt("customAllocationDefinition", req.custom_allocation_definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -287,7 +287,7 @@ pub fn enrollment_group_run_bulk_operation(req: EnrollmentGroupRunBulkOperationR
     w.field("enrollmentGroups", req.enrollment_groups)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENROLLMENT_GROUP_RUN_BULK_OPERATION, to, move call, move about)? {
@@ -506,7 +506,7 @@ pub fn individual_enrollment_create_or_update(req: IndividualEnrollmentCreateOrU
     w.field_opt("iotHubs", req.iot_hubs)
     w.field_opt("customAllocationDefinition", req.custom_allocation_definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -591,7 +591,7 @@ pub fn individual_enrollment_run_bulk_operation(req: IndividualEnrollmentRunBulk
     w.field("enrollments", req.enrollments)
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INDIVIDUAL_ENROLLMENT_RUN_BULK_OPERATION, to, move call, move about)? {

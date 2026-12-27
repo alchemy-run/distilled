@@ -358,7 +358,7 @@ pub fn create_custom_key_store(req: CreateCustomKeyStoreRequest) -> CreateCustom
     w.field_opt("XksProxyAuthenticationCredential", req.xks_proxy_authentication_credential)
     w.field_opt("XksProxyConnectivity", req.xks_proxy_connectivity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_KEY_STORE, to, move call, move about)? {
@@ -466,7 +466,7 @@ pub fn create_grant(req: CreateGrantRequest) -> CreateGrantResponse
     w.field_opt("GranteeServicePrincipal", req.grantee_service_principal)
     w.field_opt("RetiringServicePrincipal", req.retiring_service_principal)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GRANT, to, move call, move about)? {
@@ -661,7 +661,7 @@ pub fn create_key(req: CreateKeyRequest) -> CreateKeyResponse
     w.field_opt("MultiRegion", req.multi_region)
     w.field_opt("XksKeyId", req.xks_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_KEY, to, move call, move about)? {
@@ -751,7 +751,7 @@ pub fn decapsulate(req: DecapsulateRequest) -> DecapsulateResponse
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DECAPSULATE, to, move call, move about)? {
@@ -878,7 +878,7 @@ pub fn decrypt(req: DecryptRequest) -> DecryptResponse
     w.field_opt("DryRun", req.dry_run)
     w.field_opt("DryRunModifiers", req.dry_run_modifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DECRYPT, to, move call, move about)? {
@@ -1194,7 +1194,7 @@ pub fn derive_shared_secret(req: DeriveSharedSecretRequest) -> DeriveSharedSecre
     w.field_opt("DryRun", req.dry_run)
     w.field_opt("Recipient", req.recipient)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DERIVE_SHARED_SECRET, to, move call, move about)? {
@@ -1822,7 +1822,7 @@ pub fn encapsulate(req: EncapsulateRequest) -> EncapsulateResponse
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENCAPSULATE, to, move call, move about)? {
@@ -1922,7 +1922,7 @@ pub fn encrypt(req: EncryptRequest) -> EncryptResponse
     w.field_opt("EncryptionAlgorithm", req.encryption_algorithm)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENCRYPT, to, move call, move about)? {
@@ -2046,7 +2046,7 @@ pub fn generate_data_key(req: GenerateDataKeyRequest) -> GenerateDataKeyResponse
     w.field_opt("Recipient", req.recipient)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_DATA_KEY, to, move call, move about)? {
@@ -2168,7 +2168,7 @@ pub fn generate_data_key_pair(req: GenerateDataKeyPairRequest) -> GenerateDataKe
     w.field_opt("Recipient", req.recipient)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_DATA_KEY_PAIR, to, move call, move about)? {
@@ -2267,7 +2267,7 @@ pub fn generate_data_key_pair_without_plaintext(req: GenerateDataKeyPairWithoutP
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_DATA_KEY_PAIR_WITHOUT_PLAINTEXT, to, move call, move about)? {
@@ -2368,7 +2368,7 @@ pub fn generate_data_key_without_plaintext(req: GenerateDataKeyWithoutPlaintextR
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_DATA_KEY_WITHOUT_PLAINTEXT, to, move call, move about)? {
@@ -2448,7 +2448,7 @@ pub fn generate_mac(req: GenerateMacRequest) -> GenerateMacResponse
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_MAC, to, move call, move about)? {
@@ -2522,7 +2522,7 @@ pub fn generate_random(req: GenerateRandomRequest) -> GenerateRandomResponse
     w.field_opt("CustomKeyStoreId", req.custom_key_store_id)
     w.field_opt("Recipient", req.recipient)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_RANDOM, to, move call, move about)? {
@@ -2849,7 +2849,7 @@ pub fn get_parameters_for_import(req: GetParametersForImportRequest) -> GetParam
     w.field("WrappingAlgorithm", req.wrapping_algorithm)
     w.field("WrappingKeySpec", req.wrapping_key_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PARAMETERS_FOR_IMPORT, to, move call, move about)? {
@@ -3471,7 +3471,7 @@ pub fn list_key_rotations(req: ListKeyRotationsRequest) -> ListKeyRotationsRespo
     w.field_opt("Limit", req.limit)
     w.field_opt("Marker", req.marker)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_KEY_ROTATIONS, to, move call, move about)? {
@@ -3578,7 +3578,7 @@ pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     w.field_opt("Marker", req.marker)
     w.field_opt("ResourceOwners", req.resource_owners)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_KEYS, to, move call, move about)? {
@@ -4024,7 +4024,7 @@ pub fn re_encrypt(req: ReEncryptRequest) -> ReEncryptResponse
     w.field_opt("DryRun", req.dry_run)
     w.field_opt("DryRunModifiers", req.dry_run_modifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RE_ENCRYPT, to, move call, move about)? {
@@ -4576,7 +4576,7 @@ pub fn sign(req: SignRequest) -> SignResponse
     w.field("SigningAlgorithm", req.signing_algorithm)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SIGN, to, move call, move about)? {
@@ -4927,7 +4927,7 @@ pub fn update_custom_key_store(req: UpdateCustomKeyStoreRequest) -> ()
     w.field_opt("XksProxyAuthenticationCredential", req.xks_proxy_authentication_credential)
     w.field_opt("XksProxyConnectivity", req.xks_proxy_connectivity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CUSTOM_KEY_STORE, to, move call, move about)? {
@@ -5188,7 +5188,7 @@ pub fn verify(req: VerifyRequest) -> VerifyResponse
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(VERIFY, to, move call, move about)? {
@@ -5266,7 +5266,7 @@ pub fn verify_mac(req: VerifyMacRequest) -> VerifyMacResponse
     w.field_opt("GrantTokens", req.grant_tokens)
     w.field_opt("DryRun", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(VERIFY_MAC, to, move call, move about)? {

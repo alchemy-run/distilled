@@ -48,7 +48,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     w.field_patch("state", req.state)
     w.field_opt("supportedServices", req.supported_services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn create_federation_configuration(req: CreateFederationConfigurationRequest
     w.field_patch("signOutUri", req.sign_out_uri)
     w.field_opt("systemBrowserEnabledOn", req.system_browser_enabled_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEDERATION_CONFIGURATION, to, move call, move about)? {
@@ -140,7 +140,7 @@ pub fn create_service_configuration_records(req: CreateServiceConfigurationRecor
     w.field_opt("supportedService", req.supported_service)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_CONFIGURATION_RECORDS, to, move call, move about)? {
@@ -181,7 +181,7 @@ pub fn create_verification_dns_records(req: CreateVerificationDnsRecordsRequest)
     w.field_opt("supportedService", req.supported_service)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VERIFICATION_DNS_RECORDS, to, move call, move about)? {
@@ -1327,7 +1327,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     w.field_patch("state", req.state)
     w.field_opt("supportedServices", req.supported_services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DOMAIN, to, move call, move about)? {
@@ -1379,7 +1379,7 @@ pub fn update_federation_configuration(req: UpdateFederationConfigurationRequest
     w.field_patch("signOutUri", req.sign_out_uri)
     w.field_opt("systemBrowserEnabledOn", req.system_browser_enabled_on)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEDERATION_CONFIGURATION, to, move call, move about)? {
@@ -1421,7 +1421,7 @@ pub fn update_service_configuration_records(req: UpdateServiceConfigurationRecor
     w.field_opt("supportedService", req.supported_service)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVICE_CONFIGURATION_RECORDS, to, move call, move about)? {
@@ -1463,7 +1463,7 @@ pub fn update_verification_dns_records(req: UpdateVerificationDnsRecordsRequest)
     w.field_opt("supportedService", req.supported_service)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VERIFICATION_DNS_RECORDS, to, move call, move about)? {

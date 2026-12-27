@@ -43,7 +43,7 @@ pub fn create_workload_trust_policy(req: CreateWorkloadTrustPolicyRequest) -> Wo
     w.field_opt("enabled", req.enabled)
     w.field_str("service_account_id", req.service_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKLOAD_TRUST_POLICY, to, move call, move about)? {
@@ -179,7 +179,7 @@ pub fn update_workload_trust_policies_partial(req: UpdateWorkloadTrustPoliciesPa
     w.field_opt("enabled", req.enabled)
     w.field_opt("service_account_id", req.service_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WORKLOAD_TRUST_POLICIES_PARTIAL, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn update_workload_trust_policy(req: UpdateWorkloadTrustPolicyRequest) -> Wo
     w.field_opt("enabled", req.enabled)
     w.field_str("service_account_id", req.service_account_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WORKLOAD_TRUST_POLICY, to, move call, move about)? {

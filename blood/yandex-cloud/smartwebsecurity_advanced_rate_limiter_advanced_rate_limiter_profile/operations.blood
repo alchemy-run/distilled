@@ -34,7 +34,7 @@ pub fn create_advanced_rate_limiter_profile(req: CreateAdvancedRateLimiterProfil
     w.field_opt("description", req.description)
     w.field_opt("advancedRateLimiterRules", req.advanced_rate_limiter_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADVANCED_RATE_LIMITER_PROFILE, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn update_advanced_rate_limiter_profile(req: UpdateAdvancedRateLimiterProfil
     w.field_opt("description", req.description)
     w.field_opt("advancedRateLimiterRules", req.advanced_rate_limiter_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADVANCED_RATE_LIMITER_PROFILE, to, move call, move about)? {

@@ -44,7 +44,7 @@ pub fn automation_account_create_or_update(req: AutomationAccountCreateOrUpdateR
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AUTOMATION_ACCOUNT_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn convert_graph_runbook_content(req: ConvertGraphRunbookContentRequest) -> 
     w.field_patch("rawContent", req.raw_content)
     w.field_patch("graphRunbookJson", req.graph_runbook_json)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERT_GRAPH_RUNBOOK_CONTENT, to, move call, move about)? {
@@ -462,7 +462,7 @@ pub fn create_software_update_configuration(req: CreateSoftwareUpdateConfigurati
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SOFTWARE_UPDATE_CONFIGURATION, to, move call, move about)? {
@@ -1485,7 +1485,7 @@ pub fn dsc_configuration_create_or_update(req: DscConfigurationCreateOrUpdateReq
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DSC_CONFIGURATION_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1536,7 +1536,7 @@ pub fn dsc_node_configuration_create_or_update(req: DscNodeConfigurationCreateOr
     w.field_opt("name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DSC_NODE_CONFIGURATION_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6526,7 +6526,7 @@ pub fn regenerate_agent_registration_information_key(req: RegenerateAgentRegistr
     w.begin_object()
     w.field("keyName", req.key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_AGENT_REGISTRATION_INFORMATION_KEY, to, move call, move about)? {
@@ -6691,7 +6691,7 @@ pub fn runbook_create_or_update(req: RunbookCreateOrUpdateRequest) -> RunbookCre
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RUNBOOK_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6733,7 +6733,7 @@ pub fn schedule_create_or_update(req: ScheduleCreateOrUpdateRequest) -> Schedule
     w.field_str("name", req.name)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEDULE_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -6774,7 +6774,7 @@ pub fn source_control_create_or_update(req: SourceControlCreateOrUpdateRequest) 
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SOURCE_CONTROL_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -7033,7 +7033,7 @@ pub fn update_automation_account(req: UpdateAutomationAccountRequest) -> UpdateA
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTOMATION_ACCOUNT, to, move call, move about)? {
@@ -7202,7 +7202,7 @@ pub fn update_dsc_configuration(req: UpdateDscConfigurationRequest) -> UpdateDsc
     w.field_opt("name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DSC_CONFIGURATION, to, move call, move about)? {
@@ -7621,7 +7621,7 @@ pub fn update_source_control(req: UpdateSourceControlRequest) -> UpdateSourceCon
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SOURCE_CONTROL, to, move call, move about)? {

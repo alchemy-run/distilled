@@ -726,7 +726,7 @@ pub fn create_lead_export(req: CreateLeadExportRequest) -> Map<str, std.json.Val
     w.field("end_epoch", req.end_epoch)
     w.field_opt("response_format", req.response_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LEAD_EXPORT, to, move call, move about)? {
@@ -7853,7 +7853,7 @@ pub fn send_web_conversions(req: SendWebConversionsRequest) -> SendWebConversion
     w.begin_object()
     w.field("conversions", req.conversions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_WEB_CONVERSIONS, to, move call, move about)? {

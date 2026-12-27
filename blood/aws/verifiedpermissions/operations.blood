@@ -352,7 +352,7 @@ pub fn create_policy_store(req: CreatePolicyStoreInput) -> CreatePolicyStoreOutp
     w.field_opt("encryptionSettings", req.encryption_settings)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_POLICY_STORE, to, move call, move about)? {
@@ -670,7 +670,7 @@ pub fn delete_policy_store_alias(req: DeletePolicyStoreAliasInput) -> ()
     w.field_str("aliasName", req.alias_name)
     w.field_opt("deletionMode", req.deletion_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_POLICY_STORE_ALIAS, to, move call, move about)? {
@@ -1220,7 +1220,7 @@ pub fn list_policies(req: ListPoliciesInput) -> ListPoliciesOutput
     w.field_opt("maxResults", req.max_results)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_POLICIES, to, move call, move about)? {
@@ -1858,7 +1858,7 @@ pub fn update_policy_store(req: UpdatePolicyStoreInput) -> UpdatePolicyStoreOutp
     w.field_opt("deletionProtection", req.deletion_protection)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_POLICY_STORE, to, move call, move about)? {

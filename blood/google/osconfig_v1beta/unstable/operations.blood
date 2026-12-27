@@ -105,7 +105,7 @@ pub fn create_projects_guest_policies(req: CreateProjectsGuestPoliciesRequest) -
     w.field_opt("packages", req.packages)
     w.field_opt("recipes", req.recipes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_GUEST_POLICIES, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn create_projects_patch_deployments(req: CreateProjectsPatchDeploymentsRequ
     w.field_opt("rollout", req.rollout)
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_PATCH_DEPLOYMENTS, to, move call, move about)? {
@@ -311,7 +311,7 @@ pub fn execute_projects_patch_jobs(req: ExecuteProjectsPatchJobsRequest) -> Patc
     w.field_opt("instanceFilter", req.instance_filter)
     w.field_opt("rollout", req.rollout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_PROJECTS_PATCH_JOBS, to, move call, move about)? {
@@ -795,7 +795,7 @@ pub fn patch_projects_guest_policies(req: PatchProjectsGuestPoliciesRequest) -> 
     w.field_opt("packages", req.packages)
     w.field_opt("recipes", req.recipes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_GUEST_POLICIES, to, move call, move about)? {
@@ -857,7 +857,7 @@ pub fn patch_projects_patch_deployments(req: PatchProjectsPatchDeploymentsReques
     w.field_opt("rollout", req.rollout)
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_PATCH_DEPLOYMENTS, to, move call, move about)? {

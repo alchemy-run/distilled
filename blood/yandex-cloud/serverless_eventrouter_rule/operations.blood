@@ -36,7 +36,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     w.field_opt("targets", req.targets)
     w.field_opt("deletionProtection", req.deletion_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -436,7 +436,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -476,7 +476,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.field_opt("targets", req.targets)
     w.field_opt("deletionProtection", req.deletion_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {

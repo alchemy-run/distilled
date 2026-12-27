@@ -41,7 +41,7 @@ pub fn create_payment_token(req: CreatePaymentTokenRequest) -> PaymentTokenRespo
     w.field_opt("customer", req.customer)
     w.field("payment_source", req.payment_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.pay_pal_request_id is .Some(v) {
@@ -90,7 +90,7 @@ pub fn create_setup_token(req: CreateSetupTokenRequest) -> SetupTokenResponse
     w.field_opt("customer", req.customer)
     w.field("payment_source", req.payment_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.pay_pal_request_id is .Some(v) {

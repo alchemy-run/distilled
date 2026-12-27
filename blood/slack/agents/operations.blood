@@ -137,7 +137,7 @@ pub fn get_canvas(req: GetCanvasRequest) -> GetCanvasResponse
     w.field_opt("content_format", req.content_format)
     w.field_opt("include_resolved", req.include_resolved)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CANVAS, to, move call, move about)? {
@@ -435,7 +435,7 @@ pub fn set_status(req: SetStatusRequest) -> SetStatusResponse
     w.field_opt("icon_url", req.icon_url)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_STATUS, to, move call, move about)? {
@@ -535,7 +535,7 @@ pub fn set_view(req: SetViewRequest) -> SetViewResponse
     w.field_opt("label", req.label)
     w.field_opt("csp", req.csp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_VIEW, to, move call, move about)? {

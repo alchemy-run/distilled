@@ -82,7 +82,7 @@ pub fn create_auto_scale_v_core(req: CreateAutoScaleVCoreRequest) -> CreateAutoS
     w.field_opt("properties", req.properties)
     w.field("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_AUTO_SCALE_V_CORE, to, move call, move about)? {
@@ -132,7 +132,7 @@ pub fn create_capacity(req: CreateCapacityRequest) -> CreateCapacityResponse
     w.field_opt("properties", req.properties)
     w.field("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_CAPACITY, to, move call, move about)? {
@@ -787,7 +787,7 @@ pub fn update_auto_scale_v_core(req: UpdateAutoScaleVCoreRequest) -> UpdateAutoS
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTO_SCALE_V_CORE, to, move call, move about)? {
@@ -836,7 +836,7 @@ pub fn update_capacity(req: UpdateCapacityRequest) -> UpdateCapacityResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CAPACITY, to, move call, move about)? {

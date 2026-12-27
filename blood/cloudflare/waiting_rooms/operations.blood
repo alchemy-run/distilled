@@ -56,7 +56,7 @@ pub fn create_event(req: CreateEventRequest) -> CreateEventResponse
     w.field_patch("turnstile_action", req.turnstile_action)
     w.field_patch("turnstile_mode", req.turnstile_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn create_rule(req: CreateRuleRequest) -> Option<Vec<RuleResult>>
     w.field_opt("enabled", req.enabled)
     w.field_str("expression", req.expression)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -156,7 +156,7 @@ pub fn create_waiting_room(req: CreateWaitingRoomRequest) -> CreateWaitingRoomRe
     w.field_opt("turnstile_action", req.turnstile_action)
     w.field_opt("turnstile_mode", req.turnstile_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WAITING_ROOM, to, move call, move about)? {
@@ -314,7 +314,7 @@ pub fn edit_event(req: EditEventRequest) -> EditEventResponse
     w.field_patch("turnstile_action", req.turnstile_action)
     w.field_patch("turnstile_mode", req.turnstile_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_EVENT, to, move call, move about)? {
@@ -356,7 +356,7 @@ pub fn edit_rule(req: EditRuleRequest) -> Option<Vec<RuleResult>>
     w.field_str("expression", req.expression)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_RULE, to, move call, move about)? {
@@ -447,7 +447,7 @@ pub fn edit_waiting_room(req: EditWaitingRoomRequest) -> EditWaitingRoomResponse
     w.field_opt("turnstile_action", req.turnstile_action)
     w.field_opt("turnstile_mode", req.turnstile_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_WAITING_ROOM, to, move call, move about)? {
@@ -1015,7 +1015,7 @@ pub fn update_event(req: UpdateEventRequest) -> UpdateEventResponse
     w.field_patch("turnstile_action", req.turnstile_action)
     w.field_patch("turnstile_mode", req.turnstile_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_EVENT, to, move call, move about)? {
@@ -1154,7 +1154,7 @@ pub fn update_waiting_room(req: UpdateWaitingRoomRequest) -> UpdateWaitingRoomRe
     w.field_opt("turnstile_action", req.turnstile_action)
     w.field_opt("turnstile_mode", req.turnstile_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WAITING_ROOM, to, move call, move about)? {

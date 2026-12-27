@@ -71,7 +71,7 @@ pub fn change_redis_status(req: ChangeRedisStatusRequest) -> std.json.Value
     w.field_str("redisId", req.redis_id)
     w.field("applicationStatus", req.application_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_REDIS_STATUS, to, move call, move about)? {
@@ -450,7 +450,7 @@ pub fn save_redis_external_port(req: SaveRedisExternalPortRequest) -> std.json.V
     w.field_str("redisId", req.redis_id)
     w.field("externalPort", req.external_port)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAVE_REDIS_EXTERNAL_PORT, to, move call, move about)? {
@@ -648,7 +648,7 @@ pub fn update_redis(req: UpdateRedisRequest) -> std.json.Value
     w.field_patch("networkIds", req.network_ids)
     w.field_opt("detachDokployNetwork", req.detach_dokploy_network)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_REDIS, to, move call, move about)? {

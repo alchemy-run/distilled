@@ -49,7 +49,7 @@ pub fn approve_projects_builds(req: ApproveProjectsBuildsRequest) -> Operation
     w.begin_object()
     w.field_opt("approvalResult", req.approval_result)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_PROJECTS_BUILDS, to, move call, move about)? {
@@ -103,7 +103,7 @@ pub fn approve_projects_locations_builds(req: ApproveProjectsLocationsBuildsRequ
     w.begin_object()
     w.field_opt("approvalResult", req.approval_result)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_PROJECTS_LOCATIONS_BUILDS, to, move call, move about)? {
@@ -459,7 +459,7 @@ pub fn create_projects_builds(req: CreateProjectsBuildsRequest) -> Operation
     w.field_opt("failureInfo", req.failure_info)
     w.field_opt("dependencies", req.dependencies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_BUILDS, to, move call, move about)? {
@@ -673,7 +673,7 @@ pub fn create_projects_locations_builds(req: CreateProjectsLocationsBuildsReques
     w.field_opt("failureInfo", req.failure_info)
     w.field_opt("dependencies", req.dependencies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BUILDS, to, move call, move about)? {
@@ -819,7 +819,7 @@ pub fn create_projects_locations_triggers(req: CreateProjectsLocationsTriggersRe
     w.field_opt("createTime", req.create_time)
     w.field_opt("eventType", req.event_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_TRIGGERS, to, move call, move about)? {
@@ -885,7 +885,7 @@ pub fn create_projects_locations_worker_pools(req: CreateProjectsLocationsWorker
     w.field_opt("etag", req.etag)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_WORKER_POOLS, to, move call, move about)? {
@@ -967,7 +967,7 @@ pub fn create_projects_triggers(req: CreateProjectsTriggersRequest) -> BuildTrig
     w.field_opt("createTime", req.create_time)
     w.field_opt("eventType", req.event_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TRIGGERS, to, move call, move about)? {
@@ -2557,7 +2557,7 @@ pub fn patch_projects_locations_triggers(req: PatchProjectsLocationsTriggersRequ
     w.field_opt("createTime", req.create_time)
     w.field_opt("eventType", req.event_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_TRIGGERS, to, move call, move about)? {
@@ -2621,7 +2621,7 @@ pub fn patch_projects_locations_worker_pools(req: PatchProjectsLocationsWorkerPo
     w.field_opt("etag", req.etag)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_WORKER_POOLS, to, move call, move about)? {
@@ -2705,7 +2705,7 @@ pub fn patch_projects_triggers(req: PatchProjectsTriggersRequest) -> BuildTrigge
     w.field_opt("createTime", req.create_time)
     w.field_opt("eventType", req.event_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_TRIGGERS, to, move call, move about)? {

@@ -165,7 +165,7 @@ pub fn configuration_profiles_create_or_update(req: ConfigurationProfilesCreateO
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_PROFILES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -208,7 +208,7 @@ pub fn configuration_profiles_versions_create_or_update(req: ConfigurationProfil
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATION_PROFILES_VERSIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1273,7 +1273,7 @@ pub fn update_configuration_profile(req: UpdateConfigurationProfileRequest) -> U
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION_PROFILE, to, move call, move about)? {

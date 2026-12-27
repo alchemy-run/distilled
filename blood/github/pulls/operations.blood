@@ -196,7 +196,7 @@ pub fn create_or_update_pull_request_artifact(req: CreateOrUpdatePullRequestArti
     w.field_str("body", req.body)
     w.field_opt("commit_oid", req.commit_oid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_PULL_REQUEST_ARTIFACT, to, move call, move about)? {
@@ -370,7 +370,7 @@ pub fn create_review(req: CreateReviewRequest) -> PullRequestReview
     w.field_opt("event", req.event)
     w.field_opt("comments", req.comments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REVIEW, to, move call, move about)? {
@@ -441,7 +441,7 @@ pub fn create_review_comment(req: CreateReviewCommentRequest) -> PullRequestRevi
     w.field_opt("in_reply_to", req.in_reply_to)
     w.field_opt("subject_type", req.subject_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REVIEW_COMMENT, to, move call, move about)? {
@@ -618,7 +618,7 @@ pub fn dismiss_review(req: DismissReviewRequest) -> PullRequestReview
     w.field_str("message", req.message)
     w.field_opt("event", req.event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DISMISS_REVIEW, to, move call, move about)? {
@@ -1895,7 +1895,7 @@ pub fn merge(req: MergeRequest) -> PullRequestMergeResult
     w.field_opt("sha", req.sha)
     w.field_opt("merge_method", req.merge_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MERGE, to, move call, move about)? {
@@ -1954,7 +1954,7 @@ pub fn merge_async(req: MergeAsyncRequest) -> PullRequestMergeAsyncResult
     w.field_opt("merge_action", req.merge_action)
     w.field_opt("bypass_rules", req.bypass_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MERGE_ASYNC, to, move call, move about)? {
@@ -2240,7 +2240,7 @@ pub fn submit_review(req: SubmitReviewRequest) -> PullRequestReview
     w.field_opt("body", req.body)
     w.field("event", req.event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBMIT_REVIEW, to, move call, move about)? {
@@ -2299,7 +2299,7 @@ pub fn update(req: UpdateRequest) -> PullRequest
     w.field_opt("base", req.base)
     w.field_opt("maintainer_can_modify", req.maintainer_can_modify)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE, to, move call, move about)? {

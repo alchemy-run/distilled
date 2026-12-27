@@ -277,7 +277,7 @@ pub fn generate_as2805_kek_validation(req: GenerateAs2805KekValidationInput) -> 
     w.field("KekValidationType", req.kek_validation_type)
     w.field("RandomKeySendVariantMask", req.random_key_send_variant_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_AS2805_KEK_VALIDATION, to, move call, move about)? {
@@ -351,7 +351,7 @@ pub fn generate_auth_request_cryptogram(req: GenerateAuthRequestCryptogramInput)
     w.field("MajorKeyDerivationMode", req.major_key_derivation_mode)
     w.field("SessionKeyDerivationAttributes", req.session_key_derivation_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_AUTH_REQUEST_CRYPTOGRAM, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn generate_mac_emv_pin_change(req: GenerateMacEmvPinChangeInput) -> Generat
     w.field("MessageData", req.message_data)
     w.field("DerivationMethodAttributes", req.derivation_method_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GENERATE_MAC_EMV_PIN_CHANGE, to, move call, move about)? {
@@ -1007,7 +1007,7 @@ pub fn verify_auth_request_cryptogram(req: VerifyAuthRequestCryptogramInput) -> 
     w.field("SessionKeyDerivationAttributes", req.session_key_derivation_attributes)
     w.field_opt("AuthResponseAttributes", req.auth_response_attributes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(VERIFY_AUTH_REQUEST_CRYPTOGRAM, to, move call, move about)? {

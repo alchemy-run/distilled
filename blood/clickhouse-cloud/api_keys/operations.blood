@@ -42,7 +42,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> ApiKeyPostResponse
     w.field_opt("assignedRoleIds", req.assigned_role_ids)
     w.field_opt("ipAccessList", req.ip_access_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_API_KEY, to, move call, move about)? {
@@ -218,7 +218,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ApiKey
     w.field_opt("state", req.state)
     w.field_opt("ipAccessList", req.ip_access_list)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_API_KEY, to, move call, move about)? {

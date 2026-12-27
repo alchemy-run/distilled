@@ -42,7 +42,7 @@ pub fn check_namespace_availability(req: CheckNamespaceAvailabilityRequest) -> C
     w.field_opt("isAvailiable", req.is_availiable)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_NAMESPACE_AVAILABILITY, to, move call, move about)? {
@@ -86,7 +86,7 @@ pub fn check_notification_hub_notification_hub_availability(req: CheckNotificati
     w.field_opt("isAvailiable", req.is_availiable)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_NOTIFICATION_HUB_NOTIFICATION_HUB_AVAILABILITY, to, move call, move about)? {
@@ -1165,7 +1165,7 @@ pub fn namespaces_create_or_update(req: NamespacesCreateOrUpdateRequest) -> Name
     w.field("sku", req.sku)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1208,7 +1208,7 @@ pub fn namespaces_create_or_update_authorization_rule(req: NamespacesCreateOrUpd
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACES_CREATE_OR_UPDATE_AUTHORIZATION_RULE, to, move call, move about)? {
@@ -1252,7 +1252,7 @@ pub fn notification_hubs_create_or_update(req: NotificationHubsCreateOrUpdateReq
     w.field_opt("properties", req.properties)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NOTIFICATION_HUBS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1297,7 +1297,7 @@ pub fn notification_hubs_create_or_update_authorization_rule(req: NotificationHu
     w.field_opt("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NOTIFICATION_HUBS_CREATE_OR_UPDATE_AUTHORIZATION_RULE, to, move call, move about)? {
@@ -1339,7 +1339,7 @@ pub fn regenerate_namespace_keys(req: RegenerateNamespaceKeysRequest) -> Resourc
     w.begin_object()
     w.field("policyKey", req.policy_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_NAMESPACE_KEYS, to, move call, move about)? {
@@ -1383,7 +1383,7 @@ pub fn regenerate_notification_hub_keys(req: RegenerateNotificationHubKeysReques
     w.begin_object()
     w.field("policyKey", req.policy_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_NOTIFICATION_HUB_KEYS, to, move call, move about)? {
@@ -1460,7 +1460,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE, to, move call, move about)? {
@@ -1503,7 +1503,7 @@ pub fn update_notification_hub(req: UpdateNotificationHubRequest) -> UpdateNotif
     w.field_opt("sku", req.sku)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_HUB, to, move call, move about)? {
@@ -1545,7 +1545,7 @@ pub fn update_private_endpoint_connection(req: UpdatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {

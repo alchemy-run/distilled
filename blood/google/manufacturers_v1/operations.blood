@@ -360,7 +360,7 @@ pub fn patch_accounts_languages_product_certifications(req: PatchAccountsLanguag
     w.field_opt("issues", req.issues)
     w.field_opt("countryCode", req.country_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_LANGUAGES_PRODUCT_CERTIFICATIONS, to, move call, move about)? {
@@ -466,7 +466,7 @@ pub fn update_accounts_products(req: UpdateAccountsProductsRequest) -> ()
     w.field_opt("releaseDate", req.release_date)
     w.field_opt("questionAndAnswer", req.question_and_answer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACCOUNTS_PRODUCTS, to, move call, move about)? {

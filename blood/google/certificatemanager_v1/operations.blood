@@ -112,7 +112,7 @@ pub fn create_projects_locations_certificate_issuance_configs(req: CreateProject
     w.field_opt("tags", req.tags)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CERTIFICATE_ISSUANCE_CONFIGS, to, move call, move about)? {
@@ -232,7 +232,7 @@ pub fn create_projects_locations_certificate_maps_certificate_map_entries(req: C
     w.field_opt("createTime", req.create_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CERTIFICATE_MAPS_CERTIFICATE_MAP_ENTRIES, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn create_projects_locations_certificates(req: CreateProjectsLocationsCertif
     w.field_opt("updateTime", req.update_time)
     w.field_opt("managedIdentity", req.managed_identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CERTIFICATES, to, move call, move about)? {
@@ -359,7 +359,7 @@ pub fn create_projects_locations_dns_authorizations(req: CreateProjectsLocations
     w.field_opt("description", req.description)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_DNS_AUTHORIZATIONS, to, move call, move about)? {
@@ -1654,7 +1654,7 @@ pub fn patch_projects_locations_certificate_issuance_configs(req: PatchProjectsL
     w.field_opt("rotationWindowPercentage", req.rotation_window_percentage)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CERTIFICATE_ISSUANCE_CONFIGS, to, move call, move about)? {
@@ -1770,7 +1770,7 @@ pub fn patch_projects_locations_certificate_maps_certificate_map_entries(req: Pa
     w.field_opt("createTime", req.create_time)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CERTIFICATE_MAPS_CERTIFICATE_MAP_ENTRIES, to, move call, move about)? {
@@ -1834,7 +1834,7 @@ pub fn patch_projects_locations_certificates(req: PatchProjectsLocationsCertific
     w.field_opt("updateTime", req.update_time)
     w.field_opt("managedIdentity", req.managed_identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CERTIFICATES, to, move call, move about)? {
@@ -1893,7 +1893,7 @@ pub fn patch_projects_locations_dns_authorizations(req: PatchProjectsLocationsDn
     w.field_opt("description", req.description)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_DNS_AUTHORIZATIONS, to, move call, move about)? {

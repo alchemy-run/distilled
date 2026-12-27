@@ -83,7 +83,7 @@ pub fn snapshot_wait(req: SnapshotWaitRequest) -> SnapshotWaitResponse
     w.field_opt("snapshotId", req.snapshot_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, SnapshotWaitResponse>(SNAPSHOT_WAIT, to, target, data, 635, 636, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

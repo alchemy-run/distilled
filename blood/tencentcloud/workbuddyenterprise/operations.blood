@@ -1588,7 +1588,7 @@ pub fn modify_agent_routing(req: ModifyAgentRoutingRequest) -> ModifyAgentRoutin
     w.field_str("AgentId", req.agent_id)
     w.field("RoutingSet", req.routing_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

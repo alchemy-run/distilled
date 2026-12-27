@@ -54,7 +54,7 @@ pub fn connected_cluster_create_or_replace(req: ConnectedClusterCreateOrReplaceR
     w.field("identity", req.identity)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONNECTED_CLUSTER_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -368,7 +368,7 @@ pub fn list_connected_cluster_cluster_user_credential(req: ListConnectedClusterC
     w.field("authenticationMethod", req.authentication_method)
     w.field("clientProxy", req.client_proxy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_CONNECTED_CLUSTER_CLUSTER_USER_CREDENTIAL, to, move call, move about)? {
@@ -416,7 +416,7 @@ pub fn update_connected_cluster(req: UpdateConnectedClusterRequest) -> UpdateCon
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONNECTED_CLUSTER, to, move call, move about)? {

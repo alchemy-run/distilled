@@ -252,7 +252,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> ListArtifactsResponse
     w.field_opt("sizeRange", req.size_range)
     w.field_opt("matchPathRegex", req.match_path_regex)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ARTIFACTS, to, move call, move about)? {

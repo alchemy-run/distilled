@@ -103,7 +103,7 @@ pub fn associate_merged_graphql_api(req: AssociateMergedGraphqlApiRequest) -> As
     w.field_opt("description", req.description)
     w.field_opt("sourceApiAssociationConfig", req.source_api_association_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_MERGED_GRAPHQL_API, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn associate_source_graphql_api(req: AssociateSourceGraphqlApiRequest) -> As
     w.field_opt("description", req.description)
     w.field_opt("sourceApiAssociationConfig", req.source_api_association_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_SOURCE_GRAPHQL_API, to, move call, move about)? {
@@ -216,7 +216,7 @@ pub fn create_api(req: CreateApiRequest) -> CreateApiResponse
     w.field_opt("tags", req.tags)
     w.field("eventConfig", req.event_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_API, to, move call, move about)? {
@@ -274,7 +274,7 @@ pub fn create_api_cache(req: CreateApiCacheRequest) -> CreateApiCacheResponse
     w.field("type", req.r#type)
     w.field_opt("healthMetricsConfig", req.health_metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_API_CACHE, to, move call, move about)? {
@@ -391,7 +391,7 @@ pub fn create_channel_namespace(req: CreateChannelNamespaceRequest) -> CreateCha
     w.field_opt("tags", req.tags)
     w.field_opt("handlerConfigs", req.handler_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CHANNEL_NAMESPACE, to, move call, move about)? {
@@ -457,7 +457,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     w.field_opt("eventBridgeConfig", req.event_bridge_config)
     w.field_opt("metricsConfig", req.metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATA_SOURCE, to, move call, move about)? {
@@ -565,7 +565,7 @@ pub fn create_function(req: CreateFunctionRequest) -> CreateFunctionResponse
     w.field_opt("runtime", req.runtime)
     w.field_opt("code", req.code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FUNCTION, to, move call, move about)? {
@@ -629,7 +629,7 @@ pub fn create_graphql_api(req: CreateGraphqlApiRequest) -> CreateGraphqlApiRespo
     w.field_opt("resolverCountLimit", req.resolver_count_limit)
     w.field_opt("enhancedMetricsConfig", req.enhanced_metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GRAPHQL_API, to, move call, move about)? {
@@ -698,7 +698,7 @@ pub fn create_resolver(req: CreateResolverRequest) -> CreateResolverResponse
     w.field_opt("code", req.code)
     w.field_opt("metricsConfig", req.metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOLVER, to, move call, move about)? {
@@ -752,7 +752,7 @@ pub fn create_type(req: CreateTypeRequest) -> CreateTypeResponse
     w.field_str("definition", req.definition)
     w.field("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TYPE, to, move call, move about)? {
@@ -1430,7 +1430,7 @@ pub fn evaluate_code(req: EvaluateCodeRequest) -> EvaluateCodeResponse
     w.field_str("context", req.context)
     w.field_opt("function", req.function)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EVALUATE_CODE, to, move call, move about)? {
@@ -3669,7 +3669,7 @@ pub fn update_api(req: UpdateApiRequest) -> UpdateApiResponse
     w.field_opt("ownerContact", req.owner_contact)
     w.field("eventConfig", req.event_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_API, to, move call, move about)? {
@@ -3726,7 +3726,7 @@ pub fn update_api_cache(req: UpdateApiCacheRequest) -> UpdateApiCacheResponse
     w.field("type", req.r#type)
     w.field_opt("healthMetricsConfig", req.health_metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_API_CACHE, to, move call, move about)? {
@@ -3841,7 +3841,7 @@ pub fn update_channel_namespace(req: UpdateChannelNamespaceRequest) -> UpdateCha
     w.field_opt("codeHandlers", req.code_handlers)
     w.field_opt("handlerConfigs", req.handler_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CHANNEL_NAMESPACE, to, move call, move about)? {
@@ -3906,7 +3906,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     w.field_opt("eventBridgeConfig", req.event_bridge_config)
     w.field_opt("metricsConfig", req.metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_SOURCE, to, move call, move about)? {
@@ -4021,7 +4021,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResponse
     w.field_opt("runtime", req.runtime)
     w.field_opt("code", req.code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FUNCTION, to, move call, move about)? {
@@ -4088,7 +4088,7 @@ pub fn update_graphql_api(req: UpdateGraphqlApiRequest) -> UpdateGraphqlApiRespo
     w.field_opt("resolverCountLimit", req.resolver_count_limit)
     w.field_opt("enhancedMetricsConfig", req.enhanced_metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GRAPHQL_API, to, move call, move about)? {
@@ -4155,7 +4155,7 @@ pub fn update_resolver(req: UpdateResolverRequest) -> UpdateResolverResponse
     w.field_opt("code", req.code)
     w.field_opt("metricsConfig", req.metrics_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOLVER, to, move call, move about)? {
@@ -4210,7 +4210,7 @@ pub fn update_source_api_association(req: UpdateSourceApiAssociationRequest) -> 
     w.field_opt("description", req.description)
     w.field_opt("sourceApiAssociationConfig", req.source_api_association_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SOURCE_API_ASSOCIATION, to, move call, move about)? {
@@ -4265,7 +4265,7 @@ pub fn update_type(req: UpdateTypeRequest) -> UpdateTypeResponse
     w.field_opt("definition", req.definition)
     w.field("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TYPE, to, move call, move about)? {

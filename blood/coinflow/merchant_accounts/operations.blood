@@ -33,7 +33,7 @@ pub fn create_embedded_account(req: CreateEmbeddedAccountRequest) -> WithdrawerR
     w.field_str("group", req.group)
     w.field_str("email", req.email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EMBEDDED_ACCOUNT, to, move call, move about)? {
@@ -126,7 +126,7 @@ pub fn create_withdrawal(req: CreateWithdrawalRequest) -> ()
     w.field("token", req.token)
     w.field("amount", req.amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WITHDRAWAL, to, move call, move about)? {

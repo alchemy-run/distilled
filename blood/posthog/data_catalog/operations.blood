@@ -41,7 +41,7 @@ pub fn create_data_catalog_certification(req: CreateDataCatalogCertificationRequ
     w.field_opt("notes", req.notes)
     w.field_opt("proposed_status", req.proposed_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_CATALOG_CERTIFICATION, to, move call, move about)? {
@@ -148,7 +148,7 @@ pub fn create_data_catalog_join_candidate(req: CreateDataCatalogJoinCandidateReq
     w.field_str("source_id", req.source_id)
     w.field("candidates", req.candidates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_CATALOG_JOIN_CANDIDATE, to, move call, move about)? {
@@ -250,7 +250,7 @@ pub fn create_data_catalog_metrics_run(req: CreateDataCatalogMetricsRunRequest) 
     w.field_opt("offset", req.offset)
     w.field_opt("query_id", req.query_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_CATALOG_METRICS_RUN, to, move call, move about)? {
@@ -295,7 +295,7 @@ pub fn create_data_catalog_relationship_proposal(req: CreateDataCatalogRelations
     w.field_opt("reasoning", req.reasoning)
     w.field_opt("evidence", req.evidence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_CATALOG_RELATIONSHIP_PROPOSAL, to, move call, move about)? {

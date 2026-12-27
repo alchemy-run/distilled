@@ -313,7 +313,7 @@ pub fn ingest_agent_memory(req: IngestAgentMemoryRequest) -> Option<std.json.Val
     w.field("messages", req.messages)
     w.field_patch("sessionId", req.session_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INGEST_AGENT_MEMORY, to, move call, move about)? {
@@ -608,7 +608,7 @@ pub fn recall_agent_memory(req: RecallAgentMemoryRequest) -> RecallAgentMemoryRe
     w.field_opt("responseLength", req.response_length)
     w.field_opt("thinkingLevel", req.thinking_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RECALL_AGENT_MEMORY, to, move call, move about)? {

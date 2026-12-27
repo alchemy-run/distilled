@@ -589,7 +589,7 @@ pub fn registration_definitions_create_or_update(req: RegistrationDefinitionsCre
     w.field_opt("properties", req.properties)
     w.field_opt("plan", req.plan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRATION_DEFINITIONS_CREATE_OR_UPDATE, to, move call, move about)? {

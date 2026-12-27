@@ -53,7 +53,7 @@ pub fn associate_disk(req: AssociateDiskInput) -> ()
     w.field_str("DiskIdentifier", req.disk_identifier)
     w.field("DiskType", req.disk_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_DISK, to, move call, move about)? {
@@ -114,7 +114,7 @@ pub fn create_appliance(req: CreateApplianceInput) -> CreateApplianceOutput
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLIANCE, to, move call, move about)? {
@@ -180,7 +180,7 @@ pub fn create_resource_provider(req: CreateResourceProviderInput) -> CreateResou
     w.field_opt("TargetTagKeysToSync", req.target_tag_keys_to_sync)
     w.field_opt("AutoDeleteNotFoundTargetsAfterDays", req.auto_delete_not_found_targets_after_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RESOURCE_PROVIDER, to, move call, move about)? {
@@ -636,7 +636,7 @@ pub fn get_appliance_sizing_recommendation(req: GetApplianceSizingRecommendation
     w.field_opt("NodeFaultTolerance", req.node_fault_tolerance)
     w.field("NodeType", req.node_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_APPLIANCE_SIZING_RECOMMENDATION, to, move call, move about)? {
@@ -1693,7 +1693,7 @@ pub fn update_appliance(req: UpdateApplianceInput) -> UpdateApplianceOutput
     w.field_opt("NetworkConfiguration", req.network_configuration)
     w.field_opt("ApplianceOperationMode", req.appliance_operation_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLIANCE, to, move call, move about)? {
@@ -1754,7 +1754,7 @@ pub fn update_resource_provider(req: UpdateResourceProviderInput) -> ()
     w.field_opt("TargetTagKeysToSync", req.target_tag_keys_to_sync)
     w.field_opt("AutoDeleteNotFoundTargetsAfterDays", req.auto_delete_not_found_targets_after_days)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOURCE_PROVIDER, to, move call, move about)? {
@@ -1811,7 +1811,7 @@ pub fn update_resource_target(req: UpdateResourceTargetInput) -> ()
     w.field_opt("TargetConfiguration", req.target_configuration)
     w.field_opt("TargetConfigurationSource", req.target_configuration_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOURCE_TARGET, to, move call, move about)? {

@@ -60,7 +60,7 @@ pub fn batch_drive_fs(req: BatchDriveFsRequest) -> BatchDriveFsResponse
     w.field_opt("ifRevision", req.if_revision)
     w.field_opt("flush", req.flush)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_DRIVE_FS, to, move call, move about)? {
@@ -705,7 +705,7 @@ pub fn get_or_create_drive_v1(req: GetOrCreateDriveV1Request) -> GetOrCreateDriv
     w.field_opt("maxSizeBytes", req.max_size_bytes)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_OR_CREATE_DRIVE_V1, to, move call, move about)? {

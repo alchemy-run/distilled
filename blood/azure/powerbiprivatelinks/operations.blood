@@ -42,7 +42,7 @@ pub fn create_power_bi_resource(req: CreatePowerBIResourceRequest) -> TenantReso
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_POWER_BI_RESOURCE, to, move call, move about)? {
@@ -84,7 +84,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -600,7 +600,7 @@ pub fn update_power_bi_resource(req: UpdatePowerBIResourceRequest) -> TenantReso
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POWER_BI_RESOURCE, to, move call, move about)? {

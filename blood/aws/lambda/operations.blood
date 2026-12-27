@@ -157,7 +157,7 @@ pub fn add_permission(req: AddPermissionRequest) -> AddPermissionResponse
     w.field_opt("RevisionId", req.revision_id)
     w.field_opt("PrincipalOrgID", req.principal_org_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_PERMISSION, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn checkpoint_durable_execution(req: CheckpointDurableExecutionRequest) -> C
     w.field_opt("Updates", req.updates)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CHECKPOINT_DURABLE_EXECUTION, to, move call, move about)? {
@@ -460,7 +460,7 @@ pub fn create_code_signing_config(req: CreateCodeSigningConfigRequest) -> Create
     w.field_opt("CodeSigningPolicies", req.code_signing_policies)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CODE_SIGNING_CONFIG, to, move call, move about)? {
@@ -793,7 +793,7 @@ pub fn create_function_url_config(req: CreateFunctionUrlConfigRequest) -> Create
     w.field_opt("Cors", req.cors)
     w.field_opt("InvokeMode", req.invoke_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FUNCTION_URL_CONFIG, to, move call, move about)? {
@@ -4930,7 +4930,7 @@ pub fn publish_layer_version(req: PublishLayerVersionRequest) -> PublishLayerVer
     w.field_opt("CompatibleRuntimes", req.compatible_runtimes)
     w.field_opt("LicenseInfo", req.license_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUBLISH_LAYER_VERSION, to, move call, move about)? {
@@ -5001,7 +5001,7 @@ pub fn publish_version(req: PublishVersionRequest) -> FunctionConfiguration
     w.field_opt("RevisionId", req.revision_id)
     w.field_opt("PublishTo", req.publish_to)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUBLISH_VERSION, to, move call, move about)? {
@@ -5280,7 +5280,7 @@ pub fn put_function_recursion_config(req: PutFunctionRecursionConfigRequest) -> 
     w.begin_object()
     w.field("RecursiveLoop", req.recursive_loop)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_FUNCTION_RECURSION_CONFIG, to, move call, move about)? {
@@ -5529,7 +5529,7 @@ pub fn put_runtime_management_config(req: PutRuntimeManagementConfigRequest) -> 
     w.field("UpdateRuntimeOn", req.update_runtime_on)
     w.field_opt("RuntimeVersionArn", req.runtime_version_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_RUNTIME_MANAGEMENT_CONFIG, to, move call, move about)? {
@@ -6314,7 +6314,7 @@ pub fn update_code_signing_config(req: UpdateCodeSigningConfigRequest) -> Update
     w.field_opt("AllowedPublishers", req.allowed_publishers)
     w.field_opt("CodeSigningPolicies", req.code_signing_policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CODE_SIGNING_CONFIG, to, move call, move about)? {
@@ -6435,7 +6435,7 @@ pub fn update_event_source_mapping(req: UpdateEventSourceMappingRequest) -> Even
     w.field_opt("DocumentDBEventSourceConfig", req.document_db_event_source_config)
     w.field_opt("ProvisionedPollerConfig", req.provisioned_poller_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_SOURCE_MAPPING, to, move call, move about)? {
@@ -6531,7 +6531,7 @@ pub fn update_function_code(req: UpdateFunctionCodeRequest) -> FunctionConfigura
     w.field_opt("RevisionId", req.revision_id)
     w.field_opt("SourceKMSKeyArn", req.source_kms_key_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FUNCTION_CODE, to, move call, move about)? {
@@ -6769,7 +6769,7 @@ pub fn update_function_url_config(req: UpdateFunctionUrlConfigRequest) -> Update
     w.field_opt("Cors", req.cors)
     w.field_opt("InvokeMode", req.invoke_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FUNCTION_URL_CONFIG, to, move call, move about)? {

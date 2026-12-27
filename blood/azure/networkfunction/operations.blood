@@ -101,7 +101,7 @@ pub fn collector_policies_create_or_update(req: CollectorPoliciesCreateOrUpdateR
     w.field_str("location", req.location)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(COLLECTOR_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {

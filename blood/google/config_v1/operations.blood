@@ -571,7 +571,7 @@ pub fn deprovision_projects_locations_deployment_groups(req: DeprovisionProjects
     w.field_opt("deletePolicy", req.delete_policy)
     w.field_opt("force", req.force)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DEPROVISION_PROJECTS_LOCATIONS_DEPLOYMENT_GROUPS, to, move call, move about)? {
@@ -2369,7 +2369,7 @@ pub fn set_iam_policy_projects_locations_deployments(req: SetIamPolicyProjectsLo
     w.field_opt("policy", req.policy)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_LOCATIONS_DEPLOYMENTS, to, move call, move about)? {

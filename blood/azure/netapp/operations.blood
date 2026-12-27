@@ -103,7 +103,7 @@ pub fn accounts_create_or_update(req: AccountsCreateOrUpdateRequest) -> Accounts
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCOUNTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -397,7 +397,7 @@ pub fn buckets_create_or_update(req: BucketsCreateOrUpdateRequest) -> BucketsCre
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(BUCKETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -451,7 +451,7 @@ pub fn caches_create_or_update(req: CachesCreateOrUpdateRequest) -> CachesCreate
     w.field("properties", req.properties)
     w.field_opt("zones", req.zones)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CACHES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -583,7 +583,7 @@ pub fn check_net_app_resource_name_availability(req: CheckNetAppResourceNameAvai
     w.field("type", req.r#type)
     w.field_str("resourceGroup", req.resource_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_NET_APP_RESOURCE_NAME_AVAILABILITY, to, move call, move about)? {
@@ -623,7 +623,7 @@ pub fn check_net_app_resource_quota_availability(req: CheckNetAppResourceQuotaAv
     w.field("type", req.r#type)
     w.field_str("resourceGroup", req.resource_group)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_NET_APP_RESOURCE_QUOTA_AVAILABILITY, to, move call, move about)? {
@@ -682,7 +682,7 @@ pub fn clear_ransomware_report_suspects(req: ClearRansomwareReportSuspectsReques
     w.field("resolution", req.resolution)
     w.field("extensions", req.extensions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLEAR_RANSOMWARE_REPORT_SUSPECTS, to, move call, move about)? {
@@ -987,7 +987,7 @@ pub fn create_volume_quota_rule(req: CreateVolumeQuotaRuleRequest) -> CreateVolu
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_VOLUME_QUOTA_RULE, to, move call, move about)? {
@@ -3772,7 +3772,7 @@ pub fn list_volume_quota_report(req: ListVolumeQuotaReportRequest) -> ListQuotaR
     w.field_opt("quotaTarget", req.quota_target)
     w.field_opt("usageThresholdPercentage", req.usage_threshold_percentage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_VOLUME_QUOTA_REPORT, to, move call, move about)? {
@@ -3889,7 +3889,7 @@ pub fn list_volume_replications(req: ListVolumeReplicationsRequest) -> ListRepli
     w.begin_object()
     w.field_opt("exclude", req.exclude)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
@@ -4179,7 +4179,7 @@ pub fn pools_create_or_update(req: PoolsCreateOrUpdateRequest) -> PoolsCreateOrU
     w.field_str("location", req.location)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -4651,7 +4651,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCOUNT, to, move call, move about)? {
@@ -4856,7 +4856,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> UpdateBucketResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUCKET, to, move call, move about)? {
@@ -4909,7 +4909,7 @@ pub fn update_cach(req: UpdateCachRequest) -> UpdateCachResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CACH, to, move call, move about)? {
@@ -4959,7 +4959,7 @@ pub fn update_net_app_resource_network_sibling_set(req: UpdateNetAppResourceNetw
     w.field_str("networkSiblingSetStateId", req.network_sibling_set_state_id)
     w.field("networkFeatures", req.network_features)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NET_APP_RESOURCE_NETWORK_SIBLING_SET, to, move call, move about)? {
@@ -5010,7 +5010,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_POOL, to, move call, move about)? {
@@ -5161,7 +5161,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> UpdateVolumeResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VOLUME, to, move call, move about)? {
@@ -5215,7 +5215,7 @@ pub fn update_volume_quota_rule(req: UpdateVolumeQuotaRuleRequest) -> UpdateVolu
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VOLUME_QUOTA_RULE, to, move call, move about)? {

@@ -51,7 +51,7 @@ pub fn advanced_threat_protection_settings_update_put(req: AdvancedThreatProtect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADVANCED_THREAT_PROTECTION_SETTINGS_UPDATE_PUT, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn azure_ad_administrators_create_or_update(req: AzureADAdministratorsCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(AZURE_AD_ADMINISTRATORS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -150,7 +150,7 @@ pub fn configurations_create_or_update(req: ConfigurationsCreateOrUpdateRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn create_backup_and_export(req: CreateBackupAndExportRequest) -> CreateBack
     w.field("backupSettings", req.backup_settings)
     w.field("targetDetails", req.target_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BACKUP_AND_EXPORT, to, move call, move about)? {
@@ -248,7 +248,7 @@ pub fn create_long_running_backup(req: CreateLongRunningBackupRequest) -> Create
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_LONG_RUNNING_BACKUP, to, move call, move about)? {
@@ -300,7 +300,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     w.field_opt("identity", req.identity)
     w.field_opt("sku", req.sku)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -646,7 +646,7 @@ pub fn detach_server_v_net(req: DetachServerVNetRequest) -> DetachServerVNetResp
     w.begin_object()
     w.field_opt("publicNetworkAccess", req.public_network_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DETACH_SERVER_V_NET, to, move call, move about)? {
@@ -2535,7 +2535,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_ENDPOINT_CONNECTIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2702,7 +2702,7 @@ pub fn restart_server(req: RestartServerRequest) -> RestartServerResponse
     w.field_opt("restartWithFailover", req.restart_with_failover)
     w.field_opt("maxFailoverSeconds", req.max_failover_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTART_SERVER, to, move call, move about)? {
@@ -2743,7 +2743,7 @@ pub fn server_keys_create_or_update(req: ServerKeysCreateOrUpdateRequest) -> Ser
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SERVER_KEYS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3001,7 +3001,7 @@ pub fn update_advanced_threat_protection_settings(req: UpdateAdvancedThreatProte
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADVANCED_THREAT_PROTECTION_SETTINGS, to, move call, move about)? {
@@ -3050,7 +3050,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> UpdateConfigurat
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION, to, move call, move about)? {
@@ -3099,7 +3099,7 @@ pub fn update_configuration_batch(req: UpdateConfigurationBatchRequest) -> Updat
     w.field_opt("value", req.value)
     w.field_opt("resetAllToDefault", req.reset_all_to_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CONFIGURATION_BATCH, to, move call, move about)? {
@@ -3199,7 +3199,7 @@ pub fn update_server(req: UpdateServerRequest) -> UpdateServerResponse
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SERVER, to, move call, move about)? {

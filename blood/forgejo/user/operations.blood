@@ -883,7 +883,7 @@ pub fn user_create_hook(req: UserCreateHookRequest) -> Hook
     w.field_opt("events", req.events)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(USER_CREATE_HOOK, to, move call, move about)? {

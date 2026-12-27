@@ -49,7 +49,7 @@ pub fn batch_create_campaign_asset(req: BatchCreateCampaignAssetRequest) -> Batc
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.field("Entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(BATCH_CREATE_CAMPAIGN_ASSET, to, move call, move about)? {
@@ -164,7 +164,7 @@ pub fn create_social_connection_authorization_url(req: CreateSocialConnectionAut
     w.field("Catalog", req.catalog)
     w.field("Platform", req.platform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(CREATE_SOCIAL_CONNECTION_AUTHORIZATION_URL, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn deactivate_campaign_asset(req: DeactivateCampaignAssetRequest) -> Deactiv
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.field_str("CampaignAssetIdentifier", req.campaign_asset_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(DEACTIVATE_CAMPAIGN_ASSET, to, move call, move about)? {
@@ -279,7 +279,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> ()
     w.field("Catalog", req.catalog)
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(DELETE_CAMPAIGN, to, move call, move about)? {
@@ -326,7 +326,7 @@ pub fn delete_campaign_asset(req: DeleteCampaignAssetRequest) -> ()
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.field_str("CampaignAssetIdentifier", req.campaign_asset_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(DELETE_CAMPAIGN_ASSET, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn delete_social_connection(req: DeleteSocialConnectionRequest) -> ()
     w.field_str("Identifier", req.identifier)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(DELETE_SOCIAL_CONNECTION, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn get_campaign(req: GetCampaignRequest) -> GetCampaignResponse
     w.field("Catalog", req.catalog)
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_CAMPAIGN, to, move call, move about)? {
@@ -462,7 +462,7 @@ pub fn get_campaign_asset(req: GetCampaignAssetRequest) -> GetCampaignAssetRespo
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.field_str("CampaignAssetIdentifier", req.campaign_asset_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_CAMPAIGN_ASSET, to, move call, move about)? {
@@ -512,7 +512,7 @@ pub fn get_campaign_asset_activation_task(req: GetCampaignAssetActivationTaskReq
     w.field("Catalog", req.catalog)
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_CAMPAIGN_ASSET_ACTIVATION_TASK, to, move call, move about)? {
@@ -561,7 +561,7 @@ pub fn get_campaign_asset_export_task(req: GetCampaignAssetExportTaskRequest) ->
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.field_str("CampaignAssetExportTaskIdentifier", req.campaign_asset_export_task_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_CAMPAIGN_ASSET_EXPORT_TASK, to, move call, move about)? {
@@ -606,7 +606,7 @@ pub fn get_campaign_template(req: GetCampaignTemplateRequest) -> GetCampaignTemp
     w.field("Catalog", req.catalog)
     w.field_str("Identifier", req.identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(GET_CAMPAIGN_TEMPLATE, to, move call, move about)? {
@@ -652,7 +652,7 @@ pub fn list_campaign_assets(req: ListCampaignAssetsRequest) -> ListCampaignAsset
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_CAMPAIGN_ASSETS, to, move call, move about)? {
@@ -734,7 +734,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_CAMPAIGNS, to, move call, move about)? {
@@ -812,7 +812,7 @@ pub fn list_social_connections(req: ListSocialConnectionsRequest) -> ListSocialC
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_SOCIAL_CONNECTIONS, to, move call, move about)? {
@@ -942,7 +942,7 @@ pub fn search_campaign_templates(req: SearchCampaignTemplatesRequest) -> SearchC
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(SEARCH_CAMPAIGN_TEMPLATES, to, move call, move about)? {
@@ -1047,7 +1047,7 @@ pub fn start_campaign_asset_activation_task(req: StartCampaignAssetActivationTas
     w.field("CampaignAssetIdentifiers", req.campaign_asset_identifiers)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(START_CAMPAIGN_ASSET_ACTIVATION_TASK, to, move call, move about)? {
@@ -1100,7 +1100,7 @@ pub fn start_campaign_asset_export_task(req: StartCampaignAssetExportTaskRequest
     w.field_str("CampaignIdentifier", req.campaign_identifier)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: [], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(START_CAMPAIGN_ASSET_EXPORT_TASK, to, move call, move about)? {

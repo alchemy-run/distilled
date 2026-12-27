@@ -355,7 +355,7 @@ pub fn add_note_buyers_proposals(req: AddNoteBuyersProposalsRequest) -> Proposal
     w.begin_object()
     w.field_opt("note", req.note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_NOTE_BUYERS_PROPOSALS, to, move call, move about)? {
@@ -405,7 +405,7 @@ pub fn batch_update_buyers_proposals_deals(req: BatchUpdateBuyersProposalsDealsR
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_BUYERS_PROPOSALS_DEALS, to, move call, move about)? {
@@ -514,7 +514,7 @@ pub fn create_buyers_clients(req: CreateBuyersClientsRequest) -> Client
     w.field_opt("displayName", req.display_name)
     w.field_opt("sellerVisible", req.seller_visible)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUYERS_CLIENTS, to, move call, move about)? {
@@ -567,7 +567,7 @@ pub fn create_buyers_clients_users(req: CreateBuyersClientsUsersRequest) -> Clie
     w.field_opt("email", req.email)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUYERS_CLIENTS_USERS, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn create_buyers_data_segments(req: CreateBuyersDataSegmentsRequest) -> Data
     w.field_opt("updateTime", req.update_time)
     w.field_opt("cpmFee", req.cpm_fee)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUYERS_DATA_SEGMENTS, to, move call, move about)? {
@@ -686,7 +686,7 @@ pub fn create_curators_curated_packages(req: CreateCuratorsCuratedPackagesReques
     w.field_opt("accessSettings", req.access_settings)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CURATORS_CURATED_PACKAGES, to, move call, move about)? {
@@ -2136,7 +2136,7 @@ pub fn patch_buyers_clients(req: PatchBuyersClientsRequest) -> Client
     w.field_opt("displayName", req.display_name)
     w.field_opt("sellerVisible", req.seller_visible)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BUYERS_CLIENTS, to, move call, move about)? {
@@ -2193,7 +2193,7 @@ pub fn patch_buyers_data_segments(req: PatchBuyersDataSegmentsRequest) -> DataSe
     w.field_opt("updateTime", req.update_time)
     w.field_opt("cpmFee", req.cpm_fee)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BUYERS_DATA_SEGMENTS, to, move call, move about)? {
@@ -2267,7 +2267,7 @@ pub fn patch_buyers_proposals(req: PatchBuyersProposalsRequest) -> Proposal
     w.field_opt("sellerContacts", req.seller_contacts)
     w.field_opt("buyer", req.buyer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BUYERS_PROPOSALS, to, move call, move about)? {
@@ -2348,7 +2348,7 @@ pub fn patch_buyers_proposals_deals(req: PatchBuyersProposalsDealsRequest) -> De
     w.field_opt("dealType", req.deal_type)
     w.field_opt("deliveryControl", req.delivery_control)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BUYERS_PROPOSALS_DEALS, to, move call, move about)? {
@@ -2410,7 +2410,7 @@ pub fn patch_curators_curated_packages(req: PatchCuratorsCuratedPackagesRequest)
     w.field_opt("accessSettings", req.access_settings)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CURATORS_CURATED_PACKAGES, to, move call, move about)? {
@@ -2642,7 +2642,7 @@ pub fn send_rfp_buyers_proposals(req: SendRfpBuyersProposalsRequest) -> Proposal
     w.field_opt("displayName", req.display_name)
     w.field_opt("client", req.client)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_RFP_BUYERS_PROPOSALS, to, move call, move about)? {

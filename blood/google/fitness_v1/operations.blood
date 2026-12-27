@@ -54,7 +54,7 @@ pub fn aggregate_users_dataset(req: AggregateUsersDatasetRequest) -> AggregateRe
     w.field_opt("bucketByActivitySegment", req.bucket_by_activity_segment)
     w.field_opt("filteredDataQualityStandard", req.filtered_data_quality_standard)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(AGGREGATE_USERS_DATASET, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn create_users_data_sources(req: CreateUsersDataSourcesRequest) -> DataSour
     w.field_opt("dataStreamId", req.data_stream_id)
     w.field_opt("dataType", req.data_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USERS_DATA_SOURCES, to, move call, move about)? {
@@ -680,7 +680,7 @@ pub fn update_users_data_sources(req: UpdateUsersDataSourcesRequest) -> DataSour
     w.field_opt("dataStreamId", req.data_stream_id)
     w.field_opt("dataType", req.data_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_USERS_DATA_SOURCES, to, move call, move about)? {

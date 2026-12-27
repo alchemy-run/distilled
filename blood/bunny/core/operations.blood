@@ -61,7 +61,7 @@ pub fn add_dns_record(req: AddDnsRecordRequest) -> DnsRecordModel
     w.field_patch("Comment", req.comment)
     w.field_patch("AutoSslIssuance", req.auto_ssl_issuance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADD_DNS_RECORD, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn add_dns_zone(req: AddDnsZoneRequest) -> DnsZoneModel
     w.field_str("Domain", req.domain)
     w.field_patch("Records", req.records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DNS_ZONE, to, move call, move about)? {
@@ -158,7 +158,7 @@ pub fn add_load_balancer_origin(req: AddLoadBalancerOriginRequest) -> LoadBalanc
     w.field_patch("StandardOrigin", req.standard_origin)
     w.field_patch("MagicContainersOrigin", req.magic_containers_origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_LOAD_BALANCER_ORIGIN, to, move call, move about)? {
@@ -214,7 +214,7 @@ pub fn add_load_balancer_origin_group(req: AddLoadBalancerOriginGroupRequest) ->
     w.field_patch("Weight", req.weight)
     w.field_patch("Priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_LOAD_BALANCER_ORIGIN_GROUP, to, move call, move about)? {
@@ -272,7 +272,7 @@ pub fn add_or_update_pull_zone_edge_rule(req: AddOrUpdatePullZoneEdgeRuleRequest
     w.field_opt("OrderIndex", req.order_index)
     w.field_opt("ReadOnly", req.read_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_OR_UPDATE_PULL_ZONE_EDGE_RULE, to, move call, move about)? {
@@ -461,7 +461,7 @@ pub fn add_pull_zone(req: AddPullZoneRequest) -> PullZoneModel
     w.field_patch("LoadBalancerId", req.load_balancer_id)
     w.field_str("Name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PULL_ZONE, to, move call, move about)? {
@@ -785,7 +785,7 @@ pub fn add_storage_zone(req: AddStorageZoneRequest) -> StorageZoneModel
     w.field_opt("ZoneTier", req.zone_tier)
     w.field_opt("StorageZoneType", req.storage_zone_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_STORAGE_ZONE, to, move call, move about)? {
@@ -840,7 +840,7 @@ pub fn add_video_library(req: AddVideoLibraryRequest) -> VideoLibraryModel
     w.field_patch("EnableTranscribingMomentsGeneration", req.enable_transcribing_moments_generation)
     w.field_patch("AllowEarlyPlay", req.allow_early_play)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_VIDEO_LIBRARY, to, move call, move about)? {
@@ -1404,7 +1404,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> LoadBalancerProfi
     w.field_patch("StickySessionType", req.sticky_session_type)
     w.field_patch("OriginGroupLoadBalancingMethod", req.origin_group_load_balancing_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOAD_BALANCER, to, move call, move about)? {
@@ -5225,7 +5225,7 @@ pub fn update_dns_record(req: UpdateDnsRecordRequest) -> ()
     w.field_patch("AutoSslIssuance", req.auto_ssl_issuance)
     w.field_opt("Id", req.id2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DNS_RECORD, to, move call, move about)? {
@@ -5277,7 +5277,7 @@ pub fn update_dns_zone(req: UpdateDnsZoneRequest) -> DnsZoneModel
     w.field_patch("CertificateKeyType", req.certificate_key_type)
     w.field_patch("LoggingIPAnonymizationEnabled", req.logging_ip_anonymization_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_DNS_ZONE, to, move call, move about)? {
@@ -5324,7 +5324,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> LoadBalancerProfi
     w.field_patch("StickySessionType", req.sticky_session_type)
     w.field_patch("OriginGroupLoadBalancingMethod", req.origin_group_load_balancing_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER, to, move call, move about)? {
@@ -5383,7 +5383,7 @@ pub fn update_load_balancer_origin(req: UpdateLoadBalancerOriginRequest) -> Load
     w.field_patch("StandardOrigin", req.standard_origin)
     w.field_patch("MagicContainersOrigin", req.magic_containers_origin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER_ORIGIN, to, move call, move about)? {
@@ -5441,7 +5441,7 @@ pub fn update_load_balancer_origin_group(req: UpdateLoadBalancerOriginGroupReque
     w.field_patch("Weight", req.weight)
     w.field_patch("Priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_LOAD_BALANCER_ORIGIN_GROUP, to, move call, move about)? {
@@ -5636,7 +5636,7 @@ pub fn update_pull_zone(req: UpdatePullZoneRequest) -> PullZoneModel
     w.field_patch("CacheKeyHeaders", req.cache_key_headers)
     w.field_patch("LoadBalancerId", req.load_balancer_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PULL_ZONE, to, move call, move about)? {
@@ -5684,7 +5684,7 @@ pub fn update_pull_zone_private_key_type(req: UpdatePullZonePrivateKeyTypeReques
     w.field_str("Hostname", req.hostname)
     w.field("KeyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_PULL_ZONE_PRIVATE_KEY_TYPE, to, move call, move about)? {
@@ -5837,7 +5837,7 @@ pub fn update_video_library(req: UpdateVideoLibraryRequest) -> VideoLibraryModel
     w.field_patch("EnableCompactControls", req.enable_compact_controls)
     w.field_patch("GeoBlocking", req.geo_blocking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_VIDEO_LIBRARY, to, move call, move about)? {

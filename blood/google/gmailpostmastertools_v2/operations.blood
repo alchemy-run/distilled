@@ -44,7 +44,7 @@ pub fn batch_query_domain_stats(req: BatchQueryDomainStatsRequest) -> BatchQuery
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_QUERY_DOMAIN_STATS, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn create_domains_users(req: CreateDomainsUsersRequest) -> User
     w.field_opt("permission", req.permission)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAINS_USERS, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn patch_domains_users(req: PatchDomainsUsersRequest) -> User
     w.field_opt("user", req.user)
     w.field_opt("createTime", req.create_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_DOMAINS_USERS, to, move call, move about)? {
@@ -660,7 +660,7 @@ pub fn query_domains_domain_stats(req: QueryDomainsDomainStatsRequest) -> QueryD
     w.field_opt("timeQuery", req.time_query)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_DOMAINS_DOMAIN_STATS, to, move call, move about)? {
@@ -714,7 +714,7 @@ pub fn verify_domains(req: VerifyDomainsRequest) -> ()
     w.begin_object()
     w.field_opt("verificationMethod", req.verification_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VERIFY_DOMAINS, to, move call, move about)? {

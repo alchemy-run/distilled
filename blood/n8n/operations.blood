@@ -409,7 +409,7 @@ pub fn change_role(req: ChangeRoleRequest) -> ()
     w.begin_object()
     w.field("newRoleName", req.new_role_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CHANGE_ROLE, to, move call, move about)? {
@@ -779,7 +779,7 @@ pub fn create_ai_preference(req: CreateAiPreferenceRequest) -> AiPreferencePubli
     w.field_patch("projectId", req.project_id)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -884,7 +884,7 @@ pub fn create_credential_type_policy_document(req: CreateCredentialTypePolicyDoc
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -935,7 +935,7 @@ pub fn create_data_table(req: CreateDataTableRequest) -> DataTablePublicDtoGener
     w.field_opt("fileId", req.file_id)
     w.field_opt("hasHeaders", req.has_headers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -988,7 +988,7 @@ pub fn create_data_table_column(req: CreateDataTableColumnRequest) -> DataTableC
     w.field("type", req.r#type)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1190,7 +1190,7 @@ pub fn create_node_type_policy_document(req: CreateNodeTypePolicyDocumentRequest
     w.begin_object()
     w.field("rules", req.rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1241,7 +1241,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_patch("description", req.description)
     w.field_opt("customTelemetryTags", req.custom_telemetry_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1345,7 +1345,7 @@ pub fn create_promotion_provider(req: CreatePromotionProviderRequest) -> CreateP
     w.field("auth", req.auth)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1396,7 +1396,7 @@ pub fn create_role(req: CreateRoleRequest) -> RolePublicDtoGenerated
     w.field("roleType", req.role_type)
     w.field("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1451,7 +1451,7 @@ pub fn create_role_mapping_rule(req: CreateRoleMappingRuleRequest) -> RoleMappin
     w.field_opt("order", req.order)
     w.field_opt("projectIds", req.project_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2647,7 +2647,7 @@ pub fn export_package(req: ExportPackageRequest, f: ([u8]) -> () fails E) -> htt
     w.field_opt("credentialExportPolicy", req.credential_export_policy)
     w.field_opt("includeArchived", req.include_archived)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -2695,7 +2695,7 @@ pub fn generate_audit(req: GenerateAuditRequest) -> GenerateAuditResponseBody
     w.begin_object()
     w.field_opt("additionalOptions", req.additional_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7344,7 +7344,7 @@ pub fn pull_source_control(req: PullSourceControlRequest) -> Vec<PullSourceContr
     w.field_opt("force", req.force)
     w.field_opt("autoPublish", req.auto_publish)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7394,7 +7394,7 @@ pub fn push_source_control(req: PushSourceControlRequest) -> PushSourceControlRe
     w.field("fileNames", req.file_names)
     w.field_opt("force", req.force)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7442,7 +7442,7 @@ pub fn put_credential_type_instance_policy(req: PutCredentialTypeInstancePolicyR
     w.field("defaultAction", req.default_action)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CREDENTIAL_TYPE_INSTANCE_POLICY, to, move call, move about)? {
@@ -7493,7 +7493,7 @@ pub fn put_credential_type_project_policy(req: PutCredentialTypeProjectPolicyReq
     w.field("defaultAction", req.default_action)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CREDENTIAL_TYPE_PROJECT_POLICY, to, move call, move about)? {
@@ -7538,7 +7538,7 @@ pub fn put_node_type_instance_policy(req: PutNodeTypeInstancePolicyRequest) -> P
     w.field("defaultAction", req.default_action)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODE_TYPE_INSTANCE_POLICY, to, move call, move about)? {
@@ -7589,7 +7589,7 @@ pub fn put_node_type_project_policy(req: PutNodeTypeProjectPolicyRequest) -> Pol
     w.field("defaultAction", req.default_action)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_NODE_TYPE_PROJECT_POLICY, to, move call, move about)? {
@@ -7833,7 +7833,7 @@ pub fn run_ldap_sync(req: RunLdapSyncRequest) -> RunLdapSyncResponse
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -7944,7 +7944,7 @@ pub fn set_oidc_configuration(req: SetOidcConfigurationRequest) -> OidcConfigura
     w.field("emailVerifiedRequired", req.email_verified_required)
     w.field("rpInitiatedLogoutEnabled", req.rp_initiated_logout_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_OIDC_CONFIGURATION, to, move call, move about)? {
@@ -8037,7 +8037,7 @@ pub fn stop_many_executions(req: StopManyExecutionsRequest) -> StopManyExecution
     w.field_opt("startedAfter", req.started_after)
     w.field_opt("startedBefore", req.started_before)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -8164,7 +8164,7 @@ pub fn test_otel_trace(req: TestOtelTraceRequest) -> TestOtelTraceResponse
     w.field_str("exporterHeaders", req.exporter_headers)
     w.field("startupConnectivityTimeoutMs", req.startup_connectivity_timeout_ms)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_OTEL_TRACE, to, move call, move about)? {
@@ -8524,7 +8524,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> AgentPublicDtoGenerated
     w.field_opt("skillVersions", req.skill_versions)
     w.field_opt("adopted", req.adopted)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AGENT, to, move call, move about)? {
@@ -8578,7 +8578,7 @@ pub fn update_ai_preference(req: UpdateAiPreferenceRequest) -> AiPreferencePubli
     w.field_patch("projectId", req.project_id)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_AI_PREFERENCE, to, move call, move about)? {
@@ -8680,7 +8680,7 @@ pub fn update_credential_type_policy_document(req: UpdateCredentialTypePolicyDoc
     w.field("rules", req.rules)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CREDENTIAL_TYPE_POLICY_DOCUMENT, to, move call, move about)? {
@@ -8978,7 +8978,7 @@ pub fn update_ldap_configuration(req: UpdateLdapConfigurationRequest) -> LdapCon
     w.field("enforceEmailUniqueness", req.enforce_email_uniqueness)
     w.field_opt("linkExistingAccountsByEmail", req.link_existing_accounts_by_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LDAP_CONFIGURATION, to, move call, move about)? {
@@ -9074,7 +9074,7 @@ pub fn update_node_type_policy_document(req: UpdateNodeTypePolicyDocumentRequest
     w.field("rules", req.rules)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NODE_TYPE_POLICY_DOCUMENT, to, move call, move about)? {
@@ -9133,7 +9133,7 @@ pub fn update_otel_settings(req: UpdateOtelSettingsRequest) -> OtelSettingsPubli
     w.field("injectOutbound", req.inject_outbound)
     w.field("productionExecutionsOnly", req.production_executions_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OTEL_SETTINGS, to, move call, move about)? {
@@ -9280,7 +9280,7 @@ pub fn update_promotion_environment(req: UpdatePromotionEnvironmentRequest) -> P
     w.field_opt("remote", req.remote)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROMOTION_ENVIRONMENT, to, move call, move about)? {
@@ -9338,7 +9338,7 @@ pub fn update_promotion_provider(req: UpdatePromotionProviderRequest) -> Promoti
     w.field_opt("auth", req.auth)
     w.field_opt("config", req.config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROMOTION_PROVIDER, to, move call, move about)? {
@@ -9383,7 +9383,7 @@ pub fn update_promotion_settings(req: UpdatePromotionSettingsRequest) -> Promoti
     w.field("whoCanApprove", req.who_can_approve)
     w.field("whoCanApply", req.who_can_apply)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROMOTION_SETTINGS, to, move call, move about)? {
@@ -9592,7 +9592,7 @@ pub fn update_saml_configuration(req: UpdateSamlConfigurationRequest) -> SamlCon
     w.field_opt("entityID", req.entity_id)
     w.field_opt("returnUrl", req.return_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SAML_CONFIGURATION, to, move call, move about)? {
@@ -9642,7 +9642,7 @@ pub fn update_security_policy(req: UpdateSecurityPolicyRequest) -> SecurityPolic
     w.field_opt("sharedPersonalWorkflowsCount", req.shared_personal_workflows_count)
     w.field_opt("sharedPersonalCredentialsCount", req.shared_personal_credentials_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SECURITY_POLICY, to, move call, move about)? {

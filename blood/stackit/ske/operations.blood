@@ -146,7 +146,7 @@ pub fn create_or_update_cluster(req: CreateOrUpdateClusterRequest) -> Cluster
     w.field("nodepools", req.nodepools)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_UPDATE_CLUSTER, to, move call, move about)? {

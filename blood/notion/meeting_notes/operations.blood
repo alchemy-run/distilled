@@ -34,7 +34,7 @@ pub fn create_meeting_note(req: CreateMeetingNoteRequest) -> CreateMeetingNoteRe
     w.field_opt("source", req.source)
     w.field_opt("parent", req.parent)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEETING_NOTE, to, move call, move about)? {
@@ -67,7 +67,7 @@ pub fn create_meeting_note_page(req: CreateMeetingNotePageRequest) -> CreateMeet
     w.field_opt("calendar_event", req.calendar_event)
     w.field_opt("markdown_version", req.markdown_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MEETING_NOTE_PAGE, to, move call, move about)? {

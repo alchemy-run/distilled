@@ -34,7 +34,7 @@ pub fn create_authentication_method_configurations(req: CreateAuthenticationMeth
     w.field_opt("excludeTargets", req.exclude_targets)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AUTHENTICATION_METHOD_CONFIGURATIONS, to, move call, move about)? {
@@ -304,7 +304,7 @@ pub fn update_authentication_method_configurations(req: UpdateAuthenticationMeth
     w.field_opt("excludeTargets", req.exclude_targets)
     w.field_patch("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_METHOD_CONFIGURATIONS, to, move call, move about)? {
@@ -341,7 +341,7 @@ pub fn update_authentication_methods_policy(req: UpdateAuthenticationMethodsPoli
     w.field_patch("reconfirmationInDays", req.reconfirmation_in_days)
     w.field_patch("registrationEnforcement", req.registration_enforcement)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AUTHENTICATION_METHODS_POLICY, to, move call, move about)? {

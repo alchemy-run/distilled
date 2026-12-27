@@ -555,7 +555,7 @@ pub fn start_search_job(req: StartSearchJobInput) -> StartSearchJobOutput
     w.field("SearchScope", req.search_scope)
     w.field_opt("ItemFilters", req.item_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(START_SEARCH_JOB, to, move call, move about)? {

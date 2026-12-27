@@ -205,7 +205,7 @@ pub fn add_lobby_member(req: AddLobbyMemberRequest) -> LobbyMemberResponse
     w.field_patch("flags", req.flags)
     w.field_patch("additional_name", req.additional_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ADD_LOBBY_MEMBER, to, move call, move about)? {
@@ -879,7 +879,7 @@ pub fn create_application_command(req: CreateApplicationCommandRequest) -> Appli
     w.field_patch("handler", req.handler)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_APPLICATION_COMMAND, to, move call, move about)? {
@@ -1108,7 +1108,7 @@ pub fn create_entitlement(req: CreateEntitlementRequest) -> EntitlementResponse
     w.field_str("owner_id", req.owner_id)
     w.field("owner_type", req.owner_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENTITLEMENT, to, move call, move about)? {
@@ -1161,7 +1161,7 @@ pub fn create_guild_application_command(req: CreateGuildApplicationCommandReques
     w.field_patch("handler", req.handler)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GUILD_APPLICATION_COMMAND, to, move call, move about)? {
@@ -1219,7 +1219,7 @@ pub fn create_guild_channel(req: CreateGuildChannelRequest) -> GuildChannelRespo
     w.field_patch("default_tag_setting", req.default_tag_setting)
     w.field_patch("available_tags", req.available_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GUILD_CHANNEL, to, move call, move about)? {
@@ -1435,7 +1435,7 @@ pub fn create_guild_soundboard_sound(req: CreateGuildSoundboardSoundRequest) -> 
     w.field_patch("emoji_name", req.emoji_name)
     w.field_str("sound", req.sound)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GUILD_SOUNDBOARD_SOUND, to, move call, move about)? {
@@ -1674,7 +1674,7 @@ pub fn create_lobby(req: CreateLobbyRequest) -> LobbyResponse
     w.field_patch("override_event_webhooks_url", req.override_event_webhooks_url)
     w.field_patch("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOBBY, to, move call, move about)? {
@@ -1816,7 +1816,7 @@ pub fn create_or_join_lobby(req: CreateOrJoinLobbyRequest) -> LobbyResponse
     w.field_patch("flags", req.flags)
     w.field_patch("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_OR_JOIN_LOBBY, to, move call, move about)? {
@@ -1883,7 +1883,7 @@ pub fn create_stage_instance(req: CreateStageInstanceRequest) -> StageInstanceRe
     w.field_patch("guild_scheduled_event_id", req.guild_scheduled_event_id)
     w.field_patch("send_start_notification", req.send_start_notification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_STAGE_INSTANCE, to, move call, move about)? {
@@ -1961,7 +1961,7 @@ pub fn create_thread_from_message(req: CreateThreadFromMessageRequest) -> Thread
     w.field_patch("auto_archive_duration", req.auto_archive_duration)
     w.field_patch("rate_limit_per_user", req.rate_limit_per_user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREAD_FROM_MESSAGE, to, move call, move about)? {
@@ -3300,7 +3300,7 @@ pub fn edit_lobby(req: EditLobbyRequest) -> LobbyResponse
     w.field_patch("override_event_webhooks_url", req.override_event_webhooks_url)
     w.field_patch("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_LOBBY, to, move call, move about)? {
@@ -3410,7 +3410,7 @@ pub fn execute_github_compatible_webhook(req: ExecuteGithubCompatibleWebhookRequ
     w.field_patch("discussion", req.discussion)
     w.field_patch("answer", req.answer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_GITHUB_COMPATIBLE_WEBHOOK, to, move call, move about)? {
@@ -5987,7 +5987,7 @@ pub fn join_action_guild_request(req: JoinActionGuildRequestRequest) -> GuildJoi
     w.field_opt("action", req.action)
     w.field_patch("rejection_reason", req.rejection_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(JOIN_ACTION_GUILD_REQUEST, to, move call, move about)? {
@@ -7421,7 +7421,7 @@ pub fn partner_sdk_token(req: PartnerSdkTokenRequest) -> ProvisionalTokenRespons
     w.field("external_auth_token", req.external_auth_token)
     w.field("external_auth_type", req.external_auth_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PARTNER_SDK_TOKEN, to, move call, move about)? {
@@ -7452,7 +7452,7 @@ pub fn partner_sdk_unmerge_provisional_account(req: PartnerSdkUnmergeProvisional
     w.field("external_auth_token", req.external_auth_token)
     w.field("external_auth_type", req.external_auth_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PARTNER_SDK_UNMERGE_PROVISIONAL_ACCOUNT, to, move call, move about)? {
@@ -7612,7 +7612,7 @@ pub fn put_guilds_onboarding(req: PutGuildsOnboardingRequest) -> GuildOnboarding
     w.field_patch("default_channel_ids", req.default_channel_ids)
     w.field_patch("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_GUILDS_ONBOARDING, to, move call, move about)? {
@@ -7978,7 +7978,7 @@ pub fn set_channel_permission_overwrite(req: SetChannelPermissionOverwriteReques
     w.field_patch("allow", req.allow)
     w.field_patch("deny", req.deny)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_CHANNEL_PERMISSION_OVERWRITE, to, move call, move about)? {
@@ -8022,7 +8022,7 @@ pub fn set_guild_application_command_permissions(req: SetGuildApplicationCommand
     w.begin_object()
     w.field_patch("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_GUILD_APPLICATION_COMMAND_PERMISSIONS, to, move call, move about)? {
@@ -8184,7 +8184,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> PrivateApplicationRe
     w.field_patch("event_webhooks_url", req.event_webhooks_url)
     w.field_patch("event_webhooks_types", req.event_webhooks_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {
@@ -8237,7 +8237,7 @@ pub fn update_application_command(req: UpdateApplicationCommandRequest) -> Appli
     w.field_patch("integration_types", req.integration_types)
     w.field_patch("handler", req.handler)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APPLICATION_COMMAND, to, move call, move about)? {
@@ -8492,7 +8492,7 @@ pub fn update_guild(req: UpdateGuildRequest) -> GuildResponse
     w.field_patch("public_updates_channel_id", req.public_updates_channel_id)
     w.field_patch("premium_progress_bar_enabled", req.premium_progress_bar_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GUILD, to, move call, move about)? {
@@ -8544,7 +8544,7 @@ pub fn update_guild_application_command(req: UpdateGuildApplicationCommandReques
     w.field_patch("integration_types", req.integration_types)
     w.field_patch("handler", req.handler)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GUILD_APPLICATION_COMMAND, to, move call, move about)? {
@@ -8853,7 +8853,7 @@ pub fn update_guild_soundboard_sound(req: UpdateGuildSoundboardSoundRequest) -> 
     w.field_patch("emoji_id", req.emoji_id)
     w.field_patch("emoji_name", req.emoji_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GUILD_SOUNDBOARD_SOUND, to, move call, move about)? {
@@ -9205,7 +9205,7 @@ pub fn update_my_application(req: UpdateMyApplicationRequest) -> PrivateApplicat
     w.field_patch("event_webhooks_url", req.event_webhooks_url)
     w.field_patch("event_webhooks_types", req.event_webhooks_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MY_APPLICATION, to, move call, move about)? {
@@ -9424,7 +9424,7 @@ pub fn update_stage_instance(req: UpdateStageInstanceRequest) -> StageInstanceRe
     w.field_opt("topic", req.topic)
     w.field_opt("privacy_level", req.privacy_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STAGE_INSTANCE, to, move call, move about)? {

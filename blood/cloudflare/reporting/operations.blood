@@ -183,7 +183,7 @@ pub fn update_industry(req: UpdateIndustryRequest) -> UpdateIndustryResponse
     w.begin_object()
     w.field("industry", req.industry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INDUSTRY, to, move call, move about)? {

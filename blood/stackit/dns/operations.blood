@@ -143,7 +143,7 @@ pub fn create_record_set(req: CreateRecordSetRequest) -> RecordSetResponse
     w.field_opt("ttl", req.ttl)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RECORD_SET, to, move call, move about)? {
@@ -202,7 +202,7 @@ pub fn create_zone(req: CreateZoneRequest) -> ZoneResponse
     w.field_opt("retryTime", req.retry_time)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ZONE, to, move call, move about)? {
@@ -366,7 +366,7 @@ pub fn export_record_sets(req: ExportRecordSetsRequest) -> ZoneDataExchange
     w.field_opt("exportAsFQDN", req.export_as_fqdn)
     w.field_opt("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_RECORD_SETS, to, move call, move about)? {
@@ -403,7 +403,7 @@ pub fn flush_domain(req: FlushDomainRequest) -> FlushDomainResponse
     w.field_str("domain", req.domain)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FLUSH_DOMAIN, to, move call, move about)? {
@@ -995,7 +995,7 @@ pub fn lookup_domain(req: LookupDomainRequest) -> LookupDomainResponse
     w.field_opt("region", req.r#region)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_DOMAIN, to, move call, move about)? {
@@ -1086,7 +1086,7 @@ pub fn partial_update_record(req: PartialUpdateRecordRequest) -> Message
     w.field("action", req.action)
     w.field("records", req.records)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_RECORD, to, move call, move about)? {
@@ -1190,7 +1190,7 @@ pub fn partial_update_zone(req: PartialUpdateZoneRequest) -> ZoneResponse
     w.field_opt("refreshTime", req.refresh_time)
     w.field_opt("retryTime", req.retry_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_ZONE, to, move call, move about)? {

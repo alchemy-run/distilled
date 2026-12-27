@@ -67,7 +67,7 @@ pub fn create_org_private_registry(req: CreateOrgPrivateRegistryRequest) -> OrgP
     w.field_opt("workload_identity_provider", req.workload_identity_provider)
     w.field_opt("service_account", req.service_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_PRIVATE_REGISTRY, to, move call, move about)? {
@@ -311,7 +311,7 @@ pub fn update_org_private_registry(req: UpdateOrgPrivateRegistryRequest) -> ()
     w.field_opt("workload_identity_provider", req.workload_identity_provider)
     w.field_opt("service_account", req.service_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORG_PRIVATE_REGISTRY, to, move call, move about)? {

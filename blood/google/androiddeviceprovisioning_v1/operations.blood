@@ -48,7 +48,7 @@ pub fn apply_configuration_customers_devices(req: ApplyConfigurationCustomersDev
     w.field_opt("device", req.device)
     w.field_opt("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPLY_CONFIGURATION_CUSTOMERS_DEVICES, to, move call, move about)? {
@@ -100,7 +100,7 @@ pub fn claim_async_partners_devices(req: ClaimAsyncPartnersDevicesRequest) -> Op
     w.begin_object()
     w.field_opt("claims", req.claims)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLAIM_ASYNC_PARTNERS_DEVICES, to, move call, move about)? {
@@ -158,7 +158,7 @@ pub fn claim_partners_devices(req: ClaimPartnersDevicesRequest) -> ClaimDeviceRe
     w.field_opt("googleWorkspaceCustomerId", req.google_workspace_customer_id)
     w.field_opt("preProvisioningToken", req.pre_provisioning_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLAIM_PARTNERS_DEVICES, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn create_partners_customers(req: CreatePartnersCustomersRequest) -> Company
     w.begin_object()
     w.field_opt("customer", req.customer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARTNERS_CUSTOMERS, to, move call, move about)? {
@@ -371,7 +371,7 @@ pub fn find_by_identifier_partners_devices(req: FindByIdentifierPartnersDevicesR
     w.field_opt("pageToken", req.page_token)
     w.field_opt("deviceIdentifier", req.device_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FIND_BY_IDENTIFIER_PARTNERS_DEVICES, to, move call, move about)? {
@@ -427,7 +427,7 @@ pub fn find_by_owner_partners_devices(req: FindByOwnerPartnersDevicesRequest) ->
     w.field_opt("limit", req.limit)
     w.field_opt("pageToken", req.page_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FIND_BY_OWNER_PARTNERS_DEVICES, to, move call, move about)? {
@@ -636,7 +636,7 @@ pub fn get_sim_lock_state_partners_devices(req: GetSimLockStatePartnersDevicesRe
     w.begin_object()
     w.field_opt("deviceIdentifier", req.device_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_SIM_LOCK_STATE_PARTNERS_DEVICES, to, move call, move about)? {
@@ -1196,7 +1196,7 @@ pub fn remove_configuration_customers_devices(req: RemoveConfigurationCustomersD
     w.begin_object()
     w.field_opt("device", req.device)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_CONFIGURATION_CUSTOMERS_DEVICES, to, move call, move about)? {
@@ -1248,7 +1248,7 @@ pub fn unclaim_async_partners_devices(req: UnclaimAsyncPartnersDevicesRequest) -
     w.begin_object()
     w.field_opt("unclaims", req.unclaims)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNCLAIM_ASYNC_PARTNERS_DEVICES, to, move call, move about)? {
@@ -1300,7 +1300,7 @@ pub fn unclaim_customers_devices(req: UnclaimCustomersDevicesRequest) -> ()
     w.begin_object()
     w.field_opt("device", req.device)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNCLAIM_CUSTOMERS_DEVICES, to, move call, move about)? {
@@ -1354,7 +1354,7 @@ pub fn unclaim_partners_devices(req: UnclaimPartnersDevicesRequest) -> ()
     w.field_opt("vacationModeExpireTime", req.vacation_mode_expire_time)
     w.field_opt("sectionType", req.section_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNCLAIM_PARTNERS_DEVICES, to, move call, move about)? {
@@ -1406,7 +1406,7 @@ pub fn update_metadata_async_partners_devices(req: UpdateMetadataAsyncPartnersDe
     w.begin_object()
     w.field_opt("updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_METADATA_ASYNC_PARTNERS_DEVICES, to, move call, move about)? {

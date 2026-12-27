@@ -668,7 +668,7 @@ pub fn update_data_quality_checks_schedule_partial(req: UpdateDataQualityChecksS
     w.field_opt("interval", req.interval)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_QUALITY_CHECKS_SCHEDULE_PARTIAL, to, move call, move about)? {

@@ -45,7 +45,7 @@ pub fn list_anomalies(req: ListAnomaliesInput) -> ListAnomaliesOutput
     w.field_opt("sourceAccountId", req.source_account_id)
     w.field_opt("anomalyIds", req.anomaly_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["timeRange/start", "timeRange/end"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_ANOMALIES, to, move call, move about)? {
@@ -124,7 +124,7 @@ pub fn list_observations(req: ListObservationsInput) -> ListObservationsOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("observationIds", req.observation_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = distilled.cbor_body(data, distilled.CborTypes { times: ["filters/timeRange/start", "filters/timeRange/end"], blobs: [] })
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "application/cbor" }
     match move distilled.call(LIST_OBSERVATIONS, to, move call, move about)? {

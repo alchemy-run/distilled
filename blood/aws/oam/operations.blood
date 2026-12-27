@@ -58,7 +58,7 @@ pub fn create_link(req: CreateLinkInput) -> CreateLinkOutput
     w.field_opt("Tags", req.tags)
     w.field_opt("LinkConfiguration", req.link_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LINK, to, move call, move about)? {
@@ -850,7 +850,7 @@ pub fn update_link(req: UpdateLinkInput) -> UpdateLinkOutput
     w.field_opt("LinkConfiguration", req.link_configuration)
     w.field_opt("IncludeTags", req.include_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LINK, to, move call, move about)? {

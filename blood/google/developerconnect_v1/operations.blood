@@ -98,7 +98,7 @@ pub fn add_pull_request_review_comment_projects_locations_connections_git_reposi
     w.field_opt("pullRequestId", req.pull_request_id)
     w.field_opt("commitId", req.commit_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_PULL_REQUEST_REVIEW_COMMENT_PROJECTS_LOCATIONS_CONNECTIONS_GIT_REPOSITORY_LINKS, to, move call, move about)? {
@@ -222,7 +222,7 @@ pub fn create_projects_locations_account_connectors(req: CreateProjectsLocations
     w.field_opt("proxyConfig", req.proxy_config)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ACCOUNT_CONNECTORS, to, move call, move about)? {
@@ -301,7 +301,7 @@ pub fn create_projects_locations_connections(req: CreateProjectsLocationsConnect
     w.field_opt("annotations", req.annotations)
     w.field_opt("installationState", req.installation_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {
@@ -2478,7 +2478,7 @@ pub fn modify_pull_request_projects_locations_connections_git_repository_links(r
     w.field_opt("state", req.state)
     w.field_opt("baseRef", req.base_ref)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MODIFY_PULL_REQUEST_PROJECTS_LOCATIONS_CONNECTIONS_GIT_REPOSITORY_LINKS, to, move call, move about)? {
@@ -2528,7 +2528,7 @@ pub fn open_pull_request_projects_locations_connections_git_repository_links(req
     w.begin_object()
     w.field_opt("pullRequest", req.pull_request)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(OPEN_PULL_REQUEST_PROJECTS_LOCATIONS_CONNECTIONS_GIT_REPOSITORY_LINKS, to, move call, move about)? {
@@ -2598,7 +2598,7 @@ pub fn patch_projects_locations_account_connectors(req: PatchProjectsLocationsAc
     w.field_opt("proxyConfig", req.proxy_config)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ACCOUNT_CONNECTORS, to, move call, move about)? {
@@ -2678,7 +2678,7 @@ pub fn patch_projects_locations_connections(req: PatchProjectsLocationsConnectio
     w.field_opt("annotations", req.annotations)
     w.field_opt("installationState", req.installation_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONNECTIONS, to, move call, move about)? {

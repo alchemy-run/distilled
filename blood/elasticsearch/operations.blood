@@ -4280,7 +4280,7 @@ pub fn ccr_resume_follow(req: CcrResumeFollowRequest) -> TypesAcknowledgedRespon
     w.field_opt("max_write_request_size", req.max_write_request_size)
     w.field_opt("read_poll_timeout", req.read_poll_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CCR_RESUME_FOLLOW, to, move call, move about)? {
@@ -5387,7 +5387,7 @@ pub fn cluster_reroute(req: ClusterRerouteRequest) -> ClusterRerouteResponse
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLUSTER_REROUTE, to, move call, move about)? {
@@ -10678,7 +10678,7 @@ pub fn indices_downsample(req: IndicesDownsampleRequest) -> std.json.Value
     w.field_str("fixed_interval", req.fixed_interval)
     w.field_opt("sampling_method", req.sampling_method)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INDICES_DOWNSAMPLE, to, move call, move about)? {
@@ -11930,7 +11930,7 @@ pub fn indices_migrate_reindex(req: IndicesMigrateReindexRequest) -> TypesAcknow
     w.field("mode", req.mode)
     w.field("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INDICES_MIGRATE_REINDEX, to, move call, move about)? {
@@ -12344,7 +12344,7 @@ pub fn indices_put_data_lifecycle(req: IndicesPutDataLifecycleRequest) -> TypesA
     w.field_opt("downsampling_method", req.downsampling_method)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INDICES_PUT_DATA_LIFECYCLE, to, move call, move about)? {
@@ -15122,7 +15122,7 @@ pub fn inference_chat_completion(req: InferenceChatCompletionRequest) -> Inferen
     w.field_opt("tools", req.tools)
     w.field_opt("top_p", req.top_p)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_CHAT_COMPLETION, to, move call, move about)? {
@@ -15179,7 +15179,7 @@ pub fn inference_chat_completion_streaming(req: InferenceChatCompletionStreaming
     w.field_opt("tools", req.tools)
     w.field_opt("top_p", req.top_p)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_CHAT_COMPLETION_STREAMING, to, move call, move about)? {
@@ -15226,7 +15226,7 @@ pub fn inference_completion(req: InferenceCompletionRequest) -> InferenceTypesCo
     w.field("input", req.input)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_COMPLETION, to, move call, move about)? {
@@ -15458,7 +15458,7 @@ pub fn inference_inference(req: InferenceInferenceRequest) -> InferenceTypesInfe
     w.field_opt("input_type", req.input_type)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_INFERENCE, to, move call, move about)? {
@@ -15512,7 +15512,7 @@ pub fn inference_inference1(req: InferenceInference1Request) -> InferenceTypesIn
     w.field_opt("input_type", req.input_type)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_INFERENCE1, to, move call, move about)? {
@@ -15580,7 +15580,7 @@ pub fn inference_put1(req: InferencePut1Request) -> InferencePut1Response
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT1, to, move call, move about)? {
@@ -15622,7 +15622,7 @@ pub fn inference_put_ai21(req: InferencePutAi21Request) -> InferencePutAi21Respo
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_AI21, to, move call, move about)? {
@@ -15667,7 +15667,7 @@ pub fn inference_put_alibabacloud(req: InferencePutAlibabacloudRequest) -> Infer
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_ALIBABACLOUD, to, move call, move about)? {
@@ -15716,7 +15716,7 @@ pub fn inference_put_amazonbedrock(req: InferencePutAmazonbedrockRequest) -> Inf
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_AMAZONBEDROCK, to, move call, move about)? {
@@ -15761,7 +15761,7 @@ pub fn inference_put_amazonsagemaker(req: InferencePutAmazonsagemakerRequest) ->
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_AMAZONSAGEMAKER, to, move call, move about)? {
@@ -15804,7 +15804,7 @@ pub fn inference_put_anthropic(req: InferencePutAnthropicRequest) -> InferencePu
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_ANTHROPIC, to, move call, move about)? {
@@ -15849,7 +15849,7 @@ pub fn inference_put_azureaistudio(req: InferencePutAzureaistudioRequest) -> Inf
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_AZUREAISTUDIO, to, move call, move about)? {
@@ -15901,7 +15901,7 @@ pub fn inference_put_azureopenai(req: InferencePutAzureopenaiRequest) -> Inferen
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_AZUREOPENAI, to, move call, move about)? {
@@ -15945,7 +15945,7 @@ pub fn inference_put_cohere(req: InferencePutCohereRequest) -> InferencePutCoher
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_COHERE, to, move call, move about)? {
@@ -15990,7 +15990,7 @@ pub fn inference_put_contextualai(req: InferencePutContextualaiRequest) -> Infer
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_CONTEXTUALAI, to, move call, move about)? {
@@ -16052,7 +16052,7 @@ pub fn inference_put_custom(req: InferencePutCustomRequest) -> InferencePutCusto
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_CUSTOM, to, move call, move about)? {
@@ -16094,7 +16094,7 @@ pub fn inference_put_deepseek(req: InferencePutDeepseekRequest) -> InferencePutD
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_DEEPSEEK, to, move call, move about)? {
@@ -16150,7 +16150,7 @@ pub fn inference_put_elasticsearch(req: InferencePutElasticsearchRequest) -> Inf
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_ELASTICSEARCH, to, move call, move about)? {
@@ -16195,7 +16195,7 @@ pub fn inference_put_fireworksai(req: InferencePutFireworksaiRequest) -> Inferen
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_FIREWORKSAI, to, move call, move about)? {
@@ -16239,7 +16239,7 @@ pub fn inference_put_googleaistudio(req: InferencePutGoogleaistudioRequest) -> I
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_GOOGLEAISTUDIO, to, move call, move about)? {
@@ -16284,7 +16284,7 @@ pub fn inference_put_googlevertexai(req: InferencePutGooglevertexaiRequest) -> I
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_GOOGLEVERTEXAI, to, move call, move about)? {
@@ -16326,7 +16326,7 @@ pub fn inference_put_groq(req: InferencePutGroqRequest) -> InferencePutGroqRespo
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_GROQ, to, move call, move about)? {
@@ -16390,7 +16390,7 @@ pub fn inference_put_hugging_face(req: InferencePutHuggingFaceRequest) -> Infere
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_HUGGING_FACE, to, move call, move about)? {
@@ -16437,7 +16437,7 @@ pub fn inference_put_jinaai(req: InferencePutJinaaiRequest) -> InferencePutJinaa
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_JINAAI, to, move call, move about)? {
@@ -16480,7 +16480,7 @@ pub fn inference_put_llama(req: InferencePutLlamaRequest) -> InferencePutLlamaRe
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_LLAMA, to, move call, move about)? {
@@ -16523,7 +16523,7 @@ pub fn inference_put_mistral(req: InferencePutMistralRequest) -> InferencePutMis
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_MISTRAL, to, move call, move about)? {
@@ -16567,7 +16567,7 @@ pub fn inference_put_nvidia(req: InferencePutNvidiaRequest) -> InferencePutNvidi
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_NVIDIA, to, move call, move about)? {
@@ -16612,7 +16612,7 @@ pub fn inference_put_openai(req: InferencePutOpenaiRequest) -> InferencePutOpena
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_OPENAI, to, move call, move about)? {
@@ -16657,7 +16657,7 @@ pub fn inference_put_openshift_ai(req: InferencePutOpenshiftAiRequest) -> Infere
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_OPENSHIFT_AI, to, move call, move about)? {
@@ -16740,7 +16740,7 @@ pub fn inference_put_voyageai(req: InferencePutVoyageaiRequest) -> InferencePutV
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_VOYAGEAI, to, move call, move about)? {
@@ -16786,7 +16786,7 @@ pub fn inference_put_watsonx(req: InferencePutWatsonxRequest) -> InferencePutWat
     w.field("service", req.r#service)
     w.field("service_settings", req.service_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_PUT_WATSONX, to, move call, move about)? {
@@ -16828,7 +16828,7 @@ pub fn inference_rerank(req: InferenceRerankRequest) -> InferenceTypesRerankedIn
     w.field_opt("top_n", req.top_n)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_RERANK, to, move call, move about)? {
@@ -16867,7 +16867,7 @@ pub fn inference_sparse_embedding(req: InferenceSparseEmbeddingRequest) -> Infer
     w.field("input", req.input)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_SPARSE_EMBEDDING, to, move call, move about)? {
@@ -16917,7 +16917,7 @@ pub fn inference_stream_completion(req: InferenceStreamCompletionRequest) -> std
     w.field("input", req.input)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_STREAM_COMPLETION, to, move call, move about)? {
@@ -16957,7 +16957,7 @@ pub fn inference_text_embedding(req: InferenceTextEmbeddingRequest) -> Inference
     w.field_opt("input_type", req.input_type)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INFERENCE_TEXT_EMBEDDING, to, move call, move about)? {
@@ -17009,7 +17009,7 @@ pub fn inference_update1(req: InferenceUpdate1Request) -> InferenceUpdate1Respon
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INFERENCE_UPDATE1, to, move call, move about)? {
@@ -17454,7 +17454,7 @@ pub fn ingest_put_ip_location_database(req: IngestPutIpLocationDatabaseRequest) 
     w.field_opt("maxmind", req.maxmind)
     w.field_opt("ipinfo", req.ipinfo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(INGEST_PUT_IP_LOCATION_DATABASE, to, move call, move about)? {
@@ -17795,7 +17795,7 @@ pub fn license_post1(req: LicensePost1Request) -> LicensePost1Response
     w.field_opt("license", req.license)
     w.field_opt("licenses", req.licenses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LICENSE_POST1, to, move call, move about)? {
@@ -18647,7 +18647,7 @@ pub fn logstash_put_pipeline(req: LogstashPutPipelineRequest) -> ()
     w.field("pipeline_settings", req.pipeline_settings)
     w.field_str("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOGSTASH_PUT_PIPELINE, to, move call, move about)? {
@@ -18715,7 +18715,7 @@ pub fn mget(req: MgetRequest) -> MgetResponse
     w.field_opt("docs", req.docs)
     w.field_opt("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(MGET, to, move call, move about)? {
@@ -18783,7 +18783,7 @@ pub fn mget1(req: Mget1Request) -> Mget1Response
     w.field_opt("docs", req.docs)
     w.field_opt("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MGET1, to, move call, move about)? {
@@ -18854,7 +18854,7 @@ pub fn mget2(req: Mget2Request) -> Mget2Response
     w.field_opt("docs", req.docs)
     w.field_opt("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(MGET2, to, move call, move about)? {
@@ -18925,7 +18925,7 @@ pub fn mget3(req: Mget3Request) -> Mget3Response
     w.field_opt("docs", req.docs)
     w.field_opt("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MGET3, to, move call, move about)? {
@@ -19971,7 +19971,7 @@ pub fn ml_get_buckets(req: MlGetBucketsRequest) -> MlGetBucketsResponse
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_BUCKETS, to, move call, move about)? {
@@ -20035,7 +20035,7 @@ pub fn ml_get_buckets1(req: MlGetBuckets1Request) -> MlGetBuckets1Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_BUCKETS1, to, move call, move about)? {
@@ -20098,7 +20098,7 @@ pub fn ml_get_buckets2(req: MlGetBuckets2Request) -> MlGetBuckets2Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_BUCKETS2, to, move call, move about)? {
@@ -20161,7 +20161,7 @@ pub fn ml_get_buckets3(req: MlGetBuckets3Request) -> MlGetBuckets3Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_BUCKETS3, to, move call, move about)? {
@@ -20243,7 +20243,7 @@ pub fn ml_get_calendars(req: MlGetCalendarsRequest) -> MlGetCalendarsResponse
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_CALENDARS, to, move call, move about)? {
@@ -20281,7 +20281,7 @@ pub fn ml_get_calendars1(req: MlGetCalendars1Request) -> MlGetCalendars1Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_CALENDARS1, to, move call, move about)? {
@@ -20321,7 +20321,7 @@ pub fn ml_get_calendars2(req: MlGetCalendars2Request) -> MlGetCalendars2Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_CALENDARS2, to, move call, move about)? {
@@ -20361,7 +20361,7 @@ pub fn ml_get_calendars3(req: MlGetCalendars3Request) -> MlGetCalendars3Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_CALENDARS3, to, move call, move about)? {
@@ -20408,7 +20408,7 @@ pub fn ml_get_categories(req: MlGetCategoriesRequest) -> MlGetCategoriesResponse
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_CATEGORIES, to, move call, move about)? {
@@ -20455,7 +20455,7 @@ pub fn ml_get_categories1(req: MlGetCategories1Request) -> MlGetCategories1Respo
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_CATEGORIES1, to, move call, move about)? {
@@ -20500,7 +20500,7 @@ pub fn ml_get_categories2(req: MlGetCategories2Request) -> MlGetCategories2Respo
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_CATEGORIES2, to, move call, move about)? {
@@ -20545,7 +20545,7 @@ pub fn ml_get_categories3(req: MlGetCategories3Request) -> MlGetCategories3Respo
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_CATEGORIES3, to, move call, move about)? {
@@ -20981,7 +20981,7 @@ pub fn ml_get_influencers(req: MlGetInfluencersRequest) -> MlGetInfluencersRespo
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_INFLUENCERS, to, move call, move about)? {
@@ -21043,7 +21043,7 @@ pub fn ml_get_influencers1(req: MlGetInfluencers1Request) -> MlGetInfluencers1Re
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_INFLUENCERS1, to, move call, move about)? {
@@ -21303,7 +21303,7 @@ pub fn ml_get_model_snapshots(req: MlGetModelSnapshotsRequest) -> MlGetModelSnap
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_MODEL_SNAPSHOTS, to, move call, move about)? {
@@ -21357,7 +21357,7 @@ pub fn ml_get_model_snapshots1(req: MlGetModelSnapshots1Request) -> MlGetModelSn
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_MODEL_SNAPSHOTS1, to, move call, move about)? {
@@ -21410,7 +21410,7 @@ pub fn ml_get_model_snapshots2(req: MlGetModelSnapshots2Request) -> MlGetModelSn
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_MODEL_SNAPSHOTS2, to, move call, move about)? {
@@ -21463,7 +21463,7 @@ pub fn ml_get_model_snapshots3(req: MlGetModelSnapshots3Request) -> MlGetModelSn
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_MODEL_SNAPSHOTS3, to, move call, move about)? {
@@ -21687,7 +21687,7 @@ pub fn ml_get_records(req: MlGetRecordsRequest) -> MlGetRecordsResponse
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(ML_GET_RECORDS, to, move call, move about)? {
@@ -21754,7 +21754,7 @@ pub fn ml_get_records1(req: MlGetRecords1Request) -> MlGetRecords1Response
     w.begin_object()
     w.field_opt("page", req.page)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_GET_RECORDS1, to, move call, move about)? {
@@ -22067,7 +22067,7 @@ pub fn ml_post_calendar_events(req: MlPostCalendarEventsRequest) -> MlPostCalend
     w.begin_object()
     w.field("events", req.events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_POST_CALENDAR_EVENTS, to, move call, move about)? {
@@ -22813,7 +22813,7 @@ pub fn ml_put_trained_model_definition_part(req: MlPutTrainedModelDefinitionPart
     w.field("total_definition_length", req.total_definition_length)
     w.field("total_parts", req.total_parts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ML_PUT_TRAINED_MODEL_DEFINITION_PART, to, move call, move about)? {
@@ -23121,7 +23121,7 @@ pub fn ml_start_trained_model_deployment(req: MlStartTrainedModelDeploymentReque
     w.begin_object()
     w.field_opt("adaptive_allocations", req.adaptive_allocations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_START_TRAINED_MODEL_DEPLOYMENT, to, move call, move about)? {
@@ -23347,7 +23347,7 @@ pub fn ml_update_data_frame_analytics(req: MlUpdateDataFrameAnalyticsRequest) ->
     w.field_opt("max_num_threads", req.max_num_threads)
     w.field_opt("allow_lazy_start", req.allow_lazy_start)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_UPDATE_DATA_FRAME_ANALYTICS, to, move call, move about)? {
@@ -23512,7 +23512,7 @@ pub fn ml_update_trained_model_deployment(req: MlUpdateTrainedModelDeploymentReq
     w.begin_object()
     w.field_opt("adaptive_allocations", req.adaptive_allocations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ML_UPDATE_TRAINED_MODEL_DEPLOYMENT, to, move call, move about)? {
@@ -24147,7 +24147,7 @@ pub fn mtermvectors(req: MtermvectorsRequest) -> MtermvectorsResponse
     w.begin_object()
     w.field_opt("docs", req.docs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(MTERMVECTORS, to, move call, move about)? {
@@ -24221,7 +24221,7 @@ pub fn mtermvectors1(req: Mtermvectors1Request) -> Mtermvectors1Response
     w.begin_object()
     w.field_opt("docs", req.docs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MTERMVECTORS1, to, move call, move about)? {
@@ -24298,7 +24298,7 @@ pub fn mtermvectors2(req: Mtermvectors2Request) -> Mtermvectors2Response
     w.begin_object()
     w.field_opt("docs", req.docs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(MTERMVECTORS2, to, move call, move about)? {
@@ -24375,7 +24375,7 @@ pub fn mtermvectors3(req: Mtermvectors3Request) -> Mtermvectors3Response
     w.begin_object()
     w.field_opt("docs", req.docs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MTERMVECTORS3, to, move call, move about)? {
@@ -25319,7 +25319,7 @@ pub fn post_license(req: PostLicenseRequest) -> PostLicenseResponse
     w.field_opt("license", req.license)
     w.field_opt("licenses", req.licenses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POST_LICENSE, to, move call, move about)? {
@@ -25536,7 +25536,7 @@ pub fn put_inference(req: PutInferenceRequest) -> PutInferenceResponse
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_INFERENCE, to, move call, move about)? {
@@ -28784,7 +28784,7 @@ pub fn security_activate_user_profile(req: SecurityActivateUserProfileRequest) -
     w.field_opt("password", req.password)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECURITY_ACTIVATE_USER_PROFILE, to, move call, move about)? {
@@ -30645,7 +30645,7 @@ pub fn security_get_token(req: SecurityGetTokenRequest) -> SecurityGetTokenRespo
     w.field_opt("service_account_token", req.service_account_token)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECURITY_GET_TOKEN, to, move call, move about)? {
@@ -30858,7 +30858,7 @@ pub fn security_has_privileges(req: SecurityHasPrivilegesRequest) -> SecurityHas
     w.field_opt("cluster", req.cluster)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(SECURITY_HAS_PRIVILEGES, to, move call, move about)? {
@@ -30891,7 +30891,7 @@ pub fn security_has_privileges1(req: SecurityHasPrivileges1Request) -> SecurityH
     w.field_opt("cluster", req.cluster)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECURITY_HAS_PRIVILEGES1, to, move call, move about)? {
@@ -30930,7 +30930,7 @@ pub fn security_has_privileges2(req: SecurityHasPrivileges2Request) -> SecurityH
     w.field_opt("cluster", req.cluster)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(SECURITY_HAS_PRIVILEGES2, to, move call, move about)? {
@@ -30969,7 +30969,7 @@ pub fn security_has_privileges3(req: SecurityHasPrivileges3Request) -> SecurityH
     w.field_opt("cluster", req.cluster)
     w.field_opt("index", req.index)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECURITY_HAS_PRIVILEGES3, to, move call, move about)? {
@@ -31004,7 +31004,7 @@ pub fn security_has_privileges_user_profile(req: SecurityHasPrivilegesUserProfil
     w.field("uids", req.uids)
     w.field("privileges", req.privileges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(SECURITY_HAS_PRIVILEGES_USER_PROFILE, to, move call, move about)? {
@@ -31039,7 +31039,7 @@ pub fn security_has_privileges_user_profile1(req: SecurityHasPrivilegesUserProfi
     w.field("uids", req.uids)
     w.field("privileges", req.privileges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECURITY_HAS_PRIVILEGES_USER_PROFILE1, to, move call, move about)? {
@@ -34118,7 +34118,7 @@ pub fn termvectors(req: TermvectorsRequest) -> TermvectorsResponse
     w.field_opt("filter", req.filter)
     w.field_opt("per_field_analyzer", req.per_field_analyzer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(TERMVECTORS, to, move call, move about)? {
@@ -34212,7 +34212,7 @@ pub fn termvectors1(req: Termvectors1Request) -> Termvectors1Response
     w.field_opt("filter", req.filter)
     w.field_opt("per_field_analyzer", req.per_field_analyzer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TERMVECTORS1, to, move call, move about)? {
@@ -34305,7 +34305,7 @@ pub fn termvectors2(req: Termvectors2Request) -> Termvectors2Response
     w.field_opt("filter", req.filter)
     w.field_opt("per_field_analyzer", req.per_field_analyzer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     match move distilled.call(TERMVECTORS2, to, move call, move about)? {
@@ -34398,7 +34398,7 @@ pub fn termvectors3(req: Termvectors3Request) -> Termvectors3Response
     w.field_opt("filter", req.filter)
     w.field_opt("per_field_analyzer", req.per_field_analyzer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TERMVECTORS3, to, move call, move about)? {
@@ -35563,7 +35563,7 @@ pub fn update_inference(req: UpdateInferenceRequest) -> UpdateInferenceResponse
     w.field("service_settings", req.service_settings)
     w.field_opt("task_settings", req.task_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INFERENCE, to, move call, move about)? {
@@ -36479,7 +36479,7 @@ pub fn watcher_update_settings(req: WatcherUpdateSettingsRequest) -> WatcherUpda
     w.field_opt("index.auto_expand_replicas", req.index_auto_expand_replicas)
     w.field_opt("index.number_of_replicas", req.index_number_of_replicas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WATCHER_UPDATE_SETTINGS, to, move call, move about)? {

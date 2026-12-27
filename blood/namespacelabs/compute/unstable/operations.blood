@@ -383,7 +383,7 @@ pub fn get_instance_metrics(req: GetInstanceMetricsRequest) -> GetInstanceMetric
     w.field_opt("endTimestamp", req.end_timestamp)
     w.field_opt("metricResource", req.metric_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_INSTANCE_METRICS, to, move call, move about)? {
@@ -728,7 +728,7 @@ pub fn list_instance_notifications(req: ListInstanceNotificationsRequest) -> Lis
     w.field_opt("limit", req.limit)
     w.field_opt("onlyPendingEvents", req.only_pending_events)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INSTANCE_NOTIFICATIONS, to, move call, move about)? {
@@ -780,7 +780,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     w.field_opt("labelFilter", req.label_filter)
     w.field_opt("annotationFilter", req.annotation_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_INSTANCES, to, move call, move about)? {
@@ -868,7 +868,7 @@ pub fn release_unique_tag(req: ReleaseUniqueTagRequest) -> ReleaseUniqueTagRespo
     w.field_opt("uniqueTag", req.unique_tag)
     w.field_opt("ifInstanceId", req.if_instance_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RELEASE_UNIQUE_TAG, to, move call, move about)? {
@@ -917,7 +917,7 @@ pub fn start_containers(req: StartContainersRequest) -> StartContainersResponse
     w.field_opt("instanceId", req.instance_id)
     w.field_opt("containers", req.containers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_CONTAINERS, to, move call, move about)? {
@@ -976,7 +976,7 @@ pub fn update_instance_annotations(req: UpdateInstanceAnnotationsRequest) -> Upd
     w.field_opt("operations", req.operations)
     w.field_opt("conditions", req.conditions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_INSTANCE_ANNOTATIONS, to, move call, move about)? {

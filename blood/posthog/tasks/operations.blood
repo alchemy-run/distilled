@@ -167,7 +167,7 @@ pub fn create_tasks_config(req: CreateTasksConfigRequest) -> TasksTeamConfigResp
     w.field_patch("model", req.model)
     w.field_patch("reasoning_effort", req.reasoning_effort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_CONFIG, to, move call, move about)? {
@@ -289,7 +289,7 @@ pub fn create_tasks_me_config(req: CreateTasksMeConfigRequest) -> TasksUserConfi
     w.field_patch("model", req.model)
     w.field_patch("reasoning_effort", req.reasoning_effort)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_ME_CONFIG, to, move call, move about)? {
@@ -769,7 +769,7 @@ pub fn create_tasks_warm(req: CreateTasksWarmRequest) -> WarmTaskResponse
     w.field_patch("initial_permission_mode", req.initial_permission_mode)
     w.field_patch("signal_report", req.signal_report)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS_WARM, to, move call, move about)? {
@@ -2045,7 +2045,7 @@ pub fn tasks_staged_artifacts_finalize_upload_create(req: TasksStagedArtifactsFi
     w.begin_object()
     w.field_opt("artifacts", req.artifacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TASKS_STAGED_ARTIFACTS_FINALIZE_UPLOAD_CREATE, to, move call, move about)? {
@@ -2093,7 +2093,7 @@ pub fn tasks_staged_artifacts_prepare_upload_create(req: TasksStagedArtifactsPre
     w.begin_object()
     w.field_opt("artifacts", req.artifacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TASKS_STAGED_ARTIFACTS_PREPARE_UPLOAD_CREATE, to, move call, move about)? {
@@ -2235,7 +2235,7 @@ pub fn tasks_warm_resume_create(req: TasksWarmResumeCreateRequest) -> WarmTaskRe
     w.field_opt("reasoning_effort", req.reasoning_effort)
     w.field_opt("initial_permission_mode", req.initial_permission_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TASKS_WARM_RESUME_CREATE, to, move call, move about)? {
@@ -2304,7 +2304,7 @@ pub fn update_task(req: UpdateTaskRequest) -> TaskDetailDTO
     w.field_patch("auto_publish", req.auto_publish)
     w.field_patch("channel", req.channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {
@@ -2374,7 +2374,7 @@ pub fn update_tasks_partial(req: UpdateTasksPartialRequest) -> TaskDetailDTO
     w.field_patch("auto_publish", req.auto_publish)
     w.field_patch("channel", req.channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASKS_PARTIAL, to, move call, move about)? {

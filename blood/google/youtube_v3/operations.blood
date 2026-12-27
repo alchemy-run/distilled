@@ -1067,7 +1067,7 @@ pub fn insert_captions(req: InsertCaptionsRequest) -> Caption
     w.field_opt("snippet", req.snippet)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/captions"
@@ -1117,7 +1117,7 @@ pub fn insert_captions_open(req: InsertCaptionsRequest, file: distilled.SessionF
     w.field_opt("snippet", req.snippet)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/captions"
@@ -1346,7 +1346,7 @@ pub fn insert_channel_sections(req: InsertChannelSectionsRequest) -> ChannelSect
     w.field_opt("id", req.id)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_CHANNEL_SECTIONS, to, move call, move about)? {
@@ -1405,7 +1405,7 @@ pub fn insert_comments(req: InsertCommentsRequest) -> Comment
     w.field_opt("snippet", req.snippet)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_COMMENTS, to, move call, move about)? {
@@ -1468,7 +1468,7 @@ pub fn insert_comment_threads(req: InsertCommentThreadsRequest) -> CommentThread
     w.field_opt("etag", req.etag)
     w.field_opt("snippet", req.snippet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_COMMENT_THREADS, to, move call, move about)? {
@@ -1537,7 +1537,7 @@ pub fn insert_cuepoint_live_broadcasts(req: InsertCuepointLiveBroadcastsRequest)
     w.field_opt("walltimeMs", req.walltime_ms)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_CUEPOINT_LIVE_BROADCASTS, to, move call, move about)? {
@@ -1608,7 +1608,7 @@ pub fn insert_live_broadcasts(req: InsertLiveBroadcastsRequest) -> LiveBroadcast
     w.field_opt("contentDetails", req.content_details)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_LIVE_BROADCASTS, to, move call, move about)? {
@@ -1670,7 +1670,7 @@ pub fn insert_live_chat_bans(req: InsertLiveChatBansRequest) -> LiveChatBan
     w.field_opt("snippet", req.snippet)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_LIVE_CHAT_BANS, to, move call, move about)? {
@@ -1733,7 +1733,7 @@ pub fn insert_live_chat_messages(req: InsertLiveChatMessagesRequest) -> LiveChat
     w.field_opt("kind", req.kind)
     w.field_opt("authorDetails", req.author_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_LIVE_CHAT_MESSAGES, to, move call, move about)? {
@@ -1863,7 +1863,7 @@ pub fn insert_live_streams(req: InsertLiveStreamsRequest) -> LiveStream
     w.field_opt("id", req.id)
     w.field_opt("cdn", req.cdn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_LIVE_STREAMS, to, move call, move about)? {
@@ -1932,7 +1932,7 @@ pub fn insert_playlist_images(req: InsertPlaylistImagesRequest) -> PlaylistImage
     w.field_opt("kind", req.kind)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/playlistImages"
@@ -1980,7 +1980,7 @@ pub fn insert_playlist_images_open(req: InsertPlaylistImagesRequest, file: disti
     w.field_opt("kind", req.kind)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/playlistImages"
@@ -2068,7 +2068,7 @@ pub fn insert_playlist_items(req: InsertPlaylistItemsRequest) -> PlaylistItem
     w.field_opt("etag", req.etag)
     w.field_opt("snippet", req.snippet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_PLAYLIST_ITEMS, to, move call, move about)? {
@@ -2139,7 +2139,7 @@ pub fn insert_playlists(req: InsertPlaylistsRequest) -> Playlist
     w.field_opt("player", req.player)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_PLAYLISTS, to, move call, move about)? {
@@ -2201,7 +2201,7 @@ pub fn insert_subscriptions(req: InsertSubscriptionsRequest) -> Subscription
     w.field_opt("subscriberSnippet", req.subscriber_snippet)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SUBSCRIPTIONS, to, move call, move about)? {
@@ -2314,7 +2314,7 @@ pub fn insert_third_party_links(req: InsertThirdPartyLinksRequest) -> ThirdParty
     w.field_opt("etag", req.etag)
     w.field_opt("linkingToken", req.linking_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_THIRD_PARTY_LINKS, to, move call, move about)? {
@@ -2412,7 +2412,7 @@ pub fn insert_videos(req: InsertVideosRequest) -> Video
     w.field_opt("paidProductPlacementDetails", req.paid_product_placement_details)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/videos"
@@ -2484,7 +2484,7 @@ pub fn insert_videos_open(req: InsertVideosRequest, file: distilled.SessionFile)
     w.field_opt("paidProductPlacementDetails", req.paid_product_placement_details)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/videos"
@@ -4967,7 +4967,7 @@ pub fn set_watermarks(req: SetWatermarksRequest) -> ()
     w.field_opt("position", req.position)
     w.field_opt("timing", req.timing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/watermarks/set"
@@ -5012,7 +5012,7 @@ pub fn set_watermarks_open(req: SetWatermarksRequest, file: distilled.SessionFil
     w.field_opt("position", req.position)
     w.field_opt("timing", req.timing)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/youtube/v3/watermarks/set"
@@ -5364,7 +5364,7 @@ pub fn update_captions(req: UpdateCaptionsRequest) -> Caption
     w.field_opt("snippet", req.snippet)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let media_target: str = "upload/youtube/v3/captions"
@@ -5414,7 +5414,7 @@ pub fn update_captions_open(req: UpdateCaptionsRequest, file: distilled.SessionF
     w.field_opt("snippet", req.snippet)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let media_target: str = "upload/youtube/v3/captions"
@@ -5589,7 +5589,7 @@ pub fn update_channel_sections(req: UpdateChannelSectionsRequest) -> ChannelSect
     w.field_opt("id", req.id)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CHANNEL_SECTIONS, to, move call, move about)? {
@@ -5648,7 +5648,7 @@ pub fn update_comments(req: UpdateCommentsRequest) -> Comment
     w.field_opt("snippet", req.snippet)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_COMMENTS, to, move call, move about)? {
@@ -5728,7 +5728,7 @@ pub fn update_live_broadcasts(req: UpdateLiveBroadcastsRequest) -> LiveBroadcast
     w.field_opt("contentDetails", req.content_details)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_BROADCASTS, to, move call, move about)? {
@@ -5801,7 +5801,7 @@ pub fn update_live_streams(req: UpdateLiveStreamsRequest) -> LiveStream
     w.field_opt("id", req.id)
     w.field_opt("cdn", req.cdn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LIVE_STREAMS, to, move call, move about)? {
@@ -5868,7 +5868,7 @@ pub fn update_playlist_images(req: UpdatePlaylistImagesRequest) -> PlaylistImage
     w.field_opt("kind", req.kind)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let media_target: str = "upload/youtube/v3/playlistImages"
@@ -5913,7 +5913,7 @@ pub fn update_playlist_images_open(req: UpdatePlaylistImagesRequest, file: disti
     w.field_opt("kind", req.kind)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let media_target: str = "upload/youtube/v3/playlistImages"
@@ -6004,7 +6004,7 @@ pub fn update_playlist_items(req: UpdatePlaylistItemsRequest) -> PlaylistItem
     w.field_opt("etag", req.etag)
     w.field_opt("snippet", req.snippet)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PLAYLIST_ITEMS, to, move call, move about)? {
@@ -6076,7 +6076,7 @@ pub fn update_playlists(req: UpdatePlaylistsRequest) -> Playlist
     w.field_opt("player", req.player)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PLAYLISTS, to, move call, move about)? {
@@ -6131,7 +6131,7 @@ pub fn update_third_party_links(req: UpdateThirdPartyLinksRequest) -> ThirdParty
     w.field_opt("etag", req.etag)
     w.field_opt("linkingToken", req.linking_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_THIRD_PARTY_LINKS, to, move call, move about)? {
@@ -6220,7 +6220,7 @@ pub fn update_videos(req: UpdateVideosRequest) -> Video
     w.field_opt("paidProductPlacementDetails", req.paid_product_placement_details)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VIDEOS, to, move call, move about)? {

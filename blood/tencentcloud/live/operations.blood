@@ -70,7 +70,7 @@ pub fn add_caster_layout_info(req: AddCasterLayoutInfoRequest) -> AddCasterLayou
     w.field("CasterId", req.caster_id)
     w.field("LayoutInfo", req.layout_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -107,7 +107,7 @@ pub fn add_caster_mark_pic_info(req: AddCasterMarkPicInfoRequest) -> AddCasterMa
     w.field("CasterId", req.caster_id)
     w.field("MarkPicInfo", req.mark_pic_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -144,7 +144,7 @@ pub fn add_caster_mark_word_info(req: AddCasterMarkWordInfoRequest) -> AddCaster
     w.field("CasterId", req.caster_id)
     w.field("MarkWordInfo", req.mark_word_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1000,7 +1000,7 @@ pub fn create_common_mix_stream(req: CreateCommonMixStreamRequest) -> CreateComm
     w.field_opt("MixStreamTemplateId", req.mix_stream_template_id)
     w.field_opt("ControlParams", req.control_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1970,7 +1970,7 @@ pub fn create_live_transcode_template(req: CreateLiveTranscodeTemplateRequest) -
     w.field_opt("IdleStopTime", req.idle_stop_time)
     w.field_opt("MaxVideoBitrate", req.max_video_bitrate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8565,7 +8565,7 @@ pub fn generate_live_avatar_script_broadcast(req: GenerateLiveAvatarScriptBroadc
     w.field_opt("SpeechSpeed", req.speech_speed)
     w.field_opt("SpeechVolume", req.speech_volume)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8842,7 +8842,7 @@ pub fn modify_caster_layout_info(req: ModifyCasterLayoutInfoRequest) -> ModifyCa
     w.field("CasterId", req.caster_id)
     w.field("LayoutInfo", req.layout_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8879,7 +8879,7 @@ pub fn modify_caster_mark_pic_info(req: ModifyCasterMarkPicInfoRequest) -> Modif
     w.field("CasterId", req.caster_id)
     w.field("MarkPicInfo", req.mark_pic_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -8916,7 +8916,7 @@ pub fn modify_caster_mark_word_info(req: ModifyCasterMarkWordInfoRequest) -> Mod
     w.field("CasterId", req.caster_id)
     w.field("MarkWordInfo", req.mark_word_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -9036,7 +9036,7 @@ pub fn modify_live_avatar_room(req: ModifyLiveAvatarRoomRequest) -> ModifyLiveAv
     w.field_opt("Operator", req.operator)
     w.field_opt("RoomType", req.room_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -9723,7 +9723,7 @@ pub fn modify_live_transcode_template(req: ModifyLiveTranscodeTemplateRequest) -
     w.field_opt("IdleStopTime", req.idle_stop_time)
     w.field_opt("MaxVideoBitrate", req.max_video_bitrate)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -32,7 +32,7 @@ pub fn check_front_door_name_availability(req: CheckFrontDoorNameAvailabilityReq
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_FRONT_DOOR_NAME_AVAILABILITY, to, move call, move about)? {
@@ -69,7 +69,7 @@ pub fn check_front_door_name_availability_with_subscription(req: CheckFrontDoorN
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_FRONT_DOOR_NAME_AVAILABILITY_WITH_SUBSCRIPTION, to, move call, move about)? {
@@ -377,7 +377,7 @@ pub fn enable_frontend_endpoint_https(req: EnableFrontendEndpointHttpsRequest) -
     w.field_opt("keyVaultCertificateSourceParameters", req.key_vault_certificate_source_parameters)
     w.field_opt("frontDoorCertificateSourceParameters", req.front_door_certificate_source_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_FRONTEND_ENDPOINT_HTTPS, to, move call, move about)? {
@@ -428,7 +428,7 @@ pub fn experiments_create_or_update(req: ExperimentsCreateOrUpdateRequest) -> Ex
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EXPERIMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn front_doors_create_or_update(req: FrontDoorsCreateOrUpdateRequest) -> Fro
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(FRONT_DOORS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1562,7 +1562,7 @@ pub fn network_experiment_profiles_create_or_update(req: NetworkExperimentProfil
     w.field_opt("properties", req.properties)
     w.field_opt("etag", req.etag)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NETWORK_EXPERIMENT_PROFILES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1711,7 +1711,7 @@ pub fn rules_engines_create_or_update(req: RulesEnginesCreateOrUpdateRequest) ->
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RULES_ENGINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1761,7 +1761,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> UpdateExperimentRespon
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EXPERIMENT, to, move call, move about)? {
@@ -1810,7 +1810,7 @@ pub fn update_network_experiment_profile(req: UpdateNetworkExperimentProfileRequ
     w.field_opt("properties", req.properties)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_EXPERIMENT_PROFILE, to, move call, move about)? {

@@ -51,7 +51,7 @@ pub fn add_cluster_callout_policies(req: AddClusterCalloutPoliciesRequest) -> Ad
     w.field("value", req.value)
     w.field_opt("nextLink", req.next_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_CLUSTER_CALLOUT_POLICIES, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn add_cluster_language_extensions(req: AddClusterLanguageExtensionsRequest)
     w.field_opt("value", req.value)
     w.field_opt("nextLink", req.next_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_CLUSTER_LANGUAGE_EXTENSIONS, to, move call, move about)? {
@@ -143,7 +143,7 @@ pub fn add_database_principals(req: AddDatabasePrincipalsRequest) -> DatabasePri
     w.begin_object()
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DATABASE_PRINCIPALS, to, move call, move about)? {
@@ -194,7 +194,7 @@ pub fn attached_database_configurations_create_or_update(req: AttachedDatabaseCo
     w.field_opt("properties", req.properties)
     w.field_opt("location", req.location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ATTACHED_DATABASE_CONFIGURATIONS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -236,7 +236,7 @@ pub fn check_attached_database_configuration_name_availability(req: CheckAttache
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_ATTACHED_DATABASE_CONFIGURATION_NAME_AVAILABILITY, to, move call, move about)? {
@@ -275,7 +275,7 @@ pub fn check_cluster_name_availability(req: CheckClusterNameAvailabilityRequest)
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_CLUSTER_NAME_AVAILABILITY, to, move call, move about)? {
@@ -316,7 +316,7 @@ pub fn check_cluster_principal_assignment_name_availability(req: CheckClusterPri
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_CLUSTER_PRINCIPAL_ASSIGNMENT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -357,7 +357,7 @@ pub fn check_database_name_availability(req: CheckDatabaseNameAvailabilityReques
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_DATABASE_NAME_AVAILABILITY, to, move call, move about)? {
@@ -400,7 +400,7 @@ pub fn check_database_principal_assignment_name_availability(req: CheckDatabaseP
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_DATABASE_PRINCIPAL_ASSIGNMENT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -443,7 +443,7 @@ pub fn check_data_connection_name_availability(req: CheckDataConnectionNameAvail
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_DATA_CONNECTION_NAME_AVAILABILITY, to, move call, move about)? {
@@ -484,7 +484,7 @@ pub fn check_managed_private_endpoint_name_availability(req: CheckManagedPrivate
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_MANAGED_PRIVATE_ENDPOINT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -525,7 +525,7 @@ pub fn check_sandbox_custom_image_name_availability(req: CheckSandboxCustomImage
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_SANDBOX_CUSTOM_IMAGE_NAME_AVAILABILITY, to, move call, move about)? {
@@ -568,7 +568,7 @@ pub fn check_script_name_availability(req: CheckScriptNameAvailabilityRequest) -
     w.field_str("name", req.name)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_SCRIPT_NAME_AVAILABILITY, to, move call, move about)? {
@@ -617,7 +617,7 @@ pub fn cluster_principal_assignments_create_or_update(req: ClusterPrincipalAssig
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTER_PRINCIPAL_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -669,7 +669,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     w.field_opt("zones", req.zones)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CLUSTERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -833,7 +833,7 @@ pub fn database_principal_assignments_create_or_update(req: DatabasePrincipalAss
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DATABASE_PRINCIPAL_ASSIGNMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -966,7 +966,7 @@ pub fn data_connections_data_connection_validation(req: DataConnectionsDataConne
     w.field_opt("dataConnectionName", req.data_connection_name)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DATA_CONNECTIONS_DATA_CONNECTION_VALIDATION, to, move call, move about)? {
@@ -3419,7 +3419,7 @@ pub fn managed_private_endpoints_create_or_update(req: ManagedPrivateEndpointsCr
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MANAGED_PRIVATE_ENDPOINTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3616,7 +3616,7 @@ pub fn remove_cluster_language_extensions(req: RemoveClusterLanguageExtensionsRe
     w.field_opt("value", req.value)
     w.field_opt("nextLink", req.next_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_CLUSTER_LANGUAGE_EXTENSIONS, to, move call, move about)? {
@@ -3658,7 +3658,7 @@ pub fn remove_database_principals(req: RemoveDatabasePrincipalsRequest) -> Datab
     w.begin_object()
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_DATABASE_PRINCIPALS, to, move call, move about)? {
@@ -3707,7 +3707,7 @@ pub fn sandbox_custom_images_create_or_update(req: SandboxCustomImagesCreateOrUp
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SANDBOX_CUSTOM_IMAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3759,7 +3759,7 @@ pub fn scripts_create_or_update(req: ScriptsCreateOrUpdateRequest) -> ScriptsCre
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCRIPTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3898,7 +3898,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     w.field_opt("identity", req.identity)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLUSTER, to, move call, move about)? {
@@ -4029,7 +4029,7 @@ pub fn update_managed_private_endpoint(req: UpdateManagedPrivateEndpointRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_PRIVATE_ENDPOINT, to, move call, move about)? {
@@ -4079,7 +4079,7 @@ pub fn update_sandbox_custom_image(req: UpdateSandboxCustomImageRequest) -> Upda
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SANDBOX_CUSTOM_IMAGE, to, move call, move about)? {
@@ -4131,7 +4131,7 @@ pub fn update_script(req: UpdateScriptRequest) -> UpdateScriptResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCRIPT, to, move call, move about)? {

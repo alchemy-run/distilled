@@ -40,7 +40,7 @@ pub fn create_canvase(req: CreateCanvaseRequest) -> CreateCanvaseResponse
     w.field_opt("document_content", req.document_content)
     w.field_opt("channel_id", req.channel_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CANVASE, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn get_content(req: GetContentRequest) -> GetContentResponse
     w.field_str("canvas_id", req.canvas_id)
     w.field_opt("content_type", req.content_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_CONTENT, to, move call, move about)? {
@@ -230,7 +230,7 @@ pub fn lookup_section(req: LookupSectionRequest) -> LookupSectionResponse
     w.field_str("canvas_id", req.canvas_id)
     w.field("criteria", req.criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOOKUP_SECTION, to, move call, move about)? {

@@ -42,7 +42,7 @@ pub fn alert_rule_resources_create_or_update(req: AlertRuleResourcesCreateOrUpda
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ALERT_RULE_RESOURCES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1058,7 +1058,7 @@ pub fn targets_create_or_update(req: TargetsCreateOrUpdateRequest) -> TargetsCre
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(TARGETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1107,7 +1107,7 @@ pub fn update_watcher(req: UpdateWatcherRequest) -> UpdateWatcherResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WATCHER, to, move call, move about)? {
@@ -1156,7 +1156,7 @@ pub fn watchers_create_or_update(req: WatchersCreateOrUpdateRequest) -> Watchers
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(WATCHERS_CREATE_OR_UPDATE, to, move call, move about)? {

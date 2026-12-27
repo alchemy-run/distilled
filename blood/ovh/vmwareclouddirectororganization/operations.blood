@@ -739,7 +739,7 @@ pub fn put_vmware_cloud_director_backup(req: PutVmwareCloudDirectorBackupRequest
     w.begin_object()
     w.field("targetSpec", req.target_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VMWARE_CLOUD_DIRECTOR_BACKUP, to, move call, move about)? {
@@ -809,7 +809,7 @@ pub fn put_vmware_cloud_director_organization_virtual_data_center(req: PutVmware
     w.begin_object()
     w.field("targetSpec", req.target_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_VMWARE_CLOUD_DIRECTOR_ORGANIZATION_VIRTUAL_DATA_CENTER, to, move call, move about)? {

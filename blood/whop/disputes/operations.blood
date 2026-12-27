@@ -330,7 +330,7 @@ pub fn update_dispute(req: UpdateDisputeRequest) -> Dispute
     w.begin_object()
     w.field_opt("evidence", req.evidence)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DISPUTE, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn upload_dispute_evidence(req: UploadDisputeEvidenceRequest) -> Dispute
     w.begin_object()
     w.field("documents", req.documents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

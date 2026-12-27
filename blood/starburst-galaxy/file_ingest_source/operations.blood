@@ -43,7 +43,7 @@ pub fn create_file_ingest_source(req: CreateFileIngestSourceRequest) -> FileInge
     w.field_opt("pathPrefix", req.path_prefix)
     w.field("cloudStorageCredentials", req.cloud_storage_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FILE_INGEST_SOURCE, to, move call, move about)? {
@@ -248,7 +248,7 @@ pub fn update_file_ingest_source(req: UpdateFileIngestSourceRequest) -> ()
     w.field_opt("description", req.description)
     w.field_opt("cloudStorageCredentials", req.cloud_storage_credentials)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FILE_INGEST_SOURCE, to, move call, move about)? {

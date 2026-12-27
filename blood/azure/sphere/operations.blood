@@ -458,7 +458,7 @@ pub fn deployments_create_or_update(req: DeploymentsCreateOrUpdateRequest) -> De
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEPLOYMENTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -548,7 +548,7 @@ pub fn device_groups_create_or_update(req: DeviceGroupsCreateOrUpdateRequest) ->
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DEVICE_GROUPS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -657,7 +657,7 @@ pub fn generate_device_capability_image(req: GenerateDeviceCapabilityImageReques
     w.begin_object()
     w.field("capabilities", req.capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_DEVICE_CAPABILITY_IMAGE, to, move call, move about)? {
@@ -1112,7 +1112,7 @@ pub fn images_create_or_update(req: ImagesCreateOrUpdateRequest) -> ImagesCreate
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(IMAGES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2197,7 +2197,7 @@ pub fn products_create_or_update(req: ProductsCreateOrUpdateRequest) -> Products
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRODUCTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2342,7 +2342,7 @@ pub fn update_device_group(req: UpdateDeviceGroupRequest) -> UpdateDeviceGroupRe
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_GROUP, to, move call, move about)? {
@@ -2440,7 +2440,7 @@ pub fn upload_catalog_image(req: UploadCatalogImageRequest) -> UploadCatalogImag
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_CATALOG_IMAGE, to, move call, move about)? {

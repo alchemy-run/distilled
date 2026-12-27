@@ -77,7 +77,7 @@ pub fn create_group_access_token(req: CreateGroupAccessTokenRequest) -> APIEntit
     w.field("scopes", req.scopes)
     w.field_patch("access_level", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_ACCESS_TOKEN, to, move call, move about)? {
@@ -200,7 +200,7 @@ pub fn create_group_service_account_personal_access_token(req: CreateGroupServic
     w.field_patch("expires_at", req.expires_at)
     w.field("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_SERVICE_ACCOUNT_PERSONAL_ACCESS_TOKEN, to, move call, move about)? {
@@ -361,7 +361,7 @@ pub fn create_project_access_token(req: CreateProjectAccessTokenRequest) -> APIE
     w.field("scopes", req.scopes)
     w.field_patch("access_level", req.access_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ACCESS_TOKEN, to, move call, move about)? {
@@ -485,7 +485,7 @@ pub fn create_project_service_account_personal_access_token(req: CreateProjectSe
     w.field_patch("expires_at", req.expires_at)
     w.field("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_SERVICE_ACCOUNT_PERSONAL_ACCESS_TOKEN, to, move call, move about)? {
@@ -583,7 +583,7 @@ pub fn create_user_impersonation_token(req: CreateUserImpersonationTokenRequest)
     w.field_patch("scopes", req.scopes)
     w.field_patch("granular_scopes", req.granular_scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_IMPERSONATION_TOKEN, to, move call, move about)? {
@@ -629,7 +629,7 @@ pub fn create_user_personal_access_token(req: CreateUserPersonalAccessTokenReque
     w.field_patch("scopes", req.scopes)
     w.field_patch("granular_scopes", req.granular_scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_PERSONAL_ACCESS_TOKEN, to, move call, move about)? {
@@ -672,7 +672,7 @@ pub fn create_user_personal_access_token2(req: CreateUserPersonalAccessTokenRequ
     w.field_patch("granular_scopes", req.granular_scopes)
     w.field_patch("scopes", req.scopes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_PERSONAL_ACCESS_TOKEN2, to, move call, move about)? {

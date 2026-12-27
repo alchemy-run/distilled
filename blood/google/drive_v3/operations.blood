@@ -304,7 +304,7 @@ pub fn copy_files(req: CopyFilesRequest) -> File
     w.field_opt("driveId", req.drive_id)
     w.field_opt("sharedWithMeTime", req.shared_with_me_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COPY_FILES, to, move call, move about)? {
@@ -430,7 +430,7 @@ pub fn create_drives(req: CreateDrivesRequest) -> Drive
     w.field_opt("backgroundImageFile", req.background_image_file)
     w.field_opt("backgroundImageLink", req.background_image_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DRIVES, to, move call, move about)? {
@@ -585,7 +585,7 @@ pub fn create_files(req: CreateFilesRequest) -> File
     w.field_opt("driveId", req.drive_id)
     w.field_opt("sharedWithMeTime", req.shared_with_me_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/drive/v3/files"
@@ -713,7 +713,7 @@ pub fn create_files_open(req: CreateFilesRequest, file: distilled.SessionFile) -
     w.field_opt("driveId", req.drive_id)
     w.field_opt("sharedWithMeTime", req.shared_with_me_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/drive/v3/files"
@@ -953,7 +953,7 @@ pub fn create_teamdrives(req: CreateTeamdrivesRequest) -> TeamDrive
     w.field_opt("backgroundImageFile", req.background_image_file)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEAMDRIVES, to, move call, move about)? {
@@ -3270,7 +3270,7 @@ pub fn resolve_accessproposals(req: ResolveAccessproposalsRequest) -> ()
     w.field_opt("role", req.role)
     w.field_opt("view", req.r#view)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESOLVE_ACCESSPROPOSALS, to, move call, move about)? {
@@ -3325,7 +3325,7 @@ pub fn start_approvals(req: StartApprovalsRequest) -> Approval
     w.field_opt("message", req.message)
     w.field_opt("lockFile", req.lock_file)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_APPROVALS, to, move call, move about)? {
@@ -3558,7 +3558,7 @@ pub fn update_drives(req: UpdateDrivesRequest) -> Drive
     w.field_opt("backgroundImageFile", req.background_image_file)
     w.field_opt("backgroundImageLink", req.background_image_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DRIVES, to, move call, move about)? {
@@ -3710,7 +3710,7 @@ pub fn update_files(req: UpdateFilesRequest) -> File
     w.field_opt("driveId", req.drive_id)
     w.field_opt("sharedWithMeTime", req.shared_with_me_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let media_target: str = "upload/drive/v3/files/"
@@ -3844,7 +3844,7 @@ pub fn update_files_open(req: UpdateFilesRequest, file: distilled.SessionFile) -
     w.field_opt("driveId", req.drive_id)
     w.field_opt("sharedWithMeTime", req.shared_with_me_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let media_target: str = "upload/drive/v3/files/"
@@ -4146,7 +4146,7 @@ pub fn update_teamdrives(req: UpdateTeamdrivesRequest) -> TeamDrive
     w.field_opt("backgroundImageFile", req.background_image_file)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEAMDRIVES, to, move call, move about)? {

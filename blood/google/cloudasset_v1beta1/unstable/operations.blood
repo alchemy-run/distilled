@@ -162,7 +162,7 @@ pub fn export_assets_folders(req: ExportAssetsFoldersRequest) -> Operation
     w.field_opt("readTime", req.read_time)
     w.field_opt("outputConfig", req.output_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ASSETS_FOLDERS, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn export_assets_organizations(req: ExportAssetsOrganizationsRequest) -> Ope
     w.field_opt("readTime", req.read_time)
     w.field_opt("outputConfig", req.output_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ASSETS_ORGANIZATIONS, to, move call, move about)? {
@@ -276,7 +276,7 @@ pub fn export_assets_projects(req: ExportAssetsProjectsRequest) -> Operation
     w.field_opt("readTime", req.read_time)
     w.field_opt("outputConfig", req.output_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXPORT_ASSETS_PROJECTS, to, move call, move about)? {

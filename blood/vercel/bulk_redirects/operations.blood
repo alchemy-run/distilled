@@ -100,7 +100,7 @@ pub fn edit_redirect(req: EditRedirectRequest) -> EditRedirectResponse
     w.field("redirect", req.redirect)
     w.field_opt("restore", req.restore)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_REDIRECT, to, move call, move about)? {
@@ -312,7 +312,7 @@ pub fn stage_redirects(req: StageRedirectsRequest) -> StageRedirectsResponse
     w.field_opt("name", req.name)
     w.field_opt("redirects", req.redirects)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STAGE_REDIRECTS, to, move call, move about)? {
@@ -364,7 +364,7 @@ pub fn update_version(req: UpdateVersionRequest) -> UpdateVersionResponse
     w.field("action", req.action)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_VERSION, to, move call, move about)? {

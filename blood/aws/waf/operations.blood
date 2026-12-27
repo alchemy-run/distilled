@@ -288,7 +288,7 @@ pub fn create_rate_based_rule(req: CreateRateBasedRuleRequest) -> CreateRateBase
     w.field_str("ChangeToken", req.change_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RATE_BASED_RULE, to, move call, move about)? {
@@ -769,7 +769,7 @@ pub fn create_web_acl(req: CreateWebACLRequest) -> CreateWebACLResponse
     w.field_str("ChangeToken", req.change_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WEB_ACL, to, move call, move about)? {
@@ -3336,7 +3336,7 @@ pub fn put_logging_configuration(req: PutLoggingConfigurationRequest) -> PutLogg
     w.begin_object()
     w.field("LoggingConfiguration", req.logging_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_LOGGING_CONFIGURATION, to, move call, move about)? {
@@ -3587,7 +3587,7 @@ pub fn update_byte_match_set(req: UpdateByteMatchSetRequest) -> UpdateByteMatchS
     w.field_str("ChangeToken", req.change_token)
     w.field("Updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BYTE_MATCH_SET, to, move call, move about)? {
@@ -3750,7 +3750,7 @@ pub fn update_ip_set(req: UpdateIPSetRequest) -> UpdateIPSetResponse
     w.field_str("ChangeToken", req.change_token)
     w.field("Updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IP_SET, to, move call, move about)? {
@@ -3833,7 +3833,7 @@ pub fn update_rate_based_rule(req: UpdateRateBasedRuleRequest) -> UpdateRateBase
     w.field("Updates", req.updates)
     w.field("RateLimit", req.rate_limit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RATE_BASED_RULE, to, move call, move about)? {
@@ -3913,7 +3913,7 @@ pub fn update_regex_match_set(req: UpdateRegexMatchSetRequest) -> UpdateRegexMat
     w.field("Updates", req.updates)
     w.field_str("ChangeToken", req.change_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGEX_MATCH_SET, to, move call, move about)? {
@@ -3985,7 +3985,7 @@ pub fn update_regex_pattern_set(req: UpdateRegexPatternSetRequest) -> UpdateRege
     w.field("Updates", req.updates)
     w.field_str("ChangeToken", req.change_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REGEX_PATTERN_SET, to, move call, move about)? {
@@ -4065,7 +4065,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.field_str("ChangeToken", req.change_token)
     w.field("Updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {
@@ -4135,7 +4135,7 @@ pub fn update_rule_group(req: UpdateRuleGroupRequest) -> UpdateRuleGroupResponse
     w.field("Updates", req.updates)
     w.field_str("ChangeToken", req.change_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RULE_GROUP, to, move call, move about)? {
@@ -4217,7 +4217,7 @@ pub fn update_size_constraint_set(req: UpdateSizeConstraintSetRequest) -> Update
     w.field_str("ChangeToken", req.change_token)
     w.field("Updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SIZE_CONSTRAINT_SET, to, move call, move about)? {
@@ -4296,7 +4296,7 @@ pub fn update_sql_injection_match_set(req: UpdateSqlInjectionMatchSetRequest) ->
     w.field_str("ChangeToken", req.change_token)
     w.field("Updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SQL_INJECTION_MATCH_SET, to, move call, move about)? {
@@ -4395,7 +4395,7 @@ pub fn update_web_acl(req: UpdateWebACLRequest) -> UpdateWebACLResponse
     w.field_opt("Updates", req.updates)
     w.field_opt("DefaultAction", req.default_action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WEB_ACL, to, move call, move about)? {
@@ -4475,7 +4475,7 @@ pub fn update_xss_match_set(req: UpdateXssMatchSetRequest) -> UpdateXssMatchSetR
     w.field_str("ChangeToken", req.change_token)
     w.field("Updates", req.updates)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_XSS_MATCH_SET, to, move call, move about)? {

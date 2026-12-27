@@ -68,7 +68,7 @@ pub fn create_rpn_san(req: CreateRpnSanRequest) -> Service
     w.field("offer_id", req.offer_id)
     w.field_opt("project_id", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RPN_SAN, to, move call, move about)? {

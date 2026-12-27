@@ -364,7 +364,7 @@ pub fn change_renewal_settings_accounts_customers_entitlements(req: ChangeRenewa
     w.field_opt("requestId", req.request_id)
     w.field_opt("renewalSettings", req.renewal_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHANGE_RENEWAL_SETTINGS_ACCOUNTS_CUSTOMERS_ENTITLEMENTS, to, move call, move about)? {
@@ -488,7 +488,7 @@ pub fn create_accounts_channel_partner_links(req: CreateAccountsChannelPartnerLi
     w.field_opt("channelPartnerCloudIdentityInfo", req.channel_partner_cloud_identity_info)
     w.field_opt("inviteLinkUri", req.invite_link_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CHANNEL_PARTNER_LINKS, to, move call, move about)? {
@@ -559,7 +559,7 @@ pub fn create_accounts_channel_partner_links_channel_partner_repricing_configs(r
     w.field_opt("name", req.name)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CHANNEL_PARTNER_LINKS_CHANNEL_PARTNER_REPRICING_CONFIGS, to, move call, move about)? {
@@ -627,7 +627,7 @@ pub fn create_accounts_channel_partner_links_customers(req: CreateAccountsChanne
     w.field_opt("cloudIdentityInfo", req.cloud_identity_info)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CHANNEL_PARTNER_LINKS_CUSTOMERS, to, move call, move about)? {
@@ -695,7 +695,7 @@ pub fn create_accounts_customers(req: CreateAccountsCustomersRequest) -> GoogleC
     w.field_opt("cloudIdentityInfo", req.cloud_identity_info)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CUSTOMERS, to, move call, move about)? {
@@ -765,7 +765,7 @@ pub fn create_accounts_customers_customer_repricing_configs(req: CreateAccountsC
     w.field_opt("updateTime", req.update_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_CUSTOMERS_CUSTOMER_REPRICING_CONFIGS, to, move call, move about)? {
@@ -3047,7 +3047,7 @@ pub fn patch_accounts_channel_partner_links(req: PatchAccountsChannelPartnerLink
     w.field_opt("channelPartnerLink", req.channel_partner_link)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CHANNEL_PARTNER_LINKS, to, move call, move about)? {
@@ -3109,7 +3109,7 @@ pub fn patch_accounts_channel_partner_links_channel_partner_repricing_configs(re
     w.field_opt("repricingConfig", req.repricing_config)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CHANNEL_PARTNER_LINKS_CHANNEL_PARTNER_REPRICING_CONFIGS, to, move call, move about)? {
@@ -3177,7 +3177,7 @@ pub fn patch_accounts_channel_partner_links_customers(req: PatchAccountsChannelP
     w.field_opt("domain", req.domain)
     w.field_opt("cloudIdentityInfo", req.cloud_identity_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CHANNEL_PARTNER_LINKS_CUSTOMERS, to, move call, move about)? {
@@ -3245,7 +3245,7 @@ pub fn patch_accounts_customers(req: PatchAccountsCustomersRequest) -> GoogleClo
     w.field_opt("domain", req.domain)
     w.field_opt("cloudIdentityInfo", req.cloud_identity_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CUSTOMERS, to, move call, move about)? {
@@ -3307,7 +3307,7 @@ pub fn patch_accounts_customers_customer_repricing_configs(req: PatchAccountsCus
     w.field_opt("repricingConfig", req.repricing_config)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_CUSTOMERS_CUSTOMER_REPRICING_CONFIGS, to, move call, move about)? {
@@ -3370,7 +3370,7 @@ pub fn provision_cloud_identity_accounts_customers(req: ProvisionCloudIdentityAc
     w.field_opt("cloudIdentityInfo", req.cloud_identity_info)
     w.field_opt("validateOnly", req.validate_only)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_CLOUD_IDENTITY_ACCOUNTS_CUSTOMERS, to, move call, move about)? {

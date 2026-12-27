@@ -124,7 +124,7 @@ pub fn block_users_and_devices(req: BlockUsersAndDevicesRequest) -> BlockUsersAn
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BLOCK_USERS_AND_DEVICES, to, move call, move about)? {
@@ -1431,7 +1431,7 @@ pub fn log_conversion(req: LogConversionRequest) -> LogConversionResponse
     w.field_opt("createdAt", req.created_at)
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOG_CONVERSION, to, move call, move about)? {
@@ -1466,7 +1466,7 @@ pub fn match_route(req: MatchRouteRequest) -> MatchRouteResponse
     w.field_opt("units", req.units)
     w.field_opt("geometry", req.geometry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MATCH_ROUTE, to, move call, move about)? {
@@ -1770,7 +1770,7 @@ pub fn track(req: TrackRequest) -> TrackResponse
     w.field_opt("altitude", req.altitude)
     w.field_opt("verticalAccuracy", req.vertical_accuracy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRACK, to, move call, move about)? {
@@ -1846,7 +1846,7 @@ pub fn update_trip(req: UpdateTripRequest) -> UpdateTripResponse
     w.field_opt("metadata", req.metadata)
     w.field_opt("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRIP, to, move call, move about)? {
@@ -1886,7 +1886,7 @@ pub fn update_trip_leg(req: UpdateTripLegRequest) -> UpdateTripLegResponse
     w.field_opt("stopDuration", req.stop_duration)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TRIP_LEG, to, move call, move about)? {
@@ -2171,7 +2171,7 @@ pub fn verify_event(req: VerifyEventRequest) -> VerifyEventResponse
     w.field("verification", req.verification)
     w.field_opt("verifiedPlaceId", req.verified_place_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VERIFY_EVENT, to, move call, move about)? {

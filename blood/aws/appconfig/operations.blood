@@ -114,7 +114,7 @@ pub fn create_configuration_profile(req: CreateConfigurationProfileRequest) -> C
     w.field_opt("Type", req.r#type)
     w.field_opt("KmsKeyIdentifier", req.kms_key_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONFIGURATION_PROFILE, to, move call, move about)? {
@@ -356,7 +356,7 @@ pub fn create_extension(req: CreateExtensionRequest) -> Extension
     w.field_opt("Parameters", req.parameters)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.latest_version_number is .Some(v) {
@@ -2802,7 +2802,7 @@ pub fn update_configuration_profile(req: UpdateConfigurationProfileRequest) -> C
     w.field_opt("Validators", req.validators)
     w.field_opt("KmsKeyIdentifier", req.kms_key_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONFIGURATION_PROFILE, to, move call, move about)? {
@@ -3072,7 +3072,7 @@ pub fn update_extension(req: UpdateExtensionRequest) -> Extension
     w.field_opt("Parameters", req.parameters)
     w.field_opt("VersionNumber", req.version_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EXTENSION, to, move call, move about)? {

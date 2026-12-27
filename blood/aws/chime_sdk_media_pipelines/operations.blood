@@ -53,7 +53,7 @@ pub fn create_media_capture_pipeline(req: CreateMediaCapturePipelineRequest) -> 
     w.field_opt("SinkIamRoleArn", req.sink_iam_role_arn)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEDIA_CAPTURE_PIPELINE, to, move call, move about)? {
@@ -108,7 +108,7 @@ pub fn create_media_concatenation_pipeline(req: CreateMediaConcatenationPipeline
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEDIA_CONCATENATION_PIPELINE, to, move call, move about)? {
@@ -228,7 +228,7 @@ pub fn create_media_insights_pipeline_configuration(req: CreateMediaInsightsPipe
     w.field_opt("Tags", req.tags)
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEDIA_INSIGHTS_PIPELINE_CONFIGURATION, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn create_media_live_connector_pipeline(req: CreateMediaLiveConnectorPipelin
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEDIA_LIVE_CONNECTOR_PIPELINE, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn create_media_stream_pipeline(req: CreateMediaStreamPipelineRequest) -> Cr
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEDIA_STREAM_PIPELINE, to, move call, move about)? {
@@ -1426,7 +1426,7 @@ pub fn start_voice_tone_analysis_task(req: StartVoiceToneAnalysisTaskRequest) ->
     w.field_opt("KinesisVideoStreamSourceTaskConfiguration", req.kinesis_video_stream_source_task_configuration)
     w.field_opt("ClientRequestToken", req.client_request_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_VOICE_TONE_ANALYSIS_TASK, to, move call, move about)? {
@@ -1718,7 +1718,7 @@ pub fn update_media_insights_pipeline_configuration(req: UpdateMediaInsightsPipe
     w.field_opt("RealTimeAlertConfiguration", req.real_time_alert_configuration)
     w.field("Elements", req.elements)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEDIA_INSIGHTS_PIPELINE_CONFIGURATION, to, move call, move about)? {
@@ -1779,7 +1779,7 @@ pub fn update_media_insights_pipeline_status(req: UpdateMediaInsightsPipelineSta
     w.begin_object()
     w.field("UpdateStatus", req.update_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEDIA_INSIGHTS_PIPELINE_STATUS, to, move call, move about)? {

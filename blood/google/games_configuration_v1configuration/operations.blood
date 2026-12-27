@@ -216,7 +216,7 @@ pub fn insert_achievement_configurations(req: InsertAchievementConfigurationsReq
     w.field_opt("stepsToUnlock", req.steps_to_unlock)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ACHIEVEMENT_CONFIGURATIONS, to, move call, move about)? {
@@ -273,7 +273,7 @@ pub fn insert_leaderboard_configurations(req: InsertLeaderboardConfigurationsReq
     w.field_opt("id", req.id)
     w.field_opt("published", req.published)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_LEADERBOARD_CONFIGURATIONS, to, move call, move about)? {
@@ -489,7 +489,7 @@ pub fn update_achievement_configurations(req: UpdateAchievementConfigurationsReq
     w.field_opt("stepsToUnlock", req.steps_to_unlock)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ACHIEVEMENT_CONFIGURATIONS, to, move call, move about)? {
@@ -545,7 +545,7 @@ pub fn update_leaderboard_configurations(req: UpdateLeaderboardConfigurationsReq
     w.field_opt("id", req.id)
     w.field_opt("published", req.published)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LEADERBOARD_CONFIGURATIONS, to, move call, move about)? {

@@ -131,7 +131,7 @@ pub fn import_application_usage(req: ImportApplicationUsageRequest) -> ImportApp
     w.begin_object()
     w.field("sourceS3Location", req.source_s3_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_APPLICATION_USAGE, to, move call, move about)? {
@@ -265,7 +265,7 @@ pub fn put_report_definition(req: PutReportDefinitionRequest) -> PutReportDefini
     w.field("format", req.format)
     w.field("destinationS3Location", req.destination_s3_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_REPORT_DEFINITION, to, move call, move about)? {
@@ -318,7 +318,7 @@ pub fn update_report_definition(req: UpdateReportDefinitionRequest) -> UpdateRep
     w.field("format", req.format)
     w.field("destinationS3Location", req.destination_s3_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_REPORT_DEFINITION, to, move call, move about)? {

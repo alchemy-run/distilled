@@ -102,7 +102,7 @@ pub fn query_session_events(req: QuerySessionEventsRequest) -> QuerySessionEvent
     w.field_opt("start_cursor", req.start_cursor)
     w.field_opt("page_size", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_SESSION_EVENTS, to, move call, move about)? {
@@ -169,7 +169,7 @@ pub fn query_sessions(req: QuerySessionsRequest) -> QuerySessionsResponse
     w.field_opt("start_cursor", req.start_cursor)
     w.field_opt("page_size", req.page_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(QUERY_SESSIONS, to, move call, move about)? {

@@ -38,7 +38,7 @@ pub fn create_acronyms(req: CreateAcronymsRequest) -> CreateAcronymsResponse
     w.field_patch("standsFor", req.stands_for)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACRONYMS, to, move call, move about)? {
@@ -84,7 +84,7 @@ pub fn create_bookmarks(req: CreateBookmarksRequest) -> CreateBookmarksResponse
     w.field_opt("state", req.state)
     w.field_opt("targetedVariations", req.targeted_variations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BOOKMARKS, to, move call, move about)? {
@@ -128,7 +128,7 @@ pub fn create_qnas(req: CreateQnasRequest) -> CreateQnasResponse
     w.field_opt("state", req.state)
     w.field_opt("targetedVariations", req.targeted_variations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QNAS, to, move call, move about)? {
@@ -776,7 +776,7 @@ pub fn query(req: QueryRequest) -> QueryResponse
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -853,7 +853,7 @@ pub fn update_acronyms(req: UpdateAcronymsRequest) -> UpdateAcronymsResponse
     w.field_patch("standsFor", req.stands_for)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACRONYMS, to, move call, move about)? {
@@ -904,7 +904,7 @@ pub fn update_bookmarks(req: UpdateBookmarksRequest) -> UpdateBookmarksResponse
     w.field_opt("state", req.state)
     w.field_opt("targetedVariations", req.targeted_variations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BOOKMARKS, to, move call, move about)? {
@@ -953,7 +953,7 @@ pub fn update_qnas(req: UpdateQnasRequest) -> UpdateQnasResponse
     w.field_opt("state", req.state)
     w.field_opt("targetedVariations", req.targeted_variations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_QNAS, to, move call, move about)? {

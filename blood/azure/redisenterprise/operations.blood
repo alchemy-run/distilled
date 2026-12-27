@@ -52,7 +52,7 @@ pub fn access_policy_assignment_create_update(req: AccessPolicyAssignmentCreateU
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCESS_POLICY_ASSIGNMENT_CREATE_UPDATE, to, move call, move about)? {
@@ -101,7 +101,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn create_redis_enterprise(req: CreateRedisEnterpriseRequest) -> CreateRedis
     w.field_opt("zones", req.zones)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REDIS_ENTERPRISE, to, move call, move about)? {
@@ -206,7 +206,7 @@ pub fn databases_force_link_to_replication_group(req: DatabasesForceLinkToReplic
     w.begin_object()
     w.field("geoReplication", req.geo_replication)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DATABASES_FORCE_LINK_TO_REPLICATION_GROUP, to, move call, move about)? {
@@ -1445,7 +1445,7 @@ pub fn migrations_undo(req: MigrationsUndoRequest) -> MigrationsUndoResponse
     w.begin_object()
     w.field_opt("rollbackReason", req.rollback_reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATIONS_UNDO, to, move call, move about)? {
@@ -1495,7 +1495,7 @@ pub fn put_private_endpoint_connection(req: PutPrivateEndpointConnectionRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -1546,7 +1546,7 @@ pub fn regenerate_database_key(req: RegenerateDatabaseKeyRequest) -> RegenerateD
     w.begin_object()
     w.field("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_DATABASE_KEY, to, move call, move about)? {
@@ -1595,7 +1595,7 @@ pub fn start_migration(req: StartMigrationRequest) -> StartMigrationResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(START_MIGRATION, to, move call, move about)? {
@@ -1784,7 +1784,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> UpdateDatabaseResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATABASE, to, move call, move about)? {
@@ -1835,7 +1835,7 @@ pub fn update_redis_enterprise(req: UpdateRedisEnterpriseRequest) -> UpdateRedis
     w.field_opt("identity", req.identity)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REDIS_ENTERPRISE, to, move call, move about)? {

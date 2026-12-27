@@ -71,7 +71,7 @@ pub fn create_classic_dashboard(req: CreateClassicDashboardRequest) -> Configv1C
     w.field_opt("classic_dashboard", req.classic_dashboard)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLASSIC_DASHBOARD, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> Configv1CreateDashboardR
     w.field_opt("dashboard", req.dashboard)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD, to, move call, move about)? {
@@ -182,7 +182,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> Configv1CreateDatasetRespons
     w.field_opt("dataset", req.dataset)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -256,7 +256,7 @@ pub fn create_derived_metric(req: CreateDerivedMetricRequest) -> Configv1CreateD
     w.field_opt("derived_metric", req.derived_metric)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DERIVED_METRIC, to, move call, move about)? {
@@ -367,7 +367,7 @@ pub fn create_grafana_dashboard(req: CreateGrafanaDashboardRequest) -> Configv1C
     w.field_opt("grafana_dashboard", req.grafana_dashboard)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GRAFANA_DASHBOARD, to, move call, move about)? {
@@ -404,7 +404,7 @@ pub fn create_log_allocation_config(req: CreateLogAllocationConfigRequest) -> Co
     w.field_opt("log_allocation_config", req.log_allocation_config)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOG_ALLOCATION_CONFIG, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_log_scale_action(req: CreateLogScaleActionRequest) -> Configv1Crea
     w.field_opt("log_scale_action", req.log_scale_action)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOG_SCALE_ACTION, to, move call, move about)? {
@@ -515,7 +515,7 @@ pub fn create_log_scale_alert(req: CreateLogScaleAlertRequest) -> Configv1Create
     w.field_opt("log_scale_alert", req.log_scale_alert)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOG_SCALE_ALERT, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn create_mapping_rule(req: CreateMappingRuleRequest) -> Configv1CreateMappi
     w.field_opt("mapping_rule", req.mapping_rule)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAPPING_RULE, to, move call, move about)? {
@@ -589,7 +589,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> Configv1CreateMonitorRespons
     w.field_opt("monitor", req.monitor)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MONITOR, to, move call, move about)? {
@@ -626,7 +626,7 @@ pub fn create_muting_rule(req: CreateMutingRuleRequest) -> Configv1CreateMutingR
     w.field_opt("muting_rule", req.muting_rule)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MUTING_RULE, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn create_notification_policy(req: CreateNotificationPolicyRequest) -> Confi
     w.field_opt("notification_policy", req.notification_policy)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFICATION_POLICY, to, move call, move about)? {
@@ -700,7 +700,7 @@ pub fn create_notifier(req: CreateNotifierRequest) -> Configv1CreateNotifierResp
     w.field_opt("notifier", req.notifier)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTIFIER, to, move call, move about)? {
@@ -737,7 +737,7 @@ pub fn create_otel_metrics_ingestion(req: CreateOtelMetricsIngestionRequest) -> 
     w.field_opt("otel_metrics_ingestion", req.otel_metrics_ingestion)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OTEL_METRICS_INGESTION, to, move call, move about)? {
@@ -849,7 +849,7 @@ pub fn create_rollup_rule(req: CreateRollupRuleRequest) -> Configv1CreateRollupR
     w.field_opt("rollup_rule", req.rollup_rule)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROLLUP_RULE, to, move call, move about)? {
@@ -886,7 +886,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> Configv1Creat
     w.field_opt("service_account", req.service_account)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE_ACCOUNT, to, move call, move about)? {
@@ -923,7 +923,7 @@ pub fn create_slo(req: CreateSLORequest) -> Configv1CreateSLOResponse
     w.field_opt("slo", req.slo)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SLO, to, move call, move about)? {
@@ -997,7 +997,7 @@ pub fn create_trace_behavior(req: CreateTraceBehaviorRequest) -> Configv1CreateT
     w.field_opt("trace_behavior", req.trace_behavior)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACE_BEHAVIOR, to, move call, move about)? {
@@ -1071,7 +1071,7 @@ pub fn create_trace_jaeger_remote_sampling_strategy(req: CreateTraceJaegerRemote
     w.field_opt("trace_jaeger_remote_sampling_strategy", req.trace_jaeger_remote_sampling_strategy)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACE_JAEGER_REMOTE_SAMPLING_STRATEGY, to, move call, move about)? {
@@ -1147,7 +1147,7 @@ pub fn create_trace_tail_sampling_rules(req: CreateTraceTailSamplingRulesRequest
     w.field_opt("trace_tail_sampling_rules", req.trace_tail_sampling_rules)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TRACE_TAIL_SAMPLING_RULES, to, move call, move about)? {
@@ -5191,7 +5191,7 @@ pub fn update_classic_dashboard(req: UpdateClassicDashboardRequest) -> Configv1U
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CLASSIC_DASHBOARD, to, move call, move about)? {
@@ -5281,7 +5281,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> Configv1UpdateDashboardR
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DASHBOARD, to, move call, move about)? {
@@ -5326,7 +5326,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> Configv1UpdateDatasetRespons
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DATASET, to, move call, move about)? {
@@ -5416,7 +5416,7 @@ pub fn update_derived_metric(req: UpdateDerivedMetricRequest) -> Configv1UpdateD
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DERIVED_METRIC, to, move call, move about)? {
@@ -5551,7 +5551,7 @@ pub fn update_grafana_dashboard(req: UpdateGrafanaDashboardRequest) -> Configv1U
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GRAFANA_DASHBOARD, to, move call, move about)? {
@@ -5590,7 +5590,7 @@ pub fn update_log_allocation_config(req: UpdateLogAllocationConfigRequest) -> Co
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOG_ALLOCATION_CONFIG, to, move call, move about)? {
@@ -5672,7 +5672,7 @@ pub fn update_log_scale_action(req: UpdateLogScaleActionRequest) -> Configv1Upda
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOG_SCALE_ACTION, to, move call, move about)? {
@@ -5717,7 +5717,7 @@ pub fn update_log_scale_alert(req: UpdateLogScaleAlertRequest) -> Configv1Update
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_LOG_SCALE_ALERT, to, move call, move about)? {
@@ -5762,7 +5762,7 @@ pub fn update_mapping_rule(req: UpdateMappingRuleRequest) -> Configv1UpdateMappi
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MAPPING_RULE, to, move call, move about)? {
@@ -5807,7 +5807,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> Configv1UpdateMonitorRespons
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MONITOR, to, move call, move about)? {
@@ -5852,7 +5852,7 @@ pub fn update_muting_rule(req: UpdateMutingRuleRequest) -> Configv1UpdateMutingR
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_MUTING_RULE, to, move call, move about)? {
@@ -5897,7 +5897,7 @@ pub fn update_notification_policy(req: UpdateNotificationPolicyRequest) -> Confi
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NOTIFICATION_POLICY, to, move call, move about)? {
@@ -5942,7 +5942,7 @@ pub fn update_notifier(req: UpdateNotifierRequest) -> Configv1UpdateNotifierResp
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NOTIFIER, to, move call, move about)? {
@@ -5981,7 +5981,7 @@ pub fn update_otel_metrics_ingestion(req: UpdateOtelMetricsIngestionRequest) -> 
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_OTEL_METRICS_INGESTION, to, move call, move about)? {
@@ -6108,7 +6108,7 @@ pub fn update_rollup_rule(req: UpdateRollupRuleRequest) -> Configv1UpdateRollupR
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ROLLUP_RULE, to, move call, move about)? {
@@ -6153,7 +6153,7 @@ pub fn update_slo(req: UpdateSLORequest) -> Configv1UpdateSLOResponse
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SLO, to, move call, move about)? {
@@ -6243,7 +6243,7 @@ pub fn update_trace_behavior(req: UpdateTraceBehaviorRequest) -> Configv1UpdateT
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TRACE_BEHAVIOR, to, move call, move about)? {
@@ -6326,7 +6326,7 @@ pub fn update_trace_jaeger_remote_sampling_strategy(req: UpdateTraceJaegerRemote
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TRACE_JAEGER_REMOTE_SAMPLING_STRATEGY, to, move call, move about)? {
@@ -6410,7 +6410,7 @@ pub fn update_trace_tail_sampling_rules(req: UpdateTraceTailSamplingRulesRequest
     w.field_opt("create_if_missing", req.create_if_missing)
     w.field_opt("dry_run", req.dry_run)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_TRACE_TAIL_SAMPLING_RULES, to, move call, move about)? {

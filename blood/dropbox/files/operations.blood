@@ -933,7 +933,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> FilesMetadata
     w.field_patch("include_property_groups", req.include_property_groups)
     w.field_str("path", req.path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1122,7 +1122,7 @@ pub fn get_temporary_upload_link(req: GetTemporaryUploadLinkRequest) -> FilesGet
     w.field("commit_info", req.commit_info)
     w.field_opt("duration", req.duration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1236,7 +1236,7 @@ pub fn get_thumbnail_batch(req: GetThumbnailBatchRequest) -> FilesGetThumbnailBa
     w.begin_object()
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1380,7 +1380,7 @@ pub fn list_folder(req: ListFolderRequest) -> FilesListFolderResult
     w.field_opt("recursive", req.recursive)
     w.field_patch("shared_link", req.shared_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1548,7 +1548,7 @@ pub fn list_folder_get_latest_cursor(req: ListFolderGetLatestCursorRequest) -> F
     w.field_opt("recursive", req.recursive)
     w.field_patch("shared_link", req.shared_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -1665,7 +1665,7 @@ pub fn list_revisions(req: ListRevisionsRequest) -> FilesListRevisionsResult
     w.field_patch("mode", req.mode)
     w.field_str("path", req.path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -2400,7 +2400,7 @@ pub fn search_v2(req: SearchV2Request) -> FilesSearchV2Result
     w.field_patch("options", req.options)
     w.field_str("query", req.query)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -3006,7 +3006,7 @@ pub fn upload_session_finish_batch_v2(req: UploadSessionFinishBatchV2Request) ->
     w.begin_object()
     w.field("entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {
@@ -3161,7 +3161,7 @@ pub fn upload_session_start_batch(req: UploadSessionStartBatchRequest) -> FilesU
     w.field("num_sessions", req.num_sessions)
     w.field_patch("session_type", req.session_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.dropbox_api_select_user is .Some(v) {

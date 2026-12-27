@@ -243,7 +243,7 @@ pub fn create_case(req: CreateCaseRequest) -> CreateCaseResponse
     w.field_opt("impactedAwsRegions", req.impacted_aws_regions)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CASE, to, move call, move about)? {
@@ -372,7 +372,7 @@ pub fn create_membership(req: CreateMembershipRequest) -> CreateMembershipRespon
     w.field_opt("tags", req.tags)
     w.field_opt("coverEntireOrganization", req.cover_entire_organization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEMBERSHIP, to, move call, move about)? {
@@ -1276,7 +1276,7 @@ pub fn send_feedback(req: SendFeedbackRequest) -> ()
     w.field("usefulness", req.usefulness)
     w.field_opt("comment", req.comment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_FEEDBACK, to, move call, move about)? {
@@ -1473,7 +1473,7 @@ pub fn update_case(req: UpdateCaseRequest) -> ()
     w.field_opt("impactedAccountsToDelete", req.impacted_accounts_to_delete)
     w.field_opt("caseMetadata", req.case_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CASE, to, move call, move about)? {
@@ -1609,7 +1609,7 @@ pub fn update_case_status(req: UpdateCaseStatusRequest) -> UpdateCaseStatusRespo
     w.begin_object()
     w.field("caseStatus", req.case_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CASE_STATUS, to, move call, move about)? {
@@ -1676,7 +1676,7 @@ pub fn update_membership(req: UpdateMembershipRequest) -> ()
     w.field_opt("membershipAccountsConfigurationsUpdate", req.membership_accounts_configurations_update)
     w.field_opt("undoMembershipCancellation", req.undo_membership_cancellation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEMBERSHIP, to, move call, move about)? {
@@ -1741,7 +1741,7 @@ pub fn update_resolver_type(req: UpdateResolverTypeRequest) -> UpdateResolverTyp
     w.begin_object()
     w.field("resolverType", req.resolver_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOLVER_TYPE, to, move call, move about)? {

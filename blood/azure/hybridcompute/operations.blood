@@ -438,7 +438,7 @@ pub fn gateways_create_or_update(req: GatewaysCreateOrUpdateRequest) -> Gateways
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GATEWAYS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1118,7 +1118,7 @@ pub fn install_machine_patches(req: InstallMachinePatchesRequest) -> MachineInst
     w.field_opt("windowsParameters", req.windows_parameters)
     w.field_opt("linuxParameters", req.linux_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_MACHINE_PATCHES, to, move call, move about)? {
@@ -1171,7 +1171,7 @@ pub fn license_profiles_create_or_update(req: LicenseProfilesCreateOrUpdateReque
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LICENSE_PROFILES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1220,7 +1220,7 @@ pub fn licenses_create_or_update(req: LicensesCreateOrUpdateRequest) -> Licenses
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LICENSES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2774,7 +2774,7 @@ pub fn machines_create_or_update(req: MachinesCreateOrUpdateRequest) -> Machines
     w.field_opt("identity", req.identity)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(MACHINES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2955,7 +2955,7 @@ pub fn private_link_scopes_create_or_update(req: PrivateLinkScopesCreateOrUpdate
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PRIVATE_LINK_SCOPES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3092,7 +3092,7 @@ pub fn update_license(req: UpdateLicenseRequest) -> UpdateLicenseResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LICENSE, to, move call, move about)? {
@@ -3144,7 +3144,7 @@ pub fn update_license_profile(req: UpdateLicenseProfileRequest) -> UpdateLicense
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LICENSE_PROFILE, to, move call, move about)? {
@@ -3186,7 +3186,7 @@ pub fn update_machine(req: UpdateMachineRequest) -> UpdateMachineResponse
     w.field_opt("kind", req.kind)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MACHINE, to, move call, move about)? {
@@ -3467,7 +3467,7 @@ pub fn validate_license_license(req: ValidateLicenseLicenseRequest) -> ValidateL
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_LICENSE_LICENSE, to, move call, move about)? {
@@ -3518,7 +3518,7 @@ pub fn vm_applications_create_or_update(req: VmApplicationsCreateOrUpdateRequest
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(VM_APPLICATIONS_CREATE_OR_UPDATE, to, move call, move about)? {

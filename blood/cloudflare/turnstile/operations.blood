@@ -43,7 +43,7 @@ pub fn create_widget(req: CreateWidgetRequest) -> CreateWidgetResponse
     w.field_opt("offlabel", req.offlabel)
     w.field_opt("region", req.r#region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WIDGET, to, move call, move about)? {
@@ -303,7 +303,7 @@ pub fn update_widget(req: UpdateWidgetRequest) -> UpdateWidgetResponse
     w.field_str("name", req.name)
     w.field_opt("offlabel", req.offlabel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_WIDGET, to, move call, move about)? {

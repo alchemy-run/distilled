@@ -280,7 +280,7 @@ pub fn create_projects_indexes(req: CreateProjectsIndexesRequest) -> GoogleLongr
     w.field_opt("properties", req.properties)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_INDEXES, to, move call, move about)? {
@@ -760,7 +760,7 @@ pub fn lookup_projects(req: LookupProjectsRequest) -> LookupResponse
     w.field_opt("requestOptions", req.request_options)
     w.field_opt("readOptions", req.read_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let headers: Vec<(str, str)> = []
     if req.request_params is .Some(v) {

@@ -34,7 +34,7 @@ pub fn create_mirror_request(req: CreateMirrorRequestRequest) -> MirrorRequest
     w.field("provider", req.provider)
     w.field_str("repo", req.repo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MIRROR_REQUEST, to, move call, move about)? {
@@ -315,7 +315,7 @@ pub fn resync_mirror(req: ResyncMirrorRequest) -> ResyncMirrorOutputBody
     w.field("provider", req.provider)
     w.field_str("repo", req.repo)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESYNC_MIRROR, to, move call, move about)? {

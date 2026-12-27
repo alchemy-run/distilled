@@ -10,11 +10,12 @@ pub struct Attribute {
 
 impl aws.FromXml for Attribute {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Attribute {
-            name: aws.read_need<str>(d, at, "Name")?,
-            alternate_name_encoding: aws.read_opt<str>(d, at, "AlternateNameEncoding")?,
-            value: aws.read_need<str>(d, at, "Value")?,
-            alternate_value_encoding: aws.read_opt<str>(d, at, "AlternateValueEncoding")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            alternate_name_encoding: aws.read_opt<str>(d, at, mut near, "AlternateNameEncoding")?,
+            value: aws.read_need<str>(d, at, mut near, "Value")?,
+            alternate_value_encoding: aws.read_opt<str>(d, at, mut near, "AlternateValueEncoding")?,
         }
     }
 }
@@ -134,14 +135,15 @@ pub struct DomainMetadataResponse {
 
 impl aws.FromXml for DomainMetadataResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         DomainMetadataResponse {
-            item_count: aws.read_opt<i64>(d, at, "ItemCount")?,
-            item_names_size_bytes: aws.read_opt<i64>(d, at, "ItemNamesSizeBytes")?,
-            attribute_name_count: aws.read_opt<i64>(d, at, "AttributeNameCount")?,
-            attribute_names_size_bytes: aws.read_opt<i64>(d, at, "AttributeNamesSizeBytes")?,
-            attribute_value_count: aws.read_opt<i64>(d, at, "AttributeValueCount")?,
-            attribute_values_size_bytes: aws.read_opt<i64>(d, at, "AttributeValuesSizeBytes")?,
-            timestamp: aws.read_opt<i64>(d, at, "Timestamp")?,
+            item_count: aws.read_opt<i64>(d, at, mut near, "ItemCount")?,
+            item_names_size_bytes: aws.read_opt<i64>(d, at, mut near, "ItemNamesSizeBytes")?,
+            attribute_name_count: aws.read_opt<i64>(d, at, mut near, "AttributeNameCount")?,
+            attribute_names_size_bytes: aws.read_opt<i64>(d, at, mut near, "AttributeNamesSizeBytes")?,
+            attribute_value_count: aws.read_opt<i64>(d, at, mut near, "AttributeValueCount")?,
+            attribute_values_size_bytes: aws.read_opt<i64>(d, at, mut near, "AttributeValuesSizeBytes")?,
+            timestamp: aws.read_opt<i64>(d, at, mut near, "Timestamp")?,
         }
     }
 }
@@ -159,8 +161,9 @@ pub struct GetAttributesResponse {
 
 impl aws.FromXml for GetAttributesResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         GetAttributesResponse {
-            attributes: aws.read_list<Attribute>(d, at, "Attribute", "")?,
+            attributes: aws.read_list<Attribute>(d, at, mut near, "Attribute", "")?,
         }
     }
 }
@@ -173,10 +176,11 @@ pub struct Item {
 
 impl aws.FromXml for Item {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         Item {
-            name: aws.read_need<str>(d, at, "Name")?,
-            alternate_name_encoding: aws.read_opt<str>(d, at, "AlternateNameEncoding")?,
-            attributes: aws.read_list<Attribute>(d, at, "Attribute", "")?,
+            name: aws.read_need<str>(d, at, mut near, "Name")?,
+            alternate_name_encoding: aws.read_opt<str>(d, at, mut near, "AlternateNameEncoding")?,
+            attributes: aws.read_list<Attribute>(d, at, mut near, "Attribute", "")?,
         }
     }
 }
@@ -193,9 +197,10 @@ pub struct ListDomainsResponse {
 
 impl aws.FromXml for ListDomainsResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         ListDomainsResponse {
-            domain_names: aws.read_list<str>(d, at, "DomainName", "")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            domain_names: aws.read_list<str>(d, at, mut near, "DomainName", "")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }
@@ -256,9 +261,10 @@ pub struct SelectResponse {
 
 impl aws.FromXml for SelectResponse {
     fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
+        let near: u64 = 0
         SelectResponse {
-            items: aws.read_list<Item>(d, at, "Item", "")?,
-            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            items: aws.read_list<Item>(d, at, mut near, "Item", "")?,
+            next_token: aws.read_opt<str>(d, at, mut near, "NextToken")?,
         }
     }
 }

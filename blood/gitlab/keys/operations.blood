@@ -204,7 +204,7 @@ pub fn create_user_key(req: CreateUserKeyRequest) -> APIEntitiesSSHKey
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("usage_type", req.usage_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_KEY, to, move call, move about)? {
@@ -238,7 +238,7 @@ pub fn create_user_key2(req: CreateUserKeyRequest2) -> APIEntitiesSSHKey
     w.field_patch("expires_at", req.expires_at)
     w.field_patch("usage_type", req.usage_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_KEY2, to, move call, move about)? {

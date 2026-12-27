@@ -163,7 +163,7 @@ pub fn create_nexus_endpoint(req: CreateNexusEndpointRequest) -> CreateNexusEndp
     w.begin_object()
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NEXUS_ENDPOINT, to, move call, move about)? {
@@ -282,7 +282,7 @@ pub fn create_worker_deployment_version(req: CreateWorkerDeploymentVersionReques
     w.field_opt("identity", req.identity)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKER_DEPLOYMENT_VERSION, to, move call, move about)? {
@@ -324,7 +324,7 @@ pub fn create_workflow_rule(req: CreateWorkflowRuleRequest) -> CreateWorkflowRul
     w.field_opt("identity", req.identity)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WORKFLOW_RULE, to, move call, move about)? {
@@ -1930,7 +1930,7 @@ pub fn patch_schedule(req: PatchScheduleRequest) -> std.json.Value
     w.field_opt("identity", req.identity)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_SCHEDULE, to, move call, move about)? {
@@ -2320,7 +2320,7 @@ pub fn record_worker_heartbeat(req: RecordWorkerHeartbeatRequest) -> std.json.Va
     w.field_opt("workerHeartbeat", req.worker_heartbeat)
     w.field_opt("resourceId", req.resource_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RECORD_WORKER_HEARTBEAT, to, move call, move about)? {
@@ -2364,7 +2364,7 @@ pub fn register_namespace(req: RegisterNamespaceRequest) -> std.json.Value
     w.field_opt("visibilityArchivalState", req.visibility_archival_state)
     w.field_opt("visibilityArchivalUri", req.visibility_archival_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGISTER_NAMESPACE, to, move call, move about)? {
@@ -2497,7 +2497,7 @@ pub fn request_cancel_workflow_execution(req: RequestCancelWorkflowExecutionRequ
     w.field_opt("reason", req.reason)
     w.field_opt("links", req.links)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_CANCEL_WORKFLOW_EXECUTION, to, move call, move about)? {
@@ -3086,7 +3086,7 @@ pub fn set_worker_deployment_ramping_version(req: SetWorkerDeploymentRampingVers
     w.field_opt("ignoreMissingTaskQueues", req.ignore_missing_task_queues)
     w.field_opt("allowNoPollers", req.allow_no_pollers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_WORKER_DEPLOYMENT_RAMPING_VERSION, to, move call, move about)? {
@@ -3626,7 +3626,7 @@ pub fn trigger_workflow_rule(req: TriggerWorkflowRuleRequest) -> TriggerWorkflow
     w.field_opt("spec", req.spec)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_WORKFLOW_RULE, to, move call, move about)? {
@@ -3814,7 +3814,7 @@ pub fn update_activity_execution_options(req: UpdateActivityExecutionOptionsRequ
     w.field_opt("restoreOriginal", req.restore_original)
     w.field_opt("resourceId", req.resource_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACTIVITY_EXECUTION_OPTIONS, to, move call, move about)? {
@@ -3860,7 +3860,7 @@ pub fn update_activity_options(req: UpdateActivityOptionsRequest) -> UpdateActiv
     w.field_opt("matchAll", req.match_all)
     w.field_opt("restoreOriginal", req.restore_original)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACTIVITY_OPTIONS, to, move call, move about)? {
@@ -3900,7 +3900,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     w.field_opt("deleteBadBinary", req.delete_bad_binary)
     w.field_opt("promoteNamespace", req.promote_namespace)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE, to, move call, move about)? {
@@ -3940,7 +3940,7 @@ pub fn update_nexus_endpoint(req: UpdateNexusEndpointRequest) -> UpdateNexusEndp
     w.field_opt("version", req.version)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NEXUS_ENDPOINT, to, move call, move about)? {
@@ -4112,7 +4112,7 @@ pub fn update_worker_deployment_version_compute_config(req: UpdateWorkerDeployme
     w.field_opt("identity", req.identity)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WORKER_DEPLOYMENT_VERSION_COMPUTE_CONFIG, to, move call, move about)? {
@@ -4238,7 +4238,7 @@ pub fn update_workflow_execution_options(req: UpdateWorkflowExecutionOptionsRequ
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_WORKFLOW_EXECUTION_OPTIONS, to, move call, move about)? {
@@ -4281,7 +4281,7 @@ pub fn validate_worker_deployment_version_compute_config(req: ValidateWorkerDepl
     w.field_opt("removeComputeConfigScalingGroups", req.remove_compute_config_scaling_groups)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_WORKER_DEPLOYMENT_VERSION_COMPUTE_CONFIG, to, move call, move about)? {

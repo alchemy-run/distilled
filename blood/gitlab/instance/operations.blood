@@ -1013,7 +1013,7 @@ pub fn put_application_settings(req: PutApplicationSettingsRequest) -> APIEntiti
     w.field_patch("allow_top_level_group_owners_to_create_service_accounts", req.allow_top_level_group_owners_to_create_service_accounts)
     w.field_patch("auto_duo_code_review_on_push_enabled", req.auto_duo_code_review_on_push_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_APPLICATION_SETTINGS, to, move call, move about)? {

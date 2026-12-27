@@ -116,7 +116,7 @@ pub fn check_time_range_limit(req: CheckTimeRangeLimitRequest) -> CheckTimeRange
     w.field_opt("on_dashboard", req.on_dashboard)
     w.field("ranges", req.ranges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_TIME_RANGE_LIMIT, to, move call, move about)? {
@@ -382,7 +382,7 @@ pub fn create_canvas(req: CreateCanvasRequest) -> CreateCanvasResponse
     w.field_str("title", req.title)
     w.field_opt("viewers", req.viewers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CANVAS, to, move call, move about)? {
@@ -657,7 +657,7 @@ pub fn create_chart(req: CreateChartRequest) -> CreateChartResponse
     w.field_opt("viewers", req.viewers)
     w.field_opt("viz_type", req.viz_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHART, to, move call, move about)? {
@@ -836,7 +836,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> CreateDashboardResponse
     w.field_patch("uuid", req.uuid)
     w.field_opt("viewers", req.viewers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD, to, move call, move about)? {
@@ -1204,7 +1204,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_patch("template_params", req.template_params)
     w.field_patch("uuid", req.uuid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -1410,7 +1410,7 @@ pub fn create_explore_form_data(req: CreateExploreFormDataRequest) -> CreateExpl
     w.field("datasource_type", req.datasource_type)
     w.field_str("form_data", req.form_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EXPLORE_FORM_DATA, to, move call, move about)? {
@@ -1558,7 +1558,7 @@ pub fn create_report(req: CreateReportRequest) -> CreateReportResponse
     w.field_opt("validator_type", req.validator_type)
     w.field_opt("working_timeout", req.working_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPORT, to, move call, move about)? {
@@ -1604,7 +1604,7 @@ pub fn create_rowlevelsecurity(req: CreateRowlevelsecurityRequest) -> CreateRowl
     w.field_opt("subjects", req.subjects)
     w.field("tables", req.tables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROWLEVELSECURITY, to, move call, move about)? {
@@ -1650,7 +1650,7 @@ pub fn create_saved_query(req: CreateSavedQueryRequest) -> CreateSavedQueryRespo
     w.field_patch("sql", req.sql)
     w.field_patch("template_parameters", req.template_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SAVED_QUERY, to, move call, move about)? {
@@ -1791,7 +1791,7 @@ pub fn create_security_permissions_resource(req: CreateSecurityPermissionsResour
     w.field_patch("permission_id", req.permission_id)
     w.field_patch("view_menu_id", req.view_menu_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_PERMISSIONS_RESOURCE, to, move call, move about)? {
@@ -1976,7 +1976,7 @@ pub fn create_semantic_layer(req: CreateSemanticLayerRequest) -> ()
     w.field_opt("name", req.name)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEMANTIC_LAYER, to, move call, move about)? {
@@ -2013,7 +2013,7 @@ pub fn create_semantic_layer_schema_configuration(req: CreateSemanticLayerSchema
     w.field_opt("configuration", req.configuration)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEMANTIC_LAYER_SCHEMA_CONFIGURATION, to, move call, move about)? {
@@ -2055,7 +2055,7 @@ pub fn create_semantic_layer_schema_runtime(req: CreateSemanticLayerSchemaRuntim
     w.begin_object()
     w.field_opt("runtime_data", req.runtime_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEMANTIC_LAYER_SCHEMA_RUNTIME, to, move call, move about)? {
@@ -2098,7 +2098,7 @@ pub fn create_semantic_layer_view(req: CreateSemanticLayerViewRequest) -> ()
     w.begin_object()
     w.field_opt("runtime_data", req.runtime_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEMANTIC_LAYER_VIEW, to, move call, move about)? {
@@ -2135,7 +2135,7 @@ pub fn create_semantic_view(req: CreateSemanticViewRequest) -> ()
     w.begin_object()
     w.field_opt("views", req.views)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SEMANTIC_VIEW, to, move call, move about)? {
@@ -2176,7 +2176,7 @@ pub fn create_sqllab_estimate(req: CreateSqllabEstimateRequest) -> CreateSqllabE
     w.field_str("sql", req.sql)
     w.field_opt("template_params", req.template_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SQLLAB_ESTIMATE, to, move call, move about)? {
@@ -2456,7 +2456,7 @@ pub fn create_widget(req: CreateWidgetRequest) -> CreateWidgetResponse
     w.field_opt("viewers", req.viewers)
     w.field_str("widget_type", req.widget_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WIDGET, to, move call, move about)? {
@@ -2501,7 +2501,7 @@ pub fn create_widget_type_control_schema(req: CreateWidgetTypeControlSchemaReque
     w.field_opt("paths", req.paths)
     w.field_opt("series", req.series)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WIDGET_TYPE_CONTROL_SCHEMA, to, move call, move about)? {
@@ -10268,7 +10268,7 @@ pub fn invalidate_cachekey(req: InvalidateCachekeyRequest) -> ()
     w.field_opt("datasource_uids", req.datasource_uids)
     w.field_opt("datasources", req.datasources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVALIDATE_CACHEKEY, to, move call, move about)? {
@@ -12775,7 +12775,7 @@ pub fn login_security(req: LoginSecurityRequest) -> LoginSecurityResponse
     w.field_opt("refresh", req.refresh)
     w.field_opt("username", req.username)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LOGIN_SECURITY, to, move call, move about)? {
@@ -12827,7 +12827,7 @@ pub fn preview_dataset_partition_mapping(req: PreviewDatasetPartitionMappingRequ
     w.field_patch("validation_partition_values", req.validation_partition_values)
     w.field("value_transform", req.value_transform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_DATASET_PARTITION_MAPPING, to, move call, move about)? {
@@ -13207,7 +13207,7 @@ pub fn put_chart(req: PutChartRequest) -> PutChartResponse
     w.field_opt("viewers", req.viewers)
     w.field_patch("viz_type", req.viz_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_CHART, to, move call, move about)? {
@@ -13354,7 +13354,7 @@ pub fn put_dashboard(req: PutDashboardRequest) -> PutDashboardResponse
     w.field_patch("uuid", req.uuid)
     w.field_opt("viewers", req.viewers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DASHBOARD, to, move call, move about)? {
@@ -13458,7 +13458,7 @@ pub fn put_dashboard_colors(req: PutDashboardColorsRequest) -> PutDashboardColor
     w.field_opt("map_label_colors", req.map_label_colors)
     w.field_opt("shared_label_colors", req.shared_label_colors)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DASHBOARD_COLORS, to, move call, move about)? {
@@ -13647,7 +13647,7 @@ pub fn put_dashboard_time_range_limits(req: PutDashboardTimeRangeLimitsRequest) 
     w.field_patch("global_revision", req.global_revision)
     w.field("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DASHBOARD_TIME_RANGE_LIMITS, to, move call, move about)? {
@@ -13790,7 +13790,7 @@ pub fn put_dataset(req: PutDatasetRequest) -> PutDatasetResponse
     w.field_patch("template_params", req.template_params)
     w.field_patch("uuid", req.uuid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DATASET, to, move call, move about)? {
@@ -13923,7 +13923,7 @@ pub fn put_explore_form_data(req: PutExploreFormDataRequest) -> PutExploreFormDa
     w.field("datasource_type", req.datasource_type)
     w.field_str("form_data", req.form_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_EXPLORE_FORM_DATA, to, move call, move about)? {
@@ -14039,7 +14039,7 @@ pub fn put_report(req: PutReportRequest) -> PutReportResponse
     w.field_patch("validator_type", req.validator_type)
     w.field_patch("working_timeout", req.working_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_REPORT, to, move call, move about)? {
@@ -14138,7 +14138,7 @@ pub fn put_rowlevelsecurity(req: PutRowlevelsecurityRequest) -> PutRowlevelsecur
     w.field_opt("subjects", req.subjects)
     w.field_opt("tables", req.tables)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ROWLEVELSECURITY, to, move call, move about)? {
@@ -14190,7 +14190,7 @@ pub fn put_saved_query(req: PutSavedQueryRequest) -> PutSavedQueryResponse
     w.field_patch("sql", req.sql)
     w.field_patch("template_parameters", req.template_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SAVED_QUERY, to, move call, move about)? {
@@ -14269,7 +14269,7 @@ pub fn put_security_permissions_resource(req: PutSecurityPermissionsResourceRequ
     w.field_patch("permission_id", req.permission_id)
     w.field_patch("view_menu_id", req.view_menu_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SECURITY_PERMISSIONS_RESOURCE, to, move call, move about)? {
@@ -14526,7 +14526,7 @@ pub fn put_semantic_layer(req: PutSemanticLayerRequest) -> ()
     w.field_opt("description", req.description)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SEMANTIC_LAYER, to, move call, move about)? {
@@ -14574,7 +14574,7 @@ pub fn put_semantic_view(req: PutSemanticViewRequest) -> PutSemanticViewResponse
     w.field_opt("configuration", req.configuration)
     w.field_patch("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_SEMANTIC_VIEW, to, move call, move about)? {
@@ -14838,7 +14838,7 @@ pub fn put_widget(req: PutWidgetRequest) -> PutWidgetResponse
     w.field_opt("schema_version", req.schema_version)
     w.field_opt("viewers", req.viewers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_WIDGET, to, move call, move about)? {
@@ -15388,7 +15388,7 @@ pub fn subscribe_report(req: SubscribeReportRequest) -> SubscribeReportResponse
     w.field_opt("validator_type", req.validator_type)
     w.field_opt("working_timeout", req.working_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUBSCRIBE_REPORT, to, move call, move about)? {
@@ -15842,7 +15842,7 @@ pub fn validate_database_sql(req: ValidateDatabaseSqlRequest) -> ValidateDatabas
     w.field_str("sql", req.sql)
     w.field_patch("template_params", req.template_params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DATABASE_SQL, to, move call, move about)? {
@@ -15891,7 +15891,7 @@ pub fn validate_datasource_expression(req: ValidateDatasourceExpressionRequest) 
     w.field_str("expression", req.expression)
     w.field_opt("expression_type", req.expression_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DATASOURCE_EXPRESSION, to, move call, move about)? {
@@ -15935,7 +15935,7 @@ pub fn validate_widgets_type(req: ValidateWidgetsTypeRequest) -> ValidateWidgets
     w.begin_object()
     w.field_opt("control_values", req.control_values)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_WIDGETS_TYPE, to, move call, move about)? {

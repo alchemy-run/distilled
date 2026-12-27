@@ -295,7 +295,7 @@ pub fn cancel_connection(req: CancelConnectionRequest) -> CancelConnectionRespon
     w.field_str("Reason", req.reason)
     w.field_str("ClientToken", req.client_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CANCEL_CONNECTION, to, move call, move about)? {
@@ -453,7 +453,7 @@ pub fn create_business_plan(req: CreateBusinessPlanRequest) -> CreateBusinessPla
     w.field_opt("AnalysisDocument", req.analysis_document)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BUSINESS_PLAN, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn create_connection_invitation(req: CreateConnectionInvitationRequest) -> C
     w.field("Name", req.name)
     w.field_str("ReceiverIdentifier", req.receiver_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTION_INVITATION, to, move call, move about)? {
@@ -625,7 +625,7 @@ pub fn create_partner(req: CreatePartnerRequest) -> CreatePartnerResponse
     w.field("EmailVerificationCode", req.email_verification_code)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PARTNER, to, move call, move about)? {
@@ -1632,7 +1632,7 @@ pub fn get_verification(req: GetVerificationRequest) -> GetVerificationResponse
     w.begin_object()
     w.field("VerificationType", req.verification_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_VERIFICATION, to, move call, move about)? {
@@ -1933,7 +1933,7 @@ pub fn list_business_plan_history(req: ListBusinessPlanHistoryRequest) -> ListBu
     w.field_opt("PlanItemId", req.plan_item_id)
     w.field_opt("Type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUSINESS_PLAN_HISTORY, to, move call, move about)? {
@@ -2025,7 +2025,7 @@ pub fn list_business_plan_items(req: ListBusinessPlanItemsRequest) -> ListBusine
     w.field_opt("ContributionByItemId", req.contribution_by_item_id)
     w.field_opt("ContributionToItemId", req.contribution_to_item_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUSINESS_PLAN_ITEMS, to, move call, move about)? {
@@ -2109,7 +2109,7 @@ pub fn list_business_plans(req: ListBusinessPlansRequest) -> ListBusinessPlansRe
     w.field_opt("EndedAfter", req.ended_after)
     w.field_opt("EndedBefore", req.ended_before)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_BUSINESS_PLANS, to, move call, move about)? {
@@ -2273,7 +2273,7 @@ pub fn list_connection_invitations(req: ListConnectionInvitationsRequest) -> Lis
     w.field_opt("ParticipantType", req.participant_type)
     w.field_opt("Status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONNECTION_INVITATIONS, to, move call, move about)? {
@@ -2605,7 +2605,7 @@ pub fn put_business_plan_settings(req: PutBusinessPlanSettingsRequest) -> PutBus
     w.field_opt("AllowAwsEngagement", req.allow_aws_engagement)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_BUSINESS_PLAN_SETTINGS, to, move call, move about)? {
@@ -2652,7 +2652,7 @@ pub fn put_profile_visibility(req: PutProfileVisibilityRequest) -> PutProfileVis
     w.field_str("Identifier", req.identifier)
     w.field("Visibility", req.visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PROFILE_VISIBILITY, to, move call, move about)? {
@@ -2909,7 +2909,7 @@ pub fn start_profile_update_task(req: StartProfileUpdateTaskRequest) -> StartPro
     w.field_str("ClientToken", token)
     w.field("TaskDetails", req.task_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PROFILE_UPDATE_TASK, to, move call, move about)? {
@@ -3206,7 +3206,7 @@ pub fn update_business_plan(req: UpdateBusinessPlanRequest) -> UpdateBusinessPla
     w.field_opt("Location", req.location)
     w.field_opt("AnalysisDocument", req.analysis_document)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_BUSINESS_PLAN, to, move call, move about)? {
@@ -3318,7 +3318,7 @@ pub fn update_connection_preferences(req: UpdateConnectionPreferencesRequest) ->
     w.field("AccessType", req.access_type)
     w.field_opt("ExcludedParticipantIdentifiers", req.excluded_participant_identifiers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTION_PREFERENCES, to, move call, move about)? {

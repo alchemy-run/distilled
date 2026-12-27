@@ -37,7 +37,7 @@ pub fn approve_domain_outgoing_transfer(req: ApproveDomainOutgoingTransferReques
     w.field_opt("approveType", req.approve_type)
     w.field_opt("ident", req.ident)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(APPROVE_DOMAIN_OUTGOING_TRANSFER, to, move call, move about)? {
@@ -175,7 +175,7 @@ pub fn check_domain_configuration_rule(req: CheckDomainConfigurationRuleRequest)
     w.field_patch("owner", req.owner)
     w.field_patch("techAccount", req.tech_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHECK_DOMAIN_CONFIGURATION_RULE, to, move call, move about)? {
@@ -215,7 +215,7 @@ pub fn confirm_domain_zone_termination(req: ConfirmDomainZoneTerminationRequest)
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_DOMAIN_ZONE_TERMINATION, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn create_contact(req: CreateContactRequest) -> DomainContact
     w.field_patch("vat", req.vat)
     w.field_patch("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTACT, to, move call, move about)? {
@@ -384,7 +384,7 @@ pub fn create_domain_ds_record(req: CreateDomainDsRecordRequest) -> DomainTask
     w.begin_object()
     w.field("keys", req.keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN_DS_RECORD, to, move call, move about)? {
@@ -497,7 +497,7 @@ pub fn create_domain_order(req: CreateDomainOrderRequest) -> DomainOrderOrderRes
     w.field_patch("waiveRetractationPeriod", req.waive_retractation_period)
     w.field_patch("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN_ORDER, to, move call, move about)? {
@@ -808,7 +808,7 @@ pub fn create_record(req: CreateRecordRequest) -> DomainZoneRecord
     w.field_str("target", req.target)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RECORD, to, move call, move about)? {
@@ -848,7 +848,7 @@ pub fn create_redirection(req: CreateRedirectionRequest) -> DomainZoneRedirectio
     w.field_patch("title", req.title)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REDIRECTION, to, move call, move about)? {
@@ -1155,7 +1155,7 @@ pub fn edit_domain(req: EditDomainRequest) -> DomainDomainService
     w.field_opt("nameServerType", req.name_server_type)
     w.field_opt("transferLockStatus", req.transfer_lock_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_DOMAIN, to, move call, move about)? {
@@ -1309,7 +1309,7 @@ pub fn edit_redirection(req: EditRedirectionRequest) -> ()
     w.field_patch("title", req.title)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(EDIT_REDIRECTION, to, move call, move about)? {
@@ -3129,7 +3129,7 @@ pub fn put_domain_configuration_data(req: PutDomainConfigurationDataRequest) -> 
     w.begin_object()
     w.field_opt("customFields", req.custom_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DOMAIN_CONFIGURATION_DATA, to, move call, move about)? {
@@ -3164,7 +3164,7 @@ pub fn put_domain_configuration_obfuscated_emails(req: PutDomainConfigurationObf
     w.begin_object()
     w.field("contacts", req.contacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DOMAIN_CONFIGURATION_OBFUSCATED_EMAILS, to, move call, move about)? {
@@ -3199,7 +3199,7 @@ pub fn put_domain_configuration_optin(req: PutDomainConfigurationOptinRequest) -
     w.begin_object()
     w.field_opt("optin", req.optin)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DOMAIN_CONFIGURATION_OPTIN, to, move call, move about)? {
@@ -3416,7 +3416,7 @@ pub fn refresh_domain_configurations_obfuscated_email(req: RefreshDomainConfigur
     w.begin_object()
     w.field("contacts", req.contacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REFRESH_DOMAIN_CONFIGURATIONS_OBFUSCATED_EMAIL, to, move call, move about)? {
@@ -3481,7 +3481,7 @@ pub fn reset_domain_zone(req: ResetDomainZoneRequest) -> ()
     w.field_opt("DnsRecords", req.dns_records)
     w.field_opt("minimized", req.minimized)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESET_DOMAIN_ZONE, to, move call, move about)? {
@@ -3614,7 +3614,7 @@ pub fn update_contact(req: UpdateContactRequest) -> DomainContact
     w.field_patch("vat", req.vat)
     w.field_patch("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_CONTACT, to, move call, move about)? {

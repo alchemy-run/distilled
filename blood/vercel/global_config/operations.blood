@@ -725,7 +725,7 @@ pub fn patch_edge_config_items(req: PatchEdgeConfigItemsRequest) -> PatchEdgeCon
     w.begin_object()
     w.field("items", req.items)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
@@ -787,7 +787,7 @@ pub fn patch_edge_config_schema(req: PatchEdgeConfigSchemaRequest) -> Option<std
     w.begin_object()
     w.field("definition", req.definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PATCH_EDGE_CONFIG_SCHEMA, to, move call, move about)? {

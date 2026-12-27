@@ -86,7 +86,7 @@ pub fn associate_iam_role_to_resource(req: AssociateIamRoleToResourceInput) -> (
     w.field("awsIntegration", req.aws_integration)
     w.field_str("resourceArn", req.resource_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_IAM_ROLE_TO_RESOURCE, to, move call, move about)? {
@@ -267,7 +267,7 @@ pub fn create_autonomous_database(req: CreateAutonomousDatabaseInput) -> CreateA
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AUTONOMOUS_DATABASE, to, move call, move about)? {
@@ -370,7 +370,7 @@ pub fn create_autonomous_database_wallet(req: CreateAutonomousDatabaseWalletInpu
     w.field_opt("passwordSourceConfiguration", req.password_source_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_AUTONOMOUS_DATABASE_WALLET, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn create_cloud_autonomous_vm_cluster(req: CreateCloudAutonomousVmClusterInp
     w.field_opt("timeZone", req.time_zone)
     w.field("totalContainerDatabases", req.total_container_databases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLOUD_AUTONOMOUS_VM_CLUSTER, to, move call, move about)? {
@@ -490,7 +490,7 @@ pub fn create_cloud_exadata_infrastructure(req: CreateCloudExadataInfrastructure
     w.field_opt("databaseServerType", req.database_server_type)
     w.field_opt("storageServerType", req.storage_server_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLOUD_EXADATA_INFRASTRUCTURE, to, move call, move about)? {
@@ -561,7 +561,7 @@ pub fn create_cloud_vm_cluster(req: CreateCloudVmClusterInput) -> CreateCloudVmC
     w.field_str("clientToken", token)
     w.field_opt("scanListenerPortTcp", req.scan_listener_port_tcp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLOUD_VM_CLUSTER, to, move call, move about)? {
@@ -629,7 +629,7 @@ pub fn create_exadb_vm_cluster(req: CreateExadbVmClusterInput) -> CreateExadbVmC
     w.field_opt("timeZone", req.time_zone)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EXADB_VM_CLUSTER, to, move call, move about)? {
@@ -752,7 +752,7 @@ pub fn create_odb_network(req: CreateOdbNetworkInput) -> CreateOdbNetworkOutput
     w.field_opt("crossRegionS3RestoreSourcesToEnable", req.cross_region_s3_restore_sources_to_enable)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ODB_NETWORK, to, move call, move about)? {
@@ -1253,7 +1253,7 @@ pub fn disassociate_iam_role_from_resource(req: DisassociateIamRoleFromResourceI
     w.field("awsIntegration", req.aws_integration)
     w.field_str("resourceArn", req.resource_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISASSOCIATE_IAM_ROLE_FROM_RESOURCE, to, move call, move about)? {
@@ -2036,7 +2036,7 @@ pub fn initialize_service(req: InitializeServiceInput) -> ()
     w.field_opt("ociIdentityDomain", req.oci_identity_domain)
     w.field_opt("autonomousDatabaseOciAwsSecretsManagerIntegration", req.autonomous_database_oci_aws_secrets_manager_integration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(INITIALIZE_SERVICE, to, move call, move about)? {
@@ -2082,7 +2082,7 @@ pub fn list_autonomous_database_backups(req: ListAutonomousDatabaseBackupsInput)
     w.field_opt("status", req.status)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AUTONOMOUS_DATABASE_BACKUPS, to, move call, move about)? {
@@ -2160,7 +2160,7 @@ pub fn list_autonomous_database_character_sets(req: ListAutonomousDatabaseCharac
     w.field_opt("nextToken", req.next_token)
     w.field_opt("characterSetType", req.character_set_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AUTONOMOUS_DATABASE_CHARACTER_SETS, to, move call, move about)? {
@@ -2551,7 +2551,7 @@ pub fn list_autonomous_database_versions(req: ListAutonomousDatabaseVersionsInpu
     w.field_opt("nextToken", req.next_token)
     w.field_opt("dbWorkload", req.db_workload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AUTONOMOUS_DATABASE_VERSIONS, to, move call, move about)? {
@@ -3265,7 +3265,7 @@ pub fn list_exascale_db_storage_vaults(req: ListExascaleDbStorageVaultsInput) ->
     w.field_opt("cloudExadataInfrastructureId", req.cloud_exadata_infrastructure_id)
     w.field_opt("vaultType", req.vault_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_EXASCALE_DB_STORAGE_VAULTS, to, move call, move about)? {
@@ -3943,7 +3943,7 @@ pub fn restore_autonomous_database(req: RestoreAutonomousDatabaseInput) -> Resto
     w.field_str("autonomousDatabaseId", req.autonomous_database_id)
     w.field_str("timestamp", req.timestamp)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RESTORE_AUTONOMOUS_DATABASE, to, move call, move about)? {
@@ -4081,7 +4081,7 @@ pub fn start_autonomous_database_refresh(req: StartAutonomousDatabaseRefreshInpu
     w.field_str("autonomousDatabaseId", req.autonomous_database_id)
     w.field_opt("timeOfRefreshCutoff", req.time_of_refresh_cutoff)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_AUTONOMOUS_DATABASE_REFRESH, to, move call, move about)? {
@@ -4425,7 +4425,7 @@ pub fn update_autonomous_database(req: UpdateAutonomousDatabaseInput) -> UpdateA
     w.field_opt("adminPasswordSource", req.admin_password_source)
     w.field_opt("adminPasswordSourceConfiguration", req.admin_password_source_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_AUTONOMOUS_DATABASE, to, move call, move about)? {
@@ -4523,7 +4523,7 @@ pub fn update_cloud_autonomous_vm_cluster(req: UpdateCloudAutonomousVmClusterInp
     w.field_opt("maintenanceWindow", req.maintenance_window)
     w.field_opt("totalContainerDatabases", req.total_container_databases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLOUD_AUTONOMOUS_VM_CLUSTER, to, move call, move about)? {
@@ -4572,7 +4572,7 @@ pub fn update_cloud_exadata_infrastructure(req: UpdateCloudExadataInfrastructure
     w.field_opt("maintenanceWindow", req.maintenance_window)
     w.field_opt("storageCount", req.storage_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLOUD_EXADATA_INFRASTRUCTURE, to, move call, move about)? {
@@ -4671,7 +4671,7 @@ pub fn update_cloud_vm_cluster(req: UpdateCloudVmClusterInput) -> UpdateCloudVmC
     w.field_opt("memorySizeInGBs", req.memory_size_in_g_bs)
     w.field_opt("storageSizeInGBs", req.storage_size_in_g_bs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CLOUD_VM_CLUSTER, to, move call, move about)? {
@@ -4726,7 +4726,7 @@ pub fn update_exadb_vm_cluster(req: UpdateExadbVmClusterInput) -> UpdateExadbVmC
     w.field_opt("updateAction", req.update_action)
     w.field_opt("vmFileSystemStorageTotalSizeInGBs", req.vm_file_system_storage_total_size_in_g_bs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EXADB_VM_CLUSTER, to, move call, move about)? {
@@ -4883,7 +4883,7 @@ pub fn update_odb_network(req: UpdateOdbNetworkInput) -> UpdateOdbNetworkOutput
     w.field_opt("crossRegionS3RestoreSourcesToEnable", req.cross_region_s3_restore_sources_to_enable)
     w.field_opt("crossRegionS3RestoreSourcesToDisable", req.cross_region_s3_restore_sources_to_disable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ODB_NETWORK, to, move call, move about)? {

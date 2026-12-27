@@ -46,7 +46,7 @@ pub fn create_data_quality_check(req: CreateDataQualityCheckRequest) -> DataQual
     w.field("kind", req.kind)
     w.field_opt("clusterId", req.cluster_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_QUALITY_CHECK, to, move call, move about)? {
@@ -385,7 +385,7 @@ pub fn update_data_quality_check(req: UpdateDataQualityCheckRequest) -> DataQual
     w.field_opt("category", req.category)
     w.field_opt("clusterId", req.cluster_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATA_QUALITY_CHECK, to, move call, move about)? {

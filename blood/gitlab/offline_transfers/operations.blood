@@ -108,7 +108,7 @@ pub fn create_offline_import(req: CreateOfflineImportRequest) -> APIEntitiesBulk
     w.field_opt("entities", req.entities)
     w.field_patch("import_all", req.import_all)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OFFLINE_IMPORT, to, move call, move about)? {

@@ -782,7 +782,7 @@ pub fn create_ig_user_for_ig_only_api_subscribed_apps(req: CreateIGUserForIGOnly
     w.begin_object()
     w.field("subscribed_fields", req.subscribed_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IG_USER_FOR_IG_ONLY_API_SUBSCRIBED_APPS, to, move call, move about)? {
@@ -1297,7 +1297,7 @@ pub fn create_ig_user_subscribed_apps(req: CreateIGUserSubscribedAppsRequest) ->
     w.begin_object()
     w.field("subscribed_fields", req.subscribed_fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IG_USER_SUBSCRIBED_APPS, to, move call, move about)? {
@@ -1369,7 +1369,7 @@ pub fn create_ig_user_upcoming_events(req: CreateIGUserUpcomingEventsRequest) ->
     w.field_str("start_time", req.start_time)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IG_USER_UPCOMING_EVENTS, to, move call, move about)? {
@@ -1441,7 +1441,7 @@ pub fn create_instagram_business_asset_agencies(req: CreateInstagramBusinessAsse
     w.field_str("business", req.business)
     w.field("permitted_tasks", req.permitted_tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTAGRAM_BUSINESS_ASSET_AGENCIES, to, move call, move about)? {
@@ -1476,7 +1476,7 @@ pub fn create_instagram_business_asset_assigned_users(req: CreateInstagramBusine
     w.field_opt("tasks", req.tasks)
     w.field("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTAGRAM_BUSINESS_ASSET_ASSIGNED_USERS, to, move call, move about)? {
@@ -6974,7 +6974,7 @@ pub fn update_ig_media(req: UpdateIGMediaRequest) -> GraphSuccess
     w.field_opt("comment_enabled", req.comment_enabled)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_IG_MEDIA, to, move call, move about)? {
@@ -7044,7 +7044,7 @@ pub fn update_ig_upcoming_event(req: UpdateIGUpcomingEventRequest) -> GraphSucce
     w.field_str("start_time", req.start_time)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_IG_UPCOMING_EVENT, to, move call, move about)? {

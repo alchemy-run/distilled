@@ -1606,7 +1606,7 @@ pub fn set_iam_policy_deployments(req: SetIamPolicyDeploymentsRequest) -> Policy
     w.field_opt("policy", req.policy)
     w.field_opt("bindings", req.bindings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_DEPLOYMENTS, to, move call, move about)? {

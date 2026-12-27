@@ -48,7 +48,7 @@ pub fn create_organizations_admin_access_bindings(req: CreateOrganizationsAdminA
     w.field_opt("userGroup", req.user_group)
     w.field_opt("organizationRoles", req.organization_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ADMIN_ACCESS_BINDINGS, to, move call, move about)? {
@@ -104,7 +104,7 @@ pub fn create_organizations_analytics_account_links(req: CreateOrganizationsAnal
     w.field_opt("displayName", req.display_name)
     w.field_opt("analyticsAccount", req.analytics_account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_ANALYTICS_ACCOUNT_LINKS, to, move call, move about)? {
@@ -209,7 +209,7 @@ pub fn create_organizations_user_groups_members(req: CreateOrganizationsUserGrou
     w.field_opt("name", req.name)
     w.field_opt("userEmail", req.user_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_USER_GROUPS_MEMBERS, to, move call, move about)? {
@@ -909,7 +909,7 @@ pub fn patch_organizations_admin_access_bindings(req: PatchOrganizationsAdminAcc
     w.field_opt("userGroup", req.user_group)
     w.field_opt("organizationRoles", req.organization_roles)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_ADMIN_ACCESS_BINDINGS, to, move call, move about)? {
@@ -1016,7 +1016,7 @@ pub fn patch_organizations_user_groups_members(req: PatchOrganizationsUserGroups
     w.field_opt("userGroup", req.user_group)
     w.field_opt("userEmail", req.user_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_USER_GROUPS_MEMBERS, to, move call, move about)? {
@@ -1121,7 +1121,7 @@ pub fn set_property_service_level_organizations_analytics_account_links(req: Set
     w.field_opt("serviceLevel", req.service_level)
     w.field_opt("analyticsProperty", req.analytics_property)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_PROPERTY_SERVICE_LEVEL_ORGANIZATIONS_ANALYTICS_ACCOUNT_LINKS, to, move call, move about)? {

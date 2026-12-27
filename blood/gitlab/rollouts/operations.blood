@@ -40,7 +40,7 @@ pub fn update_rollout(req: UpdateRolloutRequest) -> APIEntitiesCdRollout
     w.field_patch("value", req.value)
     w.field_patch("channel_tokens", req.channel_tokens)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ROLLOUT, to, move call, move about)? {

@@ -180,7 +180,7 @@ pub fn create_variant_analysis(req: CreateVariantAnalysisRequest) -> CodeScannin
     w.field_opt("repository_lists", req.repository_lists)
     w.field_opt("repository_owners", req.repository_owners)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VARIANT_ANALYSIS, to, move call, move about)? {
@@ -1171,7 +1171,7 @@ pub fn update_ai_scan_enablement(req: UpdateAiScanEnablementRequest) -> CodeScan
     w.field_opt("repository_scan", req.repository_scan)
     w.field_opt("scheduled_repository_scan", req.scheduled_repository_scan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_SCAN_ENABLEMENT, to, move call, move about)? {
@@ -1211,7 +1211,7 @@ pub fn update_ai_scan_enablement_for_org(req: UpdateAiScanEnablementForOrgReques
     w.field_opt("pr_scan", req.pr_scan)
     w.field_opt("repository_scan", req.repository_scan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AI_SCAN_ENABLEMENT_FOR_ORG, to, move call, move about)? {
@@ -1257,7 +1257,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> CodeScanningAlert
     w.field_opt("create_request", req.create_request)
     w.field_opt("assignees", req.assignees)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ALERT, to, move call, move about)? {
@@ -1302,7 +1302,7 @@ pub fn update_default_setup(req: UpdateDefaultSetupRequest) -> std.json.Value
     w.field_opt("threat_model", req.threat_model)
     w.field_opt("languages", req.languages)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEFAULT_SETUP, to, move call, move about)? {

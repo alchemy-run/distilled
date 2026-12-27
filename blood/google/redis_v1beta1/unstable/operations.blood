@@ -45,7 +45,7 @@ pub fn add_auth_token_projects_locations_clusters_token_auth_users(req: AddAuthT
     w.begin_object()
     w.field_opt("authToken", req.auth_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_AUTH_TOKEN_PROJECTS_LOCATIONS_CLUSTERS_TOKEN_AUTH_USERS, to, move call, move about)? {
@@ -268,7 +268,7 @@ pub fn create_projects_locations_acl_policies(req: CreateProjectsLocationsAclPol
     w.field_opt("name", req.name)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_ACL_POLICIES, to, move call, move about)? {
@@ -374,7 +374,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     w.field_opt("simulateMaintenanceEvent", req.simulate_maintenance_event)
     w.field_opt("allowFewerZonesDeployment", req.allow_fewer_zones_deployment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -470,7 +470,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     w.field_opt("currentLocationId", req.current_location_id)
     w.field_opt("tier", req.tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -945,7 +945,7 @@ pub fn failover_projects_locations_instances(req: FailoverProjectsLocationsInsta
     w.begin_object()
     w.field_opt("dataProtectionMode", req.data_protection_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FAILOVER_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -2237,7 +2237,7 @@ pub fn patch_projects_locations_acl_policies(req: PatchProjectsLocationsAclPolic
     w.field_opt("clusterAclPolicyAttachments", req.cluster_acl_policy_attachments)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_ACL_POLICIES, to, move call, move about)? {
@@ -2339,7 +2339,7 @@ pub fn patch_projects_locations_clusters(req: PatchProjectsLocationsClustersRequ
     w.field_opt("simulateMaintenanceEvent", req.simulate_maintenance_event)
     w.field_opt("allowFewerZonesDeployment", req.allow_fewer_zones_deployment)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2430,7 +2430,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     w.field_opt("currentLocationId", req.current_location_id)
     w.field_opt("tier", req.tier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {
@@ -2481,7 +2481,7 @@ pub fn reschedule_cluster_maintenance_projects_locations_clusters(req: Reschedul
     w.field_opt("scheduleTime", req.schedule_time)
     w.field_opt("rescheduleType", req.reschedule_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESCHEDULE_CLUSTER_MAINTENANCE_PROJECTS_LOCATIONS_CLUSTERS, to, move call, move about)? {
@@ -2532,7 +2532,7 @@ pub fn reschedule_maintenance_projects_locations_instances(req: RescheduleMainte
     w.field_opt("scheduleTime", req.schedule_time)
     w.field_opt("rescheduleType", req.reschedule_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESCHEDULE_MAINTENANCE_PROJECTS_LOCATIONS_INSTANCES, to, move call, move about)? {

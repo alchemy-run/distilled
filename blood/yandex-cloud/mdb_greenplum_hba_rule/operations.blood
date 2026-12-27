@@ -36,7 +36,7 @@ pub fn create_hba_rule(req: CreateHBARuleRequest) -> CreateHBARuleResponse
     w.begin_object()
     w.field_opt("hbaRule", req.hba_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HBA_RULE, to, move call, move about)? {
@@ -162,7 +162,7 @@ pub fn update_batch(req: UpdateBatchRequest) -> UpdateBatchResponse
     w.begin_object()
     w.field_opt("hbaRules", req.hba_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_BATCH, to, move call, move about)? {
@@ -197,7 +197,7 @@ pub fn update_hba_rule(req: UpdateHBARuleRequest) -> UpdateHBARuleResponse
     w.begin_object()
     w.field_opt("hbaRule", req.hba_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HBA_RULE, to, move call, move about)? {

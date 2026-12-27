@@ -44,7 +44,7 @@ pub fn create_signaling_channel(req: CreateSignalingChannelInput) -> CreateSigna
     w.field_opt("SingleMasterConfiguration", req.single_master_configuration)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SIGNALING_CHANNEL, to, move call, move about)? {
@@ -102,7 +102,7 @@ pub fn create_stream(req: CreateStreamInput) -> CreateStreamOutput
     w.field_opt("Tags", req.tags)
     w.field_opt("StreamStorageConfiguration", req.stream_storage_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_STREAM, to, move call, move about)? {
@@ -710,7 +710,7 @@ pub fn get_data_endpoint(req: GetDataEndpointInput) -> GetDataEndpointOutput
     w.field_opt("StreamARN", req.stream_arn)
     w.field("APIName", req.api_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DATA_ENDPOINT, to, move call, move about)? {
@@ -766,7 +766,7 @@ pub fn get_signaling_channel_endpoint(req: GetSignalingChannelEndpointInput) -> 
     w.field_str("ChannelARN", req.channel_arn)
     w.field_opt("SingleMasterChannelEndpointConfiguration", req.single_master_channel_endpoint_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SIGNALING_CHANNEL_ENDPOINT, to, move call, move about)? {
@@ -889,7 +889,7 @@ pub fn list_signaling_channels(req: ListSignalingChannelsInput) -> ListSignaling
     w.field_opt("NextToken", req.next_token)
     w.field_opt("ChannelNameCondition", req.channel_name_condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SIGNALING_CHANNELS, to, move call, move about)? {
@@ -965,7 +965,7 @@ pub fn list_streams(req: ListStreamsInput) -> ListStreamsOutput
     w.field_opt("NextToken", req.next_token)
     w.field_opt("StreamNameCondition", req.stream_name_condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_STREAMS, to, move call, move about)? {
@@ -1149,7 +1149,7 @@ pub fn start_edge_configuration_update(req: StartEdgeConfigurationUpdateInput) -
     w.field_opt("StreamARN", req.stream_arn)
     w.field("EdgeConfig", req.edge_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_EDGE_CONFIGURATION_UPDATE, to, move call, move about)? {
@@ -1424,7 +1424,7 @@ pub fn update_data_retention(req: UpdateDataRetentionInput) -> ()
     w.field("Operation", req.operation)
     w.field("DataRetentionChangeInHours", req.data_retention_change_in_hours)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATA_RETENTION, to, move call, move about)? {
@@ -1474,7 +1474,7 @@ pub fn update_image_generation_configuration(req: UpdateImageGenerationConfigura
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("ImageGenerationConfiguration", req.image_generation_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_IMAGE_GENERATION_CONFIGURATION, to, move call, move about)? {
@@ -1530,7 +1530,7 @@ pub fn update_media_storage_configuration(req: UpdateMediaStorageConfigurationIn
     w.field_str("ChannelARN", req.channel_arn)
     w.field("MediaStorageConfiguration", req.media_storage_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MEDIA_STORAGE_CONFIGURATION, to, move call, move about)? {
@@ -1579,7 +1579,7 @@ pub fn update_notification_configuration(req: UpdateNotificationConfigurationInp
     w.field_opt("StreamARN", req.stream_arn)
     w.field_opt("NotificationConfiguration", req.notification_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NOTIFICATION_CONFIGURATION, to, move call, move about)? {
@@ -1747,7 +1747,7 @@ pub fn update_stream_storage_configuration(req: UpdateStreamStorageConfiguration
     w.field_str("CurrentVersion", req.current_version)
     w.field("StreamStorageConfiguration", req.stream_storage_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_STREAM_STORAGE_CONFIGURATION, to, move call, move about)? {

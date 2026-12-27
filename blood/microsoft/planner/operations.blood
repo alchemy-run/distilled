@@ -91,7 +91,7 @@ pub fn create_buckets_tasks(req: CreateBucketsTasksRequest) -> CreateBucketsTask
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUCKETS_TASKS, to, move call, move about)? {
@@ -126,7 +126,7 @@ pub fn create_plans(req: CreatePlansRequest) -> CreatePlansResponse
     w.field_patch("owner", req.owner)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLANS, to, move call, move about)? {
@@ -224,7 +224,7 @@ pub fn create_plans_buckets_tasks(req: CreatePlansBucketsTasksRequest) -> Create
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLANS_BUCKETS_TASKS, to, move call, move about)? {
@@ -281,7 +281,7 @@ pub fn create_plans_tasks(req: CreatePlansTasksRequest) -> CreatePlansTasksRespo
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLANS_TASKS, to, move call, move about)? {
@@ -332,7 +332,7 @@ pub fn create_tasks(req: CreateTasksRequest) -> CreateTasksResponse
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS, to, move call, move about)? {
@@ -3206,7 +3206,7 @@ pub fn update_buckets_tasks(req: UpdateBucketsTasksRequest) -> UpdateBucketsTask
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUCKETS_TASKS, to, move call, move about)? {
@@ -3331,7 +3331,7 @@ pub fn update_buckets_tasks_details(req: UpdateBucketsTasksDetailsRequest) -> Up
     w.field_patch("previewType", req.preview_type)
     w.field_patch("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -3484,7 +3484,7 @@ pub fn update_plans(req: UpdatePlansRequest) -> UpdatePlansResponse
     w.field_patch("owner", req.owner)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLANS, to, move call, move about)? {
@@ -3584,7 +3584,7 @@ pub fn update_plans_buckets_tasks(req: UpdatePlansBucketsTasksRequest) -> Update
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLANS_BUCKETS_TASKS, to, move call, move about)? {
@@ -3715,7 +3715,7 @@ pub fn update_plans_buckets_tasks_details(req: UpdatePlansBucketsTasksDetailsReq
     w.field_patch("previewType", req.preview_type)
     w.field_patch("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -3858,7 +3858,7 @@ pub fn update_plans_tasks(req: UpdatePlansTasksRequest) -> UpdatePlansTasksRespo
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLANS_TASKS, to, move call, move about)? {
@@ -3900,7 +3900,7 @@ pub fn update_plans_tasks_details(req: UpdatePlansTasksDetailsRequest) -> Update
     w.field_patch("previewType", req.preview_type)
     w.field_patch("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -3998,7 +3998,7 @@ pub fn update_tasks(req: UpdateTasksRequest) -> UpdateTasksResponse
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -4123,7 +4123,7 @@ pub fn update_tasks_details(req: UpdateTasksDetailsRequest) -> UpdateTasksDetail
     w.field_patch("previewType", req.preview_type)
     w.field_patch("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))

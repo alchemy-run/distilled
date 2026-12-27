@@ -302,7 +302,7 @@ pub fn insert_accounts_lfp_stores(req: InsertAccountsLfpStoresRequest) -> LfpSto
     w.field_opt("storeAddress", req.store_address)
     w.field_opt("placeId", req.place_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_ACCOUNTS_LFP_STORES, to, move call, move about)? {

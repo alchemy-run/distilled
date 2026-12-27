@@ -37,7 +37,7 @@ pub fn add_resource(req: AddResourceRequest) -> AddResourceResponse
     w.field_opt("communityId", req.community_id)
     w.field_opt("resourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_RESOURCE, to, move call, move about)? {
@@ -362,7 +362,7 @@ pub fn remove_resource(req: RemoveResourceRequest) -> RemoveResourceResponse
     w.field_opt("communityId", req.community_id)
     w.field_opt("resourceType", req.resource_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REMOVE_RESOURCE, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {

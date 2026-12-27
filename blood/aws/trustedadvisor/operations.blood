@@ -905,7 +905,7 @@ pub fn update_organization_recommendation_lifecycle(req: UpdateOrganizationRecom
     w.field_opt("updateReason", req.update_reason)
     w.field_opt("updateReasonCode", req.update_reason_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ORGANIZATION_RECOMMENDATION_LIFECYCLE, to, move call, move about)? {
@@ -965,7 +965,7 @@ pub fn update_recommendation_lifecycle(req: UpdateRecommendationLifecycleRequest
     w.field_opt("updateReason", req.update_reason)
     w.field_opt("updateReasonCode", req.update_reason_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RECOMMENDATION_LIFECYCLE, to, move call, move about)? {

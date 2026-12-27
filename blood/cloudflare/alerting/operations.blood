@@ -132,7 +132,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     w.field("mechanisms", req.mechanisms)
     w.field_str("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POLICY, to, move call, move about)? {
@@ -826,7 +826,7 @@ pub fn test_policy(req: TestPolicyRequest) -> DeleteDestinationPagerdutyResponse
     w.field_opt("state_correlation_id", req.state_correlation_id)
     w.field_opt("state_event", req.state_event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_POLICY, to, move call, move about)? {
@@ -960,7 +960,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     w.field_opt("mechanisms", req.mechanisms)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_POLICY, to, move call, move about)? {

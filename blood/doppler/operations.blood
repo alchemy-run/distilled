@@ -103,7 +103,7 @@ pub fn add_webhook(req: AddWebhookRequest) -> std.json.Value
     w.field_opt("enableConfigs", req.enable_configs)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_WEBHOOK, to, move call, move about)? {
@@ -553,7 +553,7 @@ pub fn create_change_request_policy(req: CreateChangeRequestPolicyRequest) -> Cr
     w.field("rules", req.rules)
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHANGE_REQUEST_POLICY, to, move call, move about)? {
@@ -620,7 +620,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     w.field_opt("personal_configs", req.personal_configs)
     w.field_opt("default_secret_visibility", req.default_secret_visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -690,7 +690,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> CreateIntegrationRes
     w.field_str("name", req.name)
     w.field_opt("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTEGRATION, to, move call, move about)? {
@@ -728,7 +728,7 @@ pub fn create_integrations_integration_member(req: CreateIntegrationsIntegration
     w.field_str("slug", req.slug)
     w.field_str("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INTEGRATIONS_INTEGRATION_MEMBER, to, move call, move about)? {
@@ -798,7 +798,7 @@ pub fn create_sync(req: CreateSyncRequest) -> CreateSyncResponse
     w.field_opt("import_option", req.import_option)
     w.field_opt("await_initial_sync", req.await_initial_sync)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SYNC, to, move call, move about)? {
@@ -836,7 +836,7 @@ pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
     w.field_opt("color", req.color)
     w.field_opt("slug", req.slug)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAG, to, move call, move about)? {
@@ -2198,7 +2198,7 @@ pub fn groups_add_member(req: GroupsAddMemberRequest) -> ()
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GROUPS_ADD_MEMBER, to, move call, move about)? {
@@ -2714,7 +2714,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id(req: Post
     w.begin_object()
     w.field("assigned", req.assigned)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POST_V3WORKPLACECHANGE_REQUESTSCHANGE_REQUEST_CHANGE_REQUEST_ID, to, move call, move about)? {
@@ -2838,7 +2838,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id_unitsunit
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(POST_V3WORKPLACECHANGE_REQUESTSCHANGE_REQUEST_CHANGE_REQUEST_ID_UNITSUNIT_UNIT_ID_STATUS, to, move call, move about)? {
@@ -2875,7 +2875,7 @@ pub fn post_v3workplaceservice_accountsservice_account_service_account_identitie
     w.field("config", req.config)
     w.field("ttl_seconds", req.ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_V3WORKPLACESERVICE_ACCOUNTSSERVICE_ACCOUNT_SERVICE_ACCOUNT_IDENTITIES, to, move call, move about)? {
@@ -2911,7 +2911,7 @@ pub fn project_members_add(req: ProjectMembersAddRequest) -> ProjectMembersAddRe
     w.field_opt("role", req.role)
     w.field_opt("environments", req.environments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROJECT_MEMBERS_ADD, to, move call, move about)? {
@@ -3600,7 +3600,7 @@ pub fn put_v3workplaceservice_accountsservice_account_service_account_identities
     w.field("config", req.config)
     w.field("ttl_seconds", req.ttl_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_V3WORKPLACESERVICE_ACCOUNTSSERVICE_ACCOUNT_SERVICE_ACCOUNT_IDENTITIESIDENTITY_IDENTITY, to, move call, move about)? {
@@ -3637,7 +3637,7 @@ pub fn rename_environment(req: RenameEnvironmentRequest) -> RenameEnvironmentRes
     w.field_opt("personal_configs", req.personal_configs)
     w.field_opt("default_secret_visibility", req.default_secret_visibility)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RENAME_ENVIRONMENT, to, move call, move about)? {
@@ -4113,7 +4113,7 @@ pub fn service_tokens_create(req: ServiceTokensCreateRequest) -> ServiceTokensCr
     w.field_opt("expire_at", req.expire_at)
     w.field_opt("access", req.access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SERVICE_TOKENS_CREATE, to, move call, move about)? {
@@ -4310,7 +4310,7 @@ pub fn update_change_request_policy(req: UpdateChangeRequestPolicyRequest) -> Up
     w.field("rules", req.rules)
     w.field("targets", req.targets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CHANGE_REQUEST_POLICY, to, move call, move about)? {
@@ -4563,7 +4563,7 @@ pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
     w.field_opt("name", req.name)
     w.field_opt("color", req.color)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TAG, to, move call, move about)? {
@@ -4647,7 +4647,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> std.json.Value
     w.field_opt("enableConfigs", req.enable_configs)
     w.field_opt("disableConfigs", req.disable_configs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WEBHOOK, to, move call, move about)? {

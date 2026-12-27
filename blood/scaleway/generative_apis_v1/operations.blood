@@ -110,7 +110,7 @@ pub fn set_consumption_limits(req: SetConsumptionLimitsRequest) -> ConsumptionLi
     w.field_opt("project_id", req.project_id)
     w.field_opt("limits", req.limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_CONSUMPTION_LIMITS, to, move call, move about)? {

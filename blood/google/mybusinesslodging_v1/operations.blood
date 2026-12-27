@@ -153,7 +153,7 @@ pub fn update_lodging_locations(req: UpdateLodgingLocationsRequest) -> Lodging
     w.field_opt("activities", req.activities)
     w.field_opt("services", req.services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LODGING_LOCATIONS, to, move call, move about)? {

@@ -35,7 +35,7 @@ pub fn create_http_router(req: CreateHttpRouterRequest) -> CreateHttpRouterRespo
     w.field_opt("virtualHosts", req.virtual_hosts)
     w.field_opt("routeOptions", req.route_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HTTP_ROUTER, to, move call, move about)? {
@@ -272,7 +272,7 @@ pub fn update_http_router(req: UpdateHttpRouterRequest) -> UpdateHttpRouterRespo
     w.field_opt("virtualHosts", req.virtual_hosts)
     w.field_opt("routeOptions", req.route_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HTTP_ROUTER, to, move call, move about)? {

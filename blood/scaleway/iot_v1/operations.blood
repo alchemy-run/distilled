@@ -88,7 +88,7 @@ pub fn create_hub(req: CreateHubRequest) -> Hub
     w.field_patch("events_topic_prefix", req.events_topic_prefix)
     w.field_patch("twins_graphite_config", req.twins_graphite_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HUB, to, move call, move about)? {
@@ -130,7 +130,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     w.field_str("hub_id", req.hub_id)
     w.field_str("topic_prefix", req.topic_prefix)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK, to, move call, move about)? {
@@ -179,7 +179,7 @@ pub fn create_route(req: CreateRouteRequest) -> Route
     w.field_patch("db_config", req.db_config)
     w.field_patch("rest_config", req.rest_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ROUTE, to, move call, move about)? {
@@ -1451,7 +1451,7 @@ pub fn update_hub(req: UpdateHubRequest) -> Hub
     w.field_patch("enable_device_auto_provisioning", req.enable_device_auto_provisioning)
     w.field_patch("twins_graphite_config", req.twins_graphite_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HUB, to, move call, move about)? {
@@ -1495,7 +1495,7 @@ pub fn update_route(req: UpdateRouteRequest) -> Route
     w.field_patch("db_config", req.db_config)
     w.field_patch("rest_config", req.rest_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ROUTE, to, move call, move about)? {

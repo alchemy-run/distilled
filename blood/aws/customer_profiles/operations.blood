@@ -164,7 +164,7 @@ pub fn batch_get_calculated_attribute_for_profile(req: BatchGetCalculatedAttribu
     w.field("ProfileIds", req.profile_ids)
     w.field_opt("ConditionOverrides", req.condition_overrides)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_CALCULATED_ATTRIBUTE_FOR_PROFILE, to, move call, move about)? {
@@ -229,7 +229,7 @@ pub fn batch_get_intent_for_profile(req: BatchGetIntentForProfileRequest) -> Bat
     w.field_str("KeyName", req.key_name)
     w.field("KeyValues", req.key_values)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GET_INTENT_FOR_PROFILE, to, move call, move about)? {
@@ -545,7 +545,7 @@ pub fn create_domain_layout(req: CreateDomainLayoutRequest) -> CreateDomainLayou
     w.field("Layout", req.layout)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DOMAIN_LAYOUT, to, move call, move about)? {
@@ -733,7 +733,7 @@ pub fn create_event_trigger(req: CreateEventTriggerRequest) -> CreateEventTrigge
     w.field_opt("EventTriggerLimits", req.event_trigger_limits)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EVENT_TRIGGER, to, move call, move about)? {
@@ -870,7 +870,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     w.field_opt("ProfileType", req.profile_type)
     w.field_opt("EngagementPreferences", req.engagement_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROFILE, to, move call, move about)? {
@@ -1042,7 +1042,7 @@ pub fn create_recommender_schema(req: CreateRecommenderSchemaRequest) -> CreateR
     w.field("Fields", req.fields)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RECOMMENDER_SCHEMA, to, move call, move about)? {
@@ -1219,7 +1219,7 @@ pub fn create_segment_snapshot(req: CreateSegmentSnapshotRequest) -> CreateSegme
     w.field_opt("RoleArn", req.role_arn)
     w.field_opt("DestinationUri", req.destination_uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SEGMENT_SNAPSHOT, to, move call, move about)? {
@@ -1276,7 +1276,7 @@ pub fn create_upload_job(req: CreateUploadJobRequest) -> CreateUploadJobResponse
     w.field_str("UniqueKey", req.unique_key)
     w.field_opt("DataExpiry", req.data_expiry)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_UPLOAD_JOB, to, move call, move about)? {
@@ -3689,7 +3689,7 @@ pub fn get_similar_profiles(req: GetSimilarProfilesRequest) -> GetSimilarProfile
     w.field_str("SearchKey", req.search_key)
     w.field_str("SearchValue", req.search_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_SIMILAR_PROFILES, to, move call, move about)? {
@@ -5092,7 +5092,7 @@ pub fn list_profile_history_records(req: ListProfileHistoryRecordsRequest) -> Li
     w.field_opt("ActionType", req.action_type)
     w.field_opt("PerformedBy", req.performed_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PROFILE_HISTORY_RECORDS, to, move call, move about)? {
@@ -6178,7 +6178,7 @@ pub fn put_domain_object_type(req: PutDomainObjectTypeRequest) -> PutDomainObjec
     w.field("Fields", req.fields)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_DOMAIN_OBJECT_TYPE, to, move call, move about)? {
@@ -6432,7 +6432,7 @@ pub fn put_profile_object_type(req: PutProfileObjectTypeRequest) -> PutProfileOb
     w.field_opt("Keys", req.keys)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_PROFILE_OBJECT_TYPE, to, move call, move about)? {
@@ -6496,7 +6496,7 @@ pub fn put_segment_subscription(req: PutSegmentSubscriptionRequest) -> PutSegmen
     w.begin_object()
     w.field_opt("ScheduleConfiguration", req.schedule_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_SEGMENT_SUBSCRIPTION, to, move call, move about)? {
@@ -6562,7 +6562,7 @@ pub fn search_profiles(req: SearchProfilesRequest) -> SearchProfilesResponse
     w.field_opt("AdditionalSearchKeys", req.additional_search_keys)
     w.field_opt("LogicalOperator", req.logical_operator)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_PROFILES, to, move call, move about)? {
@@ -7110,7 +7110,7 @@ pub fn update_domain_layout(req: UpdateDomainLayoutRequest) -> UpdateDomainLayou
     w.field_opt("LayoutType", req.layout_type)
     w.field_opt("Layout", req.layout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DOMAIN_LAYOUT, to, move call, move about)? {
@@ -7229,7 +7229,7 @@ pub fn update_event_trigger(req: UpdateEventTriggerRequest) -> UpdateEventTrigge
     w.field_opt("IntentFilterDefinition", req.intent_filter_definition)
     w.field_opt("EventTriggerLimits", req.event_trigger_limits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_TRIGGER, to, move call, move about)? {
@@ -7310,7 +7310,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     w.field_opt("ProfileType", req.profile_type)
     w.field_opt("EngagementPreferences", req.engagement_preferences)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROFILE, to, move call, move about)? {

@@ -848,7 +848,7 @@ pub fn list_control_operations(req: ListControlOperationsInput) -> ListControlOp
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CONTROL_OPERATIONS, to, move call, move about)? {
@@ -935,7 +935,7 @@ pub fn list_enabled_baselines(req: ListEnabledBaselinesInput) -> ListEnabledBase
     w.field_opt("maxResults", req.max_results)
     w.field_opt("includeChildren", req.include_children)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENABLED_BASELINES, to, move call, move about)? {
@@ -1024,7 +1024,7 @@ pub fn list_enabled_controls(req: ListEnabledControlsInput) -> ListEnabledContro
     w.field_opt("filter", req.filter)
     w.field_opt("includeChildren", req.include_children)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ENABLED_CONTROLS, to, move call, move about)? {
@@ -1108,7 +1108,7 @@ pub fn list_landing_zone_operations(req: ListLandingZoneOperationsInput) -> List
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LANDING_ZONE_OPERATIONS, to, move call, move about)? {

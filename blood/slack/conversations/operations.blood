@@ -698,7 +698,7 @@ pub fn create_canvase(req: CreateCanvaseRequest) -> CreateCanvaseResponse
     w.field_opt("document_content", req.document_content)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CANVASE, to, move call, move about)? {
@@ -1323,7 +1323,7 @@ pub fn set_external_invite_permissions(req: SetExternalInvitePermissionsRequest)
     w.field_str("target_team", req.target_team)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_EXTERNAL_INVITE_PERMISSIONS, to, move call, move about)? {

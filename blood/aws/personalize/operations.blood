@@ -415,7 +415,7 @@ pub fn create_dataset_export_job(req: CreateDatasetExportJobRequest) -> CreateDa
     w.field("jobOutput", req.job_output)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET_EXPORT_JOB, to, move call, move about)? {
@@ -493,7 +493,7 @@ pub fn create_dataset_group(req: CreateDatasetGroupRequest) -> CreateDatasetGrou
     w.field_opt("domain", req.domain)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET_GROUP, to, move call, move about)? {
@@ -568,7 +568,7 @@ pub fn create_dataset_import_job(req: CreateDatasetImportJobRequest) -> CreateDa
     w.field_opt("importMode", req.import_mode)
     w.field_opt("publishAttributionMetricsToS3", req.publish_attribution_metrics_to_s3)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET_IMPORT_JOB, to, move call, move about)? {
@@ -879,7 +879,7 @@ pub fn create_schema(req: CreateSchemaRequest) -> CreateSchemaResponse
     w.field_str("schema", req.schema)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SCHEMA, to, move call, move about)? {
@@ -1056,7 +1056,7 @@ pub fn create_solution_version(req: CreateSolutionVersionRequest) -> CreateSolut
     w.field_opt("trainingMode", req.training_mode)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SOLUTION_VERSION, to, move call, move about)? {
@@ -3094,7 +3094,7 @@ pub fn list_recipes(req: ListRecipesRequest) -> ListRecipesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("domain", req.domain)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RECIPES, to, move call, move about)? {

@@ -40,7 +40,7 @@ pub fn create_property_access_control(req: CreatePropertyAccessControlRequest) -
     w.field_patch("organization_member", req.organization_member)
     w.field_patch("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROPERTY_ACCESS_CONTROL, to, move call, move about)? {

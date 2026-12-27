@@ -835,7 +835,7 @@ pub fn standby_container_group_pools_create_or_update(req: StandbyContainerGroup
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STANDBY_CONTAINER_GROUP_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -883,7 +883,7 @@ pub fn standby_virtual_machine_pools_create_or_update(req: StandbyVirtualMachine
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STANDBY_VIRTUAL_MACHINE_POOLS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -923,7 +923,7 @@ pub fn update_standby_container_group_pool(req: UpdateStandbyContainerGroupPoolR
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STANDBY_CONTAINER_GROUP_POOL, to, move call, move about)? {
@@ -963,7 +963,7 @@ pub fn update_standby_virtual_machine_pool(req: UpdateStandbyVirtualMachinePoolR
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_STANDBY_VIRTUAL_MACHINE_POOL, to, move call, move about)? {

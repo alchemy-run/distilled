@@ -60,7 +60,7 @@ pub fn create_product(req: CreateProductRequest) -> Product
     w.field_opt("visibility", req.visibility)
     w.field_patch("weight", req.weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -395,7 +395,7 @@ pub fn update_product(req: UpdateProductRequest) -> Product
     w.field_opt("visibility", req.visibility)
     w.field_patch("weight", req.weight)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRODUCT, to, move call, move about)? {

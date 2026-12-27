@@ -47,7 +47,7 @@ pub fn batch_create_servers(req: BatchCreateServersRequest) -> BatchCreateServer
     w.field_opt("requests", req.requests)
     w.field_opt("enable_kext", req.enable_kext)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_SERVERS, to, move call, move about)? {
@@ -86,7 +86,7 @@ pub fn create_runner(req: CreateRunnerRequest) -> Runner
     w.field_str("project_id", req.project_id)
     w.field("runner_configuration", req.runner_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RUNNER, to, move call, move about)? {
@@ -134,7 +134,7 @@ pub fn create_server(req: CreateServerRequest) -> Server
     w.field_opt("applied_runner_configurations", req.applied_runner_configurations)
     w.field_opt("enable_kext", req.enable_kext)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER, to, move call, move about)? {
@@ -840,7 +840,7 @@ pub fn update_runner(req: UpdateRunnerRequest) -> Runner
     w.begin_object()
     w.field("runner_configuration", req.runner_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RUNNER, to, move call, move about)? {

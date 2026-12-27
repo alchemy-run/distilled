@@ -247,7 +247,7 @@ pub fn publish_publishers_items(req: PublishPublishersItemsRequest) -> PublishIt
     w.field_opt("deployInfos", req.deploy_infos)
     w.field_opt("skipReview", req.skip_review)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUBLISH_PUBLISHERS_ITEMS, to, move call, move about)? {

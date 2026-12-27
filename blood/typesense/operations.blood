@@ -175,7 +175,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CreateCollectionRespon
     w.field_opt("voice_query_model", req.voice_query_model)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COLLECTION, to, move call, move about)? {
@@ -321,7 +321,7 @@ pub fn create_nl_search_model(req: CreateNLSearchModelRequest) -> CreateNLSearch
     w.field_opt("account_id", req.account_id)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NL_SEARCH_MODEL, to, move call, move about)? {
@@ -2092,7 +2092,7 @@ pub fn search_multi(req: SearchMultiRequest) -> MultiSearchResult
     w.field_opt("remove_duplicates", req.remove_duplicates)
     w.field("searches", req.searches)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_MULTI, to, move call, move about)? {
@@ -2197,7 +2197,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> CollectionUpdateSchema
     w.field_opt("curation_sets", req.curation_sets)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_COLLECTION, to, move call, move about)? {
@@ -2395,7 +2395,7 @@ pub fn update_nl_search_model(req: UpdateNLSearchModelRequest) -> UpdateNLSearch
     w.field_opt("account_id", req.account_id)
     w.field_opt("id", req.id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NL_SEARCH_MODEL, to, move call, move about)? {
@@ -2487,7 +2487,7 @@ pub fn upsert_analytics_rule(req: UpsertAnalyticsRuleRequest) -> UpsertAnalytics
     w.field_opt("rule_tag", req.rule_tag)
     w.field_opt("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_ANALYTICS_RULE, to, move call, move about)? {
@@ -2528,7 +2528,7 @@ pub fn upsert_curation_set(req: UpsertCurationSetRequest) -> UpsertCurationSetRe
     w.field("items", req.items)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_CURATION_SET, to, move call, move about)? {
@@ -2583,7 +2583,7 @@ pub fn upsert_curation_set_item(req: UpsertCurationSetItemRequest) -> UpsertCura
     w.field_opt("id", req.id)
     w.field_opt("diversity", req.diversity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPSERT_CURATION_SET_ITEM, to, move call, move about)? {

@@ -266,7 +266,7 @@ pub fn create_neon_auth_provider_sdk_keys(req: CreateNeonAuthProviderSDKKeysRequ
     w.field_str("project_id", req.project_id)
     w.field("auth_provider", req.auth_provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NEON_AUTH_PROVIDER_SDK_KEYS, to, move call, move about)? {
@@ -304,7 +304,7 @@ pub fn create_organization_invitations(req: CreateOrganizationInvitationsRequest
     w.begin_object()
     w.field("invitations", req.invitations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION_INVITATIONS, to, move call, move about)? {
@@ -380,7 +380,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.begin_object()
     w.field("project", req.project)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -425,7 +425,7 @@ pub fn create_project_branch(req: CreateProjectBranchRequest) -> CreateProjectBr
     w.field_opt("branch", req.branch)
     w.field_opt("annotation_value", req.annotation_value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_BRANCH, to, move call, move about)? {
@@ -471,7 +471,7 @@ pub fn create_project_branch_anonymized(req: CreateProjectBranchAnonymizedReques
     w.field_opt("masking_rules", req.masking_rules)
     w.field_opt("start_anonymization", req.start_anonymization)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_BRANCH_ANONYMIZED, to, move call, move about)? {
@@ -517,7 +517,7 @@ pub fn create_project_branch_data_api(req: CreateProjectBranchDataAPIRequest) ->
     w.field_opt("skip_auth_schema", req.skip_auth_schema)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_BRANCH_DATA_API, to, move call, move about)? {
@@ -659,7 +659,7 @@ pub fn create_project_endpoint(req: CreateProjectEndpointRequest) -> CreateProje
     w.begin_object()
     w.field("endpoint", req.endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_ENDPOINT, to, move call, move about)? {
@@ -3732,7 +3732,7 @@ pub fn set_project_member_role(req: SetProjectMemberRoleRequest) -> ProjectMembe
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_PROJECT_MEMBER_ROLE, to, move call, move about)? {
@@ -3915,7 +3915,7 @@ pub fn transfer_neon_auth_provider_project(req: TransferNeonAuthProviderProjectR
     w.field_str("project_id", req.project_id)
     w.field("auth_provider", req.auth_provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_NEON_AUTH_PROVIDER_PROJECT, to, move call, move about)? {
@@ -4120,7 +4120,7 @@ pub fn update_neon_auth_email_and_password_config(req: UpdateNeonAuthEmailAndPas
     w.field_opt("disable_sign_up", req.disable_sign_up)
     w.field_opt("revoke_sessions_on_password_reset", req.revoke_sessions_on_password_reset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NEON_AUTH_EMAIL_AND_PASSWORD_CONFIG, to, move call, move about)? {
@@ -4242,7 +4242,7 @@ pub fn update_neon_auth_organization_plugin(req: UpdateNeonAuthOrganizationPlugi
     w.field_opt("creator_role", req.creator_role)
     w.field_opt("send_invitation_email", req.send_invitation_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NEON_AUTH_ORGANIZATION_PLUGIN, to, move call, move about)? {
@@ -4366,7 +4366,7 @@ pub fn update_neon_auth_webhook_config(req: UpdateNeonAuthWebhookConfigRequest) 
     w.field_opt("enabled_events", req.enabled_events)
     w.field_opt("timeout_seconds", req.timeout_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_NEON_AUTH_WEBHOOK_CONFIG, to, move call, move about)? {
@@ -4404,7 +4404,7 @@ pub fn update_organization_member(req: UpdateOrganizationMemberRequest) -> Membe
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION_MEMBER, to, move call, move about)? {
@@ -4443,7 +4443,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.begin_object()
     w.field("project", req.project)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {
@@ -4622,7 +4622,7 @@ pub fn update_project_endpoint(req: UpdateProjectEndpointRequest) -> UpdateProje
     w.begin_object()
     w.field("endpoint", req.endpoint)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PROJECT_ENDPOINT, to, move call, move about)? {

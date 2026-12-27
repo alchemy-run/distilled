@@ -361,7 +361,7 @@ pub fn list_playlist_search_v0alpha1(req: ListPlaylistSearchV0alpha1Request) -> 
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_PLAYLIST_SEARCH_V0ALPHA1, to, move call, move about)? {

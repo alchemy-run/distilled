@@ -489,7 +489,7 @@ pub fn create_scaling_policy(req: CreateScalingPolicyRequest) -> CreateScalingPo
     w.field_opt("DisableScaleIn", req.disable_scale_in)
     w.field_opt("NotificationUserGroupIds", req.notification_user_group_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1832,7 +1832,7 @@ pub fn modify_scaling_policy(req: ModifyScalingPolicyRequest) -> ModifyScalingPo
     w.field_opt("DisableScaleIn", req.disable_scale_in)
     w.field_opt("NotificationUserGroupIds", req.notification_user_group_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

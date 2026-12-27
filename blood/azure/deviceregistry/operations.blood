@@ -102,7 +102,7 @@ pub fn asset_endpoint_profiles_create_or_replace(req: AssetEndpointProfilesCreat
     w.field_opt("properties", req.properties)
     w.field("extendedLocation", req.extended_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ASSET_ENDPOINT_PROFILES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -203,7 +203,7 @@ pub fn certificate_authorities_create_or_replace(req: CertificateAuthoritiesCrea
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CERTIFICATE_AUTHORITIES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -2785,7 +2785,7 @@ pub fn migrate_namespace(req: MigrateNamespaceRequest) -> NamespaceMigrateRespon
     w.field_opt("scope", req.r#scope)
     w.field_opt("resourceIds", req.resource_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MIGRATE_NAMESPACE, to, move call, move about)? {
@@ -3043,7 +3043,7 @@ pub fn namespaces_create_or_replace(req: NamespacesCreateOrReplaceRequest) -> Na
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(NAMESPACES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -3094,7 +3094,7 @@ pub fn registry_devices_create_or_replace(req: RegistryDevicesCreateOrReplaceReq
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REGISTRY_DEVICES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -3144,7 +3144,7 @@ pub fn schema_registries_create_or_replace(req: SchemaRegistriesCreateOrReplaceR
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEMA_REGISTRIES_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -3185,7 +3185,7 @@ pub fn schemas_create_or_replace(req: SchemasCreateOrReplaceRequest) -> SchemasC
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SCHEMAS_CREATE_OR_REPLACE, to, move call, move about)? {
@@ -3324,7 +3324,7 @@ pub fn update_asset_endpoint_profile(req: UpdateAssetEndpointProfileRequest) -> 
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSET_ENDPOINT_PROFILE, to, move call, move about)? {
@@ -3473,7 +3473,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NAMESPACE, to, move call, move about)? {
@@ -3723,7 +3723,7 @@ pub fn update_registry_device(req: UpdateRegistryDeviceRequest) -> UpdateRegistr
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REGISTRY_DEVICE, to, move call, move about)? {
@@ -3772,7 +3772,7 @@ pub fn update_schema_registry(req: UpdateSchemaRegistryRequest) -> UpdateSchemaR
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCHEMA_REGISTRY, to, move call, move about)? {

@@ -1190,7 +1190,7 @@ pub fn execute_data_flow_debug_session_command(req: ExecuteDataFlowDebugSessionC
     w.field_opt("command", req.command)
     w.field_opt("commandPayload", req.command_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_DATA_FLOW_DEBUG_SESSION_COMMAND, to, move call, move about)? {
@@ -1269,7 +1269,7 @@ pub fn factories_configure_factory_repo(req: FactoriesConfigureFactoryRepoReques
     w.field_opt("factoryResourceId", req.factory_resource_id)
     w.field_opt("repoConfiguration", req.repo_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FACTORIES_CONFIGURE_FACTORY_REPO, to, move call, move about)? {
@@ -2307,7 +2307,7 @@ pub fn global_parameters_create_or_update(req: GlobalParametersCreateOrUpdateReq
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(GLOBAL_PARAMETERS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3649,7 +3649,7 @@ pub fn pipeline_runs_query_by_factory(req: PipelineRunsQueryByFactoryRequest) ->
     w.field_opt("filters", req.filters)
     w.field_opt("orderBy", req.order_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PIPELINE_RUNS_QUERY_BY_FACTORY, to, move call, move about)? {
@@ -3817,7 +3817,7 @@ pub fn regenerate_integration_runtime_auth_key(req: RegenerateIntegrationRuntime
     w.begin_object()
     w.field_opt("keyName", req.key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_INTEGRATION_RUNTIME_AUTH_KEY, to, move call, move about)? {
@@ -3900,7 +3900,7 @@ pub fn run_activity_runs_query_by_pipeline(req: RunActivityRunsQueryByPipelineRe
     w.field_opt("filters", req.filters)
     w.field_opt("orderBy", req.order_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RUN_ACTIVITY_RUNS_QUERY_BY_PIPELINE, to, move call, move about)? {
@@ -4285,7 +4285,7 @@ pub fn trigger_runs_query_by_factory(req: TriggerRunsQueryByFactoryRequest) -> T
     w.field_opt("filters", req.filters)
     w.field_opt("orderBy", req.order_by)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRIGGER_RUNS_QUERY_BY_FACTORY, to, move call, move about)? {
@@ -4540,7 +4540,7 @@ pub fn update_integration_runtime(req: UpdateIntegrationRuntimeRequest) -> Updat
     w.field_opt("autoUpdate", req.auto_update)
     w.field_opt("updateDelayOffset", req.update_delay_offset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INTEGRATION_RUNTIME, to, move call, move about)? {

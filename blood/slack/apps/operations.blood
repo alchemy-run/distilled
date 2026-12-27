@@ -894,7 +894,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> ListActivitiesResponse
     w.field_opt("max_date_created", req.max_date_created)
     w.field_opt("sort_direction", req.sort_direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_ACTIVITIES, to, move call, move about)? {
@@ -1218,7 +1218,7 @@ pub fn request_auth(req: RequestAuthRequest) -> RequestAuthResponse
     w.field_opt("user_id", req.user_id)
     w.field("primary_provider", req.primary_provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REQUEST_AUTH, to, move call, move about)? {
@@ -1313,7 +1313,7 @@ pub fn set_icon(req: SetIconRequest) -> SetIconResponse
     w.field_opt("file", req.file)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_ICON, to, move call, move about)? {
@@ -1385,7 +1385,7 @@ pub fn set_managed_permissions(req: SetManagedPermissionsRequest) -> SetManagedP
     w.field_opt("user_ids", req.user_ids)
     w.field_opt("usergroup_ids", req.usergroup_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_MANAGED_PERMISSIONS, to, move call, move about)? {
@@ -1564,7 +1564,7 @@ pub fn update_user_connection(req: UpdateUserConnectionRequest) -> UpdateUserCon
     w.field_str("user_id", req.user_id)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_USER_CONNECTION, to, move call, move about)? {

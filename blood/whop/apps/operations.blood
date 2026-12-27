@@ -48,7 +48,7 @@ pub fn create_app(req: CreateAppRequest) -> App
     w.field_opt("redirect_uris", req.redirect_uris)
     w.field_patch("route", req.route)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -546,7 +546,7 @@ pub fn update_app(req: UpdateAppRequest) -> App
     w.field_patch("skills_path", req.skills_path)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_APP, to, move call, move about)? {

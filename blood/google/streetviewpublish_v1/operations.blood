@@ -151,7 +151,7 @@ pub fn batch_update_photos(req: BatchUpdatePhotosRequest) -> BatchUpdatePhotosRe
     w.begin_object()
     w.field_opt("updatePhotoRequests", req.update_photo_requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_PHOTOS, to, move call, move about)? {
@@ -218,7 +218,7 @@ pub fn create_photo(req: CreatePhotoRequest) -> Photo
     w.field_opt("viewCount", req.view_count)
     w.field_opt("pose", req.pose)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PHOTO, to, move call, move about)? {
@@ -287,7 +287,7 @@ pub fn create_photo_sequence(req: CreatePhotoSequenceRequest) -> Operation
     w.field_opt("photos", req.photos)
     w.field_opt("distanceMeters", req.distance_meters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PHOTO_SEQUENCE, to, move call, move about)? {
@@ -781,7 +781,7 @@ pub fn update_photo(req: UpdatePhotoRequest) -> Photo
     w.field_opt("viewCount", req.view_count)
     w.field_opt("pose", req.pose)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PHOTO, to, move call, move about)? {

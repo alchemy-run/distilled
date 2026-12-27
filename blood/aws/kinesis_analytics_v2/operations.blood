@@ -94,7 +94,7 @@ pub fn add_application_input(req: AddApplicationInputRequest) -> AddApplicationI
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("Input", req.input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_APPLICATION_INPUT, to, move call, move about)? {
@@ -199,7 +199,7 @@ pub fn add_application_output(req: AddApplicationOutputRequest) -> AddApplicatio
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("Output", req.output)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_APPLICATION_OUTPUT, to, move call, move about)? {
@@ -249,7 +249,7 @@ pub fn add_application_reference_data_source(req: AddApplicationReferenceDataSou
     w.field("CurrentApplicationVersionId", req.current_application_version_id)
     w.field("ReferenceDataSource", req.reference_data_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_APPLICATION_REFERENCE_DATA_SOURCE, to, move call, move about)? {
@@ -357,7 +357,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     w.field_opt("Tags", req.tags)
     w.field_opt("ApplicationMode", req.application_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION, to, move call, move about)? {
@@ -412,7 +412,7 @@ pub fn create_application_presigned_url(req: CreateApplicationPresignedUrlReques
     w.field("UrlType", req.url_type)
     w.field_opt("SessionExpirationDurationInSeconds", req.session_expiration_duration_in_seconds)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APPLICATION_PRESIGNED_URL, to, move call, move about)? {
@@ -1201,7 +1201,7 @@ pub fn discover_input_schema(req: DiscoverInputSchemaRequest) -> DiscoverInputSc
     w.field_opt("S3Configuration", req.s3_configuration)
     w.field_opt("InputProcessingConfiguration", req.input_processing_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISCOVER_INPUT_SCHEMA, to, move call, move about)? {
@@ -1255,7 +1255,7 @@ pub fn export_snapshot(req: ExportSnapshotRequest) -> ExportSnapshotResponse
     w.field_str("SnapshotName", req.snapshot_name)
     w.field("ExportDestinationConfiguration", req.export_destination_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(EXPORT_SNAPSHOT, to, move call, move about)? {
@@ -1312,7 +1312,7 @@ pub fn import_snapshot(req: ImportSnapshotRequest) -> ImportSnapshotResponse
     w.field_opt("SnapshotFormat", req.snapshot_format)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(IMPORT_SNAPSHOT, to, move call, move about)? {
@@ -1362,7 +1362,7 @@ pub fn list_application_operations(req: ListApplicationOperationsRequest) -> Lis
     w.field_opt("Operation", req.operation)
     w.field_opt("OperationStatus", req.operation_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_APPLICATION_OPERATIONS, to, move call, move about)? {
@@ -1670,7 +1670,7 @@ pub fn list_snapshot_operations(req: ListSnapshotOperationsRequest) -> ListSnaps
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SNAPSHOT_OPERATIONS, to, move call, move about)? {
@@ -1754,7 +1754,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     w.field_opt("Limit", req.limit)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SNAPSHOTS, to, move call, move about)? {
@@ -1923,7 +1923,7 @@ pub fn start_application(req: StartApplicationRequest) -> StartApplicationRespon
     w.field_str("ApplicationName", req.application_name)
     w.field_opt("RunConfiguration", req.run_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_APPLICATION, to, move call, move about)? {
@@ -2126,7 +2126,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     w.field_opt("ConditionalToken", req.conditional_token)
     w.field_opt("RuntimeEnvironmentUpdate", req.runtime_environment_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_APPLICATION, to, move call, move about)? {

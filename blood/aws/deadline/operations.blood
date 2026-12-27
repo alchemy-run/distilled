@@ -56,7 +56,7 @@ pub fn associate_member_to_farm(req: AssociateMemberToFarmRequest) -> ()
     w.field("membershipLevel", req.membership_level)
     w.field_opt("identityCenterRegion", req.identity_center_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_MEMBER_TO_FARM, to, move call, move about)? {
@@ -120,7 +120,7 @@ pub fn associate_member_to_fleet(req: AssociateMemberToFleetRequest) -> ()
     w.field("membershipLevel", req.membership_level)
     w.field_opt("identityCenterRegion", req.identity_center_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_MEMBER_TO_FLEET, to, move call, move about)? {
@@ -186,7 +186,7 @@ pub fn associate_member_to_job(req: AssociateMemberToJobRequest) -> ()
     w.field("membershipLevel", req.membership_level)
     w.field_opt("identityCenterRegion", req.identity_center_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_MEMBER_TO_JOB, to, move call, move about)? {
@@ -250,7 +250,7 @@ pub fn associate_member_to_queue(req: AssociateMemberToQueueRequest) -> ()
     w.field("membershipLevel", req.membership_level)
     w.field_opt("identityCenterRegion", req.identity_center_region)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(ASSOCIATE_MEMBER_TO_QUEUE, to, move call, move about)? {
@@ -940,7 +940,7 @@ pub fn batch_update_job(req: BatchUpdateJobRequest) -> BatchUpdateJobResponse
     w.begin_object()
     w.field("jobs", req.jobs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -996,7 +996,7 @@ pub fn batch_update_task(req: BatchUpdateTaskRequest) -> BatchUpdateTaskResponse
     w.begin_object()
     w.field("tasks", req.tasks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -1258,7 +1258,7 @@ pub fn create_fleet(req: CreateFleetRequest) -> CreateFleetResponse
     w.field_opt("tags", req.tags)
     w.field_opt("hostConfiguration", req.host_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -1338,7 +1338,7 @@ pub fn create_job(req: CreateJobRequest) -> CreateJobResponse
     w.field_opt("descriptionOverride", req.description_override)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -1669,7 +1669,7 @@ pub fn create_queue_environment(req: CreateQueueEnvironmentRequest) -> CreateQue
     w.field("templateType", req.template_type)
     w.field("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -1848,7 +1848,7 @@ pub fn create_storage_profile(req: CreateStorageProfileRequest) -> CreateStorage
     w.field("osFamily", req.os_family)
     w.field_opt("fileSystemLocations", req.file_system_locations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -6902,7 +6902,7 @@ pub fn search_jobs(req: SearchJobsRequest) -> SearchJobsResponse
     w.field_opt("pageSize", req.page_size)
     w.field("queueIds", req.queue_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_JOBS, to, move call, move about)? {
@@ -6962,7 +6962,7 @@ pub fn search_steps(req: SearchStepsRequest) -> SearchStepsResponse
     w.field("queueIds", req.queue_ids)
     w.field_opt("jobId", req.job_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_STEPS, to, move call, move about)? {
@@ -7022,7 +7022,7 @@ pub fn search_tasks(req: SearchTasksRequest) -> SearchTasksResponse
     w.field("queueIds", req.queue_ids)
     w.field_opt("jobId", req.job_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_TASKS, to, move call, move about)? {
@@ -7081,7 +7081,7 @@ pub fn search_workers(req: SearchWorkersRequest) -> SearchWorkersResponse
     w.field_opt("pageSize", req.page_size)
     w.field("fleetIds", req.fleet_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_WORKERS, to, move call, move about)? {
@@ -7147,7 +7147,7 @@ pub fn start_sessions_statistics_aggregation(req: StartSessionsStatisticsAggrega
     w.field("groupBy", req.group_by)
     w.field("statistics", req.statistics)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SESSIONS_STATISTICS_AGGREGATION, to, move call, move about)? {
@@ -7455,7 +7455,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> ()
     w.field_opt("configuration", req.configuration)
     w.field_opt("hostConfiguration", req.host_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -7528,7 +7528,7 @@ pub fn update_job(req: UpdateJobRequest) -> ()
     w.field_opt("name", req.name)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -7836,7 +7836,7 @@ pub fn update_queue_environment(req: UpdateQueueEnvironmentRequest) -> ()
     w.field_opt("templateType", req.template_type)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -7896,7 +7896,7 @@ pub fn update_queue_fleet_association(req: UpdateQueueFleetAssociationRequest) -
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUEUE_FLEET_ASSOCIATION, to, move call, move about)? {
@@ -7956,7 +7956,7 @@ pub fn update_queue_limit_association(req: UpdateQueueLimitAssociationRequest) -
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_QUEUE_LIMIT_ASSOCIATION, to, move call, move about)? {
@@ -8018,7 +8018,7 @@ pub fn update_session(req: UpdateSessionRequest) -> ()
     w.begin_object()
     w.field("targetLifecycleStatus", req.target_lifecycle_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -8083,7 +8083,7 @@ pub fn update_step(req: UpdateStepRequest) -> ()
     w.begin_object()
     w.field("targetTaskRunStatus", req.target_task_run_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -8147,7 +8147,7 @@ pub fn update_storage_profile(req: UpdateStorageProfileRequest) -> ()
     w.field_opt("fileSystemLocationsToAdd", req.file_system_locations_to_add)
     w.field_opt("fileSystemLocationsToRemove", req.file_system_locations_to_remove)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -8214,7 +8214,7 @@ pub fn update_task(req: UpdateTaskRequest) -> ()
     w.begin_object()
     w.field("targetRunStatus", req.target_run_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
@@ -8279,7 +8279,7 @@ pub fn update_worker(req: UpdateWorkerRequest) -> UpdateWorkerResponse
     w.field_opt("capabilities", req.capabilities)
     w.field_opt("hostProperties", req.host_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKER, to, move call, move about)? {

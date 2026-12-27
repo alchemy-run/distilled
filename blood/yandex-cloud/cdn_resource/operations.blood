@@ -40,7 +40,7 @@ pub fn create_resource(req: CreateResourceRequest) -> CreateResourceResponse
     w.field_opt("providerType", req.provider_type)
     w.field_opt("tls", req.tls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RESOURCE, to, move call, move about)? {
@@ -240,7 +240,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> UpdateResourceResponse
     w.field_opt("tls", req.tls)
     w.field_opt("updateMask", req.update_mask)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RESOURCE, to, move call, move about)? {

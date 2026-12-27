@@ -35,7 +35,7 @@ pub fn create_asymmetric_signature_key(req: CreateAsymmetricSignatureKeyRequest)
     w.field_opt("signatureAlgorithm", req.signature_algorithm)
     w.field_opt("deletionProtection", req.deletion_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASYMMETRIC_SIGNATURE_KEY, to, move call, move about)? {
@@ -372,7 +372,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {
@@ -411,7 +411,7 @@ pub fn update_asymmetric_signature_key(req: UpdateAsymmetricSignatureKeyRequest)
     w.field_opt("labels", req.labels)
     w.field_opt("deletionProtection", req.deletion_protection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASYMMETRIC_SIGNATURE_KEY, to, move call, move about)? {

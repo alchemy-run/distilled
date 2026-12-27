@@ -45,7 +45,7 @@ pub fn search_playlists(req: SearchPlaylistsRequest) -> SearchResults
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_PLAYLISTS, to, move call, move about)? {

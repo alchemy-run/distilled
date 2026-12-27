@@ -42,7 +42,7 @@ pub fn access_policies_create_or_update(req: AccessPoliciesCreateOrUpdateRequest
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCESS_POLICIES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -671,7 +671,7 @@ pub fn reference_data_sets_create_or_update(req: ReferenceDataSetsCreateOrUpdate
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REFERENCE_DATA_SETS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -713,7 +713,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> UpdateAccessPolic
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ACCESS_POLICY, to, move call, move about)? {

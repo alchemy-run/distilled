@@ -34,7 +34,7 @@ pub fn metrics_get_info(req: MetricsGetInfoRequest) -> MetricsGetInfoResponse
     w.field_opt("bucketSecs", req.bucket_secs)
     w.field_opt("groups", req.groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, MetricsGetInfoResponse>(METRICS_GET_INFO, to, target, data, 400, 401, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

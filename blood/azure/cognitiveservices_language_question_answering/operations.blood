@@ -48,7 +48,7 @@ pub fn get_question_answering_answers(req: GetQuestionAnsweringAnswersRequest) -
     w.field_opt("answerSpanRequest", req.answer_span_request)
     w.field_opt("includeUnstructuredSources", req.include_unstructured_sources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_QUESTION_ANSWERING_ANSWERS, to, move call, move about)? {
@@ -87,7 +87,7 @@ pub fn get_question_answering_answers_from_text(req: GetQuestionAnsweringAnswers
     w.field_opt("language", req.language)
     w.field_opt("stringIndexType", req.string_index_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GET_QUESTION_ANSWERING_ANSWERS_FROM_TEXT, to, move call, move about)? {

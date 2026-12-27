@@ -87,7 +87,7 @@ pub fn create_flow_template(req: CreateFlowTemplateRequest) -> CreateFlowTemplat
     w.field("definition", req.definition)
     w.field_opt("compatibleNamespaceVersion", req.compatible_namespace_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FLOW_TEMPLATE, to, move call, move about)? {
@@ -147,7 +147,7 @@ pub fn create_system_instance(req: CreateSystemInstanceRequest) -> CreateSystemI
     w.field_opt("metricsConfiguration", req.metrics_configuration)
     w.field_opt("flowActionsRoleArn", req.flow_actions_role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SYSTEM_INSTANCE, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn create_system_template(req: CreateSystemTemplateRequest) -> CreateSystemT
     w.field("definition", req.definition)
     w.field_opt("compatibleNamespaceVersion", req.compatible_namespace_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SYSTEM_TEMPLATE, to, move call, move about)? {
@@ -575,7 +575,7 @@ pub fn dissociate_entity_from_thing(req: DissociateEntityFromThingRequest) -> ()
     w.field_str("thingName", req.thing_name)
     w.field("entityType", req.entity_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISSOCIATE_ENTITY_FROM_THING, to, move call, move about)? {
@@ -1180,7 +1180,7 @@ pub fn search_entities(req: SearchEntitiesRequest) -> SearchEntitiesResponse
     w.field_opt("maxResults", req.max_results)
     w.field_opt("namespaceVersion", req.namespace_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_ENTITIES, to, move call, move about)? {
@@ -1335,7 +1335,7 @@ pub fn search_flow_templates(req: SearchFlowTemplatesRequest) -> SearchFlowTempl
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_FLOW_TEMPLATES, to, move call, move about)? {
@@ -1410,7 +1410,7 @@ pub fn search_system_instances(req: SearchSystemInstancesRequest) -> SearchSyste
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_SYSTEM_INSTANCES, to, move call, move about)? {
@@ -1486,7 +1486,7 @@ pub fn search_system_templates(req: SearchSystemTemplatesRequest) -> SearchSyste
     w.field_opt("nextToken", req.next_token)
     w.field_opt("maxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEARCH_SYSTEM_TEMPLATES, to, move call, move about)? {
@@ -1775,7 +1775,7 @@ pub fn update_flow_template(req: UpdateFlowTemplateRequest) -> UpdateFlowTemplat
     w.field("definition", req.definition)
     w.field_opt("compatibleNamespaceVersion", req.compatible_namespace_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FLOW_TEMPLATE, to, move call, move about)? {
@@ -1820,7 +1820,7 @@ pub fn update_system_template(req: UpdateSystemTemplateRequest) -> UpdateSystemT
     w.field("definition", req.definition)
     w.field_opt("compatibleNamespaceVersion", req.compatible_namespace_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SYSTEM_TEMPLATE, to, move call, move about)? {
@@ -1878,7 +1878,7 @@ pub fn upload_entity_definitions(req: UploadEntityDefinitionsRequest) -> UploadE
     w.field_opt("syncWithPublicNamespace", req.sync_with_public_namespace)
     w.field_opt("deprecateExistingEntities", req.deprecate_existing_entities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPLOAD_ENTITY_DEFINITIONS, to, move call, move about)? {

@@ -37,7 +37,7 @@ pub fn chat_completion(req: ChatCompletionRequest) -> ChatCompletionResponse
     w.field_opt("TopP", req.top_p)
     w.field_opt("MaxTokens", req.max_tokens)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -111,7 +111,7 @@ pub fn create_baseline(req: CreateBaselineRequest) -> CreateBaselineResponse
     w.field_opt("TiProjectId", req.ti_project_id)
     w.field_opt("Baseline", req.baseline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1191,7 +1191,7 @@ pub fn create_subjective_evaluation(req: CreateSubjectiveEvaluationRequest) -> C
     w.field_opt("ResourceGroupSWType", req.resource_group_sw_type)
     w.field_opt("ResourceSupplyAttribute", req.resource_supply_attribute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3106,7 +3106,7 @@ pub fn describe_cross_account_logs(req: DescribeCrossAccountLogsRequest) -> Desc
     w.field_opt("UseNewAnalysis", req.use_new_analysis)
     w.field_opt("HighLight", req.high_light)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -3724,7 +3724,7 @@ pub fn describe_evaluation_judge_adjustment_response(req: DescribeEvaluationJudg
     w.field_opt("Data", req.data)
     w.field_opt("Dataset", req.dataset)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -4225,7 +4225,7 @@ pub fn describe_judged_datum(req: DescribeJudgedDatumRequest) -> DescribeJudgedD
     w.field_opt("Offset", req.offset)
     w.field_opt("MetricScoreRangeFilter", req.metric_score_range_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -6467,7 +6467,7 @@ pub fn modify_baseline(req: ModifyBaselineRequest) -> ModifyBaselineResponse
     w.field_opt("TiProjectId", req.ti_project_id)
     w.field_opt("Baseline", req.baseline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7257,7 +7257,7 @@ pub fn modify_objective_evaluation_metrics_weights(req: ModifyObjectiveEvaluatio
     w.field_opt("TaskId", req.task_id)
     w.field_opt("DatasetWeights", req.dataset_weights)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7647,7 +7647,7 @@ pub fn modify_subjective_evaluation(req: ModifySubjectiveEvaluationRequest) -> M
     w.field_opt("ResourceGroupSWType", req.resource_group_sw_type)
     w.field_opt("ResourceSupplyAttribute", req.resource_supply_attribute)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -7836,7 +7836,7 @@ pub fn push_training_metrics(req: PushTrainingMetricsRequest) -> PushTrainingMet
     w.field_opt("TiProjectId", req.ti_project_id)
     w.field_opt("Data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

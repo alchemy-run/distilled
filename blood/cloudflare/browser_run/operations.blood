@@ -502,7 +502,7 @@ pub fn create_devtool_browser_live_view(req: CreateDevtoolBrowserLiveViewRequest
     w.field_opt("mode", req.mode)
     w.field_opt("targetId", req.target_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVTOOL_BROWSER_LIVE_VIEW, to, move call, move about)? {
@@ -543,7 +543,7 @@ pub fn create_devtool_browser_live_view_browser_rendering_deprecated(req: Create
     w.field_opt("mode", req.mode)
     w.field_opt("targetId", req.target_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVTOOL_BROWSER_LIVE_VIEW_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -732,7 +732,7 @@ pub fn create_quick_action_accessibility_tree(req: CreateQuickActionAccessibilit
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_ACCESSIBILITY_TREE, to, move call, move about)? {
@@ -796,7 +796,7 @@ pub fn create_quick_action_accessibility_tree_browser_rendering_deprecated(req: 
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_ACCESSIBILITY_TREE_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -857,7 +857,7 @@ pub fn create_quick_action_content(req: CreateQuickActionContentRequest) -> Opti
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_QUICK_ACTION_CONTENT, to, move call, move about)? {
@@ -918,7 +918,7 @@ pub fn create_quick_action_content_browser_rendering_deprecated(req: CreateQuick
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_QUICK_ACTION_CONTENT_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -1108,7 +1108,7 @@ pub fn create_quick_action_links(req: CreateQuickActionLinksRequest) -> Option<V
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_LINKS, to, move call, move about)? {
@@ -1170,7 +1170,7 @@ pub fn create_quick_action_links_browser_rendering_deprecated(req: CreateQuickAc
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_LINKS_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -1231,7 +1231,7 @@ pub fn create_quick_action_markdown(req: CreateQuickActionMarkdownRequest) -> Op
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_QUICK_ACTION_MARKDOWN, to, move call, move about)? {
@@ -1292,7 +1292,7 @@ pub fn create_quick_action_markdown_browser_rendering_deprecated(req: CreateQuic
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_QUICK_ACTION_MARKDOWN_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -1354,7 +1354,7 @@ pub fn create_quick_action_pdf(req: CreateQuickActionPdfRequest) -> ()
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_PDF, to, move call, move about)? {
@@ -1416,7 +1416,7 @@ pub fn create_quick_action_pdf_browser_rendering_deprecated(req: CreateQuickActi
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_PDF_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -1481,7 +1481,7 @@ pub fn create_quick_action_screenshot(req: CreateQuickActionScreenshotRequest) -
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_SCREENSHOT, to, move call, move about)? {
@@ -1546,7 +1546,7 @@ pub fn create_quick_action_screenshot_browser_rendering_deprecated(req: CreateQu
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_QUICK_ACTION_SCREENSHOT_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -1755,7 +1755,7 @@ pub fn create_script(req: CreateScriptRequest) -> Option<CreateScriptResponseRes
     w.field_opt("library", req.library)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCRIPT, to, move call, move about)? {
@@ -1806,7 +1806,7 @@ pub fn create_script_browser_rendering_deprecated(req: CreateScriptBrowserRender
     w.field_opt("library", req.library)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCRIPT_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -2031,7 +2031,7 @@ pub fn execute_script(req: ExecuteScriptRequest) -> Option<ExecuteScriptResponse
     w.field_opt("targetId", req.target_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_SCRIPT, to, move call, move about)? {
@@ -2072,7 +2072,7 @@ pub fn execute_script_browser_rendering_deprecated(req: ExecuteScriptBrowserRend
     w.field_opt("targetId", req.target_id)
     w.field_opt("timeout", req.timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_SCRIPT_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {
@@ -3115,7 +3115,7 @@ pub fn scrape_quick_action(req: ScrapeQuickActionRequest) -> Option<Vec<ScrapeQu
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCRAPE_QUICK_ACTION, to, move call, move about)? {
@@ -3176,7 +3176,7 @@ pub fn scrape_quick_action_browser_rendering_deprecated(req: ScrapeQuickActionBr
     w.field_opt("waitForSelector", req.wait_for_selector)
     w.field_opt("waitForTimeout", req.wait_for_timeout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SCRAPE_QUICK_ACTION_BROWSER_RENDERING_DEPRECATED, to, move call, move about)? {

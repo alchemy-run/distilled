@@ -86,7 +86,7 @@ pub fn publish_url_notifications(req: PublishUrlNotificationsRequest) -> Publish
     w.field_opt("notifyTime", req.notify_time)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUBLISH_URL_NOTIFICATIONS, to, move call, move about)? {

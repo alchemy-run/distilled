@@ -2980,7 +2980,7 @@ pub fn create_event(req: CreateEventRequest) -> CreateEventResponse
     w.field_opt("backgroundImage", req.background_image)
     w.field_opt("hasDarkUgc", req.has_dark_ugc)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -3231,7 +3231,7 @@ pub fn create_lead_form(req: CreateLeadFormRequest) -> CreateLeadFormResponse
     w.field_opt("state", req.state)
     w.field_opt("content", req.content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LEAD_FORM, to, move call, move about)? {

@@ -74,7 +74,7 @@ pub fn configure_server_security_fail2ban(req: ConfigureServerSecurityFail2banRe
     w.field("maxretry", req.maxretry)
     w.field("ignoreip", req.ignoreip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONFIGURE_SERVER_SECURITY_FAIL2BAN, to, move call, move about)? {
@@ -443,7 +443,7 @@ pub fn update_server_security_ssh_settings(req: UpdateServerSecuritySshSettingsR
     w.field("permitRootLogin", req.permit_root_login)
     w.field("maxAuthTries", req.max_auth_tries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SERVER_SECURITY_SSH_SETTINGS, to, move call, move about)? {

@@ -2108,7 +2108,7 @@ pub fn poll_indexing_datasources_items(req: PollIndexingDatasourcesItemsRequest)
     w.field_opt("statusCodes", req.status_codes)
     w.field_opt("debugOptions", req.debug_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POLL_INDEXING_DATASOURCES_ITEMS, to, move call, move about)? {
@@ -2164,7 +2164,7 @@ pub fn push_indexing_datasources_items(req: PushIndexingDatasourcesItemsRequest)
     w.field_opt("debugOptions", req.debug_options)
     w.field_opt("connectorName", req.connector_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PUSH_INDEXING_DATASOURCES_ITEMS, to, move call, move about)? {

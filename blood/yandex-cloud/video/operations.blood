@@ -107,7 +107,7 @@ pub fn create_video(req: CreateVideoRequest) -> CreateVideoResponse
     w.field_opt("publicAccess", req.public_access)
     w.field_opt("signUrlAccess", req.sign_url_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VIDEO, to, move call, move about)? {
@@ -505,7 +505,7 @@ pub fn renew_source(req: RenewSourceRequest) -> RenewSourceResponse
     w.field_opt("tusd", req.tusd)
     w.field_opt("autoTranscode", req.auto_transcode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RENEW_SOURCE, to, move call, move about)? {
@@ -591,7 +591,7 @@ pub fn update_video(req: UpdateVideoRequest) -> UpdateVideoResponse
     w.field_opt("publicAccess", req.public_access)
     w.field_opt("signUrlAccess", req.sign_url_access)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VIDEO, to, move call, move about)? {

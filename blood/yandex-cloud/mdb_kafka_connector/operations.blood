@@ -36,7 +36,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     w.begin_object()
     w.field_opt("connectorSpec", req.connector_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONNECTOR, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("connectorSpec", req.connector_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONNECTOR, to, move call, move about)? {

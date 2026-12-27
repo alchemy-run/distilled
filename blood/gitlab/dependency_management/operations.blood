@@ -40,7 +40,7 @@ pub fn create_group_dependency_list_export(req: CreateGroupDependencyListExportR
     w.field_patch("send_email", req.send_email)
     w.field_patch("export_type", req.export_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_DEPENDENCY_LIST_EXPORT, to, move call, move about)? {
@@ -80,7 +80,7 @@ pub fn create_pipeline_dependency_list_export(req: CreatePipelineDependencyListE
     w.field_patch("export_type", req.export_type)
     w.field_patch("separate_component_group_and_name", req.separate_component_group_and_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PIPELINE_DEPENDENCY_LIST_EXPORT, to, move call, move about)? {
@@ -120,7 +120,7 @@ pub fn create_project_dependency_list_export(req: CreateProjectDependencyListExp
     w.field_patch("export_type", req.export_type)
     w.field_patch("separate_component_group_and_name", req.separate_component_group_and_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_DEPENDENCY_LIST_EXPORT, to, move call, move about)? {

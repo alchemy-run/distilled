@@ -41,7 +41,7 @@ pub fn create_security_profile(req: CreateSecurityProfileRequest) -> CreateSecur
     w.field_opt("logOptions", req.log_options)
     w.field_opt("customPageId", req.custom_page_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECURITY_PROFILE, to, move call, move about)? {
@@ -171,7 +171,7 @@ pub fn update_security_profile(req: UpdateSecurityProfileRequest) -> UpdateSecur
     w.field_opt("logOptions", req.log_options)
     w.field_opt("customPageId", req.custom_page_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECURITY_PROFILE, to, move call, move about)? {

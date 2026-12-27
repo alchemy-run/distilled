@@ -109,7 +109,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     w.field("storage", req.storage)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTANCE, to, move call, move about)? {
@@ -1061,7 +1061,7 @@ pub fn partial_update_instance(req: PartialUpdateInstanceRequest) -> ()
     w.field_opt("storage", req.storage)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PARTIAL_UPDATE_INSTANCE, to, move call, move about)? {
@@ -1163,7 +1163,7 @@ pub fn restore_database_from_backup(req: RestoreDatabaseFromBackupRequest) -> ()
     w.field_str("database_name", req.database_name)
     w.field("source", req.source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_DATABASE_FROM_BACKUP, to, move call, move about)? {
@@ -1324,7 +1324,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     w.field("storage", req.storage)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_INSTANCE, to, move call, move about)? {

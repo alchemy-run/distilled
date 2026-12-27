@@ -880,7 +880,7 @@ pub fn error_tracking_issues_assign_partial_update(req: ErrorTrackingIssuesAssig
     w.begin_object()
     w.field_patch("assignee", req.assignee)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(ERROR_TRACKING_ISSUES_ASSIGN_PARTIAL_UPDATE, to, move call, move about)? {
@@ -918,7 +918,7 @@ pub fn error_tracking_issues_bulk_create(req: ErrorTrackingIssuesBulkCreateReque
     w.field_patch("assignee", req.assignee)
     w.field_patch("resolved_until", req.resolved_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ERROR_TRACKING_ISSUES_BULK_CREATE, to, move call, move about)? {
@@ -3461,7 +3461,7 @@ pub fn update_error_tracking_issue(req: UpdateErrorTrackingIssueRequest) -> Erro
     w.field_patch("description", req.description)
     w.field_patch("resolved_until", req.resolved_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ERROR_TRACKING_ISSUE, to, move call, move about)? {
@@ -3537,7 +3537,7 @@ pub fn update_error_tracking_issues_partial(req: UpdateErrorTrackingIssuesPartia
     w.field_patch("description", req.description)
     w.field_patch("resolved_until", req.resolved_until)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ERROR_TRACKING_ISSUES_PARTIAL, to, move call, move about)? {

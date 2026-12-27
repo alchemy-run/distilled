@@ -43,7 +43,7 @@ pub fn appeal_ad(req: AppealAdRequest) -> Ad
     w.begin_object()
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -139,7 +139,7 @@ pub fn create_ad(req: CreateAdRequest) -> Ad
     w.field_opt("url", req.url)
     w.field_opt("url_parameters", req.url_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -202,7 +202,7 @@ pub fn create_ad_stats(req: CreateAdStatsRequest) -> AdStat
     w.field_opt("impressions", req.impressions)
     w.field("spend", req.spend)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -251,7 +251,7 @@ pub fn decline_ad(req: DeclineAdRequest) -> Ad
     w.field_str("note", req.note)
     w.field("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -596,7 +596,7 @@ pub fn report_ad_issues(req: ReportAdIssuesRequest) -> ReportAdIssuesResponse
     w.field_opt("ad_id", req.ad_id)
     w.field("issues", req.issues)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -684,7 +684,7 @@ pub fn update_ad(req: UpdateAdRequest) -> Ad
     w.field_opt("url", req.url)
     w.field_opt("url_parameters", req.url_parameters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AD, to, move call, move about)? {

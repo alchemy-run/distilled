@@ -50,7 +50,7 @@ pub fn create_feedback(req: CreateFeedbackRequest) -> ()
     w.field_opt("subtype", req.subtype)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEEDBACK, to, move call, move about)? {
@@ -191,7 +191,7 @@ pub fn update_bot_management(req: UpdateBotManagementRequest) -> Option<UpdateBo
     w.field_opt("bm_cookie_enabled", req.bm_cookie_enabled)
     w.field_opt("suppress_session_score", req.suppress_session_score)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BOT_MANAGEMENT, to, move call, move about)? {

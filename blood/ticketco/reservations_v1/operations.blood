@@ -44,7 +44,7 @@ pub fn book_reservation(req: BookReservationRequest) -> Booking
     w.field_opt("data", req.data)
     w.field_opt("meta", req.meta)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BOOK_RESERVATION, to, move call, move about)? {
@@ -172,7 +172,7 @@ pub fn create_smart_reservation(req: CreateSmartReservationRequest) -> Reservati
     w.field("data", req.data)
     w.field_opt("meta", req.meta)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMART_RESERVATION, to, move call, move about)? {
@@ -387,7 +387,7 @@ pub fn set_reservation_amounts(req: SetReservationAmountsRequest) -> Reservation
     w.begin_object()
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_RESERVATION_AMOUNTS, to, move call, move about)? {
@@ -527,7 +527,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> Reservation
     w.field_opt("meta", req.meta)
     w.field("data", req.data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_RESERVATION, to, move call, move about)? {

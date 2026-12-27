@@ -249,7 +249,7 @@ pub fn create_folders_contacts(req: CreateFoldersContactsRequest) -> GoogleCloud
     w.field_opt("validateTime", req.validate_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_CONTACTS, to, move call, move about)? {
@@ -305,7 +305,7 @@ pub fn create_organizations_contacts(req: CreateOrganizationsContactsRequest) ->
     w.field_opt("validateTime", req.validate_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_CONTACTS, to, move call, move about)? {
@@ -361,7 +361,7 @@ pub fn create_projects_contacts(req: CreateProjectsContactsRequest) -> GoogleClo
     w.field_opt("validateTime", req.validate_time)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_CONTACTS, to, move call, move about)? {
@@ -853,7 +853,7 @@ pub fn patch_folders_contacts(req: PatchFoldersContactsRequest) -> GoogleCloudEs
     w.field_opt("email", req.email)
     w.field_opt("validateTime", req.validate_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_CONTACTS, to, move call, move about)? {
@@ -910,7 +910,7 @@ pub fn patch_organizations_contacts(req: PatchOrganizationsContactsRequest) -> G
     w.field_opt("email", req.email)
     w.field_opt("validateTime", req.validate_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_CONTACTS, to, move call, move about)? {
@@ -967,7 +967,7 @@ pub fn patch_projects_contacts(req: PatchProjectsContactsRequest) -> GoogleCloud
     w.field_opt("email", req.email)
     w.field_opt("validateTime", req.validate_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_CONTACTS, to, move call, move about)? {
@@ -1020,7 +1020,7 @@ pub fn send_test_message_folders_contacts(req: SendTestMessageFoldersContactsReq
     w.field_opt("notificationCategory", req.notification_category)
     w.field_opt("contacts", req.contacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_TEST_MESSAGE_FOLDERS_CONTACTS, to, move call, move about)? {
@@ -1073,7 +1073,7 @@ pub fn send_test_message_organizations_contacts(req: SendTestMessageOrganization
     w.field_opt("notificationCategory", req.notification_category)
     w.field_opt("contacts", req.contacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_TEST_MESSAGE_ORGANIZATIONS_CONTACTS, to, move call, move about)? {
@@ -1126,7 +1126,7 @@ pub fn send_test_message_projects_contacts(req: SendTestMessageProjectsContactsR
     w.field_opt("notificationCategory", req.notification_category)
     w.field_opt("contacts", req.contacts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_TEST_MESSAGE_PROJECTS_CONTACTS, to, move call, move about)? {

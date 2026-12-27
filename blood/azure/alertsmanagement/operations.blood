@@ -42,7 +42,7 @@ pub fn alert_processing_rules_create_or_update(req: AlertProcessingRulesCreateOr
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ALERT_PROCESSING_RULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1078,7 +1078,7 @@ pub fn patch_smart_detector_alert_rule(req: PatchSmartDetectorAlertRuleRequest) 
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_SMART_DETECTOR_ALERT_RULE, to, move call, move about)? {

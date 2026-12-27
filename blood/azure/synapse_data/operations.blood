@@ -216,7 +216,7 @@ pub fn execute_change(req: ExecuteChangeRequest) -> SyMSAPIDDLResponses
     w.begin_object()
     w.field("ddls", req.ddls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_CHANGE, to, move call, move about)? {
@@ -252,7 +252,7 @@ pub fn execute_change_with_validation(req: ExecuteChangeWithValidationRequest) -
     w.begin_object()
     w.field("ddls", req.ddls)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_CHANGE_WITH_VALIDATION, to, move call, move about)? {
@@ -793,7 +793,7 @@ pub fn put_artifact_in_db(req: PutArtifactInDBRequest) -> SyMSAPIDDLResponse
     w.field("type", req.r#type)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ARTIFACT_IN_DB, to, move call, move about)? {
@@ -839,7 +839,7 @@ pub fn put_artifact_in_schema(req: PutArtifactInSchemaRequest) -> SyMSAPIDDLResp
     w.field("type", req.r#type)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ARTIFACT_IN_SCHEMA, to, move call, move about)? {

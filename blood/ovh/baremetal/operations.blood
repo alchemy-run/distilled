@@ -106,7 +106,7 @@ pub fn confirm_dedicated_server_termination(req: ConfirmDedicatedServerTerminati
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_DEDICATED_SERVER_TERMINATION, to, move call, move about)? {
@@ -172,7 +172,7 @@ pub fn create_dedicated_server_bios_settings_sgx_configure(req: CreateDedicatedS
     w.field_opt("prmrr", req.prmrr)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_BIOS_SETTINGS_SGX_CONFIGURE, to, move call, move about)? {
@@ -406,7 +406,7 @@ pub fn create_dedicated_server_feature_bmc_java_kvm(req: CreateDedicatedServerFe
     w.field_opt("ipToAllow", req.ip_to_allow)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_FEATURE_BMC_JAVA_KVM, to, move call, move about)? {
@@ -442,7 +442,7 @@ pub fn create_dedicated_server_feature_bmc_ssh_sol(req: CreateDedicatedServerFea
     w.field_str("sshKey", req.ssh_key)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_FEATURE_BMC_SSH_SOL, to, move call, move about)? {
@@ -478,7 +478,7 @@ pub fn create_dedicated_server_feature_bmc_web_kvm(req: CreateDedicatedServerFea
     w.field_opt("ipToAllow", req.ip_to_allow)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_FEATURE_BMC_WEB_KVM, to, move call, move about)? {
@@ -514,7 +514,7 @@ pub fn create_dedicated_server_feature_bmc_web_sol(req: CreateDedicatedServerFea
     w.field_opt("ipToAllow", req.ip_to_allow)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_FEATURE_BMC_WEB_SOL, to, move call, move about)? {
@@ -552,7 +552,7 @@ pub fn create_dedicated_server_feature_ipmi_access(req: CreateDedicatedServerFea
     w.field("ttl", req.ttl)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_FEATURE_IPMI_ACCESS, to, move call, move about)? {
@@ -659,7 +659,7 @@ pub fn create_dedicated_server_license_windows(req: CreateDedicatedServerLicense
     w.field_str("licenseId", req.license_id)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_LICENSE_WINDOWS, to, move call, move about)? {
@@ -694,7 +694,7 @@ pub fn create_dedicated_server_networking(req: CreateDedicatedServerNetworkingRe
     w.begin_object()
     w.field("interfaces", req.interfaces)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_NETWORKING, to, move call, move about)? {
@@ -774,7 +774,7 @@ pub fn create_dedicated_server_reinstall(req: CreateDedicatedServerReinstallRequ
     w.field_opt("properties", req.properties)
     w.field_opt("storage", req.storage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_REINSTALL, to, move call, move about)? {
@@ -852,7 +852,7 @@ pub fn create_dedicated_server_spla(req: CreateDedicatedServerSplaRequest) -> i6
     w.field_str("serialNumber", req.serial_number)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_SPLA, to, move call, move about)? {
@@ -1038,7 +1038,7 @@ pub fn create_dedicated_server_virtual_mac(req: CreateDedicatedServerVirtualMacR
     w.field("type", req.r#type)
     w.field_str("virtualMachineName", req.virtual_machine_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEDICATED_SERVER_VIRTUAL_MAC, to, move call, move about)? {
@@ -4146,7 +4146,7 @@ pub fn put_dedicated_server(req: PutDedicatedServerRequest) -> ()
     w.field_patch("rootDevice", req.root_device)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DEDICATED_SERVER, to, move call, move about)? {
@@ -4181,7 +4181,7 @@ pub fn put_dedicated_server_burst(req: PutDedicatedServerBurstRequest) -> ()
     w.begin_object()
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_DEDICATED_SERVER_BURST, to, move call, move about)? {
@@ -4716,7 +4716,7 @@ pub fn test_dedicated_server_features_bmc(req: TestDedicatedServerFeaturesBmcReq
     w.field_opt("ttl", req.ttl)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_DEDICATED_SERVER_FEATURES_BMC, to, move call, move about)? {
@@ -4752,7 +4752,7 @@ pub fn test_dedicated_server_features_ipmi(req: TestDedicatedServerFeaturesIpmiR
     w.field("ttl", req.ttl)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_DEDICATED_SERVER_FEATURES_IPMI, to, move call, move about)? {

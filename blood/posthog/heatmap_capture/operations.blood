@@ -92,7 +92,7 @@ pub fn update_heatmap_capture_settings(req: UpdateHeatmapCaptureSettingsRequest)
     w.field_opt("capture_mode", req.capture_mode)
     w.field_opt("url_allowlist", req.url_allowlist)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HEATMAP_CAPTURE_SETTINGS, to, move call, move about)? {

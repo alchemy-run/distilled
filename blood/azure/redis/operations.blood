@@ -50,7 +50,7 @@ pub fn access_policy_assignment_create_update(req: AccessPolicyAssignmentCreateU
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCESS_POLICY_ASSIGNMENT_CREATE_UPDATE, to, move call, move about)? {
@@ -99,7 +99,7 @@ pub fn access_policy_create_update(req: AccessPolicyCreateUpdateRequest) -> Acce
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(ACCESS_POLICY_CREATE_UPDATE, to, move call, move about)? {
@@ -184,7 +184,7 @@ pub fn create_linked_server(req: CreateLinkedServerRequest) -> CreateLinkedServe
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_LINKED_SERVER, to, move call, move about)? {
@@ -234,7 +234,7 @@ pub fn create_redis(req: CreateRedisRequest) -> CreateRedisResponse
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_REDIS, to, move call, move about)? {
@@ -1797,7 +1797,7 @@ pub fn patch_schedules_create_or_update(req: PatchSchedulesCreateOrUpdateRequest
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PATCH_SCHEDULES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1846,7 +1846,7 @@ pub fn put_private_endpoint_connection(req: PutPrivateEndpointConnectionRequest)
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PRIVATE_ENDPOINT_CONNECTION, to, move call, move about)? {
@@ -1889,7 +1889,7 @@ pub fn reboot_redis_force(req: RebootRedisForceRequest) -> RebootRedisForceRespo
     w.field_opt("shardId", req.shard_id)
     w.field_opt("ports", req.ports)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REBOOT_REDIS_FORCE, to, move call, move about)? {
@@ -1930,7 +1930,7 @@ pub fn regenerate_redis_key(req: RegenerateRedisKeyRequest) -> RedisAccessKeys
     w.begin_object()
     w.field("keyType", req.key_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_REDIS_KEY, to, move call, move about)? {
@@ -1978,7 +1978,7 @@ pub fn update_redis(req: UpdateRedisRequest) -> UpdateRedisResponse
     w.field_opt("tags", req.tags)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REDIS, to, move call, move about)? {

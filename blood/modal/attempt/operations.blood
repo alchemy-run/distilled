@@ -32,7 +32,7 @@ pub fn attempt_await(req: AttemptAwaitRequest) -> AttemptAwaitResponse
     w.field_opt("requestedAt", req.requested_at)
     w.field_opt("timeoutSecs", req.timeout_secs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, AttemptAwaitResponse>(ATTEMPT_AWAIT, to, target, data, 77, 78, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -61,7 +61,7 @@ pub fn retry_attempt(req: RetryAttemptRequest) -> RetryAttemptResponse
     w.field_opt("input", req.input)
     w.field_opt("attemptToken", req.attempt_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, RetryAttemptResponse>(RETRY_ATTEMPT, to, target, data, 79, 80, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)
@@ -90,7 +90,7 @@ pub fn start_attempt(req: StartAttemptRequest) -> StartAttemptResponse
     w.field_opt("input", req.input)
     w.field_opt("proxied", req.proxied)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, StartAttemptResponse>(START_ATTEMPT, to, target, data, 81, 82, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

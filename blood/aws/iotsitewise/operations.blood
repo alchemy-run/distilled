@@ -947,7 +947,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> CreateAccessPolic
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESS_POLICY, to, move call, move about)? {
@@ -1318,7 +1318,7 @@ pub fn create_bulk_import_job(req: CreateBulkImportJobRequest) -> CreateBulkImpo
     w.field_opt("datasetId", req.dataset_id)
     w.field_opt("workspaceName", req.workspace_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_BULK_IMPORT_JOB, to, move call, move about)? {
@@ -1507,7 +1507,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET, to, move call, move about)? {
@@ -1573,7 +1573,7 @@ pub fn create_dataset_export_job(req: CreateDatasetExportJobRequest) -> CreateDa
     w.field_opt("jobName", req.job_name)
     w.field("errorReportLocation", req.error_report_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DATASET_EXPORT_JOB, to, move call, move about)? {
@@ -1710,7 +1710,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     w.field_opt("gatewayVersion", req.gateway_version)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GATEWAY, to, move call, move about)? {
@@ -1855,7 +1855,7 @@ pub fn create_portal(req: CreatePortalRequest) -> CreatePortalResponse
     w.field_opt("portalType", req.portal_type)
     w.field_opt("portalTypeConfiguration", req.portal_type_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PORTAL, to, move call, move about)? {
@@ -1986,7 +1986,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_TASK, to, move call, move about)? {
@@ -2050,7 +2050,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     w.field_opt("tags", req.tags)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WORKSPACE, to, move call, move about)? {
@@ -8403,7 +8403,7 @@ pub fn list_searches(req: ListSearchesRequest) -> ListSearchesResponse
     w.field_opt("nextToken", req.next_token)
     w.field_opt("listSearchesFilters", req.list_searches_filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_SEARCHES, to, move call, move about)? {
@@ -8881,7 +8881,7 @@ pub fn put_default_encryption_configuration(req: PutDefaultEncryptionConfigurati
     w.field("encryptionType", req.encryption_type)
     w.field_opt("kmsKeyId", req.kms_key_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_DEFAULT_ENCRYPTION_CONFIGURATION, to, move call, move about)? {
@@ -8933,7 +8933,7 @@ pub fn put_logging_options(req: PutLoggingOptionsRequest) -> ()
     w.field("loggingOptions", req.logging_options)
     w.field_opt("workspaceName", req.workspace_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_LOGGING_OPTIONS, to, move call, move about)? {
@@ -8991,7 +8991,7 @@ pub fn put_storage_configuration(req: PutStorageConfigurationRequest) -> PutStor
     w.field_opt("warmTierRetentionPeriod", req.warm_tier_retention_period)
     w.field_opt("disallowIngestNullNaN", req.disallow_ingest_null_na_n)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_STORAGE_CONFIGURATION, to, move call, move about)? {
@@ -9141,7 +9141,7 @@ pub fn start_pipeline_execution(req: StartPipelineExecutionRequest) -> StartPipe
     w.field_opt("executionArtifactsPersistenceConfigurationOverrides", req.execution_artifacts_persistence_configuration_overrides)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PIPELINE_EXECUTION, to, move call, move about)? {
@@ -9273,7 +9273,7 @@ pub fn start_search(req: StartSearchRequest) -> StartSearchResponse
     w.field_opt("searchFilters", req.search_filters)
     w.field_opt("groupId", req.group_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SEARCH, to, move call, move about)? {
@@ -9454,7 +9454,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> ()
     w.field("accessPolicyPermission", req.access_policy_permission)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCESS_POLICY, to, move call, move about)? {
@@ -9758,7 +9758,7 @@ pub fn update_asset_property(req: UpdateAssetPropertyRequest) -> ()
     w.field_str("clientToken", token)
     w.field_opt("propertyUnit", req.property_unit)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ASSET_PROPERTY, to, move call, move about)? {
@@ -9945,7 +9945,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     w.field("datasetSource", req.dataset_source)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DATASET, to, move call, move about)? {
@@ -10212,7 +10212,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> UpdatePortalResponse
     w.field_opt("portalType", req.portal_type)
     w.field_opt("portalTypeConfiguration", req.portal_type_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PORTAL, to, move call, move about)? {
@@ -10334,7 +10334,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     w.field_opt("description", req.description)
     w.field_opt("taskConfiguration", req.task_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TASK, to, move call, move about)? {
@@ -10398,7 +10398,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WORKSPACE, to, move call, move about)? {

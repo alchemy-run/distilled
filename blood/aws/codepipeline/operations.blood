@@ -130,7 +130,7 @@ pub fn create_custom_action_type(req: CreateCustomActionTypeInput) -> CreateCust
     w.field("outputArtifactDetails", req.output_artifact_details)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CUSTOM_ACTION_TYPE, to, move call, move about)? {
@@ -182,7 +182,7 @@ pub fn create_pipeline(req: CreatePipelineInput) -> CreatePipelineOutput
     w.field("pipeline", req.pipeline)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PIPELINE, to, move call, move about)? {
@@ -234,7 +234,7 @@ pub fn delete_custom_action_type(req: DeleteCustomActionTypeInput) -> ()
     w.field_str("provider", req.provider)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_CUSTOM_ACTION_TYPE, to, move call, move about)? {
@@ -391,7 +391,7 @@ pub fn disable_stage_transition(req: DisableStageTransitionInput) -> ()
     w.field("transitionType", req.transition_type)
     w.field_str("reason", req.reason)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISABLE_STAGE_TRANSITION, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn enable_stage_transition(req: EnableStageTransitionInput) -> ()
     w.field_str("stageName", req.stage_name)
     w.field("transitionType", req.transition_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ENABLE_STAGE_TRANSITION, to, move call, move about)? {
@@ -475,7 +475,7 @@ pub fn get_action_type(req: GetActionTypeInput) -> GetActionTypeOutput
     w.field_str("provider", req.provider)
     w.field_str("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ACTION_TYPE, to, move call, move about)? {
@@ -726,7 +726,7 @@ pub fn list_action_executions(req: ListActionExecutionsInput) -> ListActionExecu
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACTION_EXECUTIONS, to, move call, move about)? {
@@ -801,7 +801,7 @@ pub fn list_action_types(req: ListActionTypesInput) -> ListActionTypesOutput
     w.field_opt("nextToken", req.next_token)
     w.field_opt("regionFilter", req.region_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACTION_TYPES, to, move call, move about)? {
@@ -878,7 +878,7 @@ pub fn list_deploy_action_execution_targets(req: ListDeployActionExecutionTarget
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DEPLOY_ACTION_EXECUTION_TARGETS, to, move call, move about)? {
@@ -1107,7 +1107,7 @@ pub fn list_rule_executions(req: ListRuleExecutionsInput) -> ListRuleExecutionsO
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RULE_EXECUTIONS, to, move call, move about)? {
@@ -1187,7 +1187,7 @@ pub fn list_rule_types(req: ListRuleTypesInput) -> ListRuleTypesOutput
     w.field_opt("ruleOwnerFilter", req.rule_owner_filter)
     w.field_opt("regionFilter", req.region_filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RULE_TYPES, to, move call, move about)? {
@@ -1388,7 +1388,7 @@ pub fn override_stage_condition(req: OverrideStageConditionInput) -> ()
     w.field_str("pipelineExecutionId", req.pipeline_execution_id)
     w.field("conditionType", req.condition_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(OVERRIDE_STAGE_CONDITION, to, move call, move about)? {
@@ -1438,7 +1438,7 @@ pub fn poll_for_jobs(req: PollForJobsInput) -> PollForJobsOutput
     w.field_opt("maxBatchSize", req.max_batch_size)
     w.field_opt("queryParam", req.query_param)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(POLL_FOR_JOBS, to, move call, move about)? {
@@ -1479,7 +1479,7 @@ pub fn poll_for_third_party_jobs(req: PollForThirdPartyJobsInput) -> PollForThir
     w.field("actionTypeId", req.action_type_id)
     w.field_opt("maxBatchSize", req.max_batch_size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(POLL_FOR_THIRD_PARTY_JOBS, to, move call, move about)? {
@@ -1571,7 +1571,7 @@ pub fn put_approval_result(req: PutApprovalResultInput) -> PutApprovalResultOutp
     w.field("result", req.result)
     w.field_str("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_APPROVAL_RESULT, to, move call, move about)? {
@@ -1615,7 +1615,7 @@ pub fn put_job_failure_result(req: PutJobFailureResultInput) -> ()
     w.field_str("jobId", req.job_id)
     w.field("failureDetails", req.failure_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_JOB_FAILURE_RESULT, to, move call, move about)? {
@@ -1704,7 +1704,7 @@ pub fn put_third_party_job_failure_result(req: PutThirdPartyJobFailureResultInpu
     w.field_str("clientToken", req.client_token)
     w.field("failureDetails", req.failure_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_THIRD_PARTY_JOB_FAILURE_RESULT, to, move call, move about)? {
@@ -1809,7 +1809,7 @@ pub fn put_webhook(req: PutWebhookInput) -> PutWebhookOutput
     w.field("webhook", req.webhook)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_WEBHOOK, to, move call, move about)? {
@@ -1904,7 +1904,7 @@ pub fn retry_stage_execution(req: RetryStageExecutionInput) -> RetryStageExecuti
     w.field_str("pipelineExecutionId", req.pipeline_execution_id)
     w.field("retryMode", req.retry_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(RETRY_STAGE_EXECUTION, to, move call, move about)? {
@@ -2002,7 +2002,7 @@ pub fn start_pipeline_execution(req: StartPipelineExecutionInput) -> StartPipeli
     w.field_str("clientRequestToken", token)
     w.field_opt("sourceRevisions", req.source_revisions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_PIPELINE_EXECUTION, to, move call, move about)? {
@@ -2185,7 +2185,7 @@ pub fn update_action_type(req: UpdateActionTypeInput) -> ()
     w.begin_object()
     w.field("actionType", req.action_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACTION_TYPE, to, move call, move about)? {
@@ -2229,7 +2229,7 @@ pub fn update_pipeline(req: UpdatePipelineInput) -> UpdatePipelineOutput
     w.begin_object()
     w.field("pipeline", req.pipeline)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PIPELINE, to, move call, move about)? {

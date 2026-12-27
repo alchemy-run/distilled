@@ -111,7 +111,7 @@ pub fn batch_create_firewall_rule(req: BatchCreateFirewallRuleInput) -> BatchCre
     w.begin_object()
     w.field("firewallRules", req.firewall_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_FIREWALL_RULE, to, move call, move about)? {
@@ -211,7 +211,7 @@ pub fn batch_update_firewall_rule(req: BatchUpdateFirewallRuleInput) -> BatchUpd
     w.begin_object()
     w.field("firewallRules", req.firewall_rules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_FIREWALL_RULE, to, move call, move about)? {
@@ -277,7 +277,7 @@ pub fn create_access_source(req: CreateAccessSourceInput) -> CreateAccessSourceO
     w.field("protocol", req.protocol)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ACCESS_SOURCE, to, move call, move about)? {
@@ -411,7 +411,7 @@ pub fn create_core_network_endpoint(req: CreateCoreNetworkEndpointInput) -> Crea
     w.field_opt("name", req.name)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CORE_NETWORK_ENDPOINT, to, move call, move about)? {
@@ -482,7 +482,7 @@ pub fn create_dns_view(req: CreateDNSViewInput) -> CreateDNSViewOutput
     w.field_opt("description", req.description)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DNS_VIEW, to, move call, move about)? {
@@ -623,7 +623,7 @@ pub fn create_firewall_rule(req: CreateFirewallRuleInput) -> CreateFirewallRuleO
     w.field_str("dnsViewId", req.dns_view_id)
     w.field_opt("qType", req.q_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FIREWALL_RULE, to, move call, move about)? {
@@ -689,7 +689,7 @@ pub fn create_global_resolver(req: CreateGlobalResolverInput) -> CreateGlobalRes
     w.field("regions", req.regions)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_GLOBAL_RESOLVER, to, move call, move about)? {
@@ -2970,7 +2970,7 @@ pub fn update_access_source(req: UpdateAccessSourceInput) -> UpdateAccessSourceO
     w.field_opt("name", req.name)
     w.field_opt("protocol", req.protocol)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ACCESS_SOURCE, to, move call, move about)? {
@@ -3096,7 +3096,7 @@ pub fn update_core_network_endpoint(req: UpdateCoreNetworkEndpointInput) -> Upda
     w.field_opt("name", req.name)
     w.field_opt("updateIpAddresses", req.update_ip_addresses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CORE_NETWORK_ENDPOINT, to, move call, move about)? {
@@ -3162,7 +3162,7 @@ pub fn update_dns_view(req: UpdateDNSViewInput) -> UpdateDNSViewOutput
     w.field_opt("ednsClientSubnet", req.edns_client_subnet)
     w.field_opt("firewallRulesFailOpen", req.firewall_rules_fail_open)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DNS_VIEW, to, move call, move about)? {
@@ -3298,7 +3298,7 @@ pub fn update_firewall_rule(req: UpdateFirewallRuleInput) -> UpdateFirewallRuleO
     w.field_opt("name", req.name)
     w.field_opt("priority", req.priority)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FIREWALL_RULE, to, move call, move about)? {
@@ -3366,7 +3366,7 @@ pub fn update_global_resolver(req: UpdateGlobalResolverInput) -> UpdateGlobalRes
     w.field_opt("publicIpStatus", req.public_ip_status)
     w.field_opt("regions", req.regions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_GLOBAL_RESOLVER, to, move call, move about)? {

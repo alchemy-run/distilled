@@ -36,7 +36,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponse
     w.begin_object()
     w.field_opt("databaseSpec", req.database_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATABASE, to, move call, move about)? {
@@ -202,7 +202,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> UpdateDatabaseResponse
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("deletionProtectionMode", req.deletion_protection_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DATABASE, to, move call, move about)? {

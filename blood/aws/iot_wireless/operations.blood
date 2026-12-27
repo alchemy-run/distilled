@@ -492,7 +492,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> CreateDestinationRes
     w.field_opt("Tags", req.tags)
     w.field_str("ClientRequestToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DESTINATION, to, move call, move about)? {
@@ -607,7 +607,7 @@ pub fn create_fuota_task(req: CreateFuotaTaskRequest) -> CreateFuotaTaskResponse
     w.field_opt("FragmentIntervalMS", req.fragment_interval_ms)
     w.field_opt("Descriptor", req.descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_FUOTA_TASK, to, move call, move about)? {
@@ -663,7 +663,7 @@ pub fn create_multicast_group(req: CreateMulticastGroupRequest) -> CreateMultica
     w.field("LoRaWAN", req.lo_ra_wan)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MULTICAST_GROUP, to, move call, move about)? {
@@ -722,7 +722,7 @@ pub fn create_network_analyzer_configuration(req: CreateNetworkAnalyzerConfigura
     w.field_str("ClientRequestToken", token)
     w.field_opt("MulticastGroups", req.multicast_groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NETWORK_ANALYZER_CONFIGURATION, to, move call, move about)? {
@@ -834,7 +834,7 @@ pub fn create_wireless_device(req: CreateWirelessDeviceRequest) -> CreateWireles
     w.field_opt("Positioning", req.positioning)
     w.field_opt("Sidewalk", req.sidewalk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_WIRELESS_DEVICE, to, move call, move about)? {
@@ -4401,7 +4401,7 @@ pub fn put_position_configuration(req: PutPositionConfigurationRequest) -> ()
     w.field_opt("Solvers", req.solvers)
     w.field_opt("Destination", req.destination)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_POSITION_CONFIGURATION, to, move call, move about)? {
@@ -4455,7 +4455,7 @@ pub fn put_resource_log_level(req: PutResourceLogLevelRequest) -> ()
     w.begin_object()
     w.field("LogLevel", req.log_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_RESOURCE_LOG_LEVEL, to, move call, move about)? {
@@ -4656,7 +4656,7 @@ pub fn send_data_to_wireless_device(req: SendDataToWirelessDeviceRequest) -> Sen
     w.field_str("PayloadData", req.payload_data)
     w.field_opt("WirelessMetadata", req.wireless_metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(SEND_DATA_TO_WIRELESS_DEVICE, to, move call, move about)? {
@@ -4930,7 +4930,7 @@ pub fn start_single_wireless_device_import_task(req: StartSingleWirelessDeviceIm
     w.field_opt("Positioning", req.positioning)
     w.field("Sidewalk", req.sidewalk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_SINGLE_WIRELESS_DEVICE_IMPORT_TASK, to, move call, move about)? {
@@ -4986,7 +4986,7 @@ pub fn start_wireless_device_import_task(req: StartWirelessDeviceImportTaskReque
     w.field_opt("Positioning", req.positioning)
     w.field("Sidewalk", req.sidewalk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_WIRELESS_DEVICE_IMPORT_TASK, to, move call, move about)? {
@@ -5186,7 +5186,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> ()
     w.field_opt("Description", req.description)
     w.field_opt("RoleArn", req.role_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DESTINATION, to, move call, move about)? {
@@ -5236,7 +5236,7 @@ pub fn update_event_configuration_by_resource_types(req: UpdateEventConfiguratio
     w.field_opt("ConnectionStatus", req.connection_status)
     w.field_opt("MessageDeliveryStatus", req.message_delivery_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_CONFIGURATION_BY_RESOURCE_TYPES, to, move call, move about)? {
@@ -5297,7 +5297,7 @@ pub fn update_fuota_task(req: UpdateFuotaTaskRequest) -> ()
     w.field_opt("FragmentIntervalMS", req.fragment_interval_ms)
     w.field_opt("Descriptor", req.descriptor)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_FUOTA_TASK, to, move call, move about)? {
@@ -5353,7 +5353,7 @@ pub fn update_log_levels_by_resource_types(req: UpdateLogLevelsByResourceTypesRe
     w.field_opt("WirelessDeviceLogOptions", req.wireless_device_log_options)
     w.field_opt("WirelessGatewayLogOptions", req.wireless_gateway_log_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LOG_LEVELS_BY_RESOURCE_TYPES, to, move call, move about)? {
@@ -5404,7 +5404,7 @@ pub fn update_metric_configuration(req: UpdateMetricConfigurationRequest) -> ()
     w.begin_object()
     w.field_opt("SummaryMetric", req.summary_metric)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_METRIC_CONFIGURATION, to, move call, move about)? {
@@ -5461,7 +5461,7 @@ pub fn update_multicast_group(req: UpdateMulticastGroupRequest) -> ()
     w.field_opt("Description", req.description)
     w.field_opt("LoRaWAN", req.lo_ra_wan)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_MULTICAST_GROUP, to, move call, move about)? {
@@ -5521,7 +5521,7 @@ pub fn update_network_analyzer_configuration(req: UpdateNetworkAnalyzerConfigura
     w.field_opt("MulticastGroupsToAdd", req.multicast_groups_to_add)
     w.field_opt("MulticastGroupsToRemove", req.multicast_groups_to_remove)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_NETWORK_ANALYZER_CONFIGURATION, to, move call, move about)? {
@@ -5689,7 +5689,7 @@ pub fn update_resource_event_configuration(req: UpdateResourceEventConfiguration
     w.field_opt("ConnectionStatus", req.connection_status)
     w.field_opt("MessageDeliveryStatus", req.message_delivery_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RESOURCE_EVENT_CONFIGURATION, to, move call, move about)? {
@@ -5802,7 +5802,7 @@ pub fn update_wireless_device(req: UpdateWirelessDeviceRequest) -> ()
     w.field_opt("Positioning", req.positioning)
     w.field_opt("Sidewalk", req.sidewalk)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_WIRELESS_DEVICE, to, move call, move about)? {

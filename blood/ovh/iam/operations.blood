@@ -202,7 +202,7 @@ pub fn create_iam_policy(req: CreateIamPolicyRequest) -> IamPolicyResponse
     w.field_patch("permissionsGroups", req.permissions_groups)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IAM_POLICY, to, move call, move about)? {
@@ -965,7 +965,7 @@ pub fn put_iam_policy(req: PutIamPolicyRequest) -> IamPolicyResponse
     w.field_patch("permissionsGroups", req.permissions_groups)
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_IAM_POLICY, to, move call, move about)? {

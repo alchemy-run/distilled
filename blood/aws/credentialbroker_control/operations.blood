@@ -75,7 +75,7 @@ pub fn create_credential_provider(req: CreateCredentialProviderRequest) -> Creat
     w.field("providerConfigurationInput", req.provider_configuration_input)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -146,7 +146,7 @@ pub fn create_credential_provider_pool(req: CreateCredentialProviderPoolRequest)
     w.field_opt("identityCenterConfiguration", req.identity_center_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CREDENTIAL_PROVIDER_POOL, to, move call, move about)? {
@@ -506,7 +506,7 @@ pub fn list_credential_providers(req: ListCredentialProvidersRequest) -> ListCre
     w.field_opt("maxResults", req.max_results)
     w.field_opt("nextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CREDENTIAL_PROVIDERS, to, move call, move about)? {
@@ -759,7 +759,7 @@ pub fn update_credential_provider(req: UpdateCredentialProviderRequest) -> Updat
     w.field_opt("name", req.name)
     w.field_opt("providerConfigurationInput", req.provider_configuration_input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CREDENTIAL_PROVIDER, to, move call, move about)? {
@@ -828,7 +828,7 @@ pub fn update_credential_provider_pool(req: UpdateCredentialProviderPoolRequest)
     w.field_opt("encryptionConfiguration", req.encryption_configuration)
     w.field_opt("identityCenterUpdate", req.identity_center_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CREDENTIAL_PROVIDER_POOL, to, move call, move about)? {

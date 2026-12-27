@@ -168,7 +168,7 @@ pub fn create_data_consume_subscription(req: CreateDataConsumeSubscriptionReques
     w.field_str("name", req.name)
     w.field("start_at", req.start_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DATA_CONSUME_SUBSCRIPTION, to, move call, move about)? {

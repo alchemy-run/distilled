@@ -1231,7 +1231,7 @@ pub fn create_model_invocation_job(req: CreateModelInvocationJobRequest) -> Crea
     w.field_opt("tags", req.tags)
     w.field_opt("modelInvocationType", req.model_invocation_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MODEL_INVOCATION_JOB, to, move call, move about)? {
@@ -1284,7 +1284,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     w.field_opt("tags", req.tags)
     w.field_opt("dataRetention", req.data_retention)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -1344,7 +1344,7 @@ pub fn create_prompt_router(req: CreatePromptRouterRequest) -> CreatePromptRoute
     w.field("fallbackModel", req.fallback_model)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROMPT_ROUTER, to, move call, move about)? {
@@ -1409,7 +1409,7 @@ pub fn create_provisioned_model_throughput(req: CreateProvisionedModelThroughput
     w.field_opt("commitmentDuration", req.commitment_duration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROVISIONED_MODEL_THROUGHPUT, to, move call, move about)? {
@@ -6332,7 +6332,7 @@ pub fn put_account_data_retention(req: PutAccountDataRetentionRequest) -> PutAcc
     w.begin_object()
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_DATA_RETENTION, to, move call, move about)? {
@@ -6388,7 +6388,7 @@ pub fn put_account_data_retention_storage(req: PutAccountDataRetentionStorageReq
     w.field("storageDestination", req.storage_destination)
     w.field_opt("storageConfiguration", req.storage_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ACCOUNT_DATA_RETENTION_STORAGE, to, move call, move about)? {
@@ -6437,7 +6437,7 @@ pub fn put_enforced_guardrail_configuration(req: PutEnforcedGuardrailConfigurati
     w.field_opt("configId", req.config_id)
     w.field("guardrailInferenceConfig", req.guardrail_inference_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ENFORCED_GUARDRAIL_CONFIGURATION, to, move call, move about)? {
@@ -6542,7 +6542,7 @@ pub fn put_organization_data_retention_storage(req: PutOrganizationDataRetention
     w.field("storageDestination", req.storage_destination)
     w.field_opt("storageConfiguration", req.storage_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_ORGANIZATION_DATA_RETENTION_STORAGE, to, move call, move about)? {
@@ -6607,7 +6607,7 @@ pub fn put_project_data_retention_storage(req: PutProjectDataRetentionStorageReq
     w.field("storageDestination", req.storage_destination)
     w.field_opt("storageConfiguration", req.storage_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_PROJECT_DATA_RETENTION_STORAGE, to, move call, move about)? {
@@ -6713,7 +6713,7 @@ pub fn put_trusted_access_program_account_enrollment(req: PutTrustedAccessProgra
     w.begin_object()
     w.field("optIn", req.opt_in)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT, to, move call, move about)? {
@@ -6774,7 +6774,7 @@ pub fn put_trusted_access_program_organization_enrollment(req: PutTrustedAccessP
     w.begin_object()
     w.field("optIn", req.opt_in)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT, to, move call, move about)? {
@@ -6834,7 +6834,7 @@ pub fn put_trusted_access_program_project_enrollment(req: PutTrustedAccessProgra
     w.begin_object()
     w.field("optIn", req.opt_in)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT, to, move call, move about)? {
@@ -7953,7 +7953,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     w.field_opt("name", req.name)
     w.field_opt("dataRetention", req.data_retention)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PROJECT, to, move call, move about)? {

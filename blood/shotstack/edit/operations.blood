@@ -202,7 +202,7 @@ pub fn create_template_render(req: CreateTemplateRenderRequest) -> QueuedRespons
     w.field_str("id", req.id)
     w.field_opt("merge", req.merge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATE_RENDER, to, move call, move about)? {

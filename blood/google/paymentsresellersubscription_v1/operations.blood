@@ -47,7 +47,7 @@ pub fn cancel_partners_subscriptions(req: CancelPartnersSubscriptionsRequest) ->
     w.field_opt("cancellationReason", req.cancellation_reason)
     w.field_opt("cancelImmediately", req.cancel_immediately)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CANCEL_PARTNERS_SUBSCRIPTIONS, to, move call, move about)? {
@@ -121,7 +121,7 @@ pub fn create_partners_subscriptions(req: CreatePartnersSubscriptionsRequest) ->
     w.field_opt("promotionSpecs", req.promotion_specs)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARTNERS_SUBSCRIPTIONS, to, move call, move about)? {
@@ -226,7 +226,7 @@ pub fn extend_partners_subscriptions(req: ExtendPartnersSubscriptionsRequest) ->
     w.field_opt("extension", req.extension)
     w.field_opt("requestId", req.request_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXTEND_PARTNERS_SUBSCRIPTIONS, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn generate_partners_user_sessions(req: GeneratePartnersUserSessionsRequest)
     w.begin_object()
     w.field_opt("intentPayload", req.intent_payload)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_PARTNERS_USER_SESSIONS, to, move call, move about)? {
@@ -572,7 +572,7 @@ pub fn patch_partners_subscriptions_line_items(req: PatchPartnersSubscriptionsLi
     w.field_opt("finiteBillingCycleDetails", req.finite_billing_cycle_details)
     w.field_opt("oneTimeRecurrenceDetails", req.one_time_recurrence_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PARTNERS_SUBSCRIPTIONS_LINE_ITEMS, to, move call, move about)? {
@@ -653,7 +653,7 @@ pub fn provision_partners_subscriptions(req: ProvisionPartnersSubscriptionsReque
     w.field_opt("promotionSpecs", req.promotion_specs)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROVISION_PARTNERS_SUBSCRIPTIONS, to, move call, move about)? {
@@ -705,7 +705,7 @@ pub fn resume_partners_subscriptions(req: ResumePartnersSubscriptionsRequest) ->
     w.field_opt("resumeMode", req.resume_mode)
     w.field_opt("cycleOptions", req.cycle_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESUME_PARTNERS_SUBSCRIPTIONS, to, move call, move about)? {
@@ -756,7 +756,7 @@ pub fn suspend_partners_subscriptions(req: SuspendPartnersSubscriptionsRequest) 
     w.begin_object()
     w.field_opt("suspendMode", req.suspend_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SUSPEND_PARTNERS_SUBSCRIPTIONS, to, move call, move about)? {

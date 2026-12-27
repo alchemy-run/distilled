@@ -240,7 +240,7 @@ pub fn create_merge(req: CreateMergeRequest) -> MergeResponse
     w.field("strategy", req.strategy)
     w.field_opt("trailMerge", req.trail_merge)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.entire_auto_merge_delegation is .Some(v) {
@@ -1200,7 +1200,7 @@ pub fn preview_merge(req: PreviewMergeRequest) -> DryRunMergeResponse
     w.field_str("headRef", req.head_ref)
     w.field("strategy", req.strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_MERGE, to, move call, move about)? {

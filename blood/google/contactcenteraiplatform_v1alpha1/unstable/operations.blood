@@ -133,7 +133,7 @@ pub fn create_projects_locations_contact_centers(req: CreateProjectsLocationsCon
     w.field_opt("kmsKey", req.kms_key)
     w.field_opt("ccaipManagedUsers", req.ccaip_managed_users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CONTACT_CENTERS, to, move call, move about)? {
@@ -284,7 +284,7 @@ pub fn generate_shifts_projects_locations(req: GenerateShiftsProjectsLocationsRe
     w.field_opt("solverConfig", req.solver_config)
     w.field_opt("employeeInfo", req.employee_info)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_SHIFTS_PROJECTS_LOCATIONS, to, move call, move about)? {
@@ -769,7 +769,7 @@ pub fn patch_projects_locations_contact_centers(req: PatchProjectsLocationsConta
     w.field_opt("kmsKey", req.kms_key)
     w.field_opt("ccaipManagedUsers", req.ccaip_managed_users)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CONTACT_CENTERS, to, move call, move about)? {

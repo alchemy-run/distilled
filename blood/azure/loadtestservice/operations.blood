@@ -977,7 +977,7 @@ pub fn load_tests_create_or_update(req: LoadTestsCreateOrUpdateRequest) -> LoadT
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(LOAD_TESTS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1026,7 +1026,7 @@ pub fn playwright_workspaces_create_or_update(req: PlaywrightWorkspacesCreateOrU
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PLAYWRIGHT_WORKSPACES_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -1076,7 +1076,7 @@ pub fn update_load_test(req: UpdateLoadTestRequest) -> UpdateLoadTestResponse
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOAD_TEST, to, move call, move about)? {
@@ -1116,7 +1116,7 @@ pub fn update_playwright_workspace(req: UpdatePlaywrightWorkspaceRequest) -> Upd
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLAYWRIGHT_WORKSPACE, to, move call, move about)? {

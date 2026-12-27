@@ -102,7 +102,7 @@ pub fn create_dashboard_preferences(req: CreateDashboardPreferencesRequest) -> D
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DASHBOARD_PREFERENCES, to, move call, move about)? {
@@ -993,7 +993,7 @@ pub fn list_dashboard_search_v2beta1(req: ListDashboardSearchV2beta1Request) -> 
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_DASHBOARD_SEARCH_V2BETA1, to, move call, move about)? {
@@ -1068,7 +1068,7 @@ pub fn list_dashboard_trash_v2beta1(req: ListDashboardTrashV2beta1Request) -> Tr
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_DASHBOARD_TRASH_V2BETA1, to, move call, move about)? {
@@ -1199,7 +1199,7 @@ pub fn list_notebook_search_v2beta1(req: ListNotebookSearchV2beta1Request) -> Se
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_NOTEBOOK_SEARCH_V2BETA1, to, move call, move about)? {
@@ -1330,7 +1330,7 @@ pub fn list_variable_search_v2beta1(req: ListVariableSearchV2beta1Request) -> Se
     w.field_opt("sort", req.sort)
     w.field_opt("where", req.r#where)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIST_VARIABLE_SEARCH_V2BETA1, to, move call, move about)? {
@@ -1467,7 +1467,7 @@ pub fn replace_dashboard_preferences(req: ReplaceDashboardPreferencesRequest) ->
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_DASHBOARD_PREFERENCES, to, move call, move about)? {

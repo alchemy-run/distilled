@@ -55,7 +55,7 @@ pub fn create_byoc_infrastructure(req: CreateByocInfrastructureRequest) -> ByocC
     w.field_opt("restrictedFacts", req.restricted_facts)
     w.field_opt("displayName", req.display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BYOC_INFRASTRUCTURE, to, move call, move about)? {
@@ -337,7 +337,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     w.field_opt("enableCoreDumps", req.enable_core_dumps)
     w.field_opt("isPciEnabled", req.is_pci_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION, to, move call, move about)? {

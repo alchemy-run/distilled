@@ -89,7 +89,7 @@ pub fn create_promo_code(req: CreatePromoCodeRequest) -> PromoCode
     w.field_opt("unlimited_stock", req.unlimited_stock)
     w.field_opt("variant_ids", req.variant_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

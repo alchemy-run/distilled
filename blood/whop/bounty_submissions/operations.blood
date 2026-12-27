@@ -84,7 +84,7 @@ pub fn create_bounty_submission(req: CreateBountySubmissionRequest) -> BountySub
     w.field_patch("deliverable", req.deliverable)
     w.field_patch("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))

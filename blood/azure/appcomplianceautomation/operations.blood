@@ -276,7 +276,7 @@ pub fn download_snapshot(req: DownloadSnapshotRequest) -> DownloadResponse
     w.field("downloadType", req.download_type)
     w.field_opt("offerGuid", req.offer_guid)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_token is .Some(v) {
@@ -323,7 +323,7 @@ pub fn evidence_create_or_update(req: EvidenceCreateOrUpdateRequest) -> Evidence
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_token is .Some(v) {
@@ -1221,7 +1221,7 @@ pub fn report_create_or_update(req: ReportCreateOrUpdateRequest) -> ReportCreate
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_token is .Some(v) {
@@ -1486,7 +1486,7 @@ pub fn update_report(req: UpdateReportRequest) -> UpdateReportResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_token is .Some(v) {
@@ -1527,7 +1527,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     w.begin_object()
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_token is .Some(v) {
@@ -1611,7 +1611,7 @@ pub fn webhook_create_or_update(req: WebhookCreateOrUpdateRequest) -> WebhookCre
     w.begin_object()
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.user_token is .Some(v) {

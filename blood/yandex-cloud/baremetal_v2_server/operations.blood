@@ -39,7 +39,7 @@ pub fn batch_create_servers(req: BatchCreateServersRequest) -> BatchCreateServer
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_SERVERS, to, move call, move about)? {
@@ -470,7 +470,7 @@ pub fn reboot_server(req: RebootServerRequest) -> RebootServerResponse
     w.begin_object()
     w.field_opt("rebootMode", req.reboot_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REBOOT_SERVER, to, move call, move about)? {
@@ -510,7 +510,7 @@ pub fn reinstall_server(req: ReinstallServerRequest) -> ReinstallServerResponse
     w.begin_object()
     w.field_opt("osSettings", req.os_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REINSTALL_SERVER, to, move call, move about)? {
@@ -653,7 +653,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     w.begin_object()
     w.field_opt("accessBindingDeltas", req.access_binding_deltas)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ACCESS_BINDINGS, to, move call, move about)? {

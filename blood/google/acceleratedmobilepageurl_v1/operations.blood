@@ -43,7 +43,7 @@ pub fn batch_get_amp_urls(req: BatchGetAmpUrlsRequest) -> BatchGetAmpUrlsRespons
     w.field_opt("urls", req.urls)
     w.field_opt("lookupStrategy", req.lookup_strategy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_GET_AMP_URLS, to, move call, move about)? {

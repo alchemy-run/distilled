@@ -1102,7 +1102,7 @@ pub fn create_network_scope(req: CreateNetworkScopeRequest) -> CreateNetworkScop
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NETWORK_SCOPE, to, move call, move about)? {
@@ -1288,7 +1288,7 @@ pub fn create_sse_connect(req: CreateSseConnectRequest) -> CreateSseConnectRespo
     w.field_opt("Tags", req.tags)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_SSE_CONNECT, to, move call, move about)? {
@@ -4410,7 +4410,7 @@ pub fn get_network_routes(req: GetNetworkRoutesRequest) -> GetNetworkRoutesRespo
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_NETWORK_ROUTES, to, move call, move about)? {
@@ -6167,7 +6167,7 @@ pub fn list_core_network_dry_run_routes(req: ListCoreNetworkDryRunRoutesRequest)
     w.field_opt("DryRunChangeStates", req.dry_run_change_states)
     w.field_opt("IsOverlappingRoute", req.is_overlapping_route)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_CORE_NETWORK_DRY_RUN_ROUTES, to, move call, move about)? {

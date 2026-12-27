@@ -88,7 +88,7 @@ pub fn chat_completions(req: ChatCompletionsRequest) -> ChatCompletionsResponse
     w.field_opt("TopicChoice", req.topic_choice)
     w.field_opt("EnableThinking", req.enable_thinking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -685,7 +685,7 @@ pub fn image_question(req: ImageQuestionRequest) -> ImageQuestionResponse
     w.field("Messages", req.messages)
     w.field_opt("Stream", req.stream)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -878,7 +878,7 @@ pub fn run_thread(req: RunThreadRequest) -> RunThreadResponse
     w.field_opt("Tools", req.tools)
     w.field_opt("ToolChoice", req.tool_choice)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

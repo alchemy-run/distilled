@@ -181,7 +181,7 @@ pub fn fetch_instance_logs(req: FetchInstanceLogsRequest) -> FetchInstanceLogsRe
     w.field_opt("matchContainerNames", req.match_container_names)
     w.field_opt("direction", req.direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FETCH_INSTANCE_LOGS, to, move call, move about)? {

@@ -55,7 +55,7 @@ pub fn create_coordination_v1alpha2_namespaced_lease_candidate(req: CreateCoordi
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COORDINATION_V1ALPHA2_NAMESPACED_LEASE_CANDIDATE, to, move call, move about)? {
@@ -113,7 +113,7 @@ pub fn create_coordination_v1beta1_namespaced_lease_candidate(req: CreateCoordin
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COORDINATION_V1BETA1_NAMESPACED_LEASE_CANDIDATE, to, move call, move about)? {
@@ -768,7 +768,7 @@ pub fn patch_coordination_v1alpha2_namespaced_lease_candidate(req: PatchCoordina
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -837,7 +837,7 @@ pub fn patch_coordination_v1beta1_namespaced_lease_candidate(req: PatchCoordinat
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -981,7 +981,7 @@ pub fn replace_coordination_v1alpha2_namespaced_lease_candidate(req: ReplaceCoor
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_COORDINATION_V1ALPHA2_NAMESPACED_LEASE_CANDIDATE, to, move call, move about)? {
@@ -1042,7 +1042,7 @@ pub fn replace_coordination_v1beta1_namespaced_lease_candidate(req: ReplaceCoord
     w.field_opt("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_COORDINATION_V1BETA1_NAMESPACED_LEASE_CANDIDATE, to, move call, move about)? {

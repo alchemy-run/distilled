@@ -41,7 +41,7 @@ pub fn create_change_gate(req: CreateChangeGateRequest) -> GateDefinitionCreateO
     w.field_opt("gateKey", req.gate_key)
     w.field_str("gateType", req.gate_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHANGE_GATE, to, move call, move about)? {
@@ -342,7 +342,7 @@ pub fn update_change_gate(req: UpdateChangeGateRequest) -> GateDefinitionOutputB
     w.field_opt("config", req.config)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {

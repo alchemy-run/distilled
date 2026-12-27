@@ -199,7 +199,7 @@ pub fn put_admin_data_management_checksum2(req: PutAdminDataManagementChecksumRe
     w.field_opt("identifiers", req.identifiers)
     w.field_patch("checksum_state", req.checksum_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_ADMIN_DATA_MANAGEMENT_CHECKSUM2, to, move call, move about)? {

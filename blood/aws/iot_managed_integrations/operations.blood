@@ -111,7 +111,7 @@ pub fn create_cloud_connector(req: CreateCloudConnectorRequest) -> CreateCloudCo
     w.field_opt("EndpointType", req.endpoint_type)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CLOUD_CONNECTOR, to, move call, move about)? {
@@ -171,7 +171,7 @@ pub fn create_connector_destination(req: CreateConnectorDestinationRequest) -> C
     w.field_opt("SecretsManager", req.secrets_manager)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_CONNECTOR_DESTINATION, to, move call, move about)? {
@@ -288,7 +288,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> CreateDestinationRes
     w.field_opt("Description", req.description)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_DESTINATION, to, move call, move about)? {
@@ -342,7 +342,7 @@ pub fn create_event_log_configuration(req: CreateEventLogConfigurationRequest) -
     w.field("EventLogLevel", req.event_log_level)
     w.field_str("ClientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_EVENT_LOG_CONFIGURATION, to, move call, move about)? {
@@ -471,7 +471,7 @@ pub fn create_notification_configuration(req: CreateNotificationConfigurationReq
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_NOTIFICATION_CONFIGURATION, to, move call, move about)? {
@@ -535,7 +535,7 @@ pub fn create_ota_task(req: CreateOtaTaskRequest) -> CreateOtaTaskResponse
     w.field_opt("OtaTaskExecutionRetryConfig", req.ota_task_execution_retry_config)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_OTA_TASK, to, move call, move about)? {
@@ -651,7 +651,7 @@ pub fn create_provisioning_profile(req: CreateProvisioningProfileRequest) -> Cre
     w.field_str("ClientToken", token)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_PROVISIONING_PROFILE, to, move call, move about)? {
@@ -3964,7 +3964,7 @@ pub fn put_default_encryption_configuration(req: PutDefaultEncryptionConfigurati
     w.field("encryptionType", req.encryption_type)
     w.field_opt("kmsKeyArn", req.kms_key_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_DEFAULT_ENCRYPTION_CONFIGURATION, to, move call, move about)? {
@@ -4069,7 +4069,7 @@ pub fn put_runtime_log_configuration(req: PutRuntimeLogConfigurationRequest) -> 
     w.begin_object()
     w.field("RuntimeLogConfigurations", req.runtime_log_configurations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_RUNTIME_LOG_CONFIGURATION, to, move call, move about)? {
@@ -4465,7 +4465,7 @@ pub fn start_device_discovery(req: StartDeviceDiscoveryRequest) -> StartDeviceDi
     w.field_opt("Protocol", req.protocol)
     w.field_opt("EndDeviceIdentifier", req.end_device_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DEVICE_DISCOVERY, to, move call, move about)? {
@@ -4738,7 +4738,7 @@ pub fn update_connector_destination(req: UpdateConnectorDestinationRequest) -> (
     w.field_opt("AuthConfig", req.auth_config)
     w.field_opt("SecretsManager", req.secrets_manager)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_CONNECTOR_DESTINATION, to, move call, move about)? {
@@ -4793,7 +4793,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> ()
     w.field_opt("RoleArn", req.role_arn)
     w.field_opt("Description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DESTINATION, to, move call, move about)? {
@@ -4845,7 +4845,7 @@ pub fn update_event_log_configuration(req: UpdateEventLogConfigurationRequest) -
     w.begin_object()
     w.field("EventLogLevel", req.event_log_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_EVENT_LOG_CONFIGURATION, to, move call, move about)? {

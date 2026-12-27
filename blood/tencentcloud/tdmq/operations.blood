@@ -5394,7 +5394,7 @@ pub fn modify_rocket_mq_instance(req: ModifyRocketMQInstanceRequest) -> ModifyRo
     w.field_opt("SendReceiveRatio", req.send_receive_ratio)
     w.field_opt("AclEnabled", req.acl_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

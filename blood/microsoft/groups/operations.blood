@@ -198,7 +198,7 @@ pub fn add(req: AddRequest) -> AddResponse
     w.begin_object()
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -2695,7 +2695,7 @@ pub fn chat_message_replies_reply_with_quote(req: ChatMessageRepliesReplyWithQuo
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CHAT_MESSAGE_REPLIES_REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -2981,7 +2981,7 @@ pub fn clock_in(req: ClockInRequest) -> Option<TimeCard>
     w.field_patch("onBehalfOfUserId", req.on_behalf_of_user_id)
     w.field_patch("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOCK_IN, to, move call, move about)? {
@@ -3019,7 +3019,7 @@ pub fn clock_out(req: ClockOutRequest) -> Option<TimeCard>
     w.field_patch("isAtApprovedLocation", req.is_at_approved_location)
     w.field_patch("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLOCK_OUT, to, move call, move about)? {
@@ -3067,7 +3067,7 @@ pub fn clone(req: CloneRequest) -> ()
     w.field_opt("visibility", req.visibility)
     w.field_opt("partsToClone", req.parts_to_clone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLONE, to, move call, move about)? {
@@ -3763,7 +3763,7 @@ pub fn create_attachments(req: CreateAttachmentsRequest) -> CreateAttachmentsRes
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTACHMENTS, to, move call, move about)? {
@@ -3809,7 +3809,7 @@ pub fn create_attachments_upload_session(req: CreateAttachmentsUploadSessionRequ
     w.begin_object()
     w.field_opt("AttachmentItem", req.attachment_item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ATTACHMENTS_UPLOAD_SESSION, to, move call, move about)? {
@@ -3911,7 +3911,7 @@ pub fn create_buckets_tasks(req: CreateBucketsTasksRequest) -> CreateBucketsTask
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUCKETS_TASKS, to, move call, move about)? {
@@ -3988,7 +3988,7 @@ pub fn create_calendar_events(req: CreateCalendarEventsRequest) -> CreateCalenda
     w.field_patch("type", req.r#type)
     w.field_patch("webLink", req.web_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CALENDAR_EVENTS, to, move call, move about)? {
@@ -4067,7 +4067,7 @@ pub fn create_calendar_permissions(req: CreateCalendarPermissionsRequest) -> Cre
     w.field_patch("isRemovable", req.is_removable)
     w.field_patch("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CALENDAR_PERMISSIONS, to, move call, move about)? {
@@ -4116,7 +4116,7 @@ pub fn create_channels(req: CreateChannelsRequest) -> CreateChannelsResponse
     w.field_patch("tenantId", req.tenant_id)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHANNELS, to, move call, move about)? {
@@ -4258,7 +4258,7 @@ pub fn create_channels_messages(req: CreateChannelsMessagesRequest) -> CreateCha
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHANNELS_MESSAGES, to, move call, move about)? {
@@ -4477,7 +4477,7 @@ pub fn create_children_children_relations(req: CreateChildrenChildrenRelationsRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -4520,7 +4520,7 @@ pub fn create_children_relations(req: CreateChildrenRelationsRequest) -> CreateC
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -4726,7 +4726,7 @@ pub fn create_content_types(req: CreateContentTypesRequest) -> CreateContentType
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CONTENT_TYPES, to, move call, move about)? {
@@ -4970,7 +4970,7 @@ pub fn create_day_notes(req: CreateDayNotesRequest) -> CreateDayNotesResponse
     w.field_patch("draftDayNote", req.draft_day_note)
     w.field_patch("sharedDayNote", req.shared_day_note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DAY_NOTES, to, move call, move about)? {
@@ -5097,7 +5097,7 @@ pub fn create_events(req: CreateEventsRequest) -> CreateEventsResponse
     w.field_patch("type", req.r#type)
     w.field_patch("webLink", req.web_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENTS, to, move call, move about)? {
@@ -5140,7 +5140,7 @@ pub fn create_events_attachments(req: CreateEventsAttachmentsRequest) -> CreateE
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENTS_ATTACHMENTS, to, move call, move about)? {
@@ -5343,7 +5343,7 @@ pub fn create_get_by_path_content_types(req: CreateGetByPathContentTypesRequest)
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GET_BY_PATH_CONTENT_TYPES, to, move call, move about)? {
@@ -5445,7 +5445,7 @@ pub fn create_get_by_path_operations(req: CreateGetByPathOperationsRequest) -> C
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GET_BY_PATH_OPERATIONS, to, move call, move about)? {
@@ -5497,7 +5497,7 @@ pub fn create_get_by_path_pages(req: CreateGetByPathPagesRequest) -> CreateGetBy
     w.field_patch("publishingState", req.publishing_state)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GET_BY_PATH_PAGES, to, move call, move about)? {
@@ -5677,7 +5677,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     w.field_patch("visibility", req.visibility)
     w.field_patch("welcomeMessageEnabled", req.welcome_message_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP, to, move call, move about)? {
@@ -5716,7 +5716,7 @@ pub fn create_group_lifecycle_policies(req: CreateGroupLifecyclePoliciesRequest)
     w.field_patch("groupLifetimeInDays", req.group_lifetime_in_days)
     w.field_patch("managedGroupTypes", req.managed_group_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUP_LIFECYCLE_POLICIES, to, move call, move about)? {
@@ -5759,7 +5759,7 @@ pub fn create_groups(req: CreateGroupsRequest) -> CreateGroupsResponse
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS, to, move call, move about)? {
@@ -5947,7 +5947,7 @@ pub fn create_groups_sets_children_children_relations(req: CreateGroupsSetsChild
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -5992,7 +5992,7 @@ pub fn create_groups_sets_children_relations(req: CreateGroupsSetsChildrenRelati
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -6035,7 +6035,7 @@ pub fn create_groups_sets_relations(req: CreateGroupsSetsRelationsRequest) -> Cr
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS_SETS_RELATIONS, to, move call, move about)? {
@@ -6178,7 +6178,7 @@ pub fn create_groups_sets_terms_children_relations(req: CreateGroupsSetsTermsChi
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -6223,7 +6223,7 @@ pub fn create_groups_sets_terms_relations(req: CreateGroupsSetsTermsRelationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GROUPS_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -6265,7 +6265,7 @@ pub fn create_horizontal_sections(req: CreateHorizontalSectionsRequest) -> Creat
     w.field_patch("emphasis", req.emphasis)
     w.field_patch("layout", req.layout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HORIZONTAL_SECTIONS, to, move call, move about)? {
@@ -6308,7 +6308,7 @@ pub fn create_horizontal_sections_columns(req: CreateHorizontalSectionsColumnsRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("width", req.width)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HORIZONTAL_SECTIONS_COLUMNS, to, move call, move about)? {
@@ -6393,7 +6393,7 @@ pub fn create_in_reply_to_attachments(req: CreateInReplyToAttachmentsRequest) ->
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IN_REPLY_TO_ATTACHMENTS, to, move call, move about)? {
@@ -6441,7 +6441,7 @@ pub fn create_in_reply_to_attachments_upload_session(req: CreateInReplyToAttachm
     w.begin_object()
     w.field_opt("AttachmentItem", req.attachment_item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IN_REPLY_TO_ATTACHMENTS_UPLOAD_SESSION, to, move call, move about)? {
@@ -6518,7 +6518,7 @@ pub fn create_installed_apps(req: CreateInstalledAppsRequest) -> CreateInstalled
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("consentedPermissionSet", req.consented_permission_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_INSTALLED_APPS, to, move call, move about)? {
@@ -6565,7 +6565,7 @@ pub fn create_item_activity_stats(req: CreateItemActivityStatsRequest) -> Create
     w.field_patch("move", req.r#move)
     w.field_patch("startDateTime", req.start_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ITEM_ACTIVITY_STATS, to, move call, move about)? {
@@ -6894,7 +6894,7 @@ pub fn create_lists_content_types(req: CreateListsContentTypesRequest) -> Create
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LISTS_CONTENT_TYPES, to, move call, move about)? {
@@ -7016,7 +7016,7 @@ pub fn create_lists_operations(req: CreateListsOperationsRequest) -> CreateLists
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LISTS_OPERATIONS, to, move call, move about)? {
@@ -7164,7 +7164,7 @@ pub fn create_messages(req: CreateMessagesRequest) -> CreateMessagesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGES, to, move call, move about)? {
@@ -7268,7 +7268,7 @@ pub fn create_messages_replies(req: CreateMessagesRepliesRequest) -> CreateMessa
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MESSAGES_REPLIES, to, move call, move about)? {
@@ -7360,7 +7360,7 @@ pub fn create_notebooks(req: CreateNotebooksRequest) -> CreateNotebooksResponse
     w.field_patch("sectionsUrl", req.sections_url)
     w.field_patch("userRole", req.user_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS, to, move call, move about)? {
@@ -7508,7 +7508,7 @@ pub fn create_notebooks_section_groups_sections_pages(req: CreateNotebooksSectio
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -7606,7 +7606,7 @@ pub fn create_notebooks_sections_pages(req: CreateNotebooksSectionsPagesRequest)
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NOTEBOOKS_SECTIONS_PAGES, to, move call, move about)? {
@@ -7650,7 +7650,7 @@ pub fn create_offer_shift_requests(req: CreateOfferShiftRequestsRequest) -> Crea
     w.field_patch("recipientUserId", req.recipient_user_id)
     w.field_patch("senderShiftId", req.sender_shift_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OFFER_SHIFT_REQUESTS, to, move call, move about)? {
@@ -7700,7 +7700,7 @@ pub fn create_onenote_notebooks(req: CreateOnenoteNotebooksRequest) -> CreateOne
     w.field_patch("sectionsUrl", req.sections_url)
     w.field_patch("userRole", req.user_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_NOTEBOOKS, to, move call, move about)? {
@@ -7854,7 +7854,7 @@ pub fn create_onenote_notebooks_section_groups_sections_pages(req: CreateOnenote
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_NOTEBOOKS_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -7956,7 +7956,7 @@ pub fn create_onenote_notebooks_sections_pages(req: CreateOnenoteNotebooksSectio
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_NOTEBOOKS_SECTIONS_PAGES, to, move call, move about)? {
@@ -7999,7 +7999,7 @@ pub fn create_onenote_operations(req: CreateOnenoteOperationsRequest) -> CreateO
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("resourceLocation", req.resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_OPERATIONS, to, move call, move about)? {
@@ -8048,7 +8048,7 @@ pub fn create_onenote_pages(req: CreateOnenotePagesRequest) -> CreateOnenotePage
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_PAGES, to, move call, move about)? {
@@ -8237,7 +8237,7 @@ pub fn create_onenote_section_groups_sections_pages(req: CreateOnenoteSectionGro
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -8335,7 +8335,7 @@ pub fn create_onenote_sections_pages(req: CreateOnenoteSectionsPagesRequest) -> 
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ONENOTE_SECTIONS_PAGES, to, move call, move about)? {
@@ -8377,7 +8377,7 @@ pub fn create_open_shift_change_requests(req: CreateOpenShiftChangeRequestsReque
     w.field_patch("state", req.state)
     w.field_patch("openShiftId", req.open_shift_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_SHIFT_CHANGE_REQUESTS, to, move call, move about)? {
@@ -8418,7 +8418,7 @@ pub fn create_open_shifts(req: CreateOpenShiftsRequest) -> CreateOpenShiftsRespo
     w.field_patch("schedulingGroupId", req.scheduling_group_id)
     w.field_patch("sharedOpenShift", req.shared_open_shift)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPEN_SHIFTS, to, move call, move about)? {
@@ -8462,7 +8462,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     w.field_patch("targetResourceId", req.target_resource_id)
     w.field_patch("targetResourceLocation", req.target_resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OPERATIONS, to, move call, move about)? {
@@ -8509,7 +8509,7 @@ pub fn create_pages(req: CreatePagesRequest) -> CreatePagesResponse
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAGES, to, move call, move about)? {
@@ -8697,7 +8697,7 @@ pub fn create_parent_group_sets_children_children_relations(req: CreateParentGro
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARENT_GROUP_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -8742,7 +8742,7 @@ pub fn create_parent_group_sets_children_relations(req: CreateParentGroupSetsChi
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARENT_GROUP_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -8785,7 +8785,7 @@ pub fn create_parent_group_sets_relations(req: CreateParentGroupSetsRelationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARENT_GROUP_SETS_RELATIONS, to, move call, move about)? {
@@ -8928,7 +8928,7 @@ pub fn create_parent_group_sets_terms_children_relations(req: CreateParentGroupS
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARENT_GROUP_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -8973,7 +8973,7 @@ pub fn create_parent_group_sets_terms_relations(req: CreateParentGroupSetsTermsR
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PARENT_GROUP_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -9105,7 +9105,7 @@ pub fn create_plans(req: CreatePlansRequest) -> CreatePlansResponse
     w.field_patch("owner", req.owner)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PLANS, to, move call, move about)? {
@@ -9153,7 +9153,7 @@ pub fn create_post_attachments_upload_session(req: CreatePostAttachmentsUploadSe
     w.begin_object()
     w.field_opt("AttachmentItem", req.attachment_item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POST_ATTACHMENTS_UPLOAD_SESSION, to, move call, move about)? {
@@ -9203,7 +9203,7 @@ pub fn create_post_in_reply_to_attachments_upload_session(req: CreatePostInReply
     w.begin_object()
     w.field_opt("AttachmentItem", req.attachment_item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POST_IN_REPLY_TO_ATTACHMENTS_UPLOAD_SESSION, to, move call, move about)? {
@@ -9248,7 +9248,7 @@ pub fn create_posts_attachments(req: CreatePostsAttachmentsRequest) -> CreatePos
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTS_ATTACHMENTS, to, move call, move about)? {
@@ -9335,7 +9335,7 @@ pub fn create_posts_in_reply_to_attachments(req: CreatePostsInReplyToAttachments
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTS_IN_REPLY_TO_ATTACHMENTS, to, move call, move about)? {
@@ -9427,7 +9427,7 @@ pub fn create_posts_post_attachments_upload_session(req: CreatePostsPostAttachme
     w.begin_object()
     w.field_opt("AttachmentItem", req.attachment_item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_POSTS_POST_ATTACHMENTS_UPLOAD_SESSION, to, move call, move about)? {
@@ -9656,7 +9656,7 @@ pub fn create_relations(req: CreateRelationsRequest) -> CreateRelationsResponse
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_RELATIONS, to, move call, move about)? {
@@ -9716,7 +9716,7 @@ pub fn create_replies(req: CreateRepliesRequest) -> CreateRepliesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REPLIES, to, move call, move about)? {
@@ -9979,7 +9979,7 @@ pub fn create_section_groups_sections_pages(req: CreateSectionGroupsSectionsPage
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -10073,7 +10073,7 @@ pub fn create_sections_pages(req: CreateSectionsPagesRequest) -> CreateSectionsP
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SECTIONS_PAGES, to, move call, move about)? {
@@ -10259,7 +10259,7 @@ pub fn create_sets_children_children_relations(req: CreateSetsChildrenChildrenRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -10304,7 +10304,7 @@ pub fn create_sets_children_relations(req: CreateSetsChildrenRelationsRequest) -
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -10500,7 +10500,7 @@ pub fn create_sets_parent_group_sets_children_children_relations(req: CreateSets
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_PARENT_GROUP_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -10547,7 +10547,7 @@ pub fn create_sets_parent_group_sets_children_relations(req: CreateSetsParentGro
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_PARENT_GROUP_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -10592,7 +10592,7 @@ pub fn create_sets_parent_group_sets_relations(req: CreateSetsParentGroupSetsRel
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_PARENT_GROUP_SETS_RELATIONS, to, move call, move about)? {
@@ -10741,7 +10741,7 @@ pub fn create_sets_parent_group_sets_terms_children_relations(req: CreateSetsPar
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_PARENT_GROUP_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -10788,7 +10788,7 @@ pub fn create_sets_parent_group_sets_terms_relations(req: CreateSetsParentGroupS
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_PARENT_GROUP_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -10831,7 +10831,7 @@ pub fn create_sets_relations(req: CreateSetsRelationsRequest) -> CreateSetsRelat
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_RELATIONS, to, move call, move about)? {
@@ -10974,7 +10974,7 @@ pub fn create_sets_terms_children_relations(req: CreateSetsTermsChildrenRelation
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -11019,7 +11019,7 @@ pub fn create_sets_terms_relations(req: CreateSetsTermsRelationsRequest) -> Crea
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -11141,7 +11141,7 @@ pub fn create_shifts(req: CreateShiftsRequest) -> CreateShiftsResponse
     w.field_patch("sharedShift", req.shared_shift)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SHIFTS, to, move call, move about)? {
@@ -11186,7 +11186,7 @@ pub fn create_sites_onenote_operations(req: CreateSitesOnenoteOperationsRequest)
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("resourceLocation", req.resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_ONENOTE_OPERATIONS, to, move call, move about)? {
@@ -11233,7 +11233,7 @@ pub fn create_sites_operations(req: CreateSitesOperationsRequest) -> CreateSites
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_OPERATIONS, to, move call, move about)? {
@@ -11283,7 +11283,7 @@ pub fn create_sites_pages(req: CreateSitesPagesRequest) -> CreateSitesPagesRespo
     w.field_patch("publishingState", req.publishing_state)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SITES_PAGES, to, move call, move about)? {
@@ -11385,7 +11385,7 @@ pub fn create_swap_shifts_change_requests(req: CreateSwapShiftsChangeRequestsReq
     w.field_patch("senderShiftId", req.sender_shift_id)
     w.field_patch("recipientShiftId", req.recipient_shift_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SWAP_SHIFTS_CHANGE_REQUESTS, to, move call, move about)? {
@@ -11465,7 +11465,7 @@ pub fn create_tags(req: CreateTagsRequest) -> CreateTagsResponse
     w.field_patch("tagType", req.tag_type)
     w.field_patch("teamId", req.team_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TAGS, to, move call, move about)? {
@@ -11565,7 +11565,7 @@ pub fn create_tasks(req: CreateTasksRequest) -> CreateTasksResponse
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TASKS, to, move call, move about)? {
@@ -11744,7 +11744,7 @@ pub fn create_terms_children_relations(req: CreateTermsChildrenRelationsRequest)
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -11787,7 +11787,7 @@ pub fn create_terms_relations(req: CreateTermsRelationsRequest) -> CreateTermsRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERMS_RELATIONS, to, move call, move about)? {
@@ -11872,7 +11872,7 @@ pub fn create_term_stores_groups(req: CreateTermStoresGroupsRequest) -> CreateTe
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERM_STORES_GROUPS, to, move call, move about)? {
@@ -12068,7 +12068,7 @@ pub fn create_term_stores_groups_sets_children_children_relations(req: CreateTer
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERM_STORES_GROUPS_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -12115,7 +12115,7 @@ pub fn create_term_stores_groups_sets_children_relations(req: CreateTermStoresGr
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERM_STORES_GROUPS_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -12160,7 +12160,7 @@ pub fn create_term_stores_groups_sets_relations(req: CreateTermStoresGroupsSetsR
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERM_STORES_GROUPS_SETS_RELATIONS, to, move call, move about)? {
@@ -12309,7 +12309,7 @@ pub fn create_term_stores_groups_sets_terms_children_relations(req: CreateTermSt
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERM_STORES_GROUPS_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -12356,7 +12356,7 @@ pub fn create_term_stores_groups_sets_terms_relations(req: CreateTermStoresGroup
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TERM_STORES_GROUPS_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -12495,7 +12495,7 @@ pub fn create_threads_posts_attachments(req: CreateThreadsPostsAttachmentsReques
     w.field_patch("name", req.name)
     w.field_opt("size", req.size)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_THREADS_POSTS_ATTACHMENTS, to, move call, move about)? {
@@ -12582,7 +12582,7 @@ pub fn create_time_cards(req: CreateTimeCardsRequest) -> CreateTimeCardsResponse
     w.field_patch("state", req.state)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIME_CARDS, to, move call, move about)? {
@@ -12623,7 +12623,7 @@ pub fn create_time_off_reasons(req: CreateTimeOffReasonsRequest) -> CreateTimeOf
     w.field_patch("iconType", req.icon_type)
     w.field_patch("isActive", req.is_active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIME_OFF_REASONS, to, move call, move about)? {
@@ -12667,7 +12667,7 @@ pub fn create_time_off_requests(req: CreateTimeOffRequestsRequest) -> CreateTime
     w.field_patch("startDateTime", req.start_date_time)
     w.field_patch("timeOffReasonId", req.time_off_reason_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIME_OFF_REQUESTS, to, move call, move about)? {
@@ -12708,7 +12708,7 @@ pub fn create_times_off(req: CreateTimesOffRequest) -> CreateTimesOffResponse
     w.field_patch("sharedTimeOff", req.shared_time_off)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TIMES_OFF, to, move call, move about)? {
@@ -12754,7 +12754,7 @@ pub fn create_upload_session(req: CreateUploadSessionRequest) -> Option<UploadSe
     w.begin_object()
     w.field_opt("AttachmentItem", req.attachment_item)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_UPLOAD_SESSION, to, move call, move about)? {
@@ -22654,7 +22654,7 @@ pub fn end_break(req: EndBreakRequest) -> Option<TimeCard>
     w.field_patch("isAtApprovedLocation", req.is_at_approved_location)
     w.field_patch("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(END_BREAK, to, move call, move about)? {
@@ -25422,7 +25422,7 @@ pub fn get_calendar_schedule(req: GetCalendarScheduleRequest) -> GetCalendarSche
     w.field_patch("StartTime", req.start_time)
     w.field_patch("AvailabilityViewInterval", req.availability_view_interval)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -83579,7 +83579,7 @@ pub fn messages_reply_with_quote(req: MessagesReplyWithQuoteRequest) -> Option<C
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(MESSAGES_REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -83762,7 +83762,7 @@ pub fn notebook_section_groups_section_group_sections_onenote_sectipages_onenote
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTEBOOK_SECTION_GROUPS_SECTION_GROUP_SECTIONS_ONENOTE_SECTIPAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -83945,7 +83945,7 @@ pub fn notebook_sections_onenote_section_pages_onenote_page_onenote_patch_conten
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTEBOOK_SECTIONS_ONENOTE_SECTION_PAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -84136,7 +84136,7 @@ pub fn notebooks_notebook_section_groups_section_group_sections_onepages_onenote
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(NOTEBOOKS_NOTEBOOK_SECTION_GROUPS_SECTION_GROUP_SECTIONS_ONEPAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -84219,7 +84219,7 @@ pub fn onenote_page_onenote_patch_content(req: OnenotePageOnenotePatchContentReq
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -84256,7 +84256,7 @@ pub fn onenote_patch_content(req: OnenotePatchContentRequest) -> ()
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -84431,7 +84431,7 @@ pub fn onenote_section_pages_onenote_page_onenote_patch_content(req: OnenoteSect
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ONENOTE_SECTION_PAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -84514,7 +84514,7 @@ pub fn pages_onenote_page_onenote_patch_content(req: PagesOnenotePageOnenotePatc
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -84889,7 +84889,7 @@ pub fn post_in_reply_to_reply(req: PostInReplyToReplyRequest) -> ()
     w.begin_object()
     w.field_opt("Post", req.post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_IN_REPLY_TO_REPLY, to, move call, move about)? {
@@ -84928,7 +84928,7 @@ pub fn post_reply(req: PostReplyRequest) -> ()
     w.begin_object()
     w.field_opt("Post", req.post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POST_REPLY, to, move call, move about)? {
@@ -85013,7 +85013,7 @@ pub fn posts_post_reply(req: PostsPostReplyRequest) -> ()
     w.begin_object()
     w.field_opt("Post", req.post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(POSTS_POST_REPLY, to, move call, move about)? {
@@ -85573,7 +85573,7 @@ pub fn remove(req: RemoveRequest) -> RemoveResponse
     w.begin_object()
     w.field_opt("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
@@ -86278,7 +86278,7 @@ pub fn replies_reply_with_quote(req: RepliesReplyWithQuoteRequest) -> Option<Cha
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLIES_REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -86319,7 +86319,7 @@ pub fn reply(req: ReplyRequest) -> ()
     w.begin_object()
     w.field_opt("Post", req.post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY, to, move call, move about)? {
@@ -86362,7 +86362,7 @@ pub fn reply_conversation_thread(req: ReplyConversationThreadRequest) -> ()
     w.begin_object()
     w.field_opt("Post", req.post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_CONVERSATION_THREAD, to, move call, move about)? {
@@ -86401,7 +86401,7 @@ pub fn reply_in_reply_to(req: ReplyInReplyToRequest) -> ()
     w.begin_object()
     w.field_opt("Post", req.post)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_IN_REPLY_TO, to, move call, move about)? {
@@ -86438,7 +86438,7 @@ pub fn reply_with_quote(req: ReplyWithQuoteRequest) -> Option<ChatMessage>
     w.field_opt("messageIds", req.message_ids)
     w.field_patch("replyMessage", req.reply_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REPLY_WITH_QUOTE, to, move call, move about)? {
@@ -86827,7 +86827,7 @@ pub fn section_group_sections_onenote_section_pages_onenote_page_onenote_patch_c
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECTION_GROUP_SECTIONS_ONENOTE_SECTION_PAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -87010,7 +87010,7 @@ pub fn section_groups_section_group_sections_onenote_section_pages_onenote_page_
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECTION_GROUPS_SECTION_GROUP_SECTIONS_ONENOTE_SECTION_PAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -87185,7 +87185,7 @@ pub fn sections_onenote_section_pages_onenote_page_onenote_patch_content(req: Se
     w.begin_object()
     w.field_opt("commands", req.commands)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SECTIONS_ONENOTE_SECTION_PAGES_ONENOTE_PAGE_ONENOTE_PATCH_CONTENT, to, move call, move about)? {
@@ -87432,7 +87432,7 @@ pub fn set_schedule(req: SetScheduleRequest) -> SetScheduleResponse
     w.field_patch("timeZone", req.time_zone)
     w.field_opt("workforceIntegrationIds", req.workforce_integration_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_SCHEDULE, to, move call, move about)? {
@@ -87487,7 +87487,7 @@ pub fn set_team(req: SetTeamRequest) -> SetTeamResponse
     w.field_patch("visibility", req.visibility)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_TEAM, to, move call, move about)? {
@@ -87713,7 +87713,7 @@ pub fn start_break(req: StartBreakRequest) -> Option<TimeCard>
     w.field_patch("isAtApprovedLocation", req.is_at_approved_location)
     w.field_patch("notes", req.notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_BREAK, to, move call, move about)? {
@@ -88626,7 +88626,7 @@ pub fn update_as_site_page_created_by_user_mailbox_settings(req: UpdateAsSitePag
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_SITE_PAGE_CREATED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -88674,7 +88674,7 @@ pub fn update_as_site_page_last_modified_by_user_mailbox_settings(req: UpdateAsS
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_SITE_PAGE_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -88778,7 +88778,7 @@ pub fn update_buckets_tasks(req: UpdateBucketsTasksRequest) -> UpdateBucketsTask
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUCKETS_TASKS, to, move call, move about)? {
@@ -88824,7 +88824,7 @@ pub fn update_buckets_tasks_details(req: UpdateBucketsTasksDetailsRequest) -> Up
     w.field_patch("previewType", req.preview_type)
     w.field_patch("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -88947,7 +88947,7 @@ pub fn update_calendar_events(req: UpdateCalendarEventsRequest) -> UpdateCalenda
     w.field_patch("type", req.r#type)
     w.field_patch("webLink", req.web_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CALENDAR_EVENTS, to, move call, move about)? {
@@ -89028,7 +89028,7 @@ pub fn update_calendar_permissions(req: UpdateCalendarPermissionsRequest) -> Upd
     w.field_patch("isRemovable", req.is_removable)
     w.field_patch("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CALENDAR_PERMISSIONS, to, move call, move about)? {
@@ -89118,7 +89118,7 @@ pub fn update_channels(req: UpdateChannelsRequest) -> UpdateChannelsResponse
     w.field_patch("tenantId", req.tenant_id)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHANNELS, to, move call, move about)? {
@@ -89295,7 +89295,7 @@ pub fn update_channels_messages(req: UpdateChannelsMessagesRequest) -> UpdateCha
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHANNELS_MESSAGES, to, move call, move about)? {
@@ -89519,7 +89519,7 @@ pub fn update_children_children_relations(req: UpdateChildrenChildrenRelationsRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -89563,7 +89563,7 @@ pub fn update_children_relations(req: UpdateChildrenRelationsRequest) -> UpdateC
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -89773,7 +89773,7 @@ pub fn update_content_types(req: UpdateContentTypesRequest) -> UpdateContentType
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONTENT_TYPES, to, move call, move about)? {
@@ -89984,7 +89984,7 @@ pub fn update_created_by_user_mailbox_settings(req: UpdateCreatedByUserMailboxSe
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CREATED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -90025,7 +90025,7 @@ pub fn update_day_notes(req: UpdateDayNotesRequest) -> UpdateDayNotesResponse
     w.field_patch("draftDayNote", req.draft_day_note)
     w.field_patch("sharedDayNote", req.shared_day_note)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DAY_NOTES, to, move call, move about)? {
@@ -90276,7 +90276,7 @@ pub fn update_events(req: UpdateEventsRequest) -> UpdateEventsResponse
     w.field_patch("type", req.r#type)
     w.field_patch("webLink", req.web_link)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EVENTS, to, move call, move about)? {
@@ -90639,7 +90639,7 @@ pub fn update_group(req: UpdateGroupRequest) -> UpdateGroupResponse
     w.field_patch("visibility", req.visibility)
     w.field_patch("welcomeMessageEnabled", req.welcome_message_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUP, to, move call, move about)? {
@@ -90732,7 +90732,7 @@ pub fn update_group_by_unique_name(req: UpdateGroupByUniqueNameRequest) -> Updat
     w.field_patch("visibility", req.visibility)
     w.field_patch("welcomeMessageEnabled", req.welcome_message_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUP_BY_UNIQUE_NAME, to, move call, move about)? {
@@ -90772,7 +90772,7 @@ pub fn update_group_lifecycle_policies(req: UpdateGroupLifecyclePoliciesRequest)
     w.field_patch("groupLifetimeInDays", req.group_lifetime_in_days)
     w.field_patch("managedGroupTypes", req.managed_group_types)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUP_LIFECYCLE_POLICIES, to, move call, move about)? {
@@ -90816,7 +90816,7 @@ pub fn update_groups(req: UpdateGroupsRequest) -> UpdateGroupsResponse
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS, to, move call, move about)? {
@@ -91008,7 +91008,7 @@ pub fn update_groups_sets_children_children_relations(req: UpdateGroupsSetsChild
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -91054,7 +91054,7 @@ pub fn update_groups_sets_children_relations(req: UpdateGroupsSetsChildrenRelati
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -91101,7 +91101,7 @@ pub fn update_groups_sets_parent_group(req: UpdateGroupsSetsParentGroupRequest) 
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS_SETS_PARENT_GROUP, to, move call, move about)? {
@@ -91145,7 +91145,7 @@ pub fn update_groups_sets_relations(req: UpdateGroupsSetsRelationsRequest) -> Up
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS_SETS_RELATIONS, to, move call, move about)? {
@@ -91291,7 +91291,7 @@ pub fn update_groups_sets_terms_children_relations(req: UpdateGroupsSetsTermsChi
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -91337,7 +91337,7 @@ pub fn update_groups_sets_terms_relations(req: UpdateGroupsSetsTermsRelationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GROUPS_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -91380,7 +91380,7 @@ pub fn update_horizontal_sections(req: UpdateHorizontalSectionsRequest) -> Updat
     w.field_patch("emphasis", req.emphasis)
     w.field_patch("layout", req.layout)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HORIZONTAL_SECTIONS, to, move call, move about)? {
@@ -91424,7 +91424,7 @@ pub fn update_horizontal_sections_columns(req: UpdateHorizontalSectionsColumnsRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("width", req.width)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_HORIZONTAL_SECTIONS_COLUMNS, to, move call, move about)? {
@@ -91578,7 +91578,7 @@ pub fn update_installed_apps(req: UpdateInstalledAppsRequest) -> UpdateInstalled
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("consentedPermissionSet", req.consented_permission_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTALLED_APPS, to, move call, move about)? {
@@ -91626,7 +91626,7 @@ pub fn update_item_activity_stats(req: UpdateItemActivityStatsRequest) -> Update
     w.field_patch("move", req.r#move)
     w.field_patch("startDateTime", req.start_date_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ITEM_ACTIVITY_STATS, to, move call, move about)? {
@@ -91729,7 +91729,7 @@ pub fn update_items_created_by_user_mailbox_settings(req: UpdateItemsCreatedByUs
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ITEMS_CREATED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -91779,7 +91779,7 @@ pub fn update_items_last_modified_by_user_mailbox_settings(req: UpdateItemsLastM
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ITEMS_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -91879,7 +91879,7 @@ pub fn update_last_modified_by_user_mailbox_settings(req: UpdateLastModifiedByUs
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -92058,7 +92058,7 @@ pub fn update_lists_content_types(req: UpdateListsContentTypesRequest) -> Update
     w.field_patch("readOnly", req.read_only)
     w.field_patch("sealed", req.sealed)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LISTS_CONTENT_TYPES, to, move call, move about)? {
@@ -92180,7 +92180,7 @@ pub fn update_lists_last_modified_by_user_mailbox_settings(req: UpdateListsLastM
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LISTS_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -92230,7 +92230,7 @@ pub fn update_lists_operations(req: UpdateListsOperationsRequest) -> UpdateLists
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LISTS_OPERATIONS, to, move call, move about)? {
@@ -92328,7 +92328,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -92427,7 +92427,7 @@ pub fn update_messages(req: UpdateMessagesRequest) -> UpdateMessagesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MESSAGES, to, move call, move about)? {
@@ -92569,7 +92569,7 @@ pub fn update_messages_replies(req: UpdateMessagesRepliesRequest) -> UpdateMessa
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MESSAGES_REPLIES, to, move call, move about)? {
@@ -92701,7 +92701,7 @@ pub fn update_notebooks(req: UpdateNotebooksRequest) -> UpdateNotebooksResponse
     w.field_patch("sectionsUrl", req.sections_url)
     w.field_patch("userRole", req.user_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NOTEBOOKS, to, move call, move about)? {
@@ -92852,7 +92852,7 @@ pub fn update_notebooks_section_groups_sections_pages(req: UpdateNotebooksSectio
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NOTEBOOKS_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -92989,7 +92989,7 @@ pub fn update_notebooks_sections_pages(req: UpdateNotebooksSectionsPagesRequest)
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NOTEBOOKS_SECTIONS_PAGES, to, move call, move about)? {
@@ -93069,7 +93069,7 @@ pub fn update_offer_shift_requests(req: UpdateOfferShiftRequestsRequest) -> Upda
     w.field_patch("recipientUserId", req.recipient_user_id)
     w.field_patch("senderShiftId", req.sender_shift_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OFFER_SHIFT_REQUESTS, to, move call, move about)? {
@@ -93156,7 +93156,7 @@ pub fn update_onenote_notebooks(req: UpdateOnenoteNotebooksRequest) -> UpdateOne
     w.field_patch("sectionsUrl", req.sections_url)
     w.field_patch("userRole", req.user_role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_NOTEBOOKS, to, move call, move about)? {
@@ -93313,7 +93313,7 @@ pub fn update_onenote_notebooks_section_groups_sections_pages(req: UpdateOnenote
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_NOTEBOOKS_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -93456,7 +93456,7 @@ pub fn update_onenote_notebooks_sections_pages(req: UpdateOnenoteNotebooksSectio
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_NOTEBOOKS_SECTIONS_PAGES, to, move call, move about)? {
@@ -93537,7 +93537,7 @@ pub fn update_onenote_operations(req: UpdateOnenoteOperationsRequest) -> UpdateO
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("resourceLocation", req.resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_OPERATIONS, to, move call, move about)? {
@@ -93587,7 +93587,7 @@ pub fn update_onenote_pages(req: UpdateOnenotePagesRequest) -> UpdateOnenotePage
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_PAGES, to, move call, move about)? {
@@ -93846,7 +93846,7 @@ pub fn update_onenote_section_groups_sections_pages(req: UpdateOnenoteSectionGro
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -93983,7 +93983,7 @@ pub fn update_onenote_sections_pages(req: UpdateOnenoteSectionsPagesRequest) -> 
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ONENOTE_SECTIONS_PAGES, to, move call, move about)? {
@@ -94098,7 +94098,7 @@ pub fn update_open_shift_change_requests(req: UpdateOpenShiftChangeRequestsReque
     w.field_patch("state", req.state)
     w.field_patch("openShiftId", req.open_shift_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_SHIFT_CHANGE_REQUESTS, to, move call, move about)? {
@@ -94140,7 +94140,7 @@ pub fn update_open_shifts(req: UpdateOpenShiftsRequest) -> UpdateOpenShiftsRespo
     w.field_patch("schedulingGroupId", req.scheduling_group_id)
     w.field_patch("sharedOpenShift", req.shared_open_shift)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_OPEN_SHIFTS, to, move call, move about)? {
@@ -94188,7 +94188,7 @@ pub fn update_pages(req: UpdatePagesRequest) -> UpdatePagesResponse
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PAGES, to, move call, move about)? {
@@ -94267,7 +94267,7 @@ pub fn update_pages_created_by_user_mailbox_settings(req: UpdatePagesCreatedByUs
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PAGES_CREATED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -94315,7 +94315,7 @@ pub fn update_pages_last_modified_by_user_mailbox_settings(req: UpdatePagesLastM
     w.field_patch("workingHours", req.working_hours)
     w.field_opt("@odata.type", req.odata_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PAGES_LAST_MODIFIED_BY_USER_MAILBOX_SETTINGS, to, move call, move about)? {
@@ -94360,7 +94360,7 @@ pub fn update_parent_group(req: UpdateParentGroupRequest) -> UpdateParentGroupRe
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARENT_GROUP, to, move call, move about)? {
@@ -94552,7 +94552,7 @@ pub fn update_parent_group_sets_children_children_relations(req: UpdateParentGro
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARENT_GROUP_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -94598,7 +94598,7 @@ pub fn update_parent_group_sets_children_relations(req: UpdateParentGroupSetsChi
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARENT_GROUP_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -94642,7 +94642,7 @@ pub fn update_parent_group_sets_relations(req: UpdateParentGroupSetsRelationsReq
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARENT_GROUP_SETS_RELATIONS, to, move call, move about)? {
@@ -94788,7 +94788,7 @@ pub fn update_parent_group_sets_terms_children_relations(req: UpdateParentGroupS
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARENT_GROUP_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -94834,7 +94834,7 @@ pub fn update_parent_group_sets_terms_relations(req: UpdateParentGroupSetsTermsR
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PARENT_GROUP_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -94965,7 +94965,7 @@ pub fn update_photo(req: UpdatePhotoRequest) -> UpdatePhotoResponse
     w.field_patch("height", req.height)
     w.field_patch("width", req.width)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PHOTO, to, move call, move about)? {
@@ -95106,7 +95106,7 @@ pub fn update_plans(req: UpdatePlansRequest) -> UpdatePlansResponse
     w.field_patch("owner", req.owner)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PLANS, to, move call, move about)? {
@@ -95244,7 +95244,7 @@ pub fn update_primary_channel(req: UpdatePrimaryChannelRequest) -> UpdatePrimary
     w.field_patch("tenantId", req.tenant_id)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PRIMARY_CHANNEL, to, move call, move about)? {
@@ -95369,7 +95369,7 @@ pub fn update_relations(req: UpdateRelationsRequest) -> UpdateRelationsResponse
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_RELATIONS, to, move call, move about)? {
@@ -95430,7 +95430,7 @@ pub fn update_replies(req: UpdateRepliesRequest) -> UpdateRepliesResponse
     w.field_patch("summary", req.summary)
     w.field_patch("webUrl", req.web_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REPLIES, to, move call, move about)? {
@@ -95766,7 +95766,7 @@ pub fn update_section_groups_sections_pages(req: UpdateSectionGroupsSectionsPage
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECTION_GROUPS_SECTIONS_PAGES, to, move call, move about)? {
@@ -95897,7 +95897,7 @@ pub fn update_sections_pages(req: UpdateSectionsPagesRequest) -> UpdateSectionsP
     w.field_patch("title", req.title)
     w.field_opt("userTags", req.user_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SECTIONS_PAGES, to, move call, move about)? {
@@ -96120,7 +96120,7 @@ pub fn update_sets_children_children_relations(req: UpdateSetsChildrenChildrenRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -96166,7 +96166,7 @@ pub fn update_sets_children_relations(req: UpdateSetsChildrenRelationsRequest) -
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -96213,7 +96213,7 @@ pub fn update_sets_parent_group(req: UpdateSetsParentGroupRequest) -> UpdateSets
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_PARENT_GROUP, to, move call, move about)? {
@@ -96413,7 +96413,7 @@ pub fn update_sets_parent_group_sets_children_children_relations(req: UpdateSets
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_PARENT_GROUP_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -96461,7 +96461,7 @@ pub fn update_sets_parent_group_sets_children_relations(req: UpdateSetsParentGro
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_PARENT_GROUP_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -96507,7 +96507,7 @@ pub fn update_sets_parent_group_sets_relations(req: UpdateSetsParentGroupSetsRel
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_PARENT_GROUP_SETS_RELATIONS, to, move call, move about)? {
@@ -96659,7 +96659,7 @@ pub fn update_sets_parent_group_sets_terms_children_relations(req: UpdateSetsPar
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_PARENT_GROUP_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -96707,7 +96707,7 @@ pub fn update_sets_parent_group_sets_terms_relations(req: UpdateSetsParentGroupS
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_PARENT_GROUP_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -96751,7 +96751,7 @@ pub fn update_sets_relations(req: UpdateSetsRelationsRequest) -> UpdateSetsRelat
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_RELATIONS, to, move call, move about)? {
@@ -96897,7 +96897,7 @@ pub fn update_sets_terms_children_relations(req: UpdateSetsTermsChildrenRelation
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -96943,7 +96943,7 @@ pub fn update_sets_terms_relations(req: UpdateSetsTermsRelationsRequest) -> Upda
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -97067,7 +97067,7 @@ pub fn update_shifts(req: UpdateShiftsRequest) -> UpdateShiftsResponse
     w.field_patch("sharedShift", req.shared_shift)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SHIFTS, to, move call, move about)? {
@@ -97119,7 +97119,7 @@ pub fn update_sites(req: UpdateSitesRequest) -> UpdateSitesResponse
     w.field_patch("sharepointIds", req.sharepoint_ids)
     w.field_patch("siteCollection", req.site_collection)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITES, to, move call, move about)? {
@@ -97203,7 +97203,7 @@ pub fn update_sites_onenote_operations(req: UpdateSitesOnenoteOperationsRequest)
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("resourceLocation", req.resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITES_ONENOTE_OPERATIONS, to, move call, move about)? {
@@ -97251,7 +97251,7 @@ pub fn update_sites_operations(req: UpdateSitesOperationsRequest) -> UpdateSites
     w.field_patch("resourceId", req.resource_id)
     w.field_patch("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITES_OPERATIONS, to, move call, move about)? {
@@ -97302,7 +97302,7 @@ pub fn update_sites_pages(req: UpdateSitesPagesRequest) -> UpdateSitesPagesRespo
     w.field_patch("publishingState", req.publishing_state)
     w.field_patch("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SITES_PAGES, to, move call, move about)? {
@@ -97406,7 +97406,7 @@ pub fn update_swap_shifts_change_requests(req: UpdateSwapShiftsChangeRequestsReq
     w.field_patch("senderShiftId", req.sender_shift_id)
     w.field_patch("recipientShiftId", req.recipient_shift_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SWAP_SHIFTS_CHANGE_REQUESTS, to, move call, move about)? {
@@ -97488,7 +97488,7 @@ pub fn update_tags(req: UpdateTagsRequest) -> UpdateTagsResponse
     w.field_patch("tagType", req.tag_type)
     w.field_patch("teamId", req.team_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TAGS, to, move call, move about)? {
@@ -97590,7 +97590,7 @@ pub fn update_tasks(req: UpdateTasksRequest) -> UpdateTasksResponse
     w.field_patch("startDateTime", req.start_date_time)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TASKS, to, move call, move about)? {
@@ -97725,7 +97725,7 @@ pub fn update_tasks_details(req: UpdateTasksDetailsRequest) -> UpdateTasksDetail
     w.field_patch("previewType", req.preview_type)
     w.field_patch("references", req.references)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
@@ -97817,7 +97817,7 @@ pub fn update_team_operations(req: UpdateTeamOperationsRequest) -> UpdateTeamOpe
     w.field_patch("targetResourceId", req.target_resource_id)
     w.field_patch("targetResourceLocation", req.target_resource_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEAM_OPERATIONS, to, move call, move about)? {
@@ -97898,7 +97898,7 @@ pub fn update_team_photo(req: UpdateTeamPhotoRequest) -> UpdateTeamPhotoResponse
     w.field_patch("height", req.height)
     w.field_patch("width", req.width)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEAM_PHOTO, to, move call, move about)? {
@@ -98067,7 +98067,7 @@ pub fn update_terms_children_relations(req: UpdateTermsChildrenRelationsRequest)
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -98111,7 +98111,7 @@ pub fn update_terms_relations(req: UpdateTermsRelationsRequest) -> UpdateTermsRe
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERMS_RELATIONS, to, move call, move about)? {
@@ -98238,7 +98238,7 @@ pub fn update_term_stores_groups(req: UpdateTermStoresGroupsRequest) -> UpdateTe
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS, to, move call, move about)? {
@@ -98438,7 +98438,7 @@ pub fn update_term_stores_groups_sets_children_children_relations(req: UpdateTer
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS_SETS_CHILDREN_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -98486,7 +98486,7 @@ pub fn update_term_stores_groups_sets_children_relations(req: UpdateTermStoresGr
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS_SETS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -98535,7 +98535,7 @@ pub fn update_term_stores_groups_sets_parent_group(req: UpdateTermStoresGroupsSe
     w.field_patch("parentSiteId", req.parent_site_id)
     w.field_patch("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS_SETS_PARENT_GROUP, to, move call, move about)? {
@@ -98581,7 +98581,7 @@ pub fn update_term_stores_groups_sets_relations(req: UpdateTermStoresGroupsSetsR
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS_SETS_RELATIONS, to, move call, move about)? {
@@ -98733,7 +98733,7 @@ pub fn update_term_stores_groups_sets_terms_children_relations(req: UpdateTermSt
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS_SETS_TERMS_CHILDREN_RELATIONS, to, move call, move about)? {
@@ -98781,7 +98781,7 @@ pub fn update_term_stores_groups_sets_terms_relations(req: UpdateTermStoresGroup
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("relationship", req.relationship)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TERM_STORES_GROUPS_SETS_TERMS_RELATIONS, to, move call, move about)? {
@@ -98961,7 +98961,7 @@ pub fn update_time_cards(req: UpdateTimeCardsRequest) -> UpdateTimeCardsResponse
     w.field_patch("state", req.state)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TIME_CARDS, to, move call, move about)? {
@@ -99003,7 +99003,7 @@ pub fn update_time_off_reasons(req: UpdateTimeOffReasonsRequest) -> UpdateTimeOf
     w.field_patch("iconType", req.icon_type)
     w.field_patch("isActive", req.is_active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TIME_OFF_REASONS, to, move call, move about)? {
@@ -99048,7 +99048,7 @@ pub fn update_time_off_requests(req: UpdateTimeOffRequestsRequest) -> UpdateTime
     w.field_patch("startDateTime", req.start_date_time)
     w.field_patch("timeOffReasonId", req.time_off_reason_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TIME_OFF_REQUESTS, to, move call, move about)? {
@@ -99090,7 +99090,7 @@ pub fn update_times_off(req: UpdateTimesOffRequest) -> UpdateTimesOffResponse
     w.field_patch("sharedTimeOff", req.shared_time_off)
     w.field_patch("userId", req.user_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TIMES_OFF, to, move call, move about)? {
@@ -99221,7 +99221,7 @@ pub fn update_vertical_section(req: UpdateVerticalSectionRequest) -> UpdateVerti
     w.field_opt("@odata.type", req.odata_type)
     w.field_patch("emphasis", req.emphasis)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VERTICAL_SECTION, to, move call, move about)? {
@@ -99340,7 +99340,7 @@ pub fn upgrade(req: UpgradeRequest) -> ()
     w.begin_object()
     w.field_patch("consentedPermissionSet", req.consented_permission_set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPGRADE, to, move call, move about)? {

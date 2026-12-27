@@ -44,7 +44,7 @@ pub fn add_lf_tags_to_resource(req: AddLFTagsToResourceRequest) -> AddLFTagsToRe
     w.field("Resource", req.resource)
     w.field("LFTags", req.lf_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ADD_LF_TAGS_TO_RESOURCE, to, move call, move about)? {
@@ -98,7 +98,7 @@ pub fn analyze_access(req: AnalyzeAccessRequest) -> AnalyzeAccessResponse
     w.field_opt("ContextAttributes", req.context_attributes)
     w.field("Resource", req.resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ANALYZE_ACCESS, to, move call, move about)? {
@@ -217,7 +217,7 @@ pub fn attach_rls_policy(req: AttachRLSPolicyRequest) -> ()
     w.field_opt("Condition", req.condition)
     w.field_opt("SetDefault", req.set_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(ATTACH_RLS_POLICY, to, move call, move about)? {
@@ -262,7 +262,7 @@ pub fn batch_grant_permissions(req: BatchGrantPermissionsRequest) -> BatchGrantP
     w.field_opt("CatalogId", req.catalog_id)
     w.field("Entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_GRANT_PERMISSIONS, to, move call, move about)? {
@@ -301,7 +301,7 @@ pub fn batch_revoke_permissions(req: BatchRevokePermissionsRequest) -> BatchRevo
     w.field_opt("CatalogId", req.catalog_id)
     w.field("Entries", req.entries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_REVOKE_PERMISSIONS, to, move call, move about)? {
@@ -498,7 +498,7 @@ pub fn create_lake_formation_identity_center_configuration(req: CreateLakeFormat
     w.field_opt("ShareRecipients", req.share_recipients)
     w.field_opt("ServiceIntegrations", req.service_integrations)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LAKE_FORMATION_IDENTITY_CENTER_CONFIGURATION, to, move call, move about)? {
@@ -550,7 +550,7 @@ pub fn create_lake_formation_opt_in(req: CreateLakeFormationOptInRequest) -> ()
     w.field("Resource", req.resource)
     w.field_opt("Condition", req.condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_LAKE_FORMATION_OPT_IN, to, move call, move about)? {
@@ -862,7 +862,7 @@ pub fn delete_lake_formation_opt_in(req: DeleteLakeFormationOptInRequest) -> ()
     w.field("Resource", req.resource)
     w.field_opt("Condition", req.condition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_LAKE_FORMATION_OPT_IN, to, move call, move about)? {
@@ -1305,7 +1305,7 @@ pub fn detach_rls_policy(req: DetachRLSPolicyRequest) -> ()
     w.field_opt("Condition", req.condition)
     w.field_opt("RemoveDefault", req.remove_default)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DETACH_RLS_POLICY, to, move call, move about)? {
@@ -1843,7 +1843,7 @@ pub fn get_resource_lf_tags(req: GetResourceLFTagsRequest) -> GetResourceLFTagsR
     w.field("Resource", req.resource)
     w.field_opt("ShowAssignedLFTags", req.show_assigned_lf_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_LF_TAGS, to, move call, move about)? {
@@ -2029,7 +2029,7 @@ pub fn get_temporary_data_location_credentials(req: GetTemporaryDataLocationCred
     w.field_opt("DataLocations", req.data_locations)
     w.field_opt("CredentialsScope", req.credentials_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_TEMPORARY_DATA_LOCATION_CREDENTIALS, to, move call, move about)? {
@@ -2389,7 +2389,7 @@ pub fn grant_permissions(req: GrantPermissionsRequest) -> ()
     w.field_opt("Condition", req.condition)
     w.field_opt("PermissionsWithGrantOption", req.permissions_with_grant_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GRANT_PERMISSIONS, to, move call, move about)? {
@@ -2519,7 +2519,7 @@ pub fn list_lake_formation_opt_ins(req: ListLakeFormationOptInsRequest) -> ListL
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LAKE_FORMATION_OPT_INS, to, move call, move about)? {
@@ -2669,7 +2669,7 @@ pub fn list_lf_tags(req: ListLFTagsRequest) -> ListLFTagsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_LF_TAGS, to, move call, move about)? {
@@ -2760,7 +2760,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("IncludeRelated", req.include_related)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PERMISSIONS, to, move call, move about)? {
@@ -2820,7 +2820,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RESOURCES, to, move call, move about)? {
@@ -2966,7 +2966,7 @@ pub fn list_rls_policy_attachments(req: ListRLSPolicyAttachmentsRequest) -> List
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RLS_POLICY_ATTACHMENTS, to, move call, move about)? {
@@ -3050,7 +3050,7 @@ pub fn list_table_storage_optimizers(req: ListTableStorageOptimizersRequest) -> 
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TABLE_STORAGE_OPTIMIZERS, to, move call, move about)? {
@@ -3114,7 +3114,7 @@ pub fn list_transactions(req: ListTransactionsRequest) -> ListTransactionsRespon
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TRANSACTIONS, to, move call, move about)? {
@@ -3177,7 +3177,7 @@ pub fn put_data_lake_settings(req: PutDataLakeSettingsRequest) -> ()
     w.field_opt("CatalogId", req.catalog_id)
     w.field("DataLakeSettings", req.data_lake_settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_DATA_LAKE_SETTINGS, to, move call, move about)? {
@@ -3293,7 +3293,7 @@ pub fn remove_lf_tags_from_resource(req: RemoveLFTagsFromResourceRequest) -> Rem
     w.field("Resource", req.resource)
     w.field("LFTags", req.lf_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REMOVE_LF_TAGS_FROM_RESOURCE, to, move call, move about)? {
@@ -3344,7 +3344,7 @@ pub fn revoke_permissions(req: RevokePermissionsRequest) -> ()
     w.field_opt("Condition", req.condition)
     w.field_opt("PermissionsWithGrantOption", req.permissions_with_grant_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(REVOKE_PERMISSIONS, to, move call, move about)? {
@@ -3612,7 +3612,7 @@ pub fn start_transaction(req: StartTransactionRequest) -> StartTransactionRespon
     w.begin_object()
     w.field_opt("TransactionType", req.transaction_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_TRANSACTION, to, move call, move about)? {
@@ -3708,7 +3708,7 @@ pub fn update_lake_formation_identity_center_configuration(req: UpdateLakeFormat
     w.field_opt("ApplicationStatus", req.application_status)
     w.field_opt("ExternalFiltering", req.external_filtering)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_LAKE_FORMATION_IDENTITY_CENTER_CONFIGURATION, to, move call, move about)? {
@@ -4022,7 +4022,7 @@ pub fn update_table_storage_optimizer(req: UpdateTableStorageOptimizerRequest) -
     w.field_str("TableName", req.table_name)
     w.field("StorageOptimizerConfig", req.storage_optimizer_config)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TABLE_STORAGE_OPTIMIZER, to, move call, move about)? {

@@ -44,7 +44,7 @@ pub fn create_click_pipe(req: CreateClickPipeRequest) -> ClickPipe
     w.field_opt("settings", req.settings)
     w.field_opt("startPaused", req.start_paused)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLICK_PIPE, to, move call, move about)? {
@@ -89,7 +89,7 @@ pub fn create_click_pipe_reverse_private_endpoint(req: CreateClickPipeReversePri
     w.field_opt("gcpServiceAttachment", req.gcp_service_attachment)
     w.field_opt("customPrivateDnsMappings", req.custom_private_dns_mappings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CLICK_PIPE_REVERSE_PRIVATE_ENDPOINT, to, move call, move about)? {
@@ -447,7 +447,7 @@ pub fn update_click_pipe(req: UpdateClickPipeRequest) -> ClickPipe
     w.field_opt("fieldMappings", req.field_mappings)
     w.field_opt("settings", req.settings)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLICK_PIPE, to, move call, move about)? {
@@ -494,7 +494,7 @@ pub fn update_click_pipe_cdc_scaling(req: UpdateClickPipeCdcScalingRequest) -> C
     w.field_opt("replicaCpuMillicores", req.replica_cpu_millicores)
     w.field_opt("replicaMemoryGb", req.replica_memory_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLICK_PIPE_CDC_SCALING, to, move call, move about)? {
@@ -578,7 +578,7 @@ pub fn update_click_pipe_scaling(req: UpdateClickPipeScalingRequest) -> ClickPip
     w.field_opt("replicaCpuMillicores", req.replica_cpu_millicores)
     w.field_opt("replicaMemoryGb", req.replica_memory_gb)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLICK_PIPE_SCALING, to, move call, move about)? {
@@ -674,7 +674,7 @@ pub fn update_click_pipe_state(req: UpdateClickPipeStateRequest) -> ClickPipe
     w.begin_object()
     w.field("command", req.command)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CLICK_PIPE_STATE, to, move call, move about)? {

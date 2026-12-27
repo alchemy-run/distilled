@@ -134,7 +134,7 @@ pub fn canvases_edit_create(req: CanvasesEditCreateRequest) -> CanvasSourcePubli
     w.field_opt("name", req.name)
     w.field("expected_current_version_id", req.expected_current_version_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CANVASES_EDIT_CREATE, to, move call, move about)? {
@@ -417,7 +417,7 @@ pub fn create_canvase(req: CreateCanvaseRequest) -> Canvas
     w.field_opt("description", req.description)
     w.field_opt("template_id", req.template_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CANVASE, to, move call, move about)? {
@@ -458,7 +458,7 @@ pub fn create_canvases_build_action(req: CreateCanvasesBuildActionRequest) -> Ca
     w.field("action", req.action)
     w.field_str("build_id", req.build_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CANVASES_BUILD_ACTION, to, move call, move about)? {
@@ -1547,7 +1547,7 @@ pub fn set_canvases_state(req: SetCanvasesStateRequest) -> CanvasStateEntry
     w.field_str("key", req.key)
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_CANVASES_STATE, to, move call, move about)? {

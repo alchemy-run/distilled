@@ -981,7 +981,7 @@ pub fn create_service(req: CreateServiceRequest) -> ServiceCreateResponse
     w.field_opt("Networks", req.networks)
     w.field_opt("EndpointSpec", req.endpoint_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_registry_auth is .Some(v) {
@@ -1023,7 +1023,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     w.field_opt("Labels", req.labels)
     w.field_opt("ClusterVolumeSpec", req.cluster_volume_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VOLUME, to, move call, move about)? {
@@ -3529,7 +3529,7 @@ pub fn swarm_init(req: SwarmInitRequest) -> str
     w.field_opt("SubnetSize", req.subnet_size)
     w.field_opt("Spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(SWARM_INIT, to, move call, move about)? {
@@ -4019,7 +4019,7 @@ pub fn update_container(req: UpdateContainerRequest) -> ContainerUpdateResponse
     w.field_opt("IOMaximumBandwidth", req.io_maximum_bandwidth)
     w.field_opt("RestartPolicy", req.restart_policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CONTAINER, to, move call, move about)? {
@@ -4065,7 +4065,7 @@ pub fn update_node(req: UpdateNodeRequest) -> ()
     w.field_opt("Role", req.role)
     w.field_opt("Availability", req.availability)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_NODE, to, move call, move about)? {
@@ -4170,7 +4170,7 @@ pub fn update_service(req: UpdateServiceRequest) -> ServiceUpdateResponse
     w.field_opt("Networks", req.networks)
     w.field_opt("EndpointSpec", req.endpoint_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_registry_auth is .Some(v) {
@@ -4230,7 +4230,7 @@ pub fn update_swarm(req: UpdateSwarmRequest) -> ()
     w.field_opt("EncryptionConfig", req.encryption_config)
     w.field_opt("TaskDefaults", req.task_defaults)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SWARM, to, move call, move about)? {
@@ -4272,7 +4272,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> ()
     w.begin_object()
     w.field_opt("Spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VOLUME, to, move call, move about)? {

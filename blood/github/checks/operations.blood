@@ -53,7 +53,7 @@ pub fn create(req: CreateRequest) -> CheckRun
     w.field_opt("output", req.output)
     w.field_opt("actions", req.actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE, to, move call, move about)? {
@@ -725,7 +725,7 @@ pub fn update(req: UpdateRequest) -> CheckRun
     w.field_opt("output", req.output)
     w.field_opt("actions", req.actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE, to, move call, move about)? {

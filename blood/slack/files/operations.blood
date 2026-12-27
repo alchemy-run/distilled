@@ -42,7 +42,7 @@ pub fn add_remote(req: AddRemoteRequest) -> AddRemoteResponse
     w.field_opt("preview_image", req.preview_image)
     w.field_str("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_REMOTE, to, move call, move about)? {
@@ -664,7 +664,7 @@ pub fn update_remote(req: UpdateRemoteRequest) -> UpdateRemoteResponse
     w.field_opt("preview_image", req.preview_image)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_REMOTE, to, move call, move about)? {
@@ -715,7 +715,7 @@ pub fn upload_file(req: UploadFileRequest) -> UploadFileResponse
     w.field_opt("thread_ts", req.thread_ts)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Text { data: distilled.flat_form_body(data) }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPLOAD_FILE, to, move call, move about)? {

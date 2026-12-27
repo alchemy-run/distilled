@@ -58,7 +58,7 @@ pub fn batch_create_attendee(req: BatchCreateAttendeeRequest) -> BatchCreateAtte
     w.begin_object()
     w.field("Attendees", req.attendees)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(BATCH_CREATE_ATTENDEE, to, move call, move about)? {
@@ -153,7 +153,7 @@ pub fn batch_update_attendee_capabilities_except(req: BatchUpdateAttendeeCapabil
     w.field("ExcludedAttendeeIds", req.excluded_attendee_ids)
     w.field("Capabilities", req.capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(BATCH_UPDATE_ATTENDEE_CAPABILITIES_EXCEPT, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_attendee(req: CreateAttendeeRequest) -> CreateAttendeeResponse
     w.field("ExternalUserId", req.external_user_id)
     w.field_opt("Capabilities", req.capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ATTENDEE, to, move call, move about)? {
@@ -297,7 +297,7 @@ pub fn create_meeting(req: CreateMeetingRequest) -> CreateMeetingResponse
     w.field_opt("Tags", req.tags)
     w.field_opt("MediaPlacementNetworkType", req.media_placement_network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEETING, to, move call, move about)? {
@@ -376,7 +376,7 @@ pub fn create_meeting_with_attendees(req: CreateMeetingWithAttendeesRequest) -> 
     w.field_opt("Tags", req.tags)
     w.field_opt("MediaPlacementNetworkType", req.media_placement_network_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_MEETING_WITH_ATTENDEES, to, move call, move about)? {
@@ -813,7 +813,7 @@ pub fn start_meeting_transcription(req: StartMeetingTranscriptionRequest) -> ()
     w.begin_object()
     w.field("TranscriptionConfiguration", req.transcription_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_MEETING_TRANSCRIPTION, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn update_attendee_capabilities(req: UpdateAttendeeCapabilitiesRequest) -> U
     w.begin_object()
     w.field("Capabilities", req.capabilities)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ATTENDEE_CAPABILITIES, to, move call, move about)? {

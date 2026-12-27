@@ -58,7 +58,7 @@ pub fn create_feature_flag(req: CreateFeatureFlagRequest) -> FeatureFlagOutput
     w.field_patch("evaluation_runtime", req.evaluation_runtime)
     w.field_patch("bucketing_identifier", req.bucketing_identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEATURE_FLAG, to, move call, move about)? {
@@ -260,7 +260,7 @@ pub fn create_feature_flags_set_release_condition_rollout(req: CreateFeatureFlag
     w.field("rollout_percentage", req.rollout_percentage)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEATURE_FLAGS_SET_RELEASE_CONDITION_ROLLOUT, to, move call, move about)? {
@@ -347,7 +347,7 @@ pub fn create_feature_flags_test_evaluation(req: CreateFeatureFlagsTestEvaluatio
     w.field_patch("timestamp", req.timestamp)
     w.field_opt("groups", req.groups)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FEATURE_FLAGS_TEST_EVALUATION, to, move call, move about)? {
@@ -492,7 +492,7 @@ pub fn feature_flags_bulk_delete_create(req: FeatureFlagsBulkDeleteCreateRequest
     w.field_opt("filters", req.filters)
     w.field_opt("ids", req.ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FEATURE_FLAGS_BULK_DELETE_CREATE, to, move call, move about)? {
@@ -594,7 +594,7 @@ pub fn feature_flags_bulk_update_tags_create(req: FeatureFlagsBulkUpdateTagsCrea
     w.field_opt("action", req.action)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FEATURE_FLAGS_BULK_UPDATE_TAGS_CREATE, to, move call, move about)? {
@@ -886,7 +886,7 @@ pub fn feature_flags_versions_restore_create(req: FeatureFlagsVersionsRestoreCre
     w.field_patch("rollback_reason_note", req.rollback_reason_note)
     w.field("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(FEATURE_FLAGS_VERSIONS_RESTORE_CREATE, to, move call, move about)? {
@@ -1681,7 +1681,7 @@ pub fn update_feature_flags_partial(req: UpdateFeatureFlagsPartialRequest) -> Fe
     w.field_patch("bucketing_identifier", req.bucketing_identifier)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FEATURE_FLAGS_PARTIAL, to, move call, move about)? {

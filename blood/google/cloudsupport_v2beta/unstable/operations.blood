@@ -134,7 +134,7 @@ pub fn create_cases(req: CreateCasesRequest) -> Case
     w.field_opt("languageCode", req.language_code)
     w.field_opt("subscriberEmailAddresses", req.subscriber_email_addresses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CASES, to, move call, move about)? {
@@ -264,7 +264,7 @@ pub fn create_organizations_support_event_subscriptions(req: CreateOrganizations
     w.field_opt("name", req.name)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_SUPPORT_EVENT_SUBSCRIPTIONS, to, move call, move about)? {
@@ -429,7 +429,7 @@ pub fn escalate_cases(req: EscalateCasesRequest) -> Case
     w.begin_object()
     w.field_opt("escalation", req.escalation)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ESCALATE_CASES, to, move call, move about)? {
@@ -1105,7 +1105,7 @@ pub fn patch_cases(req: PatchCasesRequest) -> Case
     w.field_opt("languageCode", req.language_code)
     w.field_opt("subscriberEmailAddresses", req.subscriber_email_addresses)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_CASES, to, move call, move about)? {
@@ -1174,7 +1174,7 @@ pub fn patch_organizations_support_event_subscriptions(req: PatchOrganizationsSu
     w.field_opt("state", req.state)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_SUPPORT_EVENT_SUBSCRIPTIONS, to, move call, move about)? {

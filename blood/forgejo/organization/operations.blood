@@ -41,7 +41,7 @@ pub fn create_org(req: CreateOrgRequest) -> Organization
     w.field_opt("visibility", req.visibility)
     w.field_opt("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG, to, move call, move about)? {
@@ -97,7 +97,7 @@ pub fn create_org_repo(req: CreateOrgRepoRequest) -> Repository
     w.field_opt("template", req.template)
     w.field_opt("trust_model", req.trust_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_REPO, to, move call, move about)? {
@@ -341,7 +341,7 @@ pub fn edit_org(req: EditOrgRequest) -> Organization
     w.field_opt("visibility", req.visibility)
     w.field_opt("website", req.website)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ORG, to, move call, move about)? {
@@ -783,7 +783,7 @@ pub fn org_create_hook(req: OrgCreateHookRequest) -> Hook
     w.field_opt("events", req.events)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ORG_CREATE_HOOK, to, move call, move about)? {
@@ -878,7 +878,7 @@ pub fn org_create_team(req: OrgCreateTeamRequest) -> Team
     w.field_opt("units", req.units)
     w.field_opt("units_map", req.units_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ORG_CREATE_TEAM, to, move call, move about)? {
@@ -1200,7 +1200,7 @@ pub fn org_edit_team(req: OrgEditTeamRequest) -> Team
     w.field_opt("units", req.units)
     w.field_opt("units_map", req.units_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(ORG_EDIT_TEAM, to, move call, move about)? {

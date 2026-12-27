@@ -346,7 +346,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CreateOrganization
     w.field_patch("tenantType", req.tenant_type)
     w.field_opt("verifiedDomains", req.verified_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATION, to, move call, move about)? {
@@ -3338,7 +3338,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> UpdateOrganization
     w.field_patch("tenantType", req.tenant_type)
     w.field_opt("verifiedDomains", req.verified_domains)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATION, to, move call, move about)? {

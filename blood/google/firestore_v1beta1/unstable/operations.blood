@@ -51,7 +51,7 @@ pub fn batch_get_projects_databases_documents(req: BatchGetProjectsDatabasesDocu
     w.field_opt("newTransaction", req.new_transaction)
     w.field_opt("requestOptions", req.request_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_GET_PROJECTS_DATABASES_DOCUMENTS, to, move call, move about)? {
@@ -157,7 +157,7 @@ pub fn begin_transaction_projects_databases_documents(req: BeginTransactionProje
     w.field_opt("options", req.options)
     w.field_opt("requestOptions", req.request_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BEGIN_TRANSACTION_PROJECTS_DATABASES_DOCUMENTS, to, move call, move about)? {
@@ -326,7 +326,7 @@ pub fn create_projects_databases_indexes(req: CreateProjectsDatabasesIndexesRequ
     w.field_opt("collectionId", req.collection_id)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_DATABASES_INDEXES, to, move call, move about)? {

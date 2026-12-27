@@ -119,7 +119,7 @@ pub fn create_projects_locations_servers(req: CreateProjectsLocationsServersRequ
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SERVERS, to, move call, move about)? {
@@ -183,7 +183,7 @@ pub fn create_projects_locations_servers_users(req: CreateProjectsLocationsServe
     w.field_opt("storageDirectoryMappings", req.storage_directory_mappings)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_SERVERS_USERS, to, move call, move about)? {
@@ -834,7 +834,7 @@ pub fn patch_projects_locations_servers(req: PatchProjectsLocationsServersReques
     w.field_opt("satisfiesPzs", req.satisfies_pzs)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_SERVERS, to, move call, move about)? {
@@ -893,7 +893,7 @@ pub fn patch_projects_locations_servers_users(req: PatchProjectsLocationsServers
     w.field_opt("storageDirectoryMappings", req.storage_directory_mappings)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_SERVERS_USERS, to, move call, move about)? {

@@ -60,7 +60,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     w.field_opt("tags", req.tags)
     w.field_opt("deviceCreationTags", req.device_creation_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_ENVIRONMENT, to, move call, move about)? {
@@ -228,7 +228,7 @@ pub fn deregister_device(req: DeregisterDeviceRequest) -> ()
     w.field_opt("targetDeviceStatus", req.target_device_status)
     w.field_str("clientToken", token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DEREGISTER_DEVICE, to, move call, move about)? {
@@ -838,7 +838,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     w.field_opt("desiredSoftwareSetId", req.desired_software_set_id)
     w.field_opt("softwareSetUpdateSchedule", req.software_set_update_schedule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_DEVICE, to, move call, move about)? {
@@ -901,7 +901,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> UpdateEnvironmentRes
     w.field_opt("desiredSoftwareSetId", req.desired_software_set_id)
     w.field_opt("deviceCreationTags", req.device_creation_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_ENVIRONMENT, to, move call, move about)? {
@@ -956,7 +956,7 @@ pub fn update_software_set(req: UpdateSoftwareSetRequest) -> ()
     w.begin_object()
     w.field("validationStatus", req.validation_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_SOFTWARE_SET, to, move call, move about)? {

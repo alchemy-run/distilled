@@ -613,7 +613,7 @@ pub fn saas_subscription_level_create_or_update(req: SaasSubscriptionLevelCreate
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SAAS_SUBSCRIPTION_LEVEL_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -654,7 +654,7 @@ pub fn saas_subscription_level_validate_update(req: SaasSubscriptionLevelValidat
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SAAS_SUBSCRIPTION_LEVEL_VALIDATE_UPDATE, to, move call, move about)? {
@@ -706,7 +706,7 @@ pub fn unsubscribe_saas_subscription_level(req: UnsubscribeSaasSubscriptionLevel
     w.field_opt("feedback", req.feedback)
     w.field_opt("deletionSource", req.deletion_source)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UNSUBSCRIBE_SAAS_SUBSCRIPTION_LEVEL, to, move call, move about)? {
@@ -754,7 +754,7 @@ pub fn update_saas_subscription_level(req: UpdateSaasSubscriptionLevelRequest) -
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SAAS_SUBSCRIPTION_LEVEL, to, move call, move about)? {
@@ -798,7 +798,7 @@ pub fn update_saas_tenant_level_resource(req: UpdateSaasTenantLevelResourceReque
     w.field_opt("tags", req.tags)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SAAS_TENANT_LEVEL_RESOURCE, to, move call, move about)? {
@@ -838,7 +838,7 @@ pub fn validate_saas_subscription_level_global_purchase(req: ValidateSaasSubscri
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_SAAS_SUBSCRIPTION_LEVEL_GLOBAL_PURCHASE, to, move call, move about)? {
@@ -876,7 +876,7 @@ pub fn validate_saas_subscription_level_global_purchase_by_subscription(req: Val
     w.field_opt("tags", req.tags)
     w.field("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_SAAS_SUBSCRIPTION_LEVEL_GLOBAL_PURCHASE_BY_SUBSCRIPTION, to, move call, move about)? {

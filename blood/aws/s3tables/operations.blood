@@ -190,7 +190,7 @@ pub fn create_table(req: CreateTableRequest) -> CreateTableResponse
     w.field_opt("storageClassConfiguration", req.storage_class_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_TABLE, to, move call, move about)? {
@@ -254,7 +254,7 @@ pub fn create_table_bucket(req: CreateTableBucketRequest) -> CreateTableBucketRe
     w.field_opt("storageClassConfiguration", req.storage_class_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(CREATE_TABLE_BUCKET, to, move call, move about)? {
@@ -2865,7 +2865,7 @@ pub fn put_storage_lens_configuration(req: PutStorageLensConfigurationRequest) -
     w.field("storageLensConfiguration", req.storage_lens_configuration)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_STORAGE_LENS_CONFIGURATION, to, move call, move about)? {
@@ -2927,7 +2927,7 @@ pub fn put_table_bucket_encryption(req: PutTableBucketEncryptionRequest) -> ()
     w.begin_object()
     w.field("encryptionConfiguration", req.encryption_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TABLE_BUCKET_ENCRYPTION, to, move call, move about)? {
@@ -2990,7 +2990,7 @@ pub fn put_table_bucket_logging(req: PutTableBucketLoggingRequest) -> ()
     w.begin_object()
     w.field("tableBucketLoggingStatus", req.table_bucket_logging_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TABLE_BUCKET_LOGGING, to, move call, move about)? {
@@ -3239,7 +3239,7 @@ pub fn put_table_bucket_replication(req: PutTableBucketReplicationRequest) -> Pu
     w.begin_object()
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TABLE_BUCKET_REPLICATION, to, move call, move about)? {
@@ -3300,7 +3300,7 @@ pub fn put_table_bucket_storage_class(req: PutTableBucketStorageClassRequest) ->
     w.begin_object()
     w.field("storageClassConfiguration", req.storage_class_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TABLE_BUCKET_STORAGE_CLASS, to, move call, move about)? {
@@ -3563,7 +3563,7 @@ pub fn put_table_replication(req: PutTableReplicationRequest) -> PutTableReplica
     w.begin_object()
     w.field("configuration", req.configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_TABLE_REPLICATION, to, move call, move about)? {
@@ -4044,7 +4044,7 @@ pub fn update_table_migration(req: UpdateTableMigrationRequest) -> UpdateTableMi
     w.field("requestedState", req.requested_state)
     w.field_opt("updateDescription", req.update_description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_TABLE_MIGRATION, to, move call, move about)? {

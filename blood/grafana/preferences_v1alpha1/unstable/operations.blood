@@ -51,7 +51,7 @@ pub fn create_preferences(req: CreatePreferencesRequest) -> Preferences
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PREFERENCES, to, move call, move about)? {
@@ -289,7 +289,7 @@ pub fn replace_preferences(req: ReplacePreferencesRequest) -> Preferences
     w.field("metadata", req.metadata)
     w.field("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_PREFERENCES, to, move call, move about)? {
@@ -343,7 +343,7 @@ pub fn update_preferences(req: UpdatePreferencesRequest) -> Preferences
     w.field_opt("metadata", req.metadata)
     w.field_opt("spec", req.spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }

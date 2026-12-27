@@ -42,7 +42,7 @@ pub fn create_network_configuration_for_org(req: CreateNetworkConfigurationForOr
     w.field_opt("failover_network_settings_ids", req.failover_network_settings_ids)
     w.field_opt("failover_network_enabled", req.failover_network_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_NETWORK_CONFIGURATION_FOR_ORG, to, move call, move about)? {
@@ -260,7 +260,7 @@ pub fn update_network_configuration_for_org(req: UpdateNetworkConfigurationForOr
     w.field_opt("failover_network_settings_ids", req.failover_network_settings_ids)
     w.field_opt("failover_network_enabled", req.failover_network_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_NETWORK_CONFIGURATION_FOR_ORG, to, move call, move about)? {

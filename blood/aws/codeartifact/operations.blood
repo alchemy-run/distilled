@@ -620,7 +620,7 @@ pub fn delete_package_versions(req: DeletePackageVersionsRequest) -> DeletePacka
     w.field("versions", req.versions)
     w.field_opt("expectedStatus", req.expected_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_PACKAGE_VERSIONS, to, move call, move about)? {
@@ -1138,7 +1138,7 @@ pub fn dispose_package_versions(req: DisposePackageVersionsRequest) -> DisposePa
     w.field_opt("versionRevisions", req.version_revisions)
     w.field_opt("expectedStatus", req.expected_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DISPOSE_PACKAGE_VERSIONS, to, move call, move about)? {
@@ -2833,7 +2833,7 @@ pub fn put_package_origin_configuration(req: PutPackageOriginConfigurationReques
     w.begin_object()
     w.field("restrictions", req.restrictions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_PACKAGE_ORIGIN_CONFIGURATION, to, move call, move about)? {
@@ -3129,7 +3129,7 @@ pub fn update_package_group_origin_configuration(req: UpdatePackageGroupOriginCo
     w.field_opt("addAllowedRepositories", req.add_allowed_repositories)
     w.field_opt("removeAllowedRepositories", req.remove_allowed_repositories)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PACKAGE_GROUP_ORIGIN_CONFIGURATION, to, move call, move about)? {
@@ -3201,7 +3201,7 @@ pub fn update_package_versions_status(req: UpdatePackageVersionsStatusRequest) -
     w.field_opt("expectedStatus", req.expected_status)
     w.field("targetStatus", req.target_status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPDATE_PACKAGE_VERSIONS_STATUS, to, move call, move about)? {

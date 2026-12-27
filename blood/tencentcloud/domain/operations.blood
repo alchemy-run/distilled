@@ -107,7 +107,7 @@ pub fn bidding_pre_release(req: BiddingPreReleaseRequest) -> BiddingPreReleaseRe
     w.field_str("BusinessId", req.business_id)
     w.field("Price", req.price)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {
@@ -1331,7 +1331,7 @@ pub fn describe_pre_release_list(req: DescribePreReleaseListRequest) -> Describe
     w.field_opt("EndTimeSort", req.end_time_sort)
     w.field_opt("EndTime", req.end_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

@@ -148,7 +148,7 @@ pub fn create_compose(req: CreateComposeRequest) -> std.json.Value
     w.field_opt("composeFile", req.compose_file)
     w.field_opt("sourceType", req.source_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_COMPOSE, to, move call, move about)? {
@@ -1230,7 +1230,7 @@ pub fn update_compose(req: UpdateComposeRequest) -> std.json.Value
     w.field_patch("azureDevopsId", req.azure_devops_id)
     w.field_patch("serviceNetworks", req.service_networks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_COMPOSE, to, move call, move about)? {

@@ -123,7 +123,7 @@ pub fn create_v2_webhook(req: CreateV2WebhookRequest) -> V2CreateWebhookResponse
     w.field_opt("response", req.response)
     w.field_opt("transform", req.transform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_inngest_env is .Some(v) {
@@ -175,7 +175,7 @@ pub fn create_v2_webhook2(req: CreateV2Webhook2Request) -> V2CreateWebhookRespon
     w.field_opt("response", req.response)
     w.field_opt("transform", req.transform)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("X-Inngest-Env", req.x_inngest_env.clone()))
@@ -610,7 +610,7 @@ pub fn invoke_v2_function(req: InvokeV2FunctionRequest) -> V2InvokeFunctionRespo
     w.field_opt("data", req.data)
     w.field_opt("idempotencyKey", req.idempotency_key)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INVOKE_V2_FUNCTION, to, move call, move about)? {
@@ -866,7 +866,7 @@ pub fn send_v2_event(req: SendV2EventRequest) -> V2SendEventResponse
     w.field_opt("ts", req.ts)
     w.field_opt("user", req.user)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_V2_EVENT, to, move call, move about)? {

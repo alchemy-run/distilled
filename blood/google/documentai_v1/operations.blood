@@ -221,7 +221,7 @@ pub fn create_projects_locations_processors(req: CreateProjectsLocationsProcesso
     w.field_opt("kmsKeyName", req.kms_key_name)
     w.field_opt("processorVersionAliases", req.processor_version_aliases)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PROCESSORS, to, move call, move about)? {

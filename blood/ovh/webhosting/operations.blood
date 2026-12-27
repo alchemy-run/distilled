@@ -39,7 +39,7 @@ pub fn confirm_hosting_web_termination(req: ConfirmHostingWebTerminationRequest)
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_HOSTING_WEB_TERMINATION, to, move call, move about)? {
@@ -151,7 +151,7 @@ pub fn create_hosting_web_attached_domain(req: CreateHostingWebAttachedDomainReq
     w.field_patch("runtimeId", req.runtime_id)
     w.field_patch("ssl", req.ssl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_ATTACHED_DOMAIN, to, move call, move about)? {
@@ -223,7 +223,7 @@ pub fn create_hosting_web_cdn_domain_option(req: CreateHostingWebCdnDomainOption
     w.field_patch("pattern", req.pattern)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_CDN_DOMAIN_OPTION, to, move call, move about)? {
@@ -335,7 +335,7 @@ pub fn create_hosting_web_cron(req: CreateHostingWebCronRequest) -> HostingWebPu
     w.field("language", req.language)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_CRON, to, move call, move about)? {
@@ -375,7 +375,7 @@ pub fn create_hosting_web_database(req: CreateHostingWebDatabaseRequest) -> Host
     w.field_str("user", req.user)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_DATABASE, to, move call, move about)? {
@@ -450,7 +450,7 @@ pub fn create_hosting_web_database_dump(req: CreateHostingWebDatabaseDumpRequest
     w.field("date", req.date)
     w.field_opt("sendEmail", req.send_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_DATABASE_DUMP, to, move call, move about)? {
@@ -487,7 +487,7 @@ pub fn create_hosting_web_database_request2(req: CreateHostingWebDatabaseRequest
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_DATABASE_REQUEST2, to, move call, move about)? {
@@ -522,7 +522,7 @@ pub fn create_hosting_web_email_request(req: CreateHostingWebEmailRequestRequest
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CREATE_HOSTING_WEB_EMAIL_REQUEST, to, move call, move about)? {
@@ -558,7 +558,7 @@ pub fn create_hosting_web_env_var(req: CreateHostingWebEnvVarRequest) -> Hosting
     w.field("type", req.r#type)
     w.field("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_ENV_VAR, to, move call, move about)? {
@@ -694,7 +694,7 @@ pub fn create_hosting_web_local_seo_visibility_check(req: CreateHostingWebLocalS
     w.field_str("street", req.street)
     w.field_str("zip", req.zip)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_LOCAL_SEO_VISIBILITY_CHECK, to, move call, move about)? {
@@ -735,7 +735,7 @@ pub fn create_hosting_web_module(req: CreateHostingWebModuleRequest) -> HostingW
     w.field("moduleId", req.module_id)
     w.field_opt("path", req.path)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_MODULE, to, move call, move about)? {
@@ -815,7 +815,7 @@ pub fn create_hosting_web_ovh_config_change_configuration(req: CreateHostingWebO
     w.field_opt("environment", req.environment)
     w.field_opt("httpFirewall", req.http_firewall)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_OVH_CONFIG_CHANGE_CONFIGURATION, to, move call, move about)? {
@@ -998,7 +998,7 @@ pub fn create_hosting_web_request(req: CreateHostingWebRequestRequest) -> Hostin
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_REQUEST, to, move call, move about)? {
@@ -1033,7 +1033,7 @@ pub fn create_hosting_web_request_boost(req: CreateHostingWebRequestBoostRequest
     w.begin_object()
     w.field_patch("offer", req.offer)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_REQUEST_BOOST, to, move call, move about)? {
@@ -1074,7 +1074,7 @@ pub fn create_hosting_web_runtime(req: CreateHostingWebRuntimeRequest) -> Hostin
     w.field_opt("publicDir", req.public_dir)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_RUNTIME, to, move call, move about)? {
@@ -1112,7 +1112,7 @@ pub fn create_hosting_web_user(req: CreateHostingWebUserRequest) -> HostingWebTa
     w.field("password", req.password)
     w.field_opt("sshState", req.ssh_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HOSTING_WEB_USER, to, move call, move about)? {
@@ -4994,7 +4994,7 @@ pub fn put_hosting_web_attached_domain(req: PutHostingWebAttachedDomainRequest) 
     w.field_patch("runtimeId", req.runtime_id)
     w.field_patch("ssl", req.ssl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_HOSTING_WEB_ATTACHED_DOMAIN, to, move call, move about)? {
@@ -5036,7 +5036,7 @@ pub fn put_hosting_web_cdn_domain_option(req: PutHostingWebCdnDomainOptionReques
     w.field_patch("pattern", req.pattern)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_HOSTING_WEB_CDN_DOMAIN_OPTION, to, move call, move about)? {
@@ -5075,7 +5075,7 @@ pub fn put_hosting_web_configuration(req: PutHostingWebConfigurationRequest) -> 
     w.field_patch("publicDir", req.public_dir)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_HOSTING_WEB_CONFIGURATION, to, move call, move about)? {
@@ -5117,7 +5117,7 @@ pub fn put_hosting_web_cron(req: PutHostingWebCronRequest) -> str
     w.field("language", req.language)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     match move distilled.call(PUT_HOSTING_WEB_CRON, to, move call, move about)? {
@@ -5268,7 +5268,7 @@ pub fn put_hosting_web_runtime(req: PutHostingWebRuntimeRequest) -> ()
     w.field_patch("publicDir", req.public_dir)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_HOSTING_WEB_RUNTIME, to, move call, move about)? {
@@ -5341,7 +5341,7 @@ pub fn put_hosting_web_user(req: PutHostingWebUserRequest) -> ()
     w.field_opt("sshState", req.ssh_state)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_HOSTING_WEB_USER, to, move call, move about)? {
@@ -5478,7 +5478,7 @@ pub fn restore_hosting_web_database(req: RestoreHostingWebDatabaseRequest) -> Ho
     w.field("date", req.date)
     w.field_opt("sendEmail", req.send_email)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_HOSTING_WEB_DATABASE, to, move call, move about)? {
@@ -5547,7 +5547,7 @@ pub fn restore_hosting_web_snapshot(req: RestoreHostingWebSnapshotRequest) -> Ho
     w.begin_object()
     w.field("backup", req.backup)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTORE_HOSTING_WEB_SNAPSHOT, to, move call, move about)? {

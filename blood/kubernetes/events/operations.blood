@@ -68,7 +68,7 @@ pub fn create_events_v1_namespaced_event(req: CreateEventsV1NamespacedEventReque
     w.field_opt("series", req.series)
     w.field_str("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENTS_V1_NAMESPACED_EVENT, to, move call, move about)? {
@@ -463,7 +463,7 @@ pub fn patch_events_v1_namespaced_event(req: PatchEventsV1NamespacedEventRequest
     w.field_opt("series", req.series)
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     if req.patch is .Some(v) {
         data = distilled.encode(v)
     }
@@ -581,7 +581,7 @@ pub fn replace_events_v1_namespaced_event(req: ReplaceEventsV1NamespacedEventReq
     w.field_opt("series", req.series)
     w.field_str("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_EVENTS_V1_NAMESPACED_EVENT, to, move call, move about)? {

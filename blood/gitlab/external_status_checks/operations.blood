@@ -85,7 +85,7 @@ pub fn create_project_merge_request_status_check_response(req: CreateProjectMerg
     w.field("sha", req.sha)
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECT_MERGE_REQUEST_STATUS_CHECK_RESPONSE, to, move call, move about)? {

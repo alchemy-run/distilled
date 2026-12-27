@@ -1235,7 +1235,7 @@ pub fn create_campaign_gmv_max(req: CreateCampaignGmvMaxRequest) -> CreateCampai
     w.field_str("store_authorized_bc_id", req.store_authorized_bc_id)
     w.field_str("store_id", req.store_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CAMPAIGN_GMV_MAX, to, move call, move about)? {
@@ -1268,7 +1268,7 @@ pub fn create_campaign_gmv_max_session(req: CreateCampaignGmvMaxSessionRequest) 
     w.field("session", req.session)
     w.field_str("store_id", req.store_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CAMPAIGN_GMV_MAX_SESSION, to, move call, move about)? {
@@ -1408,7 +1408,7 @@ pub fn create_creative_portfolio(req: CreateCreativePortfolioRequest) -> CreateC
     w.field_opt("creative_portfolio_type", req.creative_portfolio_type)
     w.field("portfolio_content", req.portfolio_content)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CREATIVE_PORTFOLIO, to, move call, move about)? {
@@ -1922,7 +1922,7 @@ pub fn create_smart_plus_adgroup(req: CreateSmartPlusAdgroupRequest) -> CreateSm
     w.field_opt("view_attribution_window", req.view_attribution_window)
     w.field_opt("zalo_id_type", req.zalo_id_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMART_PLUS_ADGROUP, to, move call, move about)? {
@@ -1973,7 +1973,7 @@ pub fn create_smart_plus_campaign(req: CreateSmartPlusCampaignRequest) -> Create
     w.field_opt("sales_destination", req.sales_destination)
     w.field_opt("special_industries", req.special_industries)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SMART_PLUS_CAMPAIGN, to, move call, move about)? {
@@ -4511,7 +4511,7 @@ pub fn hide_business_comment(req: HideBusinessCommentRequest) -> HideBusinessCom
     w.field_str("comment_id", req.comment_id)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HIDE_BUSINESS_COMMENT, to, move call, move about)? {
@@ -4578,7 +4578,7 @@ pub fn like_business_comment(req: LikeBusinessCommentRequest) -> LikeBusinessCom
     w.field_str("comment_id", req.comment_id)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(LIKE_BUSINESS_COMMENT, to, move call, move about)? {
@@ -6225,7 +6225,7 @@ pub fn transfer_bc(req: TransferBcRequest) -> TransferBcResponse
     w.field_opt("transfer_level", req.transfer_level)
     w.field_str("transfer_type", req.transfer_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TRANSFER_BC, to, move call, move about)? {
@@ -6335,7 +6335,7 @@ pub fn update_advertiser(req: UpdateAdvertiserRequest) -> UpdateAdvertiserRespon
     w.field_opt("qualification_images", req.qualification_images)
     w.field_opt("tax_map", req.tax_map)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ADVERTISER, to, move call, move about)? {
@@ -6584,7 +6584,7 @@ pub fn update_campaign_gmv_max(req: UpdateCampaignGmvMaxRequest) -> UpdateCampai
     w.field_opt("schedule_end_time", req.schedule_end_time)
     w.field_opt("schedule_type", req.schedule_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CAMPAIGN_GMV_MAX, to, move call, move about)? {
@@ -6618,7 +6618,7 @@ pub fn update_campaign_gmv_max_session(req: UpdateCampaignGmvMaxSessionRequest) 
     w.field_str("session_id", req.session_id)
     w.field_str("store_id", req.store_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_CAMPAIGN_GMV_MAX_SESSION, to, move call, move about)? {
@@ -7036,7 +7036,7 @@ pub fn update_smart_plus_adgroup(req: UpdateSmartPlusAdgroupRequest) -> UpdateSm
     w.field_opt("targeting_optimization_mode", req.targeting_optimization_mode)
     w.field_opt("targeting_spec", req.targeting_spec)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SMART_PLUS_ADGROUP, to, move call, move about)? {
@@ -7163,7 +7163,7 @@ pub fn update_smart_plus_campaign(req: UpdateSmartPlusCampaignRequest) -> Update
     w.field_opt("campaign_name", req.campaign_name)
     w.field_opt("po_number", req.po_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_SMART_PLUS_CAMPAIGN, to, move call, move about)? {

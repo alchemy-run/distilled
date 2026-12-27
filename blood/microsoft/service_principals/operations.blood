@@ -1296,7 +1296,7 @@ pub fn create_delegated_permission_classifications(req: CreateDelegatedPermissio
     w.field_patch("permissionId", req.permission_id)
     w.field_patch("permissionName", req.permission_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DELEGATED_PERMISSION_CLASSIFICATIONS, to, move call, move about)? {
@@ -1872,7 +1872,7 @@ pub fn create_templates(req: CreateTemplatesRequest) -> CreateTemplatesResponse
     w.field_patch("factoryTag", req.factory_tag)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_TEMPLATES, to, move call, move about)? {
@@ -10556,7 +10556,7 @@ pub fn restart(req: RestartRequest) -> ()
     w.begin_object()
     w.field_patch("criteria", req.criteria)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RESTART, to, move call, move about)? {
@@ -11374,7 +11374,7 @@ pub fn update_delegated_permission_classifications(req: UpdateDelegatedPermissio
     w.field_patch("permissionId", req.permission_id)
     w.field_patch("permissionName", req.permission_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DELEGATED_PERMISSION_CLASSIFICATIONS, to, move call, move about)? {
@@ -11946,7 +11946,7 @@ pub fn update_templates(req: UpdateTemplatesRequest) -> UpdateTemplatesResponse
     w.field_patch("factoryTag", req.factory_tag)
     w.field_opt("metadata", req.metadata)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TEMPLATES, to, move call, move about)? {

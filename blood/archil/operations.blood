@@ -221,7 +221,7 @@ pub fn create_disk(req: CreateDiskRequest) -> ApiResponseCreateDisk
     w.field_opt("mounts", req.mounts)
     w.field_opt("authMethods", req.auth_methods)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DISK, to, move call, move about)? {
@@ -329,7 +329,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> ApiResponseSandbox
     w.field_opt("on_timeout", req.on_timeout)
     w.field_opt("max_concurrent_execs", req.max_concurrent_execs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SANDBOX, to, move call, move about)? {
@@ -788,7 +788,7 @@ pub fn exec_disk(req: ExecDiskRequest) -> ApiResponseExecDisk
     w.field_opt("timeoutSeconds", req.timeout_seconds)
     w.field_opt("async", req.async)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXEC_DISK, to, move call, move about)? {
@@ -2398,7 +2398,7 @@ pub fn update_sandbox_network(req: UpdateSandboxNetworkRequest) -> ApiResponseSa
     w.begin_object()
     w.field_opt("egress", req.egress)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SANDBOX_NETWORK, to, move call, move about)? {

@@ -931,7 +931,7 @@ pub fn create_projects_locations_products_reference_images(req: CreateProjectsLo
     w.field_opt("boundingPolys", req.bounding_polys)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_PRODUCTS_REFERENCE_IMAGES, to, move call, move about)? {

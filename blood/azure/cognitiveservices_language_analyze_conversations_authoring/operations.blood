@@ -1002,7 +1002,7 @@ pub fn conversation_authoring_project_train(req: ConversationAuthoringProjectTra
     w.field("trainingMode", req.training_mode)
     w.field_opt("evaluationOptions", req.evaluation_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CONVERSATION_AUTHORING_PROJECT_TRAIN, to, move call, move about)? {
@@ -1087,7 +1087,7 @@ pub fn create_conversation_authoring_project_project(req: CreateConversationAuth
     w.field_opt("description", req.description)
     w.field_str("language", req.language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(CREATE_CONVERSATION_AUTHORING_PROJECT_PROJECT, to, move call, move about)? {
@@ -1790,7 +1790,7 @@ pub fn import_conversation_authoring_project(req: ImportConversationAuthoringPro
     w.field("metadata", req.metadata)
     w.field_opt("assets", req.assets)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(IMPORT_CONVERSATION_AUTHORING_PROJECT, to, move call, move about)? {

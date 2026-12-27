@@ -165,7 +165,7 @@ pub fn modify_report_definition(req: ModifyReportDefinitionRequest) -> ()
     w.field_str("ReportName", req.report_name)
     w.field("ReportDefinition", req.report_definition)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(MODIFY_REPORT_DEFINITION, to, move call, move about)? {
@@ -208,7 +208,7 @@ pub fn put_report_definition(req: PutReportDefinitionRequest) -> ()
     w.field("ReportDefinition", req.report_definition)
     w.field_opt("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(PUT_REPORT_DEFINITION, to, move call, move about)? {

@@ -1042,7 +1042,7 @@ pub fn assign(req: AssignRequest) -> ()
     w.begin_object()
     w.field_opt("mobileAppAssignments", req.mobile_app_assignments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ASSIGN, to, move call, move about)? {
@@ -1112,7 +1112,7 @@ pub fn assign_managed_e_book(req: AssignManagedEBookRequest) -> ()
     w.begin_object()
     w.field_opt("managedEBookAssignments", req.managed_e_book_assignments)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ASSIGN_MANAGED_E_BOOK, to, move call, move about)? {
@@ -2104,7 +2104,7 @@ pub fn create_android_managed_app_protections(req: CreateAndroidManagedAppProtec
     w.field_patch("minimumWarningPatchVersion", req.minimum_warning_patch_version)
     w.field_opt("screenCaptureBlocked", req.screen_capture_blocked)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ANDROID_MANAGED_APP_PROTECTIONS, to, move call, move about)? {
@@ -2297,7 +2297,7 @@ pub fn create_as_android_lob_app_assignments(req: CreateAsAndroidLobAppAssignmen
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_ANDROID_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2415,7 +2415,7 @@ pub fn create_as_android_lob_app_content_versions_files(req: CreateAsAndroidLobA
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_ANDROID_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -2456,7 +2456,7 @@ pub fn create_as_android_lob_app_content_versions_scripts(req: CreateAsAndroidLo
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_ANDROID_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -2495,7 +2495,7 @@ pub fn create_as_android_store_app_assignments(req: CreateAsAndroidStoreAppAssig
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_ANDROID_STORE_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2534,7 +2534,7 @@ pub fn create_as_ios_lob_app_assignments(req: CreateAsIosLobAppAssignmentsReques
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_IOS_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2573,7 +2573,7 @@ pub fn create_as_ios_store_app_assignments(req: CreateAsIosStoreAppAssignmentsRe
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_IOS_STORE_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2612,7 +2612,7 @@ pub fn create_as_ios_vpp_app_assignments(req: CreateAsIosVppAppAssignmentsReques
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_IOS_VPP_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2651,7 +2651,7 @@ pub fn create_as_mac_os_dmg_app_assignments(req: CreateAsMacOSDmgAppAssignmentsR
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MAC_OS_DMG_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2769,7 +2769,7 @@ pub fn create_as_mac_os_dmg_app_content_versions_files(req: CreateAsMacOSDmgAppC
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MAC_OS_DMG_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -2810,7 +2810,7 @@ pub fn create_as_mac_os_dmg_app_content_versions_scripts(req: CreateAsMacOSDmgAp
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MAC_OS_DMG_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -2849,7 +2849,7 @@ pub fn create_as_mac_os_lob_app_assignments(req: CreateAsMacOSLobAppAssignmentsR
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MAC_OS_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -2967,7 +2967,7 @@ pub fn create_as_mac_os_lob_app_content_versions_files(req: CreateAsMacOSLobAppC
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MAC_OS_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -3008,7 +3008,7 @@ pub fn create_as_mac_os_lob_app_content_versions_scripts(req: CreateAsMacOSLobAp
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MAC_OS_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -3047,7 +3047,7 @@ pub fn create_as_managed_android_lob_app_assignments(req: CreateAsManagedAndroid
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_ANDROID_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -3165,7 +3165,7 @@ pub fn create_as_managed_android_lob_app_content_versions_files(req: CreateAsMan
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_ANDROID_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -3206,7 +3206,7 @@ pub fn create_as_managed_android_lob_app_content_versions_scripts(req: CreateAsM
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_ANDROID_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -3245,7 +3245,7 @@ pub fn create_as_managed_ios_lob_app_assignments(req: CreateAsManagedIOSLobAppAs
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_IOS_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -3363,7 +3363,7 @@ pub fn create_as_managed_ios_lob_app_content_versions_files(req: CreateAsManaged
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_IOS_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -3404,7 +3404,7 @@ pub fn create_as_managed_ios_lob_app_content_versions_scripts(req: CreateAsManag
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_IOS_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -3443,7 +3443,7 @@ pub fn create_as_managed_mobile_lob_app_assignments(req: CreateAsManagedMobileLo
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_MOBILE_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -3561,7 +3561,7 @@ pub fn create_as_managed_mobile_lob_app_content_versions_files(req: CreateAsMana
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_MOBILE_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -3602,7 +3602,7 @@ pub fn create_as_managed_mobile_lob_app_content_versions_scripts(req: CreateAsMa
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MANAGED_MOBILE_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -3641,7 +3641,7 @@ pub fn create_as_microsoft_store_for_business_app_assignments(req: CreateAsMicro
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_MICROSOFT_STORE_FOR_BUSINESS_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -3680,7 +3680,7 @@ pub fn create_assignments(req: CreateAssignmentsRequest) -> CreateAssignmentsRes
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSIGNMENTS, to, move call, move about)? {
@@ -3719,7 +3719,7 @@ pub fn create_as_win32_lob_app_assignments(req: CreateAsWin32LobAppAssignmentsRe
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WIN32_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -3837,7 +3837,7 @@ pub fn create_as_win32_lob_app_content_versions_files(req: CreateAsWin32LobAppCo
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WIN32_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -3878,7 +3878,7 @@ pub fn create_as_win32_lob_app_content_versions_scripts(req: CreateAsWin32LobApp
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WIN32_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -3917,7 +3917,7 @@ pub fn create_as_windows_app_x_assignments(req: CreateAsWindowsAppXAssignmentsRe
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_APP_X_ASSIGNMENTS, to, move call, move about)? {
@@ -4035,7 +4035,7 @@ pub fn create_as_windows_app_x_content_versions_files(req: CreateAsWindowsAppXCo
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_APP_X_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -4076,7 +4076,7 @@ pub fn create_as_windows_app_x_content_versions_scripts(req: CreateAsWindowsAppX
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_APP_X_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -4115,7 +4115,7 @@ pub fn create_as_windows_mobile_msi_assignments(req: CreateAsWindowsMobileMSIAss
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_MOBILE_MSI_ASSIGNMENTS, to, move call, move about)? {
@@ -4233,7 +4233,7 @@ pub fn create_as_windows_mobile_msi_content_versions_files(req: CreateAsWindowsM
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_MOBILE_MSI_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -4274,7 +4274,7 @@ pub fn create_as_windows_mobile_msi_content_versions_scripts(req: CreateAsWindow
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_MOBILE_MSI_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -4313,7 +4313,7 @@ pub fn create_as_windows_universal_app_x_assignments(req: CreateAsWindowsUnivers
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_UNIVERSAL_APP_X_ASSIGNMENTS, to, move call, move about)? {
@@ -4431,7 +4431,7 @@ pub fn create_as_windows_universal_app_x_content_versions_files(req: CreateAsWin
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_UNIVERSAL_APP_X_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -4472,7 +4472,7 @@ pub fn create_as_windows_universal_app_x_content_versions_scripts(req: CreateAsW
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_UNIVERSAL_APP_X_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -4511,7 +4511,7 @@ pub fn create_as_windows_web_app_assignments(req: CreateAsWindowsWebAppAssignmen
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AS_WINDOWS_WEB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -4775,7 +4775,7 @@ pub fn create_device_states(req: CreateDeviceStatesRequest) -> CreateDeviceState
     w.field_patch("osVersion", req.os_version)
     w.field_patch("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_STATES, to, move call, move about)? {
@@ -4818,7 +4818,7 @@ pub fn create_device_statuses(req: CreateDeviceStatusesRequest) -> CreateDeviceS
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DEVICE_STATUSES, to, move call, move about)? {
@@ -4902,7 +4902,7 @@ pub fn create_files(req: CreateFilesRequest) -> CreateFilesResponse
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FILES, to, move call, move about)? {
@@ -5011,7 +5011,7 @@ pub fn create_ios_managed_app_protections(req: CreateIosManagedAppProtectionsReq
     w.field_opt("faceIdBlocked", req.face_id_blocked)
     w.field_patch("minimumRequiredSdkVersion", req.minimum_required_sdk_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_IOS_MANAGED_APP_PROTECTIONS, to, move call, move about)? {
@@ -5125,7 +5125,7 @@ pub fn create_managed_app_registrations(req: CreateManagedAppRegistrationsReques
     w.field_patch("userId", req.user_id)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_APP_REGISTRATIONS, to, move call, move about)? {
@@ -5234,7 +5234,7 @@ pub fn create_managed_e_books_assignments(req: CreateManagedEBooksAssignmentsReq
     w.field_opt("installIntent", req.install_intent)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MANAGED_E_BOOKS_ASSIGNMENTS, to, move call, move about)? {
@@ -5292,7 +5292,7 @@ pub fn create_mdm_windows_information_protection_policies(req: CreateMdmWindowsI
     w.field_patch("rightsManagementServicesTemplateId", req.rights_management_services_template_id)
     w.field_opt("smbAutoEncryptedFileExtensions", req.smb_auto_encrypted_file_extensions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MDM_WINDOWS_INFORMATION_PROTECTION_POLICIES, to, move call, move about)? {
@@ -5476,7 +5476,7 @@ pub fn create_mobile_app_configurations(req: CreateMobileAppConfigurationsReques
     w.field_opt("targetedMobileApps", req.targeted_mobile_apps)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MOBILE_APP_CONFIGURATIONS, to, move call, move about)? {
@@ -5585,7 +5585,7 @@ pub fn create_mobile_apps(req: CreateMobileAppsRequest) -> CreateMobileAppsRespo
     w.field_patch("publisher", req.publisher)
     w.field_opt("publishingState", req.publishing_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MOBILE_APPS, to, move call, move about)? {
@@ -5706,7 +5706,7 @@ pub fn create_scripts(req: CreateScriptsRequest) -> CreateScriptsResponse
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCRIPTS, to, move call, move about)? {
@@ -5859,7 +5859,7 @@ pub fn create_user_state_summary(req: CreateUserStateSummaryRequest) -> CreateUs
     w.field_opt("notInstalledDeviceCount", req.not_installed_device_count)
     w.field_patch("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_STATE_SUMMARY, to, move call, move about)? {
@@ -5905,7 +5905,7 @@ pub fn create_user_state_summary_device_states(req: CreateUserStateSummaryDevice
     w.field_patch("osVersion", req.os_version)
     w.field_patch("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_STATE_SUMMARY_DEVICE_STATES, to, move call, move about)? {
@@ -5946,7 +5946,7 @@ pub fn create_user_statuses(req: CreateUserStatusesRequest) -> CreateUserStatuse
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER_STATUSES, to, move call, move about)? {
@@ -5987,7 +5987,7 @@ pub fn create_vpp_tokens(req: CreateVppTokensRequest) -> CreateVppTokensResponse
     w.field_patch("token", req.token)
     w.field_opt("vppTokenAccountType", req.vpp_token_account_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VPP_TOKENS, to, move call, move about)? {
@@ -6056,7 +6056,7 @@ pub fn create_windows_information_protection_policies(req: CreateWindowsInformat
     w.field_opt("revokeOnMdmHandoffDisabled", req.revoke_on_mdm_handoff_disabled)
     w.field_opt("windowsHelloForBusinessBlocked", req.windows_hello_for_business_blocked)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_WINDOWS_INFORMATION_PROTECTION_POLICIES, to, move call, move about)? {
@@ -31425,7 +31425,7 @@ pub fn targeted_managed_app_configuration_target_apps(req: TargetedManagedAppCon
     w.field_opt("apps", req.apps)
     w.field_patch("appGroupType", req.app_group_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TARGETED_MANAGED_APP_CONFIGURATION_TARGET_APPS, to, move call, move about)? {
@@ -31501,7 +31501,7 @@ pub fn update_android_managed_app_protections(req: UpdateAndroidManagedAppProtec
     w.field_patch("minimumWarningPatchVersion", req.minimum_warning_patch_version)
     w.field_opt("screenCaptureBlocked", req.screen_capture_blocked)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ANDROID_MANAGED_APP_PROTECTIONS, to, move call, move about)? {
@@ -31619,7 +31619,7 @@ pub fn update_android_managed_app_protections_deployment_summary(req: UpdateAndr
     w.field_opt("lastRefreshTime", req.last_refresh_time)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ANDROID_MANAGED_APP_PROTECTIONS_DEPLOYMENT_SUMMARY, to, move call, move about)? {
@@ -31740,7 +31740,7 @@ pub fn update_as_android_lob_app_assignments(req: UpdateAsAndroidLobAppAssignmen
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_ANDROID_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -31861,7 +31861,7 @@ pub fn update_as_android_lob_app_content_versions_files(req: UpdateAsAndroidLobA
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_ANDROID_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -31903,7 +31903,7 @@ pub fn update_as_android_lob_app_content_versions_scripts(req: UpdateAsAndroidLo
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_ANDROID_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -31943,7 +31943,7 @@ pub fn update_as_android_store_app_assignments(req: UpdateAsAndroidStoreAppAssig
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_ANDROID_STORE_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -31983,7 +31983,7 @@ pub fn update_as_ios_lob_app_assignments(req: UpdateAsIosLobAppAssignmentsReques
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_IOS_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32023,7 +32023,7 @@ pub fn update_as_ios_store_app_assignments(req: UpdateAsIosStoreAppAssignmentsRe
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_IOS_STORE_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32063,7 +32063,7 @@ pub fn update_as_ios_vpp_app_assignments(req: UpdateAsIosVppAppAssignmentsReques
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_IOS_VPP_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32103,7 +32103,7 @@ pub fn update_as_mac_os_dmg_app_assignments(req: UpdateAsMacOSDmgAppAssignmentsR
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MAC_OS_DMG_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32224,7 +32224,7 @@ pub fn update_as_mac_os_dmg_app_content_versions_files(req: UpdateAsMacOSDmgAppC
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MAC_OS_DMG_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -32266,7 +32266,7 @@ pub fn update_as_mac_os_dmg_app_content_versions_scripts(req: UpdateAsMacOSDmgAp
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MAC_OS_DMG_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -32306,7 +32306,7 @@ pub fn update_as_mac_os_lob_app_assignments(req: UpdateAsMacOSLobAppAssignmentsR
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MAC_OS_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32427,7 +32427,7 @@ pub fn update_as_mac_os_lob_app_content_versions_files(req: UpdateAsMacOSLobAppC
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MAC_OS_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -32469,7 +32469,7 @@ pub fn update_as_mac_os_lob_app_content_versions_scripts(req: UpdateAsMacOSLobAp
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MAC_OS_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -32509,7 +32509,7 @@ pub fn update_as_managed_android_lob_app_assignments(req: UpdateAsManagedAndroid
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_ANDROID_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32630,7 +32630,7 @@ pub fn update_as_managed_android_lob_app_content_versions_files(req: UpdateAsMan
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_ANDROID_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -32672,7 +32672,7 @@ pub fn update_as_managed_android_lob_app_content_versions_scripts(req: UpdateAsM
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_ANDROID_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -32712,7 +32712,7 @@ pub fn update_as_managed_ios_lob_app_assignments(req: UpdateAsManagedIOSLobAppAs
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_IOS_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -32833,7 +32833,7 @@ pub fn update_as_managed_ios_lob_app_content_versions_files(req: UpdateAsManaged
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_IOS_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -32875,7 +32875,7 @@ pub fn update_as_managed_ios_lob_app_content_versions_scripts(req: UpdateAsManag
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_IOS_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -32915,7 +32915,7 @@ pub fn update_as_managed_mobile_lob_app_assignments(req: UpdateAsManagedMobileLo
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_MOBILE_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -33036,7 +33036,7 @@ pub fn update_as_managed_mobile_lob_app_content_versions_files(req: UpdateAsMana
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_MOBILE_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -33078,7 +33078,7 @@ pub fn update_as_managed_mobile_lob_app_content_versions_scripts(req: UpdateAsMa
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MANAGED_MOBILE_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -33118,7 +33118,7 @@ pub fn update_as_microsoft_store_for_business_app_assignments(req: UpdateAsMicro
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_MICROSOFT_STORE_FOR_BUSINESS_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -33158,7 +33158,7 @@ pub fn update_assignments(req: UpdateAssignmentsRequest) -> UpdateAssignmentsRes
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSIGNMENTS, to, move call, move about)? {
@@ -33198,7 +33198,7 @@ pub fn update_as_win32_lob_app_assignments(req: UpdateAsWin32LobAppAssignmentsRe
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WIN32_LOB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -33319,7 +33319,7 @@ pub fn update_as_win32_lob_app_content_versions_files(req: UpdateAsWin32LobAppCo
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WIN32_LOB_APP_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -33361,7 +33361,7 @@ pub fn update_as_win32_lob_app_content_versions_scripts(req: UpdateAsWin32LobApp
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WIN32_LOB_APP_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -33401,7 +33401,7 @@ pub fn update_as_windows_app_x_assignments(req: UpdateAsWindowsAppXAssignmentsRe
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_APP_X_ASSIGNMENTS, to, move call, move about)? {
@@ -33522,7 +33522,7 @@ pub fn update_as_windows_app_x_content_versions_files(req: UpdateAsWindowsAppXCo
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_APP_X_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -33564,7 +33564,7 @@ pub fn update_as_windows_app_x_content_versions_scripts(req: UpdateAsWindowsAppX
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_APP_X_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -33604,7 +33604,7 @@ pub fn update_as_windows_mobile_msi_assignments(req: UpdateAsWindowsMobileMSIAss
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_MOBILE_MSI_ASSIGNMENTS, to, move call, move about)? {
@@ -33725,7 +33725,7 @@ pub fn update_as_windows_mobile_msi_content_versions_files(req: UpdateAsWindowsM
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_MOBILE_MSI_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -33767,7 +33767,7 @@ pub fn update_as_windows_mobile_msi_content_versions_scripts(req: UpdateAsWindow
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_MOBILE_MSI_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -33807,7 +33807,7 @@ pub fn update_as_windows_universal_app_x_assignments(req: UpdateAsWindowsUnivers
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_UNIVERSAL_APP_X_ASSIGNMENTS, to, move call, move about)? {
@@ -33928,7 +33928,7 @@ pub fn update_as_windows_universal_app_x_content_versions_files(req: UpdateAsWin
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_UNIVERSAL_APP_X_CONTENT_VERSIONS_FILES, to, move call, move about)? {
@@ -33970,7 +33970,7 @@ pub fn update_as_windows_universal_app_x_content_versions_scripts(req: UpdateAsW
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_UNIVERSAL_APP_X_CONTENT_VERSIONS_SCRIPTS, to, move call, move about)? {
@@ -34010,7 +34010,7 @@ pub fn update_as_windows_web_app_assignments(req: UpdateAsWindowsWebAppAssignmen
     w.field_patch("settings", req.settings)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_AS_WINDOWS_WEB_APP_ASSIGNMENTS, to, move call, move about)? {
@@ -34280,7 +34280,7 @@ pub fn update_default_managed_app_protections_deployment_summary(req: UpdateDefa
     w.field_opt("lastRefreshTime", req.last_refresh_time)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEFAULT_MANAGED_APP_PROTECTIONS_DEPLOYMENT_SUMMARY, to, move call, move about)? {
@@ -34321,7 +34321,7 @@ pub fn update_deployment_summary(req: UpdateDeploymentSummaryRequest) -> UpdateD
     w.field_opt("lastRefreshTime", req.last_refresh_time)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEPLOYMENT_SUMMARY, to, move call, move about)? {
@@ -34399,7 +34399,7 @@ pub fn update_device_states(req: UpdateDeviceStatesRequest) -> UpdateDeviceState
     w.field_patch("osVersion", req.os_version)
     w.field_patch("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_STATES, to, move call, move about)? {
@@ -34443,7 +34443,7 @@ pub fn update_device_statuses(req: UpdateDeviceStatusesRequest) -> UpdateDeviceS
     w.field_patch("userName", req.user_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_STATUSES, to, move call, move about)? {
@@ -34486,7 +34486,7 @@ pub fn update_device_status_summary(req: UpdateDeviceStatusSummaryRequest) -> Up
     w.field_opt("pendingCount", req.pending_count)
     w.field_opt("successCount", req.success_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DEVICE_STATUS_SUMMARY, to, move call, move about)? {
@@ -34572,7 +34572,7 @@ pub fn update_files(req: UpdateFilesRequest) -> UpdateFilesResponse
     w.field_opt("sizeEncrypted", req.size_encrypted)
     w.field_opt("uploadState", req.upload_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_FILES, to, move call, move about)? {
@@ -34614,7 +34614,7 @@ pub fn update_install_summary(req: UpdateInstallSummaryRequest) -> UpdateInstall
     w.field_opt("notInstalledDeviceCount", req.not_installed_device_count)
     w.field_opt("notInstalledUserCount", req.not_installed_user_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_INSTALL_SUMMARY, to, move call, move about)? {
@@ -34729,7 +34729,7 @@ pub fn update_ios_managed_app_protections(req: UpdateIosManagedAppProtectionsReq
     w.field_opt("faceIdBlocked", req.face_id_blocked)
     w.field_patch("minimumRequiredSdkVersion", req.minimum_required_sdk_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_IOS_MANAGED_APP_PROTECTIONS, to, move call, move about)? {
@@ -34854,7 +34854,7 @@ pub fn update_managed_app_registrations(req: UpdateManagedAppRegistrationsReques
     w.field_patch("userId", req.user_id)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_APP_REGISTRATIONS, to, move call, move about)? {
@@ -34974,7 +34974,7 @@ pub fn update_managed_e_books_assignments(req: UpdateManagedEBooksAssignmentsReq
     w.field_opt("installIntent", req.install_intent)
     w.field_patch("target", req.target)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MANAGED_E_BOOKS_ASSIGNMENTS, to, move call, move about)? {
@@ -35036,7 +35036,7 @@ pub fn update_mdm_windows_information_protection_policies(req: UpdateMdmWindowsI
     w.field_patch("rightsManagementServicesTemplateId", req.rights_management_services_template_id)
     w.field_opt("smbAutoEncryptedFileExtensions", req.smb_auto_encrypted_file_extensions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MDM_WINDOWS_INFORMATION_PROTECTION_POLICIES, to, move call, move about)? {
@@ -35233,7 +35233,7 @@ pub fn update_mobile_app_configurations(req: UpdateMobileAppConfigurationsReques
     w.field_opt("targetedMobileApps", req.targeted_mobile_apps)
     w.field_opt("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MOBILE_APP_CONFIGURATIONS, to, move call, move about)? {
@@ -35353,7 +35353,7 @@ pub fn update_mobile_apps(req: UpdateMobileAppsRequest) -> UpdateMobileAppsRespo
     w.field_patch("publisher", req.publisher)
     w.field_opt("publishingState", req.publishing_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MOBILE_APPS, to, move call, move about)? {
@@ -35477,7 +35477,7 @@ pub fn update_scripts(req: UpdateScriptsRequest) -> UpdateScriptsResponse
     w.field_patch("displayName", req.display_name)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SCRIPTS, to, move call, move about)? {
@@ -35638,7 +35638,7 @@ pub fn update_targeted_managed_app_configurations_deployment_summary(req: Update
     w.field_opt("lastRefreshTime", req.last_refresh_time)
     w.field_patch("version", req.version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_TARGETED_MANAGED_APP_CONFIGURATIONS_DEPLOYMENT_SUMMARY, to, move call, move about)? {
@@ -35679,7 +35679,7 @@ pub fn update_user_state_summary(req: UpdateUserStateSummaryRequest) -> UpdateUs
     w.field_opt("notInstalledDeviceCount", req.not_installed_device_count)
     w.field_patch("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATE_SUMMARY, to, move call, move about)? {
@@ -35726,7 +35726,7 @@ pub fn update_user_state_summary_device_states(req: UpdateUserStateSummaryDevice
     w.field_patch("osVersion", req.os_version)
     w.field_patch("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATE_SUMMARY_DEVICE_STATES, to, move call, move about)? {
@@ -35768,7 +35768,7 @@ pub fn update_user_statuses(req: UpdateUserStatusesRequest) -> UpdateUserStatuse
     w.field_patch("userDisplayName", req.user_display_name)
     w.field_patch("userPrincipalName", req.user_principal_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATUSES, to, move call, move about)? {
@@ -35811,7 +35811,7 @@ pub fn update_user_status_summary(req: UpdateUserStatusSummaryRequest) -> Update
     w.field_opt("pendingCount", req.pending_count)
     w.field_opt("successCount", req.success_count)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_STATUS_SUMMARY, to, move call, move about)? {
@@ -35857,7 +35857,7 @@ pub fn update_vpp_tokens(req: UpdateVppTokensRequest) -> UpdateVppTokensResponse
     w.field_patch("token", req.token)
     w.field_opt("vppTokenAccountType", req.vpp_token_account_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_VPP_TOKENS, to, move call, move about)? {
@@ -35931,7 +35931,7 @@ pub fn update_windows_information_protection_policies(req: UpdateWindowsInformat
     w.field_opt("revokeOnMdmHandoffDisabled", req.revoke_on_mdm_handoff_disabled)
     w.field_opt("windowsHelloForBusinessBlocked", req.windows_hello_for_business_blocked)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_WINDOWS_INFORMATION_PROTECTION_POLICIES, to, move call, move about)? {

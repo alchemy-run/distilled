@@ -29,7 +29,7 @@ pub fn experimental_query(req: ExperimentalQueryRequest) -> ExperimentalQueryRes
     w.begin_object()
     w.field_opt("params", req.params)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, ExperimentalQueryResponse>(EXPERIMENTAL_QUERY, to, target, data, 256, 257, modal.options(), move about)? {
         .Done(value) => value
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

@@ -39,7 +39,7 @@ pub fn spindle_token_metrics_log(req: SpindleTokenMetricsLogRequest) -> ()
     w.field_opt("completionTokens", req.completion_tokens)
     w.field_opt("cachedPromptTokens", req.cached_prompt_tokens)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     match move distilled.grpc.json_call<modal.Schema, std.json.Value>(SPINDLE_TOKEN_METRICS_LOG, to, target, data, 637, 0, modal.options(), move about)? {
         .Done(_) => ()
         .Failed { failure, found } => fail modal.api_error(found.id, failure)

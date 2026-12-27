@@ -46,7 +46,7 @@ pub fn batch_create_projects_tenants_jobs(req: BatchCreateProjectsTenantsJobsReq
     w.begin_object()
     w.field_opt("jobs", req.jobs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_PROJECTS_TENANTS_JOBS, to, move call, move about)? {
@@ -149,7 +149,7 @@ pub fn batch_update_projects_tenants_jobs(req: BatchUpdateProjectsTenantsJobsReq
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("jobs", req.jobs)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_PROJECTS_TENANTS_JOBS, to, move call, move about)? {
@@ -320,7 +320,7 @@ pub fn create_projects_tenants_client_events(req: CreateProjectsTenantsClientEve
     w.field_opt("requestId", req.request_id)
     w.field_opt("eventNotes", req.event_notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TENANTS_CLIENT_EVENTS, to, move call, move about)? {
@@ -384,7 +384,7 @@ pub fn create_projects_tenants_companies(req: CreateProjectsTenantsCompaniesRequ
     w.field_opt("imageUri", req.image_uri)
     w.field_opt("eeoText", req.eeo_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TENANTS_COMPANIES, to, move call, move about)? {
@@ -467,7 +467,7 @@ pub fn create_projects_tenants_jobs(req: CreateProjectsTenantsJobsRequest) -> Jo
     w.field_opt("compensationInfo", req.compensation_info)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_TENANTS_JOBS, to, move call, move about)? {
@@ -1082,7 +1082,7 @@ pub fn patch_projects_tenants_companies(req: PatchProjectsTenantsCompaniesReques
     w.field_opt("imageUri", req.image_uri)
     w.field_opt("eeoText", req.eeo_text)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_TENANTS_COMPANIES, to, move call, move about)? {
@@ -1166,7 +1166,7 @@ pub fn patch_projects_tenants_jobs(req: PatchProjectsTenantsJobsRequest) -> Job
     w.field_opt("compensationInfo", req.compensation_info)
     w.field_opt("title", req.title)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_TENANTS_JOBS, to, move call, move about)? {
@@ -1235,7 +1235,7 @@ pub fn search_for_alert_projects_tenants_jobs(req: SearchForAlertProjectsTenants
     w.field_opt("keywordMatchMode", req.keyword_match_mode)
     w.field_opt("diversificationLevel", req.diversification_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_FOR_ALERT_PROJECTS_TENANTS_JOBS, to, move call, move about)? {
@@ -1302,7 +1302,7 @@ pub fn search_projects_tenants_jobs(req: SearchProjectsTenantsJobsRequest) -> Se
     w.field_opt("keywordMatchMode", req.keyword_match_mode)
     w.field_opt("diversificationLevel", req.diversification_level)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEARCH_PROJECTS_TENANTS_JOBS, to, move call, move about)? {

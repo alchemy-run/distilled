@@ -202,7 +202,7 @@ pub fn create_a_custom_inbound_filter(req: CreateACustomInboundFilterRequest) ->
     w.field_patch("name", req.name)
     w.field_opt("active", req.active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_A_CUSTOM_INBOUND_FILTER, to, move call, move about)? {
@@ -523,7 +523,7 @@ pub fn execute_sentry_app_installation_external_issue_action(req: ExecuteSentryA
     w.field("action", req.action)
     w.field_str("uri", req.uri)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EXECUTE_SENTRY_APP_INSTALLATION_EXTERNAL_ISSUE_ACTION, to, move call, move about)? {
@@ -1819,7 +1819,7 @@ pub fn update_a_custom_inbound_filter(req: UpdateACustomInboundFilterRequest) ->
     w.field_patch("name", req.name)
     w.field_opt("active", req.active)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_A_CUSTOM_INBOUND_FILTER, to, move call, move about)? {

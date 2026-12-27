@@ -49,7 +49,7 @@ pub fn create_preview(req: CreatePreviewRequest) -> CreatePreviewResponse
     w.field_opt("tags", req.tags)
     w.field_opt("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PREVIEW, to, move call, move about)? {
@@ -154,7 +154,7 @@ pub fn create_preview_deployment_profile(req: CreatePreviewDeploymentProfileRequ
     w.field_opt("namespace_id", req.namespace_id)
     w.field_opt("profile_type", req.profile_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.download(CREATE_PREVIEW_DEPLOYMENT_PROFILE, to, move call, move about, { chunk => f(chunk)? })? {
@@ -199,7 +199,7 @@ pub fn create_version_profile(req: CreateVersionProfileRequest, f: ([u8]) -> () 
     w.field_opt("namespace_id", req.namespace_id)
     w.field_opt("profile_type", req.profile_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.download(CREATE_VERSION_PROFILE, to, move call, move about, { chunk => f(chunk)? })? {
@@ -280,7 +280,7 @@ pub fn edit_preview(req: EditPreviewRequest) -> EditPreviewResponse
     w.field_opt("tags", req.tags)
     w.field_opt("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_PREVIEW, to, move call, move about)? {
@@ -340,7 +340,7 @@ pub fn edit_preview_deployment(req: EditPreviewDeploymentRequest) -> EditPreview
     w.field_opt("usage_model", req.usage_model)
     w.field_opt("modules", req.modules)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_PREVIEW_DEPLOYMENT, to, move call, move about)? {
@@ -649,7 +649,7 @@ pub fn update_preview(req: UpdatePreviewRequest) -> UpdatePreviewResponse
     w.field("tags", req.tags)
     w.field("tail_consumers", req.tail_consumers)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PREVIEW, to, move call, move about)? {

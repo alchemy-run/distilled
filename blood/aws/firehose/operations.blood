@@ -243,7 +243,7 @@ pub fn list_delivery_streams(req: ListDeliveryStreamsInput) -> ListDeliveryStrea
     w.field_opt("DeliveryStreamType", req.delivery_stream_type)
     w.field_opt("ExclusiveStartDeliveryStreamName", req.exclusive_start_delivery_stream_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_DELIVERY_STREAMS, to, move call, move about)? {
@@ -528,7 +528,7 @@ pub fn start_delivery_stream_encryption(req: StartDeliveryStreamEncryptionInput)
     w.field_str("DeliveryStreamName", req.delivery_stream_name)
     w.field_opt("DeliveryStreamEncryptionConfigurationInput", req.delivery_stream_encryption_configuration_input)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(START_DELIVERY_STREAM_ENCRYPTION, to, move call, move about)? {

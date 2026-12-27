@@ -50,7 +50,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     w.field_str("planId", req.plan_id)
     w.field("routingType", req.routing_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY, to, move call, move about)? {
@@ -160,7 +160,7 @@ pub fn create_gateway_bgp_filter_rule(req: CreateGatewayBGPFilterRuleRequest) ->
     w.field_opt("sequence", req.sequence)
     w.field_opt("set", req.set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_BGP_FILTER_RULE, to, move call, move about)? {
@@ -219,7 +219,7 @@ pub fn create_gateway_connection(req: CreateGatewayConnectionRequest) -> Connect
     w.field("tunnel1", req.tunnel1)
     w.field("tunnel2", req.tunnel2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GATEWAY_CONNECTION, to, move call, move about)? {
@@ -988,7 +988,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> UpdateGatewayResponse
     w.field_str("planId", req.plan_id)
     w.field("routingType", req.routing_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY, to, move call, move about)? {
@@ -1099,7 +1099,7 @@ pub fn update_gateway_bgp_filter_rule(req: UpdateGatewayBGPFilterRuleRequest) ->
     w.field_opt("sequence", req.sequence)
     w.field_opt("set", req.set)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY_BGP_FILTER_RULE, to, move call, move about)? {
@@ -1159,7 +1159,7 @@ pub fn update_gateway_connection(req: UpdateGatewayConnectionRequest) -> Connect
     w.field("tunnel1", req.tunnel1)
     w.field("tunnel2", req.tunnel2)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_GATEWAY_CONNECTION, to, move call, move about)? {

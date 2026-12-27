@@ -40,7 +40,7 @@ pub fn create_assistant(req: CreateAssistantRequest) -> CreateAssistantResponse
     w.field_opt("tools", req.tools)
     w.field_opt("responseFormat", req.response_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASSISTANT, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn update_assistant(req: UpdateAssistantRequest) -> UpdateAssistantResponse
     w.field_opt("tools", req.tools)
     w.field_opt("responseFormat", req.response_format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ASSISTANT, to, move call, move about)? {

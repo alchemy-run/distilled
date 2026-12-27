@@ -380,7 +380,7 @@ pub fn batch_update_projects_locations_catalogs_generative_question(req: BatchUp
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_PROJECTS_LOCATIONS_CATALOGS_GENERATIVE_QUESTION, to, move call, move about)? {
@@ -770,7 +770,7 @@ pub fn create_projects_locations_catalogs_controls(req: CreateProjectsLocationsC
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CATALOGS_CONTROLS, to, move call, move about)? {
@@ -829,7 +829,7 @@ pub fn create_projects_locations_catalogs_merchant_center_account_links(req: Cre
     w.field_opt("branchId", req.branch_id)
     w.field_opt("projectId", req.project_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CATALOGS_MERCHANT_CENTER_ACCOUNT_LINKS, to, move call, move about)? {
@@ -897,7 +897,7 @@ pub fn create_projects_locations_catalogs_models(req: CreateProjectsLocationsCat
     w.field_opt("optimizationObjective", req.optimization_objective)
     w.field_opt("trainingState", req.training_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CATALOGS_MODELS, to, move call, move about)? {
@@ -970,7 +970,7 @@ pub fn create_projects_locations_catalogs_serving_configs(req: CreateProjectsLoc
     w.field_opt("solutionTypes", req.solution_types)
     w.field_opt("modelId", req.model_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_CATALOGS_SERVING_CONFIGS, to, move call, move about)? {
@@ -1243,7 +1243,7 @@ pub fn enroll_solution_projects(req: EnrollSolutionProjectsRequest) -> GoogleLon
     w.begin_object()
     w.field_opt("solution", req.solution)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENROLL_SOLUTION_PROJECTS, to, move call, move about)? {
@@ -3188,7 +3188,7 @@ pub fn patch_projects_locations_catalogs_controls(req: PatchProjectsLocationsCat
     w.field_opt("associatedServingConfigIds", req.associated_serving_config_ids)
     w.field_opt("rule", req.rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CATALOGS_CONTROLS, to, move call, move about)? {
@@ -3255,7 +3255,7 @@ pub fn patch_projects_locations_catalogs_models(req: PatchProjectsLocationsCatal
     w.field_opt("optimizationObjective", req.optimization_objective)
     w.field_opt("trainingState", req.training_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CATALOGS_MODELS, to, move call, move about)? {
@@ -3325,7 +3325,7 @@ pub fn patch_projects_locations_catalogs_serving_configs(req: PatchProjectsLocat
     w.field_opt("solutionTypes", req.solution_types)
     w.field_opt("modelId", req.model_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_CATALOGS_SERVING_CONFIGS, to, move call, move about)? {
@@ -3655,7 +3655,7 @@ pub fn rejoin_projects_locations_catalogs_user_events(req: RejoinProjectsLocatio
     w.begin_object()
     w.field_opt("userEventRejoinScope", req.user_event_rejoin_scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REJOIN_PROJECTS_LOCATIONS_CATALOGS_USER_EVENTS, to, move call, move about)? {
@@ -4390,7 +4390,7 @@ pub fn update_alert_config_projects(req: UpdateAlertConfigProjectsRequest) -> Go
     w.begin_object()
     w.field_opt("alertPolicies", req.alert_policies)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ALERT_CONFIG_PROJECTS, to, move call, move about)? {
@@ -4565,7 +4565,7 @@ pub fn update_conversational_search_customization_config_projects_locations_cata
     w.field_opt("intentClassificationConfig", req.intent_classification_config)
     w.field_opt("retailerDisplayName", req.retailer_display_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONVERSATIONAL_SEARCH_CUSTOMIZATION_CONFIG_PROJECTS_LOCATIONS_CATALOGS, to, move call, move about)? {
@@ -4677,7 +4677,7 @@ pub fn update_generative_question_projects_locations_catalogs(req: UpdateGenerat
     w.field_opt("allowedInConversation", req.allowed_in_conversation)
     w.field_opt("generatedQuestion", req.generated_question)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_GENERATIVE_QUESTION_PROJECTS_LOCATIONS_CATALOGS, to, move call, move about)? {
@@ -4731,7 +4731,7 @@ pub fn update_logging_config_projects(req: UpdateLoggingConfigProjectsRequest) -
     w.field_opt("serviceLogGenerationRules", req.service_log_generation_rules)
     w.field_opt("defaultLogGenerationRule", req.default_log_generation_rule)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LOGGING_CONFIG_PROJECTS, to, move call, move about)? {

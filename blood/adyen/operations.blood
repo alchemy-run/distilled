@@ -80,7 +80,7 @@ pub fn create_calculate_tax(req: CreateCalculateTaxRequest) -> CalculateTaxRespo
     w.field("taxCalculationContext", req.tax_calculation_context)
     w.field("taxableAmount", req.taxable_amount)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_CALCULATE_TAX, to, move call, move about)? {
@@ -278,7 +278,7 @@ pub fn create_donation(req: CreateDonationRequest) -> DonationPaymentResponse
     w.field_opt("telephoneNumber", req.telephone_number)
     w.field_opt("threeDS2RequestData", req.three_ds2_request_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -380,7 +380,7 @@ pub fn create_forward(req: CreateForwardRequest) -> CheckoutForwardResponse
     w.field_opt("shopperReference", req.shopper_reference)
     w.field_opt("storedPaymentMethodId", req.stored_payment_method_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -596,7 +596,7 @@ pub fn create_payment(req: CreatePaymentRequest) -> PaymentResponse
     w.field_opt("threeDSAuthenticationOnly", req.three_ds_authentication_only)
     w.field_opt("trustedShopper", req.trusted_shopper)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -660,7 +660,7 @@ pub fn create_payment_amount_update(req: CreatePaymentAmountUpdateRequest) -> Pa
     w.field_opt("reference", req.reference)
     w.field_opt("splits", req.splits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -786,7 +786,7 @@ pub fn create_payment_capture(req: CreatePaymentCaptureRequest) -> PaymentCaptur
     w.field_opt("splits", req.splits)
     w.field_opt("subMerchants", req.sub_merchants)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -875,7 +875,7 @@ pub fn create_payment_link(req: CreatePaymentLinkRequest) -> PaymentLinkResponse
     w.field_opt("themeId", req.theme_id)
     w.field_opt("threeDS2RequestData", req.three_ds2_request_data)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -937,7 +937,7 @@ pub fn create_payment_method(req: CreatePaymentMethodRequest) -> PaymentMethodsR
     w.field_opt("storeFiltrationMode", req.store_filtration_mode)
     w.field_opt("telephoneNumber", req.telephone_number)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1026,7 +1026,7 @@ pub fn create_payment_methods_balance(req: CreatePaymentMethodsBalanceRequest) -
     w.field_opt("totalsGroup", req.totals_group)
     w.field_opt("trustedShopper", req.trusted_shopper)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1097,7 +1097,7 @@ pub fn create_payment_refund(req: CreatePaymentRefundRequest) -> PaymentRefundRe
     w.field_opt("splits", req.splits)
     w.field_opt("store", req.store)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1258,7 +1258,7 @@ pub fn create_paypal_update_order(req: CreatePaypalUpdateOrderRequest) -> Paypal
     w.field_opt("shippingAmount", req.shipping_amount)
     w.field_opt("taxTotal", req.tax_total)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1374,7 +1374,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateCheckoutSessionRespons
     w.field_opt("threeDSAuthenticationOnly", req.three_ds_authentication_only)
     w.field_opt("trustedShopper", req.trusted_shopper)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1421,7 +1421,7 @@ pub fn create_stored_payment_method(req: CreateStoredPaymentMethodRequest) -> St
     w.field_opt("shopperIP", req.shopper_ip)
     w.field_str("shopperReference", req.shopper_reference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
@@ -1461,7 +1461,7 @@ pub fn create_validate_shopper_id(req: CreateValidateShopperIdRequest) -> Valida
     w.field_opt("shopperIP", req.shopper_ip)
     w.field_opt("shopperReference", req.shopper_reference)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VALIDATE_SHOPPER_ID, to, move call, move about)? {
@@ -1505,7 +1505,7 @@ pub fn create_verify_shopper_tax_identification(req: CreateVerifyShopperTaxIdent
     w.field_str("shopperReference", req.shopper_reference)
     w.field("shopperTaxIdentification", req.shopper_tax_identification)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VERIFY_SHOPPER_TAX_IDENTIFICATION, to, move call, move about)? {
@@ -1690,7 +1690,7 @@ pub fn update_payment_link(req: UpdatePaymentLinkRequest) -> PaymentLinkResponse
     w.begin_object()
     w.field("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_PAYMENT_LINK, to, move call, move about)? {
@@ -1743,7 +1743,7 @@ pub fn update_session(req: UpdateSessionRequest) -> CheckoutSessionPatchSessionR
     w.field_str("sessionData", req.session_data)
     w.field_opt("splits", req.splits)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SESSION, to, move call, move about)? {

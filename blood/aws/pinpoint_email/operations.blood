@@ -1417,7 +1417,7 @@ pub fn put_configuration_set_delivery_options(req: PutConfigurationSetDeliveryOp
     w.field_opt("TlsPolicy", req.tls_policy)
     w.field_opt("SendingPoolName", req.sending_pool_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_CONFIGURATION_SET_DELIVERY_OPTIONS, to, move call, move about)? {
@@ -1863,7 +1863,7 @@ pub fn put_email_identity_mail_from_attributes(req: PutEmailIdentityMailFromAttr
     w.field_opt("MailFromDomain", req.mail_from_domain)
     w.field_opt("BehaviorOnMxFailure", req.behavior_on_mx_failure)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     match move distilled.call(PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES, to, move call, move about)? {

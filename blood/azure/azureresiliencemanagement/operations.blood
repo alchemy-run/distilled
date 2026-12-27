@@ -273,7 +273,7 @@ pub fn complete_drill_runs_mark_as(req: CompleteDrillRunsMarkAsRequest) -> MarkA
     w.begin_object()
     w.field("drillRunStage", req.drill_run_stage)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_DRILL_RUNS_MARK_AS, to, move call, move about)? {
@@ -319,7 +319,7 @@ pub fn create_drill(req: CreateDrillRequest) -> CreateDrillResponse
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_DRILL, to, move call, move about)? {
@@ -571,7 +571,7 @@ pub fn drill_runs_fail_over(req: DrillRunsFailOverRequest) -> DrillRunActionResp
     w.field("autoFailover", req.auto_failover)
     w.field("failoverProperties", req.failover_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DRILL_RUNS_FAIL_OVER, to, move call, move about)? {
@@ -621,7 +621,7 @@ pub fn drill_runs_list_report_download_url(req: DrillRunsListReportDownloadUrlRe
     w.begin_object()
     w.field_opt("format", req.format)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DRILL_RUNS_LIST_REPORT_DOWNLOAD_URL, to, move call, move about)? {
@@ -719,7 +719,7 @@ pub fn drills_add_or_update_resources(req: DrillsAddOrUpdateResourcesRequest) ->
     w.field_opt("resourceLists", req.resource_lists)
     w.field_opt("forceInclusionAndUpdate", req.force_inclusion_and_update)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DRILLS_ADD_OR_UPDATE_RESOURCES, to, move call, move about)? {
@@ -767,7 +767,7 @@ pub fn drills_end(req: DrillsEndRequest) -> DrillActionResponse
     w.field("attestation", req.attestation)
     w.field_str("attestationNotes", req.attestation_notes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DRILLS_END, to, move call, move about)? {
@@ -2536,7 +2536,7 @@ pub fn recovery_plan_actions_failover(req: RecoveryPlanActionsFailoverRequest) -
     w.field("failoverDirection", req.failover_direction)
     w.field_opt("failoverRequestProperties", req.failover_request_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RECOVERY_PLAN_ACTIONS_FAILOVER, to, move call, move about)? {
@@ -2630,7 +2630,7 @@ pub fn recovery_plans_create_or_update(req: RecoveryPlansCreateOrUpdateRequest) 
     w.field_opt("properties", req.properties)
     w.field_opt("identity", req.identity)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(RECOVERY_PLANS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -2855,7 +2855,7 @@ pub fn start_drill(req: StartDrillRequest) -> DrillActionResponse
     w.begin_object()
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_DRILL, to, move call, move about)? {
@@ -2904,7 +2904,7 @@ pub fn test_recovery_plan_action_failover(req: TestRecoveryPlanActionFailoverReq
     w.field("failoverDirection", req.failover_direction)
     w.field_opt("failoverRequestProperties", req.failover_request_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(TEST_RECOVERY_PLAN_ACTION_FAILOVER, to, move call, move about)? {
@@ -3092,7 +3092,7 @@ pub fn update_goal_assignment_goal_resources(req: UpdateGoalAssignmentGoalResour
     w.begin_object()
     w.field("resources", req.resources)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_GOAL_ASSIGNMENT_GOAL_RESOURCES, to, move call, move about)? {
@@ -3185,7 +3185,7 @@ pub fn update_recovery_plan_action_resources(req: UpdateRecoveryPlanActionResour
     w.field_opt("resourcesToUpdate", req.resources_to_update)
     w.field_opt("resourcesToRemove", req.resources_to_remove)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_RECOVERY_PLAN_ACTION_RESOURCES, to, move call, move about)? {
@@ -3281,7 +3281,7 @@ pub fn usage_plans_create_or_update(req: UsagePlansCreateOrUpdateRequest) -> Usa
     w.field_str("location", req.location)
     w.field_opt("properties", req.properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(USAGE_PLANS_CREATE_OR_UPDATE, to, move call, move about)? {
@@ -3328,7 +3328,7 @@ pub fn validate_drill_for_execution(req: ValidateDrillForExecutionRequest) -> Va
     w.begin_object()
     w.field_opt("validateForExecutionProperties", req.validate_for_execution_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DRILL_FOR_EXECUTION, to, move call, move about)? {
@@ -3377,7 +3377,7 @@ pub fn validate_recovery_plan_action_for_failover(req: ValidateRecoveryPlanActio
     w.field("failoverDirection", req.failover_direction)
     w.field_opt("failoverRequestProperties", req.failover_request_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RECOVERY_PLAN_ACTION_FOR_FAILOVER, to, move call, move about)? {
@@ -3466,7 +3466,7 @@ pub fn validate_recovery_plan_action_for_operation(req: ValidateRecoveryPlanActi
     w.begin_object()
     w.field("operationName", req.operation_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RECOVERY_PLAN_ACTION_FOR_OPERATION, to, move call, move about)? {
@@ -3563,7 +3563,7 @@ pub fn validate_recovery_plan_action_for_test_failover(req: ValidateRecoveryPlan
     w.field("failoverDirection", req.failover_direction)
     w.field_opt("failoverRequestProperties", req.failover_request_properties)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_RECOVERY_PLAN_ACTION_FOR_TEST_FAILOVER, to, move call, move about)? {

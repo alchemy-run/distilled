@@ -57,7 +57,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     w.field_opt("LockConfiguration", req.lock_configuration)
     w.field_opt("ExcludeResourceTags", req.exclude_resource_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_RULE, to, move call, move about)? {
@@ -188,7 +188,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     w.field_opt("LockState", req.lock_state)
     w.field_opt("ExcludeResourceTags", req.exclude_resource_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_RULES, to, move call, move about)? {
@@ -312,7 +312,7 @@ pub fn lock_rule(req: LockRuleRequest) -> LockRuleResponse
     w.begin_object()
     w.field("LockConfiguration", req.lock_configuration)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(LOCK_RULE, to, move call, move about)? {
@@ -507,7 +507,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     w.field_opt("ResourceTags", req.resource_tags)
     w.field_opt("ExcludeResourceTags", req.exclude_resource_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     match move distilled.call(UPDATE_RULE, to, move call, move about)? {

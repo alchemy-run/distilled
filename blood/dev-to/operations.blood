@@ -197,7 +197,7 @@ pub fn create_admin_concept(req: CreateAdminConceptRequest) -> Concept
     w.begin_object()
     w.field_opt("concept", req.concept)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ADMIN_CONCEPT, to, move call, move about)? {
@@ -348,7 +348,7 @@ pub fn create_agent_session(req: CreateAgentSessionRequest) -> AgentSessionIndex
     w.field_opt("s3_key", req.s3_key)
     w.field_opt("tool_name", req.tool_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENT_SESSION, to, move call, move about)? {
@@ -401,7 +401,7 @@ pub fn create_article(req: CreateArticleRequest) -> ()
     w.begin_object()
     w.field_opt("article", req.article)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ARTICLE, to, move call, move about)? {
@@ -567,7 +567,7 @@ pub fn create_billboard_campaign(req: CreateBillboardCampaignRequest) -> Billboa
     w.field_opt("created_at", req.created_at)
     w.field_opt("updated_at", req.updated_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLBOARD_CAMPAIGN, to, move call, move about)? {
@@ -602,7 +602,7 @@ pub fn create_event(req: CreateEventRequest) -> Event
     w.begin_object()
     w.field("event", req.event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_EVENT, to, move call, move about)? {
@@ -794,7 +794,7 @@ pub fn create_page(req: CreatePageRequest) -> ()
     w.field_opt("show_in_navigation", req.show_in_navigation)
     w.field_opt("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PAGE, to, move call, move about)? {
@@ -926,7 +926,7 @@ pub fn create_survey(req: CreateSurveyRequest) -> CreateSurveyResponse
     w.begin_object()
     w.field("survey", req.survey)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SURVEY, to, move call, move about)? {
@@ -1367,7 +1367,7 @@ pub fn generate_image(req: GenerateImageRequest) -> ImageUrl
     w.field_str("prompt", req.prompt)
     w.field_opt("aspect_ratio", req.aspect_ratio)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_IMAGE, to, move call, move about)? {
@@ -4567,7 +4567,7 @@ pub fn preview_article(req: PreviewArticleRequest) -> PreviewArticleResponse
     w.begin_object()
     w.field_opt("article", req.article)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_ARTICLE, to, move call, move about)? {
@@ -4606,7 +4606,7 @@ pub fn preview_billboard(req: PreviewBillboardRequest) -> PreviewBillboardRespon
     w.field_patch("placement_area", req.placement_area)
     w.field_opt("render_mode", req.render_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_BILLBOARD, to, move call, move about)? {
@@ -4889,7 +4889,7 @@ pub fn put_billboard_campaign(req: PutBillboardCampaignRequest) -> BillboardCamp
     w.field_opt("created_at", req.created_at)
     w.field_opt("updated_at", req.updated_at)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BILLBOARD_CAMPAIGN, to, move call, move about)? {
@@ -5042,7 +5042,7 @@ pub fn put_page(req: PutPageRequest) -> Page
     w.field_opt("show_in_navigation", req.show_in_navigation)
     w.field("template", req.template)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PAGE, to, move call, move about)? {
@@ -5646,7 +5646,7 @@ pub fn update_admin_concept(req: UpdateAdminConceptRequest) -> Concept
     w.begin_object()
     w.field_opt("concept", req.concept)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ADMIN_CONCEPT, to, move call, move about)? {
@@ -5759,7 +5759,7 @@ pub fn update_article(req: UpdateArticleRequest) -> ()
     w.begin_object()
     w.field_opt("article", req.article)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ARTICLE, to, move call, move about)? {
@@ -5836,7 +5836,7 @@ pub fn update_concept(req: UpdateConceptRequest) -> Concept
     w.begin_object()
     w.field_opt("concept", req.concept)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CONCEPT, to, move call, move about)? {
@@ -5873,7 +5873,7 @@ pub fn update_event(req: UpdateEventRequest) -> Event
     w.begin_object()
     w.field("event", req.event)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EVENT, to, move call, move about)? {
@@ -6028,7 +6028,7 @@ pub fn update_survey(req: UpdateSurveyRequest) -> UpdateSurveyResponse
     w.begin_object()
     w.field("survey", req.survey)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SURVEY, to, move call, move about)? {

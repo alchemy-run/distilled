@@ -218,7 +218,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     w.field_str("username", req.username)
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_USER, to, move call, move about)? {
@@ -815,7 +815,7 @@ pub fn update_user_role(req: UpdateUserRoleRequest) -> ()
     w.begin_object()
     w.field("role", req.role)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_USER_ROLE, to, move call, move about)? {

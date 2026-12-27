@@ -42,7 +42,7 @@ pub fn create_spend_policy(req: CreateSpendPolicyRequest) -> CreateSpendPolicyRe
     w.field("product_id", req.product_id)
     w.field("threshold_cents", req.threshold_cents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPEND_POLICY, to, move call, move about)? {
@@ -317,7 +317,7 @@ pub fn update_spend_policy(req: UpdateSpendPolicyRequest) -> UpdateSpendPolicyRe
     w.field("product_id", req.product_id)
     w.field("threshold_cents", req.threshold_cents)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))

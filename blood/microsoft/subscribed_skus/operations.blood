@@ -41,7 +41,7 @@ pub fn create_subscribed_sku(req: CreateSubscribedSkuRequest) -> CreateSubscribe
     w.field_patch("skuPartNumber", req.sku_part_number)
     w.field_opt("subscriptionIds", req.subscription_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SUBSCRIBED_SKU, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn update_subscribed_sku(req: UpdateSubscribedSkuRequest) -> UpdateSubscribe
     w.field_patch("skuPartNumber", req.sku_part_number)
     w.field_opt("subscriptionIds", req.subscription_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SUBSCRIBED_SKU, to, move call, move about)? {

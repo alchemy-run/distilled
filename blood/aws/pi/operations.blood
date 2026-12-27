@@ -81,7 +81,7 @@ pub fn delete_performance_analysis_report(req: DeletePerformanceAnalysisReportRe
     w.field_str("Identifier", req.identifier)
     w.field_str("AnalysisReportId", req.analysis_report_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(DELETE_PERFORMANCE_ANALYSIS_REPORT, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn get_dimension_key_details(req: GetDimensionKeyDetailsRequest) -> GetDimen
     w.field_str("GroupIdentifier", req.group_identifier)
     w.field_opt("RequestedDimensions", req.requested_dimensions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_DIMENSION_KEY_DETAILS, to, move call, move about)? {
@@ -242,7 +242,7 @@ pub fn get_performance_analysis_report(req: GetPerformanceAnalysisReportRequest)
     w.field_opt("TextFormat", req.text_format)
     w.field_opt("AcceptLanguage", req.accept_language)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_PERFORMANCE_ANALYSIS_REPORT, to, move call, move about)? {
@@ -283,7 +283,7 @@ pub fn get_resource_metadata(req: GetResourceMetadataRequest) -> GetResourceMeta
     w.field("ServiceType", req.service_type)
     w.field_str("Identifier", req.identifier)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_RESOURCE_METADATA, to, move call, move about)? {
@@ -395,7 +395,7 @@ pub fn list_available_resource_dimensions(req: ListAvailableResourceDimensionsRe
     w.field_opt("NextToken", req.next_token)
     w.field_opt("AuthorizedActions", req.authorized_actions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AVAILABLE_RESOURCE_DIMENSIONS, to, move call, move about)? {
@@ -454,7 +454,7 @@ pub fn list_available_resource_metrics(req: ListAvailableResourceMetricsRequest)
     w.field_opt("NextToken", req.next_token)
     w.field_opt("MaxResults", req.max_results)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_AVAILABLE_RESOURCE_METRICS, to, move call, move about)? {
@@ -514,7 +514,7 @@ pub fn list_performance_analysis_report_recommendations(req: ListPerformanceAnal
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("NextToken", req.next_token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PERFORMANCE_ANALYSIS_REPORT_RECOMMENDATIONS, to, move call, move about)? {
@@ -592,7 +592,7 @@ pub fn list_performance_analysis_reports(req: ListPerformanceAnalysisReportsRequ
     w.field_opt("MaxResults", req.max_results)
     w.field_opt("ListTags", req.list_tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_PERFORMANCE_ANALYSIS_REPORTS, to, move call, move about)? {
@@ -648,7 +648,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     w.field("ServiceType", req.service_type)
     w.field_str("ResourceARN", req.resource_arn)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_TAGS_FOR_RESOURCE, to, move call, move about)? {
@@ -689,7 +689,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     w.field_str("ResourceARN", req.resource_arn)
     w.field("Tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(TAG_RESOURCE, to, move call, move about)? {
@@ -730,7 +730,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     w.field_str("ResourceARN", req.resource_arn)
     w.field("TagKeys", req.tag_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UNTAG_RESOURCE, to, move call, move about)? {

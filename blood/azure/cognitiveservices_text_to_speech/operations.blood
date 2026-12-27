@@ -54,7 +54,7 @@ pub fn create_consent(req: CreateConsentRequest) -> CreateConsentResponse
     w.field_opt("properties", req.properties)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.operation_id is .Some(v) {
@@ -152,7 +152,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     w.field_opt("properties", req.properties)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.operation_id is .Some(v) {
@@ -209,7 +209,7 @@ pub fn create_model(req: CreateModelRequest) -> CreateModelResponse
     w.field_opt("properties", req.properties)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.operation_id is .Some(v) {
@@ -264,7 +264,7 @@ pub fn create_personal_voice(req: CreatePersonalVoiceRequest) -> CreatePersonalV
     w.field_opt("properties", req.properties)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.operation_id is .Some(v) {
@@ -353,7 +353,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     w.field("kind", req.kind)
     w.field_opt("locale", req.locale)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_PROJECT, to, move call, move about)? {
@@ -397,7 +397,7 @@ pub fn create_training_set(req: CreateTrainingSetRequest) -> TrainingSet
     w.field_str("projectId", req.project_id)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(CREATE_TRAINING_SET, to, move call, move about)? {
@@ -1533,7 +1533,7 @@ pub fn upload_training_set_data(req: UploadTrainingSetDataRequest) -> UploadTrai
     w.field("audios", req.audios)
     w.field_opt("scripts", req.scripts)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.operation_id is .Some(v) {

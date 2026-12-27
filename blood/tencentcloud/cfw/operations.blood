@@ -6264,7 +6264,7 @@ pub fn search_log(req: SearchLogRequest) -> SearchLogResponse
     w.field_opt("SamplingRate", req.sampling_rate)
     w.field_opt("UseNewAnalysis", req.use_new_analysis)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.r#region is .Some(v) {

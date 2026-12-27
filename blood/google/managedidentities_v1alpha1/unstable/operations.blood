@@ -45,7 +45,7 @@ pub fn attach_trust_projects_locations_global_domains(req: AttachTrustProjectsLo
     w.begin_object()
     w.field_opt("trust", req.trust)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ATTACH_TRUST_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {
@@ -214,7 +214,7 @@ pub fn create_projects_locations_global_domains(req: CreateProjectsLocationsGlob
     w.field_opt("auditLogsEnabled", req.audit_logs_enabled)
     w.field_opt("authorizedNetworks", req.authorized_networks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {
@@ -274,7 +274,7 @@ pub fn create_projects_locations_global_domains_backups(req: CreateProjectsLocat
     w.field_opt("createTime", req.create_time)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GLOBAL_DOMAINS_BACKUPS, to, move call, move about)? {
@@ -334,7 +334,7 @@ pub fn create_projects_locations_global_peerings(req: CreateProjectsLocationsGlo
     w.field_opt("statusMessage", req.status_message)
     w.field_opt("domainResource", req.domain_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_GLOBAL_PEERINGS, to, move call, move about)? {
@@ -558,7 +558,7 @@ pub fn detach_trust_projects_locations_global_domains(req: DetachTrustProjectsLo
     w.begin_object()
     w.field_opt("trust", req.trust)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DETACH_TRUST_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {
@@ -1649,7 +1649,7 @@ pub fn patch_projects_locations_global_domains(req: PatchProjectsLocationsGlobal
     w.field_opt("auditLogsEnabled", req.audit_logs_enabled)
     w.field_opt("authorizedNetworks", req.authorized_networks)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {
@@ -1707,7 +1707,7 @@ pub fn patch_projects_locations_global_domains_backups(req: PatchProjectsLocatio
     w.field_opt("createTime", req.create_time)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GLOBAL_DOMAINS_BACKUPS, to, move call, move about)? {
@@ -1765,7 +1765,7 @@ pub fn patch_projects_locations_global_peerings(req: PatchProjectsLocationsGloba
     w.field_opt("statusMessage", req.status_message)
     w.field_opt("domainResource", req.domain_resource)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_GLOBAL_PEERINGS, to, move call, move about)? {
@@ -1815,7 +1815,7 @@ pub fn reconfigure_trust_projects_locations_global_domains(req: ReconfigureTrust
     w.begin_object()
     w.field_opt("trust", req.trust)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RECONFIGURE_TRUST_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {
@@ -2283,7 +2283,7 @@ pub fn update_ldapssettings_projects_locations_global_domains(req: UpdateLdapsse
     w.field_opt("updateTime", req.update_time)
     w.field_opt("certificatePassword", req.certificate_password)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_LDAPSSETTINGS_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {
@@ -2333,7 +2333,7 @@ pub fn validate_trust_projects_locations_global_domains(req: ValidateTrustProjec
     w.begin_object()
     w.field_opt("trust", req.trust)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_TRUST_PROJECTS_LOCATIONS_GLOBAL_DOMAINS, to, move call, move about)? {

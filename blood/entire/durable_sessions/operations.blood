@@ -160,7 +160,7 @@ pub fn add_durable_session_waiting_message(req: AddDurableSessionWaitingMessageR
     w.field_opt("subagent_model", req.subagent_model)
     w.field_opt("thinking", req.thinking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
@@ -330,7 +330,7 @@ pub fn cancel_durable_session_local_turn(req: CancelDurableSessionLocalTurnReque
     w.field_opt("tools_truncated", req.tools_truncated)
     w.field("writer_epoch", req.writer_epoch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_entire_machine_secret is .Some(v) {
@@ -680,7 +680,7 @@ pub fn create_durable_session(req: CreateDurableSessionRequest) -> DurableSessio
     w.field_opt("subagents", req.subagents)
     w.field_opt("thinking", req.thinking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_entire_machine_secret is .Some(v) {
@@ -882,7 +882,7 @@ pub fn edit_commit_durable_session_waiting(req: EditCommitDurableSessionWaitingR
     w.field_opt("subagent_model", req.subagent_model)
     w.field_opt("thinking", req.thinking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
@@ -986,7 +986,7 @@ pub fn finish_durable_session_local_turn(req: FinishDurableSessionLocalTurnReque
     w.field_opt("tools_truncated", req.tools_truncated)
     w.field("writer_epoch", req.writer_epoch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_entire_machine_secret is .Some(v) {
@@ -1040,7 +1040,7 @@ pub fn fork_durable_session(req: ForkDurableSessionRequest) -> DurableSessionFor
     w.field_opt("thinking", req.thinking)
     w.field("through", req.through)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
@@ -1516,7 +1516,7 @@ pub fn heartbeat_durable_session_local_turn(req: HeartbeatDurableSessionLocalTur
     w.field_opt("tools_truncated", req.tools_truncated)
     w.field("writer_epoch", req.writer_epoch)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let headers: Vec<(str, str)> = []
     if req.x_entire_machine_secret is .Some(v) {
@@ -2356,7 +2356,7 @@ pub fn replace_durable_session_scope(req: ReplaceDurableSessionScopeRequest) -> 
     w.begin_object()
     w.field("scope", req.r#scope)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_DURABLE_SESSION_SCOPE, to, move call, move about)? {
@@ -2669,7 +2669,7 @@ pub fn set_durable_session_compaction(req: SetDurableSessionCompactionRequest) -
     w.begin_object()
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_DURABLE_SESSION_COMPACTION, to, move call, move about)? {
@@ -2841,7 +2841,7 @@ pub fn spawn_durable_session(req: SpawnDurableSessionRequest) -> DurableSessionW
     w.field_patch("scope", req.r#scope)
     w.field_opt("thinking", req.thinking)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SPAWN_DURABLE_SESSION, to, move call, move about)? {

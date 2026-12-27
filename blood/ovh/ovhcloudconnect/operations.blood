@@ -39,7 +39,7 @@ pub fn confirm_ovh_cloud_connect_termination(req: ConfirmOvhCloudConnectTerminat
     w.field_opt("reason", req.reason)
     w.field("token", req.token)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     match move distilled.call(CONFIRM_OVH_CLOUD_CONNECT_TERMINATION, to, move call, move about)? {
@@ -115,7 +115,7 @@ pub fn create_ovh_cloud_connect_config_pop(req: CreateOvhCloudConnectConfigPopRe
     w.field_patch("subnet", req.subnet)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OVH_CLOUD_CONNECT_CONFIG_POP, to, move call, move about)? {
@@ -200,7 +200,7 @@ pub fn create_ovh_cloud_connect_config_pop_datacenter_extra(req: CreateOvhCloudC
     w.field_patch("subnet", req.subnet)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OVH_CLOUD_CONNECT_CONFIG_POP_DATACENTER_EXTRA, to, move call, move about)? {
@@ -239,7 +239,7 @@ pub fn create_ovh_cloud_connect_diagnostic(req: CreateOvhCloudConnectDiagnosticR
     w.field_opt("extraConfigId", req.extra_config_id)
     w.field("popConfigId", req.pop_config_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_OVH_CLOUD_CONNECT_DIAGNOSTIC, to, move call, move about)? {

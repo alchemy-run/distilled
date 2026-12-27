@@ -86,7 +86,7 @@ pub fn delete_view(req: DeleteViewRequest) -> View
     w.field("object_type", req.object_type)
     w.field_str("object_id", req.object_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_VIEW, to, move call, move about)? {

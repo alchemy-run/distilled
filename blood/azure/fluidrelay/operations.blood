@@ -516,7 +516,7 @@ pub fn regenerate_fluid_relay_server_key(req: RegenerateFluidRelayServerKeyReque
     w.begin_object()
     w.field("keyName", req.key_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(REGENERATE_FLUID_RELAY_SERVER_KEY, to, move call, move about)? {

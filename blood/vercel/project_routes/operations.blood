@@ -51,7 +51,7 @@ pub fn add_route(req: AddRouteRequest) -> AddRouteResponse
     w.field("route", req.route)
     w.field_opt("position", req.position)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_ROUTE, to, move call, move about)? {
@@ -161,7 +161,7 @@ pub fn edit_route(req: EditRouteRequest) -> EditRouteResponse
     w.field_opt("route", req.route)
     w.field_opt("restore", req.restore)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(EDIT_ROUTE, to, move call, move about)? {
@@ -375,7 +375,7 @@ pub fn stage_routes(req: StageRoutesRequest) -> StageRoutesResponse
     w.field_opt("overwrite", req.overwrite)
     w.field_opt("routes", req.routes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(STAGE_ROUTES, to, move call, move about)? {
@@ -432,7 +432,7 @@ pub fn update_route_versions(req: UpdateRouteVersionsRequest) -> UpdateRouteVers
     w.field_str("id", req.id)
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ROUTE_VERSIONS, to, move call, move about)? {

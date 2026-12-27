@@ -126,7 +126,7 @@ pub fn renderaccountissues_issueresolution(req: RenderaccountissuesIssueresoluti
     w.field_opt("userInputActionOption", req.user_input_action_option)
     w.field_opt("contentOption", req.content_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RENDERACCOUNTISSUES_ISSUERESOLUTION, to, move call, move about)? {
@@ -186,7 +186,7 @@ pub fn renderproductissues_issueresolution(req: RenderproductissuesIssueresoluti
     w.field_opt("userInputActionOption", req.user_input_action_option)
     w.field_opt("contentOption", req.content_option)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(RENDERPRODUCTISSUES_ISSUERESOLUTION, to, move call, move about)? {

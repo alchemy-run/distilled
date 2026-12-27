@@ -244,7 +244,7 @@ pub fn disable_services(req: DisableServicesRequest) -> Operation
     w.field_opt("checkIfServiceHasUsage", req.check_if_service_has_usage)
     w.field_opt("disableDependentServices", req.disable_dependent_services)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(DISABLE_SERVICES, to, move call, move about)? {

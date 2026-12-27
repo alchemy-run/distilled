@@ -475,7 +475,7 @@ pub fn create_projects_locations_studies_trials(req: CreateProjectsLocationsStud
     w.field_opt("measurements", req.measurements)
     w.field_opt("state", req.state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_STUDIES_TRIALS, to, move call, move about)? {
@@ -535,7 +535,7 @@ pub fn create_projects_models(req: CreateProjectsModelsRequest) -> GoogleCloudMl
     w.field_opt("name", req.name)
     w.field_opt("defaultVersion", req.default_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_MODELS, to, move call, move about)? {
@@ -616,7 +616,7 @@ pub fn create_projects_models_versions(req: CreateProjectsModelsVersionsRequest)
     w.field_opt("runtimeVersion", req.runtime_version)
     w.field_opt("errorMessage", req.error_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_MODELS_VERSIONS, to, move call, move about)? {
@@ -1877,7 +1877,7 @@ pub fn patch_projects_models(req: PatchProjectsModelsRequest) -> GoogleLongrunni
     w.field_opt("onlinePredictionConsoleLogging", req.online_prediction_console_logging)
     w.field_opt("defaultVersion", req.default_version)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_MODELS, to, move call, move about)? {
@@ -1954,7 +1954,7 @@ pub fn patch_projects_models_versions(req: PatchProjectsModelsVersionsRequest) -
     w.field_opt("runtimeVersion", req.runtime_version)
     w.field_opt("errorMessage", req.error_message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_MODELS_VERSIONS, to, move call, move about)? {
@@ -2109,7 +2109,7 @@ pub fn set_iam_policy_projects_jobs(req: SetIamPolicyProjectsJobsRequest) -> Goo
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_JOBS, to, move call, move about)? {
@@ -2161,7 +2161,7 @@ pub fn set_iam_policy_projects_models(req: SetIamPolicyProjectsModelsRequest) ->
     w.field_opt("updateMask", req.update_mask)
     w.field_opt("policy", req.policy)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SET_IAM_POLICY_PROJECTS_MODELS, to, move call, move about)? {

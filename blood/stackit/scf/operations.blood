@@ -195,7 +195,7 @@ pub fn create_org_role(req: CreateOrgRoleRequest) -> OrgRoleResponse
     w.field_opt("userGuid", req.user_guid)
     w.field_opt("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORG_ROLE, to, move call, move about)? {
@@ -298,7 +298,7 @@ pub fn create_space_role(req: CreateSpaceRoleRequest) -> SpaceRoleCreateResponse
     w.field_opt("userGuid", req.user_guid)
     w.field_opt("userName", req.user_name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SPACE_ROLE, to, move call, move about)? {

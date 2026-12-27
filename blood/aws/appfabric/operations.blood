@@ -165,7 +165,7 @@ pub fn create_app_authorization(req: CreateAppAuthorizationRequest) -> CreateApp
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_APP_AUTHORIZATION, to, move call, move about)? {
@@ -281,7 +281,7 @@ pub fn create_ingestion(req: CreateIngestionRequest) -> CreateIngestionResponse
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INGESTION, to, move call, move about)? {
@@ -344,7 +344,7 @@ pub fn create_ingestion_destination(req: CreateIngestionDestinationRequest) -> C
     w.field_str("clientToken", token)
     w.field_opt("tags", req.tags)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(CREATE_INGESTION_DESTINATION, to, move call, move about)? {

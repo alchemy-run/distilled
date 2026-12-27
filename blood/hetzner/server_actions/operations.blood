@@ -318,7 +318,7 @@ pub fn create_server_image(req: CreateServerImageRequest) -> CreateServerImageRe
     w.field_opt("type", req.r#type)
     w.field_opt("labels", req.labels)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVER_IMAGE, to, move call, move about)? {
@@ -521,7 +521,7 @@ pub fn enable_server_rescue(req: EnableServerRescueRequest) -> EnableServerRescu
     w.field_opt("type", req.r#type)
     w.field_opt("ssh_keys", req.ssh_keys)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ENABLE_SERVER_RESCUE, to, move call, move about)? {

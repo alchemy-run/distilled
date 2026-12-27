@@ -383,7 +383,7 @@ pub fn create_async_billing_accounts_locations_buckets(req: CreateAsyncBillingAc
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASYNC_BILLING_ACCOUNTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -447,7 +447,7 @@ pub fn create_async_folders_locations_buckets(req: CreateAsyncFoldersLocationsBu
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASYNC_FOLDERS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -511,7 +511,7 @@ pub fn create_async_locations_buckets(req: CreateAsyncLocationsBucketsRequest) -
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASYNC_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -575,7 +575,7 @@ pub fn create_async_organizations_locations_buckets(req: CreateAsyncOrganization
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASYNC_ORGANIZATIONS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -639,7 +639,7 @@ pub fn create_async_projects_locations_buckets(req: CreateAsyncProjectsLocations
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ASYNC_PROJECTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -760,7 +760,7 @@ pub fn create_billing_accounts_locations_buckets(req: CreateBillingAccountsLocat
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_ACCOUNTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -818,7 +818,7 @@ pub fn create_billing_accounts_locations_buckets_links(req: CreateBillingAccount
     w.field_opt("bigqueryDataset", req.bigquery_dataset)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_ACCOUNTS_LOCATIONS_BUCKETS_LINKS, to, move call, move about)? {
@@ -1007,7 +1007,7 @@ pub fn create_billing_accounts_sinks(req: CreateBillingAccountsSinksRequest) -> 
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BILLING_ACCOUNTS_SINKS, to, move call, move about)? {
@@ -1185,7 +1185,7 @@ pub fn create_folders_locations_buckets(req: CreateFoldersLocationsBucketsReques
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -1243,7 +1243,7 @@ pub fn create_folders_locations_buckets_links(req: CreateFoldersLocationsBuckets
     w.field_opt("bigqueryDataset", req.bigquery_dataset)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_LOCATIONS_BUCKETS_LINKS, to, move call, move about)? {
@@ -1489,7 +1489,7 @@ pub fn create_folders_sinks(req: CreateFoldersSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_FOLDERS_SINKS, to, move call, move about)? {
@@ -1553,7 +1553,7 @@ pub fn create_locations_buckets(req: CreateLocationsBucketsRequest) -> LogBucket
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -1611,7 +1611,7 @@ pub fn create_locations_buckets_links(req: CreateLocationsBucketsLinksRequest) -
     w.field_opt("bigqueryDataset", req.bigquery_dataset)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_LOCATIONS_BUCKETS_LINKS, to, move call, move about)? {
@@ -1789,7 +1789,7 @@ pub fn create_organizations_locations_buckets(req: CreateOrganizationsLocationsB
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -1847,7 +1847,7 @@ pub fn create_organizations_locations_buckets_links(req: CreateOrganizationsLoca
     w.field_opt("bigqueryDataset", req.bigquery_dataset)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_LOCATIONS_BUCKETS_LINKS, to, move call, move about)? {
@@ -2093,7 +2093,7 @@ pub fn create_organizations_sinks(req: CreateOrganizationsSinksRequest) -> LogSi
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ORGANIZATIONS_SINKS, to, move call, move about)? {
@@ -2214,7 +2214,7 @@ pub fn create_projects_locations_buckets(req: CreateProjectsLocationsBucketsRequ
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -2272,7 +2272,7 @@ pub fn create_projects_locations_buckets_links(req: CreateProjectsLocationsBucke
     w.field_opt("bigqueryDataset", req.bigquery_dataset)
     w.field_opt("description", req.description)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_LOCATIONS_BUCKETS_LINKS, to, move call, move about)? {
@@ -2581,7 +2581,7 @@ pub fn create_projects_sinks(req: CreateProjectsSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_PROJECTS_SINKS, to, move call, move about)? {
@@ -2653,7 +2653,7 @@ pub fn create_sinks(req: CreateSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SINKS, to, move call, move about)? {
@@ -10523,7 +10523,7 @@ pub fn patch_billing_accounts_locations_buckets(req: PatchBillingAccountsLocatio
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BILLING_ACCOUNTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -10712,7 +10712,7 @@ pub fn patch_billing_accounts_sinks(req: PatchBillingAccountsSinksRequest) -> Lo
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_BILLING_ACCOUNTS_SINKS, to, move call, move about)? {
@@ -10889,7 +10889,7 @@ pub fn patch_folders_locations_buckets(req: PatchFoldersLocationsBucketsRequest)
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -11133,7 +11133,7 @@ pub fn patch_folders_sinks(req: PatchFoldersSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_FOLDERS_SINKS, to, move call, move about)? {
@@ -11196,7 +11196,7 @@ pub fn patch_locations_buckets(req: PatchLocationsBucketsRequest) -> LogBucket
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -11374,7 +11374,7 @@ pub fn patch_organizations_locations_buckets(req: PatchOrganizationsLocationsBuc
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -11618,7 +11618,7 @@ pub fn patch_organizations_sinks(req: PatchOrganizationsSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ORGANIZATIONS_SINKS, to, move call, move about)? {
@@ -11738,7 +11738,7 @@ pub fn patch_projects_locations_buckets(req: PatchProjectsLocationsBucketsReques
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -11982,7 +11982,7 @@ pub fn patch_projects_sinks(req: PatchProjectsSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_PROJECTS_SINKS, to, move call, move about)? {
@@ -12766,7 +12766,7 @@ pub fn update_async_billing_accounts_locations_buckets(req: UpdateAsyncBillingAc
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ASYNC_BILLING_ACCOUNTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -12830,7 +12830,7 @@ pub fn update_async_folders_locations_buckets(req: UpdateAsyncFoldersLocationsBu
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ASYNC_FOLDERS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -12894,7 +12894,7 @@ pub fn update_async_locations_buckets(req: UpdateAsyncLocationsBucketsRequest) -
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ASYNC_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -12958,7 +12958,7 @@ pub fn update_async_organizations_locations_buckets(req: UpdateAsyncOrganization
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ASYNC_ORGANIZATIONS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -13022,7 +13022,7 @@ pub fn update_async_projects_locations_buckets(req: UpdateAsyncProjectsLocations
     w.field_opt("description", req.description)
     w.field_opt("updateTime", req.update_time)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_ASYNC_PROJECTS_LOCATIONS_BUCKETS, to, move call, move about)? {
@@ -13095,7 +13095,7 @@ pub fn update_billing_accounts_sinks(req: UpdateBillingAccountsSinksRequest) -> 
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_BILLING_ACCOUNTS_SINKS, to, move call, move about)? {
@@ -13290,7 +13290,7 @@ pub fn update_folders_sinks(req: UpdateFoldersSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_FOLDERS_SINKS, to, move call, move about)? {
@@ -13363,7 +13363,7 @@ pub fn update_organizations_sinks(req: UpdateOrganizationsSinksRequest) -> LogSi
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_ORGANIZATIONS_SINKS, to, move call, move about)? {
@@ -13497,7 +13497,7 @@ pub fn update_projects_sinks(req: UpdateProjectsSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PROJECTS_SINKS, to, move call, move about)? {
@@ -13562,7 +13562,7 @@ pub fn update_settings_folders(req: UpdateSettingsFoldersRequest) -> Settings
     w.field_opt("kmsKeyName", req.kms_key_name)
     w.field_opt("storageLocation", req.storage_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETTINGS_FOLDERS, to, move call, move about)? {
@@ -13627,7 +13627,7 @@ pub fn update_settings_organizations(req: UpdateSettingsOrganizationsRequest) ->
     w.field_opt("kmsKeyName", req.kms_key_name)
     w.field_opt("storageLocation", req.storage_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETTINGS_ORGANIZATIONS, to, move call, move about)? {
@@ -13692,7 +13692,7 @@ pub fn update_settings_v2(req: UpdateSettingsV2Request) -> Settings
     w.field_opt("kmsKeyName", req.kms_key_name)
     w.field_opt("storageLocation", req.storage_location)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_SETTINGS_V2, to, move call, move about)? {
@@ -13765,7 +13765,7 @@ pub fn update_sinks(req: UpdateSinksRequest) -> LogSink
     w.field_opt("description", req.description)
     w.field_opt("filter", req.filter)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_SINKS, to, move call, move about)? {

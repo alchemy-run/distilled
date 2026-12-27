@@ -38,7 +38,7 @@ pub fn get_account_activity(req: GetAccountActivityRequest) -> GetAccountActivit
     w.field_str("activityId", req.activity_id)
     w.field_opt("languageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(GET_ACCOUNT_ACTIVITY, to, move call, move about)? {
@@ -196,7 +196,7 @@ pub fn list_account_activities(req: ListAccountActivitiesRequest) -> ListAccount
     w.field_opt("maxResults", req.max_results)
     w.field_opt("languageCode", req.language_code)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(LIST_ACCOUNT_ACTIVITIES, to, move call, move about)? {
@@ -271,7 +271,7 @@ pub fn upgrade_account_plan(req: UpgradeAccountPlanRequest) -> UpgradeAccountPla
     w.begin_object()
     w.field("accountPlanType", req.account_plan_type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     match move distilled.call(UPGRADE_ACCOUNT_PLAN, to, move call, move about)? {

@@ -146,7 +146,7 @@ pub fn batch_create_accounts_regions(req: BatchCreateAccountsRegionsRequest) -> 
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_CREATE_ACCOUNTS_REGIONS, to, move call, move about)? {
@@ -250,7 +250,7 @@ pub fn batch_update_accounts_regions(req: BatchUpdateAccountsRegionsRequest) -> 
     w.begin_object()
     w.field_opt("requests", req.requests)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(BATCH_UPDATE_ACCOUNTS_REGIONS, to, move call, move about)? {
@@ -365,7 +365,7 @@ pub fn create_accounts_omnichannel_settings(req: CreateAccountsOmnichannelSettin
     w.field_opt("inStock", req.in_stock)
     w.field_opt("about", req.about)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_OMNICHANNEL_SETTINGS, to, move call, move about)? {
@@ -429,7 +429,7 @@ pub fn create_accounts_online_return_policies(req: CreateAccountsOnlineReturnPol
     w.field_opt("itemConditions", req.item_conditions)
     w.field_opt("acceptExchange", req.accept_exchange)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_ONLINE_RETURN_POLICIES, to, move call, move about)? {
@@ -486,7 +486,7 @@ pub fn create_accounts_programs_checkout_settings(req: CreateAccountsProgramsChe
     w.field_opt("eligibleDestinations", req.eligible_destinations)
     w.field_opt("enrollmentState", req.enrollment_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_PROGRAMS_CHECKOUT_SETTINGS, to, move call, move about)? {
@@ -537,7 +537,7 @@ pub fn create_accounts_programs_loyalty_programs(req: CreateAccountsProgramsLoya
     w.field_opt("loyaltyProgram", req.loyalty_program)
     w.field_opt("programLabel", req.program_label)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_PROGRAMS_LOYALTY_PROGRAMS, to, move call, move about)? {
@@ -597,7 +597,7 @@ pub fn create_accounts_regions(req: CreateAccountsRegionsRequest) -> Region
     w.field_opt("displayName", req.display_name)
     w.field_opt("postalCodeArea", req.postal_code_area)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_REGIONS, to, move call, move about)? {
@@ -652,7 +652,7 @@ pub fn create_accounts_users(req: CreateAccountsUsersRequest) -> User
     w.field_opt("accessRights", req.access_rights)
     w.field_opt("name", req.name)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ACCOUNTS_USERS, to, move call, move about)? {
@@ -704,7 +704,7 @@ pub fn create_and_configure_accounts(req: CreateAndConfigureAccountsRequest) -> 
     w.field_opt("setAlias", req.set_alias)
     w.field_opt("account", req.account)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AND_CONFIGURE_ACCOUNTS, to, move call, move about)? {
@@ -3147,7 +3147,7 @@ pub fn patch_accounts_omnichannel_settings(req: PatchAccountsOmnichannelSettings
     w.field_opt("inStock", req.in_stock)
     w.field_opt("about", req.about)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_OMNICHANNEL_SETTINGS, to, move call, move about)? {
@@ -3205,7 +3205,7 @@ pub fn patch_accounts_programs_loyalty_programs(req: PatchAccountsProgramsLoyalt
     w.field_opt("programDescriptions", req.program_descriptions)
     w.field_opt("reviewResult", req.review_result)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_PROGRAMS_LOYALTY_PROGRAMS, to, move call, move about)? {
@@ -3263,7 +3263,7 @@ pub fn patch_accounts_regions(req: PatchAccountsRegionsRequest) -> Region
     w.field_opt("displayName", req.display_name)
     w.field_opt("postalCodeArea", req.postal_code_area)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_REGIONS, to, move call, move about)? {
@@ -3370,7 +3370,7 @@ pub fn patch_accounts_users(req: PatchAccountsUsersRequest) -> User
     w.field_opt("state", req.state)
     w.field_opt("accessRights", req.access_rights)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(PATCH_ACCOUNTS_USERS, to, move call, move about)? {
@@ -3421,7 +3421,7 @@ pub fn propose_accounts_services(req: ProposeAccountsServicesRequest) -> Account
     w.field_opt("accountService", req.account_service)
     w.field_opt("provider", req.provider)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PROPOSE_ACCOUNTS_SERVICES, to, move call, move about)? {
@@ -3856,7 +3856,7 @@ pub fn update_business_identity_accounts_business_identity(req: UpdateBusinessId
     w.field_opt("latinoOwned", req.latino_owned)
     w.field_opt("womenOwned", req.women_owned)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_IDENTITY_ACCOUNTS_BUSINESS_IDENTITY, to, move call, move about)? {
@@ -3912,7 +3912,7 @@ pub fn update_business_info_accounts_business_info(req: UpdateBusinessInfoAccoun
     w.field_opt("koreanBusinessRegistrationNumber", req.korean_business_registration_number)
     w.field_opt("address", req.address)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUSINESS_INFO_ACCOUNTS_BUSINESS_INFO, to, move call, move about)? {
@@ -3970,7 +3970,7 @@ pub fn update_checkout_settings_accounts_programs_checkout_settings(req: UpdateC
     w.field_opt("eligibleDestinations", req.eligible_destinations)
     w.field_opt("enrollmentState", req.enrollment_state)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_CHECKOUT_SETTINGS_ACCOUNTS_PROGRAMS_CHECKOUT_SETTINGS, to, move call, move about)? {
@@ -4027,7 +4027,7 @@ pub fn update_email_preferences_accounts_email_preferences(req: UpdateEmailPrefe
     w.begin_object()
     w.field_opt("newsAndTips", req.news_and_tips)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_EMAIL_PREFERENCES_ACCOUNTS_EMAIL_PREFERENCES, to, move call, move about)? {

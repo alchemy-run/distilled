@@ -45,7 +45,7 @@ pub fn addmessage_eventticketclass(req: AddmessageEventticketclassRequest) -> Ev
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_EVENTTICKETCLASS, to, move call, move about)? {
@@ -95,7 +95,7 @@ pub fn addmessage_eventticketobject(req: AddmessageEventticketobjectRequest) -> 
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_EVENTTICKETOBJECT, to, move call, move about)? {
@@ -145,7 +145,7 @@ pub fn addmessage_flightclass(req: AddmessageFlightclassRequest) -> FlightClassA
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_FLIGHTCLASS, to, move call, move about)? {
@@ -195,7 +195,7 @@ pub fn addmessage_flightobject(req: AddmessageFlightobjectRequest) -> FlightObje
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_FLIGHTOBJECT, to, move call, move about)? {
@@ -245,7 +245,7 @@ pub fn addmessage_genericclass(req: AddmessageGenericclassRequest) -> GenericCla
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_GENERICCLASS, to, move call, move about)? {
@@ -295,7 +295,7 @@ pub fn addmessage_genericobject(req: AddmessageGenericobjectRequest) -> GenericO
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_GENERICOBJECT, to, move call, move about)? {
@@ -345,7 +345,7 @@ pub fn addmessage_giftcardclass(req: AddmessageGiftcardclassRequest) -> GiftCard
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_GIFTCARDCLASS, to, move call, move about)? {
@@ -395,7 +395,7 @@ pub fn addmessage_giftcardobject(req: AddmessageGiftcardobjectRequest) -> GiftCa
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_GIFTCARDOBJECT, to, move call, move about)? {
@@ -445,7 +445,7 @@ pub fn addmessage_loyaltyclass(req: AddmessageLoyaltyclassRequest) -> LoyaltyCla
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_LOYALTYCLASS, to, move call, move about)? {
@@ -495,7 +495,7 @@ pub fn addmessage_loyaltyobject(req: AddmessageLoyaltyobjectRequest) -> LoyaltyO
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_LOYALTYOBJECT, to, move call, move about)? {
@@ -545,7 +545,7 @@ pub fn addmessage_offerclass(req: AddmessageOfferclassRequest) -> OfferClassAddM
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_OFFERCLASS, to, move call, move about)? {
@@ -595,7 +595,7 @@ pub fn addmessage_offerobject(req: AddmessageOfferobjectRequest) -> OfferObjectA
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_OFFEROBJECT, to, move call, move about)? {
@@ -645,7 +645,7 @@ pub fn addmessage_transitclass(req: AddmessageTransitclassRequest) -> TransitCla
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_TRANSITCLASS, to, move call, move about)? {
@@ -695,7 +695,7 @@ pub fn addmessage_transitobject(req: AddmessageTransitobjectRequest) -> TransitO
     w.begin_object()
     w.field_opt("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADDMESSAGE_TRANSITOBJECT, to, move call, move about)? {
@@ -2487,7 +2487,7 @@ pub fn insert_smarttap(req: InsertSmarttapRequest) -> SmartTap
     w.field_opt("merchantId", req.merchant_id)
     w.field_opt("kind", req.kind)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSERT_SMARTTAP, to, move call, move about)? {
@@ -5942,7 +5942,7 @@ pub fn update_permissions(req: UpdatePermissionsRequest) -> Permissions
     w.field_opt("issuerId", req.issuer_id)
     w.field_opt("permissions", req.permissions)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_PERMISSIONS, to, move call, move about)? {
@@ -6191,7 +6191,7 @@ pub fn upload_media(req: UploadMediaRequest) -> ()
     w.field_opt("mediaRequestInfo", req.media_request_info)
     w.field_opt("blob", req.blob)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let media_target: str = "upload/walletobjects/v1/transitObject/"

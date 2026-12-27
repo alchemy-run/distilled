@@ -158,7 +158,7 @@ pub fn create_build(req: CreateBuildRequest) -> CreateBuildResponse
     w.field_opt("branchId", req.branch_id)
     w.field_opt("applicationTopologyContentHash", req.application_topology_content_hash)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_BUILD, to, move call, move about)? {
@@ -378,7 +378,7 @@ pub fn create_environment_variable(req: CreateEnvironmentVariableRequest) -> Cre
     w.field_str("key", req.key)
     w.field_str("value", req.value)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ENVIRONMENT_VARIABLE, to, move call, move about)? {
@@ -533,7 +533,7 @@ pub fn create_scm_installations_install_intent(req: CreateScmInstallationsInstal
     w.field_str("workspaceId", req.workspace_id)
     w.field_opt("repository", req.repository)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SCM_INSTALLATIONS_INSTALL_INTENT, to, move call, move about)? {
@@ -587,7 +587,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     w.field_str("projectId", req.project_id)
     w.field_opt("logicalId", req.logical_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SERVICE, to, move call, move about)? {
@@ -866,7 +866,7 @@ pub fn create_source_repository(req: CreateSourceRepositoryRequest) -> CreateSou
     w.field_opt("installationId", req.installation_id)
     w.field_opt("builder", req.builder)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_SOURCE_REPOSITORY, to, move call, move about)? {
@@ -2898,7 +2898,7 @@ pub fn put_build_resource(req: PutBuildResourceRequest) -> ()
     w.begin_object()
     w.field("action", req.action)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_BUILD_RESOURCE, to, move call, move about)? {
@@ -3045,7 +3045,7 @@ pub fn put_project_branch_application_topology(req: PutProjectBranchApplicationT
     w.field("ports", req.ports)
     w.field("edges", req.edges)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(PUT_PROJECT_BRANCH_APPLICATION_TOPOLOGY, to, move call, move about)? {
@@ -3156,7 +3156,7 @@ pub fn update_build(req: UpdateBuildRequest) -> UpdateBuildResponse
     w.field_opt("deployedUrl", req.deployed_url)
     w.field_opt("applicationTopologyContentHash", req.application_topology_content_hash)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_BUILD, to, move call, move about)? {

@@ -242,7 +242,7 @@ pub fn add_dnsdns_record_v1(req: AddDNSDNSRecordV1Request) -> CommonSuccessEmpty
     w.field_str("content", req.content)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ADD_DNSDNS_RECORD_V1, to, move call, move about)? {
@@ -1421,7 +1421,7 @@ pub fn claim_domain_free_domain_v1(req: ClaimDomainFreeDomainV1Request) -> Domai
     w.field_opt("domain_contacts", req.domain_contacts)
     w.field_opt("additional_details", req.additional_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CLAIM_DOMAIN_FREE_DOMAIN_V1, to, move call, move about)? {
@@ -1619,7 +1619,7 @@ pub fn complete_domain_domain_setup_v1(req: CompleteDomainDomainSetupV1Request) 
     w.field_opt("domain_contacts", req.domain_contacts)
     w.field_opt("additional_details", req.additional_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(COMPLETE_DOMAIN_DOMAIN_SETUP_V1, to, move call, move about)? {
@@ -1824,7 +1824,7 @@ pub fn create_agency_hosting_a_new_website_v1(req: CreateAgencyHostingANewWebsit
     w.field_patch("type", req.r#type)
     w.field_opt("wordpress", req.wordpress)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AGENCY_HOSTING_A_NEW_WEBSITE_V1, to, move call, move about)? {
@@ -2004,7 +2004,7 @@ pub fn create_ai_router_ai_router_api_key_v1(req: CreateAiRouterAIRouterAPIKeyV1
     w.field_patch("expires_at", req.expires_at)
     w.field_opt("is_strict_parameter_mode", req.is_strict_parameter_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_AI_ROUTER_AI_ROUTER_API_KEY_V1, to, move call, move about)? {
@@ -2139,7 +2139,7 @@ pub fn create_domain_domain_forwarding_v1(req: CreateDomainDomainForwardingV1Req
     w.field("redirect_type", req.redirect_type)
     w.field_str("redirect_url", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN_DOMAIN_FORWARDING_V1, to, move call, move about)? {
@@ -2185,7 +2185,7 @@ pub fn create_domain_whois_profile_v1(req: CreateDomainWHOISProfileV1Request) ->
     w.field_opt("tld_details", req.tld_details)
     w.field("whois_details", req.whois_details)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_DOMAIN_WHOIS_PROFILE_V1, to, move call, move about)? {
@@ -2237,7 +2237,7 @@ pub fn create_ecommerce_a_discount_v1(req: CreateEcommerceADiscountV1Request) ->
     w.field_opt("min_cart_value", req.min_cart_value)
     w.field_opt("time_zone", req.time_zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ECOMMERCE_A_DISCOUNT_V1, to, move call, move about)? {
@@ -2291,7 +2291,7 @@ pub fn create_ecommerce_an_ecommerce_webhook_v1(req: CreateEcommerceAnEcommerceW
     w.field("events", req.events)
     w.field_opt("sales_channel_ids", req.sales_channel_ids)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ECOMMERCE_AN_ECOMMERCE_WEBHOOK_V1, to, move call, move about)? {
@@ -2389,7 +2389,7 @@ pub fn create_ecommerce_a_sales_channel_v1(req: CreateEcommerceASalesChannelV1Re
     w.field_opt("name", req.name)
     w.field_patch("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ECOMMERCE_A_SALES_CHANNEL_V1, to, move call, move about)? {
@@ -2731,7 +2731,7 @@ pub fn create_ecommerce_store_v1(req: CreateEcommerceStoreV1Request) -> Ecommerc
     w.field_opt("language", req.language)
     w.field_opt("sales_channel", req.sales_channel)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_ECOMMERCE_STORE_V1, to, move call, move about)? {
@@ -2780,7 +2780,7 @@ pub fn create_gpu_exposed_service_v1(req: CreateGPUExposedServiceV1Request) -> C
     w.field("protocol", req.protocol)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_GPU_EXPOSED_SERVICE_V1, to, move call, move about)? {
@@ -2929,7 +2929,7 @@ pub fn create_horizon_website_v1(req: CreateHorizonWebsiteV1Request) -> Horizons
     w.begin_object()
     w.field("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_HORIZON_WEBSITE_V1, to, move call, move about)? {
@@ -3690,7 +3690,7 @@ pub fn create_mail_webhook_v1(req: CreateMailWebhookV1Request) -> MailV1Webhooks
     w.field_opt("status", req.status)
     w.field_str("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_MAIL_WEBHOOK_V1, to, move call, move about)? {
@@ -3738,7 +3738,7 @@ pub fn create_reach_a_contact_field_v1(req: CreateReachAContactFieldV1Request) -
     w.field_str("label", req.label)
     w.field_opt("options", req.options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REACH_A_CONTACT_FIELD_V1, to, move call, move about)? {
@@ -3876,7 +3876,7 @@ pub fn create_reach_a_profile_segment_v1(req: CreateReachAProfileSegmentV1Reques
     w.field("conditions", req.conditions)
     w.field("logic", req.logic)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_REACH_A_PROFILE_SEGMENT_V1, to, move call, move about)? {
@@ -4062,7 +4062,7 @@ pub fn create_vps_firewall_rule_v1(req: CreateVPSFirewallRuleV1Request) -> VPSV1
     w.field("source", req.source)
     w.field_str("source_detail", req.source_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(CREATE_VPS_FIREWALL_RULE_V1, to, move call, move about)? {
@@ -4546,7 +4546,7 @@ pub fn delete_dnsdns_records_v1(req: DeleteDNSDNSRecordsV1Request) -> CommonSucc
     w.begin_object()
     w.field("filters", req.filters)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     match move distilled.call(DELETE_DNSDNS_RECORDS_V1, to, move call, move about)? {
@@ -6753,7 +6753,7 @@ pub fn domains_change_whois_profile_for_domain_v1(req: DomainsChangeWHOISProfile
     w.field_str("domain", req.domain)
     w.field("change_for", req.change_for)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(DOMAINS_CHANGE_WHOIS_PROFILE_FOR_DOMAIN_V1, to, move call, move about)? {
@@ -7303,7 +7303,7 @@ pub fn ecommerce_change_product_type_v1(req: EcommerceChangeProductTypeV1Request
     w.field("product_ids", req.product_ids)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ECOMMERCE_CHANGE_PRODUCT_TYPE_V1, to, move call, move about)? {
@@ -7615,7 +7615,7 @@ pub fn ecommerce_sort_all_products_v1(req: EcommerceSortAllProductsV1Request) ->
     w.field_opt("sort", req.sort)
     w.field_opt("moves", req.moves)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(ECOMMERCE_SORT_ALL_PRODUCTS_V1, to, move call, move about)? {
@@ -7718,7 +7718,7 @@ pub fn edit_horizon_website_v1(req: EditHorizonWebsiteV1Request) -> HorizonsV1We
     w.begin_object()
     w.field("message", req.message)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(EDIT_HORIZON_WEBSITE_V1, to, move call, move about)? {
@@ -8113,7 +8113,7 @@ pub fn generate_hosting_images_v1(req: GenerateHostingImagesV1Request) -> WordPr
     w.field_patch("style", req.style)
     w.field_patch("color_guidance", req.color_guidance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_HOSTING_IMAGES_V1, to, move call, move about)? {
@@ -8184,7 +8184,7 @@ pub fn generate_hosting_website_images_v1(req: GenerateHostingWebsiteImagesV1Req
     w.field_patch("style", req.style)
     w.field_patch("color_guidance", req.color_guidance)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(GENERATE_HOSTING_WEBSITE_IMAGES_V1, to, move call, move about)? {
@@ -11868,7 +11868,7 @@ pub fn horizons_start_website_download_v1(req: HorizonsStartWebsiteDownloadV1Req
     w.field("version", req.version)
     w.field_opt("backup_id", req.backup_id)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(HORIZONS_START_WEBSITE_DOWNLOAD_V1, to, move call, move about)? {
@@ -12534,7 +12534,7 @@ pub fn install_hosting_word_press_theme_v1(req: InstallHostingWordPressThemeV1Re
     w.field_patch("layout", req.layout)
     w.field_patch("font", req.font)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_HOSTING_WORD_PRESS_THEME_V1, to, move call, move about)? {
@@ -12608,7 +12608,7 @@ pub fn install_hosting_word_press_v1(req: InstallHostingWordPressV1Request) -> C
     w.field("credentials", req.credentials)
     w.field_patch("database", req.database)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(INSTALL_HOSTING_WORD_PRESS_V1, to, move call, move about)? {
@@ -16623,7 +16623,7 @@ pub fn preview_ecommerce_product_type_change_v1(req: PreviewEcommerceProductType
     w.field("product_ids", req.product_ids)
     w.field("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_ECOMMERCE_PRODUCT_TYPE_CHANGE_V1, to, move call, move about)? {
@@ -16675,7 +16675,7 @@ pub fn preview_reach_contacts_matching_conditions_v1(req: PreviewReachContactsMa
     w.field_opt("sort_by", req.sort_by)
     w.field_opt("sort_direction", req.sort_direction)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(PREVIEW_REACH_CONTACTS_MATCHING_CONDITIONS_V1, to, move call, move about)? {
@@ -17720,7 +17720,7 @@ pub fn replace_vps_all_firewall_rules_in_group_v1(req: ReplaceVPSAllFirewallRule
     w.field("rules", req.rules)
     w.field_opt("sync", req.sync)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(REPLACE_VPS_ALL_FIREWALL_RULES_IN_GROUP_V1, to, move call, move about)? {
@@ -18585,7 +18585,7 @@ pub fn send_ecommerce_a_test_ecommerce_webhook_event_v1(req: SendEcommerceATestE
     w.begin_object()
     w.field_opt("type", req.r#type)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(SEND_ECOMMERCE_A_TEST_ECOMMERCE_WEBHOOK_EVENT_V1, to, move call, move about)? {
@@ -18672,7 +18672,7 @@ pub fn set_agency_hosting_website_remote_access_mode_v1(req: SetAgencyHostingWeb
     w.begin_object()
     w.field("mode", req.mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_AGENCY_HOSTING_WEBSITE_REMOTE_ACCESS_MODE_V1, to, move call, move about)? {
@@ -18713,7 +18713,7 @@ pub fn set_ai_router_ai_router_account_budget_v1(req: SetAiRouterAIRouterAccount
     w.field("budget_daily", req.budget_daily)
     w.field("budget_monthly", req.budget_monthly)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_AI_ROUTER_AI_ROUTER_ACCOUNT_BUDGET_V1, to, move call, move about)? {
@@ -18764,7 +18764,7 @@ pub fn set_ai_router_ai_router_api_key_limits_v1(req: SetAiRouterAIRouterAPIKeyL
     w.field_opt("is_default", req.is_default)
     w.field_opt("is_strict_parameter_mode", req.is_strict_parameter_mode)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_AI_ROUTER_AI_ROUTER_API_KEY_LIMITS_V1, to, move call, move about)? {
@@ -18878,7 +18878,7 @@ pub fn set_ecommerce_a_tax_region_rate_v1(req: SetEcommerceATaxRegionRateV1Reque
     w.field("rate", req.rate)
     w.field_opt("is_applied_to_shipping", req.is_applied_to_shipping)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(SET_ECOMMERCE_A_TAX_REGION_RATE_V1, to, move call, move about)? {
@@ -18971,7 +18971,7 @@ pub fn set_ecommerce_store_tax_model_v1(req: SetEcommerceStoreTaxModelV1Request)
     w.begin_object()
     w.field("tax_model", req.tax_model)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_ECOMMERCE_STORE_TAX_MODEL_V1, to, move call, move about)? {
@@ -19018,7 +19018,7 @@ pub fn set_hosting_ai_option_status_v1(req: SetHostingAIOptionStatusV1Request) -
     w.field("option", req.option)
     w.field("enable", req.enable)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(SET_HOSTING_AI_OPTION_STATUS_V1, to, move call, move about)? {
@@ -19429,7 +19429,7 @@ pub fn start_hosting_node_js_build_v1(req: StartHostingNodeJsBuildV1Request) -> 
     w.field("source_type", req.source_type)
     w.field("source_options", req.source_options)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_HOSTING_NODE_JS_BUILD_V1, to, move call, move about)? {
@@ -19502,7 +19502,7 @@ pub fn start_hosting_website_setup_v1(req: StartHostingWebsiteSetupV1Request) ->
     w.field_patch("datacenter_code", req.datacenter_code)
     w.field_patch("wordpress", req.wordpress)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(START_HOSTING_WEBSITE_SETUP_V1, to, move call, move about)? {
@@ -20423,7 +20423,7 @@ pub fn update_dns_one_dns_record_v1(req: UpdateDNSOneDNSRecordV1Request) -> Comm
     w.field_str("new_content", req.new_content)
     w.field_opt("ttl", req.ttl)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_DNS_ONE_DNS_RECORD_V1, to, move call, move about)? {
@@ -20516,7 +20516,7 @@ pub fn update_domain_domain_forwarding_v1(req: UpdateDomainDomainForwardingV1Req
     w.field("redirect_type", req.redirect_type)
     w.field_str("redirect_url", req.redirect_url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_DOMAIN_DOMAIN_FORWARDING_V1, to, move call, move about)? {
@@ -20618,7 +20618,7 @@ pub fn update_ecommerce_an_ecommerce_webhook_v1(req: UpdateEcommerceAnEcommerceW
     w.field_patch("sales_channel_ids", req.sales_channel_ids)
     w.field_opt("enabled", req.enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ECOMMERCE_AN_ECOMMERCE_WEBHOOK_V1, to, move call, move about)? {
@@ -20678,7 +20678,7 @@ pub fn update_ecommerce_a_payment_method_v1(req: UpdateEcommerceAPaymentMethodV1
     w.field_opt("express_checkout_enabled", req.express_checkout_enabled)
     w.field_opt("apple_pay_enabled", req.apple_pay_enabled)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ECOMMERCE_A_PAYMENT_METHOD_V1, to, move call, move about)? {
@@ -20731,7 +20731,7 @@ pub fn update_ecommerce_a_product_v1(req: UpdateEcommerceAProductV1Request) -> E
     w.field_opt("seo_settings", req.seo_settings)
     w.field_opt("collection_changes", req.collection_changes)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ECOMMERCE_A_PRODUCT_V1, to, move call, move about)? {
@@ -21157,7 +21157,7 @@ pub fn update_ecommerce_store_settings_v1(req: UpdateEcommerceStoreSettingsV1Req
     w.field_patch("invoice_logo_url", req.invoice_logo_url)
     w.field_opt("measurement_system", req.measurement_system)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_ECOMMERCE_STORE_SETTINGS_V1, to, move call, move about)? {
@@ -21316,7 +21316,7 @@ pub fn update_hosting_hostinger_word_press_plugin_v2(req: UpdateHostingHostinger
     w.begin_object()
     w.field("slug", req.slug)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(UPDATE_HOSTING_HOSTINGER_WORD_PRESS_PLUGIN_V2, to, move call, move about)? {
@@ -21373,7 +21373,7 @@ pub fn update_hosting_node_js_build_settings_v1(req: UpdateHostingNodeJsBuildSet
     w.field_patch("package_manager", req.package_manager)
     w.field_patch("runtime", req.runtime)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_HOSTING_NODE_JS_BUILD_SETTINGS_V1, to, move call, move about)? {
@@ -21756,7 +21756,7 @@ pub fn update_mail_webhook_v1(req: UpdateMailWebhookV1Request) -> MailV1Webhooks
     w.field_opt("status", req.status)
     w.field_opt("url", req.url)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_MAIL_WEBHOOK_V1, to, move call, move about)? {
@@ -21856,7 +21856,7 @@ pub fn update_reach_a_contact_v1(req: UpdateReachAContactV1Request) -> ReachV1Co
     w.field_patch("note", req.note)
     w.field_opt("fields", req.fields)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REACH_A_CONTACT_V1, to, move call, move about)? {
@@ -21903,7 +21903,7 @@ pub fn update_reach_a_profile_segment_v1(req: UpdateReachAProfileSegmentV1Reques
     w.field_opt("conditions", req.conditions)
     w.field_opt("logic", req.logic)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_REACH_A_PROFILE_SEGMENT_V1, to, move call, move about)? {
@@ -22058,7 +22058,7 @@ pub fn update_reach_form_v1(req: UpdateReachFormV1Request) -> ReachV1FormsFormRe
     w.field_opt("name", req.name)
     w.field_opt("status", req.status)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     match move distilled.call(UPDATE_REACH_FORM_V1, to, move call, move about)? {
@@ -22227,7 +22227,7 @@ pub fn update_vps_firewall_rule_v1(req: UpdateVPSFirewallRuleV1Request) -> VPSV1
     w.field("source", req.source)
     w.field_str("source_detail", req.source_detail)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     match move distilled.call(UPDATE_VPS_FIREWALL_RULE_V1, to, move call, move about)? {
@@ -22272,7 +22272,7 @@ pub fn validate_dnsdns_records_v1(req: ValidateDNSDNSRecordsV1Request) -> Common
     w.field_opt("overwrite", req.overwrite)
     w.field("zone", req.zone)
     w.end_object()
-    let data = std.json.Writer.finish(move w)
+    let data = distilled.finish(move w)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     match move distilled.call(VALIDATE_DNSDNS_RECORDS_V1, to, move call, move about)? {
