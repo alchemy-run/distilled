@@ -72,14 +72,29 @@ describe("generateBlood", () => {
   it("escapes keywords, and `$` in string literals", () => {
     const { types, operations } = generateBlood(model(), target);
     expect(types).toContain("pub r#type: std.FieldPatch<str> = .Unchanged");
-    expect(operations).toContain('f.body_is("/name", "costs $$5")');
+    expect(operations).toContain('.BodyIs { at: "/name", is: "costs $$5" }');
   });
 
-  it("tests an operation's more specific matchers before the service's", () => {
+  it("spells a body's whole numbers as JSON does when it can hold a fraction", () => {
+    const whole = "std.json.Writer.finish(move w)";
+    expect(generateBlood(model(), target).operations).toContain(whole);
+    const priced = model({
+      "demo#Price": { type: "structure", members: { usd: { target: "smithy.api#Double" } } },
+    });
+    const input = priced.shapes["demo#UpdateThingRequest"].members as Record<string, unknown>;
+    input.price = { target: "demo#Price" };
+    const { operations } = generateBlood(priced, target);
+    expect(operations).toContain("distilled.finish(move w)");
+    expect(operations).not.toContain(whole);
+  });
+
+  it("ranks an operation's matchers by how specific they are, beside the service's", () => {
     const { operations } = generateBlood(model(), target);
-    const own = operations.indexOf('name: "ThingNotFound"');
-    expect(own).toBeGreaterThan(0);
-    expect(operations.indexOf("demo.api_match(f)")).toBeGreaterThan(own);
+    // Core tries the rules of both by rank, and the operation's first among equals.
+    expect(operations).toContain(
+      'name: "ThingNotFound", rank: 2, when: [.Status(404), .BodyIs { at: "/name", is: "costs $$5" }] }',
+    );
+    expect(operations).toContain("rules: demo.API_RULES");
   });
 
   it("retries an operation's own error only when its traits say so", () => {
@@ -87,8 +102,8 @@ describe("generateBlood", () => {
     const traits = quota.shapes["demo#ThingNotFound"].traits as Record<string, unknown>;
     expect(generateBlood(model(), target).operations).not.toContain("transient: true");
     traits["smithy.api#retryable"] = { throttling: true };
-    expect(generateBlood(quota, target).operations).toContain(
-      'name: "ThingNotFound", transient: true, throttling: true',
+    expect(generateBlood(quota, target).operations).toMatch(
+      /name: "ThingNotFound", .*, transient: true, throttling: true }/,
     );
   });
 
@@ -130,7 +145,7 @@ describe("generateApiErrors", () => {
       error("Odd", [{ code: 7, headers: { "x-kind": "a" }, body: { "/success": false } }]),
     ]);
     expect(errors).toContain(
-      'f.code_is(7) && f.scalar_is("/success", "false") && f.header_is("x-kind", "a")',
+      'when: [.CodeIs(7), .ScalarIs { at: "/success", is: "false" }, .HeaderIs { name: "x-kind", is: "a" }]',
     );
   });
 });
@@ -187,8 +202,9 @@ describe("graphqlToSmithy", () => {
     // Leaving a member out of an update and clearing it are different calls.
     expect(types).toContain("pub name: std.FieldPatch<str> = .Unchanged");
     // A mutation can have happened by the time its answer is lost.
-    expect(operations.slice(operations.indexOf("fn thing_update"))).toContain(
-      "op.retry.max_attempts = .Some(1)",
-    );
+    const once = "retry: distilled.RetryOverride { max_attempts: .Some(1) }";
+    const update = operations.indexOf("const THING_UPDATE:");
+    expect(operations.slice(update, operations.indexOf("fn thing_update"))).toContain(once);
+    expect(operations.slice(0, update)).not.toContain(once);
   });
 });
