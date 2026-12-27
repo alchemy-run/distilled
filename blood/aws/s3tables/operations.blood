@@ -35,7 +35,7 @@ priv fn complete_table_migration_match(f: distilled.Failure) -> distilled.Match 
 /// </li> </ul> </dd> </dl>
 pub fn complete_table_migration(req: CompleteTableMigrationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/complete-table-migration"
     distilled.push_query(mut target, "tableARN", req.table_arn)
@@ -210,7 +210,7 @@ priv fn create_table_bucket_match(f: distilled.Failure) -> distilled.Match {
 /// <code>s3tables:CreateTableBucket</code> permission.</p> </li> </ul> </dd> </dl>
 pub fn create_table_bucket(req: CreateTableBucketRequest) -> CreateTableBucketResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/buckets"
     let w = std.json.Writer.new()
@@ -589,7 +589,7 @@ priv fn delete_table_bucket_replication_match(f: distilled.Failure) -> distilled
 /// </dl>
 pub fn delete_table_bucket_replication(req: DeleteTableBucketReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-bucket-replication"
     distilled.push_query(mut target, "tableBucketARN", req.table_bucket_arn)
@@ -687,7 +687,7 @@ priv fn delete_table_replication_match(f: distilled.Failure) -> distilled.Match 
 /// <code>s3tables:DeleteTableReplication</code> permission to use this operation.</p> </dd> </dl>
 pub fn delete_table_replication(req: DeleteTableReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-replication"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -744,7 +744,7 @@ priv fn disassociate_table_replication_match(f: distilled.Failure) -> distilled.
 /// </dl>
 pub fn disassociate_table_replication(req: DisassociateTableReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-replication/disassociate"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -793,10 +793,7 @@ priv fn get_channel_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_channel(req: GetChannelRequest) -> GetChannelResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsPutRowsEndpoint", .Bool { value: true }))
-    params.push(("TableResourceArn", .Str { value: req.table_arn.clone() }))
-    let to = aws.s3tables.endpoint_for(params)?
+    let to = aws.s3tables.endpoint_for(.Some(true), .Some(req.table_arn.clone()))?
     let target: str = "/tables/channel"
     distilled.push_query(mut target, "tableArn", req.table_arn)
     if req.channel_id is .Some(v) {
@@ -943,7 +940,7 @@ priv fn get_table_match(f: distilled.Failure) -> distilled.Match {
 /// </dl>
 pub fn get_table(req: GetTableRequest) -> GetTableResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/get-table"
     if req.table_bucket_arn is .Some(v) {
@@ -1272,7 +1269,7 @@ priv fn get_table_bucket_replication_match(f: distilled.Failure) -> distilled.Ma
 /// </dl>
 pub fn get_table_bucket_replication(req: GetTableBucketReplicationRequest) -> GetTableBucketReplicationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-bucket-replication"
     distilled.push_query(mut target, "tableBucketARN", req.table_bucket_arn)
@@ -1558,7 +1555,7 @@ priv fn get_table_migration_match(f: distilled.Failure) -> distilled.Match {
 /// </dl>
 pub fn get_table_migration(req: GetTableMigrationRequest) -> GetTableMigrationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/get-table-migration"
     if req.migration_id is .Some(v) {
@@ -1659,7 +1656,7 @@ priv fn get_table_record_expiration_configuration_match(f: distilled.Failure) ->
 /// operation.</p> </dd> </dl>
 pub fn get_table_record_expiration_configuration(req: GetTableRecordExpirationConfigurationRequest) -> GetTableRecordExpirationConfigurationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ForbiddenException, InternalServerErrorException, MethodNotAllowedException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ForbiddenException, InternalServerErrorException, MethodNotAllowedException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-record-expiration"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -1704,7 +1701,7 @@ priv fn get_table_record_expiration_job_status_match(f: distilled.Failure) -> di
 /// use this operation.</p> </dd> </dl>
 pub fn get_table_record_expiration_job_status(req: GetTableRecordExpirationJobStatusRequest) -> GetTableRecordExpirationJobStatusResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ForbiddenException, InternalServerErrorException, MethodNotAllowedException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ForbiddenException, InternalServerErrorException, MethodNotAllowedException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-record-expiration-job-status"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -1747,7 +1744,7 @@ priv fn get_table_replication_match(f: distilled.Failure) -> distilled.Match {
 /// operation.</p> </dd> </dl>
 pub fn get_table_replication(req: GetTableReplicationRequest) -> GetTableReplicationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-replication"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -1792,7 +1789,7 @@ priv fn get_table_replication_status_match(f: distilled.Failure) -> distilled.Ma
 /// permission to use this operation.</p> </dd> </dl>
 pub fn get_table_replication_status(req: GetTableReplicationStatusRequest) -> GetTableReplicationStatusResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/replication-status"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -1978,7 +1975,7 @@ priv fn list_storage_lens_configurations_match(f: distilled.Failure) -> distille
 /// Guide</i>.</p> </dd> </dl>
 pub fn list_storage_lens_configurations(req: ListStorageLensConfigurationsRequest) -> ListStorageLensConfigurationsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/storagelens"
     if req.next_token is .Some(v) {
@@ -2004,7 +2001,7 @@ pub fn list_storage_lens_configurations(req: ListStorageLensConfigurationsReques
 /// Calls `f` with every page of `list_storage_lens_configurations`. `f` stops the walk by failing.
 pub fn list_storage_lens_configurations_pages(req: ListStorageLensConfigurationsRequest, f: (move ListStorageLensConfigurationsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/storageLensConfigurations", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2020,7 +2017,7 @@ pub fn list_storage_lens_configurations_pages(req: ListStorageLensConfigurations
 /// Calls `f` with every item `list_storage_lens_configurations` lists. `f` stops the walk by failing.
 pub fn list_storage_lens_configurations_items(req: ListStorageLensConfigurationsRequest, f: (move StorageLensConfigurationSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/storageLensConfigurations", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2059,7 +2056,7 @@ priv fn list_table_buckets_match(f: distilled.Failure) -> distilled.Match {
 /// to use this operation. </p> </dd> </dl>
 pub fn list_table_buckets(req: ListTableBucketsRequest) -> ListTableBucketsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/buckets"
     if req.prefix is .Some(v) {
@@ -2095,7 +2092,7 @@ pub fn list_table_buckets(req: ListTableBucketsRequest) -> ListTableBucketsRespo
 /// Calls `f` with every page of `list_table_buckets`. `f` stops the walk by failing.
 pub fn list_table_buckets_pages(req: ListTableBucketsRequest, f: (move ListTableBucketsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "continuationToken", "/continuationToken", "/tableBuckets", "-", .None, if req.continuation_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.continuation_token = .Some(c.clone()) } }
@@ -2111,7 +2108,7 @@ pub fn list_table_buckets_pages(req: ListTableBucketsRequest, f: (move ListTable
 /// Calls `f` with every item `list_table_buckets` lists. `f` stops the walk by failing.
 pub fn list_table_buckets_items(req: ListTableBucketsRequest, f: (move TableBucketSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "continuationToken", "/continuationToken", "/tableBuckets", "-", .None, if req.continuation_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.continuation_token = .Some(c.clone()) } }
@@ -2154,7 +2151,7 @@ priv fn list_table_migrations_match(f: distilled.Failure) -> distilled.Match {
 /// </dd> </dl>
 pub fn list_table_migrations(req: ListTableMigrationsRequest) -> ListTableMigrationsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/list-table-migrations"
     if req.table_bucket_arn is .Some(v) {
@@ -2201,7 +2198,7 @@ pub fn list_table_migrations(req: ListTableMigrationsRequest) -> ListTableMigrat
 /// Calls `f` with every page of `list_table_migrations`. `f` stops the walk by failing.
 pub fn list_table_migrations_pages(req: ListTableMigrationsRequest, f: (move ListTableMigrationsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/migrations", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2217,7 +2214,7 @@ pub fn list_table_migrations_pages(req: ListTableMigrationsRequest, f: (move Lis
 /// Calls `f` with every item `list_table_migrations` lists. `f` stops the walk by failing.
 pub fn list_table_migrations_items(req: ListTableMigrationsRequest, f: (move MigrationSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, BadRequestException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/migrations", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2410,10 +2407,7 @@ priv fn put_rows_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_rows(req: PutRowsRequest) -> PutRowsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, BadRequestException, InternalServerErrorException, NotFoundException, ServiceUnavailableException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsPutRowsEndpoint", .Bool { value: true }))
-    params.push(("TableResourceArn", .Str { value: req.table_arn.clone() }))
-    let to = aws.s3tables.endpoint_for(params)?
+    let to = aws.s3tables.endpoint_for(.Some(true), .Some(req.table_arn.clone()))?
     let target: str = "/tables/rows"
     distilled.push_query(mut target, "tableArn", req.table_arn)
     if req.channel_id is .Some(v) {
@@ -2816,7 +2810,7 @@ priv fn put_table_bucket_replication_match(f: distilled.Failure) -> distilled.Ma
 /// <code>replication.s3tables.amazonaws.com</code>.</p> </li> </ul> </dd> </dl>
 pub fn put_table_bucket_replication(req: PutTableBucketReplicationRequest) -> PutTableBucketReplicationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-bucket-replication"
     distilled.push_query(mut target, "tableBucketARN", req.table_bucket_arn)
@@ -3040,7 +3034,7 @@ priv fn put_table_record_expiration_configuration_match(f: distilled.Failure) ->
 /// operation.</p> </dd> </dl>
 pub fn put_table_record_expiration_configuration(req: PutTableRecordExpirationConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ForbiddenException, InternalServerErrorException, MethodNotAllowedException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ForbiddenException, InternalServerErrorException, MethodNotAllowedException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-record-expiration"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -3100,7 +3094,7 @@ priv fn put_table_replication_match(f: distilled.Failure) -> distilled.Match {
 /// <code>replication.s3tables.amazonaws.com</code>.</p> </li> </ul> </dd> </dl>
 pub fn put_table_replication(req: PutTableReplicationRequest) -> PutTableReplicationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/table-replication"
     distilled.push_query(mut target, "tableArn", req.table_arn)
@@ -3235,7 +3229,7 @@ priv fn start_table_migration_match(f: distilled.Failure) -> distilled.Match {
 /// requirements for S3 Tables SSE-KMS encryption</a>.</p> </li> </ul> </dd> </dl>
 pub fn start_table_migration(req: StartTableMigrationRequest) -> StartTableMigrationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/start-table-migration"
     let w = std.json.Writer.new()
@@ -3304,7 +3298,7 @@ priv fn sync_table_migration_match(f: distilled.Failure) -> distilled.Match {
 /// condition key to the table ARN.</p> </li> </ul> </dd> </dl>
 pub fn sync_table_migration(req: SyncTableMigrationRequest) -> SyncTableMigrationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/sync-table-migration"
     let w = std.json.Writer.new()
@@ -3528,7 +3522,7 @@ priv fn update_table_migration_match(f: distilled.Failure) -> distilled.Match {
 /// </li> </ul> </dd> </dl>
 pub fn update_table_migration(req: UpdateTableMigrationRequest) -> UpdateTableMigrationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, BadRequestException, ConflictException, ForbiddenException, InternalServerErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3tables.endpoint()?
     let target: str = "/update-table-migration"
     if req.table_arn is .Some(v) {

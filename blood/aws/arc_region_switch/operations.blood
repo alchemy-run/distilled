@@ -21,7 +21,7 @@ priv fn approve_plan_execution_step_match(f: distilled.Failure) -> distilled.Mat
 /// explaining the approval decision.</p>
 pub fn approve_plan_execution_step(req: ApprovePlanExecutionStepRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -62,7 +62,7 @@ priv fn cancel_plan_execution_match(f: distilled.Failure) -> distilled.Match {
 /// canceled.</p>
 pub fn cancel_plan_execution(req: CancelPlanExecutionRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -97,9 +97,7 @@ pub fn cancel_plan_execution(req: CancelPlanExecutionRequest) -> ()
 pub fn create_plan(req: CreatePlanRequest) -> CreatePlanResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -142,9 +140,7 @@ priv fn delete_plan_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_plan(req: DeletePlanRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { IllegalStateException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -178,9 +174,7 @@ priv fn get_plan_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_plan(req: GetPlanRequest) -> GetPlanResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -213,7 +207,7 @@ priv fn get_plan_evaluation_status_match(f: distilled.Failure) -> distilled.Matc
 /// information about the last time the plan was evaluated and any warnings or issues detected.</p>
 pub fn get_plan_evaluation_status(req: GetPlanEvaluationStatusRequest) -> GetPlanEvaluationStatusResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -243,7 +237,7 @@ pub fn get_plan_evaluation_status(req: GetPlanEvaluationStatusRequest) -> GetPla
 /// Calls `f` with every page of `get_plan_evaluation_status`. `f` stops the walk by failing.
 pub fn get_plan_evaluation_status_pages(req: GetPlanEvaluationStatusRequest, f: (move GetPlanEvaluationStatusResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/warnings", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -259,7 +253,7 @@ pub fn get_plan_evaluation_status_pages(req: GetPlanEvaluationStatusRequest, f: 
 /// Calls `f` with every item `get_plan_evaluation_status` lists. `f` stops the walk by failing.
 pub fn get_plan_evaluation_status_items(req: GetPlanEvaluationStatusRequest, f: (move ResourceWarning) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/warnings", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -284,7 +278,7 @@ priv fn get_plan_execution_match(f: distilled.Failure) -> distilled.Match {
 /// and execution ID.</p>
 pub fn get_plan_execution(req: GetPlanExecutionRequest) -> GetPlanExecutionResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -315,7 +309,7 @@ pub fn get_plan_execution(req: GetPlanExecutionRequest) -> GetPlanExecutionRespo
 /// Calls `f` with every page of `get_plan_execution`. `f` stops the walk by failing.
 pub fn get_plan_execution_pages(req: GetPlanExecutionRequest, f: (move GetPlanExecutionResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/stepStates", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -331,7 +325,7 @@ pub fn get_plan_execution_pages(req: GetPlanExecutionRequest, f: (move GetPlanEx
 /// Calls `f` with every item `get_plan_execution` lists. `f` stops the walk by failing.
 pub fn get_plan_execution_items(req: GetPlanExecutionRequest, f: (move StepState) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/stepStates", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -356,7 +350,7 @@ priv fn get_plan_in_region_match(f: distilled.Failure) -> distilled.Match {
 /// This operation is useful for getting Region-specific information about a plan.</p>
 pub fn get_plan_in_region(req: GetPlanInRegionRequest) -> GetPlanInRegionResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -391,7 +385,7 @@ priv fn list_plan_execution_events_match(f: distilled.Failure) -> distilled.Matc
 /// timeline of the execution process.</p>
 pub fn list_plan_execution_events(req: ListPlanExecutionEventsRequest) -> ListPlanExecutionEventsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -423,7 +417,7 @@ pub fn list_plan_execution_events(req: ListPlanExecutionEventsRequest) -> ListPl
 /// Calls `f` with every page of `list_plan_execution_events`. `f` stops the walk by failing.
 pub fn list_plan_execution_events_pages(req: ListPlanExecutionEventsRequest, f: (move ListPlanExecutionEventsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/items", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -439,7 +433,7 @@ pub fn list_plan_execution_events_pages(req: ListPlanExecutionEventsRequest, f: 
 /// Calls `f` with every item `list_plan_execution_events` lists. `f` stops the walk by failing.
 pub fn list_plan_execution_events_items(req: ListPlanExecutionEventsRequest, f: (move ExecutionEvent) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/items", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -464,7 +458,7 @@ priv fn list_plan_executions_match(f: distilled.Failure) -> distilled.Match {
 /// current and historical executions.</p>
 pub fn list_plan_executions(req: ListPlanExecutionsRequest) -> ListPlanExecutionsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -495,7 +489,7 @@ pub fn list_plan_executions(req: ListPlanExecutionsRequest) -> ListPlanExecution
 /// Calls `f` with every page of `list_plan_executions`. `f` stops the walk by failing.
 pub fn list_plan_executions_pages(req: ListPlanExecutionsRequest, f: (move ListPlanExecutionsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/items", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -511,7 +505,7 @@ pub fn list_plan_executions_pages(req: ListPlanExecutionsRequest, f: (move ListP
 /// Calls `f` with every item `list_plan_executions` lists. `f` stops the walk by failing.
 pub fn list_plan_executions_items(req: ListPlanExecutionsRequest, f: (move AbbreviatedExecution) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/items", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -530,9 +524,7 @@ pub fn list_plan_executions_items(req: ListPlanExecutionsRequest, f: (move Abbre
 pub fn list_plans(req: ListPlansRequest) -> ListPlansResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -596,7 +588,7 @@ priv fn list_plans_in_region_match(f: distilled.Failure) -> distilled.Match {
 /// current Amazon Web Services Region.</p>
 pub fn list_plans_in_region(req: ListPlansInRegionRequest) -> ListPlansInRegionResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -624,7 +616,7 @@ pub fn list_plans_in_region(req: ListPlansInRegionRequest) -> ListPlansInRegionR
 /// Calls `f` with every page of `list_plans_in_region`. `f` stops the walk by failing.
 pub fn list_plans_in_region_pages(req: ListPlansInRegionRequest, f: (move ListPlansInRegionResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/plans", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -640,7 +632,7 @@ pub fn list_plans_in_region_pages(req: ListPlansInRegionRequest, f: (move ListPl
 /// Calls `f` with every item `list_plans_in_region` lists. `f` stops the walk by failing.
 pub fn list_plans_in_region_items(req: ListPlansInRegionRequest, f: (move AbbreviatedPlan) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/plans", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -667,9 +659,7 @@ priv fn list_route53_health_checks_match(f: distilled.Failure) -> distilled.Matc
 pub fn list_route53_health_checks(req: ListRoute53HealthChecksRequest) -> ListRoute53HealthChecksResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -744,7 +734,7 @@ priv fn list_route53_health_checks_in_region_match(f: distilled.Failure) -> dist
 /// <p>List the Amazon Route 53 health checks in a specific Amazon Web Services Region.</p>
 pub fn list_route53_health_checks_in_region(req: ListRoute53HealthChecksInRegionRequest) -> ListRoute53HealthChecksInRegionResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -778,7 +768,7 @@ pub fn list_route53_health_checks_in_region(req: ListRoute53HealthChecksInRegion
 /// Calls `f` with every page of `list_route53_health_checks_in_region`. `f` stops the walk by failing.
 pub fn list_route53_health_checks_in_region_pages(req: ListRoute53HealthChecksInRegionRequest, f: (move ListRoute53HealthChecksInRegionResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/healthChecks", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -794,7 +784,7 @@ pub fn list_route53_health_checks_in_region_pages(req: ListRoute53HealthChecksIn
 /// Calls `f` with every item `list_route53_health_checks_in_region` lists. `f` stops the walk by failing.
 pub fn list_route53_health_checks_in_region_items(req: ListRoute53HealthChecksInRegionRequest, f: (move Route53HealthCheck) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, IllegalArgumentException, InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/healthChecks", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -824,7 +814,7 @@ priv fn list_service_quota_warnings_match(f: distilled.Failure) -> distilled.Mat
 /// provide any plan ARNs, Region switch returns the warnings for all of your accessible plans.</p>
 pub fn list_service_quota_warnings(req: ListServiceQuotaWarningsRequest) -> ListServiceQuotaWarningsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -854,7 +844,7 @@ pub fn list_service_quota_warnings(req: ListServiceQuotaWarningsRequest) -> List
 /// Calls `f` with every page of `list_service_quota_warnings`. `f` stops the walk by failing.
 pub fn list_service_quota_warnings_pages(req: ListServiceQuotaWarningsRequest, f: (move ListServiceQuotaWarningsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/serviceQuotaWarningSummaries", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -870,7 +860,7 @@ pub fn list_service_quota_warnings_pages(req: ListServiceQuotaWarningsRequest, f
 /// Calls `f` with every item `list_service_quota_warnings` lists. `f` stops the walk by failing.
 pub fn list_service_quota_warnings_items(req: ListServiceQuotaWarningsRequest, f: (move ServiceQuotaWarningSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/serviceQuotaWarningSummaries", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -895,9 +885,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForResourceResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -936,7 +924,7 @@ priv fn start_plan_execution_match(f: distilled.Failure) -> distilled.Match {
 /// execution blocks.</p>
 pub fn start_plan_execution(req: StartPlanExecutionRequest) -> StartPlanExecutionResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, IllegalArgumentException, IllegalStateException, ResourceNotFoundException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, IllegalArgumentException, IllegalStateException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
@@ -983,9 +971,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1020,9 +1006,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1058,9 +1042,7 @@ priv fn update_plan_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_plan(req: UpdatePlanRequest) -> UpdatePlanResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { ResourceNotFoundException, RetryableConflictException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseControlPlaneEndpoint", .Bool { value: true }))
-    let to = aws.arc_region_switch.endpoint_for(params)?
+    let to = aws.arc_region_switch.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1103,7 +1085,7 @@ priv fn update_plan_execution_match(f: distilled.Failure) -> distilled.Match {
 /// the execution, such as adding a comment or changing the action.</p>
 pub fn update_plan_execution(req: UpdatePlanExecutionRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, IllegalStateException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, IllegalStateException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -1142,7 +1124,7 @@ priv fn update_plan_execution_step_match(f: distilled.Failure) -> distilled.Matc
 /// the step's comment or action.</p>
 pub fn update_plan_execution_step(req: UpdatePlanExecutionStepRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.arc_region_switch.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()

@@ -22,10 +22,7 @@ priv fn described(move op: distilled.Operation) -> distilled.Operation {
 pub fn associate_access_grants_identity_center(req: AssociateAccessGrantsIdentityCenterRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -65,10 +62,7 @@ pub fn associate_access_grants_identity_center(req: AssociateAccessGrantsIdentit
 pub fn create_access_grant(req: CreateAccessGrantRequest) -> CreateAccessGrantResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -109,10 +103,7 @@ pub fn create_access_grant(req: CreateAccessGrantRequest) -> CreateAccessGrantRe
 pub fn create_access_grants_instance(req: CreateAccessGrantsInstanceRequest) -> CreateAccessGrantsInstanceResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -153,10 +144,7 @@ pub fn create_access_grants_instance(req: CreateAccessGrantsInstanceRequest) -> 
 pub fn create_access_grants_location(req: CreateAccessGrantsLocationRequest) -> CreateAccessGrantsLocationResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -220,12 +208,7 @@ priv fn create_access_point_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_access_point(req: CreateAccessPointRequest) -> CreateAccessPointResult
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessPointAlreadyOwnedByYou, InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -233,9 +216,7 @@ pub fn create_access_point(req: CreateAccessPointRequest) -> CreateAccessPointRe
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let out: str = "<CreateAccessPointRequest xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">"
     aws.write<str>(mut out, "Bucket", req.bucket)
     if req.vpc_configuration is .Some(v) { aws.write<VpcConfiguration>(mut out, "VpcConfiguration", v) }
@@ -284,10 +265,7 @@ priv fn create_access_point_for_object_lambda_match(f: distilled.Failure) -> dis
 pub fn create_access_point_for_object_lambda(req: CreateAccessPointForObjectLambdaRequest) -> CreateAccessPointForObjectLambdaResult
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessPointAlreadyOwnedByYou, InvalidRequest, NoSuchAccessPoint, ObjectLambdaNotAvailable, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -362,17 +340,10 @@ priv fn create_bucket_read(res: http.ClientResponse, mode: distilled.Mode) -> Re
 pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResult
     needs { distilled.Runtime, aws.Credentials }
     fails { BucketAlreadyExists, BucketAlreadyOwnedByYou, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    if req.outpost_id is .Some(v) {
-        params.push(("OutpostId", .Str { value: v.clone() }))
-    }
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.None, .None, req.outpost_id, .Some(req.bucket.clone()), .None, .None, .None)?
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.create_bucket_configuration is .Some(v) {
         out.push("<CreateBucketConfiguration xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">")
@@ -451,10 +422,7 @@ priv fn create_job_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_job(req: CreateJobRequest) -> CreateJobResult
     needs { distilled.Runtime, aws.Credentials }
     fails { BadRequestException, IdempotencyException, InternalServiceException, TooManyRequestsException, InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -523,10 +491,7 @@ priv fn create_multi_region_access_point_match(f: distilled.Failure) -> distille
 pub fn create_multi_region_access_point(req: CreateMultiRegionAccessPointRequest) -> CreateMultiRegionAccessPointResult
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -573,10 +538,7 @@ pub fn create_multi_region_access_point(req: CreateMultiRegionAccessPointRequest
 pub fn create_storage_lens_group(req: CreateStorageLensGroupRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -607,10 +569,7 @@ pub fn create_storage_lens_group(req: CreateStorageLensGroupRequest) -> ()
 pub fn delete_access_grant(req: DeleteAccessGrantRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -645,10 +604,7 @@ pub fn delete_access_grant(req: DeleteAccessGrantRequest) -> ()
 pub fn delete_access_grants_instance(req: DeleteAccessGrantsInstanceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -675,10 +631,7 @@ pub fn delete_access_grants_instance(req: DeleteAccessGrantsInstanceRequest) -> 
 pub fn delete_access_grants_instance_resource_policy(req: DeleteAccessGrantsInstanceResourcePolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -707,10 +660,7 @@ pub fn delete_access_grants_instance_resource_policy(req: DeleteAccessGrantsInst
 pub fn delete_access_grants_location(req: DeleteAccessGrantsLocationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -752,11 +702,7 @@ priv fn delete_access_point_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_access_point(req: DeleteAccessPointRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -764,9 +710,7 @@ pub fn delete_access_point(req: DeleteAccessPointRequest) -> ()
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -798,10 +742,7 @@ priv fn delete_access_point_for_object_lambda_match(f: distilled.Failure) -> dis
 pub fn delete_access_point_for_object_lambda(req: DeleteAccessPointForObjectLambdaRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -845,11 +786,7 @@ priv fn delete_access_point_policy_match(f: distilled.Failure) -> distilled.Matc
 pub fn delete_access_point_policy(req: DeleteAccessPointPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, NoSuchAccessPointPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -858,9 +795,7 @@ pub fn delete_access_point_policy(req: DeleteAccessPointPolicyRequest) -> ()
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/policy")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -892,10 +827,7 @@ priv fn delete_access_point_policy_for_object_lambda_match(f: distilled.Failure)
 pub fn delete_access_point_policy_for_object_lambda(req: DeleteAccessPointPolicyForObjectLambdaRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, NoSuchAccessPointPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -929,18 +861,11 @@ pub fn delete_access_point_policy_for_object_lambda(req: DeleteAccessPointPolicy
 pub fn delete_access_point_scope(req: DeleteAccessPointScopeRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .Some(true))?
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/scope")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -975,11 +900,7 @@ pub fn delete_access_point_scope(req: DeleteAccessPointScopeRequest) -> ()
 pub fn delete_bucket(req: DeleteBucketRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -987,9 +908,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> ()
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -1030,11 +949,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> ()
 pub fn delete_bucket_lifecycle_configuration(req: DeleteBucketLifecycleConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1043,9 +958,7 @@ pub fn delete_bucket_lifecycle_configuration(req: DeleteBucketLifecycleConfigura
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/lifecycleconfiguration")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -1091,11 +1004,7 @@ pub fn delete_bucket_lifecycle_configuration(req: DeleteBucketLifecycleConfigura
 pub fn delete_bucket_policy(req: DeleteBucketPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1104,9 +1013,7 @@ pub fn delete_bucket_policy(req: DeleteBucketPolicyRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/policy")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -1153,11 +1060,7 @@ pub fn delete_bucket_policy(req: DeleteBucketPolicyRequest) -> ()
 pub fn delete_bucket_replication(req: DeleteBucketReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1166,9 +1069,7 @@ pub fn delete_bucket_replication(req: DeleteBucketReplicationRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/replication")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -1204,11 +1105,7 @@ pub fn delete_bucket_replication(req: DeleteBucketReplicationRequest) -> ()
 pub fn delete_bucket_tagging(req: DeleteBucketTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1217,9 +1114,7 @@ pub fn delete_bucket_tagging(req: DeleteBucketTaggingRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/tagging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -1253,10 +1148,7 @@ priv fn delete_job_tagging_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_job_tagging(req: DeleteJobTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServiceException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1310,10 +1202,7 @@ priv fn delete_multi_region_access_point_match(f: distilled.Failure) -> distille
 pub fn delete_multi_region_access_point(req: DeleteMultiRegionAccessPointRequest) -> DeleteMultiRegionAccessPointResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchMultiRegionAccessPoint, InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1358,10 +1247,7 @@ pub fn delete_multi_region_access_point(req: DeleteMultiRegionAccessPointRequest
 pub fn delete_public_access_block(req: DeletePublicAccessBlockRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1395,10 +1281,7 @@ priv fn delete_storage_lens_configuration_match(f: distilled.Failure) -> distill
 pub fn delete_storage_lens_configuration(req: DeleteStorageLensConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchConfiguration, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1436,10 +1319,7 @@ priv fn delete_storage_lens_configuration_tagging_match(f: distilled.Failure) ->
 pub fn delete_storage_lens_configuration_tagging(req: DeleteStorageLensConfigurationTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchConfiguration, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1473,10 +1353,7 @@ pub fn delete_storage_lens_configuration_tagging(req: DeleteStorageLensConfigura
 pub fn delete_storage_lens_group(req: DeleteStorageLensGroupRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1521,10 +1398,7 @@ priv fn describe_job_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_job(req: DescribeJobRequest) -> DescribeJobResult
     needs { distilled.Runtime, aws.Credentials }
     fails { BadRequestException, InternalServiceException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1571,10 +1445,7 @@ priv fn describe_multi_region_access_point_operation_match(f: distilled.Failure)
 pub fn describe_multi_region_access_point_operation(req: DescribeMultiRegionAccessPointOperationRequest) -> DescribeMultiRegionAccessPointOperationResult
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1608,10 +1479,7 @@ pub fn describe_multi_region_access_point_operation(req: DescribeMultiRegionAcce
 pub fn dissociate_access_grants_identity_center(req: DissociateAccessGrantsIdentityCenterRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1635,10 +1503,7 @@ pub fn dissociate_access_grants_identity_center(req: DissociateAccessGrantsIdent
 pub fn get_access_grant(req: GetAccessGrantRequest) -> GetAccessGrantResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1665,10 +1530,7 @@ pub fn get_access_grant(req: GetAccessGrantRequest) -> GetAccessGrantResult
 pub fn get_access_grants_instance(req: GetAccessGrantsInstanceRequest) -> GetAccessGrantsInstanceResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1695,10 +1557,7 @@ pub fn get_access_grants_instance(req: GetAccessGrantsInstanceRequest) -> GetAcc
 pub fn get_access_grants_instance_for_prefix(req: GetAccessGrantsInstanceForPrefixRequest) -> GetAccessGrantsInstanceForPrefixResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1723,10 +1582,7 @@ pub fn get_access_grants_instance_for_prefix(req: GetAccessGrantsInstanceForPref
 pub fn get_access_grants_instance_resource_policy(req: GetAccessGrantsInstanceResourcePolicyRequest) -> GetAccessGrantsInstanceResourcePolicyResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1750,10 +1606,7 @@ pub fn get_access_grants_instance_resource_policy(req: GetAccessGrantsInstanceRe
 pub fn get_access_grants_location(req: GetAccessGrantsLocationRequest) -> GetAccessGrantsLocationResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1795,11 +1648,7 @@ priv fn get_access_point_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_access_point(req: GetAccessPointRequest) -> GetAccessPointResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1807,9 +1656,7 @@ pub fn get_access_point(req: GetAccessPointRequest) -> GetAccessPointResult
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -1837,10 +1684,7 @@ priv fn get_access_point_configuration_for_object_lambda_match(f: distilled.Fail
 pub fn get_access_point_configuration_for_object_lambda(req: GetAccessPointConfigurationForObjectLambdaRequest) -> GetAccessPointConfigurationForObjectLambdaResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1880,10 +1724,7 @@ priv fn get_access_point_for_object_lambda_match(f: distilled.Failure) -> distil
 pub fn get_access_point_for_object_lambda(req: GetAccessPointForObjectLambdaRequest) -> GetAccessPointForObjectLambdaResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1920,11 +1761,7 @@ priv fn get_access_point_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_access_point_policy(req: GetAccessPointPolicyRequest) -> GetAccessPointPolicyResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, NoSuchAccessPointPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -1933,9 +1770,7 @@ pub fn get_access_point_policy(req: GetAccessPointPolicyRequest) -> GetAccessPoi
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/policy")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -1967,10 +1802,7 @@ priv fn get_access_point_policy_for_object_lambda_match(f: distilled.Failure) ->
 pub fn get_access_point_policy_for_object_lambda(req: GetAccessPointPolicyForObjectLambdaRequest) -> GetAccessPointPolicyForObjectLambdaResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, NoSuchAccessPointPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2008,11 +1840,7 @@ priv fn get_access_point_policy_status_match(f: distilled.Failure) -> distilled.
 pub fn get_access_point_policy_status(req: GetAccessPointPolicyStatusRequest) -> GetAccessPointPolicyStatusResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, NoSuchAccessPointPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2021,9 +1849,7 @@ pub fn get_access_point_policy_status(req: GetAccessPointPolicyStatusRequest) ->
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/policyStatus")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2044,10 +1870,7 @@ pub fn get_access_point_policy_status(req: GetAccessPointPolicyStatusRequest) ->
 pub fn get_access_point_policy_status_for_object_lambda(req: GetAccessPointPolicyStatusForObjectLambdaRequest) -> GetAccessPointPolicyStatusForObjectLambdaResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2075,18 +1898,11 @@ pub fn get_access_point_policy_status_for_object_lambda(req: GetAccessPointPolic
 pub fn get_access_point_scope(req: GetAccessPointScopeRequest) -> GetAccessPointScopeResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .Some(true))?
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/scope")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2125,11 +1941,7 @@ pub fn get_access_point_scope(req: GetAccessPointScopeRequest) -> GetAccessPoint
 pub fn get_bucket(req: GetBucketRequest) -> GetBucketResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2137,9 +1949,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResult
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2186,11 +1996,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResult
 pub fn get_bucket_lifecycle_configuration(req: GetBucketLifecycleConfigurationRequest) -> GetBucketLifecycleConfigurationResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2199,9 +2005,7 @@ pub fn get_bucket_lifecycle_configuration(req: GetBucketLifecycleConfigurationRe
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/lifecycleconfiguration")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2248,11 +2052,7 @@ pub fn get_bucket_lifecycle_configuration(req: GetBucketLifecycleConfigurationRe
 pub fn get_bucket_policy(req: GetBucketPolicyRequest) -> GetBucketPolicyResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2261,9 +2061,7 @@ pub fn get_bucket_policy(req: GetBucketPolicyRequest) -> GetBucketPolicyResult
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/policy")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2317,11 +2115,7 @@ pub fn get_bucket_policy(req: GetBucketPolicyRequest) -> GetBucketPolicyResult
 pub fn get_bucket_replication(req: GetBucketReplicationRequest) -> GetBucketReplicationResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2330,9 +2124,7 @@ pub fn get_bucket_replication(req: GetBucketReplicationRequest) -> GetBucketRepl
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/replication")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2371,11 +2163,7 @@ pub fn get_bucket_replication(req: GetBucketReplicationRequest) -> GetBucketRepl
 pub fn get_bucket_tagging(req: GetBucketTaggingRequest) -> GetBucketTaggingResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2384,9 +2172,7 @@ pub fn get_bucket_tagging(req: GetBucketTaggingRequest) -> GetBucketTaggingResul
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/tagging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2426,11 +2212,7 @@ pub fn get_bucket_tagging(req: GetBucketTaggingRequest) -> GetBucketTaggingResul
 pub fn get_bucket_versioning(req: GetBucketVersioningRequest) -> GetBucketVersioningResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2439,9 +2221,7 @@ pub fn get_bucket_versioning(req: GetBucketVersioningRequest) -> GetBucketVersio
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/versioning")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -2485,10 +2265,7 @@ pub fn get_bucket_versioning(req: GetBucketVersioningRequest) -> GetBucketVersio
 pub fn get_data_access(req: GetDataAccessRequest) -> GetDataAccessResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2545,10 +2322,7 @@ priv fn get_job_tagging_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_job_tagging(req: GetJobTaggingRequest) -> GetJobTaggingResult
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServiceException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2596,10 +2370,7 @@ priv fn get_multi_region_access_point_match(f: distilled.Failure) -> distilled.M
 pub fn get_multi_region_access_point(req: GetMultiRegionAccessPointRequest) -> GetMultiRegionAccessPointResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchMultiRegionAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2641,10 +2412,7 @@ priv fn get_multi_region_access_point_policy_match(f: distilled.Failure) -> dist
 pub fn get_multi_region_access_point_policy(req: GetMultiRegionAccessPointPolicyRequest) -> GetMultiRegionAccessPointPolicyResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchMultiRegionAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2682,10 +2450,7 @@ pub fn get_multi_region_access_point_policy(req: GetMultiRegionAccessPointPolicy
 pub fn get_multi_region_access_point_policy_status(req: GetMultiRegionAccessPointPolicyStatusRequest) -> GetMultiRegionAccessPointPolicyStatusResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2715,10 +2480,7 @@ pub fn get_multi_region_access_point_policy_status(req: GetMultiRegionAccessPoin
 pub fn get_multi_region_access_point_routes(req: GetMultiRegionAccessPointRoutesRequest) -> GetMultiRegionAccessPointRoutesResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2756,10 +2518,7 @@ priv fn get_public_access_block_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_public_access_block(req: GetPublicAccessBlockRequest) -> Option<PublicAccessBlockConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchPublicAccessBlockConfiguration, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2799,10 +2558,7 @@ priv fn get_storage_lens_configuration_match(f: distilled.Failure) -> distilled.
 pub fn get_storage_lens_configuration(req: GetStorageLensConfigurationRequest) -> Option<StorageLensConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchConfiguration, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2840,10 +2596,7 @@ priv fn get_storage_lens_configuration_tagging_match(f: distilled.Failure) -> di
 pub fn get_storage_lens_configuration_tagging(req: GetStorageLensConfigurationTaggingRequest) -> GetStorageLensConfigurationTaggingResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchConfiguration, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2877,10 +2630,7 @@ pub fn get_storage_lens_configuration_tagging(req: GetStorageLensConfigurationTa
 pub fn get_storage_lens_group(req: GetStorageLensGroupRequest) -> Option<StorageLensGroup>
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2905,10 +2655,7 @@ pub fn get_storage_lens_group(req: GetStorageLensGroupRequest) -> Option<Storage
 pub fn list_access_grants(req: ListAccessGrantsRequest) -> ListAccessGrantsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -2971,10 +2718,7 @@ pub fn list_access_grants_pages(req: ListAccessGrantsRequest, f: (move ListAcces
 pub fn list_access_grants_instances(req: ListAccessGrantsInstancesRequest) -> ListAccessGrantsInstancesResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3021,10 +2765,7 @@ pub fn list_access_grants_instances_pages(req: ListAccessGrantsInstancesRequest,
 pub fn list_access_grants_locations(req: ListAccessGrantsLocationsRequest) -> ListAccessGrantsLocationsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3091,13 +2832,7 @@ pub fn list_access_grants_locations_pages(req: ListAccessGrantsLocationsRequest,
 pub fn list_access_points(req: ListAccessPointsRequest) -> ListAccessPointsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    if req.bucket is .Some(v) {
-        params.push(("Bucket", .Str { value: v.clone() }))
-    }
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, req.bucket, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3159,11 +2894,7 @@ pub fn list_access_points_pages(req: ListAccessPointsRequest, f: (move ListAcces
 pub fn list_access_points_for_directory_buckets(req: ListAccessPointsForDirectoryBucketsRequest) -> ListAccessPointsForDirectoryBucketsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .Some(true))?
     let target: str = "/v20180820/accesspointfordirectory"
     if req.directory_bucket is .Some(v) {
         distilled.push_query(mut target, "directoryBucket", v)
@@ -3237,10 +2968,7 @@ pub fn list_access_points_for_directory_buckets_items(req: ListAccessPointsForDi
 pub fn list_access_points_for_object_lambda(req: ListAccessPointsForObjectLambdaRequest) -> ListAccessPointsForObjectLambdaResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3332,10 +3060,7 @@ pub fn list_access_points_for_object_lambda_items(req: ListAccessPointsForObject
 pub fn list_caller_access_grants(req: ListCallerAccessGrantsRequest) -> ListCallerAccessGrantsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3431,10 +3156,7 @@ priv fn list_jobs_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_jobs(req: ListJobsRequest) -> ListJobsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServiceException, InvalidNextTokenException, InvalidRequestException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3503,10 +3225,7 @@ pub fn list_jobs_pages(req: ListJobsRequest, f: (move ListJobsResult) -> () fail
 pub fn list_multi_region_access_points(req: ListMultiRegionAccessPointsRequest) -> ListMultiRegionAccessPointsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3559,13 +3278,7 @@ pub fn list_multi_region_access_points_pages(req: ListMultiRegionAccessPointsReq
 pub fn list_regional_buckets(req: ListRegionalBucketsRequest) -> ListRegionalBucketsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    if req.outpost_id is .Some(v) {
-        params.push(("OutpostId", .Str { value: v.clone() }))
-    }
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), req.outpost_id, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3620,10 +3333,7 @@ pub fn list_regional_buckets_pages(req: ListRegionalBucketsRequest, f: (move Lis
 pub fn list_storage_lens_configurations(req: ListStorageLensConfigurationsRequest) -> ListStorageLensConfigurationsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3672,10 +3382,7 @@ pub fn list_storage_lens_configurations_pages(req: ListStorageLensConfigurations
 pub fn list_storage_lens_groups(req: ListStorageLensGroupsRequest) -> ListStorageLensGroupsResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3750,11 +3457,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForResourceResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .Some(req.resource_arn.clone()), .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3762,9 +3465,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/tags/"
     distilled.push_greedy_label(mut target, "ResourceArn", req.resource_arn)?
-    let named: Vec<str> = []
-    named.push(req.resource_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.resource_arn)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
@@ -3785,10 +3486,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
 pub fn put_access_grants_instance_resource_policy(req: PutAccessGrantsInstanceResourcePolicyRequest) -> PutAccessGrantsInstanceResourcePolicyResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3827,10 +3525,7 @@ priv fn put_access_point_configuration_for_object_lambda_match(f: distilled.Fail
 pub fn put_access_point_configuration_for_object_lambda(req: PutAccessPointConfigurationForObjectLambdaRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3883,11 +3578,7 @@ priv fn put_access_point_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_access_point_policy(req: PutAccessPointPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, MalformedPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3896,9 +3587,7 @@ pub fn put_access_point_policy(req: PutAccessPointPolicyRequest) -> ()
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/policy")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let out: str = "<PutAccessPointPolicyRequest xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">"
     aws.write<str>(mut out, "Policy", req.policy)
     out.push("</PutAccessPointPolicyRequest>")
@@ -3937,10 +3626,7 @@ priv fn put_access_point_policy_for_object_lambda_match(f: distilled.Failure) ->
 pub fn put_access_point_policy_for_object_lambda(req: PutAccessPointPolicyForObjectLambdaRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, MalformedPolicy, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -3980,18 +3666,11 @@ pub fn put_access_point_policy_for_object_lambda(req: PutAccessPointPolicyForObj
 pub fn put_access_point_scope(req: PutAccessPointScopeRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("AccessPointName", .Str { value: req.name.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .Some(req.name.clone()), .None, .Some(true))?
     let target: str = "/v20180820/accesspoint/"
     distilled.push_label(mut target, "Name", req.name)?
     target.push("/scope")
-    let named: Vec<str> = []
-    named.push(req.name.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.name)
     let out: str = "<PutAccessPointScopeRequest xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">"
     aws.write<Scope>(mut out, "Scope", req.r#scope)
     out.push("</PutAccessPointScopeRequest>")
@@ -4030,11 +3709,7 @@ pub fn put_access_point_scope(req: PutAccessPointScopeRequest) -> ()
 pub fn put_bucket_lifecycle_configuration(req: PutBucketLifecycleConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4043,9 +3718,7 @@ pub fn put_bucket_lifecycle_configuration(req: PutBucketLifecycleConfigurationRe
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/lifecycleconfiguration")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.lifecycle_configuration is .Some(v) {
         out.push("<LifecycleConfiguration xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">")
@@ -4099,11 +3772,7 @@ pub fn put_bucket_lifecycle_configuration(req: PutBucketLifecycleConfigurationRe
 pub fn put_bucket_policy(req: PutBucketPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4112,9 +3781,7 @@ pub fn put_bucket_policy(req: PutBucketPolicyRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/policy")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = "<PutBucketPolicyRequest xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">"
     aws.write<str>(mut out, "Policy", req.policy)
     out.push("</PutBucketPolicyRequest>")
@@ -4199,11 +3866,7 @@ pub fn put_bucket_policy(req: PutBucketPolicyRequest) -> ()
 pub fn put_bucket_replication(req: PutBucketReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4212,9 +3875,7 @@ pub fn put_bucket_replication(req: PutBucketReplicationRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/replication")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<ReplicationConfiguration xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">")
     aws.ToXml.write<ReplicationConfiguration>(req.replication_configuration, mut out)
@@ -4286,11 +3947,7 @@ pub fn put_bucket_replication(req: PutBucketReplicationRequest) -> ()
 pub fn put_bucket_tagging(req: PutBucketTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4299,9 +3956,7 @@ pub fn put_bucket_tagging(req: PutBucketTaggingRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/tagging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<Tagging xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">")
     aws.ToXml.write<Tagging>(req.tagging, mut out)
@@ -4362,11 +4017,7 @@ pub fn put_bucket_tagging(req: PutBucketTaggingRequest) -> ()
 pub fn put_bucket_versioning(req: PutBucketVersioningRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .Some(req.bucket.clone()), .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4375,9 +4026,7 @@ pub fn put_bucket_versioning(req: PutBucketVersioningRequest) -> ()
     let target: str = "/v20180820/bucket/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/versioning")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<VersioningConfiguration xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">")
     aws.ToXml.write<VersioningConfiguration>(req.versioning_configuration, mut out)
@@ -4443,10 +4092,7 @@ priv fn put_job_tagging_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_job_tagging(req: PutJobTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServiceException, NotFoundException, TooManyRequestsException, TooManyTagsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4500,10 +4146,7 @@ priv fn put_multi_region_access_point_policy_match(f: distilled.Failure) -> dist
 pub fn put_multi_region_access_point_policy(req: PutMultiRegionAccessPointPolicyRequest) -> PutMultiRegionAccessPointPolicyResult
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchMultiRegionAccessPoint, InvalidRequest, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4549,10 +4192,7 @@ pub fn put_multi_region_access_point_policy(req: PutMultiRegionAccessPointPolicy
 pub fn put_public_access_block(req: PutPublicAccessBlockRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4596,10 +4236,7 @@ priv fn put_storage_lens_configuration_match(f: distilled.Failure) -> distilled.
 pub fn put_storage_lens_configuration(req: PutStorageLensConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidRequest, MissingBucketLevelActivityMetrics, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4644,10 +4281,7 @@ priv fn put_storage_lens_configuration_tagging_match(f: distilled.Failure) -> di
 pub fn put_storage_lens_configuration_tagging(req: PutStorageLensConfigurationTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchConfiguration, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4694,10 +4328,7 @@ pub fn put_storage_lens_configuration_tagging(req: PutStorageLensConfigurationTa
 pub fn submit_multi_region_access_point_routes(req: SubmitMultiRegionAccessPointRoutesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4761,11 +4392,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .Some(req.resource_arn.clone()), .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4773,9 +4400,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     distilled.prefix_host(mut to, prefix)
     let target: str = "/v20180820/tags/"
     distilled.push_greedy_label(mut target, "ResourceArn", req.resource_arn)?
-    let named: Vec<str> = []
-    named.push(req.resource_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.resource_arn)
     let out: str = "<TagResourceRequest xmlns=\"http://awss3control.amazonaws.com/doc/2018-08-20/\">"
     aws.write_list<Tag>(mut out, "Tags", "Tag", req.tags)
     out.push("</TagResourceRequest>")
@@ -4831,11 +4456,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAccessPoint, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .Some(req.resource_arn.clone()), .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4844,9 +4465,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let target: str = "/v20180820/tags/"
     distilled.push_greedy_label(mut target, "ResourceArn", req.resource_arn)?
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
-    let named: Vec<str> = []
-    named.push(req.resource_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.resource_arn)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -4868,10 +4487,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
 pub fn update_access_grants_location(req: UpdateAccessGrantsLocationRequest) -> UpdateAccessGrantsLocationResult
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4923,10 +4539,7 @@ priv fn update_job_priority_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_job_priority(req: UpdateJobPriorityRequest) -> UpdateJobPriorityResult
     needs { distilled.Runtime, aws.Credentials }
     fails { BadRequestException, InternalServiceException, NotFoundException, TooManyRequestsException, InvalidRequest, JobStatusTransitionForbidden, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -4984,10 +4597,7 @@ priv fn update_job_status_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_job_status(req: UpdateJobStatusRequest) -> UpdateJobStatusResult
     needs { distilled.Runtime, aws.Credentials }
     fails { BadRequestException, InternalServiceException, JobStatusException, NotFoundException, TooManyRequestsException, InvalidRequest, JobStatusTransitionForbidden, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)
@@ -5031,10 +4641,7 @@ pub fn update_job_status(req: UpdateJobStatusRequest) -> UpdateJobStatusResult
 pub fn update_storage_lens_group(req: UpdateStorageLensGroupRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("RequiresAccountId", .Bool { value: true }))
-    params.push(("AccountId", .Str { value: req.account_id.clone() }))
-    let to = aws.s3_control.endpoint_for(params)?
+    let to = aws.s3_control.endpoint_for(.Some(req.account_id.clone()), .Some(true), .None, .None, .None, .None, .None)?
     let prefix: str = ""
     distilled.check_host_label("AccountId", req.account_id)?
     prefix.push(req.account_id)

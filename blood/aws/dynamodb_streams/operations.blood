@@ -24,10 +24,8 @@ priv fn describe_stream_match(f: distilled.Failure) -> distilled.Match {
 /// present, then that shard is closed and can no longer receive more data.</p>
 pub fn describe_stream(req: DescribeStreamInput) -> DescribeStreamOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("StreamArn", .Str { value: req.stream_arn.clone() }))
-    let to = aws.dynamodb_streams.endpoint_for(params)?
+    fails { InternalServerError, ResourceNotFoundException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.dynamodb_streams.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -72,10 +70,8 @@ priv fn get_records_match(f: distilled.Failure) -> distilled.Match {
 /// MB of data or 1000 stream records, whichever comes first.</p> </note>
 pub fn get_records(req: GetRecordsInput) -> GetRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { ExpiredIteratorException, InternalServerError, LimitExceededException, ResourceNotFoundException, TrimmedDataAccessException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ShardIterator", .Str { value: req.shard_iterator.clone() }))
-    let to = aws.dynamodb_streams.endpoint_for(params)?
+    fails { ExpiredIteratorException, InternalServerError, LimitExceededException, ResourceNotFoundException, TrimmedDataAccessException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.dynamodb_streams.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -116,10 +112,8 @@ priv fn get_shard_iterator_match(f: distilled.Failure) -> distilled.Match {
 /// iterator expires 15 minutes after it is returned to the requester.</p> </note>
 pub fn get_shard_iterator(req: GetShardIteratorInput) -> GetShardIteratorOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, ResourceNotFoundException, TrimmedDataAccessException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("StreamArn", .Str { value: req.stream_arn.clone() }))
-    let to = aws.dynamodb_streams.endpoint_for(params)?
+    fails { InternalServerError, ResourceNotFoundException, TrimmedDataAccessException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.dynamodb_streams.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>

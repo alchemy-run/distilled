@@ -7,9 +7,23 @@ pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distil
 }
 
 /// Where a call goes, by what it names: the service's own rules.
-pub fn endpoint_for(params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
-    aws.json_rpc(aws.endpoint_by("osm", RULES, params)?)
+pub fn endpoint_for(space_id: Option<str>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let config = aws.Credentials.resolve()?
+    if config.endpoint_url is .Some(_) { return aws.json_rpc(aws.endpoint_of(move config, "osm", aws.rules.Place { url: "" })) }
+    let place = place_of(config.aws_region, space_id)?
+    aws.json_rpc(aws.endpoint_of(move config, "osm", move place))
 }
 
 /// AWS's rules for this service's endpoints.
-priv const RULES: str = "{\"parameters\":{\"UseFIPS\":{\"default\":false}},\"rules\":[{\"conditions\":[{\"fn\":\"isSet\",\"argv\":[{\"ref\":\"Endpoint\"}]},{\"fn\":\"booleanEquals\",\"argv\":[{\"ref\":\"UseFIPS\"},true]}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\"},{\"conditions\":[{\"fn\":\"isSet\",\"argv\":[{\"ref\":\"Endpoint\"}]}],\"endpoint\":{\"url\":\"{Endpoint}\"}},{\"conditions\":[{\"fn\":\"booleanEquals\",\"argv\":[{\"ref\":\"UseFIPS\"},true]}],\"error\":\"Invalid Configuration: FIPS is not supported with OpenSearch Memory.\"},{\"conditions\":[{\"fn\":\"not\",\"argv\":[{\"fn\":\"isValidHostLabel\",\"argv\":[{\"ref\":\"Region\"},true]}]}],\"error\":\"Invalid Configuration: Region must be a valid host label\"},{\"conditions\":[{\"fn\":\"isSet\",\"argv\":[{\"ref\":\"SpaceId\"}]},{\"fn\":\"isValidHostLabel\",\"argv\":[{\"ref\":\"SpaceId\"},false]}],\"endpoint\":{\"url\":\"https://{SpaceId}.osm.{Region}.on.aws\"}},{\"conditions\":[{\"fn\":\"isSet\",\"argv\":[{\"ref\":\"SpaceId\"}]}],\"error\":\"Invalid SpaceId: must be a valid host label\"},{\"conditions\":[],\"endpoint\":{\"url\":\"https://osm.{Region}.api.aws\"}}]}"
+priv fn place_of(at: str, space_id: Option<str>) -> aws.rules.Place fails { distilled.InvalidInput } {
+    if !(distilled.is_host_label(at, true)) {
+        fail aws.rules.refused("Invalid Configuration: Region must be a valid host label")
+    }
+    if space_id is .Some(space_id_1) && distilled.is_host_label(space_id_1, false) {
+        return aws.rules.Place { url: "https://${space_id_1}.osm.${at}.on.aws" }
+    }
+    if space_id is .Some(space_id_2) {
+        fail aws.rules.refused("Invalid SpaceId: must be a valid host label")
+    }
+    return aws.rules.Place { url: "https://osm.${at}.api.aws" }
+}

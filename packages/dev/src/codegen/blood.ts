@@ -14,6 +14,7 @@
 
 import type { ProtoDescriptors } from "@distilled.cloud/core/protobuf";
 import type { ErrorMatcher } from "@distilled.cloud/core/trait";
+import { type CompiledRules, compileRules, ruleParamName } from "./blood-rules.ts";
 import { errorCategories } from "./generator.ts";
 import { reachableFrom, shapeDeps, type ShapeMap } from "./graph.ts";
 import { memberBases, smithyWireName } from "./members.ts";
@@ -772,8 +773,8 @@ interface AwsService {
   readonly signing: string;
   readonly auth: "sigv4" | "sigv2" | "bearer";
   readonly sdkId: string;
-  /** Whether its endpoints depend on more of a call than its region. */
-  readonly rules: boolean;
+  /** Its endpoint rules, when they depend on more of a call than its region. */
+  readonly rules: CompiledRules | undefined;
   readonly version: string;
   readonly name: string;
   readonly xmlns: string;
@@ -820,21 +821,13 @@ const awsService = (shapes: ShapeMap): AwsService | undefined => {
           ? "bearer"
           : refuse("the service is signed in a way this does not know"),
     sdkId: traits["aws.api#service"].sdkId,
-    rules: rulesFor(traits) !== undefined,
+    rules: rulesFor(shapes, traits),
     version: found![1].version,
     name: local(found![0]),
     xmlns: traits["smithy.api#xmlNamespace"]?.uri ?? "",
     queryCompatible: "aws.protocols#awsQueryCompatible" in traits,
   };
 };
-
-/** A literal as a `std.json.Value`. */
-const jsonValue = (v: unknown): string =>
-  typeof v === "string"
-    ? `.Str { value: ${str(v)} }`
-    : typeof v === "boolean"
-      ? `.Bool { value: ${v} }`
-      : `std.json.Value.parse(${str(JSON.stringify(v))}) ?? .Null`;
 
 /** An endpoint as the service signs and encodes. */
 const wrapped = (aws: AwsService, place: string): string => {
@@ -856,19 +849,29 @@ const wrapped = (aws: AwsService, place: string): string => {
   return at;
 };
 
-/** A service's endpoint rules, when they read more of a call than its region. */
-const rulesFor = (traits: Traits): string | undefined => {
+/** A service's endpoint rules, when its operations tell them more than a region. */
+const rulesFor = (shapes: ShapeMap, traits: Traits): CompiledRules | undefined => {
   const set = traits["smithy.rules#endpointRuleSet"];
-  const usual = new Set(["Region", "UseDualStack", "UseFIPS", "Endpoint"]);
-  if (!set || Object.keys(set.parameters).every((p) => usual.has(p))) return undefined;
-  const parameters = Object.fromEntries(
-    Object.entries<any>(set.parameters)
-      .filter(([, p]) => p.default !== undefined)
-      .map(([name, p]) => [name, { default: p.default }]),
+  if (!set) return undefined;
+  const said = new Map<string, "str" | "bool">();
+  for (const s of Object.values<any>(shapes)) {
+    for (const [name, { value }] of Object.entries<any>(
+      traitOf(s?.traits, "staticContextParams") ?? {},
+    ))
+      said.set(name, typeof value === "boolean" ? "bool" : "str");
+    for (const m of Object.values<any>(s?.members ?? {})) {
+      const name = traitOf(m.traits, "contextParam")?.name;
+      if (name === undefined) continue;
+      const type = m.target === "smithy.api#Boolean" ? "boolean" : shapes[m.target]?.type;
+      said.set(name, type === "boolean" ? "bool" : "str");
+    }
+  }
+  const provided = new Map(
+    Object.keys(set.parameters).flatMap((p) => (said.has(p) ? [[p, said.get(p)!] as const] : [])),
   );
-  return JSON.stringify({ parameters, rules: set.rules }, (key, v) =>
-    key === "documentation" || key === "type" ? undefined : v,
-  );
+  if (!provided.size) return undefined;
+  const compiled = compileRules(set, provided, str);
+  return compiled.params.length ? compiled : undefined;
 };
 
 /**
@@ -951,7 +954,7 @@ const awsEndpoint = (
       ),
     `    ${call(main)}`,
   ];
-  const rules = rulesFor(traits);
+  const { rules } = aws;
   const text = lines.map((l) =>
     l.replace(/\[([^\]]*)\]\.contains_text\(at\)/, (_, list: string) =>
       list
@@ -970,12 +973,15 @@ const awsEndpoint = (
       ? [
           "",
           "/// Where a call goes, by what it names: the service's own rules.",
-          "pub fn endpoint_for(params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {",
-          `    ${wrapped(aws, `aws.endpoint_by(${str(aws.signing)}, RULES, params)?`)}`,
+          `pub fn endpoint_for(${rules.params.map((p) => `${ruleParamName(p.name)}: Option<${p.type}>`).join(", ")}) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {`,
+          "    let config = aws.Credentials.resolve()?",
+          `    if config.endpoint_url is .Some(_) { return ${wrapped(aws, `aws.endpoint_of(move config, ${str(aws.signing)}, aws.rules.Place { url: "" })`)} }`,
+          `    let place = place_of(${["config.aws_region", ...rules.params.map((p) => ruleParamName(p.name))].join(", ")})?`,
+          `    ${wrapped(aws, `aws.endpoint_of(move config, ${str(aws.signing)}, move place)`)}`,
           "}",
           "",
           "/// AWS's rules for this service's endpoints.",
-          `priv const RULES: str = ${str(rules)}`,
+          ...rules.lines,
         ]
       : []),
   ]);
@@ -3491,25 +3497,21 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ownEndpoint === undefined ? q(fn) : `${target.namespace}.${fn}`;
     const hostOf = String(http.server ?? at ?? "").replace(/\/$/, "");
     /** What the call says of where it goes, for a service with rules of its own. */
-    const says = aws?.rules
-      ? [
-          ...Object.entries<any>(traitOf(traits, "staticContextParams") ?? {}).map(
-            ([p, { value }]) => `    params.push((${str(p)}, ${jsonValue(value)}))`,
-          ),
-          ...fields.flatMap((f) => {
-            const p = traitOf(f.traits, "contextParam")?.name;
-            return p === undefined
-              ? []
-              : present(f, (v) => [
-                  `    params.push((${str(p)}, ${f.inner === "bool" ? `.Bool { value: ${v} }` : f.inner === "str" ? `.Str { value: ${v}.clone() }` : `distilled.to_value(${v})`}))`,
-                ]);
-          }),
-        ]
-      : [];
+    const statics = traitOf(traits, "staticContextParams") ?? {};
+    const says = (aws?.rules?.params ?? []).map((p) => {
+      const f = fields.find((f) => traitOf(f.traits, "contextParam")?.name === p.name);
+      if (!f)
+        return p.name in statics ? `.Some(${JSON.stringify(statics[p.name].value)})` : ".None";
+      const value = `req.${f.name}`;
+      if (f.kind === "patch" || !["str", "bool"].includes(f.inner))
+        refuse(`a ${f.type} that says where a call goes`);
+      return f.kind === "option" ? value : `.Some(${value}${f.inner === "str" ? ".clone()" : ""})`;
+    });
+    const routed = says.some((x) => x !== ".None");
     const place = plane
       ? plane
-      : says.length
-        ? `${target.namespace}.endpoint_for(params)?`
+      : routed
+        ? `${target.namespace}.endpoint_for(${says.join(", ")})?`
         : special
           ? `${special.fn}(${special.params
               .map((p) =>
@@ -3562,7 +3564,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       (f) => f === nextLink || special?.params.includes(plainName(f)) === true,
     );
     const setup = [
-      ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
       `    let to = ${anonymous && !plane ? `distilled.anonymous(${target.signsIn ? place.replace(/\b(endpoint(?:_at)?)\((.*)\)\?$/, "$1_unsigned($2)") : place})` : ownToken ? place.replace("endpoint()", `endpoint_with(req.${ownToken.name})`) : place}`,
       ...(target.tokenMember && !fields.some((f) => f.wire === target.tokenMember)
@@ -3580,11 +3581,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...hostLines,
       ...body,
       ...begins,
-      ...(says.length && placedLabels.length
+      ...(routed && placedLabels.length
         ? [
-            "    let named: Vec<str> = []",
-            ...placedLabels.flatMap((f) => present(f, (v) => [`    named.push(${v}.clone())`])),
-            "    aws.rules.drop_label(mut target, to, named)",
+            `    let _ = ${placedLabels.map((f) => `aws.rules.drop_label(mut target, to.base_url, req.${f.name})`).join(" || ")}`,
           ]
         : []),
       ...bodyLines,

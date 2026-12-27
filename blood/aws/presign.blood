@@ -110,7 +110,7 @@ pub fn presign_post(bucket: str, key: str, fields: Vec<(str, str)> = [], conditi
         for part in bucket.split(".") {
             if !distilled.is_host_label(part) { fail distilled.InvalidInput { member: "bucket", message: "it is not a bucket's name" } }
         }
-        let suffix = distilled.text_at(aws.rules.partition(config.aws_region), "/dnsSuffix") ?? "amazonaws.com"
+        let suffix = aws.rules.PARTITIONS[aws.rules.partition_of(config.aws_region)].dns_suffix
         "https://$bucket.s3.${config.aws_region}.$suffix/"
     }
     let all: Vec<(str, str)> = []

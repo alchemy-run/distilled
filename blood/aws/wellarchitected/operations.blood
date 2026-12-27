@@ -133,9 +133,7 @@ priv fn create_agent_basic_profile_match(f: distilled.Failure) -> distilled.Matc
 pub fn create_agent_basic_profile(req: CreateAgentBasicProfileRequest) -> CreateAgentBasicProfileResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-basic-profile"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -184,9 +182,7 @@ priv fn create_agent_context_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_agent_context(req: CreateAgentContextRequest) -> CreateAgentContextResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/contexts")
@@ -242,9 +238,7 @@ priv fn create_agent_goal_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_agent_goal(req: CreateAgentGoalRequest) -> CreateAgentGoalResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/goals")
@@ -301,9 +295,7 @@ priv fn create_agent_organizational_profile_match(f: distilled.Failure) -> disti
 pub fn create_agent_organizational_profile(req: CreateAgentOrganizationalProfileRequest) -> CreateAgentOrganizationalProfileResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-profiles"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -364,9 +356,7 @@ priv fn create_agent_organizational_report_match(f: distilled.Failure) -> distil
 pub fn create_agent_organizational_report(req: CreateAgentOrganizationalReportRequest) -> CreateAgentOrganizationalReportResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-reports"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -417,9 +407,7 @@ priv fn create_agent_profile_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_agent_profile(req: CreateAgentProfileRequest) -> CreateAgentProfileResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -647,7 +635,7 @@ priv fn create_profile_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Create a profile.</p>
 pub fn create_profile(req: CreateProfileInput) -> CreateProfileOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/profiles"
     let w = std.json.Writer.new()
@@ -756,7 +744,7 @@ priv fn create_review_template_match(f: distilled.Failure) -> distilled.Match {
 /// consents for processing such data.</p> </note>
 pub fn create_review_template(req: CreateReviewTemplateInput) -> CreateReviewTemplateOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/reviewTemplates"
     let w = std.json.Writer.new()
@@ -881,7 +869,7 @@ priv fn create_workload_match(f: distilled.Failure) -> distilled.Match {
 /// <code>wellarchitected:GetReviewTemplateLensReview</code> </p> </li> </ul>
 pub fn create_workload(req: CreateWorkloadInput) -> CreateWorkloadOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/workloads"
     let w = std.json.Writer.new()
@@ -1005,9 +993,7 @@ priv fn delete_agent_context_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_agent_context(req: DeleteAgentContextRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/contexts/")
@@ -1047,9 +1033,7 @@ priv fn delete_agent_goal_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_agent_goal(req: DeleteAgentGoalRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/goals/")
@@ -1090,9 +1074,7 @@ priv fn delete_agent_organizational_report_match(f: distilled.Failure) -> distil
 pub fn delete_agent_organizational_report(req: DeleteAgentOrganizationalReportRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-reports/"
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
@@ -1133,9 +1115,7 @@ priv fn delete_agent_profile_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_agent_profile(req: DeleteAgentProfileRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
@@ -1175,9 +1155,7 @@ priv fn delete_agent_profile_policy_match(f: distilled.Failure) -> distilled.Mat
 pub fn delete_agent_profile_policy(req: DeleteAgentProfilePolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/policy")
@@ -1218,9 +1196,7 @@ priv fn delete_agent_recommendation_policy_match(f: distilled.Failure) -> distil
 pub fn delete_agent_recommendation_policy(req: DeleteAgentRecommendationPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     target.push("/policy")
@@ -1776,9 +1752,7 @@ priv fn get_agent_context_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_agent_context(req: GetAgentContextRequest) -> GetAgentContextResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/contexts/")
@@ -1818,9 +1792,7 @@ priv fn get_agent_goal_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_agent_goal(req: GetAgentGoalRequest) -> GetAgentGoalResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/goals/")
@@ -1862,9 +1834,7 @@ priv fn get_agent_organizational_report_match(f: distilled.Failure) -> distilled
 pub fn get_agent_organizational_report(req: GetAgentOrganizationalReportRequest) -> GetAgentOrganizationalReportResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-reports/"
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -1905,9 +1875,7 @@ priv fn get_agent_organizational_report_data_match(f: distilled.Failure) -> dist
 pub fn get_agent_organizational_report_data(req: GetAgentOrganizationalReportDataRequest) -> GetAgentOrganizationalReportDataResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-reports/"
     distilled.push_label(mut target, "reportId", req.report_id)?
     target.push("/data")
@@ -1946,9 +1914,7 @@ priv fn get_agent_preferences_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_agent_preferences(req: GetAgentPreferencesRequest) -> GetAgentPreferencesResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-preferences"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentPreferences", method: "WellArchitected/GetAgentPreferences", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-preferences"))] })
@@ -1985,9 +1951,7 @@ priv fn get_agent_profile_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_agent_profile(req: GetAgentProfileRequest) -> GetAgentProfileResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -2026,9 +1990,7 @@ priv fn get_agent_profile_policy_match(f: distilled.Failure) -> distilled.Match 
 pub fn get_agent_profile_policy(req: GetAgentProfilePolicyRequest) -> GetAgentProfilePolicyResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/policy")
@@ -2071,9 +2033,7 @@ priv fn get_agent_recommendation_match(f: distilled.Failure) -> distilled.Match 
 pub fn get_agent_recommendation(req: GetAgentRecommendationRequest) -> GetAgentRecommendationResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     if req.remediation_type is .Some(v) {
@@ -2120,9 +2080,7 @@ priv fn get_agent_recommendation_generation_match(f: distilled.Failure) -> disti
 pub fn get_agent_recommendation_generation(req: GetAgentRecommendationGenerationRequest) -> GetAgentRecommendationGenerationResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/generations/")
@@ -2164,9 +2122,7 @@ priv fn get_agent_recommendation_policy_match(f: distilled.Failure) -> distilled
 pub fn get_agent_recommendation_policy(req: GetAgentRecommendationPolicyRequest) -> GetAgentRecommendationPolicyResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     target.push("/policy")
@@ -2250,7 +2206,7 @@ priv fn get_consolidated_report_match(f: distilled.Failure) -> distilled.Match {
 /// workloads that have been shared with you.</p>
 pub fn get_consolidated_report(req: GetConsolidatedReportInput) -> GetConsolidatedReportOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/consolidatedReport"
     distilled.push_query(mut target, "Format", req.format.to_str())
@@ -2282,7 +2238,7 @@ pub fn get_consolidated_report(req: GetConsolidatedReportInput) -> GetConsolidat
 /// Calls `f` with every page of `get_consolidated_report`. `f` stops the walk by failing.
 pub fn get_consolidated_report_pages(req: GetConsolidatedReportInput, f: (move GetConsolidatedReportOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2311,7 +2267,7 @@ priv fn get_global_settings_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Global settings for all workloads.</p>
 pub fn get_global_settings(req: GetGlobalSettingsRequest) -> GetGlobalSettingsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/global-settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -2601,7 +2557,7 @@ priv fn get_profile_template_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Get profile template.</p>
 pub fn get_profile_template(req: GetProfileTemplateInput) -> GetProfileTemplateOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/profileTemplate"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -2813,7 +2769,7 @@ priv fn import_lens_match(f: distilled.Failure) -> distilled.Match {
 /// consents for processing such data.</p> </note>
 pub fn import_lens(req: ImportLensInput) -> ImportLensOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/importLens"
     let w = std.json.Writer.new()
@@ -2860,9 +2816,7 @@ priv fn list_agent_contexts_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_agent_contexts(req: ListAgentContextsRequest) -> ListAgentContextsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/contexts")
@@ -2939,9 +2893,7 @@ priv fn list_agent_goals_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_agent_goals(req: ListAgentGoalsRequest) -> ListAgentGoalsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/goals")
@@ -3019,9 +2971,7 @@ priv fn list_agent_organizational_reports_match(f: distilled.Failure) -> distill
 pub fn list_agent_organizational_reports(req: ListAgentOrganizationalReportsRequest) -> ListAgentOrganizationalReportsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-reports"
     if req.max_results is .Some(v) {
         distilled.push_query(mut target, "maxResults", "${v}")
@@ -3099,9 +3049,7 @@ priv fn list_agent_profiles_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_agent_profiles(req: ListAgentProfilesRequest) -> ListAgentProfilesResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles"
     if req.max_results is .Some(v) {
         distilled.push_query(mut target, "maxResults", "${v}")
@@ -3181,9 +3129,7 @@ priv fn list_agent_recommendation_generations_match(f: distilled.Failure) -> dis
 pub fn list_agent_recommendation_generations(req: ListAgentRecommendationGenerationsRequest) -> ListAgentRecommendationGenerationsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/generations")
@@ -3270,9 +3216,7 @@ priv fn list_agent_recommendation_items_match(f: distilled.Failure) -> distilled
 pub fn list_agent_recommendation_items(req: ListAgentRecommendationItemsRequest) -> ListAgentRecommendationItemsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     target.push("/items")
@@ -3358,9 +3302,7 @@ priv fn list_agent_recommendations_match(f: distilled.Failure) -> distilled.Matc
 pub fn list_agent_recommendations(req: ListAgentRecommendationsRequest) -> ListAgentRecommendationsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/recommendations")
@@ -3646,7 +3588,7 @@ priv fn list_lenses_match(f: distilled.Failure) -> distilled.Match {
 /// <p>List the available lenses.</p>
 pub fn list_lenses(req: ListLensesInput) -> ListLensesOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/lenses"
     if req.next_token is .Some(v) {
@@ -3682,7 +3624,7 @@ pub fn list_lenses(req: ListLensesInput) -> ListLensesOutput
 /// Calls `f` with every page of `list_lenses`. `f` stops the walk by failing.
 pub fn list_lenses_pages(req: ListLensesInput, f: (move ListLensesOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3976,7 +3918,7 @@ priv fn list_notifications_match(f: distilled.Failure) -> distilled.Match {
 /// <p>List lens notifications.</p>
 pub fn list_notifications(req: ListNotificationsInput) -> ListNotificationsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/notifications"
     let w = std.json.Writer.new()
@@ -4006,7 +3948,7 @@ pub fn list_notifications(req: ListNotificationsInput) -> ListNotificationsOutpu
 /// Calls `f` with every page of `list_notifications`. `f` stops the walk by failing.
 pub fn list_notifications_pages(req: ListNotificationsInput, f: (move ListNotificationsOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4035,7 +3977,7 @@ priv fn list_profile_notifications_match(f: distilled.Failure) -> distilled.Matc
 /// <p>List profile notifications.</p>
 pub fn list_profile_notifications(req: ListProfileNotificationsInput) -> ListProfileNotificationsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/profileNotifications"
     if req.workload_id is .Some(v) {
@@ -4065,7 +4007,7 @@ pub fn list_profile_notifications(req: ListProfileNotificationsInput) -> ListPro
 /// Calls `f` with every page of `list_profile_notifications`. `f` stops the walk by failing.
 pub fn list_profile_notifications_pages(req: ListProfileNotificationsInput, f: (move ListProfileNotificationsOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4094,7 +4036,7 @@ priv fn list_profiles_match(f: distilled.Failure) -> distilled.Match {
 /// <p>List profiles.</p>
 pub fn list_profiles(req: ListProfilesInput) -> ListProfilesOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/profileSummaries"
     if req.profile_name_prefix is .Some(v) {
@@ -4127,7 +4069,7 @@ pub fn list_profiles(req: ListProfilesInput) -> ListProfilesOutput
 /// Calls `f` with every page of `list_profiles`. `f` stops the walk by failing.
 pub fn list_profiles_pages(req: ListProfilesInput, f: (move ListProfilesOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4289,7 +4231,7 @@ priv fn list_review_templates_match(f: distilled.Failure) -> distilled.Match {
 /// <p>List review templates.</p>
 pub fn list_review_templates(req: ListReviewTemplatesInput) -> ListReviewTemplatesOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/reviewTemplates"
     if req.next_token is .Some(v) {
@@ -4316,7 +4258,7 @@ pub fn list_review_templates(req: ListReviewTemplatesInput) -> ListReviewTemplat
 /// Calls `f` with every page of `list_review_templates`. `f` stops the walk by failing.
 pub fn list_review_templates_pages(req: ListReviewTemplatesInput, f: (move ListReviewTemplatesOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4347,7 +4289,7 @@ priv fn list_share_invitations_match(f: distilled.Failure) -> distilled.Match {
 /// are mutually exclusive. Use the parameter that matches your <code>ShareResourceType</code>.</p>
 pub fn list_share_invitations(req: ListShareInvitationsInput) -> ListShareInvitationsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/shareInvitations"
     if req.workload_name_prefix is .Some(v) {
@@ -4389,7 +4331,7 @@ pub fn list_share_invitations(req: ListShareInvitationsInput) -> ListShareInvita
 /// Calls `f` with every page of `list_share_invitations`. `f` stops the walk by failing.
 pub fn list_share_invitations_pages(req: ListShareInvitationsInput, f: (move ListShareInvitationsOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4514,7 +4456,7 @@ priv fn list_workloads_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Paginated list of workloads.</p>
 pub fn list_workloads(req: ListWorkloadsInput) -> ListWorkloadsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/workloadsSummaries"
     let w = std.json.Writer.new()
@@ -4543,7 +4485,7 @@ pub fn list_workloads(req: ListWorkloadsInput) -> ListWorkloadsOutput
 /// Calls `f` with every page of `list_workloads`. `f` stops the walk by failing.
 pub fn list_workloads_pages(req: ListWorkloadsInput, f: (move ListWorkloadsOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4647,9 +4589,7 @@ priv fn put_agent_preferences_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_agent_preferences(req: PutAgentPreferencesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-preferences"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -4695,9 +4635,7 @@ priv fn put_agent_profile_policy_match(f: distilled.Failure) -> distilled.Match 
 pub fn put_agent_profile_policy(req: PutAgentProfilePolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/policy")
@@ -4743,9 +4681,7 @@ priv fn put_agent_recommendation_feedback_match(f: distilled.Failure) -> distill
 pub fn put_agent_recommendation_feedback(req: PutAgentRecommendationFeedbackRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     target.push("/feedback")
@@ -4796,9 +4732,7 @@ priv fn put_agent_recommendation_policy_match(f: distilled.Failure) -> distilled
 pub fn put_agent_recommendation_policy(req: PutAgentRecommendationPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     target.push("/policy")
@@ -4847,9 +4781,7 @@ priv fn send_agent_organizational_report_data_to_s3_match(f: distilled.Failure) 
 pub fn send_agent_organizational_report_data_to_s3(req: SendAgentOrganizationalReportDataToS3Request) -> SendAgentOrganizationalReportDataToS3Response
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-reports/"
     distilled.push_label(mut target, "reportId", req.report_id)?
     target.push("/send-to-s3")
@@ -4910,9 +4842,7 @@ priv fn start_agent_recommendation_generation_match(f: distilled.Failure) -> dis
 pub fn start_agent_recommendation_generation(req: StartAgentRecommendationGenerationRequest) -> StartAgentRecommendationGenerationResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/generations")
@@ -5030,9 +4960,7 @@ priv fn update_agent_context_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_agent_context(req: UpdateAgentContextRequest) -> UpdateAgentContextResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/contexts/")
@@ -5081,9 +5009,7 @@ priv fn update_agent_goal_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_agent_goal(req: UpdateAgentGoalRequest) -> UpdateAgentGoalResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     target.push("/goals/")
@@ -5146,9 +5072,7 @@ priv fn update_agent_organizational_profile_match(f: distilled.Failure) -> disti
 pub fn update_agent_organizational_profile(req: UpdateAgentOrganizationalProfileRequest) -> UpdateAgentOrganizationalProfileResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-organizational-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     let token = distilled.idempotency_key(req.client_token)?
@@ -5213,9 +5137,7 @@ priv fn update_agent_profile_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_agent_profile(req: UpdateAgentProfileRequest) -> UpdateAgentProfileResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-profiles/"
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     let token = distilled.idempotency_key(req.client_token)?
@@ -5269,9 +5191,7 @@ priv fn update_agent_recommendation_status_match(f: distilled.Failure) -> distil
 pub fn update_agent_recommendation_status(req: UpdateAgentRecommendationStatusRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SubServiceType", .Str { value: "AGENT" }))
-    let to = aws.wellarchitected.endpoint_for(params)?
+    let to = aws.wellarchitected.endpoint_for(.Some("AGENT"))?
     let target: str = "/api/v1/agent-recommendations/"
     distilled.push_label(mut target, "recommendationArn", req.recommendation_arn)?
     target.push("/status")
@@ -5372,7 +5292,7 @@ priv fn update_global_settings_match(f: distilled.Failure) -> distilled.Match {
 /// discovery integration features.</p>
 pub fn update_global_settings(req: UpdateGlobalSettingsInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.wellarchitected.endpoint()?
     let target: str = "/global-settings"
     let w = std.json.Writer.new()

@@ -27,9 +27,7 @@ priv fn cancel_export_task_match(f: distilled.Failure) -> distilled.Match {
 pub fn cancel_export_task(req: CancelExportTaskInput) -> CancelExportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/exporttasks/"
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
@@ -67,9 +65,7 @@ priv fn cancel_import_task_match(f: distilled.Failure) -> distilled.Match {
 pub fn cancel_import_task(req: CancelImportTaskInput) -> CancelImportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/importtasks/"
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
@@ -107,9 +103,7 @@ priv fn cancel_query_match(f: distilled.Failure) -> distilled.Match {
 pub fn cancel_query(req: CancelQueryInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "DataPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("DataPlane"))?
     let prefix: str = ""
     distilled.check_host_label("graphIdentifier", req.graph_identifier)?
     prefix.push(req.graph_identifier)
@@ -161,9 +155,7 @@ priv fn create_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_graph(req: CreateGraphInput) -> CreateGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -216,9 +208,7 @@ priv fn create_graph_snapshot_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_graph_snapshot(req: CreateGraphSnapshotInput) -> CreateGraphSnapshotOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/snapshots"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -277,9 +267,7 @@ priv fn create_graph_using_import_task_match(f: distilled.Failure) -> distilled.
 pub fn create_graph_using_import_task(req: CreateGraphUsingImportTaskInput) -> CreateGraphUsingImportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/importtasks"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -341,9 +329,7 @@ priv fn create_private_graph_endpoint_match(f: distilled.Failure) -> distilled.M
 pub fn create_private_graph_endpoint(req: CreatePrivateGraphEndpointInput) -> CreatePrivateGraphEndpointOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/endpoints/")
@@ -391,9 +377,7 @@ priv fn delete_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_graph(req: DeleteGraphInput) -> DeleteGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     distilled.push_query(mut target, "skipSnapshot", "${req.skip_snapshot}")
@@ -432,9 +416,7 @@ priv fn delete_graph_snapshot_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_graph_snapshot(req: DeleteGraphSnapshotInput) -> DeleteGraphSnapshotOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/snapshots/"
     distilled.push_label(mut target, "snapshotIdentifier", req.snapshot_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
@@ -472,9 +454,7 @@ priv fn delete_private_graph_endpoint_match(f: distilled.Failure) -> distilled.M
 pub fn delete_private_graph_endpoint(req: DeletePrivateGraphEndpointInput) -> DeletePrivateGraphEndpointOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/endpoints/")
@@ -521,9 +501,7 @@ priv fn execute_query_match(f: distilled.Failure) -> distilled.Match {
 pub fn execute_query(req: ExecuteQueryInput, f: ([u8]) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, UnprocessableException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "DataPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("DataPlane"))?
     let prefix: str = ""
     distilled.check_host_label("graphIdentifier", req.graph_identifier)?
     prefix.push(req.graph_identifier)
@@ -577,9 +555,7 @@ priv fn get_export_task_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_export_task(req: GetExportTaskInput) -> GetExportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/exporttasks/"
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -614,9 +590,7 @@ priv fn get_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_graph(req: GetGraphInput) -> GetGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -651,9 +625,7 @@ priv fn get_graph_snapshot_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_graph_snapshot(req: GetGraphSnapshotInput) -> GetGraphSnapshotOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/snapshots/"
     distilled.push_label(mut target, "snapshotIdentifier", req.snapshot_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -690,9 +662,7 @@ priv fn get_graph_summary_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_graph_summary(req: GetGraphSummaryInput) -> GetGraphSummaryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "DataPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("DataPlane"))?
     let prefix: str = ""
     distilled.check_host_label("graphIdentifier", req.graph_identifier)?
     prefix.push(req.graph_identifier)
@@ -737,9 +707,7 @@ priv fn get_import_task_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_import_task(req: GetImportTaskInput) -> GetImportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/importtasks/"
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -774,9 +742,7 @@ priv fn get_private_graph_endpoint_match(f: distilled.Failure) -> distilled.Matc
 pub fn get_private_graph_endpoint(req: GetPrivateGraphEndpointInput) -> GetPrivateGraphEndpointOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/endpoints/")
@@ -817,9 +783,7 @@ priv fn get_query_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_query(req: GetQueryInput) -> GetQueryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "DataPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("DataPlane"))?
     let prefix: str = ""
     distilled.check_host_label("graphIdentifier", req.graph_identifier)?
     prefix.push(req.graph_identifier)
@@ -862,9 +826,7 @@ priv fn list_export_tasks_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_export_tasks(req: ListExportTasksInput) -> ListExportTasksOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/exporttasks"
     if req.graph_identifier is .Some(v) {
         distilled.push_query(mut target, "graphIdentifier", v)
@@ -939,9 +901,7 @@ priv fn list_graphs_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_graphs(req: ListGraphsInput) -> ListGraphsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs"
     if req.next_token is .Some(v) {
         distilled.push_query(mut target, "nextToken", v)
@@ -1014,9 +974,7 @@ priv fn list_graph_snapshots_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_graph_snapshots(req: ListGraphSnapshotsInput) -> ListGraphSnapshotsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/snapshots"
     if req.graph_identifier is .Some(v) {
         distilled.push_query(mut target, "graphIdentifier", v)
@@ -1093,9 +1051,7 @@ priv fn list_import_tasks_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_import_tasks(req: ListImportTasksInput) -> ListImportTasksOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/importtasks"
     if req.graph_identifier is .Some(v) {
         distilled.push_query(mut target, "graphIdentifier", v)
@@ -1172,9 +1128,7 @@ priv fn list_private_graph_endpoints_match(f: distilled.Failure) -> distilled.Ma
 pub fn list_private_graph_endpoints(req: ListPrivateGraphEndpointsInput) -> ListPrivateGraphEndpointsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/endpoints/")
@@ -1250,9 +1204,7 @@ priv fn list_queries_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_queries(req: ListQueriesInput) -> ListQueriesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "DataPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("DataPlane"))?
     let prefix: str = ""
     distilled.check_host_label("graphIdentifier", req.graph_identifier)?
     prefix.push(req.graph_identifier)
@@ -1297,9 +1249,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResourceOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/tags/"
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -1336,9 +1286,7 @@ priv fn reset_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn reset_graph(req: ResetGraphInput) -> ResetGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     let w = std.json.Writer.new()
@@ -1384,9 +1332,7 @@ priv fn restore_graph_from_snapshot_match(f: distilled.Failure) -> distilled.Mat
 pub fn restore_graph_from_snapshot(req: RestoreGraphFromSnapshotInput) -> RestoreGraphFromSnapshotOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/snapshots/"
     distilled.push_label(mut target, "snapshotIdentifier", req.snapshot_identifier)?
     target.push("/restore")
@@ -1439,9 +1385,7 @@ priv fn start_export_task_match(f: distilled.Failure) -> distilled.Match {
 pub fn start_export_task(req: StartExportTaskInput) -> StartExportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/exporttasks"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1493,9 +1437,7 @@ priv fn start_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn start_graph(req: StartGraphInput) -> StartGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/start")
@@ -1538,9 +1480,7 @@ priv fn start_import_task_match(f: distilled.Failure) -> distilled.Match {
 pub fn start_import_task(req: StartImportTaskInput) -> StartImportTaskOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/importtasks")
@@ -1593,9 +1533,7 @@ priv fn stop_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn stop_graph(req: StopGraphInput) -> StopGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     target.push("/stop")
@@ -1632,9 +1570,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/tags/"
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let w = std.json.Writer.new()
@@ -1675,9 +1611,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/tags/"
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
@@ -1715,9 +1649,7 @@ priv fn update_graph_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_graph(req: UpdateGraphInput) -> UpdateGraphOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ApiType", .Str { value: "ControlPlane" }))
-    let to = aws.neptune_graph.endpoint_for(params)?
+    let to = aws.neptune_graph.endpoint_for(.Some("ControlPlane"))?
     let target: str = "/graphs/"
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     let w = std.json.Writer.new()

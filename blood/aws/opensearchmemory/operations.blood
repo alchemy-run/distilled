@@ -29,9 +29,7 @@ priv fn batch_get_event_match(f: distilled.Failure) -> distilled.Match {
 pub fn batch_get_event(req: BatchGetEventInput) -> BatchGetEventOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -83,9 +81,7 @@ priv fn create_event_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_event(req: CreateEventInput) -> CreateEventOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -146,9 +142,7 @@ priv fn create_memory_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_memory(req: CreateMemoryInput) -> CreateMemoryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -201,7 +195,7 @@ priv fn create_space_match(f: distilled.Failure) -> distilled.Match {
 /// why.</p>
 pub fn create_space(req: CreateSpaceRequest) -> CreateSpaceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
@@ -259,9 +253,7 @@ priv fn delete_event_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_event(req: DeleteEventInput) -> DeleteEventOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -313,9 +305,7 @@ priv fn delete_memory_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_memory(req: DeleteMemoryInput) -> DeleteMemoryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -365,7 +355,7 @@ priv fn delete_space_match(f: distilled.Failure) -> distilled.Match {
 /// <code>DELETING</code> again.</p>
 pub fn delete_space(req: DeleteSpaceRequest) -> DeleteSpaceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -411,9 +401,7 @@ priv fn get_event_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_event(req: GetEventInput) -> GetEventOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -465,9 +453,7 @@ priv fn get_memory_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_memory(req: GetMemoryInput) -> GetMemoryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -509,7 +495,7 @@ priv fn get_space_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Returns a space's configuration and status.</p>
 pub fn get_space(req: GetSpaceRequest) -> GetSpaceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -557,9 +543,7 @@ priv fn list_events_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_events(req: ListEventsInput) -> ListEventsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -654,9 +638,7 @@ priv fn list_memories_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_memories(req: ListMemoriesInput) -> ListMemoriesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -735,7 +717,7 @@ priv fn list_spaces_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Lists the spaces in your account in the current Region.</p>
 pub fn list_spaces(req: ListSpacesRequest) -> ListSpacesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -766,7 +748,7 @@ pub fn list_spaces(req: ListSpacesRequest) -> ListSpacesResponse
 /// Calls `f` with every page of `list_spaces`. `f` stops the walk by failing.
 pub fn list_spaces_pages(req: ListSpacesRequest, f: (move ListSpacesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/spaces", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -782,7 +764,7 @@ pub fn list_spaces_pages(req: ListSpacesRequest, f: (move ListSpacesResponse) ->
 /// Calls `f` with every item `list_spaces` lists. `f` stops the walk by failing.
 pub fn list_spaces_items(req: ListSpacesRequest, f: (move SpaceSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/nextToken", "/spaces", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -809,7 +791,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Lists the tags for the specified space.</p>
 pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForResourceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -864,9 +846,7 @@ priv fn search_events_match(f: distilled.Failure) -> distilled.Match {
 pub fn search_events(req: SearchEventsInput) -> SearchEventsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -961,9 +941,7 @@ priv fn search_memories_match(f: distilled.Failure) -> distilled.Match {
 pub fn search_memories(req: SearchMemoriesInput) -> SearchMemoriesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1042,7 +1020,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Adds the specified tags to the specified space.</p>
 pub fn tag_resource(req: TagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -1083,7 +1061,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Removes the specified tags from the specified space.</p>
 pub fn untag_resource(req: UntagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -1142,9 +1120,7 @@ priv fn update_memory_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_memory(req: UpdateMemoryInput) -> UpdateMemoryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("SpaceId", .Str { value: req.space_id.clone() }))
-    let to = aws.opensearchmemory.endpoint_for(params)?
+    let to = aws.opensearchmemory.endpoint_for(.Some(req.space_id.clone()))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1203,7 +1179,7 @@ priv fn update_space_match(f: distilled.Failure) -> distilled.Match {
 /// updated: the request fails with <code>ConflictException</code>.</p>
 pub fn update_space(req: UpdateSpaceRequest) -> UpdateSpaceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.opensearchmemory.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()

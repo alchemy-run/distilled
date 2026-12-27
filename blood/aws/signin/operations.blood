@@ -29,9 +29,7 @@ priv fn batch_revoke_sessions_match(f: distilled.Failure) -> distilled.Match {
 pub fn batch_revoke_sessions(req: BatchRevokeSessionsInput) -> BatchRevokeSessionsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/batch-revoke-sessions"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -74,9 +72,7 @@ priv fn create_bearer_token_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_bearer_token(req: CreateBearerTokenRequest) -> CreateBearerTokenResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsOAuthEndpoint", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.None, .Some(true))?
     let target: str = "/v1/token"
     target.push("?x-amz-token-request-type=bearer")
     let w = std.json.Writer.new()
@@ -119,9 +115,7 @@ priv fn create_o_auth2_token_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_o_auth2_token(req: CreateOAuth2TokenRequest) -> CreateOAuth2TokenResponseBody
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: false }))
-    let to = distilled.anonymous(aws.signin.endpoint_for(params)?)
+    let to = distilled.anonymous(aws.signin.endpoint_for(.Some(false), .None)?)
     let target: str = "/v1/token"
     let data: str = ""
     data = distilled.encode(req.token_input)
@@ -158,9 +152,7 @@ priv fn create_o_auth2_token_with_iam_match(f: distilled.Failure) -> distilled.M
 pub fn create_o_auth2_token_with_iam(req: CreateOAuth2TokenWithIAMRequest) -> CreateOAuth2TokenWithIAMResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsOAuthEndpoint", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.None, .Some(true))?
     let target: str = "/v1/token"
     target.push("?x-amz-client-auth-method=iam")
     let w = std.json.Writer.new()
@@ -204,9 +196,7 @@ priv fn create_o_auth2_token_with_token_exchange_match(f: distilled.Failure) -> 
 pub fn create_o_auth2_token_with_token_exchange(req: CreateOAuth2TokenWithTokenExchangeRequest) -> CreateOAuth2TokenWithTokenExchangeResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerException, InvalidGrantException, InvalidScopeException, ServiceUnavailableException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsOAuthEndpoint", .Bool { value: true }))
-    let to = distilled.anonymous(aws.signin.endpoint_for(params)?)
+    let to = distilled.anonymous(aws.signin.endpoint_for(.None, .Some(true))?)
     let target: str = "/v1/token"
     target.push("?x-amz-oauth-token-method=token-exchange")
     let w = std.json.Writer.new()
@@ -256,9 +246,7 @@ priv fn delete_console_authorization_configuration_match(f: distilled.Failure) -
 pub fn delete_console_authorization_configuration(req: DeleteConsoleAuthorizationConfigurationInput) -> DeleteConsoleAuthorizationConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/delete-console-authorization-configuration"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -300,9 +288,7 @@ priv fn delete_resource_permission_statement_match(f: distilled.Failure) -> dist
 pub fn delete_resource_permission_statement(req: DeleteResourcePermissionStatementInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/delete-resource-permission-statement"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -346,9 +332,7 @@ priv fn get_console_authorization_configuration_match(f: distilled.Failure) -> d
 pub fn get_console_authorization_configuration(req: GetConsoleAuthorizationConfigurationInput) -> GetConsoleAuthorizationConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/get-console-authorization-configuration"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -388,9 +372,7 @@ priv fn get_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/get-resource-policy"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Signin.GetResourcePolicy", method: "Signin/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/get-resource-policy"))] })
@@ -427,9 +409,7 @@ priv fn get_session_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_session(req: GetSessionInput) -> GetSessionOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/get-session"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -472,9 +452,7 @@ priv fn introspect_o_auth2_token_with_iam_match(f: distilled.Failure) -> distill
 pub fn introspect_o_auth2_token_with_iam(req: IntrospectOAuth2TokenWithIAMRequest) -> IntrospectOAuth2TokenWithIAMResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsOAuthEndpoint", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.None, .Some(true))?
     let target: str = "/v1/introspect"
     target.push("?x-amz-client-auth-method=iam")
     let w = std.json.Writer.new()
@@ -517,9 +495,7 @@ priv fn list_resource_permission_statements_match(f: distilled.Failure) -> disti
 pub fn list_resource_permission_statements(req: ListResourcePermissionStatementsInput) -> ListResourcePermissionStatementsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/list-resource-permission-statements"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -597,9 +573,7 @@ priv fn list_sessions_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_sessions(req: ListSessionsInput) -> ListSessionsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/list-sessions"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -682,9 +656,7 @@ priv fn put_console_authorization_configuration_match(f: distilled.Failure) -> d
 pub fn put_console_authorization_configuration(req: PutConsoleAuthorizationConfigurationInput) -> PutConsoleAuthorizationConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/put-console-authorization-configuration"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -729,9 +701,7 @@ priv fn put_resource_permission_statement_match(f: distilled.Failure) -> distill
 pub fn put_resource_permission_statement(req: PutResourcePermissionStatementInput) -> PutResourcePermissionStatementOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsControlPlane", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.Some(true), .None)?
     let target: str = "/put-resource-permission-statement"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -780,9 +750,7 @@ priv fn revoke_o_auth2_token_with_iam_match(f: distilled.Failure) -> distilled.M
 pub fn revoke_o_auth2_token_with_iam(req: RevokeOAuth2TokenWithIAMRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, TooManyRequestsError, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsOAuthEndpoint", .Bool { value: true }))
-    let to = aws.signin.endpoint_for(params)?
+    let to = aws.signin.endpoint_for(.None, .Some(true))?
     let target: str = "/v1/revoke"
     target.push("?x-amz-client-auth-method=iam")
     let w = std.json.Writer.new()

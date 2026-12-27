@@ -27,11 +27,7 @@ priv fn acknowledge_dead_letter_queue_records_match(f: distilled.Failure) -> dis
 pub fn acknowledge_dead_letter_queue_records(req: AcknowledgeDeadLetterQueueRecordsInput) -> AcknowledgeDeadLetterQueueRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -80,11 +76,7 @@ priv fn acknowledge_queue_records_match(f: distilled.Failure) -> distilled.Match
 pub fn acknowledge_queue_records(req: AcknowledgeQueueRecordsInput) -> AcknowledgeQueueRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -131,15 +123,7 @@ priv fn add_tags_to_stream_match(f: distilled.Failure) -> distilled.Match {
 pub fn add_tags_to_stream(req: AddTagsToStreamInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -208,9 +192,7 @@ priv fn create_channel_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_channel(req: CreateChannelInput) -> CreateChannelOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -291,10 +273,7 @@ priv fn create_queue_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_queue(req: CreateQueueInput) -> CreateQueueOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -379,9 +358,7 @@ priv fn create_stream_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_stream(req: CreateStreamInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgumentException, LimitExceededException, ResourceInUseException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -433,15 +410,7 @@ priv fn decrease_stream_retention_period_match(f: distilled.Failure) -> distille
 pub fn decrease_stream_retention_period(req: DecreaseStreamRetentionPeriodInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -496,10 +465,7 @@ priv fn delete_channel_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_channel(req: DeleteChannelInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ChannelARN", .Str { value: req.channel_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .Some(req.channel_arn.clone()), .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -549,11 +515,7 @@ priv fn delete_queue_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_queue(req: DeleteQueueInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -601,13 +563,7 @@ priv fn delete_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_resource_policy(req: DeleteResourcePolicyInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .None, .None, .Some(req.resource_arn.clone()), .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -666,15 +622,7 @@ priv fn delete_stream_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_stream(req: DeleteStreamInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -728,18 +676,7 @@ priv fn deregister_stream_consumer_match(f: distilled.Failure) -> distilled.Matc
 pub fn deregister_stream_consumer(req: DeregisterStreamConsumerInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgumentException, LimitExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.consumer_arn is .Some(v) {
-        params.push(("ConsumerARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, req.consumer_arn, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -784,9 +721,7 @@ priv fn describe_account_settings_match(f: distilled.Failure) -> distilled.Match
 pub fn describe_account_settings(req: DescribeAccountSettingsInput) -> DescribeAccountSettingsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let content = http.ClientBody.Json { data: "{}" }
     let headers: Vec<(str, str)> = []
@@ -822,10 +757,7 @@ priv fn describe_channel_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_channel(req: DescribeChannelInput) -> DescribeChannelOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ChannelARN", .Str { value: req.channel_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .Some(req.channel_arn.clone()), .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -863,9 +795,7 @@ priv fn describe_limits_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_limits(req: DescribeLimitsInput) -> DescribeLimitsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let content = http.ClientBody.Json { data: "{}" }
     let headers: Vec<(str, str)> = []
@@ -898,11 +828,7 @@ priv fn describe_queue_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_queue(req: DescribeQueueInput) -> DescribeQueueOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -960,15 +886,7 @@ priv fn describe_stream_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_stream(req: DescribeStreamInput) -> DescribeStreamOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1024,18 +942,7 @@ priv fn describe_stream_consumer_match(f: distilled.Failure) -> distilled.Match 
 pub fn describe_stream_consumer(req: DescribeStreamConsumerInput) -> DescribeStreamConsumerOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgumentException, LimitExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.consumer_arn is .Some(v) {
-        params.push(("ConsumerARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, req.consumer_arn, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1085,15 +992,7 @@ priv fn describe_stream_summary_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_stream_summary(req: DescribeStreamSummaryInput) -> DescribeStreamSummaryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1143,15 +1042,7 @@ priv fn disable_enhanced_monitoring_match(f: distilled.Failure) -> distilled.Mat
 pub fn disable_enhanced_monitoring(req: DisableEnhancedMonitoringInput) -> EnhancedMonitoringOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1204,15 +1095,7 @@ priv fn enable_enhanced_monitoring_match(f: distilled.Failure) -> distilled.Matc
 pub fn enable_enhanced_monitoring(req: EnableEnhancedMonitoringInput) -> EnhancedMonitoringOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1321,15 +1204,7 @@ priv fn get_records_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_records(req: GetRecordsInput) -> GetRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, DryRunOperationException, ExpiredIteratorException, InternalFailureException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, ProvisionedThroughputExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "data" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1392,13 +1267,7 @@ priv fn get_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .None, .None, .Some(req.resource_arn.clone()), .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1474,15 +1343,7 @@ priv fn get_shard_iterator_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_shard_iterator(req: GetShardIteratorInput) -> GetShardIteratorOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, DryRunOperationException, InternalFailureException, InvalidArgumentException, ProvisionedThroughputExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "data" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1547,15 +1408,7 @@ priv fn increase_stream_retention_period_match(f: distilled.Failure) -> distille
 pub fn increase_stream_retention_period(req: IncreaseStreamRetentionPeriodInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1610,9 +1463,7 @@ priv fn list_channels_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_channels(req: ListChannelsInput) -> ListChannelsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ExpiredNextTokenException, InvalidArgumentException, LimitExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1692,10 +1543,7 @@ priv fn list_queues_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_queues(req: ListQueuesInput) -> ListQueuesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ExpiredNextTokenException, InternalFailureException, InvalidArgumentException, LimitExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1785,15 +1633,7 @@ priv fn list_shards_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_shards(req: ListShardsInput) -> ListShardsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ExpiredNextTokenException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1850,13 +1690,7 @@ priv fn list_stream_consumers_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_stream_consumers(req: ListStreamConsumersInput) -> ListStreamConsumersOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ExpiredNextTokenException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("StreamARN", .Str { value: req.stream_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .Some(req.stream_arn.clone()), .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1927,9 +1761,7 @@ priv fn list_streams_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_streams(req: ListStreamsInput) -> ListStreamsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ExpiredNextTokenException, InvalidArgumentException, LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1992,13 +1824,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResourceOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .None, .None, .Some(req.resource_arn.clone()), .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2043,15 +1869,7 @@ priv fn list_tags_for_stream_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_stream(req: ListTagsForStreamInput) -> ListTagsForStreamOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2133,15 +1951,7 @@ priv fn merge_shards_match(f: distilled.Failure) -> distilled.Match {
 pub fn merge_shards(req: MergeShardsInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2232,15 +2042,7 @@ priv fn put_record_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_record(req: PutRecordInput) -> PutRecordOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, DryRunOperationException, InternalFailureException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, ProvisionedThroughputExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "data" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2361,15 +2163,7 @@ priv fn put_records_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_records(req: PutRecordsInput) -> PutRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, DryRunOperationException, InternalFailureException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, ProvisionedThroughputExceededException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "data" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2443,13 +2237,7 @@ priv fn put_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_resource_policy(req: PutResourcePolicyInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .None, .None, .Some(req.resource_arn.clone()), .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2511,11 +2299,7 @@ priv fn receive_dead_letter_queue_records_match(f: distilled.Failure) -> distill
 pub fn receive_dead_letter_queue_records(req: ReceiveDeadLetterQueueRecordsInput) -> ReceiveDeadLetterQueueRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2584,11 +2368,7 @@ priv fn receive_queue_records_match(f: distilled.Failure) -> distilled.Match {
 pub fn receive_queue_records(req: ReceiveQueueRecordsInput) -> ReceiveQueueRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2655,13 +2435,7 @@ priv fn register_stream_consumer_match(f: distilled.Failure) -> distilled.Match 
 pub fn register_stream_consumer(req: RegisterStreamConsumerInput) -> RegisterStreamConsumerOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("StreamARN", .Str { value: req.stream_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .Some(req.stream_arn.clone()), .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2710,15 +2484,7 @@ priv fn remove_tags_from_stream_match(f: distilled.Failure) -> distilled.Match {
 pub fn remove_tags_from_stream(req: RemoveTagsFromStreamInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2775,11 +2541,7 @@ priv fn restore_dead_letter_queue_records_match(f: distilled.Failure) -> distill
 pub fn restore_dead_letter_queue_records(req: RestoreDeadLetterQueueRecordsInput) -> RestoreDeadLetterQueueRecordsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2858,15 +2620,7 @@ priv fn split_shard_match(f: distilled.Failure) -> distilled.Match {
 pub fn split_shard(req: SplitShardInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2939,15 +2693,7 @@ priv fn start_stream_encryption_match(f: distilled.Failure) -> distilled.Match {
 pub fn start_stream_encryption(req: StartStreamEncryptionInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, KMSAccessDeniedException, KMSDisabledException, KMSInvalidStateException, KMSNotFoundException, KMSOptInRequired, KMSThrottlingException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3018,15 +2764,7 @@ priv fn stop_stream_encryption_match(f: distilled.Failure) -> distilled.Match {
 pub fn stop_stream_encryption(req: StopStreamEncryptionInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3099,13 +2837,7 @@ priv fn subscribe_to_shard_match(f: distilled.Failure) -> distilled.Match {
 pub fn subscribe_to_shard(req: SubscribeToShardInput, f: (move SubscribeToShardEventStream) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, DryRunOperationException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, distilled.StreamFailed, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("ConsumerARN", .Str { value: req.consumer_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), req.stream_id, .None, .Some(req.consumer_arn.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3155,13 +2887,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .None, .None, .Some(req.resource_arn.clone()), .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3209,13 +2935,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .None, .None, .Some(req.resource_arn.clone()), .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3264,9 +2984,7 @@ priv fn update_account_settings_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_account_settings(req: UpdateAccountSettingsInput) -> UpdateAccountSettingsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgumentException, LimitExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3313,10 +3031,7 @@ priv fn update_channel_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_channel(req: UpdateChannelInput) -> UpdateChannelOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("ChannelARN", .Str { value: req.channel_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .Some(req.channel_arn.clone()), .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3364,11 +3079,7 @@ priv fn update_dead_letter_queue_records_visibility_match(f: distilled.Failure) 
 pub fn update_dead_letter_queue_records_visibility(req: UpdateDeadLetterQueueRecordsVisibilityInput) -> UpdateDeadLetterQueueRecordsVisibilityOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3411,15 +3122,7 @@ priv fn update_max_record_size_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_max_record_size(req: UpdateMaxRecordSizeInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3478,11 +3181,7 @@ priv fn update_queue_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_queue(req: UpdateQueueInput) -> UpdateQueueOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3533,11 +3232,7 @@ priv fn update_queue_records_visibility_match(f: distilled.Failure) -> distilled
 pub fn update_queue_records_visibility(req: UpdateQueueRecordsVisibilityInput) -> UpdateQueueRecordsVisibilityOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalFailureException, InvalidArgumentException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceType", .Str { value: "queue" }))
-    params.push(("OperationType", .Str { value: "data" }))
-    params.push(("QueueARN", .Str { value: req.queue_arn.clone() }))
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("data"), .None, .None, .None, .None, .None, .Some(req.queue_arn.clone()), .Some("queue"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3608,15 +3303,7 @@ priv fn update_shard_count_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_shard_count(req: UpdateShardCountInput) -> UpdateShardCountOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3676,13 +3363,7 @@ priv fn update_stream_mode_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_stream_mode(req: UpdateStreamModeInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("StreamARN", .Str { value: req.stream_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .Some(req.stream_arn.clone()), .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3746,13 +3427,7 @@ priv fn update_stream_record_distribution_strategy_match(f: distilled.Failure) -
 pub fn update_stream_record_distribution_strategy(req: UpdateStreamRecordDistributionStrategyInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    params.push(("StreamARN", .Str { value: req.stream_arn.clone() }))
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, .Some(req.stream_arn.clone()), .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3823,15 +3498,7 @@ priv fn update_stream_warm_throughput_match(f: distilled.Failure) -> distilled.M
 pub fn update_stream_warm_throughput(req: UpdateStreamWarmThroughputInput) -> UpdateStreamWarmThroughputOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgumentException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "control" }))
-    if req.stream_arn is .Some(v) {
-        params.push(("StreamARN", .Str { value: v.clone() }))
-    }
-    if req.stream_id is .Some(v) {
-        params.push(("StreamId", .Str { value: v.clone() }))
-    }
-    let to = aws.kinesis.endpoint_for(params)?
+    let to = aws.kinesis.endpoint_for(.Some("control"), req.stream_id, req.stream_arn, .None, .None, .None, .None, .None)?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>

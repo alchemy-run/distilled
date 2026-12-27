@@ -30,7 +30,7 @@ priv fn batch_execute_statement_match(f: distilled.Failure) -> distilled.Match {
 /// field of the <code>BatchStatementResponse</code> for each statement.</p> </important>
 pub fn batch_execute_statement(req: BatchExecuteStatementInput) -> BatchExecuteStatementOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, RequestLimitExceeded, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, RequestLimitExceeded, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -115,7 +115,7 @@ priv fn batch_get_item_match(f: distilled.Failure) -> distilled.Match {
 /// specified multiple times.</p> </note>
 pub fn batch_get_item(req: BatchGetItemInput) -> BatchGetItemOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -225,7 +225,7 @@ priv fn batch_write_item_match(f: distilled.Failure) -> distilled.Match {
 /// limit is 2048 bytes and for a sort key, the limit is 1024 bytes.</p> </li> </ul>
 pub fn batch_write_item(req: BatchWriteItemInput) -> BatchWriteItemOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, ReplicatedWriteConflictException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, InvalidEndpointException, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, ReplicatedWriteConflictException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -278,9 +278,7 @@ priv fn cancel_bulk_operation_match(f: distilled.Failure) -> distilled.Match {
 pub fn cancel_bulk_operation(req: CancelBulkOperationInput) -> CancelBulkOperationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidEndpointException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.bulk_operation_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -332,9 +330,7 @@ priv fn create_backup_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_backup(req: CreateBackupInput) -> CreateBackupOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { BackupInUseException, ContinuousBackupsUnavailableException, InternalServerError, InvalidEndpointException, LimitExceededException, TableInUseException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -408,9 +404,7 @@ priv fn create_global_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_global_table(req: CreateGlobalTableInput) -> CreateGlobalTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { GlobalTableAlreadyExistsException, InternalServerError, InvalidEndpointException, LimitExceededException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.global_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -461,9 +455,7 @@ priv fn create_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_table(req: CreateTableInput) -> CreateTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -522,9 +514,7 @@ priv fn delete_backup_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_backup(req: DeleteBackupInput) -> DeleteBackupOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { BackupInUseException, BackupNotFoundException, InternalServerError, InvalidEndpointException, LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.backup_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -577,9 +567,7 @@ priv fn delete_item_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_item(req: DeleteItemInput) -> DeleteItemOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConditionalCheckFailedException, InternalServerError, InvalidEndpointException, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, ReplicatedWriteConflictException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionConflictException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -655,9 +643,7 @@ priv fn delete_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_resource_policy(req: DeleteResourcePolicyInput) -> DeleteResourcePolicyOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, PolicyNotFoundException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -713,9 +699,7 @@ priv fn delete_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_table(req: DeleteTableInput) -> DeleteTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -756,9 +740,7 @@ priv fn describe_backup_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_backup(req: DescribeBackupInput) -> DescribeBackupOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { BackupNotFoundException, InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.backup_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -793,9 +775,7 @@ priv fn describe_bulk_operation_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_bulk_operation(req: DescribeBulkOperationInput) -> DescribeBulkOperationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidEndpointException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.bulk_operation_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -838,9 +818,7 @@ priv fn describe_continuous_backups_match(f: distilled.Failure) -> distilled.Mat
 pub fn describe_continuous_backups(req: DescribeContinuousBackupsInput) -> DescribeContinuousBackupsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -878,9 +856,7 @@ priv fn describe_contributor_insights_match(f: distilled.Failure) -> distilled.M
 pub fn describe_contributor_insights(req: DescribeContributorInsightsInput) -> DescribeContributorInsightsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -916,7 +892,7 @@ pub fn describe_contributor_insights(req: DescribeContributorInsightsInput) -> D
 /// traffic privacy</a>.</p>
 pub fn describe_endpoints(req: DescribeEndpointsRequest) -> DescribeEndpointsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let content = http.ClientBody.Json { data: "{}" }
@@ -943,9 +919,7 @@ priv fn describe_export_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_export(req: DescribeExportInput) -> DescribeExportOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ExportNotFoundException, InternalServerError, LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.export_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -992,9 +966,7 @@ priv fn describe_global_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_global_table(req: DescribeGlobalTableInput) -> DescribeGlobalTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { GlobalTableNotFoundException, InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.global_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1041,9 +1013,7 @@ priv fn describe_global_table_settings_match(f: distilled.Failure) -> distilled.
 pub fn describe_global_table_settings(req: DescribeGlobalTableSettingsInput) -> DescribeGlobalTableSettingsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { GlobalTableNotFoundException, InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.global_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1077,9 +1047,7 @@ priv fn describe_import_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_import(req: DescribeImportInput) -> DescribeImportOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ImportNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.import_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1113,9 +1081,7 @@ priv fn describe_kinesis_streaming_destination_match(f: distilled.Failure) -> di
 pub fn describe_kinesis_streaming_destination(req: DescribeKinesisStreamingDestinationInput) -> DescribeKinesisStreamingDestinationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1185,7 +1151,7 @@ priv fn describe_limits_match(f: distilled.Failure) -> distilled.Match {
 /// <code>DescribeLimits</code> Request element has no content.</p>
 pub fn describe_limits(req: DescribeLimitsInput) -> DescribeLimitsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let content = http.ClientBody.Json { data: "{}" }
@@ -1222,9 +1188,7 @@ priv fn describe_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_table(req: DescribeTableInput) -> DescribeTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1261,9 +1225,7 @@ priv fn describe_table_replica_auto_scaling_match(f: distilled.Failure) -> disti
 pub fn describe_table_replica_auto_scaling(req: DescribeTableReplicaAutoScalingInput) -> DescribeTableReplicaAutoScalingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1300,9 +1262,7 @@ priv fn describe_time_to_live_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_time_to_live(req: DescribeTimeToLiveInput) -> DescribeTimeToLiveOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1343,9 +1303,7 @@ priv fn disable_kinesis_streaming_destination_match(f: distilled.Failure) -> dis
 pub fn disable_kinesis_streaming_destination(req: KinesisStreamingDestinationInput) -> KinesisStreamingDestinationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1392,9 +1350,7 @@ priv fn enable_kinesis_streaming_destination_match(f: distilled.Failure) -> dist
 pub fn enable_kinesis_streaming_destination(req: KinesisStreamingDestinationInput) -> KinesisStreamingDestinationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1452,7 +1408,7 @@ priv fn execute_statement_match(f: distilled.Failure) -> distilled.Match {
 /// include <code>NextToken</code>.</p>
 pub fn execute_statement(req: ExecuteStatementInput) -> ExecuteStatementOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConditionalCheckFailedException, DuplicateItemException, InternalServerError, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionConflictException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { ConditionalCheckFailedException, DuplicateItemException, InternalServerError, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionConflictException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -1525,7 +1481,7 @@ priv fn execute_transaction_match(f: distilled.Failure) -> distilled.Match {
 /// API.</p> </note>
 pub fn execute_transaction(req: ExecuteTransactionInput) -> ExecuteTransactionOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { IdempotentParameterMismatchException, InternalServerError, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionCanceledException, TransactionInProgressException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { IdempotentParameterMismatchException, InternalServerError, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionCanceledException, TransactionInProgressException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_request_token)?
@@ -1580,9 +1536,7 @@ priv fn export_table_to_point_in_time_match(f: distilled.Failure) -> distilled.M
 pub fn export_table_to_point_in_time(req: ExportTableToPointInTimeInput) -> ExportTableToPointInTimeOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ExportConflictException, InternalServerError, InvalidExportTimeException, LimitExceededException, PointInTimeRecoveryUnavailableException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -1643,9 +1597,7 @@ priv fn get_item_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_item(req: GetItemInput) -> GetItemOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1729,9 +1681,7 @@ priv fn get_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, PolicyNotFoundException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1767,7 +1717,7 @@ priv fn import_table_match(f: distilled.Failure) -> distilled.Match {
 /// <p> Imports table data from an S3 bucket. </p>
 pub fn import_table(req: ImportTableInput) -> ImportTableOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { ImportConflictException, LimitExceededException, ResourceInUseException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { ImportConflictException, LimitExceededException, ResourceInUseException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1818,11 +1768,7 @@ priv fn list_backups_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_backups(req: ListBackupsInput) -> ListBackupsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.table_name is .Some(v) {
-        params.push(("ResourceArn", .Str { value: v.clone() }))
-    }
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1871,7 +1817,7 @@ priv fn list_bulk_operations_match(f: distilled.Failure) -> distilled.Match {
 /// are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 pub fn list_bulk_operations(req: ListBulkOperationsInput) -> ListBulkOperationsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -1899,7 +1845,7 @@ pub fn list_bulk_operations(req: ListBulkOperationsInput) -> ListBulkOperationsO
 /// Calls `f` with every page of `list_bulk_operations`. `f` stops the walk by failing.
 pub fn list_bulk_operations_pages(req: ListBulkOperationsInput, f: (move ListBulkOperationsOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/BulkOperationsSummaryList", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -1915,7 +1861,7 @@ pub fn list_bulk_operations_pages(req: ListBulkOperationsInput, f: (move ListBul
 /// Calls `f` with every item `list_bulk_operations` lists. `f` stops the walk by failing.
 pub fn list_bulk_operations_items(req: ListBulkOperationsInput, f: (move BulkOperationSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/BulkOperationsSummaryList", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -1941,11 +1887,7 @@ priv fn list_contributor_insights_match(f: distilled.Failure) -> distilled.Match
 pub fn list_contributor_insights(req: ListContributorInsightsInput) -> ListContributorInsightsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.table_name is .Some(v) {
-        params.push(("ResourceArn", .Str { value: v.clone() }))
-    }
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2005,11 +1947,7 @@ priv fn list_exports_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_exports(req: ListExportsInput) -> ListExportsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.table_arn is .Some(v) {
-        params.push(("ResourceArn", .Str { value: v.clone() }))
-    }
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2071,7 +2009,7 @@ priv fn list_global_tables_match(f: distilled.Failure) -> distilled.Match {
 /// global tables</a>.</p> </important>
 pub fn list_global_tables(req: ListGlobalTablesInput) -> ListGlobalTablesOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -2111,11 +2049,7 @@ priv fn list_imports_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_imports(req: ListImportsInput) -> ListImportsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { LimitExceededException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.table_arn is .Some(v) {
-        params.push(("ResourceArn", .Str { value: v.clone() }))
-    }
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2167,7 +2101,7 @@ priv fn list_tables_match(f: distilled.Failure) -> distilled.Match {
 /// names.</p>
 pub fn list_tables(req: ListTablesInput) -> ListTablesOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -2203,7 +2137,7 @@ pub fn list_tables(req: ListTablesInput) -> ListTablesOutput
 /// Calls `f` with every page of `list_tables`. `f` stops the walk by failing.
 pub fn list_tables_pages(req: ListTablesInput, f: (move ListTablesOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "ExclusiveStartTableName", "/LastEvaluatedTableName", "/TableNames", "-", .None, if req.exclusive_start_table_name is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.exclusive_start_table_name = .Some(c.clone()) } }
@@ -2219,7 +2153,7 @@ pub fn list_tables_pages(req: ListTablesInput, f: (move ListTablesOutput) -> () 
 /// Calls `f` with every item `list_tables` lists. `f` stops the walk by failing.
 pub fn list_tables_items(req: ListTablesInput, f: (move str) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { InternalServerError, InvalidEndpointException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "ExclusiveStartTableName", "/LastEvaluatedTableName", "/TableNames", "-", .None, if req.exclusive_start_table_name is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.exclusive_start_table_name = .Some(c.clone()) } }
@@ -2248,9 +2182,7 @@ priv fn list_tags_of_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_of_resource(req: ListTagsOfResourceInput) -> ListTagsOfResourceOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2314,9 +2246,7 @@ priv fn put_item_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_item(req: PutItemInput) -> PutItemOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConditionalCheckFailedException, InternalServerError, InvalidEndpointException, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, ReplicatedWriteConflictException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionConflictException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2393,9 +2323,7 @@ priv fn put_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_resource_policy(req: PutResourcePolicyInput) -> PutResourcePolicyOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, PolicyNotFoundException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2478,9 +2406,7 @@ priv fn query_match(f: distilled.Failure) -> distilled.Match {
 pub fn query(req: QueryInput) -> QueryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2614,9 +2540,7 @@ priv fn restore_table_from_backup_match(f: distilled.Failure) -> distilled.Match
 pub fn restore_table_from_backup(req: RestoreTableFromBackupInput) -> RestoreTableFromBackupOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { BackupInUseException, BackupNotFoundException, InternalServerError, InvalidEndpointException, LimitExceededException, TableAlreadyExistsException, TableInUseException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.target_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2684,9 +2608,7 @@ priv fn restore_table_to_point_in_time_match(f: distilled.Failure) -> distilled.
 pub fn restore_table_to_point_in_time(req: RestoreTableToPointInTimeInput) -> RestoreTableToPointInTimeOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, InvalidRestoreTimeException, LimitExceededException, PointInTimeRecoveryUnavailableException, TableAlreadyExistsException, TableInUseException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.target_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2774,9 +2696,7 @@ priv fn scan_match(f: distilled.Failure) -> distilled.Match {
 pub fn scan(req: ScanInput) -> ScanOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2912,10 +2832,7 @@ priv fn search_vectors_match(f: distilled.Failure) -> distilled.Match {
 pub fn search_vectors(req: SearchVectorsInput) -> SearchVectorsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("IsSearchOperation", .Bool { value: true }))
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint_for(.Some(true))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2974,9 +2891,7 @@ priv fn start_bulk_put_items_match(f: distilled.Failure) -> distilled.Match {
 pub fn start_bulk_put_items(req: StartBulkPutItemsInput) -> StartBulkPutItemsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { IdempotentParameterMismatchException, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -3037,9 +2952,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3093,7 +3006,7 @@ priv fn transact_get_items_match(f: distilled.Failure) -> distilled.Match {
 /// of the items in the transaction exceeded 4 MB.</p> </li> </ul>
 pub fn transact_get_items(req: TransactGetItemsInput) -> TransactGetItemsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionCanceledException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionCanceledException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
@@ -3179,7 +3092,7 @@ priv fn transact_write_items_match(f: distilled.Failure) -> distilled.Match {
 /// invalid data format.</p> </li> </ul>
 pub fn transact_write_items(req: TransactWriteItemsInput) -> TransactWriteItemsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { IdempotentParameterMismatchException, InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionCanceledException, TransactionInProgressException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { IdempotentParameterMismatchException, InternalServerError, InvalidEndpointException, ProvisionedThroughputExceededException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionCanceledException, TransactionInProgressException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let token = distilled.idempotency_key(req.client_request_token)?
@@ -3246,9 +3159,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3297,9 +3208,7 @@ priv fn update_continuous_backups_match(f: distilled.Failure) -> distilled.Match
 pub fn update_continuous_backups(req: UpdateContinuousBackupsInput) -> UpdateContinuousBackupsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ContinuousBackupsUnavailableException, InternalServerError, InvalidEndpointException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3343,9 +3252,7 @@ priv fn update_contributor_insights_match(f: distilled.Failure) -> distilled.Mat
 pub fn update_contributor_insights(req: UpdateContributorInsightsInput) -> UpdateContributorInsightsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3415,9 +3322,7 @@ priv fn update_global_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_global_table(req: UpdateGlobalTableInput) -> UpdateGlobalTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { GlobalTableNotFoundException, InternalServerError, InvalidEndpointException, ReplicaAlreadyExistsException, ReplicaNotFoundException, TableNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.global_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3472,9 +3377,7 @@ priv fn update_global_table_settings_match(f: distilled.Failure) -> distilled.Ma
 pub fn update_global_table_settings(req: UpdateGlobalTableSettingsInput) -> UpdateGlobalTableSettingsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { GlobalTableNotFoundException, IndexNotFoundException, InternalServerError, InvalidEndpointException, LimitExceededException, ReplicaNotFoundException, ResourceInUseException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.global_table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3532,9 +3435,7 @@ priv fn update_item_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_item(req: UpdateItemInput) -> UpdateItemOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ConditionalCheckFailedException, InternalServerError, InvalidEndpointException, ItemCollectionSizeLimitExceededException, ProvisionedThroughputExceededException, ReplicatedWriteConflictException, RequestLimitExceeded, ResourceNotFoundException, ThrottlingException, TransactionConflictException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3599,9 +3500,7 @@ priv fn update_kinesis_streaming_destination_match(f: distilled.Failure) -> dist
 pub fn update_kinesis_streaming_destination(req: UpdateKinesisStreamingDestinationInput) -> UpdateKinesisStreamingDestinationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3671,9 +3570,7 @@ priv fn update_table_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_table(req: UpdateTableInput) -> UpdateTableOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3730,9 +3627,7 @@ priv fn update_table_replica_auto_scaling_match(f: distilled.Failure) -> distill
 pub fn update_table_replica_auto_scaling(req: UpdateTableReplicaAutoScalingInput) -> UpdateTableReplicaAutoScalingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3793,9 +3688,7 @@ priv fn update_time_to_live_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_time_to_live(req: UpdateTimeToLiveInput) -> UpdateTimeToLiveOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InternalServerError, InvalidEndpointException, LimitExceededException, ResourceInUseException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ResourceArn", .Str { value: req.table_name.clone() }))
-    let to = aws.dynamodb.endpoint_for(params)?
+    let to = aws.dynamodb.endpoint()?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>

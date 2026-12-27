@@ -41,9 +41,7 @@ priv fn add_tags_to_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn add_tags_to_certificate(req: AddTagsToCertificateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, InvalidParameterException, InvalidTagException, ResourceNotFoundException, TagPolicyException, ThrottlingException, TooManyTagsException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -94,9 +92,7 @@ priv fn create_acme_domain_validation_match(f: distilled.Failure) -> distilled.M
 pub fn create_acme_domain_validation(req: CreateAcmeDomainValidationRequest) -> CreateAcmeDomainValidationResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let token = distilled.idempotency_key(req.idempotency_token)?
     let w = std.json.Writer.new()
@@ -149,9 +145,7 @@ priv fn create_acme_endpoint_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_acme_endpoint(req: CreateAcmeEndpointRequest) -> CreateAcmeEndpointResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let token = distilled.idempotency_key(req.idempotency_token)?
     let w = std.json.Writer.new()
@@ -205,9 +199,7 @@ priv fn create_acme_external_account_binding_match(f: distilled.Failure) -> dist
 pub fn create_acme_external_account_binding(req: CreateAcmeExternalAccountBindingRequest) -> CreateAcmeExternalAccountBindingResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let token = distilled.idempotency_key(req.idempotency_token)?
     let w = std.json.Writer.new()
@@ -258,9 +250,7 @@ priv fn delete_acme_domain_validation_match(f: distilled.Failure) -> distilled.M
 pub fn delete_acme_domain_validation(req: DeleteAcmeDomainValidationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -305,9 +295,7 @@ priv fn delete_acme_endpoint_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_acme_endpoint(req: DeleteAcmeEndpointRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -350,9 +338,7 @@ priv fn delete_acme_external_account_binding_match(f: distilled.Failure) -> dist
 pub fn delete_acme_external_account_binding(req: DeleteAcmeExternalAccountBindingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -413,9 +399,7 @@ priv fn delete_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_certificate(req: DeleteCertificateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InvalidArnException, ResourceInUseException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -466,9 +450,7 @@ priv fn delete_member_certificate_match(f: distilled.Failure) -> distilled.Match
 pub fn delete_member_certificate(req: DeleteMemberCertificateInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -519,9 +501,7 @@ priv fn delete_member_certificate_authority_match(f: distilled.Failure) -> disti
 pub fn delete_member_certificate_authority(req: DeleteMemberCertificateAuthorityInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -567,9 +547,7 @@ priv fn describe_acme_account_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_acme_account(req: DescribeAcmeAccountRequest) -> DescribeAcmeAccountResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -614,9 +592,7 @@ priv fn describe_acme_domain_validation_match(f: distilled.Failure) -> distilled
 pub fn describe_acme_domain_validation(req: DescribeAcmeDomainValidationRequest) -> DescribeAcmeDomainValidationResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -660,9 +636,7 @@ priv fn describe_acme_endpoint_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_acme_endpoint(req: DescribeAcmeEndpointRequest) -> DescribeAcmeEndpointResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -706,9 +680,7 @@ priv fn describe_acme_external_account_binding_match(f: distilled.Failure) -> di
 pub fn describe_acme_external_account_binding(req: DescribeAcmeExternalAccountBindingRequest) -> DescribeAcmeExternalAccountBindingResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -749,9 +721,7 @@ priv fn describe_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn describe_certificate(req: DescribeCertificateRequest) -> DescribeCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -800,9 +770,7 @@ priv fn export_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn export_certificate(req: ExportCertificateRequest) -> ExportCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, RequestInProgressException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -842,9 +810,7 @@ priv fn get_account_configuration_match(f: distilled.Failure) -> distilled.Match
 pub fn get_account_configuration(req: GetAccountConfigurationRequest) -> GetAccountConfigurationResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let content = http.ClientBody.Json { data: "{}" }
     let headers: Vec<(str, str)> = []
@@ -880,9 +846,7 @@ priv fn get_acme_external_account_binding_credentials_match(f: distilled.Failure
 pub fn get_acme_external_account_binding_credentials(req: GetAcmeExternalAccountBindingCredentialsRequest) -> GetAcmeExternalAccountBindingCredentialsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -928,9 +892,7 @@ priv fn get_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, RequestInProgressException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -980,9 +942,7 @@ priv fn get_inventory_configuration_match(f: distilled.Failure) -> distilled.Mat
 pub fn get_inventory_configuration(req: GetInventoryConfigurationInput) -> GetInventoryConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let content = http.ClientBody.Json { data: "{}" }
     let headers: Vec<(str, str)> = []
@@ -1036,9 +996,7 @@ priv fn get_inventory_insights_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_inventory_insights(req: GetInventoryInsightsInput) -> GetInventoryInsightsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1114,9 +1072,7 @@ priv fn import_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn import_certificate(req: ImportCertificateRequest) -> ImportCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InvalidArnException, InvalidParameterException, InvalidTagException, LimitExceededException, ResourceNotFoundException, TagPolicyException, TooManyTagsException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1168,9 +1124,7 @@ priv fn list_acme_accounts_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_acme_accounts(req: ListAcmeAccountsRequest) -> ListAcmeAccountsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1249,9 +1203,7 @@ priv fn list_acme_domain_validations_match(f: distilled.Failure) -> distilled.Ma
 pub fn list_acme_domain_validations(req: ListAcmeDomainValidationsRequest) -> ListAcmeDomainValidationsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1330,9 +1282,7 @@ priv fn list_acme_endpoints_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_acme_endpoints(req: ListAcmeEndpointsRequest) -> ListAcmeEndpointsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1409,9 +1359,7 @@ priv fn list_acme_external_account_bindings_match(f: distilled.Failure) -> disti
 pub fn list_acme_external_account_bindings(req: ListAcmeExternalAccountBindingsRequest) -> ListAcmeExternalAccountBindingsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1492,9 +1440,7 @@ priv fn list_certificate_domain_validations_match(f: distilled.Failure) -> disti
 pub fn list_certificate_domain_validations(req: ListCertificateDomainValidationsRequest) -> ListCertificateDomainValidationsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InvalidArgsException, ResourceNotFoundException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1576,9 +1522,7 @@ priv fn list_certificates_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArgsException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1681,9 +1625,7 @@ priv fn list_inventory_findings_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_inventory_findings(req: ListInventoryFindingsInput) -> ListInventoryFindingsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1775,9 +1717,7 @@ priv fn list_inventory_related_resources_match(f: distilled.Failure) -> distille
 pub fn list_inventory_related_resources(req: ListInventoryRelatedResourcesInput) -> ListInventoryRelatedResourcesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1867,9 +1807,7 @@ priv fn list_inventory_usages_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_inventory_usages(req: ListInventoryUsagesInput) -> ListInventoryUsagesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1948,9 +1886,7 @@ priv fn list_tags_for_certificate_match(f: distilled.Failure) -> distilled.Match
 pub fn list_tags_for_certificate(req: ListTagsForCertificateRequest) -> ListTagsForCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1989,9 +1925,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForResourceResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2034,9 +1968,7 @@ priv fn put_account_configuration_match(f: distilled.Failure) -> distilled.Match
 pub fn put_account_configuration(req: PutAccountConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2131,9 +2063,7 @@ priv fn put_inventory_configuration_match(f: distilled.Failure) -> distilled.Mat
 pub fn put_inventory_configuration(req: PutInventoryConfigurationInput) -> PutInventoryConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2190,9 +2120,7 @@ priv fn remove_tags_from_certificate_match(f: distilled.Failure) -> distilled.Ma
 pub fn remove_tags_from_certificate(req: RemoveTagsFromCertificateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, InvalidParameterException, InvalidTagException, ResourceNotFoundException, TagPolicyException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2242,9 +2170,7 @@ priv fn renew_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn renew_certificate(req: RenewCertificateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, RequestInProgressException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2316,9 +2242,7 @@ priv fn renew_member_certificate_match(f: distilled.Failure) -> distilled.Match 
 pub fn renew_member_certificate(req: RenewMemberCertificateInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2375,9 +2299,7 @@ priv fn request_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn request_certificate(req: RequestCertificateRequest) -> RequestCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, InvalidDomainValidationOptionsException, InvalidParameterException, InvalidTagException, LimitExceededException, TagPolicyException, TooManyTagsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2441,9 +2363,7 @@ priv fn resend_validation_email_match(f: distilled.Failure) -> distilled.Match {
 pub fn resend_validation_email(req: ResendValidationEmailRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidArnException, InvalidDomainValidationOptionsException, InvalidStateException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2495,9 +2415,7 @@ priv fn restore_member_certificate_authority_match(f: distilled.Failure) -> dist
 pub fn restore_member_certificate_authority(req: RestoreMemberCertificateAuthorityInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2543,9 +2461,7 @@ priv fn revoke_acme_account_match(f: distilled.Failure) -> distilled.Match {
 pub fn revoke_acme_account(req: RevokeAcmeAccountRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2593,9 +2509,7 @@ priv fn revoke_acme_external_account_binding_match(f: distilled.Failure) -> dist
 pub fn revoke_acme_external_account_binding(req: RevokeAcmeExternalAccountBindingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2643,9 +2557,7 @@ priv fn revoke_certificate_match(f: distilled.Failure) -> distilled.Match {
 pub fn revoke_certificate(req: RevokeCertificateRequest) -> RevokeCertificateResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InvalidArnException, ResourceInUseException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2698,9 +2610,7 @@ priv fn revoke_member_certificate_match(f: distilled.Failure) -> distilled.Match
 pub fn revoke_member_certificate(req: RevokeMemberCertificateInput) -> RevokeMemberCertificateOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2752,9 +2662,7 @@ priv fn revoke_member_issued_certificate_match(f: distilled.Failure) -> distille
 pub fn revoke_member_issued_certificate(req: RevokeMemberIssuedCertificateInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2801,9 +2709,7 @@ priv fn search_certificates_match(f: distilled.Failure) -> distilled.Match {
 pub fn search_certificates(req: SearchCertificatesRequest) -> SearchCertificatesResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2897,9 +2803,7 @@ priv fn search_inventory_match(f: distilled.Failure) -> distilled.Match {
 pub fn search_inventory(req: SearchInventoryInput) -> SearchInventoryOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -2982,9 +2886,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { ResourceNotFoundException, ServiceQuotaExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3025,9 +2927,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3069,9 +2969,7 @@ priv fn update_acme_domain_validation_match(f: distilled.Failure) -> distilled.M
 pub fn update_acme_domain_validation(req: UpdateAcmeDomainValidationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3118,9 +3016,7 @@ priv fn update_acme_endpoint_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_acme_endpoint(req: UpdateAcmeEndpointRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-ACME" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-ACME"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3171,9 +3067,7 @@ priv fn update_certificate_options_match(f: distilled.Failure) -> distilled.Matc
 pub fn update_certificate_options(req: UpdateCertificateOptionsRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { ConflictException, InvalidArnException, InvalidStateException, LimitExceededException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3254,9 +3148,7 @@ priv fn update_member_certificate_authority_match(f: distilled.Failure) -> disti
 pub fn update_member_certificate_authority(req: UpdateMemberCertificateAuthorityInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -3310,9 +3202,7 @@ priv fn update_member_certificate_options_match(f: distilled.Failure) -> distill
 pub fn update_member_certificate_options(req: UpdateMemberCertificateOptionsInput) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("ServiceType", .Str { value: "ACM-INVENTORY" }))
-    let to = aws.acm.endpoint_for(params)?
+    let to = aws.acm.endpoint_for(.Some("ACM-INVENTORY"))?
     let target: str = "/"
     let w = std.json.Writer.new()
     w.object { w =>

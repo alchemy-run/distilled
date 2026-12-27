@@ -83,10 +83,8 @@ priv fn create_event_source_match(f: distilled.Failure) -> distilled.Match {
 /// operation is idempotent: retries that use the same ClientToken return the same result.</p>
 pub fn create_event_source(req: CreateEventSourceRequest) -> CreateEventSourceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConcurrentModificationException, IdempotentParameterMismatchException, InvalidStateException, LimitExceededException, ResourceAlreadyExistsException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ConcurrentModificationException, IdempotentParameterMismatchException, InvalidStateException, LimitExceededException, ResourceAlreadyExistsException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/CreateEventSource"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -145,10 +143,8 @@ priv fn create_subscriber_match(f: distilled.Failure) -> distilled.Match {
 /// MskSubscriberActive waiter).</p>
 pub fn create_subscriber(req: CreateSubscriberRequest) -> CreateSubscriberResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConcurrentModificationException, IdempotentParameterMismatchException, InvalidStateException, LimitExceededException, ResourceAlreadyExistsException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ConcurrentModificationException, IdempotentParameterMismatchException, InvalidStateException, LimitExceededException, ResourceAlreadyExistsException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/CreateSubscriber"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -213,10 +209,8 @@ priv fn delete_event_bus_match(f: distilled.Failure) -> distilled.Match {
 /// deleted.</p>
 pub fn delete_event_bus(req: DeleteEventBusRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConcurrentModificationException, InvalidStateException, ResourceInUseException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ConcurrentModificationException, InvalidStateException, ResourceInUseException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/DeleteEventBus"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -304,10 +298,8 @@ priv fn delete_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Deletes the named resource policy attached to an event bus.</p>
 pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> DeleteResourcePolicyResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConcurrentModificationException, ConflictException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ConcurrentModificationException, ConflictException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/DeleteResourcePolicy"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -392,10 +384,8 @@ priv fn describe_event_bus_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Returns the full configuration and lifecycle state of an event bus.</p>
 pub fn describe_event_bus(req: DescribeEventBusRequest) -> DescribeEventBusResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/DescribeEventBus"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -515,10 +505,8 @@ priv fn get_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 /// ResourceNotFoundException when the event bus or the named policy does not exist.</p>
 pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/GetResourcePolicy"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -638,12 +626,8 @@ priv fn list_event_sources_match(f: distilled.Failure) -> distilled.Match {
 /// configuration.</p>
 pub fn list_event_sources(req: ListEventSourcesRequest) -> ListEventSourcesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.event_bus_arn is .Some(v) {
-        params.push(("EventBusArn", .Str { value: v.clone() }))
-    }
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/ListEventSources"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -676,7 +660,7 @@ pub fn list_event_sources(req: ListEventSourcesRequest) -> ListEventSourcesRespo
 /// Calls `f` with every page of `list_event_sources`. `f` stops the walk by failing.
 pub fn list_event_sources_pages(req: ListEventSourcesRequest, f: (move ListEventSourcesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/EventSources", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -692,7 +676,7 @@ pub fn list_event_sources_pages(req: ListEventSourcesRequest, f: (move ListEvent
 /// Calls `f` with every item `list_event_sources` lists. `f` stops the walk by failing.
 pub fn list_event_sources_items(req: ListEventSourcesRequest, f: (move EventSourceSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/EventSources", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -720,10 +704,8 @@ priv fn list_resource_policies_match(f: distilled.Failure) -> distilled.Match {
 /// ID). Use GetResourcePolicy to retrieve a policy document.</p>
 pub fn list_resource_policies(req: ListResourcePoliciesRequest) -> ListResourcePoliciesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/ListResourcePolicies"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -755,7 +737,7 @@ pub fn list_resource_policies(req: ListResourcePoliciesRequest) -> ListResourceP
 /// Calls `f` with every page of `list_resource_policies`. `f` stops the walk by failing.
 pub fn list_resource_policies_pages(req: ListResourcePoliciesRequest, f: (move ListResourcePoliciesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/PolicySummaries", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -771,7 +753,7 @@ pub fn list_resource_policies_pages(req: ListResourcePoliciesRequest, f: (move L
 /// Calls `f` with every item `list_resource_policies` lists. `f` stops the walk by failing.
 pub fn list_resource_policies_items(req: ListResourcePoliciesRequest, f: (move ResourcePolicySummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/PolicySummaries", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -800,12 +782,8 @@ priv fn list_subscribers_match(f: distilled.Failure) -> distilled.Match {
 /// retrieve full configuration.</p>
 pub fn list_subscribers(req: ListSubscribersRequest) -> ListSubscribersResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.event_bus_arn is .Some(v) {
-        params.push(("EventBusArn", .Str { value: v.clone() }))
-    }
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/ListSubscribers"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -838,7 +816,7 @@ pub fn list_subscribers(req: ListSubscribersRequest) -> ListSubscribersResponse
 /// Calls `f` with every page of `list_subscribers`. `f` stops the walk by failing.
 pub fn list_subscribers_pages(req: ListSubscribersRequest, f: (move ListSubscribersResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/Subscribers", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -854,7 +832,7 @@ pub fn list_subscribers_pages(req: ListSubscribersRequest, f: (move ListSubscrib
 /// Calls `f` with every item `list_subscribers` lists. `f` stops the walk by failing.
 pub fn list_subscribers_items(req: ListSubscribersRequest, f: (move SubscriberSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
+    fails { ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/Subscribers", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -926,10 +904,8 @@ priv fn put_events_match(f: distilled.Failure) -> distilled.Match {
 /// request.</p>
 pub fn put_events(req: PutEventsRequest) -> PutEventsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { InternalException, InvalidStateException, ResourceNotFoundException, AccessDeniedException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { InternalException, InvalidStateException, ResourceNotFoundException, AccessDeniedException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/PutEvents"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -978,10 +954,8 @@ priv fn put_raw_events_match(f: distilled.Failure) -> distilled.Match {
 /// request.</p>
 pub fn put_raw_events(req: PutRawEventsRequest) -> PutRawEventsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { InvalidStateException, ResourceNotFoundException, SchemaRegistryUnavailableException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { InvalidStateException, ResourceNotFoundException, SchemaRegistryUnavailableException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/PutRawEvents"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1036,10 +1010,8 @@ priv fn put_resource_policy_match(f: distilled.Failure) -> distilled.Match {
 /// cannot be disabled.</p>
 pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConcurrentModificationException, ConflictException, PolicyLengthExceededException, PublicPolicyException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.resource_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ConcurrentModificationException, ConflictException, PolicyLengthExceededException, PublicPolicyException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/PutResourcePolicy"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -1303,10 +1275,8 @@ priv fn update_event_bus_match(f: distilled.Failure) -> distilled.Match {
 /// ACTIVE when the change is applied. Fields omitted from the request are left unchanged.</p>
 pub fn update_event_bus(req: UpdateEventBusRequest) -> UpdateEventBusResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { ConcurrentModificationException, InvalidStateException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("EventBusArn", .Str { value: req.event_bus_arn.clone() }))
-    let to = aws.eventbridgev2.endpoint_for(params)?
+    fails { ConcurrentModificationException, InvalidStateException, ResourceNotFoundException, AccessDeniedException, InternalException, InvalidInputException, ThrottlingException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    let to = aws.eventbridgev2.endpoint()?
     let target: str = "/service/AWSEventsV2/operation/UpdateEventBus"
     let w = std.json.Writer.new()
     w.object { w =>

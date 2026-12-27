@@ -36,16 +36,12 @@ priv fn delete_key_read(res: http.ClientResponse, mode: distilled.Mode) -> Resul
 pub fn delete_key(req: DeleteKeyRequest) -> DeleteKeyResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("KvsARN", .Str { value: req.kvs_arn.clone() }))
-    let to = aws.cloudfront_keyvaluestore.endpoint_for(params)?
+    let to = aws.cloudfront_keyvaluestore.endpoint_for(.Some(req.kvs_arn.clone()))?
     let target: str = "/key-value-stores/"
     distilled.push_label(mut target, "KvsARN", req.kvs_arn)?
     target.push("/keys/")
     distilled.push_label(mut target, "Key", req.key)?
-    let named: Vec<str> = []
-    named.push(req.kvs_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.kvs_arn)
     let headers: Vec<(str, str)> = []
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
@@ -89,14 +85,10 @@ priv fn describe_key_value_store_read(res: http.ClientResponse, mode: distilled.
 pub fn describe_key_value_store(req: DescribeKeyValueStoreRequest) -> DescribeKeyValueStoreResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("KvsARN", .Str { value: req.kvs_arn.clone() }))
-    let to = aws.cloudfront_keyvaluestore.endpoint_for(params)?
+    let to = aws.cloudfront_keyvaluestore.endpoint_for(.Some(req.kvs_arn.clone()))?
     let target: str = "/key-value-stores/"
     distilled.push_label(mut target, "KvsARN", req.kvs_arn)?
-    let named: Vec<str> = []
-    named.push(req.kvs_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.kvs_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.DescribeKeyValueStore", method: "CloudFrontKeyValueStore/DescribeKeyValueStore", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}"))] })
     if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn))], [], [], [("ETag", "etag")]) }
@@ -129,16 +121,12 @@ priv fn get_key_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_key(req: GetKeyRequest) -> GetKeyResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("KvsARN", .Str { value: req.kvs_arn.clone() }))
-    let to = aws.cloudfront_keyvaluestore.endpoint_for(params)?
+    let to = aws.cloudfront_keyvaluestore.endpoint_for(.Some(req.kvs_arn.clone()))?
     let target: str = "/key-value-stores/"
     distilled.push_label(mut target, "KvsARN", req.kvs_arn)?
     target.push("/keys/")
     distilled.push_label(mut target, "Key", req.key)?
-    let named: Vec<str> = []
-    named.push(req.kvs_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.kvs_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.GetKey", method: "CloudFrontKeyValueStore/GetKey", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys/{Key}"))] })
     if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn)), ("Key", distilled.to_value(req.key))], [], ["Value"], []) }
@@ -173,9 +161,7 @@ priv fn list_keys_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("KvsARN", .Str { value: req.kvs_arn.clone() }))
-    let to = aws.cloudfront_keyvaluestore.endpoint_for(params)?
+    let to = aws.cloudfront_keyvaluestore.endpoint_for(.Some(req.kvs_arn.clone()))?
     let target: str = "/key-value-stores/"
     distilled.push_label(mut target, "KvsARN", req.kvs_arn)?
     target.push("/keys")
@@ -185,9 +171,7 @@ pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     if req.max_results is .Some(v) {
         distilled.push_query(mut target, "MaxResults", "${v}")
     }
-    let named: Vec<str> = []
-    named.push(req.kvs_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.kvs_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.ListKeys", method: "CloudFrontKeyValueStore/ListKeys", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys"))] })
     if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["Value"], []) }
@@ -266,16 +250,12 @@ priv fn put_key_read(res: http.ClientResponse, mode: distilled.Mode) -> Result<P
 pub fn put_key(req: PutKeyRequest) -> PutKeyResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("KvsARN", .Str { value: req.kvs_arn.clone() }))
-    let to = aws.cloudfront_keyvaluestore.endpoint_for(params)?
+    let to = aws.cloudfront_keyvaluestore.endpoint_for(.Some(req.kvs_arn.clone()))?
     let target: str = "/key-value-stores/"
     distilled.push_label(mut target, "KvsARN", req.kvs_arn)?
     target.push("/keys/")
     distilled.push_label(mut target, "Key", req.key)?
-    let named: Vec<str> = []
-    named.push(req.kvs_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.kvs_arn)
     let w = std.json.Writer.new()
     w.object { w =>
         w.field("Value", req.value)
@@ -329,15 +309,11 @@ priv fn update_keys_read(res: http.ClientResponse, mode: distilled.Mode) -> Resu
 pub fn update_keys(req: UpdateKeysRequest) -> UpdateKeysResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("KvsARN", .Str { value: req.kvs_arn.clone() }))
-    let to = aws.cloudfront_keyvaluestore.endpoint_for(params)?
+    let to = aws.cloudfront_keyvaluestore.endpoint_for(.Some(req.kvs_arn.clone()))?
     let target: str = "/key-value-stores/"
     distilled.push_label(mut target, "KvsARN", req.kvs_arn)?
     target.push("/keys")
-    let named: Vec<str> = []
-    named.push(req.kvs_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.kvs_arn)
     let w = std.json.Writer.new()
     w.object { w =>
         w.field_opt("Puts", req.puts)

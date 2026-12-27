@@ -35,7 +35,7 @@ priv fn associate_email_identity_certificate_match(f: distilled.Failure) -> dist
 /// <code>DEPROVISIONING</code> state.</p>
 pub fn associate_email_identity_certificate(req: AssociateEmailIdentityCertificateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/identity/certificates"
     let w = std.json.Writer.new()
@@ -79,7 +79,7 @@ priv fn batch_get_metric_data_match(f: distilled.Failure) -> distilled.Match {
 /// batches per second (cumulative).</p>
 pub fn batch_get_metric_data(req: BatchGetMetricDataRequest) -> BatchGetMetricDataResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, InternalServiceErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, InternalServiceErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/metrics/batch"
     let w = std.json.Writer.new()
@@ -156,7 +156,7 @@ priv fn create_configuration_set_match(f: distilled.Failure) -> distilled.Match 
 /// an email, all of the rules in that configuration set are applied to the email. </p>
 pub fn create_configuration_set(req: CreateConfigurationSetRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, ConcurrentModificationException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, ConcurrentModificationException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/configuration-sets"
     let w = std.json.Writer.new()
@@ -297,7 +297,7 @@ priv fn create_contact_list_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Creates a contact list.</p>
 pub fn create_contact_list(req: CreateContactListRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/contact-lists"
     let w = std.json.Writer.new()
@@ -344,7 +344,7 @@ priv fn create_custom_verification_email_template_match(f: distilled.Failure) ->
 /// execute this operation no more than once per second.</p>
 pub fn create_custom_verification_email_template(req: CreateCustomVerificationEmailTemplateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/custom-verification-email-templates"
     let w = std.json.Writer.new()
@@ -393,7 +393,7 @@ priv fn create_dedicated_ip_pool_match(f: distilled.Failure) -> distilled.Match 
 /// is sent from one of the addresses in the associated pool.</p>
 pub fn create_dedicated_ip_pool(req: CreateDedicatedIpPoolRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, ConcurrentModificationException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, ConcurrentModificationException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/dedicated-ip-pools"
     let w = std.json.Writer.new()
@@ -446,7 +446,7 @@ priv fn create_deliverability_test_report_match(f: distilled.Failure) -> distill
 /// results of the test.</p>
 pub fn create_deliverability_test_report(req: CreateDeliverabilityTestReportRequest) -> CreateDeliverabilityTestReportResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccountSuspendedException, BadRequestException, ConcurrentModificationException, LimitExceededException, MailFromDomainNotVerifiedException, MessageRejected, NotFoundException, SendingPausedException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccountSuspendedException, BadRequestException, ConcurrentModificationException, LimitExceededException, MailFromDomainNotVerifiedException, MessageRejected, NotFoundException, SendingPausedException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/deliverability-dashboard/test"
     let w = std.json.Writer.new()
@@ -588,7 +588,7 @@ priv fn create_email_identity_match(f: distilled.Failure) -> distilled.Match {
 /// configuration set with the email identity that you're verifying.</p>
 pub fn create_email_identity(req: CreateEmailIdentityRequest) -> CreateEmailIdentityResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, ConcurrentModificationException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, ConcurrentModificationException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/identities"
     let w = std.json.Writer.new()
@@ -682,7 +682,7 @@ priv fn create_email_template_match(f: distilled.Failure) -> distilled.Match {
 /// SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 pub fn create_email_template(req: CreateEmailTemplateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/templates"
     let w = std.json.Writer.new()
@@ -729,7 +729,7 @@ priv fn create_export_job_match(f: distilled.Failure) -> distilled.Match {
 /// can execute this operation no more than once per second.</p>
 pub fn create_export_job(req: CreateExportJobRequest) -> CreateExportJobResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/export-jobs"
     let w = std.json.Writer.new()
@@ -766,7 +766,7 @@ priv fn create_import_job_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Creates an import job for a data destination.</p>
 pub fn create_import_job(req: CreateImportJobRequest) -> CreateImportJobResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/import-jobs"
     let w = std.json.Writer.new()
@@ -807,7 +807,7 @@ priv fn create_multi_region_endpoint_match(f: distilled.Failure) -> distilled.Ma
 /// where the resource has been created and where it can be managed. </p>
 pub fn create_multi_region_endpoint(req: CreateMultiRegionEndpointRequest) -> CreateMultiRegionEndpointResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/multi-region-endpoints"
     let w = std.json.Writer.new()
@@ -853,7 +853,7 @@ priv fn create_tenant_match(f: distilled.Failure) -> distilled.Match {
 /// account-level suppression list.</p>
 pub fn create_tenant(req: CreateTenantRequest) -> CreateTenantResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants"
     let w = std.json.Writer.new()
@@ -897,7 +897,7 @@ priv fn create_tenant_resource_association_match(f: distilled.Failure) -> distil
 /// maintaining isolation in email sending operations.</p>
 pub fn create_tenant_resource_association(req: CreateTenantResourceAssociationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants/resources"
     let w = std.json.Writer.new()
@@ -1338,7 +1338,7 @@ priv fn delete_tenant_match(f: distilled.Failure) -> distilled.Match {
 /// are removed, but the resources themselves are not deleted.</p>
 pub fn delete_tenant(req: DeleteTenantRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants/delete"
     let w = std.json.Writer.new()
@@ -1378,7 +1378,7 @@ priv fn delete_tenant_resource_association_match(f: distilled.Failure) -> distil
 /// that tenant's email sending operations.</p>
 pub fn delete_tenant_resource_association(req: DeleteTenantResourceAssociationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants/resources/delete"
     let w = std.json.Writer.new()
@@ -1422,7 +1422,7 @@ priv fn disassociate_email_identity_certificate_match(f: distilled.Failure) -> d
 /// only when the specified email identity doesn't exist.</p>
 pub fn disassociate_email_identity_certificate(req: DisassociateEmailIdentityCertificateRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/identity/certificates/delete"
     let w = std.json.Writer.new()
@@ -1459,7 +1459,7 @@ priv fn get_account_match(f: distilled.Failure) -> distilled.Match {
 /// in the current Amazon Web Services Region.</p>
 pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -1489,7 +1489,7 @@ priv fn get_blacklist_reports_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Retrieve a list of the blacklists that your dedicated IP addresses appear on.</p>
 pub fn get_blacklist_reports(req: GetBlacklistReportsRequest) -> GetBlacklistReportsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/deliverability-dashboard/blacklist-report"
     for item in req.blacklist_item_names { distilled.push_query(mut target, "BlacklistItemNames", item) }
@@ -1765,7 +1765,7 @@ priv fn get_dedicated_ips_match(f: distilled.Failure) -> distilled.Match {
 /// account.</p>
 pub fn get_dedicated_ips(req: GetDedicatedIpsRequest) -> GetDedicatedIpsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/dedicated-ips"
     if req.pool_name is .Some(v) {
@@ -1794,7 +1794,7 @@ pub fn get_dedicated_ips(req: GetDedicatedIpsRequest) -> GetDedicatedIpsResponse
 /// Calls `f` with every page of `get_dedicated_ips`. `f` stops the walk by failing.
 pub fn get_dedicated_ips_pages(req: GetDedicatedIpsRequest, f: (move GetDedicatedIpsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -1826,7 +1826,7 @@ priv fn get_deliverability_dashboard_options_match(f: distilled.Failure) -> dist
 /// SES Pricing</a>.</p>
 pub fn get_deliverability_dashboard_options(req: GetDeliverabilityDashboardOptionsRequest) -> GetDeliverabilityDashboardOptionsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, LimitExceededException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/deliverability-dashboard"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -1956,7 +1956,7 @@ priv fn get_email_address_insights_match(f: distilled.Failure) -> distilled.Matc
 /// record checks, mailbox existence, and other deliverability factors.</p>
 pub fn get_email_address_insights(req: GetEmailAddressInsightsRequest) -> GetEmailAddressInsightsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/email-address-insights"
     let w = std.json.Writer.new()
@@ -2138,7 +2138,7 @@ priv fn get_health_match(f: distilled.Failure) -> distilled.Match {
 /// the issues that lower its score and the recommendations that fix them.</p>
 pub fn get_health(req: GetHealthRequest) -> GetHealthResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, InternalServiceErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, InternalServiceErrorException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/vdm/health"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -2384,7 +2384,7 @@ priv fn get_tenant_match(f: distilled.Failure) -> distilled.Match {
 /// timestamp, tags, sending status, and suppression attributes.</p>
 pub fn get_tenant(req: GetTenantRequest) -> GetTenantResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants/get"
     let w = std.json.Writer.new()
@@ -2423,7 +2423,7 @@ priv fn list_configuration_sets_match(f: distilled.Failure) -> distilled.Match {
 /// configuration set are applied to the email.</p>
 pub fn list_configuration_sets(req: ListConfigurationSetsRequest) -> ListConfigurationSetsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/list-configuration-sets"
     let w = std.json.Writer.new()
@@ -2450,7 +2450,7 @@ pub fn list_configuration_sets(req: ListConfigurationSetsRequest) -> ListConfigu
 /// Calls `f` with every page of `list_configuration_sets`. `f` stops the walk by failing.
 pub fn list_configuration_sets_pages(req: ListConfigurationSetsRequest, f: (move ListConfigurationSetsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2477,7 +2477,7 @@ priv fn list_contact_lists_match(f: distilled.Failure) -> distilled.Match {
 /// regardless of the number of contacts returned.</p>
 pub fn list_contact_lists(req: ListContactListsRequest) -> ListContactListsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/contact-lists"
     if req.page_size is .Some(v) {
@@ -2502,7 +2502,7 @@ pub fn list_contact_lists(req: ListContactListsRequest) -> ListContactListsRespo
 /// Calls `f` with every page of `list_contact_lists`. `f` stops the walk by failing.
 pub fn list_contact_lists_pages(req: ListContactListsRequest, f: (move ListContactListsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2590,7 +2590,7 @@ priv fn list_custom_verification_email_templates_match(f: distilled.Failure) -> 
 /// execute this operation no more than once per second.</p>
 pub fn list_custom_verification_email_templates(req: ListCustomVerificationEmailTemplatesRequest) -> ListCustomVerificationEmailTemplatesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/custom-verification-email-templates"
     if req.next_token is .Some(v) {
@@ -2615,7 +2615,7 @@ pub fn list_custom_verification_email_templates(req: ListCustomVerificationEmail
 /// Calls `f` with every page of `list_custom_verification_email_templates`. `f` stops the walk by failing.
 pub fn list_custom_verification_email_templates_pages(req: ListCustomVerificationEmailTemplatesRequest, f: (move ListCustomVerificationEmailTemplatesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2641,7 +2641,7 @@ priv fn list_dedicated_ip_pools_match(f: distilled.Failure) -> distilled.Match {
 /// current Region.</p>
 pub fn list_dedicated_ip_pools(req: ListDedicatedIpPoolsRequest) -> ListDedicatedIpPoolsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/dedicated-ip-pools"
     if req.next_token is .Some(v) {
@@ -2666,7 +2666,7 @@ pub fn list_dedicated_ip_pools(req: ListDedicatedIpPoolsRequest) -> ListDedicate
 /// Calls `f` with every page of `list_dedicated_ip_pools`. `f` stops the walk by failing.
 pub fn list_dedicated_ip_pools_pages(req: ListDedicatedIpPoolsRequest, f: (move ListDedicatedIpPoolsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2695,7 +2695,7 @@ priv fn list_deliverability_test_reports_match(f: distilled.Failure) -> distille
 /// <code>GetDeliverabilityTestReport</code> operation to view the results.</p>
 pub fn list_deliverability_test_reports(req: ListDeliverabilityTestReportsRequest) -> ListDeliverabilityTestReportsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/deliverability-dashboard/test-reports"
     if req.next_token is .Some(v) {
@@ -2721,7 +2721,7 @@ pub fn list_deliverability_test_reports(req: ListDeliverabilityTestReportsReques
 /// Calls `f` with every page of `list_deliverability_test_reports`. `f` stops the walk by failing.
 pub fn list_deliverability_test_reports_pages(req: ListDeliverabilityTestReportsRequest, f: (move ListDeliverabilityTestReportsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2808,7 +2808,7 @@ priv fn list_email_identities_match(f: distilled.Failure) -> distilled.Match {
 /// that are associated with Amazon SES and Amazon Pinpoint.</p>
 pub fn list_email_identities(req: ListEmailIdentitiesRequest) -> ListEmailIdentitiesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/list-identities"
     let w = std.json.Writer.new()
@@ -2835,7 +2835,7 @@ pub fn list_email_identities(req: ListEmailIdentitiesRequest) -> ListEmailIdenti
 /// Calls `f` with every page of `list_email_identities`. `f` stops the walk by failing.
 pub fn list_email_identities_pages(req: ListEmailIdentitiesRequest, f: (move ListEmailIdentitiesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2869,7 +2869,7 @@ priv fn list_email_identity_certificates_match(f: distilled.Failure) -> distille
 /// to retrieve the next set of results.</p>
 pub fn list_email_identity_certificates(req: ListEmailIdentityCertificatesRequest) -> ListEmailIdentityCertificatesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/identity/certificates/list"
     let w = std.json.Writer.new()
@@ -2897,7 +2897,7 @@ pub fn list_email_identity_certificates(req: ListEmailIdentityCertificatesReques
 /// Calls `f` with every page of `list_email_identity_certificates`. `f` stops the walk by failing.
 pub fn list_email_identity_certificates_pages(req: ListEmailIdentityCertificatesRequest, f: (move ListEmailIdentityCertificatesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/Certificates", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2913,7 +2913,7 @@ pub fn list_email_identity_certificates_pages(req: ListEmailIdentityCertificates
 /// Calls `f` with every item `list_email_identity_certificates` lists. `f` stops the walk by failing.
 pub fn list_email_identity_certificates_items(req: ListEmailIdentityCertificatesRequest, f: (move IdentityCertificate) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/Certificates", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2941,7 +2941,7 @@ priv fn list_email_templates_match(f: distilled.Failure) -> distilled.Match {
 /// Services Region.</p> <p>You can execute this operation no more than once per second.</p>
 pub fn list_email_templates(req: ListEmailTemplatesRequest) -> ListEmailTemplatesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/templates"
     if req.next_token is .Some(v) {
@@ -2966,7 +2966,7 @@ pub fn list_email_templates(req: ListEmailTemplatesRequest) -> ListEmailTemplate
 /// Calls `f` with every page of `list_email_templates`. `f` stops the walk by failing.
 pub fn list_email_templates_pages(req: ListEmailTemplatesRequest, f: (move ListEmailTemplatesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2991,7 +2991,7 @@ priv fn list_export_jobs_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Lists all of the export jobs.</p>
 pub fn list_export_jobs(req: ListExportJobsRequest) -> ListExportJobsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/list-export-jobs"
     let w = std.json.Writer.new()
@@ -3019,7 +3019,7 @@ pub fn list_export_jobs(req: ListExportJobsRequest) -> ListExportJobsResponse
 /// Calls `f` with every page of `list_export_jobs`. `f` stops the walk by failing.
 pub fn list_export_jobs_pages(req: ListExportJobsRequest, f: (move ListExportJobsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3044,7 +3044,7 @@ priv fn list_import_jobs_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Lists all of the import jobs.</p>
 pub fn list_import_jobs(req: ListImportJobsRequest) -> ListImportJobsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/import-jobs/list"
     let w = std.json.Writer.new()
@@ -3071,7 +3071,7 @@ pub fn list_import_jobs(req: ListImportJobsRequest) -> ListImportJobsResponse
 /// Calls `f` with every page of `list_import_jobs`. `f` stops the walk by failing.
 pub fn list_import_jobs_pages(req: ListImportJobsRequest, f: (move ListImportJobsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3098,7 +3098,7 @@ priv fn list_multi_region_endpoints_match(f: distilled.Failure) -> distilled.Mat
 /// listed.</p>
 pub fn list_multi_region_endpoints(req: ListMultiRegionEndpointsRequest) -> ListMultiRegionEndpointsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/multi-region-endpoints"
     if req.next_token is .Some(v) {
@@ -3123,7 +3123,7 @@ pub fn list_multi_region_endpoints(req: ListMultiRegionEndpointsRequest) -> List
 /// Calls `f` with every page of `list_multi_region_endpoints`. `f` stops the walk by failing.
 pub fn list_multi_region_endpoints_pages(req: ListMultiRegionEndpointsRequest, f: (move ListMultiRegionEndpointsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/MultiRegionEndpoints", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3139,7 +3139,7 @@ pub fn list_multi_region_endpoints_pages(req: ListMultiRegionEndpointsRequest, f
 /// Calls `f` with every item `list_multi_region_endpoints` lists. `f` stops the walk by failing.
 pub fn list_multi_region_endpoints_items(req: ListMultiRegionEndpointsRequest, f: (move MultiRegionEndpoint) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/MultiRegionEndpoints", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3250,7 +3250,7 @@ priv fn list_recommendations_match(f: distilled.Failure) -> distilled.Match {
 /// Services Region.</p> <p>You can execute this operation no more than once per second.</p>
 pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendationsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/vdm/recommendations"
     let w = std.json.Writer.new()
@@ -3278,7 +3278,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
 /// Calls `f` with every page of `list_recommendations`. `f` stops the walk by failing.
 pub fn list_recommendations_pages(req: ListRecommendationsRequest, f: (move ListRecommendationsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3307,7 +3307,7 @@ priv fn list_reputation_entities_match(f: distilled.Failure) -> distilled.Match 
 /// all entities and their current reputation status.</p>
 pub fn list_reputation_entities(req: ListReputationEntitiesRequest) -> ListReputationEntitiesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/reputation/entities"
     let w = std.json.Writer.new()
@@ -3334,7 +3334,7 @@ pub fn list_reputation_entities(req: ListReputationEntitiesRequest) -> ListReput
 /// Calls `f` with every page of `list_reputation_entities`. `f` stops the walk by failing.
 pub fn list_reputation_entities_pages(req: ListReputationEntitiesRequest, f: (move ListReputationEntitiesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/ReputationEntities", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3350,7 +3350,7 @@ pub fn list_reputation_entities_pages(req: ListReputationEntitiesRequest, f: (mo
 /// Calls `f` with every item `list_reputation_entities` lists. `f` stops the walk by failing.
 pub fn list_reputation_entities_items(req: ListReputationEntitiesRequest, f: (move ReputationEntity) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/ReputationEntities", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3382,7 +3382,7 @@ priv fn list_resource_tenants_match(f: distilled.Failure) -> distilled.Match {
 /// or email template.</p>
 pub fn list_resource_tenants(req: ListResourceTenantsRequest) -> ListResourceTenantsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/resources/tenants/list"
     let w = std.json.Writer.new()
@@ -3410,7 +3410,7 @@ pub fn list_resource_tenants(req: ListResourceTenantsRequest) -> ListResourceTen
 /// Calls `f` with every page of `list_resource_tenants`. `f` stops the walk by failing.
 pub fn list_resource_tenants_pages(req: ListResourceTenantsRequest, f: (move ListResourceTenantsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/ResourceTenants", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3426,7 +3426,7 @@ pub fn list_resource_tenants_pages(req: ListResourceTenantsRequest, f: (move Lis
 /// Calls `f` with every item `list_resource_tenants` lists. `f` stops the walk by failing.
 pub fn list_resource_tenants_items(req: ListResourceTenantsRequest, f: (move ResourceTenantMetadata) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/ResourceTenants", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3458,7 +3458,7 @@ priv fn list_suppressed_destinations_match(f: distilled.Failure) -> distilled.Ma
 /// suppression list.</p>
 pub fn list_suppressed_destinations(req: ListSuppressedDestinationsRequest) -> ListSuppressedDestinationsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, InvalidNextTokenException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, InvalidNextTokenException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/suppression/addresses"
     if req.tenant_name is .Some(v) {
@@ -3497,7 +3497,7 @@ pub fn list_suppressed_destinations(req: ListSuppressedDestinationsRequest) -> L
 /// Calls `f` with every page of `list_suppressed_destinations`. `f` stops the walk by failing.
 pub fn list_suppressed_destinations_pages(req: ListSuppressedDestinationsRequest, f: (move ListSuppressedDestinationsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, InvalidNextTokenException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, InvalidNextTokenException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "-", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3528,7 +3528,7 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 /// descriptor within a tag key.</p>
 pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForResourceResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tags"
     distilled.push_query(mut target, "ResourceArn", req.resource_arn)
@@ -3562,7 +3562,7 @@ priv fn list_tenant_resources_match(f: distilled.Failure) -> distilled.Match {
 /// the specified tenant. You can optionally filter the results by resource type.</p>
 pub fn list_tenant_resources(req: ListTenantResourcesRequest) -> ListTenantResourcesResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants/resources/list"
     let w = std.json.Writer.new()
@@ -3591,7 +3591,7 @@ pub fn list_tenant_resources(req: ListTenantResourcesRequest) -> ListTenantResou
 /// Calls `f` with every page of `list_tenant_resources`. `f` stops the walk by failing.
 pub fn list_tenant_resources_pages(req: ListTenantResourcesRequest, f: (move ListTenantResourcesResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/TenantResources", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3607,7 +3607,7 @@ pub fn list_tenant_resources_pages(req: ListTenantResourcesRequest, f: (move Lis
 /// Calls `f` with every item `list_tenant_resources` lists. `f` stops the walk by failing.
 pub fn list_tenant_resources_items(req: ListTenantResourcesRequest, f: (move TenantResource) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/TenantResources", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3636,7 +3636,7 @@ priv fn list_tenants_match(f: distilled.Failure) -> distilled.Match {
 /// creation timestamp.</p>
 pub fn list_tenants(req: ListTenantsRequest) -> ListTenantsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenants/list"
     let w = std.json.Writer.new()
@@ -3663,7 +3663,7 @@ pub fn list_tenants(req: ListTenantsRequest) -> ListTenantsResponse
 /// Calls `f` with every page of `list_tenants`. `f` stops the walk by failing.
 pub fn list_tenants_pages(req: ListTenantsRequest, f: (move ListTenantsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/Tenants", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3679,7 +3679,7 @@ pub fn list_tenants_pages(req: ListTenantsRequest, f: (move ListTenantsResponse)
 /// Calls `f` with every item `list_tenants` lists. `f` stops the walk by failing.
 pub fn list_tenants_items(req: ListTenantsRequest, f: (move TenantInfo) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/Tenants", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -3706,7 +3706,7 @@ priv fn put_account_dedicated_ip_warmup_attributes_match(f: distilled.Failure) -
 /// <p>Enable or disable the automatic warm-up feature for dedicated IP addresses.</p>
 pub fn put_account_dedicated_ip_warmup_attributes(req: PutAccountDedicatedIpWarmupAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/dedicated-ips/warmup"
     let w = std.json.Writer.new()
@@ -3744,7 +3744,7 @@ priv fn put_account_delivery_attributes_match(f: distilled.Failure) -> distilled
 /// queued for delivery keep the mode that they were sent with.</p>
 pub fn put_account_delivery_attributes(req: PutAccountDeliveryAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/delivery"
     let w = std.json.Writer.new()
@@ -3780,7 +3780,7 @@ priv fn put_account_details_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Update your Amazon SES account details.</p>
 pub fn put_account_details(req: PutAccountDetailsRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ConflictException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ConflictException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/details"
     let w = std.json.Writer.new()
@@ -3822,7 +3822,7 @@ priv fn put_account_pricing_attributes_match(f: distilled.Failure) -> distilled.
 /// <p>Set the pricing plan for your Amazon SES account.</p>
 pub fn put_account_pricing_attributes(req: PutAccountPricingAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ConflictException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ConflictException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/pricing-attributes"
     let w = std.json.Writer.new()
@@ -3857,7 +3857,7 @@ priv fn put_account_sending_attributes_match(f: distilled.Failure) -> distilled.
 /// <p>Enable or disable the ability of your account to send email.</p>
 pub fn put_account_sending_attributes(req: PutAccountSendingAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/sending"
     let w = std.json.Writer.new()
@@ -3891,7 +3891,7 @@ priv fn put_account_suppression_attributes_match(f: distilled.Failure) -> distil
 /// <p>Change the settings for the account-level suppression list.</p>
 pub fn put_account_suppression_attributes(req: PutAccountSuppressionAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/suppression"
     let w = std.json.Writer.new()
@@ -3927,7 +3927,7 @@ priv fn put_account_vdm_attributes_match(f: distilled.Failure) -> distilled.Matc
 /// than once per second.</p>
 pub fn put_account_vdm_attributes(req: PutAccountVdmAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/account/vdm"
     let w = std.json.Writer.new()
@@ -4384,7 +4384,7 @@ priv fn put_deliverability_dashboard_option_match(f: distilled.Failure) -> disti
 /// href="http://aws.amazon.com/ses/pricing/">Amazon SES Pricing</a>.</p>
 pub fn put_deliverability_dashboard_option(req: PutDeliverabilityDashboardOptionRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { AlreadyExistsException, BadRequestException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AlreadyExistsException, BadRequestException, LimitExceededException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/deliverability-dashboard"
     let w = std.json.Writer.new()
@@ -4637,7 +4637,7 @@ priv fn put_suppressed_destination_match(f: distilled.Failure) -> distilled.Matc
 /// <code>TenantName</code>, the address is added to the account-level suppression list.</p>
 pub fn put_suppressed_destination(req: PutSuppressedDestinationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/suppression/addresses"
     let w = std.json.Writer.new()
@@ -4680,7 +4680,7 @@ priv fn put_tenant_suppression_attributes_match(f: distilled.Failure) -> distill
 /// the account-level suppression list.</p>
 pub fn put_tenant_suppression_attributes(req: PutTenantSuppressionAttributesRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tenant/suppression"
     let w = std.json.Writer.new()
@@ -4726,11 +4726,7 @@ priv fn send_bulk_email_match(f: distilled.Failure) -> distilled.Match {
 pub fn send_bulk_email(req: SendBulkEmailRequest) -> SendBulkEmailResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccountSuspendedException, BadRequestException, LimitExceededException, MailFromDomainNotVerifiedException, MessageRejected, NotFoundException, SendingPausedException, TooManyRequestsException, SendingRateExceeded, DailyQuotaExceeded, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.endpoint_id is .Some(v) {
-        params.push(("EndpointId", .Str { value: v.clone() }))
-    }
-    let to = aws.sesv2.endpoint_for(params)?
+    let to = aws.sesv2.endpoint_for(req.endpoint_id)?
     let target: str = "/v2/email/outbound-bulk-emails"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -4794,7 +4790,7 @@ priv fn send_custom_verification_email_match(f: distilled.Failure) -> distilled.
 /// execute this operation no more than once per second.</p>
 pub fn send_custom_verification_email(req: SendCustomVerificationEmailRequest) -> SendCustomVerificationEmailResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, LimitExceededException, MailFromDomainNotVerifiedException, MessageRejected, NotFoundException, SendingPausedException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, LimitExceededException, MailFromDomainNotVerifiedException, MessageRejected, NotFoundException, SendingPausedException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/outbound-custom-verification-emails"
     let w = std.json.Writer.new()
@@ -4853,11 +4849,7 @@ priv fn send_email_match(f: distilled.Failure) -> distilled.Match {
 pub fn send_email(req: SendEmailRequest) -> SendEmailResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccountSuspendedException, BadRequestException, LimitExceededException, MailFromDomainNotVerifiedException, MessageRejected, NotFoundException, SendingPausedException, TooManyRequestsException, SendingRateExceeded, DailyQuotaExceeded, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    if req.endpoint_id is .Some(v) {
-        params.push(("EndpointId", .Str { value: v.clone() }))
-    }
-    let to = aws.sesv2.endpoint_for(params)?
+    let to = aws.sesv2.endpoint_for(req.endpoint_id)?
     let target: str = "/v2/email/outbound-emails"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -4920,7 +4912,7 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 /// key.</p>
 pub fn tag_resource(req: TagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ConcurrentModificationException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ConcurrentModificationException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tags"
     let w = std.json.Writer.new()
@@ -5001,7 +4993,7 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Remove one or more tags (keys and values) from a specified resource.</p>
 pub fn untag_resource(req: UntagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, ConcurrentModificationException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, ConcurrentModificationException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/tags"
     distilled.push_query(mut target, "ResourceArn", req.resource_arn)
@@ -5037,7 +5029,7 @@ priv fn update_configuration_set_match(f: distilled.Failure) -> distilled.Match 
 /// unchanged.</p>
 pub fn update_configuration_set(req: UpdateConfigurationSetRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
-    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { BadRequestException, NotFoundException, TooManyRequestsException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.sesv2.endpoint()?
     let target: str = "/v2/email/update-configuration-sets"
     let w = std.json.Writer.new()

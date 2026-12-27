@@ -32,6 +32,7 @@ import {
   servedEndpoints,
 } from "../packages/dev/src/codegen/blood-client.ts";
 import { graphqlErrors, graphqlToSmithy } from "../packages/dev/src/codegen/blood-graphql.ts";
+import { emitPartitions } from "../packages/dev/src/codegen/blood-rules.ts";
 import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
 import {
   generateApiErrors,
@@ -1114,10 +1115,9 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
     const { partitions } = JSON.parse(
       readFileSync(path.join(repo, "packages/s3/src/rules-engine/partitions.json"), "utf8"),
     );
-    const listed = partitions.map((p: any) => ({ ...p, regions: Object.keys(p.regions) }));
     write(
       "partitions.blood",
-      `${GENERATED} by pnpm generate:blood. Do not edit.\nnamespace aws.rules\n\n/// AWS's partitions: the regions of each, and its DNS suffixes.\npub const PARTITIONS: str = ${str(JSON.stringify(listed))}\n`,
+      `${GENERATED} by pnpm generate:blood. Do not edit.\nnamespace aws.rules\n\n${emitPartitions(partitions, str).join("\n")}\n`,
     );
   }
   if (pkg === "google") {

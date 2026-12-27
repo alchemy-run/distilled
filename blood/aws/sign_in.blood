@@ -189,7 +189,7 @@ priv fn renew(key: distilled.PrivateKey, client: str, refresh: str, at: str) -> 
     needs { http.Client, std.sys.Clock, std.sys.Random } fails { Miss } {
     let config = at_region(.None, at)
     let base: str = provide { Credentials.Of(config.clone()) } {
-        try { aws.signin.endpoint_for([("IsControlPlane", .Bool { value: false })])?.base_url.clone() } catch { _ => fail Miss { message: "the region $at has no sign-in endpoint" } }
+        try { aws.signin.endpoint_for(.Some(false), .None)?.base_url.clone() } catch { _ => fail Miss { message: "the region $at has no sign-in endpoint" } }
     }
     let proof = try { dpop_proof(key, "$base/v1/token")? } catch { _ => fail Miss { message: "Failed to generate a DPoP proof from the login token. Please re-authenticate using `aws login`.", last: true } }
     config.headers = [("dpop", proof)]

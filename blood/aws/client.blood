@@ -55,37 +55,25 @@ pub layer Credentials.Of(move config: Config): Credentials {
 /// A service's endpoint. `url` and `signing` hold `{region}` where the region goes.
 pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
+    let at = config.aws_region.clone()
+    endpoint_of(move config, signing_name, rules.Place { url: url.replace("{region}", at), signing_region: .Some(signing.replace("{region}", at)) })
+}
+
+/// The endpoint at `place`, signed as it says, or at the caller's own.
+pub fn endpoint_of(move config: Config, signing_name: str, move place: rules.Place) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         headers: config.headers.clone(), public_headers: names_of(config.headers),
         own_host: config.endpoint_url is .Some(_),
-        base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
+        base_url: config.endpoint_url ?? place.url,
         message_at: ["/message", "/Message", "/errorMessage", "/Error/Message", "/Errors/Error/Message"],
         code_at: ["/__type", "/code", "/Code", "/Error/Code", "/Errors/Error/Code"],
         code_header: "x-amzn-errortype", text_codes: true, list_messages: true, cloud_region: config.aws_region.clone(),
         sign: .SigV4(distilled.SigV4 {
             key_id: config.access_key_id, secret: config.secret_access_key, session_token: config.session_token,
-            aws_region: signing.replace("{region}", config.aws_region), signing_name: signing_name.clone(),
+            aws_region: place.signing_region ?? config.aws_region, signing_name: place.signing_name ?? signing_name, region_set: place.regions,
         }),
     }
     if config.authorization is .Some(key) { to.sign = .None; distilled.set_header(mut to, "authorization", "${key.expose()}") }
-    to
-}
-
-/// The endpoint a service's own rules give for a call.
-pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
-    let config = Credentials.resolve()?
-    let to = endpoint_at(signing_name, "https://unused.invalid", "{region}")?
-    if config.endpoint_url is .Some(_) { return to }
-    let all: Vec<(str, std.json.Value)> = [("Region", .Str { value: config.aws_region.clone() })]
-    for p in params { all.push(p.clone()) }
-    let place = aws.rules.resolve(rules, all)?
-    to.base_url = place.url.clone()
-    if to.sign is .SigV4(k) {
-        to.sign = .SigV4(distilled.SigV4 {
-            signing_name: place.signing_name ?? signing_name.clone(), aws_region: place.signing_region ?? k.aws_region.clone(),
-            region_set: place.regions, ..k.clone()
-        })
-    }
     to
 }
 

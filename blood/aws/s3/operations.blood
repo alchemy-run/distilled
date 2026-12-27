@@ -86,20 +86,14 @@ priv fn abort_multipart_upload_read(res: http.ClientResponse, mode: distilled.Mo
 pub fn abort_multipart_upload(req: AbortMultipartUploadRequest) -> AbortMultipartUploadOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchUpload, RequestLimitExceeded, SlowDown, NoSuchBucket, NotFoundShape, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?x-id=AbortMultipartUpload")
     distilled.push_query(mut target, "uploadId", req.upload_id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -245,19 +239,13 @@ priv fn complete_multipart_upload_read(res: http.ClientResponse, mode: distilled
 pub fn complete_multipart_upload(req: CompleteMultipartUploadRequest) -> CompleteMultipartUploadOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchUpload, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     distilled.push_query(mut target, "uploadId", req.upload_id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let out: str = ""
     if req.multipart_upload is .Some(v) {
         out.push("<CompleteMultipartUpload xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -489,21 +477,13 @@ priv fn copy_object_read(res: http.ClientResponse, mode: distilled.Mode) -> Resu
 pub fn copy_object(req: CopyObjectRequest) -> CopyObjectOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ObjectNotInActiveTierError, RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, NoSuchKey, NoSuchVersion, InvalidRequest, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("DisableS3ExpressSessionAuth", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("CopySource", .Str { value: req.copy_source.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .Some(true))?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?x-id=CopyObject")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.metadata is .Some(v) {
         for key in v.keys_view() {
@@ -787,16 +767,10 @@ priv fn create_bucket_read(res: http.ClientResponse, mode: distilled.Mode) -> Re
 pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { BucketAlreadyExists, BucketAlreadyOwnedByYou, RequestLimitExceeded, SlowDown, IllegalLocationConstraintException, InvalidArgument, InvalidBucketName, InvalidLocationConstraint, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("DisableAccessPoints", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .Some(true), .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.create_bucket_configuration is .Some(v) {
         out.push("<CreateBucketConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -912,16 +886,11 @@ priv fn create_bucket_metadata_configuration_match(f: distilled.Failure) -> dist
 pub fn create_bucket_metadata_configuration(req: CreateBucketMetadataConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataConfiguration")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<MetadataConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<MetadataConfiguration>(req.metadata_configuration, mut out)
@@ -997,16 +966,11 @@ priv fn create_bucket_metadata_table_configuration_match(f: distilled.Failure) -
 pub fn create_bucket_metadata_table_configuration(req: CreateBucketMetadataTableConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataTable")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<MetadataTableConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<MetadataTableConfiguration>(req.metadata_table_configuration, mut out)
@@ -1257,19 +1221,13 @@ priv fn create_multipart_upload_read(res: http.ClientResponse, mode: distilled.M
 pub fn create_multipart_upload(req: CreateMultipartUploadRequest) -> CreateMultipartUploadOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?uploads")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.metadata is .Some(v) {
         for key in v.keys_view() {
@@ -1527,16 +1485,11 @@ priv fn create_session_read(res: http.ClientResponse, mode: distilled.Mode) -> R
 pub fn create_session(req: CreateSessionRequest) -> CreateSessionOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("DisableS3ExpressSessionAuth", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .Some(true))?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?session")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.session_mode is .Some(v) {
         headers.push(("x-amz-create-session-mode", v.to_str()))
@@ -1614,15 +1567,10 @@ priv fn delete_bucket_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_bucket(req: DeleteBucketRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, BucketNotEmpty, BucketHasAccessPointsAttached, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -1679,17 +1627,12 @@ priv fn delete_bucket_analytics_configuration_match(f: distilled.Failure) -> dis
 pub fn delete_bucket_analytics_configuration(req: DeleteBucketAnalyticsConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?analytics")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -1735,16 +1678,11 @@ priv fn delete_bucket_cors_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_bucket_cors(req: DeleteBucketCorsRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?cors")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -1811,16 +1749,11 @@ priv fn delete_bucket_encryption_match(f: distilled.Failure) -> distilled.Match 
 pub fn delete_bucket_encryption(req: DeleteBucketEncryptionRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?encryption")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -1876,17 +1809,12 @@ priv fn delete_bucket_intelligent_tiering_configuration_match(f: distilled.Failu
 pub fn delete_bucket_intelligent_tiering_configuration(req: DeleteBucketIntelligentTieringConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?intelligent-tiering")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -1964,17 +1892,12 @@ priv fn delete_bucket_inventory_configuration_match(f: distilled.Failure) -> dis
 pub fn delete_bucket_inventory_configuration(req: DeleteBucketInventoryConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?inventory")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2048,16 +1971,11 @@ priv fn delete_bucket_lifecycle_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_bucket_lifecycle(req: DeleteBucketLifecycleRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?lifecycle")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2114,16 +2032,11 @@ priv fn delete_bucket_metadata_configuration_match(f: distilled.Failure) -> dist
 pub fn delete_bucket_metadata_configuration(req: DeleteBucketMetadataConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataConfiguration")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2186,16 +2099,11 @@ priv fn delete_bucket_metadata_table_configuration_match(f: distilled.Failure) -
 pub fn delete_bucket_metadata_table_configuration(req: DeleteBucketMetadataTableConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataTable")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2276,17 +2184,12 @@ priv fn delete_bucket_metrics_configuration_match(f: distilled.Failure) -> disti
 pub fn delete_bucket_metrics_configuration(req: DeleteBucketMetricsConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metrics")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2330,16 +2233,11 @@ priv fn delete_bucket_ownership_controls_match(f: distilled.Failure) -> distille
 pub fn delete_bucket_ownership_controls(req: DeleteBucketOwnershipControlsRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?ownershipControls")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2418,16 +2316,11 @@ priv fn delete_bucket_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_bucket_policy(req: DeleteBucketPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, SignatureDoesNotMatch, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?policy")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2481,16 +2374,11 @@ priv fn delete_bucket_replication_match(f: distilled.Failure) -> distilled.Match
 pub fn delete_bucket_replication(req: DeleteBucketReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?replication")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2539,16 +2427,11 @@ priv fn delete_bucket_tagging_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_bucket_tagging(req: DeleteBucketTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?tagging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2600,16 +2483,11 @@ priv fn delete_bucket_website_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_bucket_website(req: DeleteBucketWebsiteRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?website")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -2731,10 +2609,7 @@ priv fn delete_object_read(res: http.ClientResponse, mode: distilled.Mode) -> Re
 pub fn delete_object(req: DeleteObjectRequest) -> DeleteObjectOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchKey, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -2743,10 +2618,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> DeleteObjectOutput
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.mfa is .Some(v) {
         headers.push(("x-amz-mfa", v.clone()))
@@ -2821,9 +2693,7 @@ priv fn delete_object_annotation_read(res: http.ClientResponse, mode: distilled.
 pub fn delete_object_annotation(req: DeleteObjectAnnotationRequest) -> DeleteObjectAnnotationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchBucket, NoSuchKey, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -2833,9 +2703,7 @@ pub fn delete_object_annotation(req: DeleteObjectAnnotationRequest) -> DeleteObj
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -2958,15 +2826,11 @@ priv fn delete_objects_read(res: http.ClientResponse, mode: distilled.Mode) -> R
 pub fn delete_objects(req: DeleteObjectsRequest) -> DeleteObjectsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?delete")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<Delete xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<Delete>(req.delete, mut out)
@@ -3041,9 +2905,7 @@ priv fn delete_object_tagging_read(res: http.ClientResponse, mode: distilled.Mod
 pub fn delete_object_tagging(req: DeleteObjectTaggingRequest) -> DeleteObjectTaggingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchKey, PermanentRedirect, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -3052,9 +2914,7 @@ pub fn delete_object_tagging(req: DeleteObjectTaggingRequest) -> DeleteObjectTag
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3110,16 +2970,11 @@ priv fn delete_public_access_block_match(f: distilled.Failure) -> distilled.Matc
 pub fn delete_public_access_block(req: DeletePublicAccessBlockRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?publicAccessBlock")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3155,15 +3010,11 @@ priv fn get_bucket_abac_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_abac(req: GetBucketAbacRequest) -> Option<AbacStatus>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?abac")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3229,16 +3080,11 @@ priv fn get_bucket_accelerate_configuration_read(res: http.ClientResponse, mode:
 pub fn get_bucket_accelerate_configuration(req: GetBucketAccelerateConfigurationRequest) -> GetBucketAccelerateConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?accelerate")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3299,16 +3145,11 @@ priv fn get_bucket_acl_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_acl(req: GetBucketAclRequest) -> GetBucketAclOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?acl")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3364,17 +3205,12 @@ priv fn get_bucket_analytics_configuration_match(f: distilled.Failure) -> distil
 pub fn get_bucket_analytics_configuration(req: GetBucketAnalyticsConfigurationRequest) -> Option<AnalyticsConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?analytics&x-id=GetBucketAnalyticsConfiguration")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3430,16 +3266,11 @@ priv fn get_bucket_cors_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_cors(req: GetBucketCorsRequest) -> GetBucketCorsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchCORSConfiguration, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?cors")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3487,16 +3318,11 @@ priv fn get_bucket_default_storage_class_match(f: distilled.Failure) -> distille
 pub fn get_bucket_default_storage_class(req: GetBucketDefaultStorageClassRequest) -> Option<DefaultStorageClassConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?default-storage-class")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3567,16 +3393,11 @@ priv fn get_bucket_encryption_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_encryption(req: GetBucketEncryptionRequest) -> Option<ServerSideEncryptionConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, ParseError, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?encryption")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3635,17 +3456,12 @@ priv fn get_bucket_intelligent_tiering_configuration_match(f: distilled.Failure)
 pub fn get_bucket_intelligent_tiering_configuration(req: GetBucketIntelligentTieringConfigurationRequest) -> Option<IntelligentTieringConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?intelligent-tiering&x-id=GetBucketIntelligentTieringConfiguration")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3723,17 +3539,12 @@ priv fn get_bucket_inventory_configuration_match(f: distilled.Failure) -> distil
 pub fn get_bucket_inventory_configuration(req: GetBucketInventoryConfigurationRequest) -> Option<InventoryConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?inventory&x-id=GetBucketInventoryConfiguration")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3830,16 +3641,11 @@ priv fn get_bucket_lifecycle_configuration_read(res: http.ClientResponse, mode: 
 pub fn get_bucket_lifecycle_configuration(req: GetBucketLifecycleConfigurationRequest) -> GetBucketLifecycleConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchLifecycleConfiguration, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?lifecycle")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3902,16 +3708,11 @@ priv fn get_bucket_location_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_location(req: GetBucketLocationRequest) -> GetBucketLocationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?location")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -3953,16 +3754,11 @@ priv fn get_bucket_logging_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_logging(req: GetBucketLoggingRequest) -> GetBucketLoggingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?logging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4020,16 +3816,11 @@ priv fn get_bucket_metadata_configuration_match(f: distilled.Failure) -> distill
 pub fn get_bucket_metadata_configuration(req: GetBucketMetadataConfigurationRequest) -> Option<GetBucketMetadataConfigurationResult>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataConfiguration")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4093,16 +3884,11 @@ priv fn get_bucket_metadata_table_configuration_match(f: distilled.Failure) -> d
 pub fn get_bucket_metadata_table_configuration(req: GetBucketMetadataTableConfigurationRequest) -> Option<GetBucketMetadataTableConfigurationResult>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataTable")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4183,17 +3969,12 @@ priv fn get_bucket_metrics_configuration_match(f: distilled.Failure) -> distille
 pub fn get_bucket_metrics_configuration(req: GetBucketMetricsConfigurationRequest) -> Option<MetricsConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metrics&x-id=GetBucketMetricsConfiguration")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4250,16 +4031,11 @@ priv fn get_bucket_notification_configuration_match(f: distilled.Failure) -> dis
 pub fn get_bucket_notification_configuration(req: GetBucketNotificationConfigurationRequest) -> NotificationConfiguration
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?notification")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4310,16 +4086,11 @@ priv fn get_bucket_ownership_controls_match(f: distilled.Failure) -> distilled.M
 pub fn get_bucket_ownership_controls(req: GetBucketOwnershipControlsRequest) -> Option<OwnershipControls>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, OwnershipControlsNotFoundError, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?ownershipControls")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4404,16 +4175,11 @@ priv fn get_bucket_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_policy(req: GetBucketPolicyRequest) -> Option<str>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchBucketPolicy, PermanentRedirect, SignatureDoesNotMatch, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?policy")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4469,16 +4235,11 @@ priv fn get_bucket_policy_status_match(f: distilled.Failure) -> distilled.Match 
 pub fn get_bucket_policy_status(req: GetBucketPolicyStatusRequest) -> Option<PolicyStatus>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?policyStatus")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4534,16 +4295,11 @@ priv fn get_bucket_replication_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_replication(req: GetBucketReplicationRequest) -> Option<ReplicationConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, ReplicationConfigurationNotFoundError, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?replication")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4587,16 +4343,11 @@ priv fn get_bucket_request_payment_match(f: distilled.Failure) -> distilled.Matc
 pub fn get_bucket_request_payment(req: GetBucketRequestPaymentRequest) -> GetBucketRequestPaymentOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?requestPayment")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4645,16 +4396,11 @@ priv fn get_bucket_tagging_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_tagging(req: GetBucketTaggingRequest) -> GetBucketTaggingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchTagSet, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?tagging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4703,16 +4449,11 @@ priv fn get_bucket_versioning_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_versioning(req: GetBucketVersioningRequest) -> GetBucketVersioningOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?versioning")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4762,16 +4503,11 @@ priv fn get_bucket_website_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_bucket_website(req: GetBucketWebsiteRequest) -> GetBucketWebsiteOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchWebsiteConfiguration, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?website")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -4923,10 +4659,7 @@ priv fn get_object_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_object(req: GetObjectRequest, f: ([u8]) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidObjectState, NoSuchKey, RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -4956,10 +4689,7 @@ pub fn get_object(req: GetObjectRequest, f: ([u8]) -> () fails E) -> http.Client
     if req.part_number is .Some(v) {
         distilled.push_query(mut target, "partNumber", "${v}")
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
         headers.push(("If-Match", v.clone()))
@@ -5064,10 +4794,7 @@ priv fn get_object_acl_read(res: http.ClientResponse, mode: distilled.Mode) -> R
 pub fn get_object_acl(req: GetObjectAclRequest) -> GetObjectAclOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchKey, RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5076,10 +4803,7 @@ pub fn get_object_acl(req: GetObjectAclRequest) -> GetObjectAclOutput
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -5129,10 +4853,7 @@ priv fn get_object_annotation_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_object_annotation(req: GetObjectAnnotationRequest, f: ([u8]) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchAnnotation, NoSuchBucket, NoSuchKey, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5142,10 +4863,7 @@ pub fn get_object_annotation(req: GetObjectAnnotationRequest, f: ([u8]) -> () fa
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -5307,9 +5025,7 @@ priv fn get_object_attributes_read(res: http.ClientResponse, mode: distilled.Mod
 pub fn get_object_attributes(req: GetObjectAttributesRequest) -> GetObjectAttributesOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchKey, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5318,9 +5034,7 @@ pub fn get_object_attributes(req: GetObjectAttributesRequest) -> GetObjectAttrib
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.max_parts is .Some(v) {
         headers.push(("x-amz-max-parts", "${v}"))
@@ -5385,9 +5099,7 @@ priv fn get_object_legal_hold_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_object_legal_hold(req: GetObjectLegalHoldRequest) -> Option<ObjectLockLegalHold>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, InvalidRequest, NoSuchKey, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5396,9 +5108,7 @@ pub fn get_object_legal_hold(req: GetObjectLegalHoldRequest) -> Option<ObjectLoc
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -5448,15 +5158,11 @@ priv fn get_object_lock_configuration_match(f: distilled.Failure) -> distilled.M
 pub fn get_object_lock_configuration(req: GetObjectLockConfigurationRequest) -> Option<ObjectLockConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, ObjectLockConfigurationNotFoundError, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?object-lock")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -5502,9 +5208,7 @@ priv fn get_object_retention_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_object_retention(req: GetObjectRetentionRequest) -> Option<ObjectLockRetention>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, InvalidRequest, NoSuchKey, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5513,9 +5217,7 @@ pub fn get_object_retention(req: GetObjectRetentionRequest) -> Option<ObjectLock
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -5584,9 +5286,7 @@ priv fn get_object_tagging_read(res: http.ClientResponse, mode: distilled.Mode) 
 pub fn get_object_tagging(req: GetObjectTaggingRequest) -> GetObjectTaggingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchKey, PermanentRedirect, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5595,9 +5295,7 @@ pub fn get_object_tagging(req: GetObjectTaggingRequest) -> GetObjectTaggingOutpu
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -5645,17 +5343,13 @@ priv fn get_object_torrent_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_object_torrent(req: GetObjectTorrentRequest, f: ([u8]) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?torrent")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -5756,10 +5450,7 @@ priv fn get_part_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_part(req: GetPartRequest, f: ([u8]) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidObjectState, NoSuchBucket, NoSuchPart, NoSuchUpload, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -5767,10 +5458,7 @@ pub fn get_part(req: GetPartRequest, f: ([u8]) -> () fails E) -> http.ClientHead
     target.push("?part")
     distilled.push_query(mut target, "uploadId", req.upload_id)
     distilled.push_query(mut target, "partNumber", "${req.part_number}")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.range is .Some(v) {
         headers.push(("Range", v.clone()))
@@ -5844,16 +5532,11 @@ priv fn get_public_access_block_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_public_access_block(req: GetPublicAccessBlockRequest) -> Option<PublicAccessBlockConfiguration>
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchPublicAccessBlockConfiguration, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?publicAccessBlock")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -5953,14 +5636,10 @@ priv fn head_bucket_read(res: http.ClientResponse, mode: distilled.Mode) -> Resu
 pub fn head_bucket(req: HeadBucketRequest) -> HeadBucketOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NotFoundShape, RequestLimitExceeded, SlowDown, ParseError, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -6141,10 +5820,7 @@ priv fn head_object_read(res: http.ClientResponse, mode: distilled.Mode) -> Resu
 pub fn head_object(req: HeadObjectRequest) -> HeadObjectOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NotFoundShape, RequestLimitExceeded, SlowDown, ParseError, NoSuchBucket, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -6173,10 +5849,7 @@ pub fn head_object(req: HeadObjectRequest) -> HeadObjectOutput
     if req.part_number is .Some(v) {
         distilled.push_query(mut target, "partNumber", "${v}")
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.if_match is .Some(v) {
         headers.push(("If-Match", v.clone()))
@@ -6273,19 +5946,14 @@ priv fn list_bucket_analytics_configurations_match(f: distilled.Failure) -> dist
 pub fn list_bucket_analytics_configurations(req: ListBucketAnalyticsConfigurationsRequest) -> ListBucketAnalyticsConfigurationsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?analytics&x-id=ListBucketAnalyticsConfigurations")
     if req.continuation_token is .Some(v) {
         distilled.push_query(mut target, "continuation-token", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -6341,19 +6009,14 @@ priv fn list_bucket_intelligent_tiering_configurations_match(f: distilled.Failur
 pub fn list_bucket_intelligent_tiering_configurations(req: ListBucketIntelligentTieringConfigurationsRequest) -> ListBucketIntelligentTieringConfigurationsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?intelligent-tiering&x-id=ListBucketIntelligentTieringConfigurations")
     if req.continuation_token is .Some(v) {
         distilled.push_query(mut target, "continuation-token", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -6436,19 +6099,14 @@ priv fn list_bucket_inventory_configurations_match(f: distilled.Failure) -> dist
 pub fn list_bucket_inventory_configurations(req: ListBucketInventoryConfigurationsRequest) -> ListBucketInventoryConfigurationsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?inventory&x-id=ListBucketInventoryConfigurations")
     if req.continuation_token is .Some(v) {
         distilled.push_query(mut target, "continuation-token", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -6533,19 +6191,14 @@ priv fn list_bucket_metrics_configurations_match(f: distilled.Failure) -> distil
 pub fn list_bucket_metrics_configurations(req: ListBucketMetricsConfigurationsRequest) -> ListBucketMetricsConfigurationsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metrics&x-id=ListBucketMetricsConfigurations")
     if req.continuation_token is .Some(v) {
         distilled.push_query(mut target, "continuation-token", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -6590,7 +6243,7 @@ priv fn list_buckets_match(f: distilled.Failure) -> distilled.Match {
 /// this value to <code>my%20%20file.txt</code>.</p> </important>
 pub fn list_buckets(req: ListBucketsRequest) -> ListBucketsOutput
     needs { distilled.Runtime, aws.Credentials }
-    fails { RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.s3.endpoint()?
     let target: str = "/"
     target.push("?x-id=ListBuckets")
@@ -6624,7 +6277,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> ListBucketsOutput
 /// Calls `f` with every page of `list_buckets`. `f` stops the walk by failing.
 pub fn list_buckets_pages(req: ListBucketsRequest, f: (move ListBucketsOutput) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let seen = distilled.Cursors.new()
     let _ = seen.follow(req.continuation_token)
@@ -6643,7 +6296,7 @@ pub fn list_buckets_pages(req: ListBucketsRequest, f: (move ListBucketsOutput) -
 /// Calls `f` with every item `list_buckets` lists. `f` stops the walk by failing.
 pub fn list_buckets_items(req: ListBucketsRequest, f: (move Bucket) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let seen = distilled.Cursors.new()
     let _ = seen.follow(req.continuation_token)
@@ -6695,9 +6348,7 @@ priv fn list_directory_buckets_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_directory_buckets(req: ListDirectoryBucketsRequest) -> ListDirectoryBucketsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.None, .None, .None, .Some(true), .None)?
     let target: str = "/"
     target.push("?x-id=ListDirectoryBuckets")
     if req.continuation_token is .Some(v) {
@@ -6853,12 +6504,7 @@ priv fn list_multipart_uploads_read(res: http.ClientResponse, mode: distilled.Mo
 pub fn list_multipart_uploads(req: ListMultipartUploadsRequest) -> ListMultipartUploadsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    if req.prefix is .Some(v) {
-        params.push(("Prefix", .Str { value: v.clone() }))
-    }
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?uploads")
@@ -6880,9 +6526,7 @@ pub fn list_multipart_uploads(req: ListMultipartUploadsRequest) -> ListMultipart
     if req.upload_id_marker is .Some(v) {
         distilled.push_query(mut target, "upload-id-marker", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -6939,9 +6583,7 @@ priv fn list_object_annotations_read(res: http.ClientResponse, mode: distilled.M
 pub fn list_object_annotations(req: ListObjectAnnotationsRequest) -> ListObjectAnnotationsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidPrefix, NoSuchBucket, NoSuchKey, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -6959,9 +6601,7 @@ pub fn list_object_annotations(req: ListObjectAnnotationsRequest) -> ListObjectA
     if req.continuation_token is .Some(v) {
         distilled.push_query(mut target, "continuation-token", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -7064,12 +6704,7 @@ priv fn list_objects_read(res: http.ClientResponse, mode: distilled.Mode) -> Res
 pub fn list_objects(req: ListObjectsRequest) -> ListObjectsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchBucket, RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    if req.prefix is .Some(v) {
-        params.push(("Prefix", .Str { value: v.clone() }))
-    }
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     if req.delimiter is .Some(v) {
@@ -7087,9 +6722,7 @@ pub fn list_objects(req: ListObjectsRequest) -> ListObjectsOutput
     if req.prefix is .Some(v) {
         distilled.push_query(mut target, "prefix", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -7204,12 +6837,7 @@ priv fn list_objects_v2_read(res: http.ClientResponse, mode: distilled.Mode) -> 
 pub fn list_objects_v2(req: ListObjectsV2Request) -> ListObjectsV2Output
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchBucket, RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    if req.prefix is .Some(v) {
-        params.push(("Prefix", .Str { value: v.clone() }))
-    }
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?list-type=2")
@@ -7234,9 +6862,7 @@ pub fn list_objects_v2(req: ListObjectsV2Request) -> ListObjectsV2Output
     if req.start_after is .Some(v) {
         distilled.push_query(mut target, "start-after", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -7321,12 +6947,7 @@ priv fn list_object_versions_read(res: http.ClientResponse, mode: distilled.Mode
 pub fn list_object_versions(req: ListObjectVersionsRequest) -> ListObjectVersionsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    if req.prefix is .Some(v) {
-        params.push(("Prefix", .Str { value: v.clone() }))
-    }
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?versions")
@@ -7348,9 +6969,7 @@ pub fn list_object_versions(req: ListObjectVersionsRequest) -> ListObjectVersion
     if req.version_id_marker is .Some(v) {
         distilled.push_query(mut target, "version-id-marker", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     if req.expected_bucket_owner is .Some(v) {
         headers.push(("x-amz-expected-bucket-owner", v.clone()))
@@ -7464,10 +7083,7 @@ priv fn list_parts_read(res: http.ClientResponse, mode: distilled.Mode) -> Resul
 pub fn list_parts(req: ListPartsRequest) -> ListPartsOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchUpload, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -7480,10 +7096,7 @@ pub fn list_parts(req: ListPartsRequest) -> ListPartsOutput
         distilled.push_query(mut target, "part-number-marker", v)
     }
     distilled.push_query(mut target, "uploadId", req.upload_id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     if req.request_payer is .Some(v) {
         headers.push(("x-amz-request-payer", v.to_str()))
@@ -7576,15 +7189,11 @@ priv fn put_bucket_abac_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_abac(req: PutBucketAbacRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?abac")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<AbacStatus xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<AbacStatus>(req.abac_status, mut out)
@@ -7656,16 +7265,11 @@ priv fn put_bucket_accelerate_configuration_match(f: distilled.Failure) -> disti
 pub fn put_bucket_accelerate_configuration(req: PutBucketAccelerateConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?accelerate")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<AccelerateConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<AccelerateConfiguration>(req.accelerate_configuration, mut out)
@@ -7799,16 +7403,11 @@ priv fn put_bucket_acl_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_acl(req: PutBucketAclRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?acl")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.access_control_policy is .Some(v) {
         out.push("<AccessControlPolicy xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -7913,17 +7512,12 @@ priv fn put_bucket_analytics_configuration_match(f: distilled.Failure) -> distil
 pub fn put_bucket_analytics_configuration(req: PutBucketAnalyticsConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?analytics")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<AnalyticsConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<AnalyticsConfiguration>(req.analytics_configuration, mut out)
@@ -7992,16 +7586,11 @@ priv fn put_bucket_cors_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_cors(req: PutBucketCorsRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?cors")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<CORSConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<CORSConfiguration>(req.cors_configuration, mut out)
@@ -8064,16 +7653,11 @@ priv fn put_bucket_default_storage_class_match(f: distilled.Failure) -> distille
 pub fn put_bucket_default_storage_class(req: PutBucketDefaultStorageClassRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?default-storage-class")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<DefaultStorageClassConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<DefaultStorageClassConfiguration>(req.default_storage_class_configuration, mut out)
@@ -8212,16 +7796,11 @@ priv fn put_bucket_encryption_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_encryption(req: PutBucketEncryptionRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?encryption")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<ServerSideEncryptionConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<ServerSideEncryptionConfiguration>(req.server_side_encryption_configuration, mut out)
@@ -8302,17 +7881,12 @@ priv fn put_bucket_intelligent_tiering_configuration_match(f: distilled.Failure)
 pub fn put_bucket_intelligent_tiering_configuration(req: PutBucketIntelligentTieringConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?intelligent-tiering")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<IntelligentTieringConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<IntelligentTieringConfiguration>(req.intelligent_tiering_configuration, mut out)
@@ -8426,17 +8000,12 @@ priv fn put_bucket_inventory_configuration_match(f: distilled.Failure) -> distil
 pub fn put_bucket_inventory_configuration(req: PutBucketInventoryConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?inventory")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<InventoryConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<InventoryConfiguration>(req.inventory_configuration, mut out)
@@ -8559,16 +8128,11 @@ priv fn put_bucket_lifecycle_configuration_read(res: http.ClientResponse, mode: 
 pub fn put_bucket_lifecycle_configuration(req: PutBucketLifecycleConfigurationRequest) -> PutBucketLifecycleConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, InvalidRequest, MalformedXML, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?lifecycle")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.lifecycle_configuration is .Some(v) {
         out.push("<LifecycleConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -8675,16 +8239,11 @@ priv fn put_bucket_logging_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_logging(req: PutBucketLoggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?logging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<BucketLoggingStatus xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<BucketLoggingStatus>(req.bucket_logging_status, mut out)
@@ -8782,17 +8341,12 @@ priv fn put_bucket_metrics_configuration_match(f: distilled.Failure) -> distille
 pub fn put_bucket_metrics_configuration(req: PutBucketMetricsConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metrics")
     distilled.push_query(mut target, "id", req.id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<MetricsConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<MetricsConfiguration>(req.metrics_configuration, mut out)
@@ -8868,16 +8422,11 @@ priv fn put_bucket_notification_configuration_match(f: distilled.Failure) -> dis
 pub fn put_bucket_notification_configuration(req: PutBucketNotificationConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?notification")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<NotificationConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<NotificationConfiguration>(req.notification_configuration, mut out)
@@ -8930,16 +8479,11 @@ priv fn put_bucket_ownership_controls_match(f: distilled.Failure) -> distilled.M
 pub fn put_bucket_ownership_controls(req: PutBucketOwnershipControlsRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?ownershipControls")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<OwnershipControls xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<OwnershipControls>(req.ownership_controls, mut out)
@@ -9042,16 +8586,11 @@ priv fn put_bucket_policy_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_policy(req: PutBucketPolicyRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, AccessDenied, InvalidBucketName, InvalidDigest, InvalidRequest, MalformedPolicy, NoSuchBucket, PermanentRedirect, SignatureDoesNotMatch, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?policy")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let data: str = ""
     data = req.policy.clone()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Text { data } }
@@ -9158,16 +8697,11 @@ priv fn put_bucket_replication_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_replication(req: PutBucketReplicationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, InvalidRequest, NoSuchBucket, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?replication")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<ReplicationConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<ReplicationConfiguration>(req.replication_configuration, mut out)
@@ -9230,16 +8764,11 @@ priv fn put_bucket_request_payment_match(f: distilled.Failure) -> distilled.Matc
 pub fn put_bucket_request_payment(req: PutBucketRequestPaymentRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?requestPayment")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<RequestPaymentConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<RequestPaymentConfiguration>(req.request_payment_configuration, mut out)
@@ -9331,16 +8860,11 @@ priv fn put_bucket_tagging_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_tagging(req: PutBucketTaggingRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?tagging")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<Tagging xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<Tagging>(req.tagging, mut out)
@@ -9421,16 +8945,11 @@ priv fn put_bucket_versioning_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_versioning(req: PutBucketVersioningRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?versioning")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<VersioningConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<VersioningConfiguration>(req.versioning_configuration, mut out)
@@ -9514,16 +9033,11 @@ priv fn put_bucket_website_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_bucket_website(req: PutBucketWebsiteRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?website")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<WebsiteConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<WebsiteConfiguration>(req.website_configuration, mut out)
@@ -9697,20 +9211,14 @@ priv fn put_object_read(res: http.ClientResponse, mode: distilled.Mode) -> Resul
 pub fn put_object(req: PutObjectRequest) -> PutObjectOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { EncryptionTypeMismatch, InvalidRequest, InvalidWriteOffset, TooManyParts, RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, PreconditionFailed, ConditionalRequestConflict, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     if req.body is .Some(_) { distilled.leave_body_unsigned(mut to) }
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?x-id=PutObject")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let data: Vec<u8> = []
     if req.body is .Some(v) {
         data = v.clone()
@@ -9990,10 +9498,7 @@ priv fn put_object_acl_read(res: http.ClientResponse, mode: distilled.Mode) -> R
 pub fn put_object_acl(req: PutObjectAclRequest) -> PutObjectAclOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { NoSuchKey, RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -10002,10 +9507,7 @@ pub fn put_object_acl(req: PutObjectAclRequest) -> PutObjectAclOutput
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let out: str = ""
     if req.access_control_policy is .Some(v) {
         out.push("<AccessControlPolicy xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -10117,10 +9619,7 @@ priv fn put_object_annotation_read(res: http.ClientResponse, mode: distilled.Mod
 pub fn put_object_annotation(req: PutObjectAnnotationRequest) -> PutObjectAnnotationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { AnnotationLimitExceeded, AnnotationNameTooLong, InvalidAnnotationName, InvalidRequest, NoSuchBucket, NoSuchKey, UnsupportedMediaType, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     distilled.leave_body_unsigned(mut to)
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
@@ -10131,10 +9630,7 @@ pub fn put_object_annotation(req: PutObjectAnnotationRequest) -> PutObjectAnnota
         distilled.push_query(mut target, "versionId", v)
     }
     distilled.push_query(mut target, "annotationName", req.annotation_name)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let data: Vec<u8> = []
     data = req.annotation_payload.clone()
     let content = http.ClientBody.Bytes { data }
@@ -10232,9 +9728,7 @@ priv fn put_object_legal_hold_read(res: http.ClientResponse, mode: distilled.Mod
 pub fn put_object_legal_hold(req: PutObjectLegalHoldRequest) -> PutObjectLegalHoldOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, MalformedXML, InvalidRequest, NoSuchKey, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -10243,9 +9737,7 @@ pub fn put_object_legal_hold(req: PutObjectLegalHoldRequest) -> PutObjectLegalHo
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.legal_hold is .Some(v) {
         out.push("<LegalHold xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -10321,15 +9813,11 @@ priv fn put_object_lock_configuration_read(res: http.ClientResponse, mode: disti
 pub fn put_object_lock_configuration(req: PutObjectLockConfigurationRequest) -> PutObjectLockConfigurationOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, InvalidBucketState, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?object-lock")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.object_lock_configuration is .Some(v) {
         out.push("<ObjectLockConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -10402,9 +9890,7 @@ priv fn put_object_retention_read(res: http.ClientResponse, mode: distilled.Mode
 pub fn put_object_retention(req: PutObjectRetentionRequest) -> PutObjectRetentionOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, InvalidRequest, NoSuchKey, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -10413,9 +9899,7 @@ pub fn put_object_retention(req: PutObjectRetentionRequest) -> PutObjectRetentio
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.retention is .Some(v) {
         out.push("<Retention xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -10513,9 +9997,7 @@ priv fn put_object_tagging_read(res: http.ClientResponse, mode: distilled.Mode) 
 pub fn put_object_tagging(req: PutObjectTaggingRequest) -> PutObjectTaggingOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchKey, PermanentRedirect, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -10524,9 +10006,7 @@ pub fn put_object_tagging(req: PutObjectTaggingRequest) -> PutObjectTaggingOutpu
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<Tagging xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<Tagging>(req.tagging, mut out)
@@ -10604,16 +10084,11 @@ priv fn put_public_access_block_match(f: distilled.Failure) -> distilled.Match {
 pub fn put_public_access_block(req: PutPublicAccessBlockRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?publicAccessBlock")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<PublicAccessBlockConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<PublicAccessBlockConfiguration>(req.public_access_block_configuration, mut out)
@@ -10693,19 +10168,13 @@ priv fn rename_object_match(f: distilled.Failure) -> distilled.Match {
 pub fn rename_object(req: RenameObjectRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { IdempotencyParameterMismatch, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?renameObject")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-rename-source", req.rename_source.clone()))
     if req.destination_if_match is .Some(v) {
@@ -10867,9 +10336,7 @@ priv fn restore_object_read(res: http.ClientResponse, mode: distilled.Mode) -> R
 pub fn restore_object(req: RestoreObjectRequest) -> RestoreObjectOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { ObjectAlreadyInActiveTierError, RequestLimitExceeded, SlowDown, NoSuchKey, PermanentRedirect, InvalidObjectState, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -10878,9 +10345,7 @@ pub fn restore_object(req: RestoreObjectRequest) -> RestoreObjectOutput
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     if req.restore_request is .Some(v) {
         out.push("<RestoreRequest xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
@@ -11005,17 +10470,13 @@ priv fn select_object_content_match(f: distilled.Failure) -> distilled.Match {
 pub fn select_object_content(req: SelectObjectContentRequest, f: (move SelectObjectContentEventStream) -> () fails E) -> http.ClientHeaders
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, distilled.StreamFailed, E } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
     distilled.push_greedy_label(mut target, "Key", req.key)?
     target.push("?select&select-type=2")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = "<SelectObjectContentRequest xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">"
     aws.write<str>(mut out, "Expression", req.expression)
     aws.write<ExpressionType>(mut out, "ExpressionType", req.expression_type)
@@ -11078,16 +10539,11 @@ priv fn update_bucket_metadata_annotation_table_configuration_match(f: distilled
 pub fn update_bucket_metadata_annotation_table_configuration(req: UpdateBucketMetadataAnnotationTableConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataAnnotationTable")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<AnnotationTableConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<AnnotationTableConfigurationUpdates>(req.annotation_table_configuration, mut out)
@@ -11157,16 +10613,11 @@ priv fn update_bucket_metadata_inventory_table_configuration_match(f: distilled.
 pub fn update_bucket_metadata_inventory_table_configuration(req: UpdateBucketMetadataInventoryTableConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataInventoryTable")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<InventoryTableConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<InventoryTableConfigurationUpdates>(req.inventory_table_configuration, mut out)
@@ -11226,16 +10677,11 @@ priv fn update_bucket_metadata_journal_table_configuration_match(f: distilled.Fa
 pub fn update_bucket_metadata_journal_table_configuration(req: UpdateBucketMetadataJournalTableConfigurationRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseS3ExpressControlEndpoint", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .Some(true), .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("?metadataJournalTable")
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<JournalTableConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<JournalTableConfigurationUpdates>(req.journal_table_configuration, mut out)
@@ -11355,9 +10801,7 @@ priv fn update_object_encryption_read(res: http.ClientResponse, mode: distilled.
 pub fn update_object_encryption(req: UpdateObjectEncryptionRequest) -> UpdateObjectEncryptionResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDenied, InvalidRequest, NoSuchKey, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -11366,9 +10810,7 @@ pub fn update_object_encryption(req: UpdateObjectEncryptionRequest) -> UpdateObj
     if req.version_id is .Some(v) {
         distilled.push_query(mut target, "versionId", v)
     }
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let out: str = ""
     out.push("<ObjectEncryption xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
     aws.ToXml.write<ObjectEncryption>(req.object_encryption, mut out)
@@ -11563,10 +11005,7 @@ priv fn upload_part_read(res: http.ClientResponse, mode: distilled.Mode) -> Resu
 pub fn upload_part(req: UploadPartRequest) -> UploadPartOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, NoSuchUpload, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    params.push(("Key", .Str { value: req.key.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .None)?
     if req.body is .Some(_) { distilled.leave_body_unsigned(mut to) }
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
@@ -11575,10 +11014,7 @@ pub fn upload_part(req: UploadPartRequest) -> UploadPartOutput
     target.push("?x-id=UploadPart")
     distilled.push_query(mut target, "partNumber", "${req.part_number}")
     distilled.push_query(mut target, "uploadId", req.upload_id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    named.push(req.key.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket) || aws.rules.drop_label(mut target, to.base_url, req.key)
     let data: Vec<u8> = []
     if req.body is .Some(v) {
         data = v.clone()
@@ -11818,10 +11254,7 @@ priv fn upload_part_copy_read(res: http.ClientResponse, mode: distilled.Mode) ->
 pub fn upload_part_copy(req: UploadPartCopyRequest) -> UploadPartCopyOutput
     needs { distilled.Runtime, aws.Credentials }
     fails { RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchUpload, NoSuchVersion, NoSuchKey, InvalidRequest, InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("DisableS3ExpressSessionAuth", .Bool { value: true }))
-    params.push(("Bucket", .Str { value: req.bucket.clone() }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.Some(req.bucket.clone()), .None, .None, .None, .Some(true))?
     let target: str = "/"
     distilled.push_label(mut target, "Bucket", req.bucket)?
     target.push("/")
@@ -11829,9 +11262,7 @@ pub fn upload_part_copy(req: UploadPartCopyRequest) -> UploadPartCopyOutput
     target.push("?x-id=UploadPartCopy")
     distilled.push_query(mut target, "partNumber", "${req.part_number}")
     distilled.push_query(mut target, "uploadId", req.upload_id)
-    let named: Vec<str> = []
-    named.push(req.bucket.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.bucket)
     let headers: Vec<(str, str)> = []
     headers.push(("x-amz-copy-source", req.copy_source.clone()))
     if req.copy_source_if_match is .Some(v) {
@@ -11943,9 +11374,7 @@ priv fn write_get_object_response_match(f: distilled.Failure) -> distilled.Match
 pub fn write_get_object_response(req: WriteGetObjectResponseRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { InvalidAccessKeyId, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("UseObjectLambdaEndpoint", .Bool { value: true }))
-    let to = aws.s3.endpoint_for(params)?
+    let to = aws.s3.endpoint_for(.None, .Some(true), .None, .None, .None)?
     if req.body is .Some(_) { distilled.leave_body_unsigned(mut to) }
     let prefix: str = ""
     distilled.check_host_label("RequestRoute", req.request_route)?

@@ -303,9 +303,7 @@ priv fn associate_network_scope_principal_match(f: distilled.Failure) -> distill
 pub fn associate_network_scope_principal(req: AssociateNetworkScopePrincipalRequest) -> AssociateNetworkScopePrincipalResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes/"
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     target.push("/principals")
@@ -413,7 +411,7 @@ priv fn create_connect_attachment_match(f: distilled.Failure) -> distilled.Match
 /// existing VPC attachment as the underlying transport mechanism.</p>
 pub fn create_connect_attachment(req: CreateConnectAttachmentRequest) -> CreateConnectAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/connect-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -525,7 +523,7 @@ priv fn create_connect_peer_match(f: distilled.Failure) -> distilled.Match {
 /// address family (IPv4 or IPv6).</p>
 pub fn create_connect_peer(req: CreateConnectPeerRequest) -> CreateConnectPeerResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/connect-peers"
     let token = distilled.idempotency_key(req.client_token)?
@@ -637,7 +635,7 @@ priv fn create_core_network_match(f: distilled.Failure) -> distilled.Match {
 /// policy.</p>
 pub fn create_core_network(req: CreateCoreNetworkRequest) -> CreateCoreNetworkResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, CoreNetworkPolicyException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, CoreNetworkPolicyException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/core-networks"
     let token = distilled.idempotency_key(req.client_token)?
@@ -691,7 +689,7 @@ priv fn create_core_network_prefix_list_association_match(f: distilled.Failure) 
 /// <p>Creates an association between a core network and a prefix list for routing control.</p>
 pub fn create_core_network_prefix_list_association(req: CreateCoreNetworkPrefixListAssociationRequest) -> CreateCoreNetworkPrefixListAssociationResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/prefix-list"
     let token = distilled.idempotency_key(req.client_token)?
@@ -802,7 +800,7 @@ priv fn create_direct_connect_gateway_attachment_match(f: distilled.Failure) -> 
 /// <p>Creates an Amazon Web Services Direct Connect gateway attachment </p>
 pub fn create_direct_connect_gateway_attachment(req: CreateDirectConnectGatewayAttachmentRequest) -> CreateDirectConnectGatewayAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/direct-connect-gateway-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -857,7 +855,7 @@ priv fn create_global_network_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Creates a new, empty global network.</p>
 pub fn create_global_network(req: CreateGlobalNetworkRequest) -> CreateGlobalNetworkResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/global-networks"
     let w = std.json.Writer.new()
@@ -965,9 +963,7 @@ priv fn create_network_scope_match(f: distilled.Failure) -> distilled.Match {
 pub fn create_network_scope(req: CreateNetworkScopeRequest) -> CreateNetworkScopeResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes"
     let token = distilled.idempotency_key(req.client_token)?
     let w = std.json.Writer.new()
@@ -1071,7 +1067,7 @@ priv fn create_site_to_site_vpn_attachment_match(f: distilled.Failure) -> distil
 /// network.</p>
 pub fn create_site_to_site_vpn_attachment(req: CreateSiteToSiteVpnAttachmentRequest) -> CreateSiteToSiteVpnAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/site-to-site-vpn-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1132,7 +1128,7 @@ priv fn create_sse_connect_match(f: distilled.Failure) -> distilled.Match {
 /// these Regions, use <a>ListSSERegions</a>.</p>
 pub fn create_sse_connect(req: CreateSseConnectRequest) -> CreateSseConnectResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, DryRunOperation, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, DryRunOperation, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/sse-connects"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1191,7 +1187,7 @@ priv fn create_sse_connect_attachment_match(f: distilled.Failure) -> distilled.M
 /// and use a <code>send-to</code> segment action in your core network policy.</p>
 pub fn create_sse_connect_attachment(req: CreateSseConnectAttachmentRequest) -> CreateSseConnectAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/sse-connect-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1249,7 +1245,7 @@ priv fn create_sse_connect_transit_gateway_attachment_match(f: distilled.Failure
 /// the transit gateway owner accepts it. You can't change the transit gateway of an attachment.</p>
 pub fn create_sse_connect_transit_gateway_attachment(req: CreateSseConnectTransitGatewayAttachmentRequest) -> CreateSseConnectTransitGatewayAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, DryRunOperation, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, DryRunOperation, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/sse-connect-tgw-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1302,7 +1298,7 @@ priv fn create_transit_gateway_peering_match(f: distilled.Failure) -> distilled.
 /// <p>Creates a transit gateway peering connection.</p>
 pub fn create_transit_gateway_peering(req: CreateTransitGatewayPeeringRequest) -> CreateTransitGatewayPeeringResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/transit-gateway-peerings"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1352,7 +1348,7 @@ priv fn create_transit_gateway_route_table_attachment_match(f: distilled.Failure
 /// <p>Creates a transit gateway route table attachment.</p>
 pub fn create_transit_gateway_route_table_attachment(req: CreateTransitGatewayRouteTableAttachmentRequest) -> CreateTransitGatewayRouteTableAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/transit-gateway-route-table-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1403,7 +1399,7 @@ priv fn create_vpc_attachment_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Creates a VPC attachment on an edge location of a core network.</p>
 pub fn create_vpc_attachment(req: CreateVpcAttachmentRequest) -> CreateVpcAttachmentResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/vpc-attachments"
     let token = distilled.idempotency_key(req.client_token)?
@@ -1894,9 +1890,7 @@ priv fn delete_network_scope_match(f: distilled.Failure) -> distilled.Match {
 pub fn delete_network_scope(req: DeleteNetworkScopeRequest) -> DeleteNetworkScopeResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes/"
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
@@ -2201,7 +2195,7 @@ priv fn describe_global_networks_match(f: distilled.Failure) -> distilled.Match 
 /// <a>GetTransitGatewayRegistrations</a>.</p>
 pub fn describe_global_networks(req: DescribeGlobalNetworksRequest) -> DescribeGlobalNetworksResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/global-networks"
     if req.global_network_ids is .Some(v) {
@@ -2232,7 +2226,7 @@ pub fn describe_global_networks(req: DescribeGlobalNetworksRequest) -> DescribeG
 /// Calls `f` with every page of `describe_global_networks`. `f` stops the walk by failing.
 pub fn describe_global_networks_pages(req: DescribeGlobalNetworksRequest, f: (move DescribeGlobalNetworksResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/GlobalNetworks", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2248,7 +2242,7 @@ pub fn describe_global_networks_pages(req: DescribeGlobalNetworksRequest, f: (mo
 /// Calls `f` with every item `describe_global_networks` lists. `f` stops the walk by failing.
 pub fn describe_global_networks_items(req: DescribeGlobalNetworksRequest, f: (move GlobalNetwork) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/GlobalNetworks", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -2466,9 +2460,7 @@ priv fn disassociate_network_scope_principal_match(f: distilled.Failure) -> dist
 pub fn disassociate_network_scope_principal(req: DisassociateNetworkScopePrincipalRequest) -> DisassociateNetworkScopePrincipalResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes/"
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     target.push("/principals/")
@@ -3958,9 +3950,7 @@ priv fn get_network_scope_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_network_scope(req: GetNetworkScopeRequest) -> GetNetworkScopeResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes/"
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
@@ -4774,7 +4764,7 @@ priv fn list_attachment_nat_configurations_match(f: distilled.Failure) -> distil
 /// network ID or an attachment ID. Only the core network owner can list NAT configurations.</p>
 pub fn list_attachment_nat_configurations(req: ListAttachmentNatConfigurationsRequest) -> ListAttachmentNatConfigurationsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/nat-configurations"
     let w = std.json.Writer.new()
@@ -4806,7 +4796,7 @@ pub fn list_attachment_nat_configurations(req: ListAttachmentNatConfigurationsRe
 /// Calls `f` with every page of `list_attachment_nat_configurations`. `f` stops the walk by failing.
 pub fn list_attachment_nat_configurations_pages(req: ListAttachmentNatConfigurationsRequest, f: (move ListAttachmentNatConfigurationsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/AttachmentNatConfigurations", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4822,7 +4812,7 @@ pub fn list_attachment_nat_configurations_pages(req: ListAttachmentNatConfigurat
 /// Calls `f` with every item `list_attachment_nat_configurations` lists. `f` stops the walk by failing.
 pub fn list_attachment_nat_configurations_items(req: ListAttachmentNatConfigurationsRequest, f: (move AttachmentNatConfiguration) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "NextToken", "/NextToken", "/AttachmentNatConfigurations", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4934,7 +4924,7 @@ priv fn list_attachments_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Returns a list of core network attachments.</p>
 pub fn list_attachments(req: ListAttachmentsRequest) -> ListAttachmentsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/attachments"
     if req.core_network_id is .Some(v) {
@@ -4973,7 +4963,7 @@ pub fn list_attachments(req: ListAttachmentsRequest) -> ListAttachmentsResponse
 /// Calls `f` with every page of `list_attachments`. `f` stops the walk by failing.
 pub fn list_attachments_pages(req: ListAttachmentsRequest, f: (move ListAttachmentsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/Attachments", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -4989,7 +4979,7 @@ pub fn list_attachments_pages(req: ListAttachmentsRequest, f: (move ListAttachme
 /// Calls `f` with every item `list_attachments` lists. `f` stops the walk by failing.
 pub fn list_attachments_items(req: ListAttachmentsRequest, f: (move Attachment) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/Attachments", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5020,7 +5010,7 @@ priv fn list_connect_peers_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Returns a list of core network Connect peers.</p>
 pub fn list_connect_peers(req: ListConnectPeersRequest) -> ListConnectPeersResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/connect-peers"
     if req.core_network_id is .Some(v) {
@@ -5053,7 +5043,7 @@ pub fn list_connect_peers(req: ListConnectPeersRequest) -> ListConnectPeersRespo
 /// Calls `f` with every page of `list_connect_peers`. `f` stops the walk by failing.
 pub fn list_connect_peers_pages(req: ListConnectPeersRequest, f: (move ListConnectPeersResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/ConnectPeers", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5069,7 +5059,7 @@ pub fn list_connect_peers_pages(req: ListConnectPeersRequest, f: (move ListConne
 /// Calls `f` with every item `list_connect_peers` lists. `f` stops the walk by failing.
 pub fn list_connect_peers_items(req: ListConnectPeersRequest, f: (move ConnectPeerSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/ConnectPeers", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5345,7 +5335,7 @@ priv fn list_context_stores_match(f: distilled.Failure) -> distilled.Match {
 /// in a specific global network.</p>
 pub fn list_context_stores(req: ListContextStoresRequest) -> ListContextStoresResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/context-stores"
     if req.global_network_id is .Some(v) {
@@ -5376,7 +5366,7 @@ pub fn list_context_stores(req: ListContextStoresRequest) -> ListContextStoresRe
 /// Calls `f` with every page of `list_context_stores`. `f` stops the walk by failing.
 pub fn list_context_stores_pages(req: ListContextStoresRequest, f: (move ListContextStoresResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/ContextStores", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5392,7 +5382,7 @@ pub fn list_context_stores_pages(req: ListContextStoresRequest, f: (move ListCon
 /// Calls `f` with every item `list_context_stores` lists. `f` stops the walk by failing.
 pub fn list_context_stores_items(req: ListContextStoresRequest, f: (move ContextStore) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/ContextStores", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5780,7 +5770,7 @@ priv fn list_core_networks_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Returns a list of owned and shared core networks.</p>
 pub fn list_core_networks(req: ListCoreNetworksRequest) -> ListCoreNetworksResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/core-networks"
     if req.max_results is .Some(v) {
@@ -5807,7 +5797,7 @@ pub fn list_core_networks(req: ListCoreNetworksRequest) -> ListCoreNetworksRespo
 /// Calls `f` with every page of `list_core_networks`. `f` stops the walk by failing.
 pub fn list_core_networks_pages(req: ListCoreNetworksRequest, f: (move ListCoreNetworksResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/CoreNetworks", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5823,7 +5813,7 @@ pub fn list_core_networks_pages(req: ListCoreNetworksRequest, f: (move ListCoreN
 /// Calls `f` with every item `list_core_networks` lists. `f` stops the walk by failing.
 pub fn list_core_networks_items(req: ListCoreNetworksRequest, f: (move CoreNetworkSummary) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/CoreNetworks", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -5858,9 +5848,7 @@ priv fn list_network_scope_principals_match(f: distilled.Failure) -> distilled.M
 pub fn list_network_scope_principals(req: ListNetworkScopePrincipalsRequest) -> ListNetworkScopePrincipalsResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes/"
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     target.push("/principals")
@@ -5941,9 +5929,7 @@ priv fn list_network_scopes_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_network_scopes(req: ListNetworkScopesRequest) -> ListNetworkScopesResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes"
     if req.max_results is .Some(v) {
         distilled.push_query(mut target, "maxResults", "${v}")
@@ -6004,7 +5990,7 @@ pub fn list_network_scopes_items(req: ListNetworkScopesRequest, f: (move Network
 /// Amazon Web Services Organization.</p>
 pub fn list_organization_service_access_status(req: ListOrganizationServiceAccessStatusRequest) -> ListOrganizationServiceAccessStatusResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/organizations/service-access"
     if req.max_results is .Some(v) {
@@ -6038,7 +6024,7 @@ priv fn list_peerings_match(f: distilled.Failure) -> distilled.Match {
 /// <p>Lists the peerings for a core network.</p>
 pub fn list_peerings(req: ListPeeringsRequest) -> ListPeeringsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/peerings"
     if req.core_network_id is .Some(v) {
@@ -6077,7 +6063,7 @@ pub fn list_peerings(req: ListPeeringsRequest) -> ListPeeringsResponse
 /// Calls `f` with every page of `list_peerings`. `f` stops the walk by failing.
 pub fn list_peerings_pages(req: ListPeeringsRequest, f: (move ListPeeringsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/Peerings", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6093,7 +6079,7 @@ pub fn list_peerings_pages(req: ListPeeringsRequest, f: (move ListPeeringsRespon
 /// Calls `f` with every item `list_peerings` lists. `f` stops the walk by failing.
 pub fn list_peerings_items(req: ListPeeringsRequest, f: (move Peering) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/Peerings", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6125,7 +6111,7 @@ priv fn list_sse_connects_match(f: distilled.Failure) -> distilled.Match {
 /// parameter to retrieve additional results.</p>
 pub fn list_sse_connects(req: ListSseConnectsRequest) -> ListSseConnectsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/sse-connects"
     if req.max_results is .Some(v) {
@@ -6152,7 +6138,7 @@ pub fn list_sse_connects(req: ListSseConnectsRequest) -> ListSseConnectsResponse
 /// Calls `f` with every page of `list_sse_connects`. `f` stops the walk by failing.
 pub fn list_sse_connects_pages(req: ListSseConnectsRequest, f: (move ListSseConnectsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/SseConnects", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6168,7 +6154,7 @@ pub fn list_sse_connects_pages(req: ListSseConnectsRequest, f: (move ListSseConn
 /// Calls `f` with every item `list_sse_connects` lists. `f` stops the walk by failing.
 pub fn list_sse_connects_items(req: ListSseConnectsRequest, f: (move SseConnect) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/SseConnects", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6203,7 +6189,7 @@ priv fn list_sse_connect_transit_gateway_attachments_match(f: distilled.Failure)
 /// parameter to retrieve additional results.</p>
 pub fn list_sse_connect_transit_gateway_attachments(req: ListSseConnectTransitGatewayAttachmentsRequest) -> ListSseConnectTransitGatewayAttachmentsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/sse-connect-tgw-attachments"
     if req.sse_connect_id is .Some(v) {
@@ -6234,7 +6220,7 @@ pub fn list_sse_connect_transit_gateway_attachments(req: ListSseConnectTransitGa
 /// Calls `f` with every page of `list_sse_connect_transit_gateway_attachments`. `f` stops the walk by failing.
 pub fn list_sse_connect_transit_gateway_attachments_pages(req: ListSseConnectTransitGatewayAttachmentsRequest, f: (move ListSseConnectTransitGatewayAttachmentsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/SseConnectTransitGatewayAttachments", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6250,7 +6236,7 @@ pub fn list_sse_connect_transit_gateway_attachments_pages(req: ListSseConnectTra
 /// Calls `f` with every item `list_sse_connect_transit_gateway_attachments` lists. `f` stops the walk by failing.
 pub fn list_sse_connect_transit_gateway_attachments_items(req: ListSseConnectTransitGatewayAttachmentsRequest, f: (move SseConnectTransitGatewayAttachment) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/SseConnectTransitGatewayAttachments", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6283,7 +6269,7 @@ priv fn list_sse_regions_match(f: distilled.Failure) -> distilled.Match {
 /// to retrieve additional results.</p>
 pub fn list_sse_regions(req: ListSSERegionsRequest) -> ListSSERegionsResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/sse-regions"
     distilled.push_query(mut target, "sseVendor", req.sse_vendor)
@@ -6311,7 +6297,7 @@ pub fn list_sse_regions(req: ListSSERegionsRequest) -> ListSSERegionsResponse
 /// Calls `f` with every page of `list_sse_regions`. `f` stops the walk by failing.
 pub fn list_sse_regions_pages(req: ListSSERegionsRequest, f: (move ListSSERegionsResponse) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/Regions", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6327,7 +6313,7 @@ pub fn list_sse_regions_pages(req: ListSSERegionsRequest, f: (move ListSSERegion
 /// Calls `f` with every item `list_sse_regions` lists. `f` stops the walk by failing.
 pub fn list_sse_regions_items(req: ListSSERegionsRequest, f: (move str) -> () fails E)
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError, E } {
+    fails { AccessDeniedException, InternalServerException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E } {
     let next = req.clone()
     let pager = distilled.Pager.new(.Token, "nextToken", "/NextToken", "/Regions", "-", .None, if req.next_token is .Some(v) { distilled.to_value(v) } else { .Null })
     if pager.start() is .Some(first) { if distilled.cursor_as<str>(first) is .Some(c) { next.next_token = .Some(c.clone()) } }
@@ -6361,15 +6347,10 @@ priv fn list_tags_for_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForResourceResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "TAGGING" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.None, .Some("TAGGING"), .Some(req.resource_arn.clone()))?
     let target: str = "/tags/"
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
-    let named: Vec<str> = []
-    named.push(req.resource_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListTagsForResource", method: "NetworkManager/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
     if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
@@ -6408,7 +6389,7 @@ priv fn put_attachment_routing_policy_label_match(f: distilled.Failure) -> disti
 /// <p>Applies a routing policy label to an attachment for traffic routing decisions.</p>
 pub fn put_attachment_routing_policy_label(req: PutAttachmentRoutingPolicyLabelRequest) -> PutAttachmentRoutingPolicyLabelResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, std.os.Errno, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/routing-policy-label"
     let token = distilled.idempotency_key(req.client_token)?
@@ -6806,7 +6787,7 @@ priv fn start_organization_service_access_update_match(f: distilled.Failure) -> 
 /// called by a management account within the organization. </p>
 pub fn start_organization_service_access_update(req: StartOrganizationServiceAccessUpdateRequest) -> StartOrganizationServiceAccessUpdateResponse
     needs { distilled.Runtime, aws.Credentials }
-    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, http.ClientError, distilled.CredentialsError } {
+    fails { AccessDeniedException, ConflictException, InternalServerException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
     let to = aws.networkmanager.endpoint()?
     let target: str = "/organizations/service-access"
     let w = std.json.Writer.new()
@@ -6908,15 +6889,10 @@ priv fn tag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn tag_resource(req: TagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ServiceQuotaExceededException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "TAGGING" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.None, .Some("TAGGING"), .Some(req.resource_arn.clone()))?
     let target: str = "/tags/"
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
-    let named: Vec<str> = []
-    named.push(req.resource_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.resource_arn)
     let w = std.json.Writer.new()
     w.object { w =>
         w.field("Tags", req.tags)
@@ -6962,16 +6938,11 @@ priv fn untag_resource_match(f: distilled.Failure) -> distilled.Match {
 pub fn untag_resource(req: UntagResourceRequest) -> ()
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("OperationType", .Str { value: "TAGGING" }))
-    params.push(("ResourceARN", .Str { value: req.resource_arn.clone() }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.None, .Some("TAGGING"), .Some(req.resource_arn.clone()))?
     let target: str = "/tags/"
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
-    let named: Vec<str> = []
-    named.push(req.resource_arn.clone())
-    aws.rules.drop_label(mut target, to, named)
+    let _ = aws.rules.drop_label(mut target, to.base_url, req.resource_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UntagResource", method: "NetworkManager/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
     if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
@@ -7485,9 +7456,7 @@ priv fn update_network_scope_match(f: distilled.Failure) -> distilled.Match {
 pub fn update_network_scope(req: UpdateNetworkScopeRequest) -> UpdateNetworkScopeResponse
     needs { distilled.Runtime, aws.Credentials }
     fails { AccessDeniedException, ConflictException, InternalServerException, ResourceNotFoundException, ThrottlingException, ValidationException, aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError } {
-    let params: Vec<(str, std.json.Value)> = []
-    params.push(("NetworkAgentRegional", .Bool { value: true }))
-    let to = aws.networkmanager.endpoint_for(params)?
+    let to = aws.networkmanager.endpoint_for(.Some(true), .None, .None)?
     let target: str = "/network-scopes/"
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     let w = std.json.Writer.new()
