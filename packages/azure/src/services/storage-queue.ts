@@ -108,7 +108,7 @@ export class StorageAuthenticationFailed
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`. / */
+/** Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access), or the caller's identity lacks the data role for the operation (RBAC, or a new role assignment has not propagated yet). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`, `AuthorizationPermissionMismatch`. */
 export class StorageAuthorizationFailure
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<StorageAuthorizationFailure>()("StorageAuthorizationFailure", {
@@ -120,6 +120,7 @@ export class StorageAuthorizationFailure
     [
       { headers: { "x-ms-error-code": "AuthorizationFailure" } },
       { headers: { "x-ms-error-code": "KeyBasedAuthenticationNotPermitted" } },
+      { headers: { "x-ms-error-code": "AuthorizationPermissionMismatch" } },
     ],
   )
 {
