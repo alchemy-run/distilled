@@ -1,0 +1,40 @@
+{
+  "description": "Google Ads' gRPC server-streaming SearchStream method returns a JSON array of messages over HTTP/1.1 REST, but the Discovery document declares the response schema as a single message (it does not mark server-streaming RPCs). The official proto (google/ads/googleads/v26/services/google_ads_service.proto) declares `returns (stream SearchGoogleAdsStreamResponse)` for SearchStream, and its REST endpoint answers a JSON array of SearchGoogleAdsStreamResponse messages (alchemy-run/distilled#2981 reports the array response for SearchStream, 2026-12-27). Wrap the operation's output in a sole raw-response member over a list of the message shape so the generated call returns an array and validates under ResponseValidation.strict.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponseList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.gcp.googleads_v26#GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchStreamCustomersGoogleAdsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "com.gcp.googleads_v26#GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponseList",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {},
+          "smithy.api#documentation": "The streamed responses of `SearchStream`, one per message (HTTP/1.1 REST returns them as a JSON array)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.googleads_v26#SearchStreamCustomersGoogleAds/output/target",
+      "value": "com.gcp.googleads_v26#SearchStreamCustomersGoogleAdsResponse"
+    }
+  ]
+}

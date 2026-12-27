@@ -29,7 +29,14 @@ export {
   httpBodySymbol,
   errorMatchersSymbol,
 } from "@distilled.cloud/core/trait";
-export { SensitiveValue, sensitiveValueSymbol } from "@distilled.cloud/core/protocol-rest";
+export {
+  SensitiveValue,
+  RawResponse,
+  RawResponseRoot,
+  sensitiveValueSymbol,
+  rawResponseSymbol,
+  rawResponseRootSymbol,
+} from "@distilled.cloud/core/protocol-rest";
 
 /**
  * Core `HttpTrait` plus the service base URL from the discovery document.

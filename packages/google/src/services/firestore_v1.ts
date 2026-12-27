@@ -314,6 +314,9 @@ export interface BatchGetDocumentsResponse {
   /** A document that was requested. */
   found?: Document | undefined;
 }
+export type BatchGetDocumentsResponseList = Array<BatchGetDocumentsResponse>;
+/** The streamed responses of `BatchGetDocuments`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type BatchGetProjectsDatabasesDocumentsResponse = BatchGetDocumentsResponseList;
 /** A precondition on a document, used for conditional operations. */
 export interface Precondition {
   /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
@@ -1012,6 +1015,9 @@ export interface ExecutePipelineResponse {
   /** The time at which the results are valid. This is a (not strictly) monotonically increasing value across multiple responses in the same stream. The API guarantees that all previously returned results are still valid at the latest `execution_time`. This allows the API consumer to treat the query if it ran at the latest `execution_time` returned. If the query returns no results, a response with `execution_time` and no `results` will be sent, and this represents the time at which the operation was run. */
   executionTime?: string | undefined;
 }
+export type ExecutePipelineResponseList = Array<ExecutePipelineResponse>;
+/** The streamed responses of `ExecutePipeline`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type ExecutePipelineProjectsDatabasesDocumentsResponse = ExecutePipelineResponseList;
 /** The request for FirestoreAdmin.ExportDocuments. */
 export interface GoogleFirestoreAdminV1ExportDocumentsRequest {
   /** An empty list represents all namespaces. This is the preferred usage for databases that don't use namespaces. An empty string element represents the default namespace. This should be used if the database has data in non-default namespaces, but doesn't want to include them. Each namespace in this list must be unique. */
@@ -1890,6 +1896,9 @@ export interface RunAggregationQueryResponse {
   /** The time at which the aggregate result was computed. This is always monotonically increasing; in this case, the previous AggregationResult in the result stream are guaranteed not to have changed between their `read_time` and this one. If the query returns no results, a response with `read_time` and no `result` will be sent, and this represents the time at which the query was run. */
   readTime?: string | undefined;
 }
+export type RunAggregationQueryResponseList = Array<RunAggregationQueryResponse>;
+/** The streamed responses of `RunAggregationQuery`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type RunAggregationQueryProjectsDatabasesDocumentsResponse = RunAggregationQueryResponseList;
 /** The request for Firestore.RunQuery. */
 export interface RunQueryRequest {
   /** Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. */
@@ -1926,6 +1935,9 @@ export interface RunQueryResponse {
   /** Query explain metrics. This is only present when the RunQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
   explainMetrics?: ExplainMetrics | undefined;
 }
+export type RunQueryResponseList = Array<RunQueryResponse>;
+/** The streamed responses of `RunQuery`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type RunQueryProjectsDatabasesDocumentsResponse = RunQueryResponseList;
 /** The request for Firestore.Write. The first request creates a stream, or resumes an existing one from a token. When creating a new stream, the server replies with a response containing only an ID and a token, to use in the next request. When resuming a stream, the server first streams any responses later than the given token, then a response containing only an up-to-date token, to use in the next request. */
 export interface WriteRequest {
   /** The writes to apply. Always executed atomically and in order. This must be empty on the first request. This may be empty on the last request. This must not be empty on all other requests. */
@@ -1965,12 +1977,12 @@ export type BatchGetProjectsDatabasesDocumentsError =
 /** Gets multiple documents. Documents returned by this method are not guaranteed to be returned in the same order that they were requested. */
 export const batchGetProjectsDatabasesDocuments: API.OperationMethod<
   BatchGetProjectsDatabasesDocumentsRequest,
-  BatchGetDocumentsResponse,
+  BatchGetProjectsDatabasesDocumentsResponse,
   BatchGetProjectsDatabasesDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1025, __c64, 1) as any as S.Schema<BatchGetProjectsDatabasesDocumentsRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<BatchGetDocumentsResponse>,
+  output: __S(1028, __c64, 4) as any as S.Schema<BatchGetProjectsDatabasesDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2504,12 +2516,12 @@ export type ExecutePipelineProjectsDatabasesDocumentsError =
 /** Executes a pipeline query. */
 export const executePipelineProjectsDatabasesDocuments: API.OperationMethod<
   ExecutePipelineProjectsDatabasesDocumentsRequest,
-  ExecutePipelineResponse,
+  ExecutePipelineProjectsDatabasesDocumentsResponse,
   ExecutePipelineProjectsDatabasesDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(418, __c26, 2) as any as S.Schema<ExecutePipelineProjectsDatabasesDocumentsRequest>,
-  output: __S(420, __c26, 4) as any as S.Schema<ExecutePipelineResponse>,
+  output: __S(422, __c26, 6) as any as S.Schema<ExecutePipelineProjectsDatabasesDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3201,7 +3213,7 @@ export type RunAggregationQueryProjectsDatabasesDocumentsError =
 /** Runs an aggregation query. Rather than producing Document results like Firestore.RunQuery, this API allows running an aggregation to produce a series of AggregationResult server-side. High-Level Example: ``` -- Return the number of documents in table given a filter. SELECT COUNT(*) FROM ( SELECT * FROM k where a = true ); ``` */
 export const runAggregationQueryProjectsDatabasesDocuments: API.OperationMethod<
   RunAggregationQueryProjectsDatabasesDocumentsRequest,
-  RunAggregationQueryResponse,
+  RunAggregationQueryProjectsDatabasesDocumentsResponse,
   RunAggregationQueryProjectsDatabasesDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -3210,7 +3222,11 @@ export const runAggregationQueryProjectsDatabasesDocuments: API.OperationMethod<
     __c74,
     6,
   ) as any as S.Schema<RunAggregationQueryProjectsDatabasesDocumentsRequest>,
-  output: __S(1192, __c74, 8) as any as S.Schema<RunAggregationQueryResponse>,
+  output: __S(
+    1194,
+    __c74,
+    10,
+  ) as any as S.Schema<RunAggregationQueryProjectsDatabasesDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3228,12 +3244,12 @@ export type RunQueryProjectsDatabasesDocumentsError =
 /** Runs a query. */
 export const runQueryProjectsDatabasesDocuments: API.OperationMethod<
   RunQueryProjectsDatabasesDocumentsRequest,
-  RunQueryResponse,
+  RunQueryProjectsDatabasesDocumentsResponse,
   RunQueryProjectsDatabasesDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1217, __c76, 1) as any as S.Schema<RunQueryProjectsDatabasesDocumentsRequest>,
-  output: __S(1218, __c76, 2) as any as S.Schema<RunQueryResponse>,
+  output: __S(1220, __c76, 4) as any as S.Schema<RunQueryProjectsDatabasesDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3927,6 +3943,12 @@ function __c26(j: number): any {
           executionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutePipelineResponse" });
+    case 5:
+      return S.Array(__S(420, __c26, 4));
+    case 6:
+      return S.suspend(() => __S(421, __c26, 5).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ExecutePipelineProjectsDatabasesDocumentsResponse",
+      });
   }
 }
 function __c27(j: number): any {
@@ -4972,6 +4994,12 @@ function __c64(j: number): any {
           found: S.optional(__S(1056, __c66, 0)),
         }),
       ).annotate({ identifier: "BatchGetDocumentsResponse" });
+    case 3:
+      return S.Array(__S(1026, __c64, 2));
+    case 4:
+      return S.suspend(() => __S(1027, __c64, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "BatchGetProjectsDatabasesDocumentsResponse",
+      });
   }
 }
 function __c65(j: number): any {
@@ -5256,6 +5284,12 @@ function __c74(j: number): any {
           readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunAggregationQueryResponse" });
+    case 9:
+      return S.Array(__S(1192, __c74, 8));
+    case 10:
+      return S.suspend(() => __S(1193, __c74, 9).pipe(T.RawResponseRoot())).annotate({
+        identifier: "RunAggregationQueryProjectsDatabasesDocumentsResponse",
+      });
   }
 }
 function __c75(j: number): any {
@@ -5330,6 +5364,12 @@ function __c76(j: number): any {
           explainMetrics: S.optional(__S(1203, __c75, 3)),
         }),
       ).annotate({ identifier: "RunQueryResponse" });
+    case 3:
+      return S.Array(__S(1218, __c76, 2));
+    case 4:
+      return S.suspend(() => __S(1219, __c76, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "RunQueryProjectsDatabasesDocumentsResponse",
+      });
   }
 }
 function __c77(j: number): any {

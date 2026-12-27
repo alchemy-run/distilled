@@ -49,6 +49,7 @@ import {
   InvalidInput,
   matchTypedError,
   nameOf,
+  resolveNode,
   responseErrorFields,
 } from "@distilled.cloud/core/protocol-http";
 import {
@@ -501,14 +502,16 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
 
     // Success: the JSON body is the payload verbatim (GCP wire names are
     // already the TS-facing names). Empty bodies (204 / empty 200) decode
-    // to an empty object so `<Op>Response {}` outputs stay well-typed.
-    // Strict mode (core/response-validation) checks it against the output
-    // schema, and sensitive members come back Redacted (core
-    // `validateSuccess`).
+    // to an empty object so `<Op>Response {}` outputs stay well-typed, and
+    // to an empty array for a bare-array output (a server-streaming
+    // method's REST response). Strict mode (core/response-validation)
+    // checks it against the output schema, and sensitive members come back
+    // Redacted (core `validateSuccess`).
+    const emptyBody = resolveNode(outputAst)._tag === "Arrays" ? [] : {};
     return yield* validateSuccess(
       outputAst,
       {
-        value: nonJson ? text : json === undefined ? {} : json,
+        value: nonJson ? text : json === undefined ? emptyBody : json,
         body: nonJson ? text : json,
         nonJson,
       },

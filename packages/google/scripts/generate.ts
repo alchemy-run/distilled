@@ -21,7 +21,7 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { PURE } from "@distilled.cloud/dev/codegen/emit";
 import { flattenStructurePayloads } from "@distilled.cloud/dev/codegen/flatten-payload";
 import { formatGenerated } from "@distilled.cloud/dev/codegen/format";
-import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { RAW_RESPONSE_TRAIT, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import * as Effect from "effect/Effect";
 
@@ -72,9 +72,18 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
 
   // A media upload's file is core's `RawBody` (bytes, a string, a Blob or a
   // stream), and its content type a plain string; GcpProtocol reads both.
+  // A bare-array response body (a gRPC server-streaming method's REST
+  // endpoint) is the sole member of a synthesized wrapper: the response type
+  // is the array and the schema validates the body as one.
   extraBindings: [
     { trait: MEDIA_TRAIT, binding: "media", pipe: "T.Media()", tsType: "RawBody" },
     { trait: MEDIA_CONTENT_TYPE_TRAIT, binding: "mediaContentType", pipe: "T.MediaContentType()" },
+    {
+      trait: RAW_RESPONSE_TRAIT,
+      binding: "rawResponse",
+      pipe: "T.RawResponse()",
+      rootPipe: "T.RawResponseRoot()",
+    },
   ],
   memberSchema: (m) => (m.binding === "media" ? "RawBody" : undefined),
 

@@ -301,5 +301,5 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 Every operation takes `loginCustomerId` and `linkedCustomerId`, sent as the
 `login-customer-id` and `linked-customer-id` headers. Use
-`searchCustomersGoogleAds` for reports: `searchStreamCustomersGoogleAds`
-returns a JSON array, and its type describes one element.
+`searchCustomersGoogleAds` for reports; `searchStreamCustomersGoogleAds`
+returns the streamed batches as an array.

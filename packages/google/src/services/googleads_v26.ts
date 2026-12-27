@@ -28387,6 +28387,11 @@ export interface GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse {
   /** The list of rows that matched the query. */
   results?: GoogleAdsGoogleadsV26Services__GoogleAdsRowList | undefined;
 }
+export type GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponseList =
+  Array<GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse>;
+/** The streamed responses of `SearchStream`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type SearchStreamCustomersGoogleAdsResponse =
+  GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponseList;
 export type GoogleAdsGoogleadsV26Services__StartIdentityVerificationRequestVerificationProgramEnum =
   | "UNSPECIFIED"
   | "UNKNOWN"
@@ -33552,16 +33557,12 @@ export type SearchStreamCustomersGoogleAdsError =
 /** Returns all rows that match the search stream query. Streams batches of rows over a single connection without pagination overhead, making it preferred over GoogleAdsService.Search for large result sets (> 10,000 rows). To build and validate queries, use the [Google Ads Query Builder](https://developers.google.com/google-ads/api/fields/latest/overview_query_builder). List of thrown errors: [AuthenticationError]() [AuthorizationError]() [ChangeEventError]() [ChangeStatusError]() [ClickViewError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]() */
 export const searchStreamCustomersGoogleAds: API.OperationMethod<
   SearchStreamCustomersGoogleAdsRequest,
-  GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse,
+  SearchStreamCustomersGoogleAdsResponse,
   SearchStreamCustomersGoogleAdsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3073, __c96, 1) as any as S.Schema<SearchStreamCustomersGoogleAdsRequest>,
-  output: __S(
-    3074,
-    __c96,
-    2,
-  ) as any as S.Schema<GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse>,
+  output: __S(3076, __c96, 4) as any as S.Schema<SearchStreamCustomersGoogleAdsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -39692,6 +39693,12 @@ function __c96(j: number): any {
           results: S.optional(__S(2920, __c91, 8)),
         }),
       ).annotate({ identifier: "GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse" });
+    case 3:
+      return S.Array(__S(3074, __c96, 2));
+    case 4:
+      return S.suspend(() => __S(3075, __c96, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "SearchStreamCustomersGoogleAdsResponse",
+      });
   }
 }
 function __c97(j: number): any {

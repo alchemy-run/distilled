@@ -23,6 +23,7 @@ import * as Region from "../src/region.ts";
 import * as Retry from "../src/retry.ts";
 import { getZoneOperations } from "../src/services/compute_v1.ts";
 import { allocateIdsProjects } from "../src/services/datastore_v1.ts";
+import { runQueryProjectsDatabasesDocuments } from "../src/services/firestore_v1.ts";
 import {
   getProjectsLocationsOperations,
   getProjectsLocationsServices,
@@ -505,5 +506,91 @@ describe("success decoding", () => {
     expect(
       (await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/s" }), layer)) as unknown,
     ).toBe("plain");
+  });
+});
+
+describe("bare-array responses", () => {
+  const parent = "projects/p/databases/(default)/documents";
+  const rows = [
+    { document: { name: `${parent}/users/u1` }, readTime: "2026-01-01T00:00:00Z" },
+    { document: { name: `${parent}/users/u2` }, readTime: "2026-01-01T00:00:00Z" },
+  ];
+
+  test("a JSON array body decodes to the array in lenient mode", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify(rows));
+    const result = await run(runQueryProjectsDatabasesDocuments({ parent }), layer);
+    expect(result).toEqual(rows);
+    expect(result.map((row) => row.document?.name)).toEqual([
+      `${parent}/users/u1`,
+      `${parent}/users/u2`,
+    ]);
+  });
+
+  test("strict validation accepts the array and returns it", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify(rows));
+    const result = await Effect.runPromise(
+      runQueryProjectsDatabasesDocuments({ parent }).pipe(
+        Retry.none,
+        Effect.provide(token),
+        Effect.provide(layer),
+        Effect.provide(ResponseValidation.strict),
+      ),
+    );
+    expect(result).toEqual(rows);
+  });
+
+  test("an empty array passes strict validation", async () => {
+    const { layer } = fakeGoogle(200, "[]");
+    const result = await Effect.runPromise(
+      runQueryProjectsDatabasesDocuments({ parent }).pipe(
+        Retry.none,
+        Effect.provide(token),
+        Effect.provide(layer),
+        Effect.provide(ResponseValidation.strict),
+      ),
+    );
+    expect(result).toEqual([]);
+  });
+
+  test("an empty body for a bare-array output decodes to [] in lenient and strict modes", async () => {
+    const { layer } = fakeGoogle(200, "");
+    expect(await run(runQueryProjectsDatabasesDocuments({ parent }), layer)).toEqual([]);
+    const strict = await Effect.runPromise(
+      runQueryProjectsDatabasesDocuments({ parent }).pipe(
+        Retry.none,
+        Effect.provide(token),
+        Effect.provide(layer),
+        Effect.provide(ResponseValidation.strict),
+      ),
+    );
+    expect(strict).toEqual([]);
+  });
+
+  test("strict validation fails a single object where the array is expected", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify(rows[0]));
+    const error = await Effect.runPromise(
+      runQueryProjectsDatabasesDocuments({ parent }).pipe(
+        Retry.none,
+        Effect.provide(token),
+        Effect.provide(layer),
+        Effect.provide(ResponseValidation.strict),
+        Effect.flip,
+      ),
+    );
+    expect(error).toBeInstanceOf(GCPParseError);
+  });
+
+  test("strict validation fails an array element that does not match the message", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify([{ document: { name: 42 } }]));
+    const error = await Effect.runPromise(
+      runQueryProjectsDatabasesDocuments({ parent }).pipe(
+        Retry.none,
+        Effect.provide(token),
+        Effect.provide(layer),
+        Effect.provide(ResponseValidation.strict),
+        Effect.flip,
+      ),
+    );
+    expect(error).toBeInstanceOf(GCPParseError);
   });
 });

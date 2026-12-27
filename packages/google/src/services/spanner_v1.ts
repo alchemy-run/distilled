@@ -403,6 +403,9 @@ export interface BatchWriteResponse {
   /** An `OK` status indicates success. Any other status indicates a failure. */
   status?: Status | undefined;
 }
+export type BatchWriteResponseList = Array<BatchWriteResponse>;
+/** The streamed responses of `BatchWrite`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type BatchWriteProjectsInstancesDatabasesSessionsResponse = BatchWriteResponseList;
 export type TransactionOptionsIsolationLevelEnum =
   | "ISOLATION_LEVEL_UNSPECIFIED"
   | "SERIALIZABLE"
@@ -1474,6 +1477,9 @@ export interface PartialResultSet {
   /** A streamed result set consists of a stream of values, which might be split into many `PartialResultSet` messages to accommodate large rows and/or large values. Every N complete values defines a row, where N is equal to the number of entries in metadata.row_type.fields. Most values are encoded based on type as described here. It's possible that the last value in values is "chunked", meaning that the rest of the value is sent in subsequent `PartialResultSet`(s). This is denoted by the chunked_value field. Two or more chunked values can be merged to form a complete value as follows: * `bool/number/null`: can't be chunked * `string`: concatenate the strings * `list`: concatenate the lists. If the last element in a list is a `string`, `list`, or `object`, merge it with the first element in the next list by applying these rules recursively. * `object`: concatenate the (field name, field value) pairs. If a field name is duplicated, then apply these rules recursively to merge the field values. Some examples of merging: Strings are concatenated. "foo", "bar" => "foobar" Lists of non-strings are concatenated. [2, 3], [4] => [2, 3, 4] Lists are concatenated, but the last and first elements are merged because they are strings. ["a", "b"], ["c", "d"] => ["a", "bc", "d"] Lists are concatenated, but the last and first elements are merged because they are lists. Recursively, the last and first elements of the inner lists are merged because they are strings. ["a", ["b", "c"]], [["d"], "e"] => ["a", ["b", "cd"], "e"] Non-overlapping object fields are combined. {"a": "1"}, {"b": "2"} => {"a": "1", "b": 2"} Overlapping object fields are merged. {"a": "1"}, {"a": "2"} => {"a": "12"} Examples of merging objects containing lists of strings. {"a": ["1"]}, {"a": ["2"]} => {"a": ["12"]} For a more complete example, suppose a streaming SQL query is yielding a result set whose rows contain a single string field. The following `PartialResultSet`s might be yielded: { "metadata": { ... } "values": ["Hello", "W"] "chunked_value": true "resume_token": "Af65..." } { "values": ["orl"] "chunked_value": true } { "values": ["d"] "resume_token": "Zx1B..." } This sequence of `PartialResultSet`s encodes two rows, one containing the field value `"Hello"`, and a second containing the field value `"World" = "W" + "orl" + "d"`. Not all `PartialResultSet`s contain a `resume_token`. Execution can only be resumed from a previously yielded `resume_token`. For the above sequence of `PartialResultSet`s, resuming the query with `"resume_token": "Af65..."` yields results from the `PartialResultSet` with value "orl". */
   values?: DocumentList | undefined;
 }
+export type PartialResultSetList = Array<PartialResultSet>;
+/** The streamed responses of `ExecuteStreamingSql`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse = PartialResultSetList;
 export interface GetDdlProjectsInstancesDatabasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -2554,6 +2560,8 @@ export interface StreamingReadProjectsInstancesDatabasesSessionsRequest extends 
   /** Required. The session in which the read should be performed. */
   session: string;
 }
+/** The streamed responses of `StreamingRead`, one per message (HTTP/1.1 REST returns them as a JSON array). */
+export type StreamingReadProjectsInstancesDatabasesSessionsResponse = PartialResultSetList;
 /** Request message for `TestIamPermissions` method. */
 export interface TestIamPermissionsRequest {
   /** REQUIRED: The set of permissions to check for 'resource'. Permissions with wildcards (such as '*', 'spanner.*', 'spanner.instances.*') are not allowed. */
@@ -2722,12 +2730,12 @@ export type BatchWriteProjectsInstancesDatabasesSessionsError =
 /** Batches the supplied mutation groups in a collection of efficient transactions. All mutations in a group are committed atomically. However, mutations across groups can be committed non-atomically in an unspecified order and thus, they must be independent of each other. Partial failure is possible, that is, some groups might have been committed successfully, while some might have failed. The results of individual batches are streamed into the response as the batches are applied. `BatchWrite` requests are not replay protected, meaning that each mutation group can be applied more than once. Replays of non-idempotent mutations can have undesirable effects. For example, replays of an insert mutation can produce an already exists error or if you use generated or commit timestamp-based keys, it can result in additional rows being added to the mutation's table. We recommend structuring your mutation groups to be idempotent to avoid this issue. */
 export const batchWriteProjectsInstancesDatabasesSessions: API.OperationMethod<
   BatchWriteProjectsInstancesDatabasesSessionsRequest,
-  BatchWriteResponse,
+  BatchWriteProjectsInstancesDatabasesSessionsResponse,
   BatchWriteProjectsInstancesDatabasesSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<BatchWriteProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<BatchWriteResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<BatchWriteProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3539,7 +3547,7 @@ export type ExecuteStreamingSqlProjectsInstancesDatabasesSessionsError =
 /** Like ExecuteSql, except returns the result set as a stream. Unlike ExecuteSql, there is no limit on the size of the returned result set. However, no individual row in the result set can exceed 100 MiB, and no column value can exceed 10 MiB. The query string can be SQL or [Graph Query Language (GQL)](https://cloud.google.com/spanner/docs/reference/standard-sql/graph-intro). */
 export const executeStreamingSqlProjectsInstancesDatabasesSessions: API.OperationMethod<
   ExecuteStreamingSqlProjectsInstancesDatabasesSessionsRequest,
-  PartialResultSet,
+  ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse,
   ExecuteStreamingSqlProjectsInstancesDatabasesSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -3548,7 +3556,11 @@ export const executeStreamingSqlProjectsInstancesDatabasesSessions: API.Operatio
     __c67,
     0,
   ) as any as S.Schema<ExecuteStreamingSqlProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<PartialResultSet>,
+  output: __S(
+    2178,
+    __c68,
+    2,
+  ) as any as S.Schema<ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, SessionNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4770,7 +4782,7 @@ export type StreamingReadProjectsInstancesDatabasesSessionsError =
 /** Like Read, except returns the result set as a stream. Unlike Read, there is no limit on the size of the returned result set. However, no individual row in the result set can exceed 100 MiB, and no column value can exceed 10 MiB. */
 export const streamingReadProjectsInstancesDatabasesSessions: API.OperationMethod<
   StreamingReadProjectsInstancesDatabasesSessionsRequest,
-  PartialResultSet,
+  StreamingReadProjectsInstancesDatabasesSessionsResponse,
   StreamingReadProjectsInstancesDatabasesSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -4779,7 +4791,11 @@ export const streamingReadProjectsInstancesDatabasesSessions: API.OperationMetho
     __c143,
     0,
   ) as any as S.Schema<StreamingReadProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<PartialResultSet>,
+  output: __S(
+    2178,
+    __c68,
+    2,
+  ) as any as S.Schema<StreamingReadProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, SessionNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4985,6 +5001,12 @@ function __c0(j: number): any {
           status: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "BatchWriteResponse" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
+      return S.suspend(() => __S(5, __c0, 5).pipe(T.RawResponseRoot())).annotate({
+        identifier: "BatchWriteProjectsInstancesDatabasesSessionsResponse",
+      });
   }
 }
 function __c1(j: number): any {
@@ -6536,6 +6558,12 @@ function __c68(j: number): any {
           values: S.optional(__S(3744, __c117, 0)),
         }),
       ).annotate({ identifier: "PartialResultSet" });
+    case 1:
+      return S.Array(__S(2176, __c68, 0));
+    case 2:
+      return S.suspend(() => __S(2177, __c68, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse",
+      });
   }
 }
 function __c69(j: number): any {
